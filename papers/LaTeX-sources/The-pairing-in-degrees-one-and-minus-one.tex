@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{The pairing in degrees one and minus one}
+\newcommand{\Ksp}{K^\oplus}
+\newcommand{\Kcn}{K^{\mathrm{cn}}}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HHom}{\mathcal H\!om}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\GGm}{\mathbb G_m}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\susp}{\Sigma}
+\title[The pairing in degrees one and minus one]{The pairing in degrees one and minus one}
+\hypersetup{pdftitle={The pairing in degrees one and minus one}}
+\date{}
+\thanks{Preliminary manuscript. The last section uses the constructions of \cite{GR,PI,Pe}.}
+\begin{document}
+\begin{abstract}
+We give a rank formula for the integral pairing of the first and first negative algebraic $K$-groups of a smooth proper linear category and its opposite. For two arrows with the same source, target and cofiber, the ranks after a periodic test can differ by an alternating constant. This constant is the pairing, up to sign. A second description uses the determinant of a perfect complex on the product of a nodal rational curve and the multiplicative group. For a category assembled from two affine charts the image of a particular pairing is determined by the order of an ordinary point on a one-sided compactification.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field and $\C$ a smooth proper $k$-linear category. Categories are small idempotent-complete stable $\infty$-categories, tensor products are derived, and $K$ is nonconnective algebraic $K$-theory. Use the pairing
+\begin{equation}\label{pa:pair}
+  K_1(\C)\times K_{-1}(\C^\op)\longrightarrow K_0(k)=\ZZ,
+       \qquad (\alpha,\beta)\longmapsto \la\alpha,\beta\ra
+\end{equation}
+given by external product and evaluation $(x,y^\op)\mapsto\Map_\C(y,x)$.
+
+Consider arrows $f,g\colon a\to b$ with an identification of their cofibers with $c$. They give a class $\alpha(f,g)\in K_1(\C)$ by comparing the two additivity paths from $[b]$ to $[a]+[c]$. We include the identifications in the notation. Let $\VV$ be the category of complexes of $k$-vector spaces with each homotopy group finite-dimensional. We use the suspension isomorphism
+\[
+                        K_0(\C^\op\otimes\VV)\simeq K_{-1}(\C^\op).
+\]
+By duality an object on the left is an exact linear functor $P\colon\C\to\VV$.
+
+\begin{mainthm}\label{pa:rank}
+If $P$ represents $\beta$, then for every $j\in\ZZ$,
+\[
+   \rk \pi_j P(f)-\rk \pi_j P(g)
+            =\pm(-1)^j\la\alpha(f,g),\beta\ra .
+\]
+The overall sign depends only on the boundary and loop conventions. For fixed $\beta$, all values of \eqref{pa:pair} occur from single pairs $f,g$. One can always choose $P$ with values in perfect complexes over $k[u,u^{-1}]$, $|u|=2$ in homotopy, followed by forgetting $u$.
+\end{mainthm}
+
+A test with bounded values on these three objects always gives equal ranks, by the long exact sequences. Thus a single inequality in Theorem~\ref{pa:rank} would disprove geometricity. No nonzero value for a smooth proper category is known to us.
+
+Write $U=\Spec k[t,t^{-1}]$, and let $E$ be the curve obtained from $\bbP^1_k$ by identifying the two rational points $0,\infty$ to a node. A line bundle on $E\times U$ pulls back to $\OO_{\bbP^1}(d)$ over $U$. Its gluing scalar is $c t^n$ in the usual frames, $c\in k^\times$. Write $\nu$ for this integer $n$, using the order $0,\infty$.
+
+\begin{mainthm}\label{pa:node}
+Fix $Y\in\C^\op\otimes\Perf(U)$ whose class has boundary $\beta$ at $t=0$. Such an object always exists. As $Z$ ranges over $\C\otimes\Perf(E)$, the integers
+\[
+            \nu\left(\det\big(\ev(Z,Y)\big)\right)
+\]
+form exactly the subgroup $\la K_1(\C),\beta\ra\subset\ZZ$. Here $\ev(Z,Y)$ is the perfect complex on $E\times U$ obtained by contracting the two category factors. For the pencil of $f,g$ the integer is the rank difference of Theorem~\ref{pa:rank} in degree zero up to sign.
+\end{mainthm}
+
+The two tests do not assert that \eqref{pa:pair} detects all negative classes. We give a precise alternative in the affine gluing construction of \cite{GR} in Section~\ref{pa:double}.
+\section{Pairs of cofiber sequences}
+
+We recall the generation argument in the form needed here. Let $\Ksp$ denote connective split $K$-theory, obtained by group completion under sum.
+\begin{lemma}\label{pa:gen}
+For any small stable category $\D$ every element of $K_1(\D)$ is represented modulo $\im(\pi_1\Ksp(\D))$ by a single pair of cofiber sequences on the same three objects.
+\end{lemma}
+\begin{proof}
+Use the realization
+\[
+                \Sigma\Kcn(\D)=|\Ksp(S_\bullet\D)|
+\]
+of suspended connective $K$-theory. Indeed the realization of the cores is connected, hence grouplike under sum, and group completion commutes with realization, as in \cite[proof of Proposition 3.6]{LMMT}. The realization spectral sequence in total degree two has only the positions $(1,1)$ and $(2,0)$, since $S_0$ is zero. No higher differential enters or leaves $(2,0)$, by connectivity and $S_0=0$. Thus the quotient in the statement is the degree-two homology of $\pi_0\Ksp(S_\bullet\D)$.
+
+A cycle in degree two is a difference of two sums of cofiber sequences. Combine each sum into one sequence, with terms $a_i,b_i,c_i$ for $i=1,2$. The equality of boundaries is
+\[
+       [a_1]-[b_1]+[c_1]=[a_2]-[b_2]+[c_2]
+                             \quad\text{in }\pi_0\Ksp(\D).
+\]
+Add to sequence $1$ the split sequence with ends $a_2,c_2$, and to sequence $2$ the one with ends $a_1,c_1$. This adds only degenerate classes since the split sequences are sums of the two degeneracies. The ends now agree and the middle terms have equal split class. Adding a common split sequence with one zero end makes the middle terms isomorphic, by group completion of the monoid of isomorphism classes. Choose the three identifications. The loop comparing the two additivity paths maps to this cycle, since the paths are the two simplicial $2$-simplices with the identified boundary. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{pa:z}
+For a cofiber sequence with first map $f$ in $\VV$ put
+\[
+                        q_j(f)=\dim_k\ker(\pi_j f).
+\]
+This rule gives an isomorphism $K_1(\VV)\to\ZZ$ vanishing on split $K_1$. On the class of a pair it is $q_j(f)-q_j(g)$, up to the loop convention.
+\end{lemma}
+\begin{proof}
+The rule is additive and zero on degeneracies. For composable $f,g$ let $\bar g\colon\cofib(f)\to\cofib(gf)$ be the induced map. Then
+\[
+  q_j(\bar g)=\dim\frac{\ker(\pi_jg)}
+                         {\ker(\pi_jg)\cap\im(\pi_j f)}
+          =q_j(g)-q_j(gf)+q_j(f).
+\]
+Indeed in the two cofiber sequences the map on the kernel terms in degree $j-1$ is injective, so the kernel in degree $j$ is computed on the cokernel terms. This is precisely the cocycle condition for a $3$-simplex. The preceding proof gives a homomorphism on $K_1$ with the asserted values.
+
+Here $K_1(\VV)\simeq\ZZ$ by the suspension calculation below. To see that the cocycle is primitive, take a complex with one line in every degree and zero differential. Use as its two endomorphisms the projections onto even and odd degrees. Each cofiber has one line in every degree, so the two are isomorphic. The values of $q_j$ differ by one up to sign.
+\end{proof}
+\section{The suspension and its index}
+
+\begin{lemma}\label{pa:sus}
+For every $\D$ there is a natural equivalence
+\[
+                    K(\D\otimes\VV)\simeq\Sigma K(\D)
+\]
+compatible with external products in the other variables. The map from $K_0(\D\otimes\Perf(k[u,u^{-1}]))$ to $K_0(\D\otimes\VV)$ induced by forgetting $u$ is surjective.
+\end{lemma}
+\begin{proof}
+We recall the argument of \cite[\S\S2 and 5]{FA}. Let $\VV_+$ and $\VV_-$ have homotopy bounded below and above respectively. There is a square
+\[
+ \begin{matrix}
+    \Perf(k)&\longrightarrow&\VV_+\\
+    \downarrow&&\downarrow\\
+    \VV_-&\longrightarrow&\VV .
+ \end{matrix}
+\]
+The horizontal Verdier quotients agree. Every complex over the field splits into two tails, and every map from the positive to the negative half factors through a bounded complex. For full faithfulness, a denominator into a positive object with cofiber in the negative half refines to one with bounded cofiber by factoring its connecting map into that cofiber through a bounded complex and taking the fiber. This also refines denominators witnessing zero maps. One may apply the argument in every degree. Both halves become zero under any localizing invariant, also after tensoring with $\D$, by summing the nonnegative even shifts in the indicated direction. This sum is the identity plus its own double shift, so additivity gives the assertion. Localization now gives the suspension equivalence. Its product compatibility follows from tensoring these same sequences and the naturality of the boundary, with the usual suspension sign \cite{BGT,HSS}.
+
+For surjectivity put $Q=k[u]$ and let $\PP_0\subset\Perf(Q)$ be the kernel of inversion of $u$. It is generated by $k=Q/u$, by the telescope for the localization. Forgetting coefficients sends $\PP_0$ to $\Perf(k)$ and $\Perf(Q)$ to $\VV_+$. Compare their localization sequence with the top row of the square and its quotient, after tensoring by $\D$. The first vertical map has the section given by the augmentation module. The composite of that section into $\Perf(Q)$ acts by zero on $K$ by the triangle $Q[2]\to Q\to k$. Thus every class in $K_{-1}(\D)$ lifts by the upper boundary after applying the section. On the quotient, the comparison is forgetting the periodicity followed by passage to $\VV/\VV_-$. Indeed on a perfect $Q$-module the map into its localization has cofiber in $\VV_-$, as is checked on $Q$ and then on its thick closure.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pa:rank}]
+The functor $P$ induces on $K_1$ the external product with its class followed by evaluation. By Lemma~\ref{pa:sus} this gives exactly the pairing with $\beta$ after identifying $K_1(\VV)$ with $\ZZ$, up to a common sign. The identification in Lemma~\ref{pa:z} can only change the sign. Equal source dimensions convert the difference of kernel dimensions to the opposite difference of ranks.
+
+For a fixed pair put $r_j=\rk\pi_j P(f)$. Exactness gives
+\[
+      \dim\pi_jP(c)=\dim\pi_jP(b)-r_j+
+                                      \dim\pi_{j-1}P(a)-r_{j-1}.
+\]
+Subtract the formula for $g$ to obtain the alternating sign. Lemmas~\ref{pa:gen} and \ref{pa:z} prove that a single pair realizes each value, since the image of split $K_1$ pairs to zero. The final assertion follows from the surjectivity in Lemma~\ref{pa:sus}, since a class in $K_0$ is represented by a single object using suspension for the negative terms.
+\end{proof}
+
+\begin{corollary}\label{pa:mot}
+If the difference in Theorem~\ref{pa:rank} has absolute value $n>0$, the suspension of the unit is a retract of the localizing motive of $\C$ after inverting $n$. The corresponding summand on Hochschild homology is $k[1]$ whenever $n$ is invertible in $k$.
+\end{corollary}
+\begin{proof}
+In $k$-linear localizing motives the group of maps from the shifted unit $\mathbf1[1]$ to $U(\C)$ is $K_1(\C)$. The reverse group is $K_{-1}(\C^\op)$ by duality. Composition is \eqref{pa:pair} up to sign by corepresentability and the product \cite{BGT,HSS}. Dividing by the nonzero integer and applying Hochschild homology gives the result.
+\end{proof}
+\section{A nodal parameter}
+
+\begin{lemma}\label{pa:descent}
+An object of $\C\otimes\Perf(E)$ amounts to an object on the normalization with coefficients in $\C$ and an equivalence between its two fibers over the node. Every such object on the normalization has a presentation
+\begin{equation}\label{pa:pencil}
+           a\boxtimes\OO(-1)\xrightarrow{X f+Y g}
+           b\boxtimes\OO\longrightarrow Z'
+\end{equation}
+for $[X:Y]$ with the two marked points $[1:0],[0:1]$.
+\end{lemma}
+\begin{proof}
+For scalar coefficients the descent statement is the pullback of perfect categories for the normalization, the node and its two preimages. We recall a proof. Full faithfulness follows from the exact sequence for the structure sheaf, with next terms the sum of the two pushforwards and then the pushforward from the two preimages, by tensoring with the perfect complex of maps.
+
+Conversely, for the gluing data take the fiber of the analogous difference map between the finite pushforwards. It is bounded coherent. Complete at the node, where the two branches have rings $k[[x]],k[[y]]$ and the local ring is their fiber product over $k$. Represent the two branch complexes by finite free complexes minimal modulo the maximal ideals, splitting contractible pairs. The gluing identification is now an isomorphism of graded spaces on the reductions. Use matching bases there and lift them. Taking the fiber of the difference is then ordinary degreewise gluing by a surjection, giving a bounded free complex over the completed local ring with the required restrictions. This proves perfectness and the restriction identifications by faithful flatness at the node, and away from it the statements are immediate. Tensor the pullback of categories with the dualizable category $\C$ to preserve it.
+
+For \eqref{pa:pencil} use the resolution of the diagonal of the projective line by $\OO(-1,-1)\to\OO$. Applying it to $Z'$ gives $a=R\Gamma(Z'(-1))$, $b=R\Gamma(Z')$. The map is a pair of coefficients, since the space of linear forms has basis $X,Y$. Thus the specified gluing is exactly an equivalence $\cofib(f)\simeq\cofib(g)$ in these frames.
+\end{proof}
+
+Let $P_Y\colon\C\to\Perf(U)$ denote contraction with $Y$. For an invertible function $c t^l$ write $\ord_t(c t^l)=l$.
+
+\begin{lemma}\label{pa:det}
+For the pair in Lemma~\ref{pa:descent},
+\[
+      \nu(\det\ev(Z,Y))=\pm\ord_t\det\big((P_Y)_*\alpha(f,g)\big).
+\]
+\end{lemma}
+\begin{proof}
+The determinant on the normalization is
+\[
+  \det P_Y(b)\otimes(\det P_Y(a))^{-1}
+                            \otimes\OO(\rk P_Y(a)).
+\]
+The first two factors are pulled back from $U$ and the rank is virtual. Use any basis for their product, possible since $k[t,t^{-1}]$ is principal. In the frames at the two marked points the identifications with the determinants of the cofibers are precisely the determinant additivity isomorphisms of their two triangles. Transporting the gluing equivalence across them gives the determinant of the comparison loop, or its inverse with the other orientation. The common basis cancels. This calculation uses the determinant on perfect complexes, which takes the additivity path to the triangle isomorphism \cite{MTW}. It also proves independence from the chosen presentation since changing a frame on the entire normalization multiplies both endpoint frames by the same unit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pa:node}]
+Use localization for $\bbA^1$ at zero tensored with $\C^\op$, followed on the supported category by forgetting to $\Perf(k)$ in the parameter. The resulting boundary on the external product of a class $\beta$ with the unit $[t]\in K_1(U)$ gives $\pm\beta$, since the cofiber of multiplication by $t$ is the residue field. This supplies $Y$ for any $\beta$.
+
+For arbitrary $Y$ with this boundary, compatibility with external products and evaluation gives
+\[
+       \partial_0\big((P_Y)_*\alpha\big)
+                            =\pm\la\alpha,\beta\ra\in K_0(k).
+\]
+On $K_1(U)$ the left side is the order of the determinant up to sign. Indeed the ring is Euclidean and its units are generated by $k^\times$ and $t$. Apply Lemma~\ref{pa:det}. Every pair occurs by taking the pencil and gluing in Lemma~\ref{pa:descent}, so Theorem~\ref{pa:rank} gives equality of the two sets.
+\end{proof}
+\section{Two affine charts}\label{pa:double}
+
+Let $\B=\Perf(A)$ for an $E_1$-algebra over $k[t]$, perfect over $k[t]$ and smooth over $k$, with a specified linear equivalence over $U$ with $\Perf(U)$. Denote by $\C_+$ the compactification by an ordinary affine chart at infinity, and by $\C_\lambda$ the double with gluing $w=\lambda/t$ for $\lambda\in k^\times$, where $w$ is the coordinate of the second copy. They are smooth proper by \cite[Lemma 2.1]{GR}. Put
+\[
+    J=\im\big(K_1(\B)\longrightarrow K_1(U)=k^\times t^\ZZ\big),
+                       \qquad \ord_t J=m\ZZ,\quad m\ge0.
+\]
+In $\C_+$ let $y$ be any rational point object on the ordinary chart. For the double let
+\[
+       \beta_\lambda\in K_{-1}(\C_\lambda^\op)
+\]
+be the boundary of the unit on the overlap for the gluing of the opposite charts. Use dualization to identify the opposite of $\Perf(U)$ with $\Perf(U)$.
+
+\begin{proposition}\label{pa:ordinary}
+The annihilator of $[y]\in K_0(\C_+)$ is $m\ZZ$. For any $\lambda$,
+\begin{equation}\label{pa:intersection}
+     \la K_1(\C_\lambda),\beta_\lambda\ra
+                  =\ord_t\big(J\cap\iota_\lambda J\big)
+                        \subset m\ZZ,
+\end{equation}
+where $\iota_\lambda$ is substitution $t\mapsto\lambda/t$. If $k$ is algebraically closed, equality with $m\ZZ$ holds for a suitable $\lambda$.
+\end{proposition}
+
+\begin{proof}
+In the gluing boundary for $\C_+$, $[t]$ maps up to sign to the point at infinity. Compare with the localization on the ordinary chart at infinity followed by extending supported modules by zero to $\C_+$. On that chart $t^{-1}$ cuts out the point with multiplicity one. All rational ordinary points have the same class. Indeed in the ordinary coordinate $s=t^{-1}$ the graphs of $s=a$ for varying $a\in\bbA^1$ are closed in $\bbP^1\times\bbA^1$ and contained in the ordinary chart. They give a perfect family by extension by zero. Apply \cite[Theorem A]{PI} to $\C_+$. For the point at infinity no polynomial invariance is needed.
+
+The ordinary chart contributes exactly $k^\times$ to $K_1(U)$. Exactness of the gluing sequence thus gives the asserted annihilator. For the double, an element of $K_1(\C_\lambda)$ restricts to a common element of $J$ and $\iota_\lambda J$, and every common element occurs by exactness. Its pairing with $\beta_\lambda$ is the order of this common restriction up to sign.
+
+To prove the pairing formula, use the algebra sheaf on $\bbP^1$ of \cite[Lemma 2.1]{GR}. Pair objects first by the sheaf of module maps, with values in $\Perf(\bbP^1)$, and then apply global sections. The first pairing commutes with restriction to the charts and the overlap, by perfectness. Consequently pairing the gluing boundary in the second variable with a class in the first variable gives the gluing boundary for $\bbP^1$ of the pairing on the overlap. More formally, tensor the Mayer--Vietoris sequence in the second variable with the fixed spectrum $K(\C_\lambda)$ and use restriction and the pairings to map to the sequence for $\bbP^1$. This gives the assertion by naturality of the connecting map, with a sign for the first degree. Over $U$ the pairing with the opposite unit is the identity. The ordinary boundary takes $[t]$ to a point up to sign and sends constant units to zero. Global sections give the required order.
+
+For the last assertion suppose $m>0$ and take $c t^m\in J$. Choose $\lambda$ with $\lambda^m=c^{-2}$. Then $\iota_\lambda((c t^m)^{-1})=c t^m$. This gives the required common element. For $m=0$ the equality holds for every $\lambda$.
+\end{proof}
+\begin{corollary}
+Suppose $k=\CC$ and the chart carries the logarithmic volume of \cite[Theorem C]{GR}. Then one of the following holds.
+\begin{enumerate}
+\item The ordinary point has infinite order in $K_0(\C_+)$ and zero Hochschild character. The class $\beta_\lambda$ has infinite order and pairs to zero with every class in $K_1(\C_\lambda)$ for every $\lambda$.
+\item The ordinary point has finite order $m\ge1$, counting the zero class as having order one. For some $\lambda$ a pair of arrows as in Theorem~\ref{pa:rank} gives absolute rank difference $m$. In particular the suspension of the unit occurs as a summand of the motive of that double after inverting $m$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By \cite[Theorem B and \S4]{GR} all ranks from the logarithmic chart are zero and the gluing boundary of the unit has infinite order, also for the opposite and the scaled gluing. On $\C_+$ every class in $\HH_0$ restricts to zero on the ordinary chart. Indeed the two images in functions on the overlap lie in $t k[t]$ and $k[t^{-1}]$, whose intersection is zero. Pairing with the point evaluates this restriction, up to the duality sign, so its character is zero by the perfect Hochschild pairing for $\C_+$. Now apply Proposition~\ref{pa:ordinary}, Theorem~\ref{pa:rank} and Corollary~\ref{pa:mot}.
+\end{proof}
+
+In the second case one may take the periodic object of \cite[Theorem C]{Pe} on the opposite double with local degree differences differing by two. The proof there uses only the two line summands and multiplication by $u$ on the overlap, so changing the coordinate by a constant leaves the index calculation unchanged. Both alternatives are conditional on the existence of the logarithmic chart.
+\begin{thebibliography}{LMMT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[LMMT]{LMMT} M. Land, A. Mathew, L. Meier and G. Tamme, \bibpaper{2001.10425}{Purity in chromatically localized algebraic $K$-theory}
+\bibitem[MTW]{MTW} F. Muro, A. Tonks and M. Witte, \bibpaper{1006.5399}{On determinant functors and $K$-theory}
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[GR]{GR} \emph{Generic rank over the affine line and negative $K$-theory}, preliminary manuscript 39.
+\bibitem[Pe]{Pe} \emph{Integer gradings at a logarithmic point}, preliminary manuscript 42.
+\end{thebibliography}
+\end{document}

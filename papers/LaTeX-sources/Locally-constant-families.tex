@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Locally constant families}
+\newcommand{\mot}{\mathsf M}
+\newcommand{\pos}{\mathcal W}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\et}{\text{\'et}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\un}{\mathbf 1}
+\newcommand{\Isom}{\operatorname{Isom}}
+\title[Locally constant families]{Geometricity of locally constant families}
+\hypersetup{pdftitle={Geometricity of locally constant families}}
+\date{}
+\thanks{Preliminary manuscript. The proof uses the integral results of \cite{Int,NS,PI,Pu,MS}.}
+\begin{document}
+\begin{abstract}
+Let a smooth proper linear category on a smooth projective variety over an algebraically closed field be constant locally for the \'etale topology and at the generic point. Its total category is geometric if and only if the constant fiber is geometric. The total category and the constant family satisfy the same lower bounds on algebraic $K$-theory after tensoring with any smooth proper category. We trivialize the family over an affine bundle on a torsor under a connected affine group and compare the motives using the flag bundle of the torsor.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $S$ be a smooth projective integral scheme over a field $k$. Write $\eta$ for its generic point. Let $\C$ be smooth proper over $k$ and $\E$ smooth proper over $S$. All categories are small idempotent-complete stable $\infty$-categories, with exact linear functors. Write $\C_T=\C\otimes_k\Perf(T)$ and $\E_T=\E\otimes_{\Perf(S)}\Perf(T)$ for $T\to S$. Both $\E$ and $\C_S$ are smooth proper over $k$. We call a smooth proper category over a field \emph{geometric} if it is admissible in perfect complexes on a smooth projective scheme over the field.
+
+\begin{mainthm}\label{lc:main}
+Suppose $k$ is algebraically closed, $\E$ is \'etale locally equivalent to $\C_S$ and $\E_\eta\simeq\C_\eta$. Then
+\[
+                      \E\text{ is geometric over }k
+                        \quad\Longleftrightarrow\quad
+                      \C\text{ is geometric over }k.
+\]
+Moreover, for every smooth proper $\D/k$ and integer $a$ we have
+\[
+ \begin{aligned}
+        K_j(\D\otimes_k\E)&=0\quad(j<a)\\
+            &\quad\Longleftrightarrow\quad
+        K_j(\D\otimes_k\C_S)=0\quad(j<a).
+ \end{aligned}
+\]
+\end{mainthm}
+
+In particular the theorem applies to every Zariski locally constant family. For a general base the bound on the right concerns the \emph{constant family}. If $S$ has a cellular decomposition one can replace $\C_S$ by $\C$ in this bound.
+
+We also give a statement over arbitrary fields. In relative integral $K_0$-motives the arrows from $\A$ to $\B$ are classes in $K_0\Fun_S(\A,\B)$, composed by convolution.
+
+\begin{mainthm}\label{lc:forward}
+Suppose $\C$ is geometric and the generic $K_0$-motives of $\C_S$ and $\E$ are isomorphic. Every such isomorphism extends to an isomorphism of relative integral $K_0$-motives on $S$. In particular $\E$ is geometric over $k$.
+\end{mainthm}
+
+Theorem~\ref{lc:forward} needs no local trivializations. It also holds with $\C_S$ replaced by a smooth proper $S$-linear category geometric over $k$ whose fibers over \emph{all} residue fields are geometric. Under the hypotheses of Theorem~\ref{lc:main}, if either category is geometric one obtains the relative isomorphism of Theorem~\ref{lc:forward}.
+
+\begin{proof}[Proof of Theorem~\ref{lc:forward}]
+For each $x\in S$ localize at $x$ and take a regular system of parameters. The successive initial segments give a flag from $\eta$ to $x$, each step induced by a discrete valuation ring. Specialize the isomorphism and its inverse along this flag by \cite[\S5]{MS}. This gives an integral isomorphism at $x$, without any requirement that the classes extend along the flag. Thus
+\[
+        K_{-1}(\C_x^\op\otimes_{k(x)}\E_x)
+                 \simeq K_{-1}(\C_x^\op\otimes_{k(x)}\C_x)=0,
+\]
+by geometricity and regularity of products. Apply \cite[Corollary 6.2]{Pu}. Forgetting $S$-linearity gives inverse $K_0$-classes over $k$. The constant family is geometric, by taking a product with $S$, so \cite[Theorem 2.1]{Int} gives the claim.
+\end{proof}
+
+The converse in Theorem~\ref{lc:main} is the issue. Even for a Zariski trivialization on a dense open, restriction to a fiber need not be split by a functor out of that fiber. We compare the two families on a common torsor. Only generic triviality of the torsor will enter the motive calculation.
+\section{Restricted motives and affine bundles}
+
+For a $k$-linear category $\B$ write $\mot(\B)$ for the right module of \cite[\S2]{NS} on the spectral category of smooth proper $k$-linear categories and $K$-theory correspondences. Its value at $\D$ is
+\[
+               K(\D^\op\otimes_k\B)
+\]
+with nonconnective integral $K$-theory. For a module $M$, let $\pos(M)$ be the closure of $M$ under finite direct sums, retracts, extensions and nonnegative suspensions. It is closed under cofibers. Write $M\sim N$ if $\pos(M)=\pos(N)$. If the restricted motives of two smooth proper categories are related by $\sim$, then the categories have the same geometricity status by \cite[Corollary 2.2]{NS}. Their $K$-theories after tensoring with any smooth proper category satisfy the same lower vanishing bounds, by evaluation.
+
+In this section $T$ is smooth separated of finite type over $k$ and $\A$ is smooth proper over $T$. Put $M=\mot(\A)$.
+
+\begin{lemma}\label{lc:affine}
+If $q\colon W\to T$ is a Zariski locally trivial affine space bundle then $q^*$ gives $M\simeq\mot(\A_W)$. If $L$ is a line bundle with punctured total space $L^\times$ then
+\[
+        \mot(\A_{L^\times})\simeq
+            \cofib\big(1-[L^\vee]\colon M\to M\big)\sim M.
+\]
+\end{lemma}
+\begin{proof}
+After evaluation the coefficients remain smooth proper over $T$. For an affine space bundle use Zariski descent and polynomial invariance over regular affines \cite{PI}. For the line use localization at the zero section and purity \cite[Theorem A]{Pu}. The zero section pullback is inverse to bundle pullback. Applied after pushforward it acts by $1-[L^\vee]$ by the two-term resolution of the zero section. All maps are maps of modules, and equivalences can be checked by evaluation.
+
+The endomorphism $f=1-[L^\vee]$ is nilpotent. Indeed on each member of a finite trivializing cover the class vanishes. It therefore lifts to $K_0$ with support on the complement. Multiplying one lift for each open gives a class with empty support. For $f^n=0$ the cofiber of $f^n$ belongs to $\pos(\cofib f)$ by the triangles for composites. It contains $M$ as a retract. The converse inclusion follows from closure under cofibers.
+\end{proof}
+
+\begin{corollary}\label{lc:solvable}
+For a torsor $W\to T$ under a split smooth connected solvable group,
+\[
+                              \mot(\A_W)\sim M.
+\]
+\end{corollary}
+\begin{proof}
+Factor by a subnormal series with successive quotients $\Ga$ and $\Gm$. The corresponding torsors are affine line bundles and punctured line bundles. Apply Lemma~\ref{lc:affine} at each step.
+\end{proof}
+\section{The flag bundle}
+
+\begin{proposition}\label{lc:flag}
+Suppose $k$ is algebraically closed and $H$ is a smooth connected affine algebraic group over $k$. Let $P\to S$ be a generically trivial $H$-torsor. For every smooth proper $S$-linear category $\A$ we have
+\[
+                         \mot(\A_P)\sim\mot(\A).
+\]
+\end{proposition}
+\begin{proof}
+Choose a Borel subgroup $B\subset H$. The quotient $Z=P/B\to S$ is smooth and projective. Indeed $F=H/B$ is the flag variety of the reductive quotient, and a projective equivariant embedding for $F$ gives a closed immersion of $Z$ into a projective bundle. Here and below we use the structure theory and Bruhat decomposition in \cite{AG}. On the generic fiber we have $Z_\eta\simeq F_{k(\eta)}$.
+
+We recall the integral calculation for a smooth projective cellular scheme $V$ over a field $L$. Products of classes from the two factors generate $K_0(V\times_L V)$. Indeed the product cells give a filtration, and the structure sheaf of the product of the two cell closures restricts to the generator of $G_0$ on each cell. Apply coherent localization and regularity. Expressing the diagonal this way exhibits $\Perf(V)$ as a retract of $\un^{\oplus m}$ in integral $K_0$-motives, where $\un=\Perf(L)$. The retract corresponds to an integer idempotent matrix, conjugate over $\ZZ$ to an ordinary coordinate projection. Thus the motive is $\un^{\oplus r}$ with $r\ge1$ for nonempty $V$.
+
+Apply the calculation to $Z_\eta$ using the Bruhat cells. The isomorphism extends to an isomorphism of relative $K_0$-motives
+\[
+                   \Perf(Z)\simeq\Perf(S)^{\oplus r}.
+\]
+Indeed $K_{-1}(\Perf(Z_x))=0$ for every $x$ by smoothness of the flag bundle, so \cite[Corollary 6.2]{Pu} applies. There is no need to trivialize $P$ at these points. Tensor over $S$ by $\A$ and forget the base to obtain
+\[
+                         \mot(\A_Z)\simeq\mot(\A)^{\oplus r}.
+\]
+The remaining map $P\to Z$ is a $B$-torsor. Apply Corollary~\ref{lc:solvable}.
+\end{proof}
+
+The only use of generic triviality here is the calculation for $Z_\eta$. In particular, for split $H$ the calculation works over any field with split Borel and split reductive quotient.
+\section{Lifting the tautological class}
+
+Continue over algebraically closed $k$. Let $\mathscr I$ denote the stack of equivalences from $\C_S$ to $\E$ over $S$. For the constant target $\C$ over $k$ use $\mathscr G$. We write $I,G$ for their \'etale sheaves of components on ordinary schemes. The sheaf $G$ is a group scheme locally of finite type over $k$ by \cite[Corollary 3.24, case (2)]{TV}. For the open immersion of equivalences in the stack of kernels see also \cite[Proposition 8.2]{HP}. These stacks satisfy descent since kernels do and equivalence can be checked locally. Composition on the source makes $I$ a right $G_S$-torsor under our local triviality hypothesis.
+
+\begin{lemma}\label{lc:gerbe}
+Let $W$ be regular integral affine of finite type over $k$, with a map to $S$. A section of $I$ on $W$ lifts to an equivalence if it lifts over $k(W)$. Every element of $G(k(t))$ lifts to an autoequivalence over $k(t)$.
+\end{lemma}
+\begin{proof}
+The stack of lifts of a fixed section is locally nonempty and connected. Its homotopy sheaves at any local lift are
+\[
+   \pi_1=(R\otimes_k\OO)^\times,\qquad
+   \pi_j=\HH^{1-j}(\C/k)\otimes_k\OO\quad(j\ge2),
+                  \qquad R=\HH^0(\C/k).
+\]
+Indeed precomposition identifies self-equivalences of the kernel with units in the endomorphisms of the identity of the source. This identification is natural on homotopy sheaves under a change of the local lift. The two compositions of transformations of the identity give the interchange law, so the units act by trivial conjugation on these groups. The displayed sheaves therefore have the indicated constant coefficients. The list is finite by smoothness and properness. One can check the computation on affine charts, where the cohomology groups of the identity endomorphisms commute with scalar extension.
+
+The commutative finite-dimensional algebra $R$ is a product of local algebras with residue field $k$. Its units are a product of copies of $\Gm$ and a group filtered by vector groups, using powers of the nilradical. On an affine scheme vector groups have no positive \'etale cohomology. The obstruction to a section of the first truncation is the gerbe class in $H^2_{\et}(W,(R\otimes_k\OO)^\times)$. This class is determined by its generic value. Indeed for a regular integral scheme the map
+\[
+                H^2_{\et}(W,\Gm)\longrightarrow
+                     H^2_{\et}(k(W),\Gm)
+\]
+is injective. To recall the argument, for the generic inclusion $j$ the quotient of $j_*\Gm$ by $\Gm$ is the divisor sheaf, the direct sum of the pushforwards of $\ZZ$ from codimension-one points. Its $H^1$ vanishes by Leray and $H^1_{\et}(L,\ZZ)=0$ for fields $L$, using commutation with filtered sums on a noetherian scheme. Also $R^1j_*\Gm=0$ by Hilbert 90. This proves the injection.
+
+Over $k(t)$ the corresponding $H^2$ is zero by Tsen's theorem \cite{Tsen}. In both cases, once the first truncation has a section, all further obstructions are in positive cohomology of the displayed vector groups and vanish. This proves both assertions.
+\end{proof}
+
+\begin{lemma}\label{lc:rational}
+Let $H$ be a smooth connected affine $k$-group and $H\to G$ a homomorphism. The image of the generic point of $H$ in $G(k(H))$ lifts to an autoequivalence.
+\end{lemma}
+\begin{proof}
+There are rational curves in $H$ whose ordered product gives a birational parametrization by a product of open subsets of the affine line. For a split unipotent group use a series with additive quotients, choosing a rational section over each quotient. Such sections exist because a split unipotent torsor over a field is trivial. For the reductive quotient of $H$, use the big cell, with its two unipotent factors and split torus. Lift each one-parameter factor rationally to $H$, again by triviality for split unipotent torsors. Append the factors for the unipotent radical. The resulting parametrization is birational, since the quotient determines its own parameters and the remaining element of the radical is then determined. No splitting of the quotient homomorphism is needed.
+
+Each curve composed with $H\to G$ lifts over its rational function field by Lemma~\ref{lc:gerbe}. Extend scalars to the common function field and compose these equivalences. Constants lift over $k$ itself.
+\end{proof}
+\section{Trivialization and proof}
+
+\begin{proposition}\label{lc:trivialize}
+Under the hypotheses of Theorem~\ref{lc:main} there is a generically trivial torsor $P\to S$ under a smooth connected affine group and a Zariski locally trivial affine space bundle $W\to P$ such that $\E_W\simeq\C_W$.
+\end{proposition}
+\begin{proof}
+Fix a generic equivalence $e$. We first reduce the structure group of $I$. On the \'etale site of $S$ all charts are smooth over $k$, so sections of $G$ on these charts factor through $G_{\red}$. This is a smooth group since $k$ is perfect. The component torsor has a generic section induced by $e$. It extends uniquely, as is seen on trivializing \'etale charts where a section on each integral component is a constant. This gives a reduction to the connected algebraic group $G_{\red}^0$.
+
+By the Barsotti--Chevalley theorem \cite{AG} we have an exact sequence
+\[
+             1\longrightarrow H\longrightarrow G_{\red}^0
+                  \longrightarrow A\longrightarrow 1
+\]
+with $H$ smooth connected affine and $A$ an abelian variety. The induced $A$-torsor again has a generic section. On trivializing smooth \'etale charts it extends uniquely by the extension theorem for rational maps to abelian varieties \cite[Theorem 3.2]{AV}. The extensions agree on overlaps. Taking the inverse image gives an $H$-torsor $P$ with the specified generic point over $\eta$. It is represented by a scheme affine over $S$, by descent. Its map to $I$ is the one given by the reductions. Equivalently, these constructions on the small site use transition maps on \'etale charts. The same maps give the morphism $P\to I$ on the big site by descent.
+
+Embed $S$ in $\bbP^N$. Pulling back the complement of incidence in $\bbP^N\times(\bbP^N)^\vee$ gives an affine scheme $S'$ and a Zariski locally trivial affine space bundle $S'\to S$. Put $W=P\times_S S'$. This is affine, smooth and integral. The resulting section of $I$ over $W$ has a lift over its generic point. In fact over $\eta$ the chosen $e$ identifies $P_\eta$ with $H_\eta$ and the class of the section there is the class of $e$ composed with the universal element of $H$. Apply Lemma~\ref{lc:rational} and extend scalars to $k(W)$. Now Lemma~\ref{lc:gerbe} gives the required equivalence on $W$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lc:main}]
+Apply Proposition~\ref{lc:flag} to both families, then Lemma~\ref{lc:affine} and Proposition~\ref{lc:trivialize}. We obtain
+\[
+       \mot(\E)\sim\mot(\E_P)\simeq\mot(\E_W)
+            \simeq\mot(\C_W)\simeq\mot(\C_P)\sim\mot(\C_S).
+\]
+This proves the assertion on lower bounds and equates geometricity of the two total categories. Finally $\C$ is a retract of $\C_S$ by pullback to a $k$-point and pullback from $k$. Apply \cite[Theorem 2.1]{Int} to this retraction. The reverse implication follows by taking a product with $S$.
+\end{proof}
+
+\begin{remark}
+The comparison by finite sums, extensions, retracts and nonnegative suspensions applies also if $S$ is smooth integral quasi-projective. For the affine bundle in that case use the Jouanolou construction for quasi-projective schemes. Projectivity in Theorem~\ref{lc:main} ensures smooth proper total categories and allows the comparison with admissibility.
+\end{remark}
+\begin{thebibliography}{Tsen}
+\bibitem[AG]{AG} J. S. Milne, \href{https://www.jmilne.org/math/Books/iag.html}{\emph{Algebraic groups}}, Cambridge University Press, 2017.
+\bibitem[AV]{AV} J. S. Milne, \href{https://jmilne.org/math/CourseNotes/AV.pdf}{\emph{Abelian varieties}}, course notes.
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[MS]{MS} \emph{Multiplicative specialization for smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[NS]{NS} \emph{Geometricity and Nisnevich covers}, companion manuscript, preliminary version.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[Pu]{Pu} \emph{Purity for smooth proper coefficients}, companion manuscript, preliminary version.
+\bibitem[Tsen]{Tsen} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/03RF}{\emph{The Stacks Project}, Tag 03RF}.
+\bibitem[TV]{TV} B. To\"en and M. Vaqui\'e, \href{https://arxiv.org/abs/math/0503269}{\emph{Moduli of objects}}, Corollary 3.24, \arxiv{math/0503269}.
+\end{thebibliography}
+\end{document}

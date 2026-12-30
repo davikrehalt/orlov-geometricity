@@ -1,0 +1,358 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Formal families in dimension one}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\trS}{\operatorname{tr}^{S}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\AR}{\operatorname{AR}}
+\newcommand{\X}{\mathcal X}
+\title[Formal families in dimension one]{Formal families in Calabi--Yau dimension one}
+\hypersetup{pdftitle={Formal families in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. The assertions on generic variation use the preceding manuscript \cite{FI}.}
+\begin{document}
+\begin{abstract}
+For a smooth proper category with Serre functor the shift by one in characteristic zero, the indecomposables form homogeneous tubes. At the mouth of any tube we construct a formal family whose truncations, regarded as objects of the original category, are exactly the successive indecomposables of the tube. On the square of the disk the mapping complex of the two families is free up to a single copy of the diagonal in degree one. We study the generic fiber and the passage to algebraic curves. Negative self-extensions are allowed.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a nonzero smooth proper $k$-linear stable $\infty$-category with a fixed identification of the Serre functor with $[1]$. It is small and idempotent-complete. We assume $k$ algebraically closed of characteristic zero. The mapping complex is $\Map$, with cohomology $\Ext^j$, and $\Hom=\Ext^0$. A family over an algebra $A$ is an object of $\C_A=\C\otimes_k\Perf(A)$. For an indecomposable $x$ let $\theta_x\in\Ext^1(x,x)$ be Serre dual to the residue map on the local algebra $\End^0(x)$. Its Serre trace is one.
+
+Our question is whether $\C$ always contains a spherical object. A single nonzero object without negative self-extensions would suffice by \cite[Theorem D]{FI}. We show that even in the presence of negative self-extensions there are distinguished one-parameter deformations. We determine the mapping complexes of these deformations, leaving open whether their free summands must vanish.
+
+\begin{mainthm}\label{tu:main}
+The components of the Auslander--Reiten quiver have vertices $x_1,x_2,\ldots$ with a single arrow in each direction between successive vertices and no other arrows. Distinct shifts of a component are disjoint. Put $x=x_1$, the mouth, $D=k[[t]]$ and
+\[
+           c_j=\dim_k\Ext^j(x,x)-\delta_{j0}-\delta_{j1}.
+\]
+Then there exists $X\in\C_D$ with the following properties.
+\begin{enumerate}
+\item On restriction of scalars to $k$ the reduction $X/t^r$ is $x_r$. The first-order deformation class of $x$ is $\theta_x$, after rescaling the coordinate.
+\item Over $R=k[[s,t]]$ the two pullbacks satisfy
+\[
+        \Map_{\C_R}(X_s,X_t)\simeq
+             R/(s-t)[-1]\oplus\bigoplus_j R^{c_j}[-j].
+\]
+\item For a fixed indecomposable $a$, the complex $\Map_{\C_D}(a_D,X)$ has torsion-free cohomology unless $a$ is a shift of some $x_r$. For $a=x_r$ the only torsion is a copy of $D/t^r$ in degree one, and the ranks in degree $j$ are $rc_j$.
+\end{enumerate}
+\end{mainthm}
+
+The components are the homogeneous tubes, with the translation equal to the identity. Only the quiver is specified by that term. In particular the theorem makes no assertion that all maps in a component are generated by its arrows. We recall the quiver argument, related to subadditive functions \cite{HPR} and the Hom dimension calculation of \cite{Webb}, in order to keep track of the term $c_j$.
+
+\begin{mainthm}\label{tu:move}
+The geometric generic fiber of $X$ is again a mouth. There is a smooth algebraic curve through $x$ in the following sense. There are a smooth pointed integral curve $(U,u)$ and a family $Y\in\C_U$ with $Y_u\simeq x$, with nowhere zero Kodaira--Spencer map, and with all geometric fibers mouths of the same graded dimensions of self-extensions as $x$. The system of reductions along that curve can be taken to satisfy $Y|_{r u}\simeq x_r$ after forgetting the parameter.
+\end{mainthm}
+\section{The components}\label{tu:rays}
+
+Objects have finite decompositions into indecomposables by properness and idempotent completeness. For indecomposables the radical in degree zero consists of all nonisomorphisms. Write $\Irr=\rad/\rad^2$, using sums of composites of two radical maps through arbitrary indecomposables. Put an arrow of multiplicity $\dim\Irr(a,b)$ from $a$ to $b$.
+
+For an indecomposable $z$, use the triangle
+\begin{equation}\label{tu:ar}
+                       z\xrightarrow{l} B_z\xrightarrow{p}z
+                            \xrightarrow{\theta_z}z[1].
+\end{equation}
+The map $p$ is right almost split. Indeed $\theta_z f=0$ for any nonisomorphism $f\colon a\to z$ from an indecomposable, since the Serre pairing evaluates the residue on composites $fg$, all nonunits. This gives the factorization through $p$, and $p$ is not a retraction. Dually $l$ is left almost split. Both are minimal. For example, if $p$ is zero on a nonzero summand, that summand splits off $\fib(p)=z$, forcing $l$ to be a split injection. This is impossible. An endomorphism $u$ with $pu=p$ must be invertible by the decomposition into an invertible and a nilpotent part. The same argument applies to $l$.
+
+It follows that the multiplicity $m(z,y)$ of $y$ in $B_z$ is both $\dim\Irr(y,z)$ and $\dim\Irr(z,y)$. For instance, every radical map $y\to z$ lifts to $B_z$, and every element of $\rad^2(y,z)$ has a radical lift by factoring the last map. The kernel of composition with $p$ consists of maps through $l$, hence lies in the radical. This proves the first equality and the other is dual. Thus the graph is symmetric and locally finite.
+
+For each indecomposable $a$, the nonnegative function $h_a(z)=\dim\Hom(a,z)$ satisfies
+\begin{equation}\label{tu:diff}
+                2h_a(z)-\sum_y m(z,y)h_a(y)
+                     ={\bf1}_{a\simeq z}+{\bf1}_{a\simeq z[-1]} .
+\end{equation}
+Indeed these are the ranks of the two adjacent connecting maps on applying $\Map(a,-)$ to \eqref{tu:ar}. In particular $h_a$ is positive throughout the component of $a$. No nonzero shift can preserve this component, since all multiples of the shift would then carry $a$ into it, contrary to properness.
+
+\begin{lemma}\label{tu:infty}
+Every component is infinite.
+\end{lemma}
+\begin{proof}
+Suppose $\Gamma$ finite. If $a$ belongs neither to $\Gamma$ nor to $\Gamma[-1]$, multiply \eqref{tu:diff} for $z\in\Gamma$ by $h_b(z)$ for $b\in\Gamma$ and sum. Symmetry and \eqref{tu:diff} for $b$ give $h_a(b)=0$. Hence the union of shifts of $\Gamma$ is orthogonal in all degrees to its complement. Within $\Gamma$ the only possible nonzero degrees of maps are zero and one.
+
+Fix $b\in\Gamma$. The stack of objects without negative self-extensions is smooth at $b$ since $\Ext^2(b,b)=0$, with space of first-order classes $\Ext^1(b,b)$, by \cite[Theorems 7.1, 7.4 and 7.5]{HP}. Take a smooth atlas near $b$. Its Kodaira--Spencer map surjects onto this space. In particular its Serre trace is a nonzero one-form at the chosen point, so remains nonzero on an open. Regularity of the form follows by contracting the Hochschild character along the base and taking the Serre pairing, as in \cite[Section 2]{FI}.
+
+Shrink the atlas so all fibers are orthogonal to the summands of a generator $G$ outside the shifts of $\Gamma$. This uses openness of vanishing for finitely many perfect complexes. All indecomposable summands of each closed fiber now belong to shifts of $\Gamma$, since $G$ detects nonzero objects. The degree range and total dimension of maps from $G$ are bounded locally, so there are only finitely many possibilities for these fibers. On an integral open the family is thus generically isomorphic to one fixed object by constructibility. After shrinking it is locally constant, since maps lift from fibers where the Hom cohomology to a fixed object commutes with base change, and isomorphism is open for a lifted map. This contradicts the nonvanishing of the trace form.
+\end{proof}
+
+\begin{proposition}\label{tu:ray}
+Each component is a ray with simple edges. Number its vertices consecutively starting at the endpoint $x_1$. Then
+\begin{equation}\label{tu:dim}
+        \dim\Ext^j(x_r,x_n)=rn c_j+\min(r,n)(\delta_{j0}+\delta_{j1}).
+\end{equation}
+For $a$ outside the shifts of this component, $\dim\Ext^j(a,x_n)=n\dim\Ext^j(a,x_1)$.
+\end{proposition}
+\begin{proof}
+Start at any vertex $v$ and choose an infinite simple path from $v$ by local finiteness. By \eqref{tu:diff}, $h_v$ along the path is concave, hence nondecreasing by positivity. The first neighbor contributes at least $h_v(v)$ to the sum at $v$. Every other neighbor contributes at least $h_v(v)/2$ by its own equation, and a loop or a second copy of the first edge contributes at least $h_v(v)$. Since the inequality at $v$ is strict, the degree is at most two, there are no loops, and any second edge is simple. There cannot be two infinite arms, by applying the same bound to both. This proves the description.
+
+Equation \eqref{tu:diff} with boundary value zero at index zero gives a linear function of $n$ except for the term $\min(r,n)$ when $a=x_r$ or $x_r[-1]$. Apply this first in $n$, and in $r$ by Serre duality, to obtain \eqref{tu:dim} and the last assertion.
+\end{proof}
+\section{Compatible squares}\label{tu:mesh}
+
+Fix a component and set $x_0=0$. We choose degree-zero maps
+\[
+                  i_n\colon x_n\to x_{n+1},\qquad
+                  p_n\colon x_{n+1}\to x_n
+\]
+giving for each $n\ge1$ a cofiber sequence
+\begin{equation}\label{tu:seq}
+       x_n\xrightarrow{(p_{n-1},i_n)}
+             x_{n-1}\oplus x_{n+1}
+           \xrightarrow{(-i_{n-1},p_n)}x_n.
+\end{equation}
+Here and below a cofiber sequence includes a choice of nullhomotopy. In particular each resulting square
+\begin{equation}\label{tu:sq}
+\begin{matrix}
+  x_n&\xrightarrow{i_n}&x_{n+1}\\
+  {\scriptstyle p_{n-1}}\downarrow&&\downarrow{\scriptstyle p_n}\\
+  x_{n-1}&\xrightarrow{i_{n-1}}&x_n
+\end{matrix}
+\end{equation}
+is bicartesian. The connecting maps are nonzero multiples of $\theta_{x_n}$.
+
+\begin{lemma}\label{tu:choice}
+The choices in \eqref{tu:seq} can be made inductively. Moreover for $j\ge n$ every radical map $x_j\to x_n$ factors through $p_n$.
+\end{lemma}
+\begin{proof}
+At $n=1$ use \eqref{tu:ar}. The factorization follows by right almost splitness. Suppose the assertion holds through $n-1$. The left almost split map at $x_n$ can be given first component $p_{n-1}$ by an automorphism of its target. Indeed $p_{n-1}$ factors through this map and its coefficient on $x_{n-1}$ is invertible, since the class of $p_{n-1}$ in $\Irr$ is nonzero.
+
+Write the resulting triangle temporarily with right map $(-i',p_n)$. Scale this map so that $i'-i_{n-1}$ lies in $\rad^2$. The relation
+\[
+                         i'p_{n-1}=p_n i_n
+\]
+already implies the required factorization for $j\ge n$. For a radical map $x_j\to x_n$ use right almost splitness, and lift the contribution through $x_{n-1}$ along $p_{n-1}$ by induction. The displayed relation puts that contribution in the image of $p_n$.
+
+The difference $i'-i_{n-1}$ has a radical lift along $(-i',p_n)$, by the argument preceding \eqref{tu:diff}. Thus its contribution through $x_{n-1}$ uses a radical endomorphism of $x_{n-1}$. This too lifts along $p_{n-1}$ by induction, so the difference equals $p_n w$ for some $w\colon x_{n-1}\to x_{n+1}$. Changing the middle term by the shear with lower left entry $w$ or $-w$ replaces $i'$ by $i_{n-1}$ while preserving $p_{n-1}$ and $p_n$, and changes only the still free second component of the left map. This proves the lemma.
+\end{proof}
+
+The factorization just proved concerns all radical maps, including maps lying in arbitrarily high powers of the radical. This allows us to use the actual cofiber sequences in the construction of the family.
+\section{The formal disk}\label{tu:series}
+
+Let $P$ be the tower $(x_n,p_{n-1})_{n\ge0}$ and let $P'$ be the tower shifted by one index, so $P'_n=x_{n+1}$. The squares \eqref{tu:sq} give a map $i\colon P\to P'$. Indeed the indexing category is free on consecutive arrows. A choice of the indicated homotopies on these arrows suffices for a map of diagrams, by composition. The transition map $p\colon P'\to P$ is an equivalence on limits. In $\Ind\C$ put
+\[
+                        M=\lim P,\qquad t=\lim(p i).
+\]
+This endomorphism makes $M$ a $k[t]$-module since $k[t]$ is the free associative algebra on one degree-zero generator.
+
+\begin{proposition}\label{tu:formal}
+The module $M$ is derived $t$-complete and extends to an object $X$ of $\C_D$. Its reductions have underlying objects $x_r$, and the first-order class is a nonzero multiple of $\theta_x$.
+\end{proposition}
+\begin{proof}
+On $x_n$ the endomorphism $p_n i_n=i_{n-1}p_{n-1}$ has $n$th power zero by induction. Thus the inverse limit of repeated multiplication by $t$ on $M$ vanishes, by commuting limits. The triangle for this inverse limit gives
+\[
+                               M\simeq\lim_r M/t^r.
+\]
+Each quotient here has its natural $k[t]/t^r$-action by extension of scalars, so the limit defines a $D$-module with the given underlying $k[t]$-module.
+
+The composite of $r$ horizontal maps from $P$ to its shift by $r$ induces $t^r$ on the limits, using the transition maps to identify the limits. This follows either by naturality of the transition maps or by restriction to the cofinal tails. Every square for this composite is bicartesian by pasting \eqref{tu:sq}. Hence the tower of its cofibers has all transition maps equivalences. At index zero the cofiber is $x_r$. Exactness of limits gives $M/t^r\simeq x_r$, with quotient map identified with projection to $x_r$. In particular $M/t^2\to M/t$ is $p_1$ under these identifications. Its fiber map is $i_1$ up to an automorphism of $x_1$. The connecting map is therefore a nonzero multiple of $\theta_x$. A scalar change of parameter normalizes it.
+
+For compactness let $V=\Map(G,M)$ for a generator $G$. It is complete with $V/t$ perfect over $k$. The cohomology of all $V/t^r$ is finite-dimensional over $k$ in one fixed bounded range, by the filtration with factors $V/t$. Thus
+\[
+                          H^j(V)=\lim_r H^j(V/t^r)
+\]
+by Mittag--Leffler. Each $H^j(V)$ is separated and complete for the $t$-adic topology, since the kernel of its map to the $r$th term is $t^rH^j(V)$. Its reduction modulo $t$ is finite-dimensional, so lifting generators and summing converging series gives finite generation over $D$. This makes $V$ perfect over the regular ring $D$. A finite construction of the diagonal from $G^\op\boxtimes G$, applied to $M$ with its $D$-action, now shows $M\in\C_D$. Denote this object by $X$.
+\end{proof}
+
+\begin{proposition}\label{tu:fixed}
+The torsion assertion of Theorem~\ref{tu:main} holds. The generic total dimension of maps from a fixed generator $G$ to $X$ is positive.
+\end{proposition}
+\begin{proof}
+Write $V=\Map_{\C_D}(a_D,X)$, and let $\rho_j$ be the rank of $H^j(V)$. For $b\ge1$ let $u_{jb}$ be the multiplicity of $D/t^b$ in its torsion. The exact sequence of reduction gives
+\[
+   \dim\Ext^j(a,x_n)=n\rho_j+\sum_{b\ge1}(u_{jb}+u_{j+1,b})\min(n,b).
+\]
+The left side was calculated in Proposition~\ref{tu:ray}. Taking slopes for large $n$ and then second differences proves the assertion, since the sequences are bounded in degree. The last claim follows from generation after extension of scalars and the nonvanishing of $X$ at the generic point, also immediate from the calculation on the square below.
+\end{proof}
+\section{The square of the disk}\label{tu:double}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{tu:main}]
+Put $E=\Map_{\C_R}(X_s,X_t)$. Reduction to $R/(s^r,t^n)$ and restriction to $k$ gives the complex $\Map(x_r,x_n)$. To see this, in the source variable use that $k[s]/s^r$ is Frobenius, with functional the coefficient of $s^{r-1}$. The dual of a perfect module over this ring, restricted to $k$, is therefore its $k$-dual. The assertion follows first for exterior products and then by exactness and retracts. In particular the dimensions after reduction are \eqref{tu:dim}.
+
+Represent $E$ by a bounded minimal free complex over the local ring $R$, obtained by cancelling invertible entries. Its term of degree $j$ has rank $c_j+\delta_{j0}+\delta_{j1}$. Reducing modulo $(s^n,t^n)$, the only possible losses in the dimensions of cohomology from those of the terms are $n^2-n$ in degrees zero and one. It follows that all differentials other than $d^0$ vanish modulo these ideals for every $n$, hence vanish. Write $A=d^0$.
+
+Take the first basis vector of the degree-zero term to lift the identity. The linear part of the corresponding column of $A$ is $(t-s)\theta_x$, up to simultaneous sign. This is the obstruction to lifting the identity between the two first-order deformations, i.e.\ the difference of their extension classes. Choose a first row detecting it. The resulting entry $f$ thus has nonzero linear term proportional to $t-s$. By the formal implicit function theorem
+\[
+                         f=u(s-h(t)),\qquad h(t)=t+O(t^2)
+\]
+with $u$ a unit. Multiplication by $f$ on $R/(s^n,t^n)$ has rank $n^2-n$, since its cokernel has dimension $n$. This accounts for the full rank of $A$ there.
+
+Projecting the image to its first coordinate now shows that all entries in the first row are divisible by $f$ modulo $(s^n,t^n)$. The same holds for the first column by using the transpose, whose rank over $k$ is the same by the Frobenius pairing. Passing to all $n$ gives divisibility in $R$ by closedness of $(f)$. Clear the first row and column by elementary operations. The remaining block vanishes modulo every $(s^n,t^n)$ by the rank equality. Finally $f$ vanishes on $s=t$, since the identity lifts there and has unit first coordinate. Here the change of columns subtracts multiples of the first from the others, so it preserves this property of the identity at the origin. Consequently $f$ is associated to $s-t$. This proves the decomposition.
+\end{proof}
+
+There are two consequences for the geometry of the disk. All relative self-extension dimensions are constant by restriction to the diagonal, and the underlying cohomology there is free. Also the action of the infinitesimal variation on degree-zero endomorphisms has rank exactly one at the generic point. More precisely, with $K=k((t))$, $L=\bar K$, $\partial=d/dt$ extended uniquely to $L$, and $y=X_L$, one has
+\begin{equation}\label{tu:rankone}
+       \rk_L\big(\End^0(y)\longrightarrow\Ext^1(y,y),
+                       \ f\longmapsto\KS_y(\partial)f\big)=1.
+\end{equation}
+Indeed restrict the square by $s\mapsto t$, $t\mapsto t+\eps$ to $K[\eps]/\eps^2$ using formal differentiation. The connecting map is the indicated multiplication, and the diagonal summand gives exactly rank one. This computation also shows $\KS_y(\partial)\ne0$.
+\section{The geometric generic fiber}\label{tu:alg}
+
+We use \cite[Theorems A and B]{FI} in the following form. If $L=\overline{k((t))}$ and $b\in\C_L$ is indecomposable with $\KS_b(\partial)=0$, then $b$ is the base change of an object over $k$. Indeed take a finite type parametrization over $k$ as in \cite[Proposition 4.2]{FI}, shifting to put a map from a fixed generator in degree zero. The proof of \cite[Theorem B]{FI} covers the geometric points by individual objects and families on smooth integral curves with injective Kodaira--Spencer maps. If the parameter of $b$ in such a curve is nonconstant, $\partial$ does not vanish on its function field. The constants of $k((t))$ are $k$, and adjoining algebraic elements gives no new constants since $k$ is algebraically closed. For the latter assertion differentiate the minimal polynomial of a constant and use minimality. Thus the Kodaira--Spencer class of $b$ could not vanish. In this argument $\KS_b(\partial)$ is defined by comparing pullbacks along the two maps from $L$ to its dual numbers, and is invariant under isomorphism.
+
+\begin{lemma}\label{tu:noconst}
+No nonzero direct summand of $y=X_L$ is constant over $k$.
+\end{lemma}
+\begin{proof}
+For an indecomposable $a\in\C$, take any two maps $a_D\to X\to a_D$. Compose and pass to the residue of $\End^0(a)$, to get a series in $D$. Its coefficient of $t^i$ is zero for every $i$. In fact, reduce modulo $t^n$ with $n>i$ and $x_n\not\simeq a$. The coefficient is the residue of a map factoring in $\C$ as
+\[
+                  a\longrightarrow a\otimes_k D/t^n
+                    \longrightarrow x_n\longrightarrow
+                    a\otimes_k D/t^n\longrightarrow a,
+\]
+where the end maps take the constant term inclusion and the $i$th coefficient projection. Such a map is a nonunit since $x_n$ is indecomposable. The asserted zero pairing persists after flat extension to $L$, which commutes with the spaces of maps. It precludes a splitting of $a_L$ off $y$.
+\end{proof}
+
+\begin{proposition}\label{tu:generic}
+The object $y$ is an indecomposable at the mouth of its component.
+\end{proposition}
+\begin{proof}
+Every indecomposable summand of $y$ has nonzero $\KS(\partial)$ by Lemma~\ref{tu:noconst} and the preceding observation. On a direct sum the deformation class is the block sum. Multiplying by each summand projector gives independent nonzero classes. By \eqref{tu:rankone} there can be only one summand.
+
+Work now over an algebraic closure of $\operatorname{Frac}(R)$. The two geometric generic objects $y_s,y_t$ do not belong to shifts of the same component. Indeed the whole component of $y_s$ is obtained from it by the almost split triangles and taking summands, hence is defined over $\overline{k((s))}$. This construction persists under algebraically closed extensions, since local degree-zero algebras with scalar residue remain local, and the residue functional and Serre pairing extend. All these objects have zero class along $\partial/\partial t$, whereas $y_t$ has nonzero class. This derivation on the fraction field is induced by termwise differentiation on $R$ and extends uniquely to its algebraic closure.
+
+Let $r$ be the index of $y_s$ from the mouth. By \eqref{tu:dim}, $r$ divides $\dim\End^0(y_s)=c_0+1$. By linearity of dimensions for objects in different components up to shift, $r$ also divides $\dim\Hom(y_s,y_t)=c_0$, where the last equality is Theorem~\ref{tu:main}(ii). Therefore $r=1$.
+\end{proof}
+\section{Algebraic curves and their jets}\label{tu:jets}
+
+We give a uniform version of Theorem~\ref{tu:move}. For a family $Y$ on a smooth curve $U$, write $Y^{(n)}$ for the family obtained by pulling back $Y$ from the first factor to the $n$th infinitesimal neighborhood of the diagonal and pushing forward along the second factor. The neighborhood here has ideal $\mathcal I_\Delta^n$. Thus $Y^{(n)}_v$ is the reduction at $nv$ with parameters forgotten. These pushforwards exist because the projections from the neighborhood are finite flat. Put $Y^{(0)}=0$.
+
+\begin{theorem}\label{tu:uniform}
+In Theorem~\ref{tu:move} one can arrange, simultaneously for all $v\in U$ and $n\ge1$, that $Y^{(n)}_v$ is the $n$th vertex of the component with mouth $Y_v$, on geometric fibers. Moreover for every fixed indecomposable $a$ and every $j$, the dimension of $\Ext^j(a,Y_v)$ equals its generic value except when $a$ lies in a shift of the component of $Y_v$. More precisely if $a$ is its $r$th vertex without shift, there is a jump of one in degrees zero and one, with a single torsion module of length $r$ in degree one of the relative mapping complex there.
+\end{theorem}
+\begin{proof}
+First descend the formal family $X$ to a finite type integral $k$-subalgebra of $D$. This is possible since a perfect object is obtained using finite colimits and a retract from a generator, and objects and maps in this construction commute with filtered unions of coefficient rings. The resulting arc is dominant. By resolution of singularities in characteristic zero and the valuative criterion, lift the arc to a smooth integral variety $V$ with a family $B$ pulling back to $X$. Denote its center by $b$. The generic fiber is geometrically indecomposable by Proposition~\ref{tu:generic}. All self-extension dimensions at $b$ are the generic ones by the calculation on the square of the disk. Shrink around $b$ to make their cohomology locally free and compatible with base change. This follows from constant ranks of differentials over a reduced base.
+
+The Kodaira--Spencer map has generic rank at most one by \cite[Theorem A]{FI}, and its trace is nonzero at $b$ by the first-order class of $X$. It therefore has constant rank one near $b$, with nowhere zero trace. Apply the flow construction of \cite[Lemmas 3.1 and 3.2]{FI} through this very point. Namely, take a smooth integral curve $U$ transverse to the kernel through $u=b$, choose local vector fields spanning the kernel, and apply their successive formal flows to the completion of $U$ at $u$. Their differential gives an isomorphism of the resulting formal neighborhood with the completion of $V$ at $b$. In these coordinates the family is isomorphic to the pullback of $Y=B|_U$. This last assertion follows by averaging infinitesimal translations and lifting compatible maps over the complete ring as in the cited lemmas. The original arc projects to a parameter on $U$ with nonzero derivative since its Kodaira--Spencer class is nonzero. Thus after a formal change of coordinate the completion of $Y$ at $u$ is $X$.
+
+In particular the geometric generic member of $Y$ is a mouth. We can shrink $U$ around $u$ so every geometric member is a mouth. Indeed indecomposability is constructible by the idempotent equations. Among indecomposables the mouths are distinguished by indecomposability of the middle term of \eqref{tu:ar}. This too is constructible, since after stratification the residue functional on degree-zero endomorphisms is normalized trace of left multiplication and the dual class lifts on affine pieces to a family of maps. Both desired conditions hold at the generic point and at $u$.
+
+On an open neighborhood of the diagonal in $U\times U$ the mapping complex of the two pullbacks has locally the description in Theorem~\ref{tu:main}(ii) with $R/(s-t)$ replaced by the structure sheaf of the diagonal. To check this near $(u,u)$, take a minimal free complex in the local ring. The vanishing of all other differentials follows by faithful flatness of completion. The entries of the remaining differential generate the ideal of the diagonal and all its two-rowed minors vanish, again by completion. A generator among the entries gives the asserted decomposition by clearing its row and column. These conditions spread to an open, and we restrict $U$ around $u$ accordingly.
+
+It follows that for every $n$ the dimensions of all self-extensions of $Y^{(n)}_v$ are independent of $v$. Indeed reduce this local decomposition modulo the $n$th powers of the two parameters at $(v,v)$ and use the Frobenius calculation of Section~\ref{tu:double}. The result in degree $j$ is $n^2 c_j+n(\delta_{j0}+\delta_{j1})$. Thus whenever all fibers of $Y^{(n)}$ are indecomposable, the formula for its Kodaira--Spencer map in \cite[Theorem A]{FI} holds everywhere. It holds generically and both sides are regular sections by constant dimensions and the normalized trace formula. The Serre trace of this family is $n$ times that of $Y$, by the filtration of the thickened diagonal with graded pieces the powers of the conormal line. Equivalently use additivity of the character locally where the line is trivial, and contract along the base.
+
+To conclude, at a point $v$ with local parameter $z$ the exact sequence of finite length modules
+\[
+   0\longrightarrow Q_n\xrightarrow{(p,i)}Q_{n-1}\oplus Q_{n+1}
+            \xrightarrow{(-i,p)}Q_n\longrightarrow0,
+   \qquad Q_n=k[z]/z^n
+\]
+uses quotient $p$ and multiplication by $z$ for $i$. Its extension class is, up to sign, $z^{n-1}$ under $\Ext^1(Q_n,Q_n)=Q_n$, as seen by lifting $1$ to $Q_{n+1}$ and multiplying by $z^n$. The first-order translate of $Q_n$ has class $n z^{n-1}$ since $(z-\eps)^n=z^n-n\eps z^{n-1}$. Tensoring finite length modules with $Y$ and forgetting the parameter is exact, and carries the translate to the first-order translate of $Y^{(n)}$. Hence in the induced triangle the connecting class is, up to sign, $1/n$ times the Kodaira--Spencer class of $Y^{(n)}$ in this coordinate.
+
+Starting at $n=1$, we therefore have the almost split triangle whenever the $n$th term is known to be the $n$th vertex at every point. The middle term contains the preceding vertex, or zero at $n=1$. Uniqueness of decomposition forces the other summand to be precisely the next vertex. This induction uses a single open $U$ for all $n$.
+
+Finally fix $a$ and complete at $v$. The computations for $Y^{(n)}_v$ now allow the proof of Proposition~\ref{tu:fixed} to be applied to the completion of $Y$ at $v$. The generic ranks of the relative mapping complex are independent of $v$, giving the assertion about jumps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tu:move}]
+Combine Proposition~\ref{tu:generic} and Theorem~\ref{tu:uniform}.
+\end{proof}
+
+\begin{corollary}\label{tu:size}
+Fix a generator $G$. For any component with mouth $x$ the numbers
+\[
+                       m_G(x_n)=\sum_j\dim\Ext^j(G,x_n)
+\]
+are strictly increasing with $n$. Every object of minimum positive size is a mouth, and lies in a curve of objects of the same minimum size.
+\end{corollary}
+\begin{proof}
+The formula for maps to $x_n$ is a linear function of $n$ plus nonnegative multiples of $\min(n,r)$, with strictly positive linear coefficient by Proposition~\ref{tu:fixed}. Any object of minimum positive size is indecomposable. Apply Theorem~\ref{tu:uniform} and semicontinuity at that object.
+\end{proof}
+\begin{thebibliography}{HPR}
+\bibitem[HPR]{HPR} D. Happel, U. Preiser and C. M. Ringel, \href{https://noah.nrw/ubbihs/content/titleinfo/5112202}{\emph{Vinberg's characterization of Dynkin diagrams using subadditive functions with application to DTr-periodic modules}}, in \emph{Representation Theory II}, Lecture Notes in Math. \textbf{832}, Springer, 1980.
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[W]{Webb} P. Webb, \bibpaper{1301.4701}{Consequences of the existence of Auslander--Reiten triangles with applications to perfect complexes for self-injective algebras}
+\bibitem[FI]{FI} \emph{Families of indecomposable objects in Calabi--Yau dimension one}, preliminary manuscript 53.
+\end{thebibliography}
+\end{document}

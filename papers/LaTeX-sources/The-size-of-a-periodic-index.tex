@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{The size of a periodic index}
+\newcommand{\Dtr}{\operatorname{Dtr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Ser}{\operatorname{tr}^{S}}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\indx}{\operatorname{ind}}
+\newcommand{\size}{\mu}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\title[The size of a periodic index]{The size of a periodic index\\ in Calabi--Yau dimension one}
+\hypersetup{pdftitle={The size of a periodic index in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. The argument uses the integral calculation in \cite{RB} and the periodic results of \cite{FA,IG,RS,FO}.}
+\begin{document}
+\begin{abstract}
+We study the hypothetical case of a smooth proper category of Calabi--Yau dimension one with nonzero first negative group. The total dimension of maps from a generator in one period is bounded below by a positive constant times the period times the absolute value of the index. The best constant can be computed by minimizing over objects of nonzero index as the period varies. The proof uses a triangle with one endpoint admitting an integer grading. A hypothetical violation of nearly least size would have trivial rescaling stabilizer even after a bounded modification. The variation of the ordinary endpoint rules this out.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic zero. Fix a nonzero indecomposable smooth proper $k$-linear stable $\infty$-category $\C$ with Serre functor identified with $[1]$. Categories are small and idempotent-complete. Suppose $\C$ has no spherical object. Whether such a category exists is open here. We use \cite[Theorem A]{RB}, giving a generator $\gamma$ of $K_{-1}(\C)\simeq\ZZ$ with nonzero trace paired with the opposite volume.
+
+For each positive even $m$ set
+\[
+    B_m=k[u,u^{-1}],\quad |u|=-m,\qquad \C_m=\C\otimes_k\Perf(B_m)
+\]
+in cohomological grading. Write $\per_m$ for extension and $G_m=\per_m G$ for a fixed generator $G$ of $\C$. For $P\in\C_m$ put
+\[
+   \size_m(P)=\sum_{i\bmod m}\dim\Ext^i(G_m,P),\qquad
+    \indx_m[P]=d(P)\gamma .
+\]
+The index is the boundary at $u=0$ followed by forgetting $u$, as in \cite[Section 5]{FA}. It is onto and each class is represented by an object, since a difference is represented by a sum with a shift. Define
+\[
+     M_m=\min_{d(P)\ne0}\size_m(P),\qquad
+                        \lambda=\inf_{m\in 2\ZZ_{>0}}\frac{M_m}{m}.
+\]
+
+\begin{mainthm}\label{gr:main}
+One has $\lambda>0$ and, simultaneously for every positive even period and every object,
+\begin{equation}\label{gr:bound}
+                            \size_m(P)\ge m\lambda\,|d(P)|.
+\end{equation}
+The bound is sharp in each period in the sense that for each fixed $m$,
+\[
+                    \lim_{n\to\infty}\frac{1}{n}
+                       \min_{d(P)=n}\size_m(P)=m\lambda .
+\]
+\end{mainthm}
+
+In particular if $\size_m(P)<2m\lambda$ and $d(P)\ne0$, then $|d(P)|=1$ and $P$ has just one nongradable indecomposable summand. Here \emph{gradable} means belonging to the image of $\per_m$. All other summands have index zero. The theorem also bounds the ranks of extensions between two objects of the same sign of index. If $f\colon P\to Q[1]$ is such an extension class, then
+\begin{equation}\label{gr:boundrank}
+        2\sum_{i\bmod m}\rk\Ext^i(G_m,f)
+           \le \size_m(P)-m\lambda|d(P)|+
+                        \size_m(Q)-m\lambda|d(Q)|.
+\end{equation}
+Indeed apply \eqref{gr:bound} to the fiber.
+
+The basic estimate $M_m\ge c m$ follows already from a gap in the degrees of maps from the generator \cite{IG}. The factor $|d(P)|$ is the issue. Restricting to powers of $u$ preserves the index and the size divided by the period. We use this to make a bounded modification of an object of nearly least size among violations.
+\section{Changing period and rescaling}\label{gr:size}
+
+For $N=mr$ write $e$ and $q$ for extension and restriction along
+\[
+                       B_N\longrightarrow B_m,\qquad u_N\mapsto u_m^r .
+\]
+The following formulas use the subscript indicating the target period for the size.
+\begin{equation}\label{gr:change}
+\begin{aligned}
+   \size_m(eT)&=\size_N(T), & d(eT)&=r d(T),\\
+   \size_N(qP)&=r\size_m(P), & d(qP)&=d(P).
+\end{aligned}
+\end{equation}
+The size formulas are adjunction and periodicity. For example, maps to $eT$ in one residue are direct sums over the $r$ residues above it. For the indices use the localization diagrams with polynomial and Laurent variables. Extension of polynomial coefficients is free of rank $r$ in even degrees, giving the first index formula after the boundary. Restriction simply forgets the same underlying action on the supported terms.
+
+We recall two consequences. First there is a constant $D$ depending only on $\C,G$ such that if $m>D\size_m(P)$, then $P$ is gradable. To give the details choose $h$ bounding the number of layers in which every periodic object is obtained, up to summands, from sums of shifts of $G_m$. The bound is independent of $m$ by evaluating a fixed construction of the diagonal from $G^\op\boxtimes G$ and splitting coefficient complexes over the graded field. Choose $c$ bounding the absolute degrees of self-maps of $G$. One may take $D=(2h+3)(c+2)$ by \cite[Lemma 3.1]{IG}. Indeed there is then an empty string of at least $D$ residues. In $h$ successive evaluations from sums of shifts of $G_m$ the occupied residues expand by at most $h(c+1)$ to either side. The composite of the $h$ maps to the successive cofibers vanishes by the layer bound. Cutting in the remaining gap lifts the successive extensions and the summand projector to the integer grading, since the maps in degrees zero and one between those extensions have no contribution from other translates of the period. As gradable objects have zero index, $\lambda\ge1/D$.
+
+Second let $P$ be a nongradable indecomposable. Write $P_t$ for its rescaling along $u\mapsto tu$. By \cite[Theorem A]{RS} we have $d(P)\ne0$ and the rescaling stabilizer is finite. If it has order $s$ then
+\begin{equation}\label{gr:divide}
+                         s\mid d(P),\qquad
+                         \size_m(P)\ge ms\lambda .
+\end{equation}
+Indeed $P=eT$ for an object in period $ms$ by \cite[Lemma 2.2]{IG}, so apply \eqref{gr:change} and the definition of $\lambda$. A parameter separating the classes in this orbit is $a=t^s$. The family in this parameter is $e(T_a)$, where the rescaling now uses the variable of period $ms$.
+
+We use the finiteness theorem \cite[Theorem B]{FO}. Any geometrically indecomposable nongradable object over an extension field belongs geometrically to one of the rescaling orbits of objects over $k$. Its orbit parameter $a$ belongs to the field of definition since it separates classes. These observations also apply after replacing the algebraically closed ground field by a larger one.
+\section{The coefficient of the logarithmic differential}\label{gr:angle}
+
+Set $c_\gamma=\langle\Dtr(\gamma),\eta^\op\rangle$, with the sign chosen so that the Serre trace form of the class $[a]\gamma$ on an ordinary curve is $c_\gamma\, da/a$, as in \cite[Section 2]{RB}. In particular $c_\gamma\ne0$. For families of periodic objects use the Serre identification extended over $B_m$. At a geometric point it pairs degree one perfectly with the reverse degree zero. We need the normalization in the following formula.
+
+\begin{lemma}\label{gr:log}
+The rescaling family $P_t$ has trace form
+\[
+                   \epsilon_m d(P)c_\gamma\,\frac{dt}{t}
+                    \qquad(\epsilon_m\in\{1,-1\}).
+\]
+Consequently the family in the orbit parameter $a$ of a nongradable indecomposable with stabilizer of order $s$ has trace form
+\begin{equation}\label{gr:logeq}
+                      \epsilon_m\,\frac{d(P)}s\,c_\gamma\,
+                                                 \frac{da}{a}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In \cite[Sections 2--3]{RS} this is the coefficient of $d\log u$ with $u$-exponent zero in the character, paired with the opposite volume, times $dt/t$. Indeed substitution of $tu$ for $u$ adds $d\log t$ to $d\log u$, and only exponent zero contributes to the scalar of the relative trace. The index boundary followed by forgetting $u$ on Hochschild homology is the corresponding projection up to a scalar. It suffices to compute that scalar for $\Perf(B_m)$ alone.
+
+Put $A=k[u]$. Use the loop in $K(B_m)$ comparing the equivalence
+\[
+                          B_m[m]\xrightarrow{u}B_m
+\]
+with the path of classes given by $m$ suspensions, using that $m$ is even. The latter path is already defined over $A$ by the cofiber sequences for suspension. The localization boundary of this loop is, up to sign, the class of the cofiber $k$ of $A[m]\xrightarrow{u}A$. In fact the additivity path for this cofiber sequence lifts the path of the equivalence after localization, with the remaining summand the supported cofiber. Comparing with the path over $A$ gives precisely this element of the fiber of $K(A)\to K(B_m)$. Forgetting $u$ gives $\pm1$.
+
+Rescaling the loop by $t$ and subtracting the unscaled loop gives the class of the automorphism $t$ up to sign. The suspension paths cancel and the two equivalences differ by that automorphism of the free rank-one module. In $\HH_1(B_m)=k\,d\log u$ the coefficient of the trace of the original loop is therefore $\pm1$, by taking the $d\log t$ term. Here one uses the two-term resolution of the diagonal of the even Laurent algebra, giving $\HH(B_m)_*=B_m\oplus B_m\,d\log u$ in homological grading. Compatibility of the Dennis trace with localization \cite{BGT,RS} proves that the projection factor is a sign. Finally pull back along $a=t^s$ to get \eqref{gr:logeq}.
+\end{proof}
+
+Periodization of an ordinary family preserves its trace form since a degree-one variation and the identity pair to the same scalar after extension. All these trace forms are additive in triangles by the character calculation in \cite{FI,RS,FO}.
+\section{Ordinary tests of periodic objects}\label{gr:mixed}
+
+A mouth will now always mean a mouth in $\C$. We use the results on rays and dimension functions of \cite{TF,CM,RB}. Write $X_n$ for position $n$ on the ray of a mouth $X=X_1$. A curve through $X$ as in \cite[Theorem 7.1]{TF} has $n$th infinitesimal thickening $X_n$ at $X$, with the parameter forgotten. For a mouth $A$ and any periodic object $T$ put
+\[
+          H_m(A,T)=\sum_{i\bmod m}\dim\Ext^i(\per_m A,T),\qquad
+          b_m(A,T)=H_m(A',T)
+\]
+where $A'$ is an independent generic member of the prescribed curve. For a periodization $\per_m X$ this is exactly the ordinary generic dimension $b(A,X)$ of \cite[Section 5]{RB}, by the formula for maps between periodizations. We extend the first argument of $b_m$ additively, counting $A_l$ as $l$ times $A$. Put
+\[
+       \beta_m(T)=(b_m(A,T))_A,\qquad \beta(X)=\beta_m(\per_m X).
+\]
+Order these tuples as in \cite{RB}, first by $b_m(G,-)$, then by the coordinates on mouths in a chosen well-ordering. The order respects addition. All tests are ordinary, so tuples for all periods take values in the same ordered group.
+
+\begin{lemma}\label{gr:test}
+Let $D_A(T)$ count indecomposable gradable summands of $T$ lifting to a shift of any position on the ray of $A$, counting each summand once. Then
+\begin{equation}\label{gr:mesh}
+                     H_m(A,T)=b_m(A,T)+2D_A(T).
+\end{equation}
+For $T$ with no gradable summands one has $b_m(G,T)=\size_m(T)$, and $H_m(A,T)$ is constant along the prescribed curve of $A$.
+\end{lemma}
+\begin{proof}
+By \cite[Lemma 2.1]{IG}, periodization preserves indecomposables and identifies them only up to shifts by multiples of $m$. For a gradable summand use the ordinary jump formula \cite[Section 5]{RB} and sum over the period. Suppose $T$ is nongradable indecomposable. The ordinary almost split triangles remain almost split after periodization. Indeed the class dual to the degree-zero residue remains so, since the extra terms of the endomorphism algebra belong to the radical and pair trivially with the periodized class. The almost split property follows by the perfect Serre pairing as in \cite[Section 4]{RS}. No shift of $T$ is a periodization. Thus the mesh equality for maps to $T$ has zero defect at every position and gives
+\[
+                            H_m(A_l,T)=l H_m(A,T).
+\]
+On the other hand the coefficient of $l$ is the generic dimension on the curve of $A$. In fact the relative complex of maps into $T$ at a completed local ring has finite cohomology in each degree, periodic of period $m$. Reduction to length $l$ contributes $l$ times the generic dimension plus a bounded error from torsion, by the cohomology sequence of multiplication by the $l$th power of the parameter. With parameter forgotten this computes maps from $\per_m A_l$, by the Frobenius pairing on the truncated local ring. The argument works at every point of the prescribed curve. This proves the claims.
+\end{proof}
+
+For any fixed period and prescribed nonzero index, there is an object minimizing $\beta_m$ among all objects of that index. To see this, discard gradable summands, each of which contributes positively in the first entry by generation on the ordinary curves. For all remaining objects the first entry equals actual size. At bounded size only finitely many tuples occur by \cite[Theorem B]{FO}, since rescaling fixes all gradable tests. The minimum remains a minimum over algebraically closed extensions, by the geometric orbit assertion there and the index calculation \eqref{gr:change}. In particular, the tuple of a nongradable indecomposable after such extension agrees with that of an object over $k$ with the same index.
+
+\begin{lemma}\label{gr:rank}
+Let $P$ be such a minimum with no gradable summands. Let $X$ be an ordinary mouth and $f\colon\per_m X\to P$ a nonzero map, with $Y=\cofib(f)$. Suppose $Y=Q\oplus T$, where $Q$ has no gradable summands and $T$ is gradable. If $T\ne0$, then
+\begin{equation}\label{gr:smaller}
+                          \beta_m(T)<\beta(X).
+\end{equation}
+Every nonzero summand of $T$ has nonzero total maps with $P$.
+\end{lemma}
+\begin{proof}
+For a mouth $A$ let $\rho_A$ be the total rank on maps from the periodization of its independent generic member. Exactness gives
+\[
+            b_m(A,Y)=b(A,X)+b_m(A,P)-2\rho_A .
+\]
+Subtract the corresponding calculation at $A$ using \eqref{gr:mesh}. This gives
+\[
+    \sum_{i\bmod m}\rk\Ext^i(\per_m A,f)
+                 =\rho_A+{\bf1}_{A\sim X}-D_A(T),
+\]
+where $\sim$ is equality up to shift. If every $\rho_A$ is zero, only shifts of the ray of $X$ can occur in $T$, and even these are excluded by the rank at $A=X$, which is at least one. Thus $T\ne0$ implies strict inequality in at least one coordinate. As $Q$ has the index of $P$, subtract $\beta_m(Q)\ge\beta_m(P)$ in the ordered group to get \eqref{gr:smaller}.
+
+If a nonzero summand were orthogonal to $P$, the projection to it would factor through $Y\to(\per_m X)[1]$. Since $\per_m X$ is indecomposable this would split the connecting map as an epimorphism, forcing $f=0$.
+\end{proof}
+
+The same proof works over an algebraically closed extension. One may use all mouths there for the rank test. For ordinary tuples these comparisons are unchanged by extension by \cite[Lemma 5.1]{RB}. For tuples of nongradable objects the comparison with tests over extensions is also determined over $k$. Replace each such object by a rescaling representative over $k$ as above. At any prescribed ordinary test over the extension one can spread that test and specialize it to $k$, preserving the dimensions against any finite list of these representatives and ordinary tests. We detail the simultaneous finiteness assertion in the next section.
+\section{Finding a curve seen by infinitely many tests}\label{gr:contact}
+
+Let $P_i\in\C_{m_i}$ be any sequence of nonzero objects without gradable summands. Fix an integer $d\ge2$. For any field $F/k$ write
+\[
+      A_d(F)=K_0(\C)+
+              \big\{[a]\,d\gamma_F\mid a\in F^\times\big\}
+                                   \subset K_0(\C_F).
+\]
+Here $[a]$ denotes the class in $K_1(F)$ and the first summand is understood by extension. By \cite[Theorem A]{RB} the quotient by $A_d(F)$ is $F^\times/(F^\times)^d$, since $k$ is algebraically closed.
+
+Refine the labels of ordinary mouths by taking
+\[
+             B(X)=\big(\beta(X),(H_{m_i}(X,P_i))_{i\ge1}\big).
+\]
+At each bound on $b(G,X)$ there are only finitely many labels. Indeed on the ordinary curves of \cite[Theorem 7.1]{TF} all entries are constant by Lemma~\ref{gr:test} and the ordinary jump formula. The actual dimension of maps from $G$ is bounded by the given bound plus twice the number of summands of $G$. Up to shifts a bounded family is covered by finitely many curves and individual objects by \cite[Theorem B]{FI}. Every prescribed curve through a mouth meets at least one of the covering curves in infinitely many classes after a fixed shift, by the degree bounds for maps from $G$ on finite type families. These classes contain an open on that covering curve by constructibility of the isomorphism relation. Two prescribed curves using the same covering curve have identical labels.
+
+The labels and all their pairings $b$ are unchanged over algebraically closed extensions. Indeed at each bound take a finite list of tests distinguishing the finitely many labels. Membership at the bound, the ordinary tuple and these tests are constructible on finite type families by the argument of \cite[Lemma 5.1]{RB}, since the new tests just use cohomology dimensions in one period. Spread and specialize to identify a label over the extension from this list. Agreement on any further single test follows by including it in the same specialization. This reasoning permits adding any further fixed finite list of periodic objects to the tests. In particular when using Lemma~\ref{gr:rank} over an extension one puts the tests over $k$ first. An inequality between ordinary tuples then holds already over $k$, including strictness, since their full tuples are determined by the labels over $k$.
+
+Join distinct labels by an edge if $b$ between them is positive. This graph is connected as in \cite[Section 5]{RB}. Splitting an ordinary tuple into several labels preserves connectedness since $b(X,X)>0$ for every mouth by nonsphericality. The order comparisons between labels will use only $\beta$ and allow ties.
+
+Let $S$ be the set of labels with $H_{m_i}(X,P_i)>0$ for infinitely many $i$. It is nonempty, since for each $P_i$ some mouth of a summand of $G$ has this property at $i$ by generation and Lemma~\ref{gr:test}. Call a label divisible if every geometrically ordinary mouth $X$ of that label over every field $F/k$ has $[X]\in A_d(F)$. By \cite[Proposition 3.2 and Lemma 7.1]{RB} two facts hold.
+\begin{enumerate}
+\item Failure of divisibility is witnessed on the function field of a smooth integral curve by a geometrically indecomposable mouth.
+\item An ordinary object over any field whose geometric indecomposable summands all have mouths of divisible labels has class in $A_d$ over that field.
+\end{enumerate}
+Indeed the separating parameters identify each geometric class with its own field of definition. A vertex at position $n$ has class $n$ times that of its mouth over that field. Descent of sums uses transfers of the geometric orbits and the norm of units, which preserves $A_d$. Refining the labels does not change this argument since the periodic tests are defined over $k$.
+
+\begin{lemma}\label{gr:bad}
+Some label in $S$ fails divisibility.
+\end{lemma}
+\begin{proof}
+At least one label fails divisibility, since the class $[t]\gamma$ over $k(t)$ does not belong to $A_d(k(t))$. Suppose all labels in $S$ are divisible. Among failures of least distance $l\ge1$ from $S$, take one of minimum ordinary tuple $B$. Here and below we identify the name of a label with its ordinary tuple in inequalities. Choose an adjacent label $C$ at distance $l-1$ of minimum tuple among such neighbors.
+
+Take a witnessing ordinary mouth $x$ for $B$ over a curve field, an ordinary mouth $z$ over $k$ of label $C$, and a nonzero map $x\to z[j]$ for some $j$. The two mouths belong geometrically to distinct rays up to shift. Let $T$ be the cone. By \cite[Lemma 5.2]{RB},
+\[
+                              \beta(T)<B+C .
+\]
+All geometric summands have mouth labels equal or adjacent to both endpoints by that lemma and \eqref{gr:mesh} in the ordinary case. Thus their distances are $l-1$ or $l$. At least one fails divisibility by additivity and the two facts above. It contributes at least $B$.
+
+There is also a summand of distance $l-1$. If $l\ge2$, test by a mouth of a neighboring label of $C$ at distance $l-2$. It is orthogonal to $x$ and has nonzero maps with $z$ up to shift, hence with $T$. If $l=1$, then for infinitely many $i$ the tests by $P_i$ are nonzero on $z$ and zero on $x$. They are therefore nonzero on $T$ for those $i$. Since the number of geometric summands is finite, some summand has mouth label in $S$ by the linearity in the ray position in Lemma~\ref{gr:test}. In either case this further summand contributes at least $C$, a contradiction.
+\end{proof}
+\section{The sharp lower bound}\label{gr:proof}
+
+\begin{proof}[Proof of \eqref{gr:bound}]
+Suppose that some object violates \eqref{gr:bound}. Define
+\[
+        a=\inf\left\{\frac{\size_m(P)}m\ \middle|\
+                      \size_m(P)<m\lambda |d(P)|\right\},
+\]
+where the infimum includes all positive even periods. We have $a\ge\lambda>0$. Choose a violation $P$ of period $m$ with
+\begin{equation}\label{gr:margin}
+            b=\frac{\size_m(P)}m<a+\lambda/3,\qquad b<\lambda d,
+              \qquad d=d(P)\ge2.
+\end{equation}
+Here one can shift to make the index positive. For $m_i=im$ choose $P_i$ of minimum tuple $\beta_{m_i}$ among objects of index $d\gamma$. By restriction of $P$ and \eqref{gr:change}, we have
+\begin{equation}\label{gr:boundi}
+             \frac{\size_{m_i}(P_i)}{m_i}\le b.
+\end{equation}
+In fact the minimum has no gradable summands and the first tuple entry of the restriction is at most its size.
+
+We record the consequence of the two strict margins. For any fixed $C$, if an object $Y$ in period $m_i$ has index $d\gamma$ and $\size_{m_i}(Y)\le b m_i+C$, then for $i$ sufficiently large it has just one nongradable indecomposable summand $Q$, and this summand has trivial rescaling stabilizer. Indeed at least one summand violates \eqref{gr:bound}, by additivity of size and the triangle inequality for the index. Its size divided by $m_i$ is at least $a$. Any other nongradable summand would contribute at least $\lambda$ in the same units, contradicting \eqref{gr:margin} for large $i$. Now $d(Q)=d$. If $Q=eT$ for a stabilizer of order $s\ge2$, then \eqref{gr:change} gives a violation at period $m_i s$, of size divided by period at most
+\[
+                        \frac{b+C/m_i}{s}<a .
+\]
+This contradicts the definition of $a$. The argument applies geometrically over extensions as well. Each nongradable summand can be replaced by an orbit representative over $k$ preserving index and size. The same holds for the lift, or one can take the lift of the representative itself.
+
+Apply Lemma~\ref{gr:bad} to this sequence $P_i$ and $d$. Among labels in $S$ failing divisibility take one of minimum ordinary tuple $B$. Choose a witnessing ordinary mouth $X$ over a curve field $F=k(U)$ for that label. Write
+\begin{equation}\label{gr:unit}
+                [X]=w+[q]\gamma_F,\qquad
+               w\in K_0(\C),\qquad q\in F^\times\setminus(F^\times)^d .
+\end{equation}
+This uses \cite[Theorem A]{RB}. For infinitely many $i$ there is a nonzero map
+\[
+                f_i\colon \per_{m_i}X[j_i]\longrightarrow P_i
+\]
+over $F$ for a suitable shift $j_i$, by base change. Its cone $Y_i$ has index $d\gamma_F$ and size at most $b m_i+C$, with $C$ the actual total dimension of maps from $G$ to $X$, independent of $i$. For all sufficiently large such $i$, over $\bar F$ write
+\[
+                        Y_i\simeq Q_i\oplus T_i
+\]
+with $Q_i$ the unique nongradable summand, having trivial stabilizer, and $T_i$ gradable. This decomposition exists over $F$. Indeed $Q_i$ is a rescaling of a fixed object over $k$ by a parameter $a_i\in F^\times$ by orbit uniqueness, and splits off by the open condition for a retraction. The complement has an ordinary lift over $F$ by \cite[Lemma 4.2]{FO}. To recall the argument, a lift exists over a finite extension and restriction of scalars then makes a finite sum of copies gradable. The image of periodization is closed under summands over the original field. For an indecomposable the graded endomorphisms outside the original degree zero together with the degree-zero radical form a nilpotent ideal by the finite range of partial shifts, with a division algebra quotient.
+
+For all sufficiently large $i$ under consideration, each ordinary lift of $T_i$ has class in $A_d(F)$. To see this, if $T_i\ne0$, Lemma~\ref{gr:rank} gives
+\[
+                         \beta_{m_i}(T_i)< B.
+\]
+Every mouth of a geometric summand of the lift then has strictly smaller tuple and that mouth has nonzero total maps with $P_i$ after periodization. The possible labels constitute a fixed finite set by the bound on $b(G,-)$ and Section~\ref{gr:contact}. Labels outside $S$ can occur at only finitely many $i$ within this set. The remaining labels are divisible by the choice of $B$. Now use the second fact preceding Lemma~\ref{gr:bad}.
+
+Take Serre trace forms over $F$ in the triangle of $f_i$. The object $P_i$ is constant. By Lemma~\ref{gr:log}, $Q_i$ contributes $\pm d c_\gamma\,da_i/a_i$. The ordinary lift of $T_i$ contributes $d c_\gamma\, dh_i/h_i$ for some $h_i\in F^\times$ by the preceding paragraph. Periodization preserves this form. By \eqref{gr:unit}, after dividing by $c_\gamma\ne0$ we obtain
+\[
+                       \frac{dq}{q}=d\,\frac{du}{u}
+                       \qquad\text{for some } u\in F^\times ,
+\]
+where $d$ multiplying the form is the positive integer in \eqref{gr:margin} and signs are absorbed by inversion. Thus $q/u^d\in k^\times$, which contradicts \eqref{gr:unit} since $k$ is algebraically closed. This proves \eqref{gr:bound}.
+\end{proof}
+\section{Sharpness and localization in a period}\label{gr:sharp}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{gr:main}]
+Fix a period $m$. The minimum sizes for positive indices $n$ are finite and form a subadditive sequence by direct sums. Thus the limit after division by $n$ is the infimum of these ratios. It is at least $m\lambda$. For an arbitrary even $N$ take an object of size $M_N$ and positive index coefficient $d_N\ge1$, shifting if necessary. Restrict to a common multiple $L$ of $m,N$ and then extend to period $m$. By \eqref{gr:change} the result has size $LM_N/N$ and index coefficient $Ld_N/m$. Its ratio is at most $mM_N/N$. Taking the infimum over $N$ proves equality.
+\end{proof}
+
+\begin{corollary}\label{gr:density}
+Let $\size_m(P)=m\lambda d(P)+\Delta$ with $d(P)>0$. For any fixed even $j$ and $t\in k^\times$, there are at most $\Delta$ residues $i$ on which some map $P\to P_t[j+1]$ acts nontrivially on $\Ext^i(G_m,-)$. On every other residue, every composite
+\[
+                     P_t[j]\longrightarrow G_m[-i]\longrightarrow P
+\]
+is zero.
+\end{corollary}
+\begin{proof}
+Apply \eqref{gr:boundrank} to $P$ and $P_t[j]$. The latter has the same size and index. A general map has maximum rank simultaneously at each of the finitely many residues, since rank at least a specified integer is an open condition and $k$ is infinite. This proves the first assertion. Pair a displayed composite with every map $P\to P_t[j+1]$ using the perfect Serre pairing. All pairings are zero by the rank condition and associativity.
+\end{proof}
+
+There are even periods tending to infinity and indecomposable objects $P$ in them with $d(P)=1$ and $\Delta/m\to0$. Indeed take periods approaching the defining infimum of $\lambda$, and restrict to large multiples if necessary. A smallest object of nonzero index in each such period is indecomposable and has absolute coefficient one once $M_m/m<2\lambda$. Change the sign by a shift. Thus the exceptional sets in Corollary~\ref{gr:density} have density tending to zero along this sequence. One may take the union for any fixed finite set of the indicated pairs $(j,t)$.
+
+In fact one can treat \emph{all} odd degrees at once, at a cost independent of the period.
+
+\begin{proposition}\label{gr:all}
+Let $P$ and $\Delta$ be as in Corollary~\ref{gr:density} and fix $t\in k^\times$. There is a set $J\subset\ZZ/m$ of size at most $2\Delta$ with the following property. For every odd $j$ and every $i$ such that $i,i+j\notin J$, every map $P\to P_t[j]$ induces zero on $\Ext^i(G_m,-)$.
+\end{proposition}
+\begin{proof}
+Extend from period $m$ to period two. Write
+\[
+              V=\bigoplus_{i\bmod m}\Ext^i(G_m,P),\qquad
+              W=\bigoplus_{i\bmod m}\Ext^i(G_m,P_t).
+\]
+These compute the total maps from $G_2$ into the two extensions of scalars. Let $L\subset\Hom_k(V,W)$ be the image of all degree-one maps between the two extensions. Every member has rank at most $\Delta$ by \eqref{gr:boundrank} and \eqref{gr:change}. By adjunction $L$ is spanned by the images of maps in all odd degrees in period $m$. A map of degree $j$ takes $V_i$ into $W_{i+j}$. In particular $L$ is invariant under the cyclic group of order $m$ acting with the indicated weights on both decompositions.
+
+Choose $f\in L$ of maximum rank $r$. Then $L(\ker f)\subset\im f$, as follows by taking the first derivatives of the minors of order $r+1$ at $f$. Consequently the maximum of
+\[
+                    \dim U-\dim L(U),\qquad U\subset V ,
+\]
+is at least $\dim V-2r$. Here $L(U)$ denotes the span of all images. The sum of two maximizing subspaces maximizes as well, since $L(U\cap U')\subset L(U)\cap L(U')$. The unique largest maximizing subspace $U$ is therefore invariant under the cyclic group, as is $L(U)$. Remove the weights where $U_i\ne V_i$ or $L(U)_i\ne0$. Their number is at most
+\[
+                       \operatorname{codim}_V U+\dim L(U)\le2r .
+\]
+The remaining weights have the required property.
+\end{proof}
+
+These conclusions impose a necessary condition on a hypothetical category. The argument does not decide whether the infimum defining $\lambda$ is attained, or whether a category with the stipulated nonzero index exists.
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[IG]{IG} \emph{Integer gradings at a logarithmic point}, preliminary manuscript 42.
+\bibitem[FI]{FI} \emph{Families of indecomposable objects in Calabi--Yau dimension one}, preliminary manuscript 53.
+\bibitem[TF]{TF} \emph{Formal families in Calabi--Yau dimension one}, preliminary manuscript 54.
+\bibitem[CM]{CM} \emph{Cones at a minimum in Calabi--Yau dimension one}, preliminary manuscript 55.
+\bibitem[RS]{RS} \emph{Rescaling and the first negative trace}, preliminary manuscript 57.
+\bibitem[FO]{FO} \emph{Finiteness up to rescaling and the higher negative groups in Calabi--Yau dimension one}, preliminary manuscript 58.
+\bibitem[RB]{RB} \emph{A rank bound for the first negative group in Calabi--Yau dimension one}, preliminary manuscript 60.
+\end{thebibliography}
+\end{document}

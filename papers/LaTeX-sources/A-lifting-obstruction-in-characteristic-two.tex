@@ -1,0 +1,387 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A lifting obstruction in characteristic two}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Tors}{\operatorname{Tors}}
+\newcommand{\et}{\textup{ét}}
+\newcommand{\ob}{\operatorname{ob}}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\eps}{\epsilon}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\ts}{\widetilde S}
+\newcommand{\tc}{\widetilde C}
+\newcommand{\td}{\widetilde D}
+\newcommand{\BbbZ}{\mathbb Z}
+\title[A lifting obstruction in characteristic two]{A lifting obstruction in characteristic two}
+\hypersetup{pdftitle={A lifting obstruction in characteristic two}}
+\date{}
+\thanks{Preliminary manuscript. The construction of a smooth proper categorical lift in \S\ref{io:cats} uses the generator theorem of \cite{Ge}.}
+\begin{document}
+\begin{abstract}
+In characteristic two a smooth projective scheme over the dual numbers can fail to lift across a square-zero extension although its perfect category lifts. We construct a six-dimensional example using three involutions of a product of elliptic curves. The obstruction is the product of a class of quadratic refinements with an étale double cover. A change of multiplication by a biderivation cancels it for associative lifts.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+\section{Introduction}
+
+Let $k$ be an algebraically closed field of characteristic two. Set
+\[
+     W=W_2(k),\qquad B=k[\eps]/\eps^2,\qquad R=W[\eps]/\eps^2 .
+\]
+The surjection $R\to B$ has square-zero ideal $2R$, identified with $B$ by multiplication by $2$ on lifts.
+
+\begin{mainthm}\label{io:main}
+There is a smooth projective $B$-scheme $X_B$ of relative dimension six with geometrically connected fiber such that
+\begin{enumerate}
+\item $X_B$ has no smooth lift to $R$,
+\item $\Perf(X_B)$ has a smooth proper $R$-linear lift.
+\end{enumerate}
+The special fiber $X$ itself lifts to $W$.
+\end{mainthm}
+
+Moore \cite[Theorem B]{Mo} compares liftability of a scheme with liftability of its category across square-zero extensions. For classical schemes the comparison holds in characteristic different from two. The relevant injectivity condition on the special fiber is injectivity of the dual Hochschild--Kostant--Rosenberg map
+\begin{equation}\label{io:hk}
+                       H^2(X,T_X)\longrightarrow\HH^3(X/k) .
+\end{equation}
+See also the discussion of work of Kurama and Perry in \cite[\S1.2]{Mo}. Theorem~\ref{io:main} shows the need for a hypothesis in characteristic two. In particular \eqref{io:hk} has a kernel for the smooth projective sixfold below. We keep the specified deformation $X_B$ throughout. The example concerns comparison with a linear category and gives no pair of derived-equivalent schemes with different liftability.
+
+The cohomological calculation involves the same sequence of quadratic functions as the one used by Petrov and Skorobogatov \cite[\S1]{PS} in étale cohomology. We include an application of the lattice calculation to their second differential in \S\ref{io:field}.
+\section{Three involutions}\label{io:lattice}
+
+Let $L$ be free over $\ZZ$ on $a,b,u,v$. Define $g,h$ on $L$ by
+\[
+  \begin{array}{c|rrrr}
+      & a & b & u & v \\ \hline
+    g & a & -b &-u-a & v\\
+    h &-a & -b & u+a+b & v+a .
+  \end{array}
+\]
+These are commuting involutions. Let $H=\langle g,h\rangle$, $z=-1$ on $L$ and $G=H\times\langle z\rangle$, of order eight. Write $V=L^\vee\otimes k$ and $e=u^*\in V$. Put
+\[
+     c=a^*\otimes u^*+b^*\otimes v^*,\qquad
+     \pi=a^*\wedge u^*+b^*\wedge v^*\in\bigwedge^2 V .
+\]
+For $s\in H$ the tensor $s c-c$ is symmetric, as one checks on $g,h$. In particular $\pi$ is invariant. Denote by $d_s\in V$ the diagonal of $s c-c$ in the indicated basis. This is equivalently the linear function
+\[
+            \lambda\longmapsto c(s^{-1}\lambda,s^{-1}\lambda)
+                                     -c(\lambda,\lambda)
+\]
+on $L/2L$ extended to $k$. Thus $d$ is the cocycle of quadratic refinements of $\pi$.
+
+\begin{lemma}\label{io:class}
+The class of $d$ in $H^1(H,V)$ is nonzero. It is also represented by
+\[
+                 b_s=(s\widehat e-\widehat e)/2\bmod 2,
+                 \qquad \widehat e=u^*\in L^\vee .
+\]
+\end{lemma}
+\begin{proof}
+We have $d_g=d_h=e$. If $d_s=(s-1)w$, then evaluating $d_g$ at $u$ gives $w(a)=1$, while evaluating $d_h$ at $v$ gives $w(a)=0$. On the integral dual, $g\widehat e=-\widehat e$ and $h\widehat e=\widehat e$. Thus $b_g=e$ and $b_h=0$. The two cocycles differ by the coboundary of $b^*$.
+\end{proof}
+\section{The family}\label{io:family}
+
+Let $E/k$ be the elliptic curve $y^2+xy=x^3+1$ with its point at infinity. This smooth cubic has the nonzero point $(0,1)$ of order two. Fix connected finite étale torsors of smooth projective curves
+\[
+                      \tc\longrightarrow C,\qquad \td\longrightarrow D
+\]
+with groups $H$ and $\langle z\rangle$ respectively. For example, take the second to be the quotient of $E$ by the subgroup just described. In the square of this double cover, take for $C$ a smooth sufficiently ample curve downstairs. The inverse image is smooth and connected by ampleness, giving the first torsor.
+
+Write $S=C\times D$ and $\ts=\tc\times\td$. Let $\V$ denote the vector bundle on $C$ obtained from $V$ by descent, also denoting its pullback to $S$ by $\V$. This agrees with descent along $\ts$ since $z$ acts trivially on $V$. The classes $b$ and $z^\vee\colon\langle z\rangle\to k$, $z^\vee(z)=1$, give
+\[
+            \beta\in H^1(C,\V),\qquad \eta\in H^1(D,\OO_D).
+\]
+Both are nonzero by Lemma~\ref{io:class} and the initial injection in the descent spectral sequence, since the covers are proper and connected. Consequently
+\begin{equation}\label{io:product}
+                  \beta\boxtimes\eta\ne0\quad\text{in } H^2(S,\V)
+\end{equation}
+by Künneth.
+
+Set $J=\Hom(L,E)\simeq E^4$, with the action by precomposition with the inverse. Fix a basis of $\Lie E$ and identify $\Lie J=V$. On $\ts_B\times J_B$, where the subscript indicates constant extension to $B$, use the diagonal action with the following affine action on the last factor:
+\begin{equation}\label{io:action}
+                   (s,z^i)x=s z^i x+\eps i e,\qquad
+                         s\in H,\quad i=0,1 .
+\end{equation}
+Here $\eps i e$ denotes an infinitesimal point at zero. This is an action because $e$ is invariant over $k$. Define $f\colon X_B\to S_B$ by taking the quotient. It is smooth and projective by finite étale descent, using the tensor product of the translates of an ample line bundle. Both factors upstairs have geometrically connected fiber. Since all translations in \eqref{io:action} are constant over the covering scheme, the tangent bundle splits as
+\begin{equation}\label{io:tang}
+               T_{X_B/B}=f^*\big(T_{S_B/B}\oplus\V_B\big).
+\end{equation}
+
+The special fiber has the same construction with the linear action alone. Lift the three curves $C,D,E$ to $W$ and use the unique lifts of the finite étale covers. Such curve lifts exist since $H^2$ of the tangent sheaf vanishes, and a chosen point on the smooth cubic lifts. The integer matrices give the same linear action upstairs and hence a lift of $X$.
+\section{The pullback to the torsor}\label{io:inj}
+
+\begin{lemma}\label{io:pull}
+The map $f^*\colon H^2(S_B,\V_B)\to H^2(X_B,f^*\V_B)$ is injective.
+\end{lemma}
+\begin{proof}
+The issue is the transgression from $H^0(S_B,\V_B\otimes R^1 f_*\OO_{X_B})$. We construct lifts of all its elements in degree one.
+
+Choose a commutative group extension $0\to\Ga\to U\to E\to0$ whose torsor class spans $H^1(E,\OO_E)$. For existence, choose a torsor with nonzero class and a point above zero. The pullback along addition and the sum of the two pullbacks along the projections have the same class by Künneth, as seen by restriction to the axes. There is a unique isomorphism respecting the points above the origin, since all functions on $E^2$ are constant. This gives the group law. Associativity and symmetry follow by the same uniqueness over products, and inverses exist by the torsor property.
+
+Taking $\Hom(L,-)$ gives a $G$-equivariant vector extension of $J$ by the additive group of $V$. Choose a linear splitting of $\Lie U\to\Lie E$. Taking four copies is equivariant for every integral matrix on the four factors. Thus the infinitesimal translations $\eps i e$ in \eqref{io:action} lift by this splitting to infinitesimal translations satisfying the same cocycle identity. The vector extension over $\ts_B$ descends to a torsor on $X_B$ under $f^*\V_B$.
+
+On fibers its class identifies the dual of $V$ with $H^1(J,\OO_J)$, by construction from the four copies of $U$. This holds also over $B$ by the constant construction upstairs. In particular
+\[
+                   R^1 f_*\OO_{X_B}\simeq\V_B^\vee,
+\]
+and the class just constructed in $H^1(X_B,f^*\V_B)$ maps to the identity endomorphism. Applying global endomorphisms of $\V_B$ proves surjectivity to the source of the transgression. Since $f_*\OO_{X_B}=\OO_{S_B}$, the assertion follows from the low-degree exact sequence of Leray.
+\end{proof}
+\section{The obstruction for the scheme}\label{io:scheme}
+
+For a smooth scheme over $B$ the obstruction to lifting over $R$ is computed as follows. Use a smooth lift on an étale cover and isomorphisms over the double overlaps lifting the identity descent data. On triples the defect of the cocycle law is a derivation with values in $2R=B$, giving a class in $H^2$ of the tangent sheaf. Indeed the automorphisms lifting the identity are the additive sheaf of such derivations. Any two smooth lifts are locally isomorphic compatibly with reduction by formal smoothness, and the étale site is unchanged by the thickening. Changing comparisons adds a coboundary. In particular a global lift forces this class to vanish.
+
+Use the lifts of the factors from \S\ref{io:family} extended to $R$ on the covering scheme. Choose the basis of $\Lie E$ lifted to $W$. Lift the translations in \eqref{io:action} by $\eps i\widehat e$. For $(s,z^i),(r,z^j)$ the defect on the last factor is translation by
+\[
+  \eps\big(i\widehat e+(-1)^i j s\widehat e
+                     -(i+j-2ij)\widehat e\big)
+             =\eps(-1)^i j(s\widehat e-\widehat e) .
+\]
+After identification of $2R$ with $B$ this gives the vector field $\eps j b_s$. Thus the obstruction in the vertical summand of \eqref{io:tang} is
+\begin{equation}\label{io:schemeclass}
+                         \eps f^*(\beta\boxtimes\eta).
+\end{equation}
+Here group cochains on the covering space map to sheaf cohomology by the descent map, compatibly with cup products. Because $S_B$ and $\V_B$ are constant, \eqref{io:product} remains nonzero after tensoring with $\eps k$. Apply Lemma~\ref{io:pull}. This proves Theorem~\ref{io:main}(i).
+\section{An associative lift}\label{io:assoc}
+
+We now give a sheaf of flat associative $R$-algebras on the étale site of $X_B$ reducing to $\OO_{X_B}$. Use the covering scheme and the same lifts of the factors as in \S\ref{io:scheme}.
+
+\subsection{Invariant differential operators}
+Choose the invariant derivation $\partial$ on $E$ dual to $dx/x$, the regular invariant differential on the cubic. Thus $\partial x=x$ and $\partial y=x^2+y$, by implicit differentiation. In particular $\partial^2=\partial$. Use this basis of $\Lie E$. For $\lambda\in L^\vee$ write $\partial_\lambda$ for the corresponding invariant derivation of $J$, using reduction to $k$.
+
+There is an invariant operator $Q$ on $E$, vanishing on the unit, such that
+\begin{equation}\label{io:Q}
+  Q(xy)-xQ(y)-Q(x)y=\partial(x)\partial(y),\qquad
+                         [-1]Q[-1]^{-1}=Q+\partial .
+\end{equation}
+In this formula $x,y$ are local functions. Indeed lift the tangent point to a point over $k[t]/t^3$ and use translation, which acts on functions by $1+t\partial+t^2Q$. Conjugation by inversion replaces this translation by its inverse. The coefficient of $t^2$ in the inverse is $\partial^2-Q=Q+\partial$.
+
+View $c$ as the biderivation $\partial_{a^*}\otimes\partial_{u^*}+\partial_{b^*}\otimes\partial_{v^*}$ followed by multiplication. For $s\in H$ write $m_s=s c-c$ in the invariant basis. It is symmetric. Choose an invariant operator $Q_s$ vanishing on the unit with polar form $m_s$, meaning that the left side of the first formula in \eqref{io:Q} for $Q_s$ equals $m_s(x,y)$. For each diagonal entry use that multiple of $Q$ on the corresponding factor. For each off-diagonal pair use the corresponding multiple of the composition of the two derivations. Take $Q_1=0$. Formula \eqref{io:Q} now reads
+\begin{equation}\label{io:inv}
+                              zQ_s-Q_s=\partial_{d_s} .
+\end{equation}
+We use operators on the special fiber, multiplied below by $2\eps$, which annihilates both $2$ and $\eps$. All the formulas act on the étale site since infinitesimal translations lift uniquely along étale maps.
+
+\subsection{Multiplication and descent}
+On the lifted covering scheme keep the sheaf of $R$-modules and set
+\[
+                      x*y=xy+2\eps\,c(\bar x,\bar y)
+\]
+where bars indicate reduction to the special fiber. This multiplication is unital and associative by the biderivation identity and $(2\eps)^2=0$. With $\rho_{s,i}$ denoting the chosen lift of an action on functions from \S\ref{io:scheme}, use as comparison maps
+\[
+                        (1+2\eps Q_s)\rho_{s,i}.
+\]
+We take a left action on functions, by inverse pullback. The displayed maps preserve the new multiplication since the polar form of $Q_s$ is $s c-c$ and $z$ fixes $c$. With this convention the sign of the translation defect in \S\ref{io:scheme} is immaterial in $2R$.
+
+The change to the defect, as a vector field after identifying $2R=B$, is
+\begin{align}
+ \eps\big(Q_s+s z^i Q_r-Q_{sr}\big)
+    &=\eps\big(Q_s+s Q_r-Q_{sr}\big)
+                           +\eps i\,\partial_{s d_r}.       \label{io:change}
+\end{align}
+The first parenthesis is an invariant derivation since its polar form is zero. Its class is pulled back from $H^2(C,\V)$, hence vanishes. The second term represents $\eps\eta\smile\beta$ on the base by Lemma~\ref{io:class}. Under pullback it cancels \eqref{io:schemeclass} by commutativity of cup product in characteristic two.
+
+For clarity, one may implement the last cancellation on an affine étale refinement of the original cover. Choose a finite disjoint union of affine opens covering $\ts_B$ and pull back to $X_B$, refining further by affine opens. All multiple intersections are affine since $X_B$ is separated over the affine base. Čech cohomology on this cover computes cohomology of the quasi-coherent tangent sheaf by affine vanishing. Thus the defect is a coboundary of a cochain of derivations. Postcomposing the comparisons with $1+2$ times those derivations gives exact descent, since every such correction is an automorphism of the deformed algebra. Descent of sheaves yields the asserted algebra $\A$. Flatness and reduction are local for the cover.
+\section{From the sheaf to a linear category}\label{io:cats}
+
+We give the argument for an arbitrary smooth projective $B$-scheme $Y$ with a flat associative sheaf lift $\A$ as in \S\ref{io:assoc}. The distinction between a sheaf lift and a lift of a category with a compact generator matters here.
+
+\subsection{The square of scalars}
+Set $P=\tau_{\le1}(B\otimes_R B)$ and let $f_0,f_1\colon B\rightrightarrows P$ be its two sections over $B$. Then
+\[
+                     R=B\times_P B,\qquad
+               P\simeq B\oplus B[1]\quad\text{via } f_0 .
+\]
+Indeed the square identifies the upper fiber $2R$ with the zeroth truncation of $2R\otimes_R B$ since $(2R)^2=0$. Also $\pi_1P=2R=B$, and one can truncate the free commutative $B$-algebra on this generator in degree one. Tensor products here are derived.
+
+The symmetric monoidal functor
+\[
+                 \Perf(R)\longrightarrow
+                    \Perf(B)\times_{\Perf(P)}\Perf(B)
+\]
+is an equivalence. It is fully faithful on the unit by the pullback square, hence fully faithful. Given a pair of perfect $B$-modules identified over $P$, let $n$ be the lowest degree of their common nonzero reduction modulo $\eps$. Their bottom groups over $B$ are in degree $n$ and coincide on extension to $P$, by connectivity and Nakayama. Choose generators lifting a residue basis of that group, matching in degree $n$ over $P$. This gives a map from a sum of units shifted by $n$ to the pair, since matching in the bottom group means that the two maps become homotopic. The cofiber has smaller total dimension on reduction to $k$. Induction gives essential surjectivity.
+
+\subsection{An identification after extension}
+On every affine open $U\subset Y$ the ring $\A(U)$ is flat over $R$ and reduces to $\OO_Y(U)$. Indeed the sequence
+\[
+                    0\longrightarrow\OO_Y\longrightarrow\A
+                                     \longrightarrow\OO_Y\longrightarrow0
+\]
+is exact on sections by affine vanishing in the étale topology. Its first map identifies the image with $2\A(U)$ by multiplication by $2$ on lifts. As $\OO_Y(U)$ is $B$-flat, the square-zero flatness criterion applies.
+
+Extending the presheaf of algebras $\A(U)$ to $P$ now gives a compatible system of equivalences
+\[
+        \OO_Y(U)\otimes_{B,f_1}P
+               \simeq\A(U)\otimes_R P
+               \simeq\OO_Y(U)\otimes_{B,f_0}P
+\]
+of $E_1$-algebras reducing to the identity. In particular if $\C=\Perf(Y)$ and $\C_i=\C\otimes_{B,f_i}\Perf(P)$, there is a $P$-linear equivalence $\Phi\colon\C_1\to\C_0$ reducing to the identity. To see the descent here, take a finite affine cover and all its nonempty intersections. The category of quasi-coherent complexes is the limit of the module categories on these opens, with extension of scalars as transition functors. One may compute this limit over the finite poset of nonempty subsets by successive binary gluing. Tensoring the presentable categories over $\Mod_B$ by $\Mod_P$ preserves this limit since $\Mod_P$ is dualizable, with dual itself by the module tensor formula. Equivalently, it forms $P$-module objects in the limit. The equivalences of algebras on the opens thus give an equivalence of the two presentable categories, compatible with reduction. Pass to compact objects to obtain $\Phi$.
+
+\subsection{A lifted generator}
+Write $r$ for restriction on the output via $f_0$ and $x_i$ for an extension of $x\in\C$ to $\C_i$. The triangle of $P$-modules $B[1]\to P\to B$ gives
+\[
+                        x[1]\longrightarrow r\Phi(x_1)
+                              \longrightarrow x\xrightarrow{\,a_x\,}x[2].
+\]
+Restriction preserves perfect objects since $P$ is perfect via $f_0$. This is a triangle of absolute exact functors of $x$. The category $\C$ is $k$-linear, has a generator and has bounded self-extensions by properness over $B$ and projectivity. Theorem A of \cite{Ge} gives a generator $m$ with $a_m=0$. A section therefore induces $m_0\simeq\Phi(m_1)$ by adjunction and conservativity of reduction. The two scalar extensions of $\End(m)$ to $P$ are equivalent as algebras.
+
+Apply the symmetric monoidal patching equivalence to these algebras. It gives an $R$-perfect algebra with reduction $\End(m)$. Its diagonal is compact by testing on the two reductions. Indeed mapping from the diagonal to a bimodule is the pullback of the three mapping spectra after base change to $B,B,P$, by tensoring the scalar square with the target. These three mapping functors commute with filtered colimits by smoothness of $\C$ over $B$. Thus the resulting perfect category is a smooth proper lift. Applying this to $X_B$ proves Theorem~\ref{io:main}(ii).
+\section{The kernel on the special fiber}\label{io:hksec}
+
+For the smooth $k$-scheme $X$, let $\mathcal I$ be the diagonal ideal, read on $X$ with the first scalar action and with all infinitesimal neighborhoods taken in $X\times_k X$. There is an exact sequence of vector bundles
+\begin{equation}\label{io:ses}
+     0\longrightarrow T_X\longrightarrow(\mathcal I/\mathcal I^3)^\vee
+       \xrightarrow{\ m^\vee\ } T_X\otimes T_X
+           \longrightarrow\bigwedge^2T_X\longrightarrow0 .
+\end{equation}
+The middle arrow is dual to multiplication of two elements of $\mathcal I/\mathcal I^2$. Exactness follows from regularity of the diagonal. The second bundle consists of differential operators of order at most two vanishing on constants, and the arrow takes the polar form.
+
+\begin{proposition}\label{io:kern}
+For the special fiber of Theorem~\ref{io:main}, the image of the descended bivector $\pi$ by the double boundary of \eqref{io:ses} is nonzero and lies in the kernel of \eqref{io:hk}.
+\end{proposition}
+\begin{proof}
+On the covering space, $\pi$ lifts to $c$ and the coboundary of $c$ lifts to the operators $Q_s$. Thus the double boundary is computed exactly by \eqref{io:change} on the special fiber with the scalar $\eps$ omitted. This gives the pullback of $\beta\boxtimes\eta$ in the vertical summand. It is nonzero by \eqref{io:product} since the special fiber has a zero section over $S$.
+
+To check the assertion about Hochschild cohomology, consider the sheaf of Hochschild chains $\Delta^*\Delta_*\OO_X$ for the diagonal $\Delta$, with derived pullback. The canonical map to $\Omega^1_X[1]$ factors through the two-term complex in homological degrees two and one
+\[
+                      \Omega^1_X\otimes\Omega^1_X
+                                 \xrightarrow{\ m\ }\mathcal I/\mathcal I^3 .
+\]
+Indeed form the relative normalized bar of the augmented algebra $\Delta^{-1}\OO_{X\times X}$ over $\OO_X$, using the first projection. The augmentation ideal is flat over $\OO_X$ since the algebra is flat and the augmentation splits. In degrees one and two use the quotients of the ideal modulo its cube and of each of the two factors modulo its square. The differential is multiplication up to sign, and all degree-three boundaries project to zero. The further quotient to $\mathcal I/\mathcal I^2$ is the first Hochschild--Kostant--Rosenberg map.
+
+Dualizing and taking derived global sections, the map \eqref{io:hk} therefore factors through the third hypercohomology of the middle complex of \eqref{io:ses}, placed in cohomological degrees one and two. Exactness of the associated truncation triangle kills the image of the double boundary there. This also describes the kernel phenomenon for the period map by \cite[Theorem A]{Mo}.
+\end{proof}
+\section{The same lattice in étale cohomology}\label{io:field}
+
+We give a second application of the identity $zQ_s-Q_s=d_s$, now with elementary quadratic functions replacing differential operators. This section is independent of the construction over the dual numbers.
+
+\begin{proposition}\label{io:torus}
+There is a four-dimensional torus $T$ over $K=\CC((x))((y))((w))$ for which the Hochschild--Serre differential
+\[
+             d_2^{0,2}\colon H^2_{\et}(T_{\bar K},\ff)^{\Gamma_K}
+                          \longrightarrow H^2(K,H^1_{\et}(T_{\bar K},\ff))
+\]
+is nonzero. In particular the integral $2$-adic extension of \cite[Theorem 1.6]{PS} can be nonzero for tori.
+\end{proposition}
+\begin{proof}
+The absolute Galois group is $\widehat\ZZ^3$. Indeed at each step the residue field has characteristic zero, the Laurent series parameter gives a section, and all roots of unity are present, so the action on inertia is trivial. Use the quotient to $G$ given by the square roots of $x,y,w$, in that order. Take the torus with character lattice $L^\vee$ under this quotient. Its geometric first cohomology over $\ZZ_2$ is $L^\vee\otimes\ZZ_2$, since the cyclotomic twist is trivial.
+
+By \cite[Theorem 1.6 and the proof of Theorem 1.13]{PS} the differential is the double boundary for the reduction modulo two of the sequence
+\[
+           0\longrightarrow M\longrightarrow Q(M)
+                \longrightarrow M^{\otimes 2}\longrightarrow
+                    \bigwedge^2 M\longrightarrow0 ,
+                    \qquad M=L^\vee\otimes\ZZ_2 .
+\]
+Here $Q(M)$ consists of functions on $L\otimes\ZZ_2$ with bilinear polar form, and the arrow is polarization. Reduction is exact since all terms and images are free over $\ZZ_2$. More concretely the functions have a basis of coordinate functions, pairwise products of distinct coordinates and $\binom{t_i}{2}$ for each coordinate $t_i$. This follows by subtracting functions with the given polar form.
+
+Use $\pi$ and $c$ from \S\ref{io:lattice} over $\ff$. Lift $s c-c$ for $s\in H$ to $q_s\in Q(M)/2$ by the displayed basis, with $q_1=0$, and take the same lift for $s z$. Inversion satisfies
+\[
+                     q_s(-t)-q_s(t)=d_s(t)\pmod2
+\]
+by $\binom{-t}{2}-\binom{t}{2}=t$. Hence the boundary evaluated on $((s,z^i),(r,z^j))$ is the sum of a normalized cocycle inflated from $H$ and $i\,s d_r$. Pull back to $\Gamma_K$.
+
+If the result were the boundary of a cochain $v$, evaluate on a generator $\tau$ of the third factor and an element $\gamma$ of the first two factors, in both orders, and subtract. They commute, and $\tau$ acts trivially on $M/2$. It follows that
+\[
+                      d_{\bar\gamma}=(\gamma-1)v(\tau).
+\]
+This contradicts Lemma~\ref{io:class}. The same computation proves the integral extension is nonzero, since its derived reduction modulo two induces the nonzero boundary.
+\end{proof}
+
+The question in \cite[Remark 4.2]{PS} concerns a further differential with multiplicative coefficients. The calculation above concerns the second differential with finite coefficients.
+\begin{thebibliography}{PS}
+\bibitem[Ge]{Ge} \emph{Generators in positive characteristic}, companion manuscript, preliminary version.
+\bibitem[Mo]{Mo} S. A. Moore, \bibpaper{2512.24347}{The period map from commutative to noncommutative deformations}
+\bibitem[PS]{PS} A. Petrov and A. Skorobogatov, \bibpaper{2411.15353}{On spectral sequences for semiabelian varieties over non-closed fields}
+\end{thebibliography}
+\end{document}

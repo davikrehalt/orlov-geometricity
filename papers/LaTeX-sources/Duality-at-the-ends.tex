@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=666pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.0}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Duality at the ends}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Endc}{\operatorname{End}_{\mathrm c}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\Dtr}{\operatorname{Dtr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\LLF}{\mathsf L}
+\newcommand{\GA}{\Gamma}
+\newcommand{\eps}{\varepsilon}
+\title[Duality at the ends]{Duality at the ends in Calabi--Yau dimension one}
+\hypersetup{pdftitle={Duality at the ends in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. We use the suspension calculation of \cite{FA}, polynomial invariance \cite{PI} and the finite presentation of \cite{IN}.}
+\begin{document}
+\begin{abstract}
+Consider objects with finite-dimensional cohomology in every degree in the Ind-completion of a smooth proper category with Serre functor the shift by one. We construct a trace using restriction to one end of the grading. For a stationary distribution of such objects, assume that every endomorphism of any degree factoring through a compact object vanishes. Almost surely the trace then gives a perfect pairing in opposite degrees. Each indecomposable summand has scalar endomorphisms, no odd self-extensions and no maps to an inequivalent summand up to shifts. Over a countable ground field we deduce a countability assertion for restrictions to finite intervals.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be an algebraically closed field of characteristic zero. Let $\C$ be a smooth proper $k$-linear stable $\infty$-category with Serre functor identified with $[1]$, small and idempotent-complete. Fix a generator $G$. We use cohomological grading. Write $\V$ for the category of complexes with finite-dimensional cohomology in each degree, with no uniform bound. By \cite[Section 3]{FA} we have
+\[
+       \Lf=\C\otimes_k\V\simeq
+       \{M\in\Ind\C\mid\Map(G,M)\in\V\}.
+\]
+Indeed one checks full faithfulness on exterior products. A finite construction of the diagonal from $G^\op\boxtimes G$ evaluated at $M$ gives essential surjectivity. We allow any algebraically closed coefficient extension $K/k$ and use the corresponding $\C_K,\Lf_K$ over $K$.
+
+For $M\in\Lf_K$ consider the condition
+\begin{equation}\label{ta:condition}
+    \text{every composite } M\longrightarrow A\longrightarrow M[j]
+          \text{ is zero for } A\in\C_K,\ j\in\ZZ.
+\end{equation}
+The two ends refer to the quotients obtained by ignoring degrees bounded above and bounded below, respectively. The restriction of an endomorphism to one end has a connecting class of degree one supported in finitely many degrees. We pair this class with the Serre trace.
+
+\begin{mainthm}\label{ta:main}
+For a stationary distribution as in Section~\ref{ta:measure}, assume \eqref{ta:condition} holds almost surely. Then almost surely $M$ is a finite sum of indecomposables. If $N,N'$ are two such summands, then
+\[
+ \dim_K\Ext^j(N,N')=
+ \begin{cases}
+    1 & N\simeq N'[j],\\
+    0 & \text{otherwise}.
+ \end{cases}
+\]
+In particular each summand has graded endomorphism algebra either $K$ or a Laurent algebra on one generator of nonzero even degree. Each nonzero indecomposable summand has nonzero character in $\HH_0(\Lf_K/K)$.
+\end{mainthm}
+
+Stationarity here means invariance in distribution under shifting all degrees by two. The coefficients of a sample may lie in a field of rational functions or its algebraic closure. We give precise coordinates in Sections~\ref{ta:local} and~\ref{ta:measure}. The assumption of stationarity enters only to give finiteness and to exclude maps supported on half of the grading.
+
+\begin{mainthm}\label{ta:count}
+In the situation of Theorem~\ref{ta:main} suppose $k$ is countable. Every finite interval of the matrices of Section~\ref{ta:local} almost surely admits a change of action and bases to matrices over $k$ on that interval. The change of action induces the identity on the underlying graded space and can be made using only a larger interval of fixed finite width. Thus the possible resulting finite patterns form a countable set.
+\end{mainthm}
+
+The second assertion uses rigidity of the summands. The absence of odd self-extensions on the whole object would be stronger than needed, and is not asserted.
+\section{The trace of restriction to one end}\label{ta:trace}
+
+Work over a single coefficient field, denoted by $k$. Let $E(M,N)=\Map(M,N)$ on $\Lf$ and set
+\[
+        J(M,N)=\int^{A\in\C}\Map(M,A)\otimes_k\Map(A,N).
+\]
+The coend is derived. Composition gives $J\to E$. The image on cohomology consists of maps factoring through compact objects. Indeed write $N$ as a filtered colimit of compacts in $\Ind\C$. The coend gives the same filtered colimit of maps from $M$ into these compacts, by the co-Yoneda formula. This also shows
+\begin{equation}\label{ta:pair}
+                J(M,N)^\vee\simeq E(N,M[1]).
+\end{equation}
+For compact $A$, the pairing $\Map(M,A)^\vee\simeq\Map(A,M[1])$ follows on exterior products from Serre duality and degreewise finite biduality. Now use that maps out of the filtered colimit are a limit. Pairings throughout this argument are natural for composition in both variables.
+
+Let $\V_{\le}$ be the subcategory with cohomology bounded above and $\V_{\ge}$ the one with cohomology bounded below. Write $E^+$ and $E^-$ for the mapping bimodules after tensoring $\C$ with the quotients by $\V_{\le}$ and $\V_{\ge}$, respectively. There is a natural triangle of $\Lf$-bimodules
+\begin{equation}\label{ta:exact}
+                     J\longrightarrow E\longrightarrow E^+\oplus E^- .
+\end{equation}
+For clarity, the zero composite is supplied by the fact that compact objects go to zero in both quotients. Check the triangle on exterior products $M=X\otimes V$, $N=Y\otimes W$. All four terms have the common perfect factor $\Map_\C(X,Y)$. For $J$ the remaining factor is $V^\vee\otimes W$ by co-Yoneda. On taking graded spaces for $V,W$, the degree $j$ part of the ordinary mapping complex is
+\[
+                    \prod_{a\in\ZZ}\Hom_k(V^a,W^{a+j}).
+\]
+The factor for $J$ is the direct sum. At the positive end quotient the product by the sequences supported in degrees bounded above, and at the negative end use those bounded below. These formulas compute the quotient maps since the inclusions of tails in the source are cofinal among denominators. Equivalently on graded spaces a map invertible modulo the subcategory is an isomorphism sufficiently far along that end. The two quotients together give the quotient by the direct sum. This proves \eqref{ta:exact}.
+
+Write $\delta$ for the map of bimodules
+\begin{equation}\label{ta:connect}
+        E\longrightarrow E^+\longrightarrow E^+\oplus E^-
+                                \longrightarrow J[1]
+\end{equation}
+where the middle arrow includes the first summand. Let $\tau_M(f)$ for $f\in H^0 E(M,M)$ be the pairing of $\delta f$ with $1_M$ by \eqref{ta:pair}. Thus $\tau_M(fg)$ can also be computed by pairing $\delta g$ with $f$ for maps of opposite degrees, up to the sign for interchanging homogeneous maps.
+
+\begin{proposition}\label{ta:nil}
+The function $\tau_M$ factors through the ordinary Hochschild trace with values in $\HH_0(\Lf/k)$. In particular it vanishes on nilpotents and $\tau_{M[1]}(1)=-\tau_M(1)$.
+\end{proposition}
+\begin{proof}
+Apply Hochschild chains to \eqref{ta:connect} and then use
+\[
+                 \HH(\Lf,J[1])\simeq\HH(\C)[1]\longrightarrow k .
+\]
+The equivalence is cyclic interchange of the two coends, evaluating the $\Lf$ coend on the two restricted representables. The last map is the functional given by the Serre identification, namely the map from the diagonal shifted by one to the dual diagonal under tensor-Hom adjunction. On an endomorphism this composite is exactly the pairing defining $\tau_M$, as is seen first on each term factoring through a compact $A$ by cycling the two maps at $A$. The shift assertion follows by additivity.
+
+We include the nilpotent argument. For a localizing invariant, the categories of complexes bounded in either direction have zero value even after tensoring with an auxiliary category, by the sum of consecutive double shifts in the direction preserving the bound and escaping every fixed degree. The two halves intersect in $\Perf(k)$ and their pushout up to localization computes $\V$, giving the suspension formula of \cite[Section 2]{FA}. In particular
+\[
+                         K_1(\Lf[z])\simeq K_0(\C[z])
+\]
+naturally for specialization at zero. By polynomial invariance for smooth proper categories \cite{PI}, the kernel of specialization vanishes. If $f$ is nilpotent, $[1-zf]$ is in that kernel. Apply the Dennis trace, restrict to $z=\eps$ with $\eps^2=0$, and extract the coefficient of $d\eps$ modulo $\eps$. This gives minus the Hochschild trace of $f$. Indeed this is the trace formula for $1-\eps s$ over the polynomial ring in $s$, followed by the exact functor taking $s$ to $f$, as in \cite[Section 2]{FI}. The asserted vanishing follows.
+\end{proof}
+\section{A deterministic criterion}\label{ta:det}
+
+\begin{proposition}\label{ta:criterion}
+Suppose $M\in\Lf$ satisfies \eqref{ta:condition}. Suppose further that every $\Ext^j(M,M)$ is finite-dimensional and that restriction
+\[
+                        H^j E(M,M)\longrightarrow H^j E^\pm(M,M)
+\]
+is injective separately at each end in every degree. Then $\delta$ induces isomorphisms
+\[
+                   \Ext^j(M,M)\xrightarrow{\ \sim\ }
+                          \Ext^{-j}(M,M)^\vee ,
+\]
+using \eqref{ta:pair}. The conclusions of Theorem~\ref{ta:main} follow for $M$.
+\end{proposition}
+\begin{proof}
+Suppress $(M,M)$ and write $d_j=\dim H^jE$. By \eqref{ta:condition} and \eqref{ta:exact} there are exact sequences
+\[
+         0\to H^jE\longrightarrow H^j E^+\oplus H^j E^-
+                      \longrightarrow (H^{-j}E)^\vee\to0.
+\]
+Each of the two middle terms separately has dimension at least $d_j$. Thus $d_{-j}\ge d_j$, and the reverse inequality follows by changing the sign of $j$. Both restrictions are isomorphisms and inclusion of the first summand maps isomorphically to the last term. This proves the assertion about $\delta$.
+
+The degree-zero endomorphism algebra is finite-dimensional with nondegenerate trace pairing. An element of the radical pairs trivially with everything by Proposition~\ref{ta:nil}, since the radical is nilpotent. The algebra is therefore semisimple. Split primitive idempotents to obtain a finite sum of indecomposables with scalar endomorphisms. On each such summand $N$ one has $\tau_N(1)\ne0$, by nondegeneracy on the corner and compatibility with summand inclusions and projections. In particular the Hochschild character is nonzero. This precludes an isomorphism with any odd shift.
+
+The opposite-degree pairing restricts to a perfect pairing on the two corresponding off-diagonal corners. If a map $N\to N'[j]$ is nonzero, it admits a reverse map with nonzero trace of the composite. This composite is a nonzero scalar. The two indecomposables are therefore isomorphic. The criterion follows, since the stabilizing shifts of $N$ are a subgroup of $2\ZZ$ and a generator when nonzero can be represented by an invertible homogeneous map.
+\end{proof}
+
+\begin{corollary}\label{ta:inf}
+If $M$ satisfies the hypotheses of Proposition~\ref{ta:criterion} over $K/k$, its Kodaira--Spencer class for every $k$-derivation of $K$ vanishes.
+\end{corollary}
+\begin{proof}
+Use the two maps $K\to K[\eps]/\eps^2$ differing by the derivation. The comparison extension for $M$ is the direct sum of those for its summands. Each of the latter vanishes by $\Ext^1(N,N)=0$.
+\end{proof}
+\section{Matrices and restrictions}\label{ta:local}
+
+Write $\C$ as the perfect left modules over an $E_1$-algebra $A$ with $G$ the free module of rank one. Use the presentation of \cite[Sections 1--3]{IN} in cohomological degrees. Thus there is a retraction
+\[
+              A\xrightarrow{i} B\xrightarrow{r} A,\qquad ri\simeq\id,
+\]
+where $B$ is free on a finite ordered set $x_1,\dots,x_s$ with $\partial x_j=p_j(x_{<j})$. This is the finite presentation theorem of To\"en and Vaqui\'e in the form of \cite[Theorem 2.4]{Ef}. Put
+\[
+                          \GA=k\langle x_1,\ldots,x_s\rangle/(p_j).
+\]
+An action of $B$ on a graded space with zero differential is given by the matrices of a graded $\GA$-module $X$. We take finite-dimensional pieces $X^a$ over an algebraically closed extension $K/k$, with bases. Put $M=i^*X$ over $A_K$. Entries on an interval consist of the dimensions there and the matrices of generators for which both source and target belong to the interval. For Theorem~\ref{ta:count} we require
+\begin{equation}\label{ta:lift}
+                      X\simeq r^*i^*X
+             \quad\text{as modules over } B_K .
+\end{equation}
+One obtains such an $X$ from an object of $\Lf_K$ by taking the action via $r$ on its graded cohomology, as recalled in \cite[Section 3]{IN}. Theorem~\ref{ta:main} does not require \eqref{ta:lift}.
+
+A complex of products has \emph{finite bandwidth} if each term is a product indexed by $a\in\ZZ$ of finite-dimensional spaces and each output at $a$ of a differential uses only inputs at $b$ with $|b-a|\le w$ for a fixed $w$. We use the product of the discrete topologies.
+
+\begin{lemma}\label{ta:band}
+Put $E=E(M,M)$ and similarly for $J,E^\pm$. There is a complex $D$ of finite bandwidth computing $E\oplus E[-1]$. Its finite support subcomplex computes $J\oplus J[-1]$. Quotienting by elements supported in indices bounded above or bounded below computes, respectively, $E^+\oplus E^+[-1]$ and $E^-\oplus E^-[-1]$, with the natural maps. In each cohomological degree the dimensions and differential entries at $a$ use only the entries of $X$ at bounded distance from $a$, by polynomial formulas once dimensions are fixed. Shifting $X$ by two translates these formulas by two.
+\end{lemma}
+\begin{proof}
+Extend the perfect diagonal of $A$ along $i$ on both sides to a perfect $B^e$-module $P$, with $B^e=B\otimes B^\op$. A finite cell module $F$ can be chosen equivalent to $P\oplus P[1]$. Indeed take the cofiber of the projector onto the complement of $P$ in a finite cell module with $P$ as summand.
+
+Use the $B^e$-module $W=\Map_K(X,X)$ with actions by postcomposition and precomposition. As a graded space it has
+\[
+                   W^j=\prod_a\Hom_K(X^a,X^{a+j}).
+\]
+The modules with finite support and with either quotient of supports compute the corresponding vector space coefficients for $J$ and the ends. Indeed these are the direct sum and quotient calculations of Section~\ref{ta:trace}. Both generator actions move the indices a bounded distance. For the quotients one can take the mapping complexes on graded spaces modulo maps supported on the corresponding side. The resulting functor inverts the tail inclusions and computes maps in the quotient on all shifts by the denominator calculation in Section~\ref{ta:trace}. Thus it computes the indicated coefficients compatibly with the two actions.
+
+Applying maps from the diagonal of $A$ to the four coefficient bimodules restricted along $i$ gives $E,J,E^\pm$, respectively. This is the bimodule formula for module maps in the first case. For the others, the comparison for $J$ is by composition through compacts, whose underlying complexes are perfect. For the two ends use the underlying vector space functor with its $A$-action in the tail quotient. This factors through the corresponding quotient on $\Lf$, since $A$ is proper. Check the comparisons on exterior products. The vector space factor can be moved out of maps from the diagonal by its perfectness, giving exactly the formulas of Section~\ref{ta:trace}. This suffices by finite constructions and summands.
+
+By adjunction use maps from $F_K$ over $B^e_K$ to $W$ for $D$ and to each of the other three modules for the corresponding complexes. This adds the shifted copy in each case. The finite cell resolution gives in each degree a finite sum of translates of the displayed product, with differentials using finitely many words of left and right multiplication. All locality assertions follow.
+\end{proof}
+
+For a fixed compact $T\in\C$, maps from $T$ to $M$ or back, in any fixed finite set of degrees, are calculated by finite matrices on a bounded interval of $X$. Indeed extend $T$ along $i$ for maps from $T$ and use Serre duality for the other direction. Idempotents can be retained as projectors on cohomology. The action of a fixed map of compacts is computed the same way. Thus dimensions and ranks are constructible in the interval entries. For the composition $T\to M\to T'$ this follows by pairing with maps $T'\to T[1]$ and using naturality of Serre duality.
+\section{Stationarity}\label{ta:measure}
+
+We explain the probability space used in the statements. Take a distribution on the matrix data of Section~\ref{ta:local}. We need only measurability of dimension tests and polynomial equalities over $k$ on finitely many entries. The coefficient fields may vary from sample to sample. More precisely one can use the space of records of these tests with its cylinder $\sigma$-algebra. The record of a sample determines the field generated by its entries up to isomorphism. For countable $k$ this space is realized with countably many discrete coordinates, including truth values for polynomial equations. Invariance of the distribution under translation of these records by two indices is what we mean by stationarity. For Theorem~\ref{ta:count} assume \eqref{ta:lift} almost surely. Statements about samples are unchanged by replacing the field generated by the entries by any algebraically closed overfield in the finite linear tests used below.
+
+\begin{lemma}\label{ta:linear}
+Let $D$ be a stationary complex of finite bandwidth as in Lemma~\ref{ta:band}. Suppose finite support cocycles are boundaries in $D$ almost surely. Then almost surely each cohomology space is finite-dimensional and no nonzero class is represented by a cocycle supported in a set bounded above or bounded below.
+\end{lemma}
+\begin{proof}
+Fix degree $j$. First, boundaries form a closed subspace in the product topology. An infinite system of linear equations with finitely supported rows has a solution if all finite subsystems do. Indeed the prescribed values define a consistent functional on the span of the rows, which extends to the full direct sum. This proves closedness, and shows that cohomology classes are detected by restriction to increasing finite intervals, modulo restrictions of boundaries.
+
+Almost surely there are cuts arbitrarily far toward both ends at which the total dimension of $D^j$ within distance $2w+2$ of the cut is bounded by a common finite number $c$ depending on the sample. This follows by recurrence for the shift by two applied to the events that the total dimension at the origin is at most $c$, and taking the union over $c$. For recall, the subset of such an event with no positive return has disjoint positive translates, so has measure zero. The same argument applies in reverse and after every translate.
+
+Take two such cuts on opposite sides of a prescribed finite interval and sufficiently far from it. A cocycle zero in both strips can be cut off between the strips, giving a finite support cocycle agreeing with it on the prescribed interval. This cocycle is a boundary by hypothesis. Thus the dimension of restrictions of classes to the prescribed interval modulo restrictions of boundaries is at most $2c$. Closedness now bounds the entire cohomology by $2c$. Indeed on any finite-dimensional subspace the kernels of restrictions to increasing intervals eventually stabilize at zero.
+
+Let $U_a$ be the subspace of classes with a representative supported at indices at least $a$. The intersection as $a\to+\infty$ is zero by closedness. Thus $U_a$ is eventually zero for almost every sample. The probability of $U_a\ne0$ is unchanged under $a\mapsto a+2$, so is zero for each $a$. Reverse the direction for the other assertion.
+
+For measurability, the restrictions of cocycles with the prescribed support to a finite interval are intersections of the decreasing images obtained by imposing finitely many rows and zero conditions. These images stabilize in the finite-dimensional target. The equality with the intersection uses the linear solvability observation above. Ranks modulo restrictions of boundaries are therefore measurable by countably many finite matrix tests. In particular the event $U_a\ne0$ is measurable, by the first paragraph. Intersect the conclusions over all degrees.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ta:main}]
+Use Lemma~\ref{ta:band}. By \eqref{ta:condition} the map from finite support cohomology to ordinary cohomology is zero, also for the doubled complex. Lemma~\ref{ta:linear} applies. The kernel of restriction to a quotient by supports bounded on one side consists exactly of classes admitting representatives on that side, by the long exact sequence. Hence Proposition~\ref{ta:criterion} applies to $M$.
+\end{proof}
+\section{Countably many interval patterns}\label{ta:constant}
+
+We include the argument for passing from a statement about extensions to one about matrices. Let $I$ be a finite interval and put
+\[
+         c=\max(1,\max_j|\,|x_j|\,|),\qquad
+         l=\max(1,\text{lengths of words in all }p_j).
+\]
+The degree of $x_j$ is denoted by $|x_j|$. Use a larger interval $J$ containing $I$ with a margin of at least $(s+2)l(c+1)$ on either side.
+
+Recall the comparison equations of \cite[Section 3]{IN}. Between actions $\rho,\sigma$ on graded spaces a map inducing a degree-zero operator $f$ exists exactly when there are operators $h_j$ of degree $|x_j|-1$ satisfying
+\begin{equation}\label{ta:hom}
+       \sigma(x_j)f-f\rho(x_j)=h(p_j),\qquad
+       h(ab)=h(a)\rho(b)+(-1)^{|a|}\sigma(a)h(b),\quad h(x_j)=h_j .
+\end{equation}
+One uses the resolution of the free graded algebra by the bimodule of noncommutative differentials, filtered in cell order. The same equations hold over an Artin coefficient algebra for free graded underlying modules, since that resolution and its filtration extend over the coefficients.
+
+On $J$ require \eqref{ta:hom} only where all its terms are internal to $J$, and require $f$ invertible degree by degree there. These are finite constructible conditions on the two pieces of data, with $f,h$ quantified. When they hold, the action $\rho$ on $I$ can be made equal to $\sigma$ on $I$ after the changes of \cite[Proposition 3.3]{IN}. For precision, prescribe $b_j=f^{-1}h_j$ wherever both degrees of $h_j$ lie in $J$ and zero elsewhere. Recursively put
+\[
+                     \rho'(x_j)=\rho(x_j)+b(p_j)
+\]
+using the product rule in \eqref{ta:hom} with left action $\rho'$ and right action $\rho$. The product rule and $\partial^2=0$ imply that this is an action equivalent to $\rho$ via the identity on graded spaces. Starting with $x_1$, the intertwining equations $f\rho'(x_j)=\sigma(x_j)f$ hold away from a margin of $jl(c+1)$ at the ends, by substitution of the preceding equations in $p_j$. This proves the assertion after the basis change $f$ on the inner interval. The change affects only a further bounded enlargement of $J$ since the recursion has $s$ steps. Changes at intervals with disjoint such enlargements can be performed simultaneously.
+
+\begin{proof}[Proof of Theorem~\ref{ta:count}]
+Work at a sample satisfying the preceding conclusions and \eqref{ta:lift}. By Corollary~\ref{ta:inf} every $k$-derivation of $K$ gives a trivial first-order variation of $M$. The split extension gives an isomorphism over the dual numbers reducing to the identity. Indeed lift the identity to the extension after forgetting the parameter and use scalar extension adjunction. Its reduction is invertible, which suffices over a nilpotent ideal. Applying $r^*$ and using \eqref{ta:lift} gives the same assertion for the $B$-action $\rho$ of $X$.
+
+Let $K_0$ be the field generated over $k$ by the entries on $J$, with transcendence basis $t_1,\ldots,t_b$. Enlarge the basis to one of $K/k$. The $b$ partial derivatives extend uniquely over the algebraic extension and commute. Write $\sigma$ for the formal translate of $\rho$ in these directions with independent variables $z_1,\ldots,z_b$, by the Taylor homomorphism to $K[[z_1,\ldots,z_b]]$. We claim the finite equations on $J$ for $\rho,\sigma$ have a solution over this ring with $f$ reducing to the identity.
+
+For each truncation modulo $(z_1^{n+1},\ldots,z_b^{n+1})$ substitute $z_i=\sum_{j=1}^n\eps_{ij}$ with independent square-zero variables. Successive translations are isomorphic to the constant object by the first-order assertion after successive scalar extensions. Their composite still reduces to the identity. Apply \eqref{ta:hom} and average the resulting solution over the permutations within each set of $n$ variables. The equations are linear in $f,h$, and the invariant ring is the stated truncation since the characteristic is zero. This gives solutions on $J$ at every order. The solution sets with prescribed reduction of $f$ are nonempty finite-dimensional affine spaces at each order, so the images at a fixed order stabilize. A compatible solution exists, proving the claim.
+
+Let $V$ be the irreducible closure over $k$ of the entry tuple on $J$. The Taylor translate of this tuple gives a generic point of $V_K$. Indeed the images of the $t_i$ are $t_i+z_i$, algebraically independent over $K$, and $\dim V=b$. The constructible condition of a solution on $J$ with $\rho$ fixed therefore contains the generic point of $V_K$. This uses the solution just obtained over the fraction field of the power series ring. It holds on a nonempty open, which contains an entry tuple over $k$ because $k$ is algebraically closed and $V(k)$ is dense even after extension. The changes described above identify the inner data with matrices over $k$.
+
+For countable $k$, take the countable union over possible $k$-valued outer data and the countable intersection over finite intervals. All the comparison conditions are measurable finite tests. This proves Theorem~\ref{ta:count}.
+\end{proof}
+
+The change on one interval places no restriction on how far two occurrences of the same resulting pattern are separated. In particular the countability assertion alone gives no period for a sample.
+\begin{thebibliography}{BGT}
+\bibitem[Ef]{Ef} A. Efimov, \href{https://arxiv.org/abs/1308.0135}{\emph{Definitions 2.1--2.3 and Theorem 2.4}}, \arxiv{1308.0135}.
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[IN]{IN} \emph{A finite interval for negative $K$-theory}, preliminary manuscript 46.
+\bibitem[FI]{FI} \emph{Families of indecomposable objects in Calabi--Yau dimension one}, preliminary manuscript 53.
+\end{thebibliography}
+\end{document}

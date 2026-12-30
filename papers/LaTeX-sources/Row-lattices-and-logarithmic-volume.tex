@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Row lattices and logarithmic volume}
+\newcommand{\HHc}{\operatorname{HH}}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\tor}{\operatorname{tor}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\cHom}{\mathcal H\!om}
+\title[Row lattices and logarithmic volume]{Row lattices and logarithmic volume}
+\hypersetup{pdftitle={Row lattices and logarithmic volume}}
+\date{}
+\thanks{Preliminary manuscript. The local statements are independent of the companion drafts.}
+\begin{document}
+\begin{abstract}
+Let a linear category be smooth over a field and proper over a smooth pointed curve. Assume its generic fiber is the category of perfect complexes on the function field. A nondegenerate Hochschild class of degree one restricting to a differential with a simple pole forces torsion in the graded endomorphisms of every generator at the marked point. The proof classifies a self-dual lattice in a graded matrix algebra and realizes one of its rows by a module. The row is selected by one cyclic permutation of the factors of a composition series.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+For a field $k$ put $D=k[t]_{(t)}$ and $F=k(t)$. We give the proof for this local ring and indicate the identical local calculation on a smooth curve. All categories are small idempotent-complete stable $\infty$-categories. Algebras are $E_1$-algebras in modules and all tensor products are derived. Graded endomorphisms and module cohomology use cohomological grading. Write $\HH_i=\pi_i\HH(-/k)$.
+
+Let $\B$ be $D$-linear, proper over $D$ and smooth over $k$, with a generator. Fix an $F$-linear equivalence
+\[
+                        \B_F\simeq\Perf(F).
+\]
+For a generator $g$ put $A=\End_\B(g)$, $H=H^*A$ and let $V$ be the graded vector space of the generic image of $g$. Thus $H\otimes_D F=\End_F^*(V)$. A class $\eta\in\HH_1(\B)$ is nondegenerate if it gives an equivalence $A^!\to A[-1]$, where $A^!$ is the bimodule dual of the diagonal over $k$.
+
+\begin{mainthm}\label{rl:main}
+Suppose $\eta$ is nondegenerate and restricts to
+\[
+                    c\,\dt/t\quad\text{in }\Omega^1_{F/k},
+                           \qquad c\in D^\times .
+\]
+For every generator $g$ the graded $D$-module $H$ has nonzero torsion. In fact
+\[
+             \tor H^i \simeq \Hom_D(\tor H^{1-i},F/D).
+\]
+In particular the total dimension of the special self-extensions exceeds that of the generic self-extensions by at least four.
+\end{mainthm}
+
+The logarithmic condition occurs in the question of \cite[Theorem C]{GR}. An example there would yield a smooth proper category with nonzero first negative $K$-group. Theorem~\ref{rl:main} excludes the case of constant dimensions of the self-extensions of a generator, allowing arbitrary higher compositions. We do not know whether the torsion case occurs.
+
+Here is the algebraic statement used in the proof. For a full lattice $H\subset\End_F^*(V)$ put
+\[
+       H^\#=\{u\in\End_F^*(V)\mid\str(uh)\in tD
+                                     \text{ for every }h\in H\}.
+\]
+The supertrace is zero in degrees other than zero. A lattice is a finitely generated $D$-submodule spanning the indicated vector space.
+
+\begin{mainthm}\label{rl:algebra}
+Let $k$ be algebraically closed, and let $A$ be a $D$-algebra perfect as a $D$-module with $H^*A=H$ a full graded subalgebra lattice in $\End_F^*(V)$, $V\ne0$. Suppose $H^\#=H$. There is a right $A$-module $M$, perfect over $D$, with
+\[
+                        H^*(M)\otimes_D F\simeq V^\vee
+\]
+as graded right modules over $\End_F^*(V)$.
+\end{mainthm}
+
+The obstruction to such a realization depends on the grading. Modulo $t$ inside a suitable matrix algebra the lattice is block triangular with diagonal blocks identified in pairs. After retaining one coordinate in each block, write $\tau$ for the pairing and $\sigma$ for its composite with cyclic predecessor. The projective resolution of a row moves the cut in the row by $\sigma$. The internal shifts along the steps sum to zero over all the rows. One can therefore choose a row with every partial sum nonpositive. This gives the vanishing needed to realize the module by successive cofibers.
+\section{Duality over the local ring}\label{rl:dual}
+
+Let $\Omega=\Omega^1_{D/k}$ and $T=\Omega^\vee$. For this section $A$ is the algebra of a generator as in Theorem~\ref{rl:main}. Write $A_D^\vee=\Map_D(A,D)$. We recall the passage from absolute to relative duality, keeping the factor of $\Omega$.
+
+\begin{lemma}\label{rl:duality}
+There is an equivalence of bimodules
+\[
+                        A\xrightarrow{\ \sim\ } A_D^\vee\otimes_D\Omega
+\]
+induced by $\eta$. On generic cohomology the pairing is
+\[
+                           (f,h)\longmapsto\str(fh)\,\eta_F
+\]
+up to the choice of sign of the diagonal equation. Consequently $H/\tor H$ is a lattice equal to its own dual for $\str/t$.
+\end{lemma}
+\begin{proof}
+For a right $A$-module $P$ with a commuting $D$-action, perfect over this copy of $D$, there is a natural identification
+\begin{equation}\label{rl:graph1}
+       \Map_{D\otimes_k A}(P,D\otimes_k A)
+                  \simeq A^!\otimes_A\Map_D(P,D).
+\end{equation}
+Indeed, resolve the diagonal as a perfect bimodule and tensor it on the left with $P$. The comparison for a free bimodule is the identity
+$\Map_D(P,D\otimes_k A)\simeq\Map_D(P,D)\otimes_k A$ with the factors reordered. It persists under finite constructions and summands.
+
+Take $P=A$ with the given central action. The left side of \eqref{rl:graph1} is
+\[
+                            A\otimes_D T[-1].
+\]
+For the displayed ring $D$ this is the two-term resolution of the graph by multiplication by $t\otimes1-1\otimes t$ on $D\otimes_k A$. Intrinsically it follows by extending the resolution of the diagonal of $D$ over $D\otimes_k D$ on the second factor, whose dual is the diagonal tensored with its normal line and shifted by $[-1]$. This also proves the assertion for the local ring of a smooth curve. Applying $\eta$ on the right of \eqref{rl:graph1} and canceling shifts gives the equivalence.
+
+We spell out the normalization. After localization one can compute \eqref{rl:graph1} for the field $F$ and its generator $F$, with the graph dual identified by the local parameter. In the two-term resolution the class of $\dt$ pairs with the dual of the diagonal equation to give $1$, up to sign. Thus the map $T_F\to F$ is contraction by $\eta_F$. For a general generic generator the pairing is obtained by taking the trace of the composite. Indeed \eqref{rl:graph1} is natural in $P$, and the comparison arises by dualizing the identity bimodule. Transporting along the equivalence with $\Perf(F)$ transports that identity and its dual to those for $F$. Equivalently on sums of shifts of $F$, duality pairs opposite matrix entries by composition followed by evaluation on the summand, with sign $(-1)^j$ for a summand in degree $j$. This gives the displayed formula. The computation commutes with localization since the diagonal and the underlying $D$-module are perfect.
+
+Over the discrete valuation ring $D$ the universal coefficient sequence reads
+\[
+ 0\longrightarrow\Ext^1_D(H^{1-i},D)\longrightarrow
+    H^i(A_D^\vee)\longrightarrow\Hom_D(H^{-i},D)\longrightarrow0 .
+\]
+Using $\dt$ to trivialize $\Omega$, the first term identifies the torsion as in Theorem~\ref{rl:main}. The last term identifies the torsion-free quotient with its full dual by the computed generic pairing. The factor $c$ is a unit.
+\end{proof}
+
+\begin{lemma}\label{rl:rankzero}
+There is no right $A$-module perfect over $D$ whose generic image under the Morita equivalence is $F$.
+\end{lemma}
+\begin{proof}
+First, such a module $M$ is perfect over $A$. We recall the argument of \cite[Lemma 6.1]{GR}. By smoothness, tensoring a finite construction of the diagonal with $M$ exhibits $M$ as a summand of a finite extension of sums of shifts of $A$, allowing infinite sums. Hence any sufficiently long composite of maps vanishing on cohomology starting at $M$ is zero. One such map kills maps from a sum of shifts of $A$, and the bound adds under extensions by the exact sequence of maps. Successively take cofibers of maps from finite sums of shifts of $A$ surjecting on cohomology. Such sums suffice since all terms remain perfect over $D$. The composite to a late cofiber is zero, and its fiber is perfect over $A$. Thus $M$ is perfect over $A$.
+
+Now the functor $\Map_A(M,-)\colon\Perf(A)\to\Perf(D)$ becomes the identity of $\Perf(F)$ under the given equivalence. Its map on $\HH_1$ must take $\eta$ to a regular differential restricting to $\eta_F$. This is impossible.
+\end{proof}
+\section{The reduction of a self-dual lattice}
+
+We work in the setting of Theorem~\ref{rl:algebra}. Choose a homogeneous $H$-stable $D$-lattice $W\subset V$. For example take the $H$-span of a homogeneous basis. Put $\Lambda=\End_D^*(W)$. The perfect supertrace pairing on $\Lambda$ gives
+\[
+                 t\Lambda=\Lambda^\#\subset H\subset\Lambda .
+\]
+Thus $H$ is the inverse image of a graded subalgebra
+$P\subset\End_k^*(W/tW)$ with $P=P^\perp$ for the supertrace pairing. We use the following elementary description.
+
+\begin{lemma}\label{rl:flags}
+There is a graded decomposition $W/tW=\bigoplus_{i=1}^{m}U_i$ for which $P$ is lower block triangular. All strictly lower blocks are arbitrary. The indices are paired by a fixed-point-free involution $\tau$. The blocks $U_i$ and $U_{\tau i}$ are identified up to a shift, and the two diagonal matrices are equal under the identification. These are the only restrictions. In characteristic different from two each of the shifts between paired blocks is odd.
+\end{lemma}
+\begin{proof}
+The radical of $P$ is graded, since the grading torus preserves it. The semisimple quotient is a product of matrix algebras with gradings induced by gradings of their underlying vector spaces. Indeed the connected torus preserves each factor, and a cocharacter of a projective linear group is conjugate into the diagonal torus and lifts to the diagonal torus of the linear group. Consequently the graded simple modules are the ordinary simple modules with their gradings, up to shifts. This follows also by applying homogeneous matrix units to a homogeneous vector in a diagonal summand.
+
+Take a graded composition series and split it as graded vector spaces, ordered for lower triangular matrices. Let the simple types have dimensions $r_\lambda$ and multiplicities $m_\lambda$, without distinguishing shifts. Each type occurs since the representation is faithful. For example a nonzero idempotent of a missing factor would have a lift acting strictly triangularly and hence nilpotently. For any one type, the action on the diagonal blocks of that type is by a common arbitrary matrix. Its supertrace contributions sum to zero since $1\in P=P^\perp$. Taking a single diagonal matrix unit shows $m_\lambda\ge2$.
+
+Put $N=\dim_k(W/tW)$. Then
+\[
+ \frac{N^2}{2}=\dim P
+   \le \frac{N^2-\sum_\lambda m_\lambda r_\lambda^2}{2}
+            +\sum_\lambda r_\lambda^2
+   \le\frac{N^2}{2}.
+\]
+The two inequalities are equalities. Thus every type occurs twice and the algebra fills the entire space of the stated block matrices. Vanishing of the paired supertraces gives the parity assertion.
+\end{proof}
+
+Choose homogeneous bases in compatible pairs and lift them to $W$. Select a corresponding single coordinate in each pair of blocks, one coordinate on each side. The sum $e$ of these diagonal idempotents is in $H$. It is full in the graded sense, since the simultaneous matrix units on paired blocks give all remaining diagonal idempotents by multiplication. Thus passage to $eHe$ is an equivalence on graded modules, preserving projectives, syzygy sequences and all internal degrees of maps. After passage to $F$, the ordinary row for the smaller matrix algebra corresponds to the ordinary row $V^\vee$.
+
+In the smaller algebra put $a_i$ equal to the degree of the chosen basis vector in block $i$. We are reduced to
+\begin{equation}\label{rl:matrix}
+ B=eHe=\left\{(b_{ij})\in\Mat_m(D)\ \left|\
+ \begin{array}{ll}
+        b_{ij}\in tD & (j>i),\\
+        b_{ii}\equiv b_{\tau i,\tau i}\pmod{t}&(1\le i\le m)
+ \end{array}\right.\right\},
+ \qquad |E_{ij}|=a_i-a_j .
+\end{equation}
+Here $E_{ij}$ is a matrix unit in the ambient matrix algebra. Only the graded module category is being changed in this reduction. We will realize the module over the original $A$.
+\section{Choosing and realizing a row}
+
+For a graded module $N$ write $N\{a\}$ for the grading obtained by adding $a$ to every degree. Thus the cohomological shift $[j]$ on cohomology adds $-j$, up to the usual sign convention. All internally graded $\Hom$ groups below use ordinary graded right module maps with the indicated change in degrees.
+
+Let $W_i$ be the following right module over \eqref{rl:matrix}, viewed as rows with the $j$-th basis vector in degree $-a_j$.
+\[
+                         W_i=(D^i,\ tD^{m-i}),\qquad 1\le i\le m.
+\]
+Right multiplication preserves this lattice. Set $\sigma(i)=\tau i-1$ with $0$ interpreted as $m$, and put $\delta_i=a_{\tau i}-a_i$.
+
+\begin{lemma}\label{rl:res}
+For each $i$ there is a graded projective presentation
+\[
+ 0\longrightarrow W_{\sigma(i)}\{\delta_i\}
+     \longrightarrow\big((E_{ii}+E_{\tau i,\tau i})B\big)\{-a_i\}
+     \longrightarrow W_i\longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+Project to row $i$. This is surjective since one can fill the paired diagonal entry. In the kernel only row $\tau i$ remains, and its diagonal entry must be in $tD$. This is the row with cut immediately before $\tau i$, shifted by $a_{\tau i}-a_i$. For $\tau i=1$ this row is $tW_m$, isomorphic to $W_m$ by multiplication by $t$ of degree zero.
+\end{proof}
+
+\begin{lemma}\label{rl:cut}
+There is a row $N=W_i$ with a graded projective resolution such that all its syzygies $N_p$ satisfy
+\[
+                  \Hom_B^q(N_p,N)=0\qquad(q<0,\ p\ge0),
+                       \qquad N_0=N.
+\]
+\end{lemma}
+\begin{proof}
+The sum of the $\delta_i$ is zero. Choose a cycle of $\sigma$ with nonpositive sum. Start just after a maximum of the partial sums in one traversal. All partial sums $s_p=\sum_{j=0}^{p-1}\delta_{\sigma^j i}$ from this start are nonpositive, including on repeated traversals. By Lemma~\ref{rl:res} the successive kernels are
+\[
+                            N_p=W_{\sigma^p i}\{s_p\}.
+\]
+A nonzero map of rows stays nonzero over $F$ since the target is torsion-free. Over $F$ every module map between the unshifted rows is a scalar in degree zero, by the matrix units. The only possible degree from $N_p$ to $N$ is therefore $-s_p\ge0$.
+\end{proof}
+
+We give the realization argument in the stable category. It is a sufficient vanishing condition in the obstruction theory of \cite{GH}. In particular it avoids any assumption on the higher operations of $A$.
+
+\begin{lemma}\label{rl:realize}
+Let $A$ be an algebra over a field and $H=H^*A$. Suppose a graded right $H$-module $N$ has a resolution by finitely generated graded projectives with successive exact sequences
+\[
+            0\longrightarrow N_{p+1}\longrightarrow P_p
+                 \longrightarrow N_p\longrightarrow0,\qquad N_0=N.
+\]
+If $\Hom_H^q(N_p,N)=0$ for $p\ge0$ and $q<0$, then $N\simeq H^*M$ for a right $A$-module $M$.
+\end{lemma}
+\begin{proof}
+Each $P_p$ lifts to a perfect $A$-module $\widetilde P_p$ by splitting the corresponding idempotent on a sum of shifts of $A$. Maps on cohomology from $P_p$ to the cohomology of any module are realized by maps from $\widetilde P_p$, first for free modules and then for summands.
+
+Start with $X_0=\widetilde P_0$ and the kernel $N_1\subset H^*X_0$. Inductively, suppose $H^*X_p$ contains $N_{p+1}[p]$ with quotient $N$. Use the projective surjection to this submodule to form
+\[
+               \widetilde P_{p+1}[p]\longrightarrow X_p
+                                       \longrightarrow X_{p+1}.
+\]
+The exact cohomology sequence gives
+\begin{equation}\label{rl:ext}
+       0\longrightarrow N\longrightarrow H^*X_{p+1}
+                    \longrightarrow N_{p+2}[p+1]\longrightarrow0 .
+\end{equation}
+This splits as graded modules. Indeed lift the projective surjection $P_{p+2}[p+1]\to N_{p+2}[p+1]$ through the surjection. Its restriction to the kernel is a map
+\[
+                           N_{p+3}[p+1]\longrightarrow N .
+\]
+It vanishes by the hypothesis in internal degree $-p-1$. The lift descends to a section, as required.
+
+Use this section as the next submodule. The transition on cohomology factors as the quotient to $N$ followed by the inclusion of $N$ in \eqref{rl:ext}. Thus taking $M=\operatorname*{colim}_p X_p$ gives $H^*M=N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rl:algebra}]
+Transport Lemma~\ref{rl:cut} back to $H$ along the graded Morita equivalence. Apply Lemma~\ref{rl:realize} to $A$ over $k$. The resulting module is perfect over $D$ since its cohomology is bounded and finite over $D$, and $D$ is regular. Its generic cohomology is the claimed row.
+\end{proof}
+\section{The jump at the marked point}
+
+\begin{proof}[Proof of Theorem~\ref{rl:main}]
+Suppose $H$ is torsion-free. We may pass to an algebraic closure of $k$ and localize again at $t=0$. Perfectness of the diagonal is preserved by extension of the field. On a central localization the diagonal extends to the diagonal and its bimodule dual extends to the dual, by perfectness. The nondegeneracy and pole conditions persist, and the new endomorphism cohomology is still torsion-free by flatness.
+
+Lemma~\ref{rl:duality} and Theorem~\ref{rl:algebra} give a module $M$ perfect over $D$ whose generic cohomology is the graded row $V^\vee$. Under the generic equivalence its image is $F$. Indeed maps from $V$ to a graded space $Z$ give $Z\otimes V^\vee$ as a graded module, so the row with its specified grading requires $Z=F$ in degree zero. This contradicts Lemma~\ref{rl:rankzero}.
+
+For the dimension statement, write $b_i$ for the number of elementary torsion summands of $H^i$. By Lemma~\ref{rl:duality} one has $b_i=b_{1-i}$. Since no integer is fixed by $i\mapsto1-i$ and some $b_i$ is positive,
+\[
+ \sum_j\dim_k H^j(A\otimes_D k)-\sum_j\dim_F H^j(A\otimes_D F)
+                        = 2\sum_j b_j \ \ge\ 4 .
+\]
+The equality is the two-term resolution for reduction modulo $t$.
+\end{proof}
+
+For a separable closed point of a smooth curve the same statement uses its residue field in the dimension formula. Pass to a geometric point over it and take a local uniformizer there. The graph calculation of Lemma~\ref{rl:duality} uses only the cotangent line. All subsequent lattice and module arguments apply over this discrete valuation ring. For an inseparable residue extension the order of a pole after scalar extension requires separate care, so the geometric version here assumes a separable closed point.
+
+\begin{example}\label{rl:small}
+For a single pair, the order is
+\[
+        \left\{\begin{pmatrix}a&tb\\c&d\end{pmatrix}:
+                    a,b,c,d\in D,\quad a\equiv d\pmod t\right\}.
+\]
+If $a_1=0$ and $a_2=1$ are the basis degrees, $\sigma$ fixes both indices. The row $(D,D)$ has shift $-1$ at every step of Lemma~\ref{rl:res}, whereas the row $(D,tD)$ has shift $1$. The first row therefore lifts for any higher operations. One cannot change this conclusion by changing the multiplication up to higher coherence while preserving the cohomology algebra.
+\end{example}
+
+For several pairs the use of the whole permutation matters. For example let $\tau=(1\,3)(2\,4)$ with basis degrees $(0,4,3,1)$. The cycle of $\sigma$ starting at $2$ is $(2,3,4,1)$ and the shifts are $-3,-3,3,3$. Its partial sums, including after repetition, are nonpositive. Neither pair consists of consecutive indices in cyclic order.
+
+\begin{remark}
+For a general generator with torsion, Lemma~\ref{rl:duality} still gives the same triangular description for $H/\tor H$ after passing to an algebraically closed field. Its row resolution is projective over that quotient. On restriction to $H$ the terms need no longer be projective, and Lemma~\ref{rl:realize} does not apply to this resolution. This is the remaining issue in using this method to decide existence in \cite[Theorem C]{GR}.
+\end{remark}
+\begin{thebibliography}{GH}
+\bibitem[GH]{GH} G. Granja and S. Hollander, \arxiv{0708.2235}, Corollary 3.4 on the obstruction to realizing a graded module.
+\bibitem[GR]{GR} \emph{Generic rank over the affine line and negative $K$-theory}, preliminary manuscript 39.
+\end{thebibliography}
+\end{document}

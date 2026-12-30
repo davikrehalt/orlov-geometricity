@@ -1,0 +1,1002 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Traces in smooth proper categories}
+\newcommand{\HHt}{\mathrm{THH}}
+\newcommand{\HC}{\mathrm{HC}^{-}}
+\newcommand{\Sk}{\operatorname{sk}}
+\newcommand{\Kalg}{K}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\diagdim}{\operatorname{Ddim}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Ho}{\operatorname{ho}}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\HP}{\mathrm{HP}}
+\newcommand{\KS}{\mathrm{KS}}
+\newcommand{\GGm}{\mathbb G_m}
+\title[Traces in smooth proper categories]{Traces in smooth proper categories}
+\hypersetup{pdftitle={Traces in smooth proper categories}}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $\C$ be a smooth proper linear stable category over a field of characteristic zero. We prove that the Hochschild trace of a nilpotent endomorphism or of a morphism of negative cohomological degree vanishes. More generally, the first $i+1$ simplicial levels of the cyclic bar construction have zero image in $\HH_i$ for $i>0$. We deduce a lower bound on diagonal dimension and degree bounds on natural transformations between powers of the Serre functor of a fractionally Calabi--Yau category. In the Calabi--Yau case the center is finite étale and the connected autoequivalence group is semiabelian. We also prove that the differential forms contributed by the Chern character of an algebraic family of objects have at most logarithmic poles. For any endofunctor, the characteristic polynomials on the even and odd Hochschild groups are separately rational. We prove rigidity of fractionally Calabi--Yau families over the affine line. Over the multiplicative group, a nontrivial variation yields a smooth proper category whose diagonal does not factor even rationally through smooth projective schemes. The last assertion is a criterion for a counterexample. We do not know a family realizing it.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $k$ be a field of characteristic zero and $\C$ a smooth proper $k$-linear stable $\infty$-category. Categories are small and idempotent-complete, and functors linear and exact. We write $\HH_i=\pi_i\HH$ for Hochschild homology over $k$. The trace at $x\in\C$ is the map
+\[
+  \Tr_x\colon\Hom_\C(x,x[j])\longrightarrow\HH_{-j}(\C)
+\]
+given by the inclusion of the zero-simplices in the Hochschild construction.
+
+\begin{mainthm}\label{th:Ftrace}
+Let $f\colon x\to x[j]$. If $j<0$, or if $j=0$ and $f$ is nilpotent, then $\Tr_x(f)=0$.
+\end{mainthm}
+
+For categories admitting a bounded $t$-structure the assertion follows from additivity applied to the cohomology filtration and, in degree zero, to the images of the powers of $f$. The same proof applies to admissible subcategories of such categories. Theorem~\ref{th:Ftrace} requires only smoothness and properness.
+
+The argument gives a stronger statement about the skeletal filtration. For a finite list of objects $x_1,\ldots,x_l$ put
+\[
+             A=\End_\C\big(\textstyle\bigoplus_a x_a\big).
+\]
+Let $\HH_{\le n}(A)$ be the realization up to simplicial degree $n$ of the cyclic bar construction over $k$. The index bounds the number of bars. There is no truncation in internal degree.
+\begin{mainthm}\label{th:Fbar}
+For $i>0$ and $0\le n\le i$ the composite
+\[
+       \pi_i\HH_{\le n}(A)\longrightarrow\HH_i(A)
+                         \longrightarrow\HH_i(\C)
+\]
+vanishes. In particular $\diagdim(\C)\ge i+1$ whenever $\HH_i(\C)\ne0$ and $i>0$.
+\end{mainthm}
+Here $\diagdim$ is the diagonal dimension of Elagin--Lunts \cite{ELdim}. For a smooth projective $X/k$ with $H^0(X,\Omega^d_X)\ne0$, $d=\dim X>0$, one obtains $\diagdim\Perf(X)\ge d+1$.
+
+Consider next a nonzero indecomposable $\C$ over an algebraically closed field of characteristic zero. Denote its Serre functor by $S$. Isomorphisms of functors and natural transformations throughout are taken in the linear functor category.
+\begin{mainthm}\label{th:Ffrac}
+Suppose $S^m\simeq[d]$, with $m>0$, and put $\delta=d/m$. Then $\delta\ge0$, $\HH^0(\C)=k$ and $\Aut^0(\C)$ is a semiabelian variety. Moreover,
+\[
+            \Nat(\id,S^j[i])\ne0\quad\Longrightarrow\quad
+                       0\le i+j\delta\le 2\delta .
+\]
+At equality on the left $S^j[i]\simeq\id$, and at equality on the right $S^j[i]\simeq S^2$.
+\end{mainthm}
+For $j=0$ this gives $\HH^i(\C)=0$ outside $[0,2\delta]$. If $\delta=0$, then $\C\simeq\Perf(k)$. For an indecomposable finite-dimensional algebra of finite global dimension satisfying the Serre relation the connected outer automorphism group is a torus. The possible torus is of interest for the geometricity question, as explained in \S\ref{sec:Ftorus}.
+
+For the assertion on automorphisms we use a second trace theorem. Let $U$ be a smooth integral variety, $P\in\C\otimes\Perf(U)$, and write $\omega_q(P)$ for the component of the Hochschild Chern character in
+\[
+                    \HH_{-q}(\C)\otimes_k H^0(U,\Omega^q_{U/k}).
+\]
+Equivalently one can restrict to affine opens and use the Hochschild--Kostant--Rosenberg map on the second factor.
+
+\begin{mainthm}\label{th:Flog}
+Let $X$ be a smooth projective compactification of $U$ with simple normal crossings boundary $D$. For each $q$ one has
+\[
+          \omega_q(P)\in\HH_{-q}(\C)\otimes_k H^0(X,\Omega^q_{X/k}(\log D)).
+\]
+In particular the Chern character over a split torus is a sum of constant multiples of exterior products of logarithmic differentials of characters, with coefficients in $\HH_\bullet(\C)$.
+\end{mainthm}
+
+Both arguments use Mathew's proof of Kaledin's degeneration theorem \cite{Ma}. In the first argument we put a multiplicative filtration on $A$ by refining the Postnikov filtration with powers of the radical. The cyclotomic Frobenius multiplies the filtration index by $p$. A positive step thus maps into a complex whose connectivity tends to infinity. This argument takes place before applying the Tate construction. In the second argument the index is a character of a torus. Frobenius multiplies this index by $p$ while the relative negative cyclic character has fixed finite support. These give two different uses of the same injectivity statement.
+
+We give an arithmetic application of the comparison isomorphism itself.
+\begin{mainthm}\label{th:Frat}
+For every $x\in K_0\Fun_k(\C,\C)\otimes_\ZZ\QQ$, the characteristic polynomial of its action on $\bigoplus_{j\equiv e\bmod 2}\HH_j(\C)$ belongs to $\QQ[t]$, separately for $e=0,1$. The same holds on periodic cyclic homology.
+\end{mainthm}
+In particular, the ordinary trace pairing on correspondences gives a finite-dimensional semisimple algebra over $\QQ$ after quotient by its radical. The relation of this algebra to the numerical quotient and to the geometricity question is made explicit in \S\ref{sec:Frat}.
+
+\subsection{Variation of the category}
+For a smooth proper category $\D$ over a field write $o_\D$ for the class of its diagonal in $K_0$ of endofunctors modulo the subgroup generated by composites through perfect complexes on smooth projective schemes. An admissible embedding in such a category gives $o_\D=0$. We say a family is étale locally constant if it becomes a constant family on an étale neighborhood of each point.
+
+\begin{mainthm}\label{th:Fvar}
+Let $\A$ be a smooth proper family over a smooth connected complex variety $S$ with virtually solvable topological fundamental group. If $o_{\A_{\bar\eta}}$ is torsion at the geometric generic point, the Kodaira--Spencer operator on relative Hochschild homology vanishes. If the fibers are Calabi--Yau, the family is then étale locally constant.
+\end{mainthm}
+
+This uses a connection defined by the first two steps of the filtration of absolute Hochschild homology by base forms. A rational decomposition at the generic point puts its local system, after restriction and finite base change, in the scope of Deligne's semisimplicity and fixed part theorems. The connection extends across the parameters where no such decomposition has been given.
+
+\begin{mainthm}\label{th:Fline}
+Let $\A$ be smooth proper over $\bbA^1_\CC$ or $\GGm{}_\CC$. Suppose each closed fiber is nonzero, indecomposable and fractionally Calabi--Yau. The periods need not be given in advance.
+\begin{enumerate}
+ \item Over $\bbA^1$ the family is étale locally constant.
+ \item Over $\GGm$, if the family is not étale locally constant, a cyclic invariant category of a tensor power of its geometric generic fiber is Calabi--Yau and its diagonal obstruction has infinite order. The same conclusion holds over $\CC$ at every point outside a countable subset.
+\end{enumerate}
+\end{mainthm}
+For (i) we use the inverse Cartier comparison and the regularity theorem of Petrov, Vaintrob and Vologodsky \cite{PVV}. On $\GGm$ their comparison identifies the Jordan type of the Kodaira--Spencer operator at every point with that of the logarithm of the unipotent part of monodromy. This leaves a unipotent possibility in (ii). In the last section we give the resulting criterion entirely in terms of ordinary finite-dimensional algebras.
+
+\section{Reduction and the cyclotomic Frobenius}\label{sec:Fphi}
+
+Let $l$ be a perfect field of characteristic $p>2$. For an $l$-linear category $\D$ put
+\[
+        T(\D)=\HHt(\D),\qquad H(\D)=\HH(\D/l).
+\]
+We use the same notation for algebras, taking perfect right modules. The first invariant is absolute. Its base ring $T(l)$ has homotopy $l[\sigma]$, $|\sigma|=2$. We use $H(\D)=T(\D)\otimes_{T(l)}l$ with its circle action \cite[Construction 2.6]{Ma}. Here and below the map $T(l)\to l$ is the augmentation. Write $\varphi$ for the cyclotomic Frobenius \cite{NScyc}.
+
+\begin{lemma}\label{lem:Fdetect}
+Suppose $\D/l$ is smooth proper, admits a smooth proper lift over $W_2(l)$ and has Hochschild homology supported in $[-p,p]$. Then the composite
+\begin{equation}\label{eq:Fdetect}
+                  T(\D)\xrightarrow{\varphi}T(\D)^{tC_p}
+                         \longrightarrow H(\D)^{tC_p}
+\end{equation}
+is injective on homotopy groups.
+\end{lemma}
+\begin{proof}
+The $T(l)$-module $T(\D)$ is perfect and lifts to a perfect $T(W_2(l))$-module by base change. The amplitude hypothesis is its Tor-amplitude bound. By \cite[Propositions 2.15 and 3.8]{Ma} it is free and the first arrow of \eqref{eq:Fdetect} is localization at $\sigma$, with the Frobenius on scalars.
+
+For the second arrow use the perfection of $T(\D)$ as a $T(l)$-module with circle action \cite{AMN}. Thus it belongs to the thick subcategory generated by $T(l)$ in that category. For such modules $M$ the natural map
+\[
+   M^{tC_p}\otimes_{T(l)^{tC_p}}l^{tC_p}
+                   \longrightarrow (M\otimes_{T(l)}l)^{tC_p}
+\]
+is an equivalence by exactness and the case of the unit. The homotopy of $T(l)^{tC_p}$ is a graded field $l[u^{\pm1}]$, $|u|=2$, by \cite[Example 2.14]{Ma}. Its map to $\pi_*(l^{tC_p})$ is unital with nonzero target, hence faithfully flat as a map of graded rings. This proves injectivity.
+\end{proof}
+
+We will also need a low degree assertion for modules which need not be perfect. We record the argument because the source of a filtered Frobenius map will typically have infinitely many homotopy groups.
+
+\begin{lemma}\label{lem:Flow}
+Suppose $\widetilde M$ is a connective $T(W_2(l))$-module, $M=\widetilde M\otimes_{T(W_2(l))}T(l)$. For $i\le 2p-3$ the map
+\[
+                    \pi_i M\longrightarrow \pi_i(M\otimes_{T(l)}l)
+\]
+is surjective.
+\end{lemma}
+\begin{proof}
+Put $b=2p-2$. In degrees at most $b$ one can compute $M$ by
+\[
+ \tau_{\le b}\widetilde M \otimes_{\tau_{\le b}T(W_2(l))}
+                                \tau_{\le b}T(l).
+\]
+Indeed replacing any of the three terms in the two-sided bar construction by the indicated truncation is an isomorphism through degree $b$ after truncating all terms, by connectivity. By \cite[Proposition 3.6]{Ma} the map of truncated rings factors through $l$. Thus the displayed tensor product is free as a module over $\tau_{\le b}T(l)$, with generators in nonnegative degrees. This is the proof of \cite[Proposition 3.7]{Ma}, and uses only the given connectivity of the lift. Multiplication by $\sigma$ from degree $i-3$ to $i-1$ is injective in the stated range. Apply the cofiber sequence for $\sigma$.
+\end{proof}
+
+\subsection{Spreading out}\label{sub:Fspread}
+We explain the convention for reductions. A smooth proper category over a characteristic zero field descends to a smooth proper category over a finitely generated subring $R\subset k$, by the spreading theorem of Toën, as used in \cite[proof of Theorem 1.1]{Ma}. We may take $R$ smooth over $\ZZ$. Indeed after shrinking a finite type integral subring it is smooth, by generic smoothness in characteristic zero. We may include finitely many objects, also after a finite type base change, and finitely many classes of maps and relations between them. For example one may spread a generator and use perfect modules over its endomorphism algebra. Perfect modules descend by their construction from finite sums, cones and retracts. Mapping complexes of the chosen objects, and Hochschild homology of the smooth proper category, are perfect over $R$ and commute with base change. After localization their homotopy groups are finite free.
+
+At a closed point with residue field $l$ the homomorphism $R\to l$ lifts to $W_2(l)$ by smoothness. Hence Lemma~\ref{lem:Fdetect} applies to every remaining closed fiber once all primes below a fixed bound are inverted. A nonzero class in a finite free $R$-module over the fraction field, after clearing denominators, remains nonzero on all fibers of some nonempty open. Such an open has closed points of arbitrarily large residue characteristic. We use the same observation for any given homological degree of a bounded below complex with finite homotopy groups in each degree, after making the groups in the required range free. In the applications one can equivalently use a finite skeleton of a bar construction for each such degree.
+
+\section{Filtered Hochschild homology}\label{sec:Ffil}
+
+Use decreasing $\ZZ$-filtrations with the convolution tensor product. We need an associative filtered $R$-algebra $F^\bullet A$, with each $F^vA$ perfect over $R$, equal to $A$ for $v\ll0$ and zero for $v\gg0$. The unit has filtration zero. For integers $D>b\ge0$ assume
+\begin{equation}\label{eq:Fcond}
+           \pi_h F^v A=0\qquad\text{if}\quad Dh+b<v.
+\end{equation}
+We impose this condition after base change as well. Denote the filtered cyclic bar constructions over the sphere and over $R$ by $F^\bullet T(A)$ and $F^\bullet H(A/R)$. Thus at simplicial level $s$ the $v$th term is the colimit of
+\[
+                     F^{v_0} A\otimes\cdots\otimes F^{v_s} A,
+                     \qquad \sum v_i\ge v ,
+\]
+over the componentwise decreasing arrows, with tensors over the indicated base. For the absolute construction we forget the $R$-module structure before forming the tensors.
+
+\begin{lemma}\label{lem:Fconn}
+Both $F^v T(A)$ and $F^v H(A/R)$ have zero homotopy in degrees $h<(v-b)/D$. In the relative case a finite skeleton computes their homotopy through any fixed degree, uniformly under base change.
+\end{lemma}
+\begin{proof}
+Level $s$ is concentrated in degrees at least $(v-(s+1)b)/D$. The normalized term is a retract of that level by the simplicial splitting. Its contribution to the realization lies in degrees at least
+\[
+                  (v-b)/D+s(1-b/D).
+\]
+This tends to infinity. In the relative case the levels are perfect. In fact every finite filtration is obtained by finite extensions from one-step filtrations, for which the convolution statement is immediate.
+\end{proof}
+
+The filtration pieces for the absolute construction are $T(R)$-modules by the action of the constant coefficient algebra $R$ placed in filtration zero. We use the base change formulas
+\begin{align}
+ F^v T(A)\otimes_{T(R)}T(R')&\simeq F^v T(A\otimes_R R'),\label{eq:Fbase}\\
+ F^v T(A)\otimes_{T(R)}R&\simeq F^v H(A/R).\nonumber
+\end{align}
+For the first formula one uses the symmetric monoidality of the cyclic bar construction and its compatibility with geometric realizations. Namely present scalar extension by a two-sided bar construction, apply the cyclic bar construction levelwise, and interchange realizations. The coefficient terms have pure filtration zero, so tensoring with them acts levelwise on the filtration. For the second formula take the tensor product over the simplicial $T(R)$ construction with $R$ by the multiplication augmentations before realization. At level $s$ this replaces the absolute tensor product of the $s+1$ modules by their tensor over $R$, by scalar extension along $R^{\otimes(s+1)}\to R$. These arguments also give compatibility with the underlying unfiltered formulas.
+
+For the Frobenius we use \cite[Appendix A]{AMMN} and \cite[Proposition C.5.2 and Remark C.5.3]{HW}. In the filtered cyclic bar construction there is a natural map
+\begin{equation}\label{eq:Ffrob}
+                    F^v T(A)\longrightarrow(F^{pv}T(A))^{tC_p}
+\end{equation}
+compatible with the ordinary Frobenius. No boundedness of $A$ in nonnegative degrees is required to construct this map. The factor $p$ comes from the $p$-fold tensor in the Tate diagonal.
+
+\begin{proposition}\label{pr:Fpos}
+Let $R\subset k$ be as in \S\ref{sub:Fspread}. Let $F^\bullet A$ over $R$ satisfy \eqref{eq:Fcond} with the finiteness conditions above, and let $\Perf(A)\to\D$ be an $R$-linear functor into a smooth proper category over $R$. Then for every $v>0$ the map
+\[
+       \pi_*F^v H(A_k/k)\longrightarrow\HH_*(A_k/k)
+                            \longrightarrow\HH_*(\D_k/k)
+\]
+is zero.
+\end{proposition}
+\begin{proof}
+Fix the degree $i$. It suffices to prove vanishing on closed fibers for $p$ large by Lemma~\ref{lem:Fconn} and \S\ref{sub:Fspread}. Use the notation $A_l,\D_l$ after passage to such a fiber. Since $v-b>-D$, Lemma~\ref{lem:Fconn} makes $F^v T(A_l)$ connective. It has a connective lift over $T(W_2(l))$ by \eqref{eq:Fbase} and the same lemma. Thus every element of $\pi_i F^v H(A_l/l)$ lifts to $\pi_i F^v T(A_l)$ by Lemma~\ref{lem:Flow}.
+
+By naturality and \eqref{eq:Ffrob} the map on this lift followed by \eqref{eq:Fdetect} factors through
+\[
+       (F^{pv}T(A_l))^{tC_p}\longrightarrow
+       (F^{pv}H(A_l/l))^{tC_p}\longrightarrow H(\D_l)^{tC_p}.
+\]
+Before taking Tate fixed points the map giving the last arrow has source concentrated in degrees at least $(pv-b)/D$ and target bounded above independently of $p$. For large $p$ it is zero by orthogonality, also in complexes with $C_p$-action, whose $t$-structure is detected on the underlying objects. The last arrow is therefore zero. Lemma~\ref{lem:Fdetect} kills the image of the lift in $\pi_i T(\D_l)$. Reducing modulo $\sigma$ proves the required vanishing.
+\end{proof}
+
+The assertion allows a nonsmooth source. In particular the necessary injectivity after passage to Tate fixed points is used exclusively for the target.
+
+\section{The radical and the skeletal filtration}\label{sec:Frad}
+
+We construct a filtration satisfying \eqref{eq:Fcond} without assuming any vanishing of the homotopy of $A$. Let $A$ be an associative $R$-algebra with finite projective total homotopy and let $J\subset\pi_*A$ be a graded two-sided ideal. Choose $b\ge1$ such that $J^{b+1}=0$ and suppose all its power filtrations split as filtrations of graded $R$-modules. Put $D=3b$. Prescribe
+\begin{equation}\label{eq:FJ}
+              \pi_h F^v A=(J^{v-Dh})_h,\qquad J^a=\pi_*A\quad(a\le0).
+\end{equation}
+More precisely, for $v=D h+r$, $0\le r<D$, take the pullback of $\tau_{\ge h}A\to(\pi_h A)[h]$ along $(J^r)_h[h]\to(\pi_h A)[h]$. The successive maps are the natural inclusions, using the truncation maps when $h$ changes.
+
+\begin{lemma}\label{lem:Frad}
+Formula \eqref{eq:FJ} admits a multiplicative refinement with underlying associative algebra $A$. If the multiplication is relative to a ring of orthogonal idempotents $L=R^l$, one can take the refinement in $L$-bimodules. The filtration satisfies \eqref{eq:Fcond} universally.
+\end{lemma}
+\begin{proof}
+We give the obstruction argument in order to account for all coherent products. Work in $R$-modules, or in $L$-bimodules with tensor over $L$. The split projectivity ensures that the displayed truncations have the stated homotopy after any scalar extension. For the $s$-fold convolution tensor $Y$ of the indicated filtration, the degree bounds on its terms and on the quotient of $A$ are
+\[
+      F^vY\in\mathcal D_{\ge(v-sb)/D},\qquad
+      A/F^vA\in\mathcal D_{\le(v-1)/D}.
+\]
+Here $\mathcal D$ denotes the module category with homological indexing. The same bound on the second term holds with $v$ replaced by any $w\le v$. Consequently the space of filtered maps
+\[
+                 Y\longrightarrow\big(v\mapsto A/F^vA\big)
+\]
+is truncated in degrees at most $\lfloor(sb-1)/D\rfloor$. Indeed it is the end of the mapping spaces from $F^vY$ to $A/F^wA$ for $v\to w$ in the filtration index, and the bounds hold termwise.
+
+The space of filtered operations with output $F^\bullet A$ is the homotopy fiber over zero of the map from the ordinary operations to this last space, since passing from $Y$ to its colimit gives the ordinary $s$-fold tensor. For $s=2$ the last space is discrete. The obstruction is zero by multiplication of ideal powers. In detail one checks the map to the quotient on each tensor with input indices $v_i$ and $\sum v_i\ge w$. Its source and target overlap in at most one degree, in which the homotopy map vanishes by $J^aJ^c\subset J^{a+c}$. All the relevant mapping spaces into the quotient are discrete, so these vanishings give a compatible null homotopy.
+
+For $s\ge3$ the cell of the associahedron specifying the $s$-ary coherence has dimension $s-2$. Its boundary has already lifted by the lower arities. The prescribed cell in ordinary operations lifts relative to the boundary, since the obstruction in the mapping space to the quotient lies in degree $s-2$ and
+\[
+                    \lfloor(sb-1)/D\rfloor<s-2.
+\]
+This is the inductive construction of a nonunital associative algebra with the specified underlying coherent multiplication. The unit lifts in filtration zero by \eqref{eq:FJ}. Its two unit laws hold up to homotopy in the filtered category by the same lifting argument for paths in arity one, where the quotient mapping space is discrete. The quasi-unit theorem \cite[Theorem 5.4.4.5]{HA} supplies the unital structure.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:Ftrace}]
+Take $A=\End_\C(x)$. The assertion is vacuous for $x=0$. The Jacobson radical $J$ of the finite-dimensional graded algebra $\pi_*A$ is graded, by invariance under the grading torus. After spreading $x$ we can spread this ideal and its power filtrations. To see this, choose bases adapted to the powers and include their coefficients, the matrix entries of multiplication and the finitely many identities expressing the powers by products. Localize so that the bases and all relations remain valid. We do not need the ideal to remain the full radical on closed fibers.
+
+For $j<0$ the class of $f$ lies in $\pi_{-j} F^1 A$ by \eqref{eq:FJ}. For $j=0$ it suffices to treat elements of $J_0$. Indeed after scalar extension to an algebraic closure, write $x$ as a sum of indecomposables, collecting isomorphic summands. The endomorphism algebra in degree zero modulo its radical is the product of the corresponding matrix algebras. Its radical is $J_0$. Indeed $J_0$ is nilpotent, and the grading torus preserves each simple matrix factor of the semisimple quotient. Its fixed algebra there is a product of matrix algebras, by conjugating the torus into a diagonal torus in the projective linear group. Taking fixed parts is exact. A nilpotent element in each matrix algebra has trace zero, hence is a sum of commutators, which can be lifted as commutators in degree zero. The Hochschild trace kills these by cyclicity.
+
+The inclusion of zero-simplices carries $\pi_{-j}F^1 A$ to $\pi_{-j}F^1H(A/k)$. Apply Proposition~\ref{pr:Fpos} to $\Perf(A)\to\C$.
+\end{proof}
+
+\subsection{A normalized bar estimate}
+Assume first $k$ algebraically closed. Choose a list of pairwise nonisomorphic indecomposable objects $y_a$, no two of which are shifts of one another, put $G=\bigoplus_a y_a$, $A=\End(G)$, and take $L=k^l$ from the projections. Then
+\[
+                           \pi_*A/J=L.
+\]
+Indeed in the graded semisimple quotient the primitive idempotents of $\pi_0A$ remain primitive in degree zero, and each graded simple factor is a matrix algebra on a graded vector space. Two such idempotents in the same factor would give mutually inverse homogeneous maps modulo $J$, hence an isomorphism up to shift by nilpotence. Here the matrix description follows by diagonalizing the action of the grading torus in each projective linear group.
+
+Compute $\HH(A)$ by the cyclic bar construction with tensors over $L$ around the circle, writing $B_{\le n}^L(A)$ for its $n$th skeleton. The comparison with the absolute bar over $k$ respects the filtration, and induces an equivalence on realizations also in each filtration step. Indeed this is the relative two-sided bar resolution of $A$ as bimodule followed by the trace. Its terms are induced from $L$-bimodules, and $L$ is a product of copies of the unit with filtration zero. The augmentation is split on forgetting one action by insertion of the unit. This verifies the same resolution argument in filtered objects.
+
+\begin{proposition}\label{pr:Fskeleton}
+With $D=3b$ as in \eqref{eq:FJ}, the image of $\pi_i B^L_{\le n}(A)$ in $\HH_i(\C)$ is zero whenever
+\[
+                              D(i-n)+n>0 .
+\]
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:Frad} over a ring of definition as above, with the indicated idempotents. In the normalized level $s$ the first factor is $A$ and the other $s$ factors are $A/L$, tensored around the circle over $L$. This follows by dividing out the degeneracies inserting a unit. In homotopy each of the latter factors belongs to $J$, so at total internal degree $h$ the convolution filtration is entirely in steps $\ge Dh+s$. This computation on tensors is valid since the underlying filtered modules split into one-step filtrations, by \eqref{eq:FJ} and splitting over $k$. The inclusion of $L$ in $A$ is also split as a map of filtered bimodules.
+
+It follows that in the quotient by $F^1$ the normalized term in degree $i-s$ vanishes for $s\le n$, since $D(i-s)+s\ge D(i-n)+n>0$. The finite skeletal filtration therefore gives
+\[
+              \pi_i\big(B_{\le n}^L(A)/F^1 B_{\le n}^L(A)\big)=0.
+\]
+Every class lifts to filtration one. Apply Proposition~\ref{pr:Fpos} to the realization.
+\end{proof}
+
+\begin{proof}[Proof of the skeletal assertion in Theorem~\ref{th:Fbar}]
+Scalar extension to an algebraic closure detects vanishing. Decompose $\bigoplus x_a$ into indecomposables, possible by properness and idempotent completeness, and choose the $y_a$ as representatives up to shift. The map on Hochschild homology induced by the original object factors on each skeleton through the relative bar for the $y_a$. Explicitly write the object as $\bigoplus_a V_a\otimes y_a$ for finite sums $V_a$ of shifts of $k$. On a cyclic tensor expand the matrices, sum over matching cyclic indices and contract the $V_a$ and their duals by the graded trace. This is a map of cyclic objects since contractions compose by evaluation, and insertion of the identity uses coevaluation. On realization it gives the functorial map by the trace of the evaluation module $\bigoplus V_a\otimes y_a$. Equivalently it is the matrix trace comparison in Morita invariance. No new bars occur. Apply Proposition~\ref{pr:Fskeleton}.
+\end{proof}
+
+\section{Diagonal dimension}\label{sec:Fdim}
+
+Let $\la E\ra_1$ denote the closure under finite sums, shifts and retracts of a set of objects $E$, and $\la E\ra_{n+1}$ its closure under $n$ successive extensions, allowing these same operations at each step. The diagonal dimension is the least $n$ with
+\[
+               \Delta_\C\in\la x^{\op}\boxtimes y\mid x,y\in\C\ra_{n+1}
+                       \quad\text{in }\C^{\op}\otimes\C .
+\]
+Only finitely many objects enter such a presentation. Their sum generates $\C$, as seen by evaluating the diagonal.
+
+\begin{lemma}\label{lem:Fghost}
+Let $A$ be an $E_1$-algebra in $\operatorname{Mod}_k$. If $A$ as bimodule belongs to $\la A\otimes_k A\ra_{n+1}$, then the augmentation from the $n$th skeleton of the two-sided bar construction to $A$ has a section as a bimodule map.
+\end{lemma}
+\begin{proof}
+Write $P=A\otimes_k A$ and $Q=\cofib(P\to A)$. The map from $A$ to the cofiber of the augmented $n$th skeleton is
+\[
+                    A\longrightarrow Q^{\otimes_A(n+1)} .
+\]
+For this description consider the $(n+1)$-cube obtained by tensoring $P\to A$ over $A$. Its total cofiber is the displayed tensor power. The colimit with the final vertex omitted is the $n$th partial realization of the bar construction. Indeed the vertex with $r$ factors $P$ is $A^{\otimes_k(r+1)}$ with the corresponding face maps. The functor from the nonempty subsets of $\{0,\ldots,n\}$ ordered by reverse inclusion to $\Delta_{\le n}^{\op}$ sends a subset of size $r$ to $[r-1]$. It is final. For a direct verification, the category testing finality at $[j]$ is the face poset, with arrows reversed, of partial nondecreasing maps $[n]\dashrightarrow[j]$ with nonempty domain. Its realization is contractible for $j\le n$. In fact first take the cone on all faces missing $n$ by adjoining the value $j$ at $n$. For each $a<j$ attach the cone with value $a$ at $n$ along the complex of partial maps $[n-1]\dashrightarrow[a]$, contractible by induction. The case $n=j=0$ starts the induction.
+
+For any bimodule $M$ the map $P\otimes_A M\to M$ splits on forgetting the left action. Hence every map from a shift of $P$ to $M$ becomes zero upon composition with $M\to Q\otimes_A M$, by the free bimodule adjunction. A composite of $n+1$ maps with this property kills maps out of $\la P\ra_{n+1}$. This follows by induction on an extension triangle, factoring the first composite over the remaining quotient after it kills the subobject. Apply the assertion to the successive maps
+\[
+                  A\longrightarrow Q\longrightarrow\cdots
+                           \longrightarrow Q^{\otimes_A(n+1)}
+\]
+and $\id_A$. The resulting zero composite gives the section.
+\end{proof}
+
+\begin{proof}[Proof of the diagonal assertion in Theorem~\ref{th:Fbar}]
+Take $G$ to be the sum of the objects used in a presentation of length $n+1$ and put $A=\End_\C(G)$. Under the equivalence with perfect bimodules the hypotheses of Lemma~\ref{lem:Fghost} hold. Tensoring its section with the diagonal over the enveloping algebra gives surjectivity
+\[
+               \pi_i\HH_{\le n}(A)\longrightarrow \HH_i(A)=\HH_i(\C).
+\]
+For $0<i$ and $n\le i$ the first assertion makes this map zero.
+\end{proof}
+
+One may retain the numerical refinement in Proposition~\ref{pr:Fskeleton}. If $b$ bounds the radical length as there for the basic generator obtained from the factors of a presentation of the diagonal, and $\HH_i(\C)\ne0$ for $i>0$, the number of extensions satisfies
+\[
+                        n\ge\left\lceil\frac{3b\,i}{3b-1}\right\rceil.
+\]
+Here the basic generator can be taken after extension to an algebraic closure.
+
+\section{The character of a family}\label{sec:Ffam}
+
+Let $T=(\GGm)^a$ be a split torus, $\Lambda=\ZZ^a$ its group of characters. We first prove Theorem~\ref{th:Flog} on $T$. Give $d\log t_i$ weight zero. We distinguish the weight in $\Lambda$ from the homological degree.
+
+\begin{proposition}\label{pr:Ftor}
+For $P\in\C\otimes\Perf(T)$ the Hochschild Chern character
+\[
+           \ch(P)\in\bigoplus_q
+           \HH_{-q}(\C)\otimes_k k[\Lambda]\otimes_\ZZ
+                                     \textstyle\bigwedge^q\Lambda
+\]
+has weight zero. In particular for a family on $\bbA^1$ the character is pulled back from a point.
+\end{proposition}
+\begin{proof}
+Spread $\C$ and $P$ over $R$ as in \S\ref{sub:Fspread}. The character has a canonical lift to relative negative cyclic homology over $R$, obtained by applying the functor defined by $P$ to the unit. Put $\B=\C_R\otimes_R\Perf(R[\Lambda])$. We have
+\[
+              H(\B/R)\simeq H(\C_R/R)\otimes\Sigma^\infty_+ L B\Lambda ,
+              \qquad L B\Lambda=\Map(S^1,B\Lambda).
+\]
+Indeed the cyclic bar construction on the group $\Lambda$ realizes to the free loop space. The connected components are indexed by $\lambda\in\Lambda$ and each is a torus of real dimension $a$ up to homotopy. They give an $S^1$-equivariant direct sum decomposition. The tensor with a suspension spectrum in this formula is over the sphere.
+
+The complex $H(\B/R)$ is bounded above by a fixed integer independent of the character. Thus passage to circle homotopy fixed points commutes with this direct sum in every given degree. For example, evaluate on finite skeleta of the free contractible circle space and use the uniform upper bound to see that the groups stabilize in each degree. The negative cyclic character in degree zero has only finitely many weights. Write $E\subset\Lambda$ for their set. The relative character after reduction to $l$ has weights in the same $E$ by functoriality.
+
+On the closed fiber take the class $z\in\pi_0 T(\B_l)$ of the object, obtained from the sphere unit by the functor defined by $P_l$. Its two images in $\pi_0 H(\B_l)^{tC_p}$ agree. One is given by \eqref{eq:Fdetect}, without assuming $\B_l$ proper, and the other by the relative negative cyclic character under
+\[
+                H(\B_l)^{hS^1}\longrightarrow H(\B_l)^{hC_p}
+                                      \longrightarrow H(\B_l)^{tC_p}.
+\]
+This equality follows from the equality for the unit in the cyclotomic sphere and naturality, followed by the relative augmentation.
+
+Now $T(\B_l)=T(\C_l)\otimes\Sigma^\infty_+ L B\Lambda$. The cyclotomic Frobenius sends the weight $\lambda$ into weight $p\lambda$, by the $p$-fold covering of the source circle \cite[Corollary IV.3.3]{NScyc}. More precisely the Frobenius on the product is obtained from that on the two factors by the lax tensor structure of Tate fixed points. In the component $p\lambda$, the affine loops
+\[
+                 s\longmapsto x+p\lambda s\qquad
+                    (x\in\RR^a/\ZZ^a,\ s\in\RR/\ZZ)
+\]
+are fixed by $C_p$ and their inclusion is an equivalence on underlying spaces, hence an equivalence of spaces with $C_p$-action. The $p$-fold covering identifies the affine loops of weight $\lambda$ with these loops via the identity on $x$. Thus, after projecting to $p\lambda$, the map \eqref{eq:Fdetect} on the summand of weight $\lambda$ identifies with \eqref{eq:Fdetect} for $\C_l$ tensored with the suspension spectrum of the torus with a disjoint base point. This finite spectrum with trivial $C_p$-action commutes with the Tate construction and splits stably into spheres. The resulting map is injective on homotopy by Lemma~\ref{lem:Fdetect}. Other weights have zero projection to this component. This argument only uses projections from Tate fixed points, with no interchange of the Tate construction and infinite sums.
+
+For $p$ sufficiently large every $p\lambda$ with $\lambda\ne0$ is outside $E$. The equality of the two images of $z$ proves that $z$ is zero in each such input weight. Reduction along $T(\B_l)\to H(\B_l)$ and passage to characteristic zero prove the assertion on $T$. The restriction from $\bbA^1$ to $\GGm$ is injective on the displayed Hochschild groups, and $d\log t$ has a pole at zero. This proves the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:Fga}
+For $P\in\C\otimes\Perf(\bbA^1)$ the trace of the first order deformation of $P_x$ is zero for every $x\in\bbA^1(k)$.
+\end{corollary}
+\begin{proof}
+Contract $\ch(P)$ by the degree-one Hochschild cohomology class $\partial_t$ on the affine line, then restrict to $x$. This gives the trace in question. Indeed the bimodule extension representing the derivation uses the two maps $t\mapsto t,t+\epsilon$ into $k[t,\epsilon]/(\epsilon^2)$. Its action on $P$ restricts to the connecting morphism of the first order deformation, up to the boundary sign. The trace of the action of a cohomology class on an object is its cap product with the character, by composition inside the trace coend. The contraction vanishes by Proposition~\ref{pr:Ftor}.
+\end{proof}
+
+\subsection{Extension across a divisor}
+
+After passing to an algebraic closure, the following argument reduces extension of the forms to the split torus. We include the details since cancellation under trace can occur even at points where a finite projection is étale.
+
+\begin{lemma}\label{lem:Fpush}
+Let $f\colon U\to V$ be finite dominant between smooth integral varieties. For an object over $U$ with coefficients in $\C$ the generic value of $\omega_q(f_*P)$ is the field trace of $\omega_q(P)$, with differentials identified by separability.
+\end{lemma}
+\begin{proof}
+One can restrict to the finite étale locus and then pass to an étale cover on which the map becomes a disjoint union of isomorphisms. The claim there is additivity of the character under direct sum. Formation of the components on forms commutes with étale restriction. Since this cover detects equality on differential forms, the result follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:Flog}]
+We may work over an algebraic closure, and apply a linear functional on $\HH_{-q}(\C)$ to obtain a scalar form $\omega$. For all $q$ it suffices to check membership in $\Omega^q_X(\log D)$ at the generic points of $D$, by local freeness. Let $D_0$ be one component, write $D'=D-D_0$, and let $n=\dim X\ge1$.
+
+Take a sufficiently high power $L$ of a very ample line bundle. We use finite projections $f\colon X\to\bbP(a,1,\ldots,1)$ to weighted projective space given by
+\[
+                  s_0=d_0 r\in H^0(X,L^a),\qquad s_1=d' r_1,\quad
+                  s_2,\ldots,s_n\in H^0(X,L),
+\]
+where $d_0,d'$ are the canonical sections of $D_0,D'$ and $a$ will be chosen after the sections of weight one. The residual bundle $L(-D')$ is very ample. Choose $s_1,\ldots,s_n$ generally first. Their common zero locus is finite and avoids $D_0$. Indeed $s_1$ is nonzero at the generic point of $D_0$ and the remaining sections are base point free. On $D_0$ they define a finite surjective map to the hyperplane $H_0=\{z_0=0\}\simeq\bbP^{n-1}$ by ampleness. Choose a general closed point $y$ there off the other coordinate hyperplanes. Its preimages $x_1,\ldots,x_e$ on $D_0$ are distinct, away from $D'$, and the map on $D_0$ is étale there. For $a$ sufficiently large, the values of $r$ in $H^0(X,L^a(-D_0))$ can be prescribed independently at all these points and at the finite base locus. Choose them nonzero. There is no common zero of the sections. The resulting projection is finite since the pullback of the ample invertible sheaf $\OO(a)$ is $L^a$, étale at the $x_j$, and $f^{-1}(T)\subset U$ for the coordinate torus $T\subset\bbP(a,1,\ldots,1)$.
+
+Suppose $\omega$ has a pole as a section of the logarithmic bundle along $D_0$, of order $m>0$. In a local equation $u$ for $D_0$ its leading coefficient in a logarithmic frame is
+\[
+            u^{-m}\big(d\log u\wedge \alpha+\beta\big)
+\]
+with $\alpha,\beta$ tangential forms on $D_0$, at least one generically nonzero. For $q=0$ only $\beta$ occurs. Choose $y$ also general with respect to these coefficients. In the parameter $t=z_0/z_1^a$ one has $f^*t=u c$ with $c$ a unit at each $x_j$ depending linearly on $r$. The normal coefficient of $t^{-m}$ in the field trace in a logarithmic frame at $y$ is the sum of the transported $\alpha(x_j)$ multiplied by $c(x_j)^m$. If $\alpha$ is identically zero, the tangential coefficient is the analogous sum for $\beta$. Indeed $d\log u=d\log t-d\log c$, and the regular differential of the unit makes no contribution to the leading normal coefficient. All other branches over $y$ come from points in $U$, since $y$ avoids $\{z_1=0\}$. Their trace is regular. This last assertion also holds at ramification, either by the trace on regular forms for a finite map of smooth varieties, or by testing at the generic point of the hyperplane, where in a tame parameter $t=v^a$ a regular normal differential has coefficient divisible by $v$ in the frame $d\log t$.
+
+At least one of the indicated sums is nonzero for general $r$. Indeed the $c(x_j)$ vary independently, while the identifications on the tangent spaces of $D_0$ are fixed. This is the reason for allowing $s_0$ to have higher weight. This contradicts Proposition~\ref{pr:Ftor} and Lemma~\ref{lem:Fpush}, since any constant combination of exterior products of $d\log t$ and $d\log(z_i/z_1)$ for $i\ge2$ has at most logarithmic poles on $H_0$.
+
+\end{proof}
+
+\section{Bounds for powers of the Serre functor}\label{sec:Fcy}
+
+Write $\E_\D=\Fun_k(\D,\D)\simeq\D^{\op}\otimes\D$ for a smooth proper $\D$. We use the identification
+\begin{equation}\label{eq:Fcap}
+ \Tr_{\Delta_\D}(u)=u\cap(-)
+     \quad\text{in }\HH_{-i}(\E_\D)=\End^{-i}(\HH_\bullet(\D)),
+                 \qquad u\in\HH^i(\D).
+\end{equation}
+In fact the identity of the diagonal gives the identity operator under trace duality. The endomorphism $u$ is the action on this object of the cohomology class from the output factor. Inserting this endomorphism in the trace coend acts by cap product on that factor, giving \eqref{eq:Fcap}. We also use the identification of Hochschild homology with the mapping complex from the inverse Serre functor to the diagonal, by smooth proper duality.
+
+\begin{proposition}\label{pr:Fcy}
+Suppose $\D\ne0$ and $S_\D\simeq[e]$. Then
+\[
+ e\ge0,\qquad \HH^i(\D)=0\quad(i\notin[0,2e]),\qquad
+                  \HH^0(\D)\text{ is finite étale over }k.
+\]
+Every family of autoequivalences over $\bbA^1$ through the identity has zero tangent at the identity.
+\end{proposition}
+\begin{proof}
+Cap product with the volume class in $\HH_e(\D)$ given by the Serre isomorphism identifies $\HH^i(\D)$ with $\HH_{e-i}(\D)$. Apply Theorem~\ref{th:Ftrace} in $\E_\D$ to \eqref{eq:Fcap}. This proves the negative degree assertion and reducedness in degree zero, geometrically since it applies after scalar extension. The Serre functor of $\E_\D$ is $[2e]$, proving the upper bound and $e\ge0$. Apply Corollary~\ref{cor:Fga} to the same diagonal for the last assertion.
+\end{proof}
+
+From here on $k$ is algebraically closed. For an indecomposable nonzero $\C$ assume $S^m\simeq[d]$ and write $\delta=d/m$. We pass to a cyclic group acting by a shifted Serre functor on a tensor power. An action must be constructed before using the vanishing of negative Hochschild cohomology.
+
+\begin{lemma}\label{lem:Fcover}
+For $N=2m^3$ put $\B=\C^{\otimes N}$, $e=N\delta$ and $\tau=S_\B[-e]$. There is a coherent $C_m$-action generated by $\tau$ such that
+\[
+            \D=\B^{hC_m}\quad\text{is smooth proper with}\quad S_\D\simeq[e].
+\]
+The action is the diagonal of $m$ copies of an action on $\C^{\otimes 2m^2}$.
+\end{lemma}
+\begin{proof}
+The finite-dimensional commutative algebra $\HH^0(\C)$ is local since an idempotent splits the identity and the category. The same holds for all tensor powers. Indeed in the graded-commutative algebra $\HH^\bullet(\C)$ all homogeneous elements of nonzero degree are nilpotent, and they generate a nilpotent ideal together with the radical in degree zero. Products in opposite degrees belong to the radical in degree zero. Use the tensor formula for Hochschild cohomology and take degree zero.
+
+On $\B_0=\C^{\otimes 2m}$ take $s=S_{\B_0}[-2d]$ and choose $\theta\colon s^m\simeq\id$. In the homotopy category the two reductions of $s^{m+1}$ differ by a unit $c$ of $Z=\HH^0(\B_0)$. With the conjugation action of $s$ on $Z$, one has
+\[
+                         c\,s(c)\cdots s^{m-1}(c)=1.
+\]
+Indeed moving the reduction past $m$ factors compares the two reductions of $s^{2m}$ by $\theta$, which agree by naturality. Changing $\theta$ by a central unit changes $c$ by a multiplicative coboundary. Its residue in $k^\times$ has $m$th power one.
+
+Replace $s$ and $\theta$ by their $m$th external tensor powers on $\B_1=\B_0^{\otimes m}$. Now the defect has residue one. Its logarithm is an element of the radical of $\HH^0(\B_1)$ with norm zero, hence is a coboundary by averaging. Exponentiate to adjust the reduction, making it commute with the generator. Reduction of powers modulo $m$ now gives a group action up to the first coherence, equivalently a lift to the $2$-truncation of the classifying space of autoequivalences. Indeed the associativity constraint for three powers is precisely independence of the order of these reductions.
+
+The higher homotopy groups of that classifying space in degrees $a\ge3$ are $\HH^{2-a}(\B_1)$. All subsequent obstructions vanish since the positive cohomology of $C_m$ with coefficients in a $k$-vector space is zero. This gives a coherent action. Take its $m$-fold diagonal as in the statement.
+
+For a finite group of invertible order the fixed category is smooth proper \cite[Proposition 3.15]{BP}. Recall the kernel calculation. Mapping complexes are invariant summands. By induction and forgetting,
+\[
+          \E_\D\simeq(\B^{\op}\otimes\B)^{h(C_m\times C_m)} .
+\]
+Indeed tensoring the two equivariant categories gives the displayed functor, fully faithful by the formula for mapping complexes on external products. Objects induced from external products generate the right side since every object is a summand of the induction of its underlying object. The identity kernel corresponds to induction of $\Delta_\B$ from the diagonal subgroup, as seen by forgetting both actions, which gives the sum of all translates with their permutation structure. This also exhibits the perfect diagonal. Adjunction yields
+\begin{equation}\label{eq:Fsector}
+      \HH^l(\D)=\bigoplus_{a\in\ZZ/m}
+                          \Nat(\id_\B,\tau^a[l])^{C_m}.
+\end{equation}
+The multiplication is composition with translates. This follows by extending each map on the identity summand to the other summands by equivariance.
+
+The Serre functor on $\D$ is induced by the canonically equivariant $S_\B$, by taking invariants of the perfect pairings. Its commutation with $\tau$ is the ordinary commutation of powers and an even shift. In fact the Serre trace is invariant under the Serre functor by naturality of the pairing and an even shift preserves the trace. Thus the identification $S_\B=\tau[e]$ respects the equivariant structures, where $\tau$ is equipped with the commutation coming from the cyclic action. This can be checked in degree zero on the generator, since maps between equivariant kernels are computed by invariants on homotopy groups. The latter $\tau$ acts as the identity on $\D$ by the linearizations. This gives $S_\D\simeq[e]$.
+\end{proof}
+
+\begin{proof}[Proof of the degree and center assertions of Theorem~\ref{th:Ffrac}]
+Use Lemma~\ref{lem:Fcover}. The category $\D$ is nonzero by induction. Hence $\delta\ge0$ by Proposition~\ref{pr:Fcy}. Suppose $\Nat(\id_\C,S^j[i])$ contains a nonzero element. Its $2m^2$-fold external tensor power is nonzero in
+\[
+           \Nat\big(\id_{\B_1},(s^{\boxtimes m})^j[2m^2(i+j\delta)]\big).
+\]
+Choose a nonzero eigenvector in this space for the cyclic action. Its $m$th external tensor power is invariant and gives a nonzero element in sector $j$ of \eqref{eq:Fsector} with $l=N(i+j\delta)$. Proposition~\ref{pr:Fcy} proves the bounds.
+
+For $i=j=0$ the same argument applied to a nonzero nilpotent in $\HH^0(\C)$, choosing the eigenvector in the invariant radical of the local ring at the intermediate stage, gives a nonzero nilpotent in $\HH^0(\D)$. This is impossible, so $\HH^0(\C)=k$. The negative bound for $j=0$ now gives $\HH^0(\B)=k$ as well.
+
+If $i+j\delta=0$, the constructed homogeneous class has $m$th power in the identity sector $k$ of $\HH^0(\D)$. This power is nonzero by reducedness. Hence the class is invertible, which by sector multiplication gives
+\[
+                          (S^j[i])^{\boxtimes N}\simeq\id_\B.
+\]
+Put $V=S^j[i]$. Expand the isomorphism and its inverse by Künneth. Some composite term is nonzero on every factor. Each degree of this term in $\HH^\bullet(\C)^{\otimes N}$ is zero since their sum is zero and the degrees are nonnegative. Thus $\id_\C$ splits off a shift of $V$. Since its degree-zero endomorphism ring is $k$, this shift of $V$ equals the identity. The shift is zero by taking external powers again and using properness. For the upper endpoint use Serre duality in $\E_\C$, which carries the nonvanishing to $(2-j,-i)$ since the Serre functor takes the diagonal to $S^2$.
+\end{proof}
+
+\begin{corollary}
+For $\delta=0$ one has $\C\simeq\Perf(k)$.
+\end{corollary}
+\begin{proof}
+The diagonal is exceptional by the bounds. Its character in $\HH_0(\E_\C)$ is nonzero since its Euler characteristic with itself is one, by the trace pairing \cite{Lef}. Thus $\HH_\bullet(\C)\ne0$ by Künneth. By duality $\Nat(\id,S[i])$ is nonzero for some $i$, so the endpoint assertion gives $S\simeq\id$.
+
+Now the exceptional diagonal generates an orthogonal summand of $\E_\C$, which is indecomposable by the tensor formula for $\HH^0$. Therefore $\E_\C\simeq\Perf(k)$. For any nonzero indecomposable $x\in\C$, the graded endomorphism algebra of $x^\op\boxtimes x$ is a graded matrix algebra. Its tensor factor $\Ext^\bullet(x,x)$ must be graded simple. In this factor the radical in degree zero together with all nonzero degrees forms a proper graded ideal, since a product in opposite nonzero degrees cannot be invertible. Indeed $x$ cannot split off a nontrivial shift of itself by properness and indecomposability. Hence $x$ is exceptional. Its summand in $\C$ is again orthogonal, proving the assertion.
+\end{proof}
+
+\section{The torus and negative \texorpdfstring{$K$}{K}-theory}\label{sec:Ftorus}
+
+Let $B=\Aut^0(\C)$ be the identity component of the group of autoequivalences up to isomorphism. In view of the center and negative-degree assertions proved above, \cite[Proposition 8.2 and Lemmas 8.10--8.11]{HP} give a smooth connected algebraic group of finite type, with Lie algebra $\HH^1(\C)$. Its stack of lifts to kernels is a $\GGm$-gerbe.
+
+\begin{lemma}\label{lem:Flift}
+If $\GG_a$ or $\GGm$ is a subgroup of $B$, there is a family of autoequivalences of $\D$ from Lemma~\ref{lem:Fcover} parametrized by that group, with value the identity at the origin or unit and with nonzero infinitesimal class there.
+\end{lemma}
+\begin{proof}
+Write $U$ for the subgroup. Its Brauer group vanishes by regularity and Tsen's theorem, so we may choose a family of kernels lifting its inclusion. Normalize it at the identity. Its tangent is the nonzero tangent of the inclusion. Let $F$ act by this family on the first factor of $\B$ and by the identity on the others. Its tangent remains nonzero by Künneth.
+
+There is an isomorphism $F\tau\simeq\tau F$ by relative Serre duality. Choose it to be the identity at the base point. Its $m$-fold comparison with the given power reduction is a scalar unit on $U$, since $\HH^0(\B)=k$. For $U=\GG_a$ this scalar is one. For $U=\GGm$ it is $t^a$ for an integer $a$. Pull the family back by $t\mapsto t^m$ and multiply the commutation isomorphism by the inverse of the appropriate character to make the comparison one. The tangent remains nonzero since the characteristic is zero. These data give a coherent equivariant functor, because the spaces of isomorphisms of equivalences are discrete by the negative-degree vanishing, also on the affine parameter space.
+
+Pass to $\D$. To detect the tangent of the induced family precompose with induction and postcompose with forgetting. The resulting family on $\B$ is the direct sum of the translates of $F$. The projection of its first order class to the entry indexed by the identity on both sides is the original nonzero class, as desired.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:Ffrac}]
+A subgroup $\GG_a$ would contradict Proposition~\ref{pr:Fcy} by Lemma~\ref{lem:Flift}. The connected affine part in Chevalley's theorem is therefore a torus. It is central because the group is connected and the automorphisms of a torus as a group are discrete. The commutator consequently descends to a map from the product of two abelian varieties to this torus, and is constant. This proves the semiabelian assertion.
+\end{proof}
+
+\begin{corollary}
+Let $A$ be an indecomposable finite-dimensional $k$-algebra of finite global dimension with $S^m\simeq[d]$ on $\Perf(A)$. Then $Z(A)=k$, the connected outer automorphism group of $A$ is a torus, and $\HH^i(A)=0$ for $i>2d/m$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:Ffrac}. The connected outer automorphism group is affine and injects into the connected autoequivalence group via the twisted regular bimodule. The kernel before passage to the outer group consists exactly of inner automorphisms. In characteristic zero this gives an inclusion of algebraic groups, proving the result.
+\end{proof}
+
+\begin{proposition}\label{pr:Fob}
+If $B$ has a positive-dimensional torus, then for the smooth proper category $\E_\D$ one has
+\[
+                    K_{-1}(\E_\D)\ne0.
+\]
+More precisely the trace $K_{-1}(\E_\D)\to\HH_{-1}(\E_\D)$ is nonzero. In particular $\D$ is not geometric.
+\end{proposition}
+\begin{proof}
+Write $\A=\E_\D$ and take the family $P$ from Lemma~\ref{lem:Flift} over $\GGm$. By Proposition~\ref{pr:Ftor} its character has the form
+\[
+                  \ch(\Delta_\D)\otimes 1+v\otimes d\log t.
+\]
+The coefficient $v$ is nonzero. Indeed contracting by $t\partial_t$ at $1$ gives the Hochschild trace of the infinitesimal class of $P$ as in Corollary~\ref{cor:Fga}. By \eqref{eq:Fcap} and cap product with the volume of $\D$ this trace detects the class.
+
+Apply the Mayer--Vietoris boundary for the cover of $\bbP^1$ by its two affine lines, with coefficients in $\A$. The class $[P]$ goes to $K_{-1}(\A\otimes\Perf(\bbP^1))$. Its Hochschild trace is the corresponding boundary of the character by naturality of the nonconnective Dennis trace. Indeed, corepresentability by the unit in localizing motives \cite[Theorem 5.25]{HSS} gives this transformation from the class of $1\in\HH_0(k)$, and its value on the class of an object is the character used above. Here both theories are localizing invariants, and the cover sequence follows by localization and excision for perfect complexes, which persists after tensoring with $\A$. The boundary of $d\log t$ is a generator of $H^1(\bbP^1,\Omega^1)$, so the resulting trace is nonzero. Equivalently this is the elementary Čech calculation of the cokernel of the two affine charts on one-forms. The projective bundle decomposition in both invariants gives the assertion on $\A$ itself.
+
+If $\D$ were admissible in $\Perf(X)$ for smooth projective $X$, then $\A$ would be admissible in $\Perf(X\times X)$ by exterior product and duality. Its negative $K$-theory would vanish by regularity.
+\end{proof}
+
+Thus a torus in the connected outer automorphism group of a fractionally Calabi--Yau finite-dimensional algebra of finite global dimension would give a counterexample to geometricity by the indicated cyclic construction. The existence of such an algebra is left open. The center and degree conditions in Theorem~\ref{th:Ffrac} hold unconditionally in characteristic zero.
+
+\section{Rationality in each parity}\label{sec:Frat}
+
+There is another application of the comparison in \S\ref{sec:Fphi}. Let $\C$ be smooth proper over a field $k$ of characteristic zero and put
+\[
+    V_e=\bigoplus_{j\equiv e\ (2)}\HH_j(\C),\qquad e=0,1.
+\]
+An exact endofunctor $F$ acts on each $V_e$ by an operator $F_e$. This action factors through $K_0$ of the category of endofunctors by additivity. We prove that the two polynomials $\det(1-tF_e)$ belong to $\QQ[t]$. Rationality of their quotient follows already from the integral supertrace formula \cite{Lef}. Common factors of the two polynomials disappear in that argument.
+
+\begin{lemma}\label{lem:Ffp}
+Let $R$ be an integral domain of finite type over $\ZZ$ and of characteristic zero. Suppose $c\in R$ maps into the prime field at every closed point of a nonempty open of $\Spec R$. Then $c\in\QQ$.
+\end{lemma}
+\begin{proof}
+If $c$ is transcendental, the morphism to $\bbA^1_\ZZ$ defined by $c$ is dominant and its image on the given open contains a nonempty open. The latter contains closed points of residue degree greater than one over the prime field. A closed point in the fiber over any such point contradicts the hypothesis.
+
+For algebraic $c$, localize at an integer to make $c$ integral over the localized base. Write $L=\QQ(c)$. After another localization $\ZZ[c]$ over that base is the localized ring of integers of $L$. Again the image contains a nonempty open of its spectrum, so all but finitely many rational primes split completely in $L$. Indeed at each prime of $L$ in the open the residue of $c$ generates the residue field. Chebotarev applied to a Galois closure gives $L=\QQ$ \cite[Theorem 28.9]{Cheb}.
+\end{proof}
+
+\begin{proposition}\label{pr:Ffp}
+Let $l$ be a perfect field of characteristic $p>2$. Suppose $\D/l$ satisfies the hypotheses of Lemma~\ref{lem:Fdetect}. Let $U$ be a linear endofunctor. Then the characteristic polynomial of $U$ on either parity of $\HH_\bullet(\D)$ is defined over $\Fp$.
+\end{proposition}
+\begin{proof}
+For $e=0,1$ there is a natural Frobenius-semilinear isomorphism
+\begin{equation}\label{eq:Fcart}
+ \pi_e\big(T(\D)[1/\sigma]\big)
+                    \xrightarrow{\sim}\mathrm{HP}_e(\D/l)
+\end{equation}
+by \cite[Proposition 2.15]{Ma}. The two sides have finite functorial filtrations with the same graded terms $\HH_j(\D)$, $j\equiv e\bmod 2$, up to the one-dimensional coefficient factors.
+
+Indeed $T(\D)$ is free over $T(l)$ by \cite[Proposition 3.8]{Ma}. On the left filter by the images of $\sigma^{-b}\pi_{e+2b}T(\D)$ as $b$ increases. Taking the quotient by the preceding image gives $\HH_{e+2b}(\D)$ by reduction modulo $\sigma$. Only finitely many quotients are nonzero. On the right use the periodic cyclic filtration and degeneration \cite[Proposition 3.9]{Ma}. The coefficient factors are fixed by $U$. Thus the two characteristic polynomials before applying the semilinear comparison agree coefficient by coefficient. By naturality of \eqref{eq:Fcart} one is also the Frobenius transform of the other. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:Frat}]
+Use \S\ref{sub:Fspread} with the endofunctor, regarded as a perfect kernel on $\C^\op\otimes\C$. After localization both parity spaces are finite free over $R$ and their endomorphisms commute with scalar extension. Proposition~\ref{pr:Ffp} applies on the closed fibers after excluding small primes. Apply Lemma~\ref{lem:Ffp} to the coefficients. The same characteristic polynomials occur on periodic cyclic homology by degeneration in characteristic zero.
+
+Every integral class is represented by a single endofunctor, by direct sums and shifts. For rational classes one clears denominators. This proves all assertions.
+\end{proof}
+
+\begin{corollary}\label{cor:Fgal}
+Suppose $F$ acts with finite order on Hochschild homology. In either parity the multiplicity of a root of unity as an eigenvalue depends only on its order. Every torsion subgroup of the image of the group of autoequivalences on $\HH_\bullet(\C)$ is finite, of order bounded in terms of the total dimension.
+\end{corollary}
+\begin{proof}
+The first assertion follows by cyclotomic irreducibility. Only finitely many orders occur for a fixed bound on the dimension, by the degrees of the cyclotomic polynomials. Here is a direct argument for the group assertion. Over an algebraic closure take the semisimplification of the representation of the torsion subgroup. This retains faithfulness because a unipotent element of finite order is trivial. The span of the image is a semisimple algebra and the ordinary trace pairing is nondegenerate on it, being a sum of the usual matrix trace pairings with positive multiplicities. Take a basis of group elements in this algebra. Each element is determined by its traces against this basis. All these traces are rational integers of absolute value at most the dimension $b$, so the order is at most $(2b+1)^{b^2}$.
+\end{proof}
+
+\subsection{The ordinary trace pairing}
+
+Put $\E_\C=\Fun_k(\C,\C)$ and $R_\QQ=K_0(\E_\C)\otimes_\ZZ\QQ$, with product given by composition, and write $\rho$ for its action on $V=V_0\oplus V_1$. Define
+\begin{align*}
+ B(x,y)&=\Tr\big(\rho(x)\rho(y)\mid V\big),\\
+ B_s(x,y)&=\Tr\big(\rho(x)\rho(y)\mid V_0\big)
+                        -\Tr\big(\rho(x)\rho(y)\mid V_1\big).
+\end{align*}
+These are rational pairings by Theorem~\ref{th:Frat}. A radical below refers to a bilinear pairing.
+
+\begin{theorem}\label{th:Falg}
+Set $A=R_\QQ/\rad B$. Then $A$ is finite-dimensional semisimple over $\QQ$. The kernel of $\rho(R_\QQ)\to A$ is nilpotent. The passage to $R_\QQ/\rad B_s$ deletes precisely the simple factors on which the two parities have the same multiplicities after semisimplification and extension to an algebraic closure.
+
+The integral image in $R_\QQ/\rad B_s$ is a finitely generated abelian group. In particular an eigenvalue of an integral correspondence which fails to be an algebraic integer can only come from the deleted factors.
+\end{theorem}
+\begin{proof}
+Extend $k$ to an algebraic closure. Let $D$ be the $k$-span of $\rho(R_\QQ)$ in $\End_k(V)$ and $J$ its Jacobson radical. After semisimplifying the $D$-modules $V_e$ write them as sums of simple modules $S_i$ with multiplicities $b_{ei}$. Every simple occurs since $D$ acts faithfully on $V$. Thus the ordinary trace has weights $b_{0i}+b_{1i}>0$ on the matrix factors of $D/J$ and its pairing is nondegenerate there. All traces against $J$ vanish by a composition series. It follows that $\rad B$ is the preimage of $J$.
+
+Choose elements $x_1,\ldots,x_d\in R_\QQ$ giving a $k$-basis of $D/J$. Their Gram matrix for $B$ is invertible and rational. The coordinates of any other element of $R_\QQ$ in this basis modulo $J$ are rational by pairing with the $x_i$. This identifies $A\otimes_\QQ k$ with $D/J$, and proves semisimplicity and the nilpotence statement. Replacing the weights by $b_{0i}-b_{1i}$ gives the assertion concerning the supertrace. In particular the deleted matrix factors together descend to a rational ideal.
+
+For integral $x,y$ the number $B_s(x,y)$ is the Euler characteristic of the categorical trace of the composite, by \cite{Lef}. It is integral. Choose a rational basis of $R_\QQ/\rad B_s$ from integral classes. Pairing with the basis embeds the integral image into a finite product of copies of $\ZZ$. Each element therefore satisfies a monic integral polynomial, by left multiplication on this lattice. This proves the last assertion.
+\end{proof}
+
+\begin{proposition}\label{pr:Fintegral}
+If $\C$ is geometric, the integral image in $A$ is finitely generated and the polynomials in Theorem~\ref{th:Frat} have integral coefficients for every integral class. In particular a failure of integrality would obstruct geometricity. Conversely, integrality of the ordinary traces of all integral classes suffices for finite generation of the integral image in $A$ and for integrality of all the characteristic polynomials.
+\end{proposition}
+\begin{proof}
+For a geometric category embed in $\Perf(X)$ with $X$ smooth projective. Extend the endofunctor by projection and inclusion. The nonzero eigenvalues on periodic cyclic homology are unchanged with multiplicities, by the splitting. The variety and extended kernel are defined over a finitely generated field of characteristic zero. Embed that field in $\CC$. By the topological Chern character comparison for smooth projective schemes \cite{Bl}, the induced maps on periodic cyclic homology preserve, in each parity, the lattice from complex topological $K$-theory modulo torsion. This proves integrality, since the parity polynomials commute with scalar extension by Hochschild homology and degeneration.
+
+Given integral ordinary traces, repeat the lattice argument in the last paragraph of Theorem~\ref{th:Falg} for $B$ in place of $B_s$. An integral element of $A$ acts with algebraic integer eigenvalues on each simple module over an algebraic closure. These give all eigenvalues of $\rho(x)$ for the original integral class $x$, with the stated multiplicities. Rationality gives integral coefficients.
+\end{proof}
+
+The distinction in Theorem~\ref{th:Falg} is necessary for general arguments using only supertraces. For instance a scalar acts with zero supertrace on a space with one basis vector of each parity, whatever the denominator of the scalar. We do not know an example of a smooth proper category exhibiting a nonintegral ordinary trace.
+
+\section{Rational factorizations in families}\label{sec:Fvariation}
+
+Let $S$ be a smooth connected complex variety. We use smooth proper $\Perf(S)$-linear categories and restriction by scalar extension. All the constructions preceding the use of monodromy can be made locally on $S$. On an affine $U=\Spec R$ choose a generator and use its algebra $A$ of endomorphisms. Such a generator exists since the diagonal is a summand of a finite construction from external products, and evaluating it gives generation by the finitely many output objects. Relative kernels are perfect bimodules. The argument applies also to families given by such categories with descent data.
+
+\subsection{An intrinsic connection}
+Write $M=\HH(\A_U/R)$, $H=\HH(R/\CC)$ and $M_0=\HH(\A_U/\CC)$. Circle actions are taken in complexes over $\CC$, and $u$ has homological degree $-2$. In characteristic zero we use mixed complexes, with the action of the fundamental class of the circle of degree one. By the multiplicative Hochschild--Kostant--Rosenberg map,
+\[
+ H=\bigoplus_{a\ge0}\Omega_R^a[a],\qquad
+ D=H/(\Omega_R^{\ge2})=R\oplus\Omega_R^1[1]
+\]
+with mixed differential the de Rham differential. By Hochschild base change $M=M_0\otimes_H R$ \cite[Construction 2.6]{Ma}. In particular there is a natural triangle with circle action
+\begin{equation}\label{eq:Fconn}
+ M\otimes_R\Omega_R^1[1]\longrightarrow M_0\otimes_H D
+                     \longrightarrow M\xrightarrow{\partial}
+                         M\otimes_R\Omega_R^1[2].
+\end{equation}
+This is obtained by tensoring the triangle for the square-zero ideal in $D$. All tensor products of complexes are derived.
+
+Set $V_e=\HP_e(\A_U/R)$ for $e=0,1$, with Hodge filtration $F^a$ given by the image of $u^a$ times negative cyclic homology in the appropriate degree. On periodic homology $\nabla=u^{-1}\partial$ is a connection on $V_e$, choosing the sign giving $d$ on the unit. Indeed on the unit the boundary is $u\,d$. On a module the boundary satisfies the derivation rule over this boundary. In the mixed complex calculation lift a cycle across the square-zero quotient, multiply by a lift of a scalar, and apply the periodic differential. Its two terms give the scalar boundary times the original class and the scalar times the module boundary. One may first resolve the module by free cells over $D$ to compute the ideal triangle. The construction commutes with functors, and with étale base change by the formula for $H$ and the base change of relative Hochschild homology. More generally pullback of the family gives the pullback connection, using the induced map of base differentials in \eqref{eq:Fconn}. The filtration satisfies $\nabla F^a\subset F^{a-1}\otimes\Omega_R^1$ since the original boundary preserves the filtration.
+
+\begin{lemma}\label{lem:Fflat}
+The $V_e$, their filtration steps and $\HH_j(\A_U/R)$ are locally free of finite rank, with
+\[
+                    \gr^a_F V_e=\HH_{e+2a}(\A_U/R).
+\]
+They commute with restriction to geometric points. The maps between successive graded pieces induced by $\nabla$ are given, up to the periodicity identification, by the underlying boundary of \eqref{eq:Fconn} without the circle action.
+\end{lemma}
+\begin{proof}
+$M$ is perfect over $R$. The periodic filtration therefore has only finitely many contributing terms in each degree, with the same assertion in a bounded interval of degrees after any base change, by finite Tor-amplitude. Explicitly, the successive terms are $u^a M$ and the inverse limit for the completed end stabilizes on homology in any bounded range. Thus $V_e$ is coherent and formation of the periodic complex commutes with derived restriction to a point, also seen by using a finite projective resolution of its residue field.
+
+A coherent module with connection on a smooth complex variety is locally free. For example its Fitting ideals are stable by all derivations, by the Leibniz rule on a presentation, and a nonzero such ideal is the unit ideal by differentiation in local parameters. Thus the periodic homology commutes with restriction to a point. Fiberwise Hodge-to-de Rham degeneration \cite{Ma} now shows that in each parity the sum of the dimensions of the Hochschild groups is constant. By upper semicontinuity each dimension is constant, giving local freeness and base change for $M$ on homology. The periodic spectral sequence degenerates by degeneration at the generic point and local freeness, successively for each differential. This proves the filtration assertion and the assertion on the boundary follows by taking associated gradeds.
+\end{proof}
+
+\subsection{Comparison for a scheme}
+For $p\colon X\to U$ smooth projective and $\A_U=\Perf(X)$ this construction gives
+\begin{equation}\label{eq:Fschemes}
+ (V_e,F^a,\nabla)=\bigoplus_j
+ \big(H^{2j+e}_{\rm dR}(X/U),F_{\rm dR}^{a+j+e},\nabla_{\rm GM}\big)
+\end{equation}
+with the usual Gauss--Manin connection. Indeed the Hochschild complex of perfect complexes is computed by descent on $X$ from the affine ones, also relatively \cite{ChTu}. One can use a finite affine cover and intersections, hence a finite Čech totalization, which commutes with the tensor products in \eqref{eq:Fconn}. On smooth affine charts the absolute and relative mixed complexes are the respective differential forms. Passing from $H$ to $D$ on the absolute complex takes the quotient by forms containing two base differentials. There are no higher terms in this base change, by the local splitting of the sequence of differentials as graded bundles. Thus \eqref{eq:Fconn} gives the defining boundary for the Gauss--Manin connection. For the filtration, a summand $H^b(\Omega^c_{X/U})$ with $b+c=2j+e$ occurs at $c-b=e+2a$, giving $c=a+j+e$.
+
+\subsection{The generic diagonal}
+
+Let $K$ be a field and $\D$ smooth proper over $K$. We use the additive quotient
+\[
+ \begin{aligned}
+ Q_\D&=K_0(\Fun_K(\D,\D))\Big/\sum_{X/K}\operatorname{im}(b_X),\\
+ b_X\colon K_0\Fun_K(\D,\Perf(X))&\otimes K_0\Fun_K(\Perf(X),\D)
+                  \xrightarrow{\ \circ\ }K_0\Fun_K(\D,\D),
+ \end{aligned}
+\]
+where $X$ runs over smooth projective schemes, and $o_\D=[\Delta_\D]$ in this quotient. We use only the immediate implication from geometricity to $o_\D=0$.
+
+\begin{proposition}\label{pr:Fsolv}
+Suppose $o_{\A_{\bar\eta}}$ is torsion. Then the connections above on $S$ are flat. If $\pi_1(S^{\rm an})$ is virtually solvable, their monodromy is finite and their Hodge filtrations are horizontal.
+\end{proposition}
+\begin{proof}
+After passage to a connected finite étale cover $U'\to U$ of a nonempty open in $S$, there is a relation
+\[
+                b[\id]=\sum_i [G_i F_i],\qquad b>0,
+\]
+for relative kernels over $U'$, where $F_i$ goes from the restricted family to $\Perf(X_i)$ for a smooth projective $X_i/U'$ and $G_i$ goes back. Indeed the schemes, kernels and equality involving a finite number of cofiber sequences and isomorphisms descend to a finite extension of the function field and then spread after shrinking. On an affine base one uses descent of perfect bimodules by finite construction and base change for their mapping complexes. Shifts absorb signs.
+
+The relation holds on filtered periodic homology with connection. Additivity follows by applying the relative invariant to the arrow category, as for the trace. Consequently the pullback of $V_e$ is a filtered direct summand with connection of the sum in \eqref{eq:Fschemes} for the $X_i$, using $b^{-1}(G_i)_i$ as retraction. Thus the curvature vanishes on a dense open and hence everywhere by local freeness.
+
+The image of $\pi_1(U'^{\rm an})$ in $\pi_1(S^{\rm an})$ has finite index since removal of a proper closed subvariety induces a surjection on fundamental groups. Suppose the latter group is virtually solvable. After a further connected finite étale cover the image is solvable. The local system of $V_e$ there is a complex subsystem of the cohomology local systems in \eqref{eq:Fschemes}. It is semisimple by \cite[(4.2.6)]{DelII}. After restricting once more to the preimage of the identity component of its algebraic monodromy group it is a sum of characters, by triangularization of a connected solvable linear group and semisimplicity on this cover. The covers used here are algebraic by the Riemann existence theorem. Each such character has finite order by \cite[(4.2.8)(iii)]{DelII}, applied to a nonzero projection to one of the cohomology groups. This proves finiteness of the monodromy also on $S$.
+
+On a finite étale cover killing the monodromy the image of our summand consists of flat sections in the fixed part. The Hodge filtration on this fixed part is constant by \cite[(4.1.2)]{DelII}, separately in each cohomological degree. Intersect the fixed filtration with the summand. This gives precisely its filtration because the retraction is filtered. Thus every second fundamental form of $F^a$ vanishes on a dense open and so on $S$.
+\end{proof}
+
+\section{The Kodaira--Spencer operator and rigidity}\label{sec:FKS}
+
+The Kodaira--Spencer class $\kappa$ evaluates on a vector field $v$ as the infinitesimal deformation class in $\HH^2(\A_U/R)$. The Kodaira--Spencer operator is
+\[
+      \theta_v=\kappa(v)\cap(-)\colon\HH_j(\A_U/R)
+                                      \longrightarrow\HH_{j-2}(\A_U/R).
+\]
+We include the identification with the boundary used in \S\ref{sec:Fvariation}, in particular to compare the vanishing test with the operator in \cite{PVV}.
+
+\begin{lemma}\label{lem:FKS}
+The underlying boundary of \eqref{eq:Fconn}, contracted with $v$, is $\theta_v$ up to sign. If $\kappa(v)=0$ on $U$, the two pullbacks of $\A_U$ by $R\rightrightarrows R[\epsilon]/\epsilon^2$, given by $a\mapsto a$ and $a\mapsto a+v(a)\epsilon$, admit an equivalence reducing to the identity.
+\end{lemma}
+\begin{proof}
+Use the generator algebra $A$. Put $W=A\otimes_\CC A^\op$ and $B=A\otimes_R A^\op$. Write $a_v\colon R\to R[[h]]$ for the Taylor homomorphism $\exp(hv)$, and use the two maps $a_v$ and the constant homomorphism to put
+\[
+   \widetilde B=W\otimes_{R\otimes_\CC R}R[[h]],\qquad
+   H_v=R\otimes_{R[[h]]} R=R\oplus R[1].
+\]
+The homomorphism $H\to H_v$ is, after projection to $D$, evaluation of the one-forms on $v$, up to the choice of generator of the conormal line. Indeed the map in degree one is the induced map of conormals and $H$ is free graded commutative on $\Omega_R^1[1]$ over $R$.
+
+Forgetting circle actions, the middle term of \eqref{eq:Fconn} after pushing out by this evaluation is
+\[
+ \HH(A/\CC)\otimes_H H_v
+     = A\otimes_{\widetilde B}A
+     = A\otimes_B(B\otimes_{\widetilde B}A).
+\]
+For the first equality use the bar description $A\otimes_W A$ of absolute homology. Both actions of $R\otimes_\CC R$ on the outside modules factor through $R$. More explicitly, $B\otimes_W A$ has the central action of $R\otimes_{R\otimes_\CC R}R$ from the two ends. Extending this action to $H_v$ gives $B\otimes_{\widetilde B}A$, by associativity of base change, as can also be checked after forgetting the $B$-action where these complexes identify with $H\otimes_R A$ and $H_v\otimes_R A$. Tensor on the left with $A$ over $B$. Thus the boundary is obtained by taking the trace of the connecting morphism of $B$-modules
+\begin{equation}\label{eq:Fchange}
+ A[1]\longrightarrow B\otimes_{\widetilde B}A
+                      \longrightarrow A\xrightarrow{\lambda}A[2].
+\end{equation}
+
+Here is a chain calculation of $\lambda$. Resolve $A$ by an algebra freely generated as a graded $R$-algebra, with differential triangular in the generators. Such a resolution is obtained by adjoining free generators for cycles and for relations successively. Use the same letter for it. Lift $v$ to the derivation $\partial_v$ killing the free generators. The class of the degree-one derivation
+\[
+                           [\partial_v,d_A]
+\]
+as a Hochschild cochain of total degree two is $\kappa(v)$ \cite[\S1.2]{PVV}. In fact the algebra structure in the word basis is constant and this is the first derivative of its differential.
+
+Take the two-sided relative bar resolution $Q$ of $A$ over $B$ and lift its free graded modules to $\widetilde B$. Lift the differential to $d$ by the same formulas in the word bases with the deformed algebra on the left outside factor and unchanged middle and right factors. Then
+\[
+                    d^2=h c,\qquad dc=cd.
+\]
+The lift is graded free and $h$ is a non-zero-divisor on it. Only the left end multiplication of the bar construction can fail to commute with the internal differentials. Thus $c$ lowers the bar length by one. Modulo $h$, followed by the augmentation $Q\to A$, it is zero except at length one, where on $1\otimes x\otimes 1$ it gives $\pm[\partial_v,d_A](x)$. Indeed the end multiplication uses the same word $x$ in the left factor, whose differential has coefficients transformed by $a_v$.
+
+With $\widetilde Q$ the lifted graded module the genuine resolution over $\widetilde B$ is
+\[
+ \left(\widetilde Q\oplus\widetilde Q[1],
+                   \begin{pmatrix} d&h\\-c&-d \end{pmatrix}\right).
+\]
+The square is zero. Projection modulo $h$ on the first term maps to $Q$ with contractible kernel, using $(h x,y)\mapsto(0,x)$ as contracting homotopy on the kernel. The resolution is free with triangular differential, ordering by bar length, then by the triangular filtration on the middle words, with the first copy preceding the shifted copy. Here the word filtration can be given by the multiset of construction stages of the letters, with replacing a letter by finitely many earlier letters decreasing the filtration. It follows by reduction modulo $h$ that \eqref{eq:Fchange} has connecting morphism represented by $\pm c\bmod h$. The identification on the fiber of the augmentation uses multiplication by $h$ between the two copies, the Koszul resolution of the closed point of the parameter. Thus $\lambda=\pm\kappa(v)$. Applying $A\otimes_B(-)$ gives cap product, proving the first assertion.
+
+If this class vanishes, $c\bmod h$ is nullhomotopic on $Q$. Subtract $h$ times a lift of the homotopy from $d$ on $\widetilde Q/h^2$. This makes the square zero. We check perfection and base change over $R[h]/h^2$, since the correction need not preserve the triangular filtration. As an $R$-complex $Q$ is homotopy equivalent to a bounded complex of finite projectives, since it is built from free cells and is perfect over $R$. Transfer the square-zero perturbation to that bounded complex. For chain maps $i,p$ of a homotopy equivalence with $1-ip=d_Q H'+H'd_Q$, and perturbation $h b$, the transferred differential is $d_{\rm fin}+h pbi$ and the map $i-h H'bi$ intertwines the differentials. It is a homotopy equivalence since its cone is graded projective and contractible modulo $h$. Indeed lift a contracting homotopy, then compose it with the inverse of its commutator with the differential, invertible since it is the identity modulo $h$. This also proves the required perfection and derived base change. Perfection over the bimodule algebra follows from its relative smoothness by tensoring a finite presentation of its diagonal with the module. The lifted kernel is an equivalence since its adjunction maps are so after reduction.
+\end{proof}
+
+\subsection{Infinitesimal triviality}
+
+\begin{lemma}\label{lem:Ftrivial}
+Let $\A$ be smooth proper over $S$. Suppose the diagonal has no negative self extensions on the closed fibers. Suppose that locally on the base, for every coordinate vector field, the two first order pullbacks in Lemma~\ref{lem:FKS} are equivalent by an equivalence reducing to the identity. Then $\A$ is étale locally constant.
+\end{lemma}
+\begin{proof}
+Fix a closed point $s$ and étale coordinates $t_1,\ldots,t_r$ centered there. Put $R_j=\OO_{S,s}/\mathfrak m^j$, $J_j=\mathfrak m^j/\mathfrak m^{j+1}$ and $\A_j=\A_{R_j}$. We construct equivalences $\A_s\otimes R_j\to\A_j$ inductively, starting with the identity. The obstruction to lifting such a kernel over $R_{j+1}$ is a class
+\[
+                       o_j\in\HH^2(\A_s)\otimes J_j .
+\]
+We use here the deformation theory of objects in the smooth proper family $\A_s^\op\otimes\A$ over $S$, in particular the tangent complex, functoriality of obstructions under a map of extensions and local finite presentation \cite[\S7]{HP}. A lifting, if it exists, remains an equivalence by the adjunction maps.
+
+For each $l$ apply the homomorphism $R_{j+1}\to R_j[\epsilon]/\epsilon^2$ given by $t_l\mapsto t_l+\epsilon$, leaving the other variables unchanged. The induced homomorphism on ideals is $\partial_l\colon J_j\to R_j$, suppressing $\epsilon$. Over this extension the kernel lifts, by constant extension followed by the equivalence in the hypothesis for $\partial_l$. Thus $o_j$ maps to zero in $\HH^2(\A_s)\otimes R_j$. For this identification use the already chosen equivalence at level $j$, reducing to the identity. The obstruction maps are then $\id\otimes\partial_l$ by base change for maps between perfect kernels. The partial derivatives are jointly injective on homogeneous polynomials of degree $j$ in characteristic zero. Hence $o_j=0$.
+
+The stack of kernels without negative self extensions is algebraic and locally of finite presentation \cite[\S7]{HP}, and the equivalence condition is open by the two adjunction maps and perfectness. Choose a smooth scheme chart at the identity in the equivalence locus and lift the compatible system to the chart by formal smoothness. In an affine neighborhood this gives a point over the completed local ring. Artin approximation \cite[Lemma 37.39.1]{StArt} gives a section on an étale neighborhood of $s$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:Fvar}]
+Proposition~\ref{pr:Fsolv} and Lemmas~\ref{lem:Fflat} and~\ref{lem:FKS} prove vanishing of the Kodaira--Spencer operator. On a Calabi--Yau fiber, cap product with a volume identifies degree-two Hochschild cohomology with the corresponding Hochschild homology group. Thus $\kappa(v)$ vanishes on every fiber. 
+
+The shift is locally constant. By Proposition~\ref{pr:Fcy} the dimension of $\HH^0$ is the number of indecomposable factors and the negative groups vanish. For a nonzero fiber with Serre functor $[d]$, the largest index $i$ with $\HH_i\ne0$ is $d$ by the same proposition and duality, since $\HH_d=\HH^0\ne0$ on a nonzero fiber. Lemma~\ref{lem:Fflat} makes it constant. The zero family is harmless, and under the Calabi--Yau hypothesis a zero fiber is detected by vanishing of all these groups. Hence the dimensions of $\HH^2$ are constant by the volume identification. Perfectness gives local freeness and base change in degree two. The class $\kappa(v)$ therefore vanishes on affine coordinate neighborhoods. Apply Lemmas~\ref{lem:FKS} and~\ref{lem:Ftrivial}.
+\end{proof}
+
+\section{Monodromy and the Kodaira--Spencer operator on a torus}\label{sec:Fmono}
+
+We give an unconditional calculation in characteristic zero. In this section we use the Getzler connection on periodic homology as in \cite{PVV}. We will compare its monodromy directly to the operator $\theta$ of \S\ref{sec:FKS}. No identification of two constructions of connections is needed.
+
+Let $\A$ be smooth proper over $T=\GGm^a\times\bbA^b$ over $\CC$. Use an algebra of a generator over this affine base. Write $x_i$ for the invertible coordinates, $y_j$ for the remaining coordinates and set
+\[
+     \theta_i=\theta_{x_i\partial_{x_i}},\qquad
+     \theta'_j=\theta_{\partial_{y_j}} .
+\]
+Write $M_i$ for the monodromy about the $i$th coordinate, acting on either parity of periodic cyclic homology at a common base point. Let
+\[
+            N_i=-\frac1{2\pi\sqrt{-1}}\log (M_i)_{\rm un}
+\]
+with subscript denoting the unipotent part.
+
+\begin{theorem}\label{th:Fmono}
+In each parity the following assertions hold.
+\begin{enumerate}
+ \item $\theta'_j=0$ for all $j$.
+ \item At each complex point the tuple $(\theta_1,\ldots,\theta_a)$ on the sum of the Hochschild groups of that parity is simultaneously conjugate to $(N_1,\ldots,N_a)$.
+ \item The subspace of $c\in\CC^a$ such that $\sum_i c_i\theta_i=0$ at a given point is independent of the point and defined over $\QQ$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The connection in characteristic zero}
+
+We recall the facts about the connection used in the proof. One may use a free resolution of the algebra as in Lemma~\ref{lem:FKS} and the connections differentiating coefficients in the word basis. The formula for the connection on periodic chains is the sum of the induced differentiation and the cyclic contraction by the commutator with the algebra differential, divided by $u$, up to sign \cite[\S3.1]{PVV}. In particular it is compatible with restriction along maps of smooth affine bases and with reduction of coefficients when periodic homology commutes with these operations. For restriction this follows by the chain rule on coefficients and linearity of contraction in that commutator. Its symbol for the periodic filtration is $u^{-1}\theta$, by the same formula. It gives a flat connection. One can use here also flatness of the reductions furnished by \cite[Theorem 1]{PVV} and the spreading argument below.
+
+By \cite[Theorem 3]{PVV}, each $M_i$ is quasi-unipotent, by restriction to a coordinate curve. Replacing the $x_i$ by the same power $x_i^l$ makes these operators unipotent. This scales both lists of operators in (ii) by $l$, using the logarithmic tangent frames for pullback. We henceforth work after this replacement, still writing $N_i$ for the new logarithms.
+
+\begin{lemma}\label{lem:Flogconn}
+The periodic connection in each parity is algebraically isomorphic to
+\[
+                         d+\sum_i N_i\,d\log x_i
+\]
+on a trivial bundle.
+\end{lemma}
+\begin{proof}
+An analytic horizontal isomorphism exists by the equality of monodromy representations, since the fundamental group is generated by the indicated coordinate loops. Both connections are regular singular on every coordinate curve by \cite[Theorem 3]{PVV} and the displayed form. Thus the horizontal isomorphism on each such curve is algebraic. Indeed its coefficients in algebraic frames are single-valued with moderate growth at the boundary, hence meromorphic there. This applies to its inverse as well.
+
+Use a splitting of the algebraic bundle as a summand of a finite free one on $T$. The entries of the analytic isomorphism in this presentation are holomorphic functions, Laurent polynomial in each $x_i$ separately and polynomial in each $y_j$ separately. They are Laurent polynomials in all the variables, with no negative exponents in the $y_j$. In fact, expand in one coordinate. Its Laurent coefficients are holomorphic in the remaining variables, and the closed sets on which all coefficients of absolute index greater than $n$ vanish cover the parameter space. By Baire's theorem and analytic continuation one such bound works everywhere. Apply this in each coordinate. This proves the assertion.
+\end{proof}
+
+\subsection{Reduction of the connection}
+
+Spread over an integral finitely generated subring $R\subset\CC$, smooth over $\ZZ$, as in \S\ref{sub:Fspread}, now using $R[x_i^{\pm1},y_j]$ for the family. Shrinking $\Spec R$ suffices throughout. In particular we can preserve smoothness and properness over the full parameter space after reduction. The relative Hochschild complex and the relative bimodule endomorphism complex of the diagonal are perfect. For the former we can assume locally free homology and a fixed amplitude bound. Indeed local freeness over the entire complex parameter space descends to the fraction field, and the image of the bad locus is constructible. The same applies to the finitely many relevant groups of periodic homology, which are formed using a bounded range in the periodic filtration in each fixed degree as in Lemma~\ref{lem:Fflat}. The finite range argument over $R$ uses a uniform Tor-amplitude bound on the Hochschild complex. These groups commute with passage to closed fibers after localization. A free resolution with triangular differential over the polynomial base computes the pulled back algebra by scalar extension. The formula in \cite[\S3.1]{PVV} thus gives the reduced connection, using the relative derivations in the coordinates of $T$. Only a fixed finite number of extra filtration terms is needed to compute the map induced by that formula, since it lowers the filtration by at most one. The same reasoning applies to the operators $\theta_i,\theta'_j$. In particular we can descend flatness from closed fibers as above, and then spread the matrices and algebraic isomorphism of Lemma~\ref{lem:Flogconn}.
+
+At a closed point of $\Spec R$ with residue field $k$ of large characteristic $p$ the family lifts to the corresponding parameter space over $W_2(k)$ by smoothness of $R$ over $\ZZ$. The parameter space has a Frobenius lift given on coordinates by $p$th powers. The amplitude hypothesis of \cite[Theorem 1]{PVV} holds by the fixed bound. The inverse Cartier formula \cite[(1.8), pp.~4--5]{PVV} gives, in each parity, a simultaneous identification of the $p$-curvatures in the indicated coordinate directions with
+\[
+                  -F^*\theta_i,\quad -F^*\theta'_j,
+\]
+where $F$ is absolute Frobenius, using the powers of $u$ to collect the graded pieces in one parity. Indeed the Higgs field is nilpotent of level less than $p$ by the amplitude bound. In the logarithmic presentation of Lemma~\ref{lem:Flogconn} these same $p$-curvatures are
+\[
+       (x_i\partial_{x_i}+N_i)^p-(x_i\partial_{x_i}+N_i)
+                     =-N_i,\qquad
+                          (\partial_{y_j})^p=0 .
+\]
+Here $N_i^p=0$ for $p$ large and $x_i\partial_{x_i}$ is equal to its restricted $p$th power. Thus (i) follows, and the Frobenius pullback of the first tuple is simultaneously conjugate to $(N_i)$ on the closed fibers.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:Fmono}]
+Fix a complex point of the parameter space. Include its coordinates, bases of the spaces at the point and the relevant matrices in the finitely generated subring, increasing it and localizing as necessary. Closed points with prime residue field are dense on the new base. Indeed any nonempty open of the characteristic-zero generic fiber over $\Spec\ZZ$ contains a point over a number field. Spread that point and take primes splitting completely in this field \cite{Cheb}. At such closed points Frobenius fixes all matrix coefficients. The two tuples are therefore simultaneously conjugate over an algebraic closure. The condition of conjugacy is constructible by considering the space of invertible intertwining matrices. Thus it holds over the geometric generic point and hence over $\CC$. This proves (ii).
+
+Let $D\subset\CC^a$ be the space of linear relations on the tuple $(N_i)$. By (ii) it is the same as the space of relations on the other tuple. After localization the two spaces of relations continue to agree in reduction, by ranks and minors. But the comparison by $p$-curvature at \emph{every} closed point also identifies the relations on $(N_i)$ with the Frobenius transform of the relations on the other tuple. Hence $D$ reduces to a Frobenius-stable subspace everywhere. Apply Lemma~\ref{lem:Ffp} to the entries of a reduced echelon basis of $D$. This proves (iii).
+\end{proof}
+
+\begin{corollary}\label{cor:Fsubtor}
+For a Calabi--Yau family on $T$, the kernel of the Kodaira--Spencer class on the tangent bundle is tangent to the cosets of a fixed subtorus times the affine factor. The restriction to each such coset is étale locally constant.
+\end{corollary}
+\begin{proof}
+The operator detects the class by cap product with the volume. Intersect the two rational spaces of relations, one for each parity, and take the subtorus given by the saturated lattice in this space. Apply the last argument of Theorem~\ref{th:Fvar} on each coset, starting with vanishing of the operator.
+\end{proof}
+
+\section{From fractional periods to a counterexample criterion}\label{sec:Ffamilies}
+
+We finish by passing from variation with a fractional Serre period to variation with integral Calabi--Yau dimension. We first show that a power relation holding at general parameters persists at every parameter which has some power relation.
+
+\begin{lemma}\label{lem:Funiform}
+Let $\A$ be a smooth proper family over a smooth connected complex variety $S$. Suppose each closed fiber is indecomposable, nonzero and fractionally Calabi--Yau. There are integers $m>0,d\ge0$ and a line bundle $L$ on $S$ such that the relative Serre functor $\mathsf S$ satisfies
+\[
+                           \mathsf S^m\simeq [d]\otimes L .
+\]
+\end{lemma}
+\begin{proof}
+The relative Serre kernel commutes with base change by relative duality, or the formula by the dual of a generator algebra. For $m>0$ and $d\ge0$ both spaces of degree-zero maps between $\id$ and $\mathsf S^m[-d]$ are nonzero on a closed locus by perfectness and semicontinuity. These loci, for all pairs $m,d$, cover the closed points by hypothesis and Theorem~\ref{th:Ffrac}. Since $\CC$ is uncountable one such closed locus is the whole base. Here one can use Noether normalization on a nonempty affine open and induction by parallel hyperplanes.
+
+At a closed point with fractional dimension $\delta_s$ apply Theorem~\ref{th:Ffrac} to the map in each direction, composing with an inverse power for the second direction. This gives
+\[
+                     m\delta_s-d\ge0,\qquad d-m\delta_s\ge0 .
+\]
+The endpoint assertion gives $\mathsf S_s^m\simeq[d]$. Thus the space of maps from $\id$ to $\mathsf S^m[-d]$ has fiber dimension one everywhere, and there are no negative maps by Theorem~\ref{th:Ffrac}. Its degree-zero sheaf is a line $L$ commuting with base change. Its evaluation gives the required isomorphism, since it does so on each fiber.
+\end{proof}
+
+\subsection{A relative cyclic action}
+
+Suppose now $S$ is affine and the line $L$ of Lemma~\ref{lem:Funiform} is trivial. In particular this holds for the bases in Theorem~\ref{th:Fline}. For
+\[
+                N=2m^2,\qquad e=Nd/m,\qquad
+                \B=\A^{\otimes_S N},\qquad \tau=\mathsf S_\B[-e]
+\]
+there is a relative coherent action of $C_m$ on $\B$ generated by $\tau$. Indeed the degree-zero endomorphisms of the identity on any tensor power are precisely the scalars from the base, and there are no negative ones, by the fiberwise result and Künneth. On $\A^{\otimes_S 2m}$ the discrepancy of the chosen power relation is thus a unit of $m$th power one, as in Lemma~\ref{lem:Fcover}. The $m$th tensor power makes the discrepancy one and there are no further coherences to check. The last tensor power of Lemma~\ref{lem:Fcover}, used there to produce an invariant class, is unnecessary.
+
+The family $\D=\B^{hC_m}$ is smooth proper over $S$, commutes with base change, and has Serre functor $[e]$. The argument is that of Lemma~\ref{lem:Fcover}. In particular induction of a generator gives a generator by the splitting of induction followed by forgetting and the averaging counit, and the mapping complexes are invariant summands. This proves base change as well.
+
+\begin{lemma}\label{lem:Fdesc}
+If $\D$ is étale locally constant, so is $\A$.
+\end{lemma}
+\begin{proof}
+Work on an affine étale coordinate neighborhood trivializing $\D$. For a coordinate vector field let the two pullbacks to the dual numbers be indexed by $0$ and $1$. The trivialization gives an equivalence $\D_0\to\D_1$ lifting the identity. Compose with induction and forgetting to get a kernel from $\B_0$ to $\B_1$ lifting
+\[
+                            \bigoplus_{j=0}^{m-1}\tau^j.
+\]
+This implies that the obstruction to lifting the identity of $\B$ vanishes. Indeed the obstruction to lifting a direct sum is the direct sum of the obstructions by functoriality for the direct sum map on the object stacks. Composing with the inclusion and projection of the identity summand recovers its obstruction. This uses the obstruction for the prescribed lift of the two categories, with coefficients in the square-zero ideal, not the existence of a lifted idempotent on a particular lift.
+
+The obstruction for the diagonal of a tensor product is the sum of the obstructions on the factors tensored with the other identities. In fact the map taking the external product of kernels exists over the larger base and has this derivative, as seen by variation in one factor at a time. Thus if $\xi\in\HH^2(\A/S)$ is the obstruction in one factor, we have
+\[
+                        \sum_{a=1}^N
+             1^{\otimes(a-1)}\otimes\xi\otimes 1^{\otimes(N-a)}=0 .
+\]
+The inclusion of the scalars in relative Hochschild cochains has a retraction locally as a map of complexes, inducing the identity in degree zero. Indeed the fiber complexes start in degree zero with the scalar unit, so after splitting contractible terms locally that copy of the unit can be split off. Project all but the first factor onto this copy. On an affine open the terms with $\xi$ on a projected factor vanish since the scalars have no degree two. This gives $\xi=0$. The lifted identity gives an equivalence by the adjunction maps and reduction. Now apply Lemma~\ref{lem:Ftrivial}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:Fline}]
+For the affine line use Theorem~\ref{th:Fmono}(i) on $\D$. The proof of Theorem~\ref{th:Fvar} after vanishing of the operator shows that $\D$ is étale locally constant. Apply Lemma~\ref{lem:Fdesc}. Over $\GGm$ the same conclusion follows if $o_{\D_{\bar\eta}}$ is torsion, this time directly by Theorem~\ref{th:Fvar}. This proves the generic assertion by contraposition.
+
+For the assertion over $\CC$, descend the families, action and construction to a countable algebraically closed subfield $k$ by spreading out. Every point of $\GGm(\CC)$ transcendental over $k$ is obtained by extending the generic point over $k$. If an integral multiple of its diagonal class factored, the same relation would hold over an algebraic closure of $k(t)$. Indeed all data and the equality spread over a nonempty finite type scheme over that closure, and one can specialize at a closed point, preserving the smooth projective schemes and the finitely many kernel triangles. Extending to an algebraic closure of $\CC(t)$ contradicts the generic assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:Ftest}
+Let $A$ be an associative algebra finite free over $\CC[t,t^{-1}]$ whose fibers are connected basic finite-dimensional algebras of finite global dimension. Suppose the categories of perfect complexes of all fibers are fractionally Calabi--Yau. If two fibers are nonisomorphic as algebras, Orlov's geometricity conjecture fails over $\CC$, even with rational coefficients in the diagonal condition.
+\end{corollary}
+\begin{proof}
+The algebra is relatively smooth. Here is a verification. Resolve its diagonal by the ordinary relative bar resolution over the enveloping algebra. Each term is finite free over the latter and each syzygy is finite locally free on the base, with formation commuting with restriction to a fiber. At any closed point some syzygy becomes projective over the fiber algebra of the enveloping algebra, by finite global dimension and separability of the semisimple quotient over the residue field. This implies projectivity locally on the base by the local flatness criterion. Concretely one can complete the local base ring, lift the idempotent of a free module giving the projective special fiber and lift its map onto the syzygy. The map is an isomorphism modulo the parameter and hence an isomorphism by base flatness and Nakayama. Faithfully flat descent and finite presentation give the assertion on a neighborhood.
+
+If the family of categories were étale locally constant, its fiber algebras would be locally isomorphic. Indeed in a constant category the family of objects corresponding to the free module is locally constant up to isomorphism because it has no self extensions outside degree zero. To see this, take the mapping complex from its constant central value to the family. Its degree-zero cohomology is locally free and commutes with base change near the central point by the vanishing in other degrees. Lift the identity and use the open isomorphism locus. Endomorphisms then identify the algebras. By connectedness all the fibers would be isomorphic. Thus Theorem~\ref{th:Fline}(ii) applies.
+\end{proof}
+
+In this corollary the candidate counterexample is a cyclic invariant category of a tensor power. The input algebra itself has a geometric category of perfect complexes. The same proof over $\CC[t]$ shows unconditionally that all fiber algebras of such an affine-line family are isomorphic.
+
+\begin{thebibliography}{AMMN}
+\bibitem[AMMN]{AMMN} B. Antieau, A. Mathew, M. Morrow and T. Nikolaus, \bibpaper{2003.12541}{On the Beilinson fiber square}
+\bibitem[AMN]{AMN} B. Antieau, A. Mathew and T. Nikolaus, \bibpaper{1710.05658}{On the Blumberg--Mandell Künneth theorem for $\mathrm{TP}$}
+\bibitem[BP]{BP} A. Bayer and A. Perry, \bibpaper{2202.04195}{Kuznetsov's Fano threefold conjecture via K3 categories and enhanced group actions}
+\bibitem[Bl]{Bl} A. Blanc, \bibpaper{1211.7360}{Topological K-theory of complex noncommutative spaces}
+\bibitem[CT]{Lef} D.-C. Cisinski and G. Tabuada, \bibpaper{1111.0257}{Lefschetz and Hirzebruch--Riemann--Roch formulas via noncommutative motives}
+\bibitem[ChT]{ChTu} Z. Chen and J. Tu, \bibpaper{2511.09264}{On a theorem of Keller over a base ring}
+\bibitem[De]{DelII} P. Deligne, \href{https://www.numdam.org/articles/10.1007/BF02684692/}{\emph{Théorie de Hodge II}}, Publ. Math. IHÉS \textbf{40} (1971), 5--57.
+\bibitem[EL]{ELdim} A. Elagin and V. A. Lunts, \bibpaper{1901.09461}{Three notions of dimension for triangulated categories}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[HW]{HW} Jeremy Hahn and Dylan Wilson, \bibpaper{2012.00864}{Redshift and multiplication for truncated Brown--Peterson spectra}
+\bibitem[Lu]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, September 2017.
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[NS]{NScyc} T. Nikolaus and P. Scholze, \bibpaper{1707.01799}{On topological cyclic homology}
+\bibitem[PVV]{PVV} A. Petrov, D. Vaintrob and V. Vologodsky, \bibpaper{1711.02802}{The Gauss--Manin connection on the periodic cyclic homology}
+\bibitem[StA]{StArt} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/0CAT}{Étale neighbourhoods and Artin approximation}, Tag 0CAT.
+\bibitem[Su]{Cheb} A. Sutherland, \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf\#page=6}{\emph{Global class field theory and the Chebotarev density theorem}}, MIT 18.785 (2021), Lecture 28.
+\end{thebibliography}
+\end{document}

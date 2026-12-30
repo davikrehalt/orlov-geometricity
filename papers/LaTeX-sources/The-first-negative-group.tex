@@ -1,0 +1,408 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{The first negative group and finite approximation}
+\newcommand{\hc}{\mathrm h}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Ad}{\mathscr A}
+\newcommand{\Pt}{\mathscr F}
+\newcommand{\W}{\mathscr W}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Thick}{\operatorname{thick}}
+\newcommand{\suppfin}{\mathrm{fd}}
+\newcommand{\gp}{\mathrm{gp}}
+\newcommand{\htest}{\mathsf h}
+\newcommand{\hz}{\mathsf H}
+\newcommand{\lf}{\mathrm{lf}}
+\title[The first negative group and finite approximation]{The first negative $K$-group\\ and finite approximation in an additive category}
+\hypersetup{pdftitle={The first negative K-group and finite approximation in an additive category}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We recover the integral group $K_{-1}$ of a strongly generated proper linear stable category from its ordinary additive homotopy category, without a suspension functor or distinguished triangles in the input. It is the split Grothendieck group of pointwise finite flat functors modulo those admitting representable approximations on every finite list. We show that one finite test object suffices, and that every class has a two-periodic representative. In particular vanishing for smooth proper categories is equivalent to a problem of realizing finite-dimensional vector spaces of morphisms.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $k$ be a field. For a small $k$-linear additive category $\Ad$ write $\Pt(\Ad)$ for the additive category of contravariant $k$-linear functors
+\[
+             F\colon\Ad^\op\longrightarrow\Vect(k)
+\]
+which are filtered colimits of representables $\htest_T=\Hom_\Ad(-,T)$ and have finite-dimensional values at every object. We call these functors pointwise finite and flat. Write $\W(\Ad)$ for the full subcategory defined by the following condition,
+\begin{equation}\label{x:test}
+   \begin{gathered}
+     \text{for every }P\in\Ad\text{ there are }T\in\Ad\text{ and }\xi\in F(T)
+                           \text{ such that}\\[-2pt]
+    \Hom_\Ad(P,T)\longrightarrow F(P),\qquad f\longmapsto F(f)\xi,
+                            \quad\text{is bijective}.
+   \end{gathered}
+\end{equation}
+Equivalently a natural transformation $\htest_T\to F$ can be made an isomorphism on any prescribed finite list, by taking the sum of the list for $P$. The condition permits $T$ and $\xi$ to depend on the list.
+
+All stable categories will be small idempotent-complete $k$-linear stable $\infty$-categories unless otherwise specified. Properness means that mapping complexes are perfect over $k$. Let $\hc\C$ denote the ordinary homotopy category. Write $K_0^\oplus$ for the Grothendieck group for direct sums and $K$ for nonconnective algebraic $K$-theory.
+
+\begin{mainthm}\label{x:main}
+For a proper strongly generated category $\C$ put $\Ad=\hc\C$. There is a natural isomorphism
+\begin{equation}\label{x:mainformula}
+     K_{-1}(\C)\ \simeq\
+     \frac{K_0^\oplus(\Pt(\Ad))}
+     {\la [F]\ \mid\ F\in\W(\Ad)\ra}.
+\end{equation}
+Every element is represented by an individual functor $F$. Its class is zero if and only if $F\in\W(\Ad)$. The group is functorial for additive $k$-linear functors of the homotopy categories admitting a left adjoint. These maps agree with the usual ones for exact functors of stable categories admitting left adjoints.
+\end{mainthm}
+
+In particular the group is invariant under an equivalence of $k$-linear additive categories. Strong generation holds for smooth proper categories by the finite construction of the diagonal. The functoriality in Theorem~\ref{x:main} does not require any compatibility with suspension. The test below uses suspension to specify one suitable object $P$.
+
+Say that $g$ generates in $r$ steps, $r\ge1$, if all compact objects are summands of iterated extensions with $r$ factors, each a finite sum of shifts of $g$. Fix $b\ge0$ such that $\Hom(g,g[j])=0$ for $|j|>b$. Put
+\begin{equation}\label{x:one}
+      N=(r+1)(b+1),\qquad P=\bigoplus_{|j|\le N+1}g[j].
+\end{equation}
+
+\begin{mainthm}\label{x:oneobj}
+In Theorem~\ref{x:main} the single object $P$ of \eqref{x:one} suffices in \eqref{x:test}. Moreover every class has a representative $F$ with $F\circ[2]\simeq F$. Consequently $K_{-1}(\C)=0$ if and only if for each such two-periodic $F$ one can realize the isomorphism \eqref{x:test} at this one $P$.
+\end{mainthm}
+
+The test concerns a natural transformation evaluated at $P$. The existence of an abstract vector space isomorphism of the two sides would be a weaker condition. Even a split surjection of $\End(P)$-modules is automatic, as we explain in \S\ref{x:finite}.
+
+For a smooth proper category the interest of this problem lies in the obstruction to geometricity. A retraction through $\Perf(X)$ for $X$ smooth projective forces $K_{-1}$ to vanish by regularity. Theorem~\ref{x:main} gives the same conclusion for a retraction on the ordinary additive categories whose two functors admit left adjoints. The existence of a functor failing the test for some smooth proper $\C$ would therefore disprove the geometricity conjecture \cite[Question 4.4]{Orl}. We do not establish the existence or impossibility of such a functor.
+
+\section{A suspension of motives}\label{x:susp}
+
+Let $\VV\subset\Mod_k$ consist of the complexes with finite-dimensional homotopy groups in each degree. Denote the subcategories bounded below and bounded above in homotopy by $\VV_+$ and $\VV_-$ respectively. We use essentially small representatives. There is a square of exact inclusions
+\begin{equation}\label{x:square}
+\begin{array}{ccc}
+          \Perf(k)&\longrightarrow&\VV_+\\
+          \downarrow&&\downarrow\\
+          \VV_-&\longrightarrow&\VV .
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{x:mv}
+For any linear stable category $\D$ there are natural equivalences
+\[
+ K(\D\otimes_k\VV_\pm)=0,\qquad
+ K(\D\otimes_k\VV)\simeq\Sigma K(\D).
+\]
+The same holds for every localizing invariant.
+\end{lemma}
+\begin{proof}
+The horizontal Verdier quotients in \eqref{x:square} agree, also before taking summands. Indeed every object of $\VV$ splits as a sum of one object in each of the two halves. For $U\in\VV_+$ a map $U\to W$, $W\in\VV_-$, factors through a perfect complex by disjointness of the tails. For any denominator $U'\to U$ in the bottom row, apply this assertion to the map to its cone. Taking a fiber gives a refining denominator whose source belongs to $\VV_+$ and whose cone is perfect. This proves full faithfulness by roofs, as the same argument refines denominators witnessing a zero morphism. Equivalence on all shifts gives the assertion on stable categories.
+
+Both halves have zero motive, using the exact endofunctors
+\[
+                        V\longmapsto\bigoplus_{a\ge0} V[\pm 2a].
+\]
+The sum is finite in each homotopy degree. Each endofunctor is a direct sum of the identity with its own double shift, and a double shift acts by the identity on localizing invariants. This also works after tensoring with $\D$. Tensor products of idempotent-complete stable categories preserve localization sequences \cite[\S5]{HSS}. Apply localization to the two rows to get the result. Our suspension isomorphism uses the inverse of the comparison of horizontal quotients and then the boundary of the top row.
+\end{proof}
+
+For a proper $\C$ with generator $g$ let
+\[
+ \Lf(\C)=\{X\in\Ind(\C)\mid \dim_k\Hom(T,X)<\infty
+                                  \text{ for every }T\in\C\}.
+\]
+Equivalently $\hz(X)=\Map(g,X)$ belongs to $\VV$, since this condition is thick in the testing object. Write $\Lf_\pm(\C)$ for the subcategories defined by $\hz(X)\in\VV_\pm$. The notation $\Hom$ means degree-zero morphisms in the homotopy category.
+
+\begin{lemma}\label{x:real}
+The restricted Yoneda functor identifies $\hc\Lf(\C)$ with $\Pt(\hc\C)$.
+\end{lemma}
+\begin{proof}
+Write $\Ad=\hc\C$ and $\htest_X=\Hom(-,X)|_\Ad$ also for arbitrary $X\in\Ind(\C)$. This functor is flat by the compact presentation of $X$. Let $F\in\Pt(\Ad)$. It is cohomological, being a filtered colimit of representables. Its pointwise linear dual $F^\vee$ is homological, hence flat as a covariant functor. To see the latter fact directly, any cohomological functor on a triangulated category is a filtered colimit of representables. In its category of elements one takes sums to dominate two objects. For two parallel arrows take the cofiber of their difference. Exactness lifts the given element to that cofiber, giving the equalization. Apply this argument on the opposite category as well.
+
+On $\hc\Ind(\C)$ consider the functor
+\[
+   Y\longmapsto \Nat(\htest_Y,F)
+        \simeq \Hom_k\big(\htest_Y\otimes_\Ad F^\vee,k\big).
+\]
+This identity uses pointwise biduality for $F$. By flatness of $F^\vee$ the functor is cohomological. It sends sums to products by compactness of the objects of $\C$. Brown representability for compactly generated categories \cite{StBrown} supplies a representing object $X_F$. Evaluating on compacts identifies $\htest_{X_F}$ with $F$ and $X_F$ belongs to $\Lf(\C)$. For $X$ with $\htest_X=F$, the map $X\to X_F$ corresponding to the identity on $F$ is an isomorphism on testing against all compacts and hence an equivalence. The representing formula now proves full faithfulness.
+\end{proof}
+
+\section{Finite generation and a gap}\label{x:gap}
+
+A ghost is a morphism in $\Ind(\C)$ inducing zero on the homotopy groups of $\hz$. We use the following elementary consequence of strong generation.
+
+\begin{lemma}\label{x:ghost}
+Assume $g$ generates in $r$ steps. A composite of $r$ ghosts with target in $\Lf(\C)$ is zero.
+\end{lemma}
+\begin{proof}
+On precomposing with any map from a compact, the composite vanishes. In fact the first ghost kills maps out of finite sums of shifts of $g$. Given an extension with first factor such a sum, the composite from the extension through the first ghost factors through the remaining quotient. Induction and passage to summands prove the assertion. Thus the composite gives the zero transformation on restricted Yoneda functors. The representing formula in the proof of Lemma~\ref{x:real} detects this even for arbitrary source.
+\end{proof}
+
+\begin{proposition}\label{x:imp}
+There are equivalences
+\begin{equation}\label{x:imp1}
+       \C\otimes_k\VV\simeq\Lf(\C),\qquad
+             \C\otimes_k\VV_\pm\simeq\Lf_\pm(\C)
+\end{equation}
+if $\C$ is proper and strongly generated. In particular
+\[
+                     K_0(\Lf(\C))\simeq K_{-1}(\C).
+\]
+\end{proposition}
+\begin{proof}
+Use the functor sending $(T,V)$ to $T\otimes_k V$ in $\Ind(\C)$. It is fully faithful on tensor products, as one sees on pure objects from
+\begin{align*}
+ \Map(T\otimes_k V,T'\otimes_k V')
+    &\simeq\Map_k\big(V,\Map(T,T')\otimes_k V'\big)\\
+    &\simeq\Map(T,T')\otimes_k\Map_k(V,V').
+\end{align*}
+The first step uses compactness of $T$ and the second properness. Full faithfulness extends to cones and summands.
+
+For $X\in\Lf(\C)$ set $Y_0=X$ and form evaluation triangles
+\begin{equation}\label{x:evaluation}
+     g\otimes_k V_i\longrightarrow Y_i\longrightarrow Y_{i+1},
+                          \qquad V_i=\hz(Y_i).
+\end{equation}
+All $V_i$ lie in $\VV$, and in the same half as $\hz(X)$ in the bounded cases. Indeed $\End(g)$ is perfect over $k$. The second maps are ghosts by the identity of $g$. By Lemma~\ref{x:ghost}, $X\to Y_r$ vanishes. Hence $X$ is a summand of its fiber, an iterated extension of the $g\otimes_k V_i$ for $0\le i<r$. This proves the three equivalences. Apply Lemma~\ref{x:mv}.
+\end{proof}
+
+\begin{lemma}\label{x:gaplem}
+Let $N$ be as in \eqref{x:one}. If $X\in\Lf(\C)$ and
+\[
+                          \pi_j\hz(X)=0\quad (|j|\le N),
+\]
+then $X$ is a direct sum of an object of $\Lf_+(\C)$ and an object of $\Lf_-(\C)$. In particular $[X]=0$ in $K_0(\Lf(\C))$.
+\end{lemma}
+\begin{proof}
+In \eqref{x:evaluation}, $V_i$ has zero homotopy in $|j|\le N-i(b+1)$. This follows inductively from the cofiber of $\End(g)\otimes_k V_i\to V_i$. For $i<r$ the remaining positive and negative degrees have absolute value greater than $2(b+1)$. Split each $V_i$ into the corresponding two parts. The maps of degrees zero and one in either direction between terms $g\otimes_k V_i^+$ and $g\otimes_k V_j^-$ vanish, by the bound on $\End(g)$ and the first formula of Proposition~\ref{x:imp} on mapping complexes.
+
+The same orthogonality holds for the finite extension closures, by the exact sequences of morphisms. All the attaching maps in the iterated extension from Proposition~\ref{x:imp} therefore split by sign. The idempotent giving $X$ also splits by sign, using the degree-zero vanishing. Each half is closed under summands, so the result follows from Lemma~\ref{x:mv}.
+\end{proof}
+
+\section{The quotient by approximable functors}\label{x:proof}
+
+Let $\A\subset\Lf(\C)$ be the full subcategory of objects whose restricted Yoneda functor satisfies \eqref{x:test}. Equivalently for every $P$ there is a map $T\to X$ from a compact inducing an isomorphism on $\Hom(P,-)$.
+
+\begin{lemma}\label{x:dense}
+The subcategory $\A$ is stable and dense in $\Lf(\C)$.
+\end{lemma}
+\begin{proof}
+Stability under shifts is immediate. For a map $f\colon X\to Y$ in $\A$ and a prescribed compact $P$, approximate $X$ by $T_X\to X$ on $P$ and $P[-1]$. Next approximate $Y$ by $T_Y\to Y$ on these two objects and $T_X$. The composite $T_X\to X\to Y$ then lifts through $T_Y$. Choose the lift and a homotopy of the square. The induced map
+\[
+                         \cofib(T_X\to T_Y)\to\cofib(f)
+\]
+is an isomorphism on $\Hom(P,-)$ by the long exact sequences on both rows. Thus $\A$ is stable.
+
+For $T\in\C$ and $V\in\VV$ the object $T\otimes_k V$ belongs to $\A$. Write $V$ as a sum of shifts of $k$. Only finitely many summands contribute to maps from $P$, by properness and pointwise finiteness. Their sum with coefficient $T$ gives the approximation. These pure objects generate up to cones, shifts and summands by Proposition~\ref{x:imp}. This proves density.
+\end{proof}
+
+\begin{proposition}\label{x:equiv}
+The following are equivalent for $X\in\Lf(\C)$.
+\begin{enumerate}
+\item $X$ belongs to $\A$.
+\item For the object $P$ of \eqref{x:one} alone, there exists a map $T\to X$ from a compact inducing an isomorphism on $\Hom(P,-)$.
+\item $[X]=0$ in $K_0(\Lf(\C))$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The first condition implies the second. In the second, the cofiber of $T\to X$ satisfies the hypothesis of Lemma~\ref{x:gaplem}, by the extra shift on either end of the interval in \eqref{x:one}. Thus its class is zero. The compact $T$ has class zero as well since it belongs to $\Lf_+(\C)$. This proves the third condition.
+
+Conversely a dense full stable subcategory contains every object of zero Grothendieck class by Thomason's classification \cite[Theorem 2.1]{Th}. Apply Lemma~\ref{x:dense}. Here density alone suffices for this implication. No closure under arbitrary summands of $\A$ is presupposed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{x:main}]
+Lemmas~\ref{x:mv} and \ref{x:real} and Proposition~\ref{x:imp} give a surjective map from the right side of \eqref{x:mainformula} to the left by sending $F$ to the class of its representing object. This is well-defined by Proposition~\ref{x:equiv}. To check injectivity, represent an element of the right side by
+\[
+                              [\htest_X]-[\htest_Y].
+\]
+The functor $\htest_{Y\oplus Y[1]}$ belongs to $\W(\Ad)$ by Proposition~\ref{x:equiv}. Hence the difference is represented by $\htest_{X\oplus Y[1]}$. If its image is zero, the same proposition shows that this single functor belongs to $\W(\Ad)$, proving the isomorphism. This also proves that no additional relations from triangles are needed.
+
+For an additive functor $J\colon\hc\C\to\hc\D$ with left adjoint $I$, the operation on functors is
+\[
+             F\longmapsto F\circ I^\op.
+\]
+It preserves pointwise finiteness and flatness, since it commutes with filtered colimits and takes $\htest_T$ to $\htest_{JT}$. Applying \eqref{x:test} at $IP$ proves preservation of $\W$. This operation respects composition and direct sums and is independent of the choice of left adjoint up to isomorphism.
+
+For an exact functor of stable categories the Ind-extension acts on restricted Yoneda functors by the same rule, by adjunction on compacts followed by filtered colimits. Under \eqref{x:imp1} its action is tensor product of the given functor with the identity of $\VV$. The boundary isomorphism of Lemma~\ref{x:mv} is natural, proving compatibility.
+\end{proof}
+
+\section{Periodic representatives}\label{x:per}
+
+We prove the remaining assertion of Theorem~\ref{x:oneobj}. It is useful to specify the period because the suspension itself need not be part of the data for \eqref{x:mainformula}.
+
+Let $A=k[u]$ with $u$ in homotopy degree two and $B=k[u,u^{-1}]$. We use the graded polynomial algebras with zero differential. The following are the stable categories of perfect right modules and the subcategory killed by inversion of $u$,
+\[
+           \PP=\Perf(A),\qquad
+           \PP_0=\ker(\PP\to\Perf(B)).
+\]
+There is a Verdier sequence $\PP_0\to\PP\to\Perf(B)$. Indeed localization on all modules is computed by the telescope inverting $u$, and its kernel is generated by the cofiber $k$ of $u\colon A[2]\to A$. Equivalently on perfect modules the maps after inversion are the colimits of the maps to the shifted target under multiplication by $u$, by compactness. The images of perfect modules generate $\Perf(B)$ up to summands. In particular $\PP_0=\Thick(k)$, so its objects have perfect underlying $k$-complexes.
+
+There is a commutative diagram of localization sequences
+\begin{equation}\label{x:period}
+\begin{array}{ccccc}
+ \PP_0&\longrightarrow&\PP&\longrightarrow&\Perf(B)\\
+ \downarrow&&\downarrow&&\downarrow\\
+ \Perf(k)&\longrightarrow&\VV_+&\longrightarrow&\VV_+/\Perf(k).
+\end{array}
+\end{equation}
+The first two vertical arrows are restriction of scalars. Under the equivalence of the bottom quotient with $\VV/\VV_-$ from \eqref{x:square}, the last arrow is restriction of scalars to $\VV$ followed by the quotient. Indeed for any perfect $A$-module $M$, the cofiber of $M\to M[u^{-1}]$ on underlying complexes belongs to $\VV_-$. This holds on $A$ and is preserved by the finite operations and summands generating $\PP$.
+
+\begin{proposition}\label{x:surj}
+For any linear category $\D$ the map
+\[
+     K_0(\D\otimes_k\Perf(B))\longrightarrow K_0(\D\otimes_k\VV)
+                 \simeq K_{-1}(\D)
+\]
+is surjective.
+\end{proposition}
+\begin{proof}
+Tensor \eqref{x:period} with $\D$. The functor $\Perf(k)\to\PP_0$ taking $k$ to the augmentation module is a section of the first vertical arrow. Its composite with $\PP_0\to\PP$ acts by zero on all $K$-groups after tensoring with $\D$, by the cofiber sequence $A[2]\to A\to k$ and additivity. Thus the image of any class in $K_{-1}(\D)$ under the section lifts by the upper boundary to $K_0(\D\otimes_k\Perf(B))$. The lower boundary and Lemma~\ref{x:mv} identify the image of this lift with the original class.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{x:oneobj}]
+The single test was proved in Proposition~\ref{x:equiv}. Apply Proposition~\ref{x:surj} to $\D=\C$ and represent the lift by an object, using suspension for negative signs. The restriction of the object to $\Lf(\C)$ is two-periodic by multiplication by the invertible $u$, which has even degree. Its restricted Yoneda functor is therefore two-periodic. This proves the theorem.
+\end{proof}
+
+The same proof gives representatives of any prescribed positive even period. One replaces $2$ in the degree of $u$ by that period. We do not need a choice of periodicity operator on a given functor in the finite approximation test.
+
+\section{A rank condition on strings}\label{x:finite}
+
+We give an equivalent form of the obstruction which does not quantify over functors. Put $H_P(T)=\Hom(P,T)$ and give it the right $\End(P)$-action. For a map $v$ in $\hc\C$ let
+\[
+   \rho_P(v)=\rk_k H_P(v),\qquad
+   \mu_P(v)=\min_{v=ba}\dim_k H_P(\operatorname{target}(a)).
+\]
+The minimum is taken over factorizations in $\hc\C$. Clearly $\rho_P(v)\le\mu_P(v)$.
+
+\begin{lemma}\label{x:auto}
+For any $F\in\Pt(\hc\C)$ there is an object $T$ and a map $\htest_T\to F$ which induces a split surjection of right $\End(P)$-modules at $P$.
+\end{lemma}
+\begin{proof}
+The module $F(P)$ is finitely presented over the finite-dimensional algebra $\End(P)$. Write $F$ as a filtered colimit of representables. The identity of $F(P)$ lifts at some stage after evaluation at $P$ by finite presentation.
+\end{proof}
+
+The issue in \eqref{x:test} is thus removal of the complementary summand. It has the following expression solely in terms of compositions. For a string $T_0\to T_1\to\cdots$ write $v_{ij}\colon T_i\to T_j$ for the transition, $i<j$.
+
+\begin{theorem}\label{x:string}
+Let $\C$ be proper and strongly generated and choose $g,P$ as in \eqref{x:one}. Then $K_{-1}(\C)\ne0$ if and only if there are an infinite string in $\hc\C$, a positive integer $d$ and nonnegative integers $e_0,e_1$ with the following two properties.
+\begin{enumerate}
+\item For every $i<j$ one has $\rho_P(v_{ij})=d<\mu_P(v_{ij})$.
+\item For each integer $a$, for all sufficiently large $i$ and all $j>i$, one has
+\[
+                      \rho_{g[a]}(v_{ij})=e_{a\bmod 2}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First let $F$ be any pointwise finite flat functor. It is a sequential colimit of representables with the following control. Take increasing finite lists of tests consisting of $P$ and the $g[a]$ for $|a|\le i$ at stage $i$. Choose $T_i$ with $\htest_{T_i}\to F$ surjective on all the tests at that stage. For $i+1$ take a later stage in a filtered presentation which includes the new tests surjectively and kills all the kernels on the old list. This is possible since there are only finitely many basis vectors to kill. In formal terms choose the first object in the filtered presentation with the surjectivity property, then use filteredness at each step to impose the indicated finite conditions on its successors. Consequently for each test $Q$ through stage $i$,
+\[
+           \rho_Q(v_{ij})=\dim_k F(Q)\qquad(j>i).
+\]
+The map from the sequential colimit to $F$ is an isomorphism on all shifts of $g$. Both functors are cohomological, so the map is an isomorphism everywhere by thick generation.
+
+If the group is nonzero choose a two-periodic representative of a nonzero class by Theorem~\ref{x:oneobj}. The string just constructed has property (ii), and $d=\dim F(P)>0$ since otherwise the zero object would pass the test. If some $v_{ij}$ factors through a $T$ with $\dim_k H_P(T)=d$, then the map from $\htest_T$ through $\htest_{T_j}$ to $F$ is surjective at $P$ since the map from $\htest_{T_i}$ is. This makes it bijective, a contradiction. Thus (i) holds.
+
+Conversely take a string as in the statement and set $F=\operatorname{colim}_i\htest_{T_i}$. For each fixed test from (ii), the stable rank condition says that the images of successive arrows eventually map isomorphically onto one another. Thus $F$ is finite-dimensional on the shifts of $g$. It is cohomological by filtered colimits, so is pointwise finite by thick generation. At $P$ the same argument gives $\dim F(P)=d$, and every $\htest_{T_i}\to F$ is surjective there. Suppose $[F]=0$. By Theorem~\ref{x:main}, choose a representable mapping to $F$ isomorphically on $P$ and $T_0$ together. Write $T$ for its representing object. The element defining $\htest_{T_0}\to F$ lifts to a map $T_0\to T$. The element defining $\htest_T\to F$ comes from a map $T\to T_i$ for some $i$. Passing to a later stage makes the composite agree with $v_{0j}$, by the definition of filtered colimit at $T_0$. This gives $\mu_P(v_{0j})\le d$, a contradiction.
+\end{proof}
+
+\begin{corollary}
+An infinite string in Theorem~\ref{x:string} cannot have infinitely many terms in the additive closure of any fixed object $D$.
+\end{corollary}
+\begin{proof}
+Pass to that subsequence if it exists. The resulting flat functor evaluated at $D$ is a finite-dimensional flat right module over $\End(D)$, hence projective. It is represented on $\add(D)$ by some $T\in\add(D)$. This already gives the entire colimit functor on $\hc\C$. Indeed for every $Y$ and $T_i\in\add(D)$ one has
+\[
+    \Hom(Y,T_i)=\Hom(D,T_i)\otimes_{\End(D)}\Hom(Y,D).
+\]
+Take the colimit and use the same formula for $T$. The functor is representable and its class zero, contradicting the proof of Theorem~\ref{x:string}.
+\end{proof}
+
+Condition (ii) in the reverse implication may be weakened to finite eventual ranks depending separately on $a$. The parity restriction in the forward implication is supplied by the Laurent construction. Thus the criterion asks for a persistent strict inequality between two finite ranks, with a bound on the eventual ranks at each shift, and uses no action of the transitional maps on higher coherences.
+
+\begin{thebibliography}{AMMN}
+\bibitem[Br]{StBrown} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/0A8E}{\emph{Brown representability}, Section 13.38, Tag 0A8E}.
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\end{thebibliography}
+\end{document}

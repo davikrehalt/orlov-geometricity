@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A generator with no self-extensions above one}
+\newcommand{\heart}{\heartsuit}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bV}{\mathcal V}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\fp}{\mathrm{fp}}
+\newcommand{\bB}{\mathbf B}
+\newcommand{\pp}{\mathrm{pp}}
+\newcommand{\idg}{\mathrm{id}}
+\newcommand{\bigD}{\mathcal D}
+\title{A generator with no self-extensions above one}
+\hypersetup{pdftitle={A generator with no self-extensions above one}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $G$ generate a smooth proper linear category over a field. If $\Ext^i(G,G)=0$ for $i>1$, then the vanishing of $\Ext^{>0}(G,-)$ defines the aisle of a bounded $t$-structure. Truncation triangles give short exact sequences on graded maps from $G$. The heart has a faithful exact functor to finitely presented modules over the free power series algebra on the dual of $\Ext^1(G,G)$. All negative $K$-groups vanish after arbitrary field extension. There is no hypothesis on the negative self-extensions of $G$.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a small idempotent-complete $k$-linear stable $\infty$-category over a field. Write $\Ext^j(X,Y)=H^j\Map_\C(X,Y)$ in cohomological degrees. A generator is understood to generate up to summands.
+
+\begin{mainthm}\label{ob:t}
+Suppose $\C$ is smooth proper and has a generator $G$ satisfying
+\[
+                             \Ext^{>1}(G,G)=0.
+\]
+Then there is a bounded $t$-structure with
+\[
+            \C^{\le0}=\{X\in\C\mid\Ext^{>0}(G,X)=0\}.
+\]
+For every $m$ its truncation triangle induces a short exact sequence
+\[
+       0\to\Ext^*(G,\tau^{\le m}X)\to\Ext^*(G,X)
+                          \to\Ext^*(G,\tau^{>m}X)\to0.
+\]
+The first term is the full space below $m$ and is zero above $m$. Every heart object $H$ satisfies $\Ext^*(G,H)=\Ext^{[-1,0]}(G,H)$. The construction commutes with extension of the ground field.
+\end{mainthm}
+
+Put $W=\Ext^1(G,G)^\vee$ and let
+\[
+                   B=\prod_{r\ge0}W^{\otimes r}
+\]
+be the free associative power series algebra. After a choice of minimal presentation there is an exact conservative functor $\bB\colon\C\to\Perf(B)$. The $t$-structure of Theorem~\ref{ob:t} is detected by ordinary cohomology of $\bB$, and the functor on hearts is faithful and exact with values in finitely presented right $B$-modules. Over the residue field the complex $\bB(X)$ recovers $\Map_\C(G,X)$.
+
+\begin{mainthm}\label{ob:k}
+Under the hypotheses of Theorem~\ref{ob:t} one has
+\[
+                    K_i(\C_L)=0\qquad (i<0)
+\]
+for every field extension $L/k$. The same conclusion holds for every admissible subcategory.
+\end{mainthm}
+
+The proof of Theorem~\ref{ob:t} works more generally in the category of modules perfect over the field for any proper $E_1$-algebra with cohomology bounded above by one. The power series used here are just the part of the module action on strings of first extensions. The point is to lift truncation of this complex through \emph{all} the operations. The equation on a string with one degree-zero input gives the needed compatibility.
+
+Theorem~\ref{ob:k} uses the theorem of Antieau--Gepner--Heller in degree minus one and passage to rational function fields. It does not require a noetherian heart. We do not deduce geometricity from the bounded $t$-structure.
+\section{The complex of power series}
+
+We may suppose $G\ne0$. Let $A$ be the $E_1$-algebra of endomorphisms of $G$ in $\C^\op$, using left actions. The functor $X\mapsto\Map_\C(G,X)$ identifies $\C$ with the category of $A$-modules perfect over $k$. Indeed the generator identifies $\C$ with the perfect $A$-modules. Properness gives one inclusion, and tensoring a finite construction of the diagonal by a module perfect over $k$ gives the other. In what follows one can simply start with any proper $A$ with $H^{>1}A=0$ and use the category $\D$ of modules perfect over $k$.
+
+Choose a minimal strictly unital presentation with operations $m_j$ on $H^*A$. Write $U=H^1A$. The subspace $k1\oplus U$ is a strictly unital subalgebra with square-zero augmentation ideal. In fact the output on a string from $U$ has degree two, so every such product is zero. On a finite graded space $V$ use the module operations
+\[
+   v_j(a_1,\ldots,a_j)\colon V\to V,\qquad
+                |v_j|=1+\sum_{i=1}^j(|a_i|-1).
+\]
+We include the differential $v_0$. For a given object we can take $V$ to be its graded cohomology and $v_0=0$. We use the bar conventions with suspended inputs of degree $|a|-1$, as in \cite[\S\S3--4]{Ke}. In particular transformations are given by matrices on strings of inputs, their composition is concatenation with matrix multiplication and their differential uses the two module structures and the products of the algebra.
+
+Restrict to $k1\oplus U$. The operations on strings from $U$ are the coefficients of a matrix $D$ on $V\otimes B$ of cohomological degree one. Use the word order dual to the bar cuts, so the matrices act on columns on the left. Since there are no products on these inputs the module equation is simply
+\[
+                                  D^2=0.
+\]
+These formulas define
+\[
+                   \bB(X)=(V\otimes B,D)\in\Perf(B).
+\]
+Indeed on transformations restriction gives the ordinary complex of matrices over $B$ with the commutator differential. The construction commutes with cones and shifts, and the terms of the resulting bounded complexes are finite free. Equivalently this is the bar computation of maps from the augmentation module after restriction to the square-zero algebra. Tensoring over $B$ with $k$ gives the underlying complex $(V,v_0)$, hence $\bB$ is conservative.
+
+\begin{lemma}\label{ob:matrix}
+Let $D$ be a differential on a bounded graded finite free $B$-module. After a change of basis in each degree there are decompositions into constant blocks
+\[
+                   V^i=K_i\oplus L_i,\qquad
+              D(K_i)=0,\qquad
+              D\colon L_i\otimes B\lhook\joinrel\longrightarrow K_{i+1}\otimes B .
+\]
+\end{lemma}
+
+\begin{proof}
+In degree $i$ take the image of $\ker D$ modulo the ideal of positive-length words, and lift a basis of that image inside the kernel. Complete to a basis modulo the ideal. Any lifts of the additional vectors give a basis over $B$, since a matrix invertible in length zero has an inverse by successive lengths.
+
+The differential is injective on the complementary block. Indeed a vector of its kernel in this block has zero constant term. Write the vector by its last letters as $\sum z_a a$ for a basis of letters $a$ of $W$. Then each $z_a$ is still in the complementary block and $Dz_a=0$ separately. Repetition gives vanishing in every length. This proves the kernel assertion, and the image assertion follows from $D^2=0$. This argument also applies to the kernel of any matrix between finite free modules.
+\end{proof}
+
+In particular $B$ is right coherent, and each finitely presented module has a finite free resolution of length at most one. Indeed the image of any matrix is free of finite rank by the complementary block argument. Hence $\Perf(B)$ has the usual bounded $t$-structure with heart the finitely presented modules.
+
+We will always make the changes of basis of Lemma~\ref{ob:matrix} on the full action. To do so, view the basis matrix as a degree-zero transformation with coefficients on the strings from $U$, setting its other nonconstant coefficients to zero. Its constant coefficient is invertible. It therefore defines an invertible change of coordinates on the bar comodule, by the series inverse in length. Conjugate the module differential by this transformation. The differential on the base coalgebra is unchanged and one obtains an isomorphic module. In normalized notation the matrix changes by $M\mapsto T^{-1}MT+T^{-1}\delta T$ for the derivation from the source products, with the usual tensor signs \cite[\S2]{Po}. The derivation term vanishes on strings from $U$. Thus this operation effects precisely the desired basis change on $D$ and preserves minimality when $v_0=0$.
+\section{Truncation through the full action}
+
+Use a minimal module and the bases just chosen. Define $\D^{\le0}$ and $\D^{\ge0}$ by the corresponding cohomological bounds on $\bB(X)$. We write $\D^{>m}=\D^{\ge m+1}$. The following is the main point.
+
+\begin{lemma}\label{ob:cut}
+For each integer $m$ the subspace
+\[
+                         V'=\bigoplus_{i<m}V^i\oplus K_m
+\]
+is stable under all module operations.
+\end{lemma}
+
+\begin{proof}
+Each operation raises degree by at most one. Those raising degree by one are exactly the coefficients of $D$, so they kill $K_m$ and carry $V^{m-1}$ into $K_m$. It remains to check that operations of degree zero preserve $K_m$.
+
+Apart from the identity these operations have one input of degree zero, say $b$, and all other inputs in $U$. Fix $z\in K_m$. Evaluate the module equation on $z$ and on words with this one marked input. A source product on just letters of $U$ vanishes. A product involving $b$ lies in $U$, so the remaining operation on $z$ vanishes. In a composition of two module operations the inner one must contain $b$, again because $Dz=0$.
+
+Collect the outputs of operations on $z$ with one marked input into a column $H_b(z)$ of series with a single marked letter. What remains of the equation is
+\[
+                                D\,H_b(z)=0 .
+\]
+In suspended notation the letters of $U$ in the outer operation have degree zero, so there is no varying sign in this product. Separate the coefficients by the suffix beginning with the marked letter. For each suffix the column of unmarked prefixes is in the kernel of $D$ over $B$, which is $K_m\otimes B$. Thus every coefficient of $H_b(z)$ belongs to $K_m$, as needed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ob:t}]
+First, for a minimal module the top nonzero degree of $V$ is the top degree of cohomology of $\bB(X)$. In that degree the outgoing differential is zero and the incoming matrix has zero constant term. Thus $\D^{\le0}$ is exactly the claimed aisle condition. Similarly, by Lemma~\ref{ob:matrix},
+\[
+     H^i\bB(X)=\coker\big(L_{i-1}\otimes B\longrightarrow K_i\otimes B\big).
+\]
+This vanishes exactly when $K_i=0$, again by minimality. Consequently for $Y\in\D^{>m}$ its minimal space has no degrees below $m$ and its matrix $D_Y$ is injective in degree $m$.
+
+Let $X\in\D^{\le m}$ and $Y\in\D^{>m}$. A transformation of degree $r$ has components of degree $r+\sum(|a_i|-1)$ on a string of inputs. This rules out all components for $r<0$. In degree zero a component can only act from degree $m$ to degree $m$ and on strings from $U$, including the empty string. For a closed transformation the resulting matrix $f$ satisfies
+\[
+                                D_Y f=fD_X .
+\]
+On source degree $m$ the right hand side vanishes. The injectivity just proved gives $f=0$. This proves the required orthogonality of mapping spaces.
+
+For any $X$ the submodule of Lemma~\ref{ob:cut} and its quotient give a cofiber sequence in $\D$. Indeed the sequence on underlying graded spaces is split and the module matrix is block triangular. The first object lies in $\D^{\le m}$. The quotient starts in degree $m$ with $L_m$ and has injective $D$ there. Hence it belongs to $\D^{>m}$. The two subcategories have the required shift properties by construction. This proves the $t$-structure, and it is bounded since the spaces $V$ are finite.
+
+Both outer modules are minimal. The sequence on the underlying graded spaces therefore gives exactly the asserted short exact sequence on maps from $G$. In the heart only degrees $-1,0$ can occur. The functor $\bB$ is conservative and $t$-exact, so its restriction to the heart is faithful and exact.
+\end{proof}
+
+\begin{proposition}\label{ob:field}
+For every field extension the bases of Lemma~\ref{ob:matrix} still give the same truncation after scalar extension.
+\end{proposition}
+
+\begin{proof}
+It suffices to check injectivity of the displayed matrix after extending coefficients of the series. If there were a nonzero vector in the kernel over the larger field, apply a $k$-linear functional on that field, nonzero on one coefficient, to each coefficient of the vector. Each equation in a given word is finite and has coefficients over $k$. The result would be a nonzero kernel vector over $k$. Thus all the splittings and the submodule construction persist. For $\C$ the extended generator still generates and the original endomorphism presentation extends by scalars.
+\end{proof}
+
+In particular this establishes the last assertion of Theorem~\ref{ob:t} without any finiteness assumption on the extension. The $t$-structure itself is independent of the presentation, being determined by its aisle.
+\section{Consequences}
+
+\begin{proof}[Proof of Theorem~\ref{ob:k}]
+Over every field extension Theorem~\ref{ob:t} gives a bounded $t$-structure. Apply \cite[Theorem 1.1]{AGH} to obtain vanishing of $K_{-1}$. We include the argument passing to lower degrees. For any linear category $\T$ over a field $L$ there is a split injection
+\[
+             K_i(\T)\longrightarrow K_{i+1}(\T_{L(t)}),
+                         \qquad z\longmapsto [t]\boxtimes z .
+\]
+Use the localization boundary for $L[t]_{(t)}$ at zero with coefficients in $\T$. By compatibility with external products this carries the displayed class to $[L]\boxtimes z$ up to sign, since the cofiber of multiplication by $t$ is $L$. Forgetting to $L$ on the supported factor is defined since supported perfect complexes have finite total cohomology over $L$. It gives the retraction up to sign. Repeating over rational function fields proves the result. Admissible subcategories remain retracts after field extension.
+\end{proof}
+
+\begin{corollary}
+Put $d_G(X)=\sum_i\dim_k\Ext^i(G,X)$. Then
+\[
+             d_G(X)=\sum_i d_G\big(H^i_t(X)\big)
+\]
+for the cohomology objects of Theorem~\ref{ob:t}. In particular the uniform truncation estimate of \cite[Theorem A]{Tr} holds with constant one. With the regular base result of \cite[Theorem B]{Tr}, $K$-theory of $\C_X$ with arbitrary closed support is connective for every finite dimensional regular noetherian separated $k$-scheme $X$. Every object of $\C_U$ for an open $U\subset X$ extends to $\C_X$.
+\end{corollary}
+\begin{proof}
+Apply the short exact sequence to successive truncations and use shift invariance of the total dimension. The two assertions for schemes then follow from the cited result, which uses polynomial invariance \cite{PI}.
+\end{proof}
+
+\begin{proposition}
+If $\dim_k\Ext^1(G,G)\le1$, the heart of Theorem~\ref{ob:t} is noetherian. If $\Ext^1(G,G)=0$ it is a length category.
+\end{proposition}
+
+\begin{proof}
+The algebra $B$ is respectively a field or a power series ring in one variable, and the functor to finitely presented modules is exact and faithful. Thus ascending chains of subobjects stabilize, and in the field case the same holds for descending chains.
+\end{proof}
+
+\begin{remark}
+There is a useful variant for a generating list $G_1,\ldots,G_r$. For each nonzero graded space of maps from $G_i$ to $G_j$ let $b_{ij}$ be its top degree. It suffices that each directed cycle of the resulting graph have average $b_{ij}$ at most one. Indeed the inequalities $u_j-u_i\ge b_{ij}-1$ have integral solutions by taking maximum path weights from an added source with edges of weight zero. The generator $\bigoplus_i G_i[u_i]$ then has no self-extensions above one.
+\end{remark}
+
+For the range $\Ext^*(G,G)=\Ext^{[0,1]}(G,G)$, Theorem~\ref{ob:k} also settles the lifting problem for the hereditary exact category in \cite[Theorem B]{Cu}. Its contravariant exact functors to countable-dimensional vector spaces modulo finite rank lift to bounded complexes of countable vector spaces. The argument does not force a lift concentrated in degree zero.
+\begin{thebibliography}{AGH}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[Tr]{Tr} \emph{Truncations over function fields, negative $K$-theory and mass}, preliminary manuscript 30.
+\bibitem[Cu]{Cu} \emph{Cuts and the first negative group of a smooth proper category}, preliminary manuscript 36.
+\bibitem[Po]{Po} \emph{Pole growth and the first negative group}, preliminary manuscript 125.
+\end{thebibliography}
+\end{document}

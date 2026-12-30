@@ -1,0 +1,761 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Geometricity by localization at simple objects}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HHt}{\mathcal H}
+\newcommand{\X}{\mathfrak X}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\cD}{\mathscr D}
+\newcommand{\subG}{\mathscr G}
+\newcommand{\obs}{\mathscr Q}
+\newcommand{\Kr}{\mathsf K}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\gr}{\operatorname{gr}}
+\title[Geometricity by localization at simple objects]{Geometricity by localization at simple objects}
+\hypersetup{pdftitle={Geometricity by localization at simple objects}}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $\C$ be a smooth proper linear stable category in characteristic zero with a bounded $t$-structure and noetherian heart. Suppose the division rings of the simple objects in the successive quotients of the Krull--Gabriel filtration are finite over their centers. We prove that $\C$ is admissible in perfect complexes on a smooth projective scheme. We allow also iterated skew rational function fields over such division rings. No bound on the length of the filtration or the transcendence degrees is needed. The proof reduces the integral decomposition of the diagonal to a calculation of $K_0(D\otimes_k E)$ for pairs of ordinary division rings. In this calculation the restriction on division rings is required on one side alone. We also prove geometricity for smooth proper retracts of bounded coherent complexes on algebraic stacks of finite type with quasi-compact and quasi-separated diagonal. Over a perfect field of characteristic $p>0$ the general factorization holds after inverting $p$. Over uncountable algebraically closed fields we bound transcendence degrees in the division rings. In particular a countability condition on extensions at a single phase of a stability condition with rational charge gives an integral decomposition of the diagonal through curves.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+We work with small idempotent-complete $k$-linear stable $\infty$-categories over a field. All functors are exact and linear. Tensor products of categories are over $k$, with idempotent completion. A category is \emph{geometric} if it embeds as an admissible subcategory of $\Perf(X)$ for a smooth projective $k$-scheme $X$. Orlov asks whether smoothness and properness suffice \cite[Question 4.4]{Orl}.
+
+For an essentially small abelian category $\HHt$ start with $\HHt_0=0$. At a successor ordinal let $\HHt_{\alpha+1}$ be the inverse image of the objects of finite length in $\HHt/\HHt_\alpha$. At limits take unions. If $\HHt$ is noetherian this filtration exhausts $\HHt$. The division rings considered below are
+\begin{equation}\label{d:rings}
+       \End_{\HHt/\HHt_\alpha}(S),\qquad
+              S\text{ simple in }\HHt/\HHt_\alpha .
+\end{equation}
+Already for coherent sheaves on an integral variety these include the function field. Properness of the original category gives no bound on their dimensions over $k$.
+
+\begin{mainthm}\label{d:A}
+Suppose $k$ has characteristic zero. Let $\C$ be smooth proper with a bounded $t$-structure and noetherian heart $\HHt$. If the division rings \eqref{d:rings} are finite over their centers, then $\C$ is geometric.
+\end{mainthm}
+
+More generally each division ring in Theorem~\ref{d:A} can be a directed union of division subalgebras of the form
+\begin{equation}\label{d:orelist}
+       F_0,\qquad F_i=F_{i-1}(z_i;\sigma_i,\partial_i)
+                          \quad(1\le i\le n),
+\end{equation}
+where $F_0$ is finite over its center, $\sigma_i$ is a $k$-algebra automorphism, and $\partial_i$ is a $k$-linear $\sigma_i$-derivation. We mean the division ring of fractions with relation $z_i a=\sigma_i(a)z_i+\partial_i(a)$. In \eqref{d:orelist} we take the center of $F_0$ finitely generated over $k$. This imposes no condition in Theorem~\ref{d:A}, since every division ring finite over its center is a directed union of such $F_0$. For example, this includes the Weyl division rings, by adjoining differential operators to a rational function field one at a time.
+
+The proof applies to categories without a given $t$-structure. Suppose $\A$ has an exhaustive increasing filtration by thick subcategories, starting with zero and given by unions at limit ordinals. Assume that each successive Verdier quotient is generated up to summands by a single object $s$ satisfying
+\begin{equation}\label{d:q}
+       \Hom(s,s[i])=0\quad(i<0),\qquad
+                  D=\End(s)\text{ a division ring}.
+\end{equation}
+Positive self extensions may be arbitrary. We impose no admissibility hypothesis on these subcategories. The filtration of a noetherian heart refines to such a filtration of the stable category, with exactly the division rings \eqref{d:rings}.
+
+\begin{mainthm}\label{d:B}
+Let $k$ be perfect of exponential characteristic $p$. Let $\A,\B$ have filtrations as in \eqref{d:q}. Suppose the division rings of $\A$ are directed unions as in \eqref{d:orelist}. Then $K_0(\A\otimes\B)[1/p]$ is generated over $\ZZ[1/p]$ by contractions
+\[
+        R\Gamma(X,M\otimes_{\OO_X}N),\quad
+        M\in\A\otimes\Perf(X),\quad N\in\B\otimes\Perf(X),
+\]
+over smooth projective $X/k$. There is no restriction on the division rings of $\B$.
+\end{mainthm}
+
+In particular, for $p=1$ any smooth proper retract of $\A$ is geometric. Here a retract means that there are functors $j\colon\C\to\A$ and $q\colon\A\to\C$ with $qj\simeq\id_\C$. Apply Theorem~\ref{d:B} with $\B=\A^\op$, then apply $q$ on both sides to the image of the diagonal of $\C$. The resulting integral decomposition implies geometricity by \cite[Theorem 2.1]{Int}. We give the details in \S\ref{d:local}. A fully faithful functor into a proper category from a smooth proper category has both adjoints, so in this case no retraction has to be specified.
+
+\begin{mainthm}\label{d:C}
+Let $k$ have characteristic zero and $\X$ be an algebraic stack of finite type over $k$ with quasi-compact and quasi-separated diagonal. Any smooth proper retract of $D^b_{\Coh}(\X)$ is geometric. The same holds with coefficients in a coherent sheaf of associative algebras.
+\end{mainthm}
+We allow singular stacks, with no condition on the existence of a good moduli space. The retraction hypothesis matters when the ambient category fails to be proper.
+
+Two facts account for the generality of Theorem~\ref{d:B}. First, for a quotient \eqref{d:q} the exterior product with any smooth projective scheme has vanishing $K_{-1}$. Consequently \emph{all} classes of the two families used in a contraction lift through the relevant localizations. Second, on a pair of quotients the problem reduces by the dévissage theorem of Burklund and Levy \cite{BLco} to ordinary division rings. To handle a central division algebra we use the graph of a generic fiber of a projective morphism. The second factor of the graph calculation may have coefficients in an arbitrary division ring. A separate filtered calculation treats a skew variable.
+
+We do not know whether every smooth proper category admits a retraction as above, or whether the restriction on the division rings can be omitted. Theorem~\ref{d:pairs} gives a criterion on pairs which separates these questions.
+
+The last four sections give restrictions on the division rings and an application that makes no division ring hypothesis. Assume $k$ uncountable and algebraically closed. A bounded noetherian heart on a smooth proper category stays noetherian under arbitrary extension of fields, and the finite steps of its Krull--Gabriel filtration are detected after extension (Theorem~\ref{d:scalarthm}). For the ring of a simple at step $n+1$ every commutative subfield over $k$ is finitely generated of transcendence degree at most $n$. In case of equality its centralizer is finite over the subfield and its normalizer acts on it through a finite group (Theorems~\ref{d:centraltheorem} and \ref{d:normalizer}).
+
+Theorem~\ref{d:curveT} gives an integral factorization through points and curves when the heart has a Serre subcategory of finite length objects with length quotient, and each simple in the subcategory has at most countably many simple targets of nonzero first extensions there. For example, over $\CC$ a nonzero smooth proper Calabi--Yau category of dimension at least two with a stability condition of rational charge must have a stable object with uncountably many such targets at \emph{every} rational phase ray (Corollary~\ref{d:phase}). The proof uses a pencil representing a transcendental endomorphism in the Serre quotient.
+
+\section{Filtrations and localization}\label{d:local}
+
+\subsection{Abelian filtrations}
+Let $\A$ have a bounded $t$-structure with heart $\HHt$. For a Serre subcategory $\mathcal S\subset\HHt$ write $\A_{\mathcal S}$ for the full subcategory with all cohomology in $\mathcal S$. This is a thick subcategory with the restricted bounded $t$-structure. The Verdier quotient has a bounded $t$-structure with heart $\HHt/\mathcal S$. Indeed a morphism whose cone lies in $\A_{\mathcal S}$ induces isomorphisms in the Serre quotient on cohomology, and this condition characterizes such morphisms. Truncations thus pass to the quotient. To see orthogonality, in a roof from an object of degrees $\le0$ to one of degrees $\ge1$, truncate the middle object in degrees $\le0$. This preserves the denominator in the quotient and kills the numerator. The cohomology functor in degree zero identifies the resulting heart with the Serre quotient. The inverse comes from the exact embedding of the original heart followed by localization. These functors are inverse by truncation, also on roofs. Boundedness implies idempotent completeness, for example by successively splitting the induced idempotent on the truncation triangles, or by \cite[Corollary 2.14]{AGH}.
+
+\begin{lemma}\label{d:refine}
+If $\HHt$ is noetherian, $\A$ admits a filtration as in \eqref{d:q} with division rings \eqref{d:rings}. The same conclusion holds whenever the indicated abelian filtration is exhaustive.
+\end{lemma}
+\begin{proof}
+Every Serre quotient of a noetherian abelian category is noetherian. In fact, a subobject of the image of $V$ is the image of a subobject of $V$, by the description of maps in the quotient using a subobject of the source and a quotient of the target. In an ascending sequence of such subobjects, take the successive finite sums of their lifts. The sequence stabilizes. Every nonzero noetherian abelian category has a simple object, by taking a maximal proper subobject of a nonzero object. Thus every nonzero quotient contributes another layer. The filtration must stabilize by essential smallness.
+
+Well-order the isomorphism classes of simples in each layer. In the length category use the subcategories with composition factors in an initial segment of this order. A simple left over remains simple with unchanged endomorphism ring in the Serre quotient, by the same description of maps. Taking inverse images gives a continuous refinement with one simple at each nonzero step. Passing to thick subcategories as above preserves unions at limits by boundedness. The stable quotient at each step is generated by the indicated simple by the composition series and truncation triangles. Orthogonality gives \eqref{d:q}.
+\end{proof}
+
+Opposites preserve filtrations satisfying \eqref{d:q}, replacing the division rings by their opposites. In particular the stable category opposite to one with a noetherian heart admits such a filtration even when the opposite heart fails to be noetherian.
+
+\subsection{Contractions}
+For small $\A,\B$ let
+\[
+  \subG(\A,\B)\subset K_0(\A\otimes\B)
+\]
+be the subgroup generated by the contractions of Theorem~\ref{d:B}. More precisely the pairing on two families is the exterior product followed by diagonal pullback on the scheme factors and application of $R\Gamma(X,-)$ there. Thus it is defined and bilinear on $K_0$ and is functorial in both categories. Write $\obs(\A,\B)$ for the quotient by this subgroup.
+
+For smooth proper $\C$ identify $\C^\op\otimes\C$ with its category of endofunctors via
+\[
+          c^\op\boxtimes d\longmapsto
+                     (x\mapsto\Map_\C(c,x)\otimes_k d).
+\]
+Then $\subG(\C^\op,\C)$ is the subgroup of sums of classes of composites through smooth projective schemes. Indeed $\C^\op\otimes\Perf(X)$ represents the functors out of $\C$, and $\C\otimes\Perf(X)$ represents those out of $\Perf(X)$ via the perfect pairing $(P,Q)\mapsto R\Gamma(X,P\otimes Q)$. Contraction is composition by the duality identities. By the integral criterion \cite[Theorem 2.1]{Int},
+\begin{equation}\label{d:criterion}
+  \C\text{ geometric}\quad\Longleftrightarrow\quad
+      [\Delta_\C]=0\text{ in }\obs(\C^\op,\C)
+          \quad\Longleftrightarrow\quad\obs(\C^\op,\C)=0 .
+\end{equation}
+The last implication from geometricity follows by inserting an admissible inclusion and projection in any endofunctor. For a retraction $qj\simeq\id_\C$ as in the introduction, $q^\op\otimes q$ is a retraction of $j^\op\otimes j$, so $\obs(\C^\op,\C)$ is a summand of $\obs(\A^\op,\A)$. This argument needs no duality for $\A$.
+
+\begin{proposition}\label{d:exact}
+Suppose $\A'\to\A\to\A''$ is an exact sequence of small stable categories, with quotient taken up to idempotent completion. If
+\begin{equation}\label{d:neg}
+                   K_{-1}(\A'\otimes\Perf(X))=0
+         \quad\text{for every smooth projective } X/k,
+\end{equation}
+then for every $\B$ there is an exact sequence at the middle term
+\[
+     \obs(\A',\B)\longrightarrow\obs(\A,\B)
+                         \longrightarrow\obs(\A'',\B).
+\]
+\end{proposition}
+\begin{proof}
+Tensoring preserves exact sequences. This follows by tensoring the Verdier quotient diagram and using full faithfulness on pure tensors for the subcategory. Apply localization in nonconnective $K$-theory \cite{BGT}. Condition \eqref{d:neg} gives a surjection
+\[
+           K_0(\A\otimes\Perf(X))\longrightarrow
+                              K_0(\A''\otimes\Perf(X)).
+\]
+Consequently any finite sum of contractions in the quotient lifts as a sum of contractions. Subtract a lift from a representative of a class in the kernel and apply exactness of $K_0$ at the middle term after tensoring with $\B$.
+\end{proof}
+
+The functors $\obs(-,\B)$ and $K_{-1}(-\otimes\Perf(X))$ commute with filtered colimits. For the first, use this property of tensor product and $K_0$ and take the cokernel of the sum of the product pairings. For the second use the same property of nonconnective $K$-theory. It follows that \eqref{d:neg} passes from all successive quotients to every term of a continuous filtration, by localization and transfinite induction. Thus, once \eqref{d:neg} is known for a single quotient \eqref{d:q}, we may apply Proposition~\ref{d:exact} successively to one filtration and then the other.
+
+\section{The two uses of dévissage}\label{d:dev}
+
+Write $\qq=\thick(s)$ for a quotient as in \eqref{d:q} and $A=\Map_\qq(s,s)$ for its endomorphism algebra. We have
+\[
+       A\in\mathcal D(k)^{\ge0},\qquad H^0(A)=D .
+\]
+The truncation map $D\to A$ is an algebra map. We use right modules, identifying $\qq$ with $\Perf(A)$ and the functor defined by $s$ with induction from $D$. The cofiber of $D\to A$ has cohomology in degrees $\ge1$. For another such algebra $A'$ with degree-zero division ring $E$ the cofiber of
+\begin{equation}\label{d:tens}
+          D\otimes_k E\longrightarrow A\otimes_k A'
+\end{equation}
+has the same bound. All its cohomology modules are free on the left and on the right over $D\otimes_k E$. Indeed by Künneth they are direct sums of exterior products of vector spaces over the two division rings.
+
+We recall the form of \cite[Theorem 1.3]{BLco} we will use. For an exact functor from a category with a bounded $t$-structure, assume that the images generate the target up to summands and the restriction to the heart is fully faithful as a functor of $\infty$-categories. The target then carries a bounded $t$-structure, the map on connective $K$-theory is an equivalence and $K_{-1}$ of the target vanishes. Full faithfulness here requires the isomorphism in degree zero and vanishing of negative maps on pairs of images.
+
+\begin{proposition}\label{d:tensdev}
+Suppose $D\otimes_k E$ is right regular coherent, i.e.\ right coherent with finite projective resolutions by finitely generated projectives for all finitely presented right modules. Then induction along \eqref{d:tens} induces isomorphisms
+\[
+    K_i(D\otimes_k E)\xrightarrow{\ \sim\ }K_i(\qq\otimes\qq')
+                                  \qquad (i\ge0)
+\]
+and $K_{-1}(\qq\otimes\qq')=0$.
+\end{proposition}
+\begin{proof}
+Put $R=D\otimes_k E$, $T=A\otimes_k A'$. The standard $t$-structure on $\Perf(R)$ is bounded with heart the finitely presented right modules. The image of induction contains $T$, a generator. For $V$ in the heart the unit $V\to V\otimes_R T$ has cofiber in degrees $\ge1$. Indeed compute the tensor with a finite projective resolution of $V$ and use the left freeness observed above. Thus for $U$ also in the heart, the adjunction
+\[
+          \Map_T(U\otimes_R T,V\otimes_R T)
+             \simeq \Map_R(U,V\otimes_R T)
+\]
+gives the required comparison in all degrees $\le0$. Apply the cited theorem.
+\end{proof}
+
+\subsection{Coefficients on a smooth scheme}
+
+For a division ring $D$ over $k$ and a smooth quasi-projective $X/k$ denote the sheaf $\OO_X\otimes_k D$ by $D_X$. We record the details for infinite-dimensional coefficients.
+
+\begin{lemma}\label{d:sm}
+There is an identification
+\[
+       \Perf(X)\otimes\Perf(D)=\Perf(X,D_X).
+\]
+The right side has the standard bounded $t$-structure, with heart the locally finitely presented right $D_X$-modules.
+\end{lemma}
+\begin{proof}
+For a smooth affine open $\Spec R$ the ring $R\otimes D$ is right and left noetherian by the Hilbert basis theorem with central variables. It has finite global dimension. Indeed a finite projective resolution of the diagonal over $R\otimes_k R$, tensored over the first copy of $R$ with any right $R\otimes D$-module $V$, resolves $V$ by summands of sums of $V\otimes_k R$. These are projective over $R\otimes D$ because $V$ is free over $D$. In particular perfectness is equivalent locally to boundedness with finitely presented cohomology.
+
+The derived category of quasi-coherent $D_X$-modules is generated under colimits by free modules on perfect complexes of $X$, by the forgetful adjunction. These objects are compact. Its compact objects are the locally perfect ones. Indeed a locally perfect module has mapping functor computed by a finite affine Čech cover using local mapping complexes, which commute with filtered colimits. Conversely the free generators are locally perfect. Maps between the generators are the maps between the original perfect complexes tensored with $D$, again by the finite affine cover. This proves both the tensor formula and the assertion about truncations.
+\end{proof}
+
+\begin{proposition}\label{d:neg1}
+For every smooth projective $X/k$ the functor
+\[
+       \Perf(X,D_X)\longrightarrow\Perf(X)\otimes\qq
+\]
+induced by $s$ is an equivalence on connective $K$-theory. Moreover $K_{-1}(\Perf(X)\otimes\qq)=0$.
+\end{proposition}
+\begin{proof}
+Replace $D_X$ by $\OO_X\otimes_k A$ in the compact generator argument. Induction generates. For a heart object $V$ of the source the unit again has cofiber concentrated in degrees $\ge1$ after restriction of scalars. This is local on $X$ and follows as in Proposition~\ref{d:tensdev}, since the cohomology sheaves of the cofiber of $D_X\to\OO_X\otimes A$ are free over $D_X$ on the left. Orthogonality after restriction of scalars and adjunction prove full faithfulness on the heart. Apply \cite[Theorem 1.3]{BLco}.
+\end{proof}
+
+\begin{theorem}\label{d:pairs}
+Let $\A,\B$ have continuous exhaustive filtrations with quotients \eqref{d:q}. For a localization $\Lambda$ of $\ZZ$ assume that for every pair of their division rings $D,E$,
+\begin{enumerate}
+ \item $D\otimes_k E$ is right regular coherent,
+ \item $\obs(\Perf(D),\Perf(E))\otimes_\ZZ\Lambda=0$.
+\end{enumerate}
+Then
+\[
+     \obs(\A,\B)\otimes_\ZZ\Lambda=0,
+               \qquad K_{-1}(\A\otimes\B)=0 .
+\]
+\end{theorem}
+\begin{proof}
+For a pair of single quotients, apply Proposition~\ref{d:tensdev} and the functoriality of contractions. By Proposition~\ref{d:neg1} and localization, \eqref{d:neg} holds for every term of both filtrations. Fix a single quotient of $\A$ and induct through the filtration of $\B$ using Proposition~\ref{d:exact}. Now hold $\B$ fixed and induct through the filtration of $\A$. Exactness is preserved on tensoring with $\Lambda$. For the last assertion use the same two inductions with the localization sequence for $K_{-1}$ itself.
+\end{proof}
+
+In particular it suffices to know the two ordinary ring assertions for pairs $D^\op,E$ coming from one filtration of a category in which $\C$ is a retract. The two filtrations used on opposite sides may also be chosen independently.
+
+\section{The graph over the center}\label{d:graph}
+
+Let $k$ be perfect of exponential characteristic $p$. Suppose $D$ is a central division algebra of finite dimension over a finitely generated field $K/k$, and $E$ is any division algebra over $k$.
+
+\begin{lemma}\label{d:base}
+The algebra $D\otimes_k E$ is right and left noetherian of finite global dimension.
+\end{lemma}
+\begin{proof}
+The field $K$ is the fraction field of a smooth integral affine $k$-algebra. Thus $K\otimes E$ has the asserted properties by Lemma~\ref{d:sm} and central localization. The extension to $D\otimes E$ is finite free on each side and separable. In fact the separability element for $D/K$ gives a bimodule splitting of multiplication for this extension. Every module is a summand of the induced module on its restriction. Inducing a projective resolution proves the bound.
+\end{proof}
+
+Choose the Brauer--Severi variety $U/K$ with tautological splitting bundle $P$ of right $D$-modules such that $\mathcal End(P^\vee)=D\otimes_K\OO_U$. The tensor identity with the indicated left and right actions is
+\begin{equation}\label{d:spl}
+                R\Gamma(U,P^\vee\otimes_{\OO_U} P)=D .
+\end{equation}
+Indeed $R\Gamma(U,\OO_U)=K$, as can be checked over a splitting field. For a finitely generated projective right $D\otimes_k E$-module $V$, let $W=V\otimes_D P^\vee$ on $U$, with the remaining right $E$-action. We use
+\begin{equation}\label{d:graphV}
+                        V=R\Gamma(U,W\otimes_{\OO_U}P).
+\end{equation}
+It follows from \eqref{d:spl} by tensoring over $D$ and commuting this operation with a finite affine computation of sections. There is no claim that $V$ is finite over $D$ or $E$. As an $\OO_U\otimes_k E$-module $W$ is locally projective of finite type, by checking on $V=D\otimes_k E$.
+
+\subsection{Changing the generic fiber}
+
+Choose a projective integral $k$-scheme $Z$ with function field $K$, and an integral projective $T\to Z$ with generic fiber $U$, by projective closure. Write $\eta=\Spec K$. We will use a finite expression
+\begin{equation}\label{d:alter}
+         [\OO_U]=\sum_a c_a[Rg_{a*}\OO_{Y_{a,\eta}}]
+                              \quad\text{in }K_0(U)[1/p],
+\end{equation}
+where $Y_a$ is smooth projective over $k$ with a map to $T$ and $g_a\colon Y_{a,\eta}\to U$ is the resulting map over $\eta$.
+
+To obtain it, the group $G_0(T)[1/p]$ is generated by direct images of structure sheaves of smooth projective $k$-schemes. In characteristic zero use resolution \cite{Wlop} on each integral closed subscheme, then localization and induction on the dimension of support. In positive characteristic localize first at any prime $\ell\ne p$. Apply Gabber's alteration theorem \cite[Theorem 4.4]{HKO} to each integral closed subscheme. The generic degree is a unit in $\ZZ_{(\ell)}$, so the same induction applies. This proves the assertion after inverting $p$ by testing the cokernel at all remaining primes. Restrict to the generic fiber and use $G_0(U)=K_0(U)$ by regularity. Each $Y_{a,\eta}$ is regular, being obtained by localization. If there is a projective map from a smooth projective $Y/k$ to $T$ inducing an isomorphism on the generic fiber, \eqref{d:alter} holds integrally in any characteristic.
+
+\subsection{The two families}
+
+Fix a term of \eqref{d:alter}, omitting $a$. There is a closed immersion
+\[
+           i\colon Y_\eta\longrightarrow Y_K=Y\times_k\Spec K
+\]
+given by the graph of $Y\to Z$ restricted on the second factor to $\eta$. We first form
+\begin{equation}\label{d:M}
+                   M=i_*g^*P\quad\text{in }\Perf(Y,D_Y).
+\end{equation}
+In this formula $D_Y=\OO_Y\otimes_k D$ is finite over $\OO_{Y_K}$, viewed by the affine map $Y_K\to Y$. Thus the expression means restriction of scalars along this affine map, retaining the $K$-action. It is a finitely presented $D_Y$-module since the graph is closed and $g^*P$ is coherent. Apply Lemma~\ref{d:sm}.
+
+For the other family choose a locally finitely presented right $E_Y$-module $N$ with
+\begin{equation}\label{d:N}
+                          N|_{Y_\eta}=g^*W.
+\end{equation}
+Here restriction uses $Y_\eta\to Y$, with tensor product over the structure sheaf. For existence spread the finite presentation and gluing data over a nonempty open of $Z$. The sheaf on the resulting open of $Y$ extends inside its quasi-coherent direct image. Indeed take a coherent $\OO_Y$-subsheaf containing finitely many local generators over $E_Y$ on that open, and then the $E_Y$-submodule it generates. Such a coherent subsheaf exists since the direct image is a union of coherent subsheaves and the open is quasi-compact. Noetherianity in Lemma~\ref{d:sm} gives local finite presentation, and the same lemma gives perfectness. This step permits infinite-dimensional coefficients.
+
+The contraction of \eqref{d:M} with \eqref{d:N} is
+\begin{equation}\label{d:graphcontract}
+     R\Gamma(Y,M\otimes_{\OO_Y}N)
+        \simeq R\Gamma(Y_\eta,g^*P\otimes_{\OO_{Y_\eta}}g^*W)
+                              \quad\text{in }\Perf(D\otimes_k E).
+\end{equation}
+This follows by affine pushforward and the projection formula. The pullback of $N$ to $Y_\eta$ has no higher terms since $Y_\eta\to Y$ is flat. Perfectness on the left also follows directly by contracting the two families in their tensor categories.
+
+\begin{proposition}\label{d:BS}
+Under the hypotheses of this section
+\[
+              \obs(\Perf(D),\Perf(E))[1/p]=0 .
+\]
+Whenever \eqref{d:alter} holds integrally, the conclusion holds integrally.
+\end{proposition}
+\begin{proof}
+Apply to \eqref{d:alter} the map induced by
+\[
+                 L\longmapsto R\Gamma(U,L\otimes W\otimes P).
+\]
+Its values are perfect over $D\otimes E$. For $V=D\otimes E$ this follows from \eqref{d:spl} with the additional tensor factor $L$, giving a finite complex over $K$ tensored with $D\otimes E$ over $K$. Pass to summands for general $V$. The left side maps to $[V]$ by \eqref{d:graphV}. Each term on the right maps to the contraction \eqref{d:graphcontract} by the projection formula. This formula can also be checked on the free module $V$ before passing to summands. Finitely generated projectives generate the entire Grothendieck group, proving the assertion.
+\end{proof}
+
+For a commutative $D=K$ the first family is simply the structure sheaf of the graph on $Y_K$. The use of two distinct base changes, $Y_K$ and $Y_\eta$, is necessary even in this case. For example when $Y=Z$ is a smooth projective curve, one is a curve and the other is a point.
+
+\section{Skew rational functions}\label{d:ore}
+
+We give the ring calculation including the passage to division rings whose centers need not be finitely generated. All tensor products of ordinary rings in this section are over $k$, with $k$ central in both factors.
+
+\begin{lemma}\label{d:skpoly}
+Let $R$ be right noetherian of finite right global dimension $b$. Let
+\[
+           B=R[z;\sigma,\partial],\qquad
+                    z a=\sigma(a)z+\partial(a),
+\]
+where $\sigma$ is an automorphism and $\partial(ab)=\sigma(a)\partial(b)+\partial(a)b$. Then $B$ is right noetherian of right global dimension at most $b+1$, and
+\[
+                       K_0(R)\longrightarrow K_0(B)
+                            \quad\text{is surjective}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the degree filtration in $z$, writing coefficients on the left. The usual leading coefficient argument works for submodules of $B^r$. In detail, if $L\subset B^r$, set $L_i=L\cap (B_{\le i})^r$ and let $U_i$ be the image of $L_i$ in the leading coefficient $R^r$ at degree $i$. It is a right submodule by surjectivity of $\sigma^i$. Multiplication by $z$ on the right gives $U_i\subset U_{i+1}$. Choose $N\ge0$ after which the sequence is constant. The $L_i$ are finite right $R$-modules since $B_{\le i}$ is finite free also on the right. Subtraction of leading terms shows that $L_N$ generates $L$ over $B$. This proves noetherianity.
+
+Write $T^\sigma$ for a right module with action $x\cdot a=x\sigma(a)$. For any right $B$-module $T$ there is an exact sequence
+\begin{equation}\label{d:twoseq}
+  0\longrightarrow T^\sigma\otimes_R B
+       \xrightarrow{h} T\otimes_R B\longrightarrow T\longrightarrow0,
+       \qquad h(x\otimes1)=x\otimes z-xz\otimes1 .
+\end{equation}
+The two terms involving $\partial(a)$ cancel when checking the balancing identity. The leading power of $z$ proves injectivity. Successively replacing $x\otimes z$ by $xz\otimes1$ identifies the cokernel. As $B$ is free on the left over $R$, induction preserves resolutions and the dimension bound follows.
+
+To treat $K_0$, use the finite version for $L\subset B^r$,
+\begin{equation}\label{d:short}
+       0\longrightarrow L_{N-1}^\sigma\otimes_R B
+        \xrightarrow{h} L_N\otimes_R B
+                    \longrightarrow L\longrightarrow0 ,
+                    \qquad L_{-1}=0 .
+\end{equation}
+The map is the restriction of that in \eqref{d:twoseq}. To verify exactness in the middle take a relation $\sum_{j=0}^q x_j\otimes z^j$, with $x_j\in L_N$. If $q>0$, its leading coefficient of degree $N+q$ in $B^r$ shows $x_q\in L_{N-1}$. Subtract $h(x_q\otimes z^{q-1})$ and continue. There is no relation in degree zero. Both coefficient modules in \eqref{d:short} have finite resolutions by finite projectives over $R$. Thus $[L]$ is induced, and this includes all finite projectives over $B$.
+\end{proof}
+
+\begin{proposition}\label{d:transferOre}
+Fix any division ring $E$. If $F\otimes E$ is right noetherian of finite right global dimension and $D=F(z;\sigma,\partial)$, then $D\otimes E$ has the same finiteness properties. The map
+\[
+                  K_0(F\otimes E)\longrightarrow K_0(D\otimes E)
+\]
+is surjective. Hence $\obs(\Perf(F),\Perf(E))\to\obs(\Perf(D),\Perf(E))$ is surjective as well.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{d:skpoly} to $R=F\otimes E$, extending $\sigma$ by the identity and $\partial$ by zero on $E$. The resulting ring is $B=F[z;\sigma,\partial]\otimes E$. The nonzero skew polynomials over $F$ have a two-sided calculus of fractions by the two division algorithms over $F$. They remain regular denominators in $B$. Indeed tensoring with the vector space $E$ preserves injectivity, and one can take a common denominator for any finite list of coefficients. Thus $D\otimes E$ is a flat Ore localization on either side. Right ideals are induced from their contractions. A projective resolution over $B$ of a restricted module remains a resolution after localization, giving the dimension bound.
+
+Every finitely presented module over the localization descends to a finitely presented module over $B$ by clearing denominators in a finite presentation. For right modules use right denominators separately on each column of relations. Resolve the resulting module by finite projectives over $B$ and localize to get surjectivity on $K_0$. Now use functoriality of contractions on the first factor.
+\end{proof}
+
+\begin{lemma}\label{d:colim}
+Let $D$ be a directed union of division $k$-subalgebras $D_\lambda$ and fix $E$. Right regular coherence of every $D_\lambda\otimes E$ implies the same for $D\otimes E$. The group $\obs(\Perf(D),\Perf(E))$ is the colimit of the corresponding groups.
+\end{lemma}
+\begin{proof}
+All extension maps of rings are flat on both sides since an extension of division rings is free on both sides. Finite matrices descend. Thus kernels between finite free right modules remain finitely generated by flatness, and a finite projective resolution of a descended finitely presented module extends to such a resolution. Perfect modules commute with filtered colimits in small idempotent-complete stable categories. Apply the colimit property in \S\ref{d:local}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{d:A} and \ref{d:B}]
+An algebra $F$ finite over its center is the directed union of central division algebras over finitely generated fields over $k$. Indeed take a basis over the center including $1$ and descend the multiplication table to a finitely generated subfield. The span over this field is a finite-dimensional domain, hence a division algebra. Its center is the chosen subfield, by the linear equations for commuting with the basis. Enlarge the subfield to include any prescribed finite list of coefficients.
+
+For each individual tower \eqref{d:orelist}, Lemma~\ref{d:base} and Proposition~\ref{d:BS} apply at the initial field of coefficients, with $E$ arbitrary. Proposition~\ref{d:transferOre} then gives both conditions of Theorem~\ref{d:pairs} with $\Lambda=\ZZ[1/p]$ at every step. Apply Lemma~\ref{d:colim} only after this finite induction. Theorem~\ref{d:pairs} proves Theorem~\ref{d:B}. Applying it with the opposite category, Lemma~\ref{d:refine} and \eqref{d:criterion} gives Theorem~\ref{d:A} and its stated extension.
+\end{proof}
+
+\begin{corollary}\label{d:intp}
+Over a perfect field of positive characteristic the conclusion on geometricity holds integrally if the initial algebras in the towers can be chosen with integral expressions \eqref{d:alter}. In particular this holds if each initial algebra is a commutative function field of a smooth projective $k$-scheme.
+\end{corollary}
+\begin{proof}
+Only Proposition~\ref{d:BS} uses the inversion of $p$. In the stated special case take $T=Z=Y$ smooth projective.
+\end{proof}
+
+\begin{remark}
+The finite generation requirement in the skew extension step is on the center at the beginning of each tower. For an automorphism of a field of infinite transcendence degree we do not assume that a finite set of coefficients belongs to an invariant subfield of finite type. Such a reduction need not be available, for instance for the shift of a doubly infinite sequence of independent variables.
+\end{remark}
+
+\section{Filtered algebras in the division ring calculation}\label{d:filtered}
+
+The calculation also applies to certain division rings which need not be given as towers of skew rational functions. Let $S$ be an ordinary domain over $k$ with an exhaustive increasing multiplicative filtration starting at $S_0=F$, a division ring. Write $R=\gr S$ and suppose $S$ has a two-sided division ring of fractions $D$.
+
+\begin{proposition}\label{d:pbw}
+Fix any division ring $E$ over $k$. Suppose $R\otimes E$ is right noetherian of finite right global dimension. Then $D\otimes E$ is right regular coherent and
+\[
+        \obs(\Perf(F),\Perf(E))\longrightarrow
+                     \obs(\Perf(D),\Perf(E))
+\]
+is surjective.
+\end{proposition}
+\begin{proof}
+Write $B=S\otimes E$, $T=R\otimes E$ and $T_0=F\otimes E$. By passing to associated graded submodules of finite free modules and lifting homogeneous generators, $B$ is right noetherian. More explicitly a finite list of lifts generates by subtraction of leading terms and induction on the filtration degree. The same argument works with shifts of the filtrations.
+
+For any finite right $B$-module give it a quotient filtration from a finite free module. Resolve by finite free modules with shifted filtrations, each time lifting homogeneous generators of the associated graded kernel. The maps onto the successive kernels are strict by the same subtraction of leading terms, so taking associated graded gives a free resolution up to the last kernel. After at most the right global dimension of $T$ steps the associated graded syzygy $P$ is projective. It is graded projective, since the homogeneous part of degree zero of a splitting of a graded surjection is a graded splitting.
+
+Such a finite graded projective is of the form
+\[
+                        P\simeq (P/PT_{>0})\otimes_{T_0} T .
+\]
+Indeed it is a graded summand of a finite graded free module, so the graded pieces of $P/PT_{>0}$ are finite projectives over $T_0$ in finitely many degrees. Lift these pieces by graded $T_0$-linear sections and induce to $T$. The map is surjective by graded Nakayama. It splits, so the kernel vanishes by the same argument. Here the graded Nakayama assertion follows by looking at the least nonzero degree of a module bounded below.
+
+Finally lift the chosen pieces through the filtration of the actual syzygy, again using projectivity over $T_0$. Inducing to $B$ gives an isomorphism since it does so on associated graded and the filtrations are bounded below and exhaustive. Thus all finite right $B$-modules have finite resolutions by projectives induced from $T_0$. Localize at the nonzero elements of $S$ as in Proposition~\ref{d:transferOre}. The same conclusion holds over $D\otimes E$, proving the proposition.
+\end{proof}
+
+\begin{example}
+Let $\mathfrak g$ be a finite-dimensional Lie algebra over $k$, and $D$ the division ring of fractions of its enveloping algebra. The degree filtration gives $R=\operatorname{Sym}_k\mathfrak g$ by the Poincar\'e--Birkhoff--Witt theorem. The enveloping algebra is a left and right noetherian domain by this filtration, so has a division ring of fractions. The hypothesis on $R\otimes E$ holds for every $E$, by the polynomial case of Lemma~\ref{d:sm}. Thus the conclusion in Theorem~\ref{d:B} holds with such rings also allowed, integrally for these pairs in any characteristic. The calculation does not use a presentation of $D$ as a Weyl division ring.
+\end{example}
+
+More generally, if $F=k$ and the diagonal of the graded algebra $R$, forgetting the grading, has a finite resolution by finitely generated bimodule projectives, it suffices to check right noetherianity of $R\otimes E$. The diagonal argument in Lemma~\ref{d:sm} gives the dimension bound, using the bimodule resolution over $R^\op\otimes R$. This test may be applied just to the division rings $E$ occurring in the other filtration.
+
+\section{Coherent sheaves on algebraic stacks}\label{d:stack}
+
+Let $\X$ be a finite type algebraic stack over a field $k$, with quasi-compact and quasi-separated diagonal. Let $\mathcal R$ be a coherent sheaf of unital associative $\OO_\X$-algebras. We use the abelian category $\HHt=\Coh(\X,\mathcal R)$ of coherent right modules. It is noetherian as can be checked on a quasi-compact smooth atlas. We describe a filtration directly by supports. This avoids identifying all the individual Serre quotients of the Krull--Gabriel filtration.
+
+\begin{lemma}\label{d:stsupport}
+There is a continuous exhaustive filtration of $\HHt$ by Serre subcategories whose nonzero successor quotients have finite length objects and division rings of simples finite over their centers.
+\end{lemma}
+\begin{proof}
+Well-order the irreducible closed subsets of $|\X|$ so that every proper irreducible closed subset of one precedes it. Such an order exists by noetherianity, for example by well-ordering within each ordinal rank for strict inclusion. Use the subcategories of sheaves supported on finite unions of members of an initial segment. They are Serre and their union at a limit is the subcategory for that initial segment.
+
+At the step adding an irreducible closed subset with reduced structure $\mathfrak Z$, write $\mathcal S$ for the preceding subcategory. Every object in the new subcategory has a finite filtration modulo $\mathcal S$ by sheaves on $\mathfrak Z$. In fact the descending filtration by powers of the ideal of $\mathfrak Z$ has a term supported in the preceding union. To see this, off a finite union of preceding supports the sheaf is set-theoretically supported on $\mathfrak Z$, and a sufficiently large power of the ideal kills it there. All intervening quotients are annihilated by the ideal.
+
+There is a nonempty open of $\mathfrak Z$ which is a gerbe over an integral scheme $U$ of finite type over $k$ \cite{StGer}. Let $\mathfrak Z_\eta$ be this gerbe over the generic point of $U$, with field $K$. For modules $P,Q$ on $\mathfrak Z$, morphisms between their images modulo $\mathcal S$ agree with morphisms of the generic restrictions, giving
+\begin{equation}\label{d:homger}
+       \Hom_{\HHt/\mathcal S}(P,Q)=
+            \Hom_{\mathcal R|_{\mathfrak Z_\eta}}(P_\eta,Q_\eta).
+\end{equation}
+Here modules on $\mathfrak Z$ are pushed forward by the closed immersion. Subobjects and quotients of such modules are still on $\mathfrak Z$. An object there belongs to $\mathcal S$ if and only if its generic restriction vanishes. This follows by quasi-compactness on an atlas and the fact that every proper closed subset of $\mathfrak Z$ was included earlier. Thus restriction sends denominators to isomorphisms, and kills a morphism in the quotient only when its image vanishes in the quotient. For surjectivity a generic morphism spreads to an open by finite presentation. One can check this on a finite affine cover of a smooth atlas over an affine open of $U$, then spread the equalities on the overlap and the compatibility with the algebra action. The graph on the open extends to a coherent submodule of $P\oplus Q$. Indeed take the kernel of the map to the direct image of the quotient by the graph on that open. The direct image is quasi-coherent and the kernel is coherent by noetherianity. Projection to $P$ has kernel and cokernel in $\mathcal S$. This proves \eqref{d:homger}.
+
+Every subobject of $P$ in the quotient lifts to a subobject of $P$ before passing to the quotient, as in Lemma~\ref{d:refine}. Thus each strict inclusion between subobjects gives a strict inclusion at the generic gerbe. This gerbe has an object over a finite extension of $K$, by taking a closed point of a finite type atlas. Pullback to the corresponding field gives a faithful exact functor on coherent sheaves, since the point is a flat cover of the gerbe. In particular chains have length bounded by the dimension of the resulting vector space, and the Hom spaces in \eqref{d:homger} are finite over $K$. This proves finite length on the reduced support, hence in the whole successor quotient. Every simple is a subquotient of one of the reduced terms and therefore is represented there. Its endomorphism algebra contains $K$ centrally and is finite over $K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{d:C}]
+Use Lemma~\ref{d:stsupport} and refine the length quotients as in Lemma~\ref{d:refine}. The standard bounded $t$-structure on $D^b_{\Coh}(\X,\mathcal R)$ has this heart. Apply Theorem~\ref{d:B} and \eqref{d:criterion}. The same argument applies to the bounded derived category of the ordinary abelian category $\Coh(\X,\mathcal R)$, whether or not a comparison of the two categories has been given.
+\end{proof}
+
+\begin{corollary}
+In characteristic zero suppose $\A$ is a linear stable category with a bounded $t$-structure whose heart is equivalent to a Serre subquotient of $\Coh(\X,\mathcal R)$. Then every smooth proper retract of $\A$ is geometric. Over a perfect field of positive characteristic the corresponding diagonal obstruction is killed by a power of the characteristic.
+\end{corollary}
+\begin{proof}
+Intersect the filtration with a Serre subcategory or take the essential images in a Serre quotient after adjoining the kernel to each step. More precisely, in an abelian category the join of two Serre subcategories consists of objects admitting a finite filtration with factors in either one. Such joins commute with increasing unions. The nonzero successive layers after intersection or passage to a quotient are Serre subquotients of the previous length layers, by the description of subobjects and roofs in a Serre quotient. Hence their simples are among those of the original layers with the same endomorphism rings. Now apply Theorem~\ref{d:B}.
+\end{proof}
+
+The same argument applies to the bounded coherent modules over a connective sheaf of algebras on $\X$ with coherent degree-zero algebra, whenever the standard truncations preserve the category in question. Only its heart is used. Likewise the conclusion on retracts for all these examples applies to a fully faithful functor having a left or a right adjoint.
+
+\subsection{The remaining division ring problem}
+For arbitrary noetherian hearts the filtration step itself is unconditional. In particular $K_{-1}(\A\otimes\Perf(X))=0$ for every smooth projective $X/k$ if $\A$ has a bounded $t$-structure with noetherian heart. The conclusion holds more generally for any filtration \eqref{d:q}. For two such filtrations the only pairs left untreated by Theorem~\ref{d:B} are those for which both division rings lie outside its scope, by symmetry of contraction. Proposition~\ref{d:pbw} gives an additional test for those pairs. Even for a smooth proper category with a noetherian heart, regular coherence of the tensor products of the remaining division rings and generation by contractions have not been established here.
+
+\section{Noetherian hearts over large fields}\label{d:scalar}
+
+For the rest of the paper let $k$ be uncountable and algebraically closed, of arbitrary characteristic unless specified. Let $\C$ be smooth proper with a bounded $t$-structure and noetherian heart $\HHt$. For a commutative $k$-algebra $R$ put $\C_R=\C\otimes\Perf(R)$. We use the $t$-structure on $R$-modules in $\Ind\C$ detected on underlying objects, with the filtered-colimit extension of the original $t$-structure on $\Ind\C$. Thus the large heart is $(\Ind\HHt)[R]$, the category of objects of $\Ind\HHt$ with an $R$-action. Indeed truncations are functorial for this action and the mapping spaces in the heart are discrete. We denote the small heart by $\HHt_R$ when the truncations preserve the compact objects $\C_R$.
+
+\begin{mainthm}\label{d:scalarthm}
+For every field extension $K/k$, the indicated $t$-structure restricts to a bounded $t$-structure on $\C_K$ with noetherian heart. For every countable ordinal $\alpha$ one has
+\[
+               X\in\HHt_\alpha
+                  \quad\Longleftrightarrow\quad
+               X_K\in(\HHt_K)_\alpha,\qquad X\in\HHt,
+\]
+where the ordinal denotes the step in the filtration of \S1. In particular finite Krull--Gabriel dimensions are unchanged under arbitrary field extensions.
+\end{mainthm}
+
+The argument is related to Bell's theorem on scalar extension of countably generated noetherian algebras \cite{Bell}. In our setting properness is used to preserve nonvanishing under specialization. No countability of the set of objects of the heart is needed.
+
+\subsection{Spreading and specialization}
+For $R$ smooth of finite type the asserted restriction, boundedness and noetherianity follow as in \cite[Lemma 3.2]{Int}. We recall the argument. For polynomial algebras apply the categorical Hilbert basis theorem \cite[Proposition 3.14]{AGH} successively. If $R$ is a smooth quotient of a polynomial ring $P$, restriction from $R$ to $P$ preserves and detects compactness. In fact compactness can be tested by requiring evaluation on every object of $\C$ to be perfect over the coefficient ring. Necessity uses properness, and sufficiency uses a finite construction of the diagonal from exterior products and summands. The test is unchanged by restriction, by regularity and finiteness. Restriction is $t$-exact and faithful on hearts, giving the assertion. Flat change of coefficients is $t$-exact by filtered colimits of finite free modules.
+
+For a field extension $K/k$, each finite list of data in $\C_K$ spreads to some smooth finitely generated subalgebra $R\subset K$. Indeed $k$ is perfect, so one can localize any finitely generated subalgebra to be smooth. The assertion follows from finite constructions and retracts, or continuity under filtered colimits. Thus truncations of compact objects are compact, and boundedness holds, by flat extension from such an $R$. Moreover
+\begin{equation}\label{d:largeheart}
+                      \Ind(\HHt_K)=(\Ind\HHt)[K].
+\end{equation}
+To see this, use compactness for morphisms, and apply $H^0$ to a presentation by a filtered colimit of compacts. The same argument applies to the smooth rings just considered.
+
+\begin{lemma}\label{d:specialize}
+Consider countably many objects and arrows in $\HHt_K$, with countably many specified equalities, short exact sequences and nonvanishing conditions on objects. One can realize these data in $\HHt$, retaining any indicated objects and arrows extended from $\HHt$.
+\end{lemma}
+\begin{proof}
+Only equalities, sequences and nonvanishings which hold in the initial diagram are understood. Choose increasing smooth finitely generated $k$-subalgebras $R_i\subset K$ over which successively larger finite lists spread, with comparison isomorphisms for the previous data. For the spreading of a heart object take $H^0$ of a compact spread. Exact sequences spread by the cofiber condition. More explicitly the objects, isomorphisms, arrows, relations and cone identifications involve only finite data for each finite list. If a previously fixed spread and a new one agree over $K$, one can include the comparison after enlargement. For the heart condition on the complete finite list at stage $i$, one can first work over the fraction field of the algebra generated by all the data and then localize. Indeed after passage to this field the heart condition is detected by faithfully flat extension to $K$. The finitely many unwanted cohomology objects vanish on a localization by compactness. For each specified nonzero object ensure nonvanishing on all fibers by restricting the base further. For this, some evaluation on $\C$ is a perfect complex with nonzero generic fiber, so is nonzero after specialization on a dense open.
+
+Write $L_i=\operatorname{Frac}(R_i)$. Choose compatible transcendence bases $t_1,\ldots,t_{r_i}$ of $L_i/k$. We can assume, after enlarging the rings inside their fraction fields, that $R_i$ is finite free over
+\[
+                 A_i=k[t_1,\ldots,t_{r_i},1/h_i]
+\]
+for a nonzero polynomial $h_i$. Indeed, adjoin the basis elements, clear denominators of integral equations and use generic freeness. In making these choices proceed in order, including the previously chosen ring at each new step. The comparison isomorphisms and relations are retained. No separability of $L_i$ over the rational field is required.
+
+Choose values $a_j\in k$ for the $t_j$ in order. Require every $h_i$ to remain a nonzero polynomial in the remaining variables. Require also that each of the specified objects at every stage $i$, restricted to $A_i$ and then specialized in the variables so far chosen, remain in the small heart. Initially these restrictions are compact and in the heart, by finite freeness and the definition of the $t$-structure. For a single remaining variable $t_j$ and one such object $V$, multiplication by $t_j-a$ on $V$ is injective in the heart except at finitely many $a\in k$. Indeed the nonzero kernels for distinct $a$ form a direct sum of subobjects, by polynomial interpolation. Use noetherianity over the current localized polynomial ring. Outside these exceptions the derived specialization, the cofiber of multiplication, belongs to the heart over the next ring. The polynomial conditions also exclude only finitely many values per polynomial. Uncountability therefore permits all choices simultaneously.
+
+Choose compatible $k$-points of the $R_i$ above these values. At each level the set of points is finite and nonempty by finite freeness and algebraic closedness. The sets have transition maps by restriction. Their inverse limit is nonempty, by the finite intersection property. We check the heart condition at each such point. After specializing the polynomial variables the coefficient ring is a finite Artin $k$-algebra. The underlying object in $\C$ lies in $\HHt$, and so does each local summand. For a local factor $B$ the underlying object has a filtration with successive quotients all equal to its derived fiber over $k$, by tensoring a composition series of $B$ with the compact family. If that fiber is nonzero, its extreme nonzero cohomology degrees persist in the filtered object. This follows by injection at the lower end and surjection at the upper end in successive triangles. Thus the fiber belongs to the heart. This argument also treats nonreduced fibers.
+
+The specified triangles now give short exact sequences in $\HHt$, and nonvanishing holds by the earlier open conditions. Transport along the comparison isomorphisms gives a single diagram. For constant entries one uses the original objects and maps at each stage.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{d:scalarthm}]
+An infinite strictly increasing sequence inside a single object, with its inclusions and nonzero successive quotients, would specialize to such a sequence in $\HHt$. This proves noetherianity.
+
+For a countable ordinal $\alpha$, failure to belong to step $\alpha$ of the filtration has a witness using only data as in Lemma~\ref{d:specialize}. At zero require nonvanishing. At a limit take the union of witnesses for the earlier ordinals. At a successor $\beta+1$ use an infinite decreasing chain of subobjects with successive quotients outside step $\beta$, and include a witness for each quotient. Such a chain exists in the Serre quotient by step $\beta$, since there an object of infinite length is noetherian and not artinian. Lift it successively to a chain of subobjects of the given object, using the lifting of subobjects in a Serre quotient. Conversely such a chain witnesses the failure, by exactness. A witness persists by faithful exact scalar extension, and a witness over $K$ specializes by the lemma.
+
+If all of $\HHt$ lies in a fixed step, the same holds for $\HHt_K$ at that step when it is countable. Indeed every object of $\HHt_K$ is a quotient of a finite sum of extensions of objects of $\HHt$. Use the free module on its underlying object, written as a filtered colimit of free modules on objects of $\HHt$, and noetherianity. Subobjects and quotients of a small heart object in the large heart again lie in the small heart, by \eqref{d:largeheart} and noetherianity. This proves the last assertion.
+\end{proof}
+
+\section{Transcendence degree and centralizers}\label{d:central}
+
+Let $\mathcal S\subset\HHt$ be any Serre subcategory, let $\B=\HHt/\mathcal S$, and let $s$ be simple in $\B$. Write $D=\End_{\B}(s)$. The next results apply in particular to the rings in \eqref{d:rings}. As before $\HHt_1$ is the finite length part, so an object of dimension at most $n$ belongs to $\HHt_{n+1}$.
+
+\begin{mainthm}\label{d:centraltheorem}
+Every commutative subfield $L\subset D$ containing $k$ is finitely generated over $k$. Suppose $s$ has a representative $X\in\HHt_{n+1}$, where $n$ is finite. Then
+\begin{equation}\label{d:dim}
+           \operatorname{trdeg}_k L\le n .
+\end{equation}
+If equality holds, $C_D(L)$ is finite dimensional over $L$. In particular, if the center has transcendence degree $n$, then $D$ is finite over its center.
+\end{mainthm}
+
+\subsection{The quotient after scalar extension}
+The exact quotient on ind-categories has a fully faithful right adjoint. Recall one construction. Extension of the original quotient by filtered colimits is exact, with kernel $\Ind\mathcal S$, since ind-objects are unions of noetherian subobjects. Its right adjoint, evaluated on an object $Y$ of $\Ind\B$, is the left exact functor $V\mapsto\Hom_{\Ind\B}(qV,Y)$ on $\HHt^{\op}$, where $q\colon\HHt\to\B$ is the quotient. Here we use the identification of the ind-category of a small abelian category with the left exact functors. The counit is an isomorphism. Indeed every map $qV\to Y$ lifts to a map from $V$ to this right adjoint by definition. If the counit had nonzero kernel, lift a nonzero noetherian subobject of the kernel to a subobject before quotienting. Such lifting follows by writing the right adjoint as the union of its noetherian subobjects, then using subobject lifting for $q$. The lifted inclusion has zero adjoint, a contradiction.
+
+Applying the quotient and its right adjoint with the induced action on coefficients gives a localization
+\[
+         (\Ind\HHt)[K]\longrightarrow(\Ind\B)[K]
+\]
+for every field extension $K/k$. An exact functor with fully faithful right adjoint is a Serre localization, as is seen by the unit, whose kernel and cokernel are killed. The image of a noetherian object is noetherian by subobject lifting. By Theorem~\ref{d:scalarthm} and \eqref{d:largeheart} the source is locally noetherian. The target is generated by the images of noetherian objects, and any noetherian object there is a quotient of a finite sum of such images. Consequently the functor restricts to a Serre quotient
+\begin{equation}\label{d:qK}
+    q_K\colon \HHt_K\longrightarrow \B(K):=((\Ind\B)[K])_{\rm noeth}.
+\end{equation}
+Indeed lifts of subobjects and the roofs for morphisms between noetherian objects use only subobjects and quotients of noetherian objects. In particular, the image of each Serre subcategory is Serre. A length category maps to a length category, and on objects all of whose composition factors are simple and survive, the quotient is fully faithful. These last assertions follow also directly from the roofs.
+
+The subcategory of $\Ind\B$ consisting of sums of $s$ is equivalent to right $D$-vector spaces, by $\Hom(s,-)$. It is closed under subobjects and quotients, by semisimplicity of a direct sum of simples. Adding the $K$-action identifies the corresponding full subcategory with right modules over $D\otimes K$. In particular $s_K=q_K(X_K)$ for any representative $X$ of $s$ corresponds to the regular module. It follows that
+\begin{equation}\label{d:allK}
+                 D\otimes_k K\quad\text{is right noetherian for every }K/k .
+\end{equation}
+
+Take $K=L$ a commutative subfield of $D$. Then $L\otimes_k L$ is noetherian by faithful flatness, since $D$ is free over $L$. The kernel of multiplication is generated by elements $a\otimes1-1\otimes a$ and thus by finitely many of these. For the subfield $L_0$ they generate over $k$, multiplication $L\otimes_{L_0} L\to L$ is therefore injective. Linear independence over $L_0$ gives $L=L_0$. This is the subfield argument of \cite{Bell}.
+
+\subsection{Cutting by independent elements}
+Suppose now that $X\in\HHt_{n+1}$. In $\B(K)$ write $\mathcal U_i$ for the image of $(\HHt_K)_i$. Every object of $\mathcal U_{i+1}$ has finite length modulo $\mathcal U_i$, by the quotient description. By Theorem~\ref{d:scalarthm} we have $s_K\in\mathcal U_{n+1}$.
+
+Fix an embedding $u\colon L\hookrightarrow K$ over $k$ and algebraically independent elements $a_1,\ldots,a_r$ of $L$. Put $L_j=k(a_1,\dots,a_j)$ and consider the right $D\otimes K$-modules
+\begin{equation}\label{d:Mcut}
+       M_j=K\otimes_{L_j,u}D,\qquad 0\le j\le r,
+\end{equation}
+where $L_j$ acts on $D$ on the left. These are cyclic and $M_0=s_K$ in the above identification. There are exact sequences in $\B(K)$
+\begin{equation}\label{d:cut}
+       0\longrightarrow M_{j-1}
+          \xrightarrow{a_j-u(a_j)} M_{j-1}\longrightarrow M_j
+                  \longrightarrow 0.
+\end{equation}
+The first term of the endomorphism is left multiplication on $D$. To see injectivity, first compute on $K\otimes_{L_{j-1}}L_j$, a localization of a polynomial ring in one variable over $K$, and then tensor over $L_j$ with $D$. The cokernel is evaluation at $u(a_j)$.
+
+If $M_{j-1}$ belongs to $\mathcal U_{i+1}$, then $M_j$ belongs to $\mathcal U_i$. Indeed an injective endomorphism of a finite length object is an isomorphism. Since $M_r\ne0$, this gives $r\le n$ and proves \eqref{d:dim}.
+
+If $r=n$, the further quotient
+\[
+                     M(u)=K\otimes_{L,u}D
+\]
+belongs to $\mathcal U_1$. For $K=L$ and $u=\id$ this is simple since it is already simple over $D$. Its endomorphism algebra consists precisely of left multiplications by $C_D(L)$. It lifts to a simple object $P$ of $\HHt_L$. Indeed lift to finite length and choose a surviving composition factor. By full faithfulness on surviving simples and properness over $L$,
+\begin{equation}\label{d:P}
+           C_D(L)=\End_{\HHt_L}(P),\qquad
+                      \dim_L C_D(L)<\infty .
+\end{equation}
+This proves Theorem~\ref{d:centraltheorem}. For every $u\colon L\hookrightarrow K$ one has $q_K(P_u)=M(u)$ by scalar extension, where $P_u$ denotes the extension of $P$ along $u$. This compatibility holds in the large categories by construction, since the quotient commutes with colimits.
+
+\begin{corollary}
+Let $\C$ be smooth proper with a bounded noetherian heart. In characteristic zero, if at every nonzero step $\HHt_{n+1}/\HHt_n$ the center of the division ring of each simple has transcendence degree $n$, and these finite steps exhaust the heart, then $\C$ is geometric.
+\end{corollary}
+\begin{proof}
+Use Theorems~\ref{d:centraltheorem} and \ref{d:A}. The filtration is permitted to have infinitely many nonzero steps.
+\end{proof}
+
+\section{Conjugacy at maximal transcendence degree}\label{d:normal}
+
+Keep the notation of \S\ref{d:central}. We use the actual simple lift $P$ from \eqref{d:P}. Its isomorphism class is uniquely determined because the quotient is fully faithful on surviving simples.
+
+\begin{theorem}\label{d:normalizer}
+Suppose $X\in\HHt_{n+1}$ and $\operatorname{trdeg}_k L=n$. Then the subgroup of $\Aut_k(L)$ induced by conjugation in $D^\times$ is finite. In characteristic zero one also has
+\[
+                 \{b\in D:[b,L]\subset L\}=C_D(L).
+\]
+\end{theorem}
+
+\begin{lemma}\label{d:incomm}
+Let $u,v\colon L\hookrightarrow K$ be embeddings. If $P_u\simeq P_v$ over $K$, then $u(L)$ and $v(L)$ are each of finite index in their compositum.
+\end{lemma}
+\begin{proof}
+Apply $q_K$. For an isomorphism $M(u)\to M(v)$ the image $z$ of $1\otimes1$ is nonzero and satisfies
+\[
+                            z a=u(a)z\qquad(a\in L)
+\]
+in $K\otimes_{L,v}D$. Right multiplication by $a$ on $D$ is linear over the left copy of $L$. Choose a finite dimensional left $L$-subspace $V\subset D$ containing the coefficients of $z$ and a linear retraction $D\to V$. Compose right multiplication on $V$ with this retraction. The resulting finite matrix, extended to $K$ along $v$, has eigenvalue $u(a)$. Thus $u(a)$ is algebraic over $v(L)$. Apply the same argument in the other direction and use finite generation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{d:normalizer}]
+If $\sigma$ is induced by an inner automorphism, then $M(\id)\simeq M(\sigma)$ for $K=L$, by multiplying by a conjugating element on the left. Hence $P\simeq P_\sigma$, since scalar extension along an automorphism preserves simplicity and both simples survive in the quotient.
+
+Take an integral affine $k$-variety $U$ with function field $L$ and spread $P$ to $U$ after shrinking. Over $U_L$ consider the locus where the varying object is isomorphic, geometrically, to the constant $P$. This is constructible. Indeed the two complexes of relative maps are perfect by properness, and one can stratify so that the degree-zero groups and the composition laws are vector bundles and bilinear maps commuting with base change. Pairs of inverse maps are then given by finitely many equations. Each $\sigma$ above gives an $L$-point in this locus lying over the generic point of $U$. If there were infinitely many, the closure of these points would have a positive dimensional component dominating $U$ over $k$. In fact on every component containing a dense subset of the points the map to $U$ is dominant. At its generic point the two objects are geometrically isomorphic, by constructibility. This contradicts Lemma~\ref{d:incomm} since the generic field is generated by the two copies of $L$ and has positive transcendence degree over the constant copy.
+
+Assume now characteristic zero. Suppose $\partial=\operatorname{ad}(b)|_L$ takes values in $L$. There are embeddings
+\[
+                u,v\colon L\longrightarrow L[[t]],\qquad
+             u(a)=a,\quad v(a)=\sum_{j\ge0}\frac{\partial^j(a)}{j!}t^j .
+\]
+Write $R_m=L[t]/t^m$. On restriction to $L$ by the constant structure, both $P_{u,m}$ and $P_{v,m}$ over $R_m$ are successive extensions of $P$, by the powers of $t$. Thus they belong to $\HHt_L$ and the restriction of $q_L$ to these objects is fully faithful. Their images with $R_m$-action are
+\[
+                   R_m\otimes_{L,u}D,\qquad R_m\otimes_{L,v}D .
+\]
+Indeed scalar extension by the given map into $R_m$ is exact on hearts, and the quotient on ind-categories commutes with it. These modules are compatibly isomorphic by the inner conjugation $\exp(tb)$ modulo $t^m$. More explicitly $v(a)=\exp(tb)a\exp(-tb)$ in $D[t]/t^m$. The map from the first module to the second sends the generating vector to $\exp(-tb)$, interpreted as a sum of tensors with $t^i$ in the first factor. The displayed identity verifies the balancing relation. The inverse uses $\exp(tb)$.
+
+The compatible isomorphisms lift by full faithfulness, including the $R_m$-actions and the reduction maps between levels. There is no further coherence condition on these maps. Objects with underlying objects in the heart are modules in the ordinary heart, since its mapping spaces are discrete. Equivalently these identifications give isomorphisms of the two perfect families at every level, compatible after base change by the adjunction for reduction.
+
+The mapping complexes between the two families over $L[[t]]$ are perfect and commute with base change, by checking first on free extensions of objects of $\C$ and then on their thick closure. Their inverse limits over the reductions give the original complexes by completeness. Thus the two families are isomorphic over $L[[t]]$. Equivalently one can lift the compatible maps in degree zero by the inverse limit exact sequence and check invertibility modulo $t$ by Nakayama on evaluations. Apply Lemma~\ref{d:incomm} in $L((t))$. Every element of $v(L)$ must be algebraic over the constant $L$, so it is constant. For example, differentiation kills elements algebraic over $L$ in characteristic zero. Taking the linear coefficient proves $\partial=0$.
+\end{proof}
+
+In particular if $n=1$ and the ground field has characteristic zero, the division ring cannot contain elements $x,y$ with $[y,x]=1$, or nonzero $x,y$ with $yxy^{-1}=c x$ for $c\in k^\times$ of infinite order. In either case $x$ is transcendental since $k$ is algebraically closed. Apply the theorem to $L=k(x)$. The analogous exclusion for independent commuting variables holds whenever their number equals the dimension in Theorem~\ref{d:centraltheorem}.
+
+\section{Geometricity from extensions in a length subcategory}\label{d:curve}
+
+Let $\HHt$ be the heart of a bounded $t$-structure on a smooth proper $\C$ over an uncountable algebraically closed field. Suppose that it is noetherian. Let $\mathcal S\subset\HHt$ be a Serre subcategory of finite length objects such that $\HHt/\mathcal S$ is a length category. In particular $\HHt=\HHt_2$.
+
+\begin{mainthm}\label{d:curveT}
+Suppose that for every simple $T$ in $\mathcal S$ there are at most countably many isomorphism classes of simples $U$ in $\mathcal S$ such that
+\begin{equation}\label{d:count}
+                             \Ext^1_{\HHt}(T,U)\ne0 .
+\end{equation}
+Then the division ring of each simple in $\HHt/\mathcal S$ is either $k$ or the function field of an integral curve over $k$. The class of the diagonal of $\C$ is a sum of integral contractions over points and smooth projective curves. In particular $\C$ is geometric, in arbitrary characteristic.
+\end{mainthm}
+
+\begin{proof}
+Let $s$ be a simple in the quotient with endomorphism division ring $D$. If $D\ne k$, choose $a\in D\setminus k$. Then $a$ is transcendental over $k$. For $L=k(t)$ use the embedding into $D$ taking $t$ to $a$. By \S\ref{d:central}, $M=L\otimes_L D$, with $t$ acting by left multiplication by $a$, lifts to a simple $P\in\HHt_L$ with $q_L(P)=M$. We show
+\begin{equation}\label{d:localP}
+            \Hom_{\HHt_L}(T_L,P)=\Ext^1_{\HHt_L}(T_L,P)=0
+                                       \qquad(T\in\mathcal S).
+\end{equation}
+The first vanishing is immediate since $P$ is simple and survives.
+
+\emph{The pencil.} Choose a representative $X$ of $s$ having no nonzero subobject in $\mathcal S$, by dividing by the maximal such subobject. The quotient description gives a subobject $i\colon Y\hookrightarrow X$ with quotient in $\mathcal S$ and a map $f\colon Y\to X$ representing $a$. For every $\lambda\in k$ the map $f-\lambda i$ is injective with cokernel in $\mathcal S$. Indeed its image under the quotient is invertible and $Y$ has no nonzero subobject in $\mathcal S$.
+
+Over $L$ consider the cofiber of $f-ti$. The map is injective in the heart. To see this, spread the kernel, image and cokernel sequences over a nonempty open of the affine line. All these sequences specialize exactly after omitting finitely many points, by the one-variable argument of Lemma~\ref{d:specialize}. A nonzero kernel would also specialize to a nonzero object on a dense open, a contradiction. Write $Q$ for the cokernel over $L$. Its image by $q_L$ is $M$ by \eqref{d:cut}.
+
+The simple $P$ is a subquotient of $Q$. Indeed lift the isomorphism in the quotient to a roof from $Q$ to $P$. Its target needs no quotient by an object killed by $q_L$, and the resulting nonzero map to $P$ is surjective. Spread this presentation including the relevant subobject and quotient triangles. We obtain a family $P_\lambda$ over an open of the affine line all of whose closed fibers belong to $\mathcal S$, since they are subquotients of $\coker(f-\lambda i)$. We only assert this for closed fibers. The generic object survives $q_L$.
+
+\emph{The extension calculation.} For a fixed simple $T\in\mathcal S$ take the set of simples reachable from $T$ by a finite sequence of arrows \eqref{d:count}, allowing length zero. This set is countable. For each reachable $U$ we have $\Hom(U_L,P)=0$. By perfectness of relative maps, after excluding a finite set depending on $U$ we have $\Hom(U,P_\lambda)=0$. Thus outside a countable set no simple subobject of $P_\lambda$ is reachable.
+
+For a finite length object $V$ of $\mathcal S$ with no reachable simple subobject, no composition factor is reachable. Otherwise take the first reachable factor $U$ in a composition series starting at zero. Its extensions by the preceding subobject split, since $\Ext^1(U,W)=0$ for each preceding factor $W$. It would therefore occur as a subobject. It follows in particular that $\Ext^1(T,V)=0$. Apply this to $P_\lambda$. Since degree-one extensions in the heart are maps into the first shift, perfectness of relative maps gives $\Ext^1(T_L,P)=0$. Use a composition series for arbitrary $T\in\mathcal S$ to obtain \eqref{d:localP}.
+
+\emph{The division ring.} Both vanishings of \eqref{d:localP} hold with $T_L$ replaced by any object $J$ killed by $q_L$. The underlying object of $J$ is in $\Ind\mathcal S$, so $J$ is a quotient of a finite sum of objects $T_L$, by the free module adjunction and noetherianity. This proves the Hom vanishing for all such $J$. Applying it also to the kernel of the presentation proves the $\Ext^1$ vanishing. Consequently restricting a map to $P$ along a subobject with quotient killed by $q_L$ gives a bijection on maps. The roofs for $q_L$ now give
+\begin{equation}\label{d:Homs}
+     \Hom_{\HHt_L}(X_L,P)
+      \ \simeq\ \Hom_{\B(L)}(s_L,M)
+      \ \simeq\ \Hom_{D\otimes L}(D\otimes L,M)
+      \ \simeq\ M,
+\end{equation}
+where as in \eqref{d:qK} we take $\B=\HHt/\mathcal S$. Properness shows that $D$ is finite dimensional as a left $k(a)$-vector space.
+
+Write $Z$ for its center and $F=Z(a)$. The algebra $F\otimes_Z D^{\op}$ acts faithfully on the finite dimensional left $F$-space $D$. Indeed it is simple. In any nonzero two-sided ideal take a nonzero element with the fewest terms with independent $F$-coefficients over $Z$, and arrange by multiplication that its first $D$-coefficient is $1$. Commuting with $D$ gives fewer terms and hence zero, so all coefficients from $D$ are central. The ideal contains a unit. The faithful action proves $\dim_Z D<\infty$ by comparison of $F$-dimensions. Now $Z$ is finitely generated of transcendence degree one by Theorem~\ref{d:centraltheorem} and the existence of $a$. By Tsen's theorem \cite{Tsen}, $D=Z$.
+
+\emph{The diagonal.} Refine first $\mathcal S$ and then $\HHt/\mathcal S$ by individual simples as in Lemma~\ref{d:refine}. The division rings in the first part are $k$ by properness and algebraic closedness. In the second part they have just been determined. For a function field of one variable use its smooth projective curve in \S\ref{d:graph}. The integral calculation there uses only this curve. For $k$ it uses just a point. Proposition~\ref{d:exact} applies with contractions restricted throughout to points and smooth projective curves. Thus Theorem~\ref{d:pairs} gives the claimed integral formula with these intermediates. Apply \eqref{d:criterion}.
+\end{proof}
+
+\begin{remark}
+If there are only countably many simples in $\mathcal S$, the only possible division ring in the quotient is $k$. In fact for $D\ne k$ the nonzero fibers $P_\lambda$ would have no simple subobject outside a countable exceptional set of parameters, by the first vanishing of \eqref{d:localP}. This is impossible. The diagonal is then a sum of pure classes.
+\end{remark}
+
+\subsection{A single phase}
+Let $\sigma=(Z,\mathcal P)$ be a locally finite stability condition. Suppose that $\operatorname{Im}Z$ has discrete image and the absolute values of nonzero charges on $\mathcal P(1)$ have a positive lower bound. The latter holds for a rational charge on a lattice of finite rank, or by the support property with respect to a lattice. Put
+\[
+          \HHt=\mathcal P((0,1]),\qquad \mathcal S=\mathcal P(1).
+\]
+Then $\HHt$ is noetherian. In an increasing chain of subobjects of a fixed object, the imaginary charges eventually stabilize. Each subsequent nonzero successive quotient has negative real charge bounded away from zero. But the quotients of the fixed object by the chain have bounded imaginary charge and smallest phase bounded below by that of the fixed object. Thus their real charges are bounded above, proving the assertion. The subcategory $\mathcal S$ is Serre, being the kernel of the nonnegative imaginary charge, and is of finite length. The same imaginary charge is positive and discrete on nonzero objects of the quotient, proving that the quotient is of finite length.
+
+\begin{corollary}\label{d:phase}
+Under these hypotheses, if for every stable $T$ of phase one only countably many stable $U$ of the same phase have $\Hom(T,U[1])\ne0$ up to isomorphism, then $\C$ is geometric. In characteristic zero
+\[
+                       \HH_i(\C)=0\qquad(|i|>1).
+\]
+In particular, let $\C$ be a nonzero smooth proper Calabi--Yau category of dimension $d\ge2$ in characteristic zero with a locally finite stability condition whose charge factors through a finite rank lattice with values in $\QQ+i\QQ$. For \emph{every} phase on a rational ray there is a stable $T$ of that phase with uncountably many pairwise nonisomorphic stable $U$ of the same phase satisfying $\Hom(T,U[1])\ne0$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{d:curveT}. The Hochschild assertion follows from additivity of the action of kernels and the range of Hochschild homology of a smooth curve. In the Calabi--Yau case $\HH_d(\C)$ identifies with $\HH^0(\C)$ and is nonzero. A rational ray means a ray containing a nonzero Gaussian rational. Rotate any such ray to the negative real axis, allowing a positive rescaling to retain Gaussian rational charges. The hypotheses apply to the rotated heart whether or not existence of a stable object on the given ray was assumed.
+\end{proof}
+
+\begin{thebibliography}{AMMN}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[BL]{BLco} R. Burklund and I. Levy, \bibpaper{2112.14723}{On the $K$-theory of regular coconnective rings}
+\bibitem[Be]{Bell} J. P. Bell, \bibpaper{math/0606209}{Noetherian algebras over algebraically closed fields}
+\bibitem[HK{\O}]{HKO} M. Hoyois, S. Kelly and P. A. {\O}stv{\ae}r, \bibpaper{1305.5690}{The motivic Steenrod algebra in positive characteristic}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\bibitem[StG]{StGer} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/0GWC}{\emph{Integral algebraic stacks}, Tag 0GWC}.
+\bibitem[Ts]{Tsen} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/03RF}{\emph{Brauer group of the function field of a curve}, Tag 03RF}.
+\bibitem[W{\l}]{Wlop} J. W{\l}odarczyk, \bibpaper{math/0401401}{Simple Hironaka resolution in characteristic zero}
+\end{thebibliography}
+\end{document}

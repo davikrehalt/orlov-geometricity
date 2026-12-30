@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Rescaling and the negative trace}
+\newcommand{\Dtr}{\operatorname{Dtr}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\TrS}{\operatorname{tr}^{S}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\Indx}{\operatorname{ind}}
+\newcommand{\rseps}{\varepsilon}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cH}{\mathcal H}
+\title[Rescaling and the negative trace]{Rescaling and the first negative trace}
+\hypersetup{pdftitle={Rescaling and the first negative trace}}
+\date{}
+\thanks{Preliminary manuscript. We use polynomial invariance \cite{HI}, the periodic index construction \cite{FA} and the grading criterion of \cite{IG}.}
+\begin{document}
+\begin{abstract}
+Let a smooth proper category in characteristic zero have Serre functor the shift by one. We show that an indecomposable object with periodic coefficients admits an integer grading exactly when the Dennis trace of its index in the first negative group vanishes. The proof identifies infinitesimal rescaling with the almost vanishing extension up to the scalar furnished by the index. We also describe the maps extending over rescaling and the quotient by maps through objects with integer gradings.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Work over an algebraically closed field $k$ of characteristic zero. All categories are small idempotent-complete linear stable $\infty$-categories, and $K$ is nonconnective algebraic $K$-theory. For a positive even integer $m$ let
+\[
+             A=k[u],\quad B=k[u,u^{-1}],\quad |u|=-m,\qquad
+             \C_m=\C\otimes_k\Perf(B)
+\]
+in cohomological degrees. For $P\in\C_m$ write $P_t$ for its extension of scalars along $u\mapsto tu$ and $P_1=P$. An object is \emph{gradable} if it is isomorphic to $\per_m x=x\otimes_k B$ for some $x\in\C$. This means the existence of a lift to an integer grading. The index
+\[
+                 \Indx\colon K_0(\C_m)\longrightarrow K_{-1}(\C)
+\]
+is the boundary for inverting $u$, followed by restriction of scalars on the supported category. It is onto by \cite[Section 5]{FA}.
+
+Suppose $\C$ is smooth proper over $k$ and the Serre functor is identified with $[1]$. On $\C_m$ this gives a perfect pairing between $\Ext^i$ and the reverse $\Ext^{1-i}$, since the coefficient ring is a graded field. For an indecomposable $P$ write $\theta_P\in\Ext^1(P,P)$ for the element dual to the residue functional on $\End^0(P)$. Denote by $\alpha_P$ the class in that space of the infinitesimal rescaling $P_{1+\rseps}$, where $\rseps^2=0$.
+
+\begin{mainthm}\label{rs:main}
+For indecomposable $P$ one has
+\[
+                 \alpha_P=c_P\theta_P,\qquad
+                 c_P=\lambda_m\big\langle
+                    \Dtr(\Indx[P]),\eta^\op\big\rangle ,
+\]
+where $\eta^\op$ is the opposite volume and $\lambda_m\in k^\times$ is independent of $P$ and $\C$. The following are equivalent.
+\begin{enumerate}
+\item $P$ is gradable.
+\item $\Indx[P]=0$.
+\item $\Dtr(\Indx[P])=0$ in $\HH_{-1}(\C/k)$.
+\item $c_P=0$.
+\end{enumerate}
+\end{mainthm}
+
+The indecomposability hypothesis matters for the tests by additive invariants. A direct sum of $P$ and $P[1]$ always has zero index.
+
+\begin{mainthm}\label{rs:all}
+For such $\C$ the following are equivalent.
+\begin{enumerate}
+\item Every object is gradable for some fixed positive even period.
+\item Every object is gradable for every positive even period.
+\item $K_{-1}(\C)=0$.
+\item The composite $K_{-1}(\C)\xrightarrow{\Dtr}\HH_{-1}(\C/k)
+                 \xrightarrow{\langle-,\eta^\op\rangle}k$ is zero.
+\end{enumerate}
+\end{mainthm}
+
+The arguments for these two theorems use neither the classification with a spherical object nor the determination of the minimal curves in \cite{NT}. Our last results concern maps in the periodic category. We first work without a Serre dimension assumption.
+\section{An angular coefficient}\label{rs:res}
+
+Use $\HH_i=\pi_i\HH(-/k)$. Write $\PP_0$ for the kernel of localization $\Perf(A)\to\Perf(B)$. It is generated by the cofiber $k$ of $A[m]\xrightarrow{u}A$, since on all modules localization inverts the maps given by $u$. Restriction of scalars takes $\PP_0$ to $\Perf(k)$. The functor $k\mapsto k$ from $\Perf(k)$ to $\PP_0$ splits this restriction, and its composite into $\Perf(A)$ acts by zero on $K$-theory even after tensoring by any $\C$. This follows by additivity from the displayed cofiber sequence and evenness of $m$. Thus every class in $K_{-1}(\C)$ lifts through the index, as asserted.
+
+Consider the boundary in Hochschild homology followed by that same restriction,
+\begin{equation}\label{rs:residue}
+       \HH(B)\longrightarrow\HH(\PP_0)[1]\longrightarrow k[1].
+\end{equation}
+Here $[1]$ is suspension. The Hochschild groups of $B$ are the graded module $B\oplus B\,d\log u$, where $u$ has homological degree $m$ and $d\log u$ has homological degree one. This is the two-term calculation resolving the diagonal by the difference of the two variables. In particular $\HH_1(B)=k\,d\log u$. The map \eqref{rs:residue} is nonzero on this line. Indeed the class of the augmentation in $K_0(\PP_0)$ lifts to $K_1(B)$ by the preceding argument. Naturality of the Dennis trace for localization takes the trace of this lift to $1$ after \eqref{rs:residue}.
+
+By K\"unneth and naturality, after tensoring the localization sequence with any $\D$, the corresponding map on $\HH$ is the tensor product of the identity of $\HH(\D)$ with \eqref{rs:residue}. Up to a fixed nonzero scalar and the suspension convention, on $\HH_0(\D_m)$ this is the projection
+\[
+              \rho\colon\HH_0(\D_m)\longrightarrow\HH_{-1}(\D)
+\]
+onto the coefficient of $d\log u$ with $u$-exponent zero. We use compatibility of the trace with localizing invariants as in \cite{BGT}. For the $k$-relative Hochschild target compose the topological trace with the natural change to $k$-linear Hochschild homology. In particular
+\begin{equation}\label{rs:rho}
+                  \rho(\ch P)=\lambda_m\,\Dtr(\Indx[P])
+\end{equation}
+for a nonzero scalar $\lambda_m$, with an overall sign allowed by the convention for the infinitesimal class.
+
+\begin{lemma}\label{rs:nil}
+If $\C$ is smooth proper in characteristic zero and $f\in\End^0_{\C_m}(P)$ is nilpotent, then $\rho(\Tr_P(f))=0$. The same holds with $\C$ replaced by $\C\otimes\Perf(U)$ for a smooth affine parameter scheme $U$ of finite type.
+\end{lemma}
+\begin{proof}
+Write $\D$ for either category. By \cite[Theorem B]{HI} applied to the smooth proper factor, $K_0(\D[z])\to K_0(\D)$ at $z=0$ is injective. Here $z$ has degree zero. The index boundary of
+\[
+                   [1-z f]\in K_1(\D_m[z])
+\]
+in $K_0(\D[z])$ therefore vanishes. Indeed $1-zf$ is invertible by nilpotence and specializes to the identity.
+
+Restrict to $z=\rseps$ in $k[\rseps]/\rseps^2$ and take the Dennis trace. Its coefficient of $d\rseps$ modulo $\rseps$ is $-\Tr_P(f)$, by applying the formula for the trace of the unit $1-\rseps s$ in the commutative polynomial ring with dual number coefficients, then taking $s$ to $f$ as in \cite[Lemma 2.1]{FI}. Taking this coefficient commutes up to sign with the index boundary on Hochschild homology by K\"unneth. The assertion follows from \eqref{rs:residue}.
+\end{proof}
+\section{Infinitesimal rescaling}\label{rs:variation}
+
+Return to the Serre identification with $[1]$. For degree-zero $f$ one has
+\begin{equation}\label{rs:pair}
+               \TrS_P(\alpha_P f)=
+                   \big\langle\rho(\Tr_P(f)),\eta^\op\big\rangle .
+\end{equation}
+To check this, apply the cap action of the derivation $u\partial_u$ to the trace and pass to Hochschild homology relative to $B$. The action on $P$ is the extension class for $u\mapsto (1+\rseps)u$, by the bimodule extension of the two maps to the dual numbers. Composing in the coefficient of a Hochschild trace gives the trace of the composite, just as for an ordinary variable in \cite[Section 2]{FI}. In the two-term resolution of the diagonal of $B$, contraction takes $d\log u$ to one and is zero on functions. The subsequent $B$-relative trace pairing with the opposite volume takes values in $\pi_0B=k$. It uses only the term in $\HH_{-1}(\C)$ with $u$-exponent zero. This proves \eqref{rs:pair} with consistent boundary conventions.
+
+For indecomposable $P$ the algebra $\End^0(P)$ is finite-dimensional local with scalar residue. All elements of its radical are nilpotent. Lemma~\ref{rs:nil}, \eqref{rs:pair} and the perfect pairing prove $\alpha_P=c_P\theta_P$. Taking $f=1$ proves the stated formula by \eqref{rs:rho}.
+
+\begin{lemma}\label{rs:trivial}
+An indecomposable $P$ is gradable if and only if $\alpha_P=0$.
+\end{lemma}
+\begin{proof}
+A gradable object is fixed under rescaling, also infinitesimally. Conversely suppose the class is zero. The two objects over $k[\rseps]/\rseps^2$ are then isomorphic by a map reducing to the identity. In fact the zero connecting map lets one lift the identity to the extension after forgetting $\rseps$, and adjunction gives the desired map, which is invertible by reduction on maps from a generator.
+
+Over the formal group $u\mapsto\exp(z)u$, the translate is isomorphic to the constant object modulo each $z^{r+1}$. Write $z=\sum_{i=1}^r\rseps_i$ for independent square-zero variables. Successive rescalings give the isomorphism on this larger ring. Average the map over permutations to descend it. The two objects come from the invariant ring $k[z]/z^{r+1}$, and invariants in the relative complex of maps recover maps over that ring by the averaging projector. The reduction is still the identity. This is the finite-order argument of \cite[Lemma 3.1]{FI}.
+
+These isomorphisms give an isomorphism over the formal disk itself. In each finite quotient the degree-zero maps reducing to the identity form a nonempty finite-dimensional affine space. Images from higher orders stabilize, so a compatible system exists. It lifts by completeness of the mapping complex. In this periodic setting one can check completeness degree by degree first for a finite sum of shifts of $B\otimes k[[z]]$, then by cones and retracts. Invertibility follows since reduction detects zero for such perfect modules, by ordinary Nakayama on the finitely generated cohomology groups in one period.
+
+Thus $P_t$ is isomorphic to $P$ over a field above the generic point of the rescaling torus. The isomorphism locus is constructible by the inverse equations on Hom spaces after stratifying for cohomology base change. Here all complexes have finite cohomology in one period over the parameter ring, and over a smooth affine curve one may simply remove the torsion loci and then treat the remaining points. This constructible subgroup contains a dense open, so is the whole torus. Apply \cite[Theorem A]{IG}, using invariance under roots of unity of arbitrarily large order.
+\end{proof}
+
+\begin{proof}[Proofs of Theorems~\ref{rs:main} and \ref{rs:all}]
+A gradable object extends over $A=k[u]$ and has zero index. Zero index gives zero trace and hence $c_P=0$. For indecomposables the converse follows by Lemma~\ref{rs:trivial} and the formula for $\alpha_P$. Every periodic object decomposes into finitely many indecomposables by finiteness of the degree-zero algebra. Thus vanishing of the scalar trace on the negative group gives gradability for all periods. Gradability for any one period gives $K_{-1}(\C)=0$ by surjectivity of the index.
+\end{proof}
+\section{Components of objects without an integer grading}\label{rs:components}
+
+We continue under the hypotheses of Theorem~\ref{rs:main}. Let $\G_m$ be the full additive subcategory of gradable objects. It is stable under summands by the decomposition and uniqueness statement of \cite[Section 2]{IG}. For clarity, if $x$ is indecomposable then $\per_m x$ has degree-zero endomorphisms
+\[
+                             \bigoplus_{i\in\ZZ}\Ext^{mi}(x,x).
+\]
+The ideal of all nonzero-degree components and the radical in degree zero of the original grading is nilpotent. Indeed a nonzero product must stay within finitely many shifts at every partial product, and one uses nilpotence of the radical on the sum of these shifts. Thus $\per_m x$ is indecomposable.
+
+\begin{proposition}\label{rs:ray}
+Every Auslander--Reiten component containing a nongradable indecomposable consists entirely of nongradable objects and is a ray $P_1,P_2,\ldots$ with one arrow in each direction along each edge. It is disjoint from every odd shift of itself. The $n$th object is the restriction of $P_{1,t}$ to $(t-1)^n=0$, with $t$ then forgotten. Here $P_{1,t}$ denotes the rescaling of the first object $P_1$.
+\end{proposition}
+\begin{proof}
+Rescaling preserves the quiver of irreducible maps. A gradable vertex is fixed by the whole torus, so every vertex a finite distance from it has finite orbit by local finiteness. The stabilizer is constructible as in Lemma~\ref{rs:trivial}. Hence that entire component is gradable. We work in a remaining component $\Gamma$.
+
+The arguments giving the almost split triangle and the subadditivity formula in \cite[Section 2]{TF} need only the degree-zero finiteness and the duality with degree one. With $h_a(z)=\dim\Hom(a,z)$ and $M_{zy}$ the symmetric arrow counts, one has
+\begin{equation}\label{rs:h}
+        2h_a(z)-\sum_y M_{zy}h_a(y)={\bf1}_{a\simeq z}+{\bf1}_{a\simeq z[-1]}.
+\end{equation}
+The component cannot be finite. Otherwise the positive function on $\Gamma$ furnished by total maps in one period from a gradable generator is harmonic by \eqref{rs:h}. Pairing it against \eqref{rs:h} for a vertex in $\Gamma$ contradicts symmetry. As in \cite[Proposition 2.2]{TF}, positivity and strict subadditivity of $h_z$ at $z$ force the graph to be a ray. Indeed on an infinite simple path from $z$ this function is positive and concave, hence nondecreasing. Any extra neighbor contributes at least $h_z(z)/2$ by its own inequality. This leaves at most one extra simple edge, excludes loops and precludes two infinite arms.
+
+A shift preserving the component would fix every vertex. This excludes every odd shift, since $c_{P[1]}=-c_P\ne0$. An even shift may preserve the component.
+
+Put $J_n=P_{1,t}|_{(t-1)^n=0}$ with the parameter forgotten and $J_0=0$. Tensor the exact sequence
+\[
+           0\to k[s]/s^n\longrightarrow k[s]/s^{n-1}\oplus k[s]/s^{n+1}
+                  \longrightarrow k[s]/s^n\to0
+\]
+with the rescaling family at $s=t-1$. The two maps use the quotient and multiplication by $s$, with one minus sign in the second map. The resulting triangle on $J_n$ has connecting class $\pm\alpha_{J_n}/n$. Indeed the extension class of the displayed sequence on the affine line is $\pm s^{n-1}$ modulo $s^n$. Infinitesimal rescaling translates the center from $1$ to $1+\rseps$, giving $ns^{n-1}$, just as in \cite[Theorem 7.1]{TF}. The rescaling of $J_n$ is the family over this translated thickening by the group law. Since $c_{J_n}=n c_{P_1}$ by additivity, the triangle is almost split whenever $J_n$ is indecomposable. Beginning at the mouth, the middle term determines the next vertex by uniqueness of decomposition, giving $J_n=P_n$ by induction.
+\end{proof}
+\section{The image of specialization}\label{rs:image}
+
+For any $\C$ and $P,Q\in\C_m$, let $E(P,Q)$ be the relative complex of maps from the constant $P$ to $Q_t$ over $B[t,t^{-1}]$. Write $[\G_m](P,Q)$ for the subspace of degree-zero maps factoring through a gradable object. We use the additive ideal quotient by these subspaces, without taking a Verdier quotient.
+
+\begin{lemma}\label{rs:factor}
+If $\C$ is smooth proper, then
+\[
+             \im\big(H^0 E(P,Q)\longrightarrow\Hom(P,Q)\big)
+                      =[\G_m](P,Q).
+\]
+Consequently the quotient of $\Hom(P,Q)$ by these maps is naturally isomorphic to the kernel of $t-1$ on $H^1 E(P,Q)$.
+\end{lemma}
+\begin{proof}
+Maps to a gradable intermediate object can be taken constant, and maps from it to $Q$ may be rescaled, using the given grading on that intermediate object. Thus any factorization gives a family.
+
+Conversely forget $t$ on $Q_t$ while retaining the coefficient variable, temporarily called $v$. The resulting object of $\Ind(\C_m)$ is
+\[
+                     (\text{underlying object of }Q\text{ in }\Ind\C)
+                                      \otimes_k k[v,v^{-1}].
+\]
+In fact the old variable $u$ acts by $tv$ in the family, so that $t$ is $uv^{-1}$ on the right. This is the change of variables between two Laurent rings, with $u,v$ both of degree $-m$. By adjunction a family of maps corresponds to a map from $P$ to this object. The underlying object of $Q$ in $\Ind\C$ is a filtered colimit of objects of $\C$. Tensor with the Laurent ring and use compactness of $P$. The map factors through one of the resulting gradable objects, and composing with specialization $t=1$ proves the claim. The final statement follows by the cohomology sequence for multiplication by $t-1$, using base change on the perfect relative mapping complex.
+\end{proof}
+
+\begin{remark}
+In particular the image may contain the specializations of torsion classes in $H^0 E(P,Q)$. Passing to the torsion-free quotient of $H^0 E(P,Q)$ before specialization could change the result.
+\end{remark}
+\section{The additive quotient}\label{rs:quot}
+
+\begin{theorem}\label{rs:add}
+For the category of Theorem~\ref{rs:main}, the additive quotient
+\[
+                       \C_m/[\G_m]
+\]
+on degree-zero maps is a direct sum, indexed by the nongradable components, of the categories of finite length $k[[s]]$-modules. In the summand for $P_1,P_2,\ldots$, the object $P_n$ corresponds to $k[[s]]/s^n$. In particular, between mouths of different such components all maps factor through gradable objects. At a single nongradable mouth the ideal is exactly the radical of the degree-zero endomorphism algebra.
+\end{theorem}
+\begin{proof}
+Put $P=P_1$ and complete the rescaling parameter at $t=1$, using $s=t-1$ and $D=k[[s]]$. The complex $E(a,P)$ of Section~\ref{rs:image}, completed at $1$, is perfect over $D\otimes B$. Its cohomology in each degree is finite over $D$. A periodic complex here is recovered in the derived category from these cohomology modules, taking one period and resolving them by free $D$-modules of projective dimension at most one. Indeed these resolutions map to the complex by lifting generators and then nullhomotopies of relations, with direct sum inducing an isomorphism on cohomology. In particular the dimension of $\Hom(a,P_n)$ is
+\begin{equation}\label{rs:uct}
+              n\,\rk_D H^0 E(a,P)+\ell_0(n)+\ell_1(n),
+\end{equation}
+where each summand of length $b$ in the torsion of $H^i E(a,P)$ contributes $\min(n,b)$ to $\ell_i(n)$. This follows by reducing modulo $s^n$ and using Proposition~\ref{rs:ray}.
+
+If $a$ is outside the component and its shift by $[-1]$, equation \eqref{rs:h} makes $\dim\Hom(a,P_n)$ linear in $n$ with no constant term. Hence neither group in \eqref{rs:uct} has torsion. For $a=P$, \eqref{rs:h} gives a linear function plus $\min(1,n)$, since odd shifts of the component are disjoint. The only torsion counted in \eqref{rs:uct} is a copy of $D/s$, and it is in $H^1$ by Lemma~\ref{rs:factor}, since the identity does not factor through a gradable object. There is no torsion in $H^0$. For the other cohomology degrees we only need to know that they arise by shifts of the source.
+
+We give the two-variable calculation to keep track both of shifts and of the maps on the quotient. Over $k[[x,y]]$ the maps from $P_{1+x}$ to $P_{1+y}$ are obtained from $E(P,P)$ by substituting
+\[
+                            1+s=\frac{1+y}{1+x}
+\]
+and rescaling the coefficient variable by $1+x$. Such a rescaling preserves the underlying cohomology over the ordinary power series ring. In degrees zero and one there are therefore free contributions and just one torsion summand $k[[x,y]]/(y-x)$ in degree one. In cohomological degree $i$ the possible diagonal torsion likewise comes from $H^i E(P,P)$, by the same substitution.
+
+Now replace the two parameters by $1+x$ and $(1+s)(1+y)$ over
+\[
+                        D[x,y]/(x^r,y^n).
+\]
+Then forget $x,y$. This computes the completed complex $E(P_r,P_n)$ by Proposition~\ref{rs:ray} and the Frobenius pairing on $k[x]/x^r$ taking the coefficient of $x^{r-1}$ in a product. In particular multiplication by $x$ on the source acts by multiplication by $x$ in this calculation. The effect on a free summand is free over $D$. For a diagonal summand of length one the effect is a module
+\[
+                D[x,y]/(x^r,y^n,(1+s)(1+y)-(1+x))
+\]
+in the indicated degree, with no extra cohomology. Indeed multiplication by $(1+s)(1+y)-(1+x)$ is injective before the last quotient, as is seen after inverting $s$ and using freeness over $D$. The same is true of its powers. This also explains why torsion in other degrees does not enter the calculation. The displayed module identifies with $k[x,y]/(x^r,y^n)$, on which $s$ acts by $(x-y)/(1+y)$.
+
+It follows that the kernel in Lemma~\ref{rs:factor} identifies with the kernel of $x-y$ on $k[x,y]/(x^r,y^n)$, of dimension $\min(r,n)$. For a source in the component shifted by $[-1]$ the relevant group before thickening is
+\[
+            H^1 E(P[-1],P)=H^2 E(P,P).
+\]
+If $m=2$ the latter is free by periodicity. For general $m$, the possible torsion in $H^2$ must also vanish. Apply \eqref{rs:uct} to $a=P[-1]$. The excess over the linear term is $\min(1,n)$, already accounted for by $H^0 E(P[-1],P)=H^1 E(P,P)$. Thus the quotient Hom is zero also on this component. For any other source outside the component the earlier linearity calculation applies, with only the second parameter thickened, which does not introduce torsion into a free summand.
+
+Finally the exact functor sending a finite length module $N$ to $P_{1+s}\otimes_D N$ with scalars forgotten gives an additive functor into the quotient. Here one can use the algebraic rescaling family on any thickening large enough to kill $N$. The functor is faithful on endomorphisms of $D/s^r$. In fact multiplication by $x$ on the source acts on the quotient endomorphism space by precomposition, and its $(r-1)$st power acts nontrivially on the kernel above, as seen on
+\[
+                           \sum_{i=0}^{r-1} x^i y^{r-1-i}.
+\]
+Thus no nonzero ideal of $D/s^r$ is killed. Faithfulness on maps between different cyclic modules follows by composing with a surjection onto the source or an injection from the target into the larger cyclic module. The dimensions just computed give fullness. The result follows by decomposition into cyclic modules and Proposition~\ref{rs:ray}.
+\end{proof}
+
+The assertion about the additive quotient does not imply that taking it carries all cofiber sequences to exact sequences of modules. Indeed the gradable objects include a generator of the periodic category. The quotient still records the nonzero obstruction of Theorem~\ref{rs:main}.
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[HI]{HI} \emph{Homotopy invariance of algebraic $K$-theory for smooth proper linear categories}, preliminary manuscript 22.
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[IG]{IG} \emph{Integer gradings at a logarithmic point}, preliminary manuscript 42.
+\bibitem[FI]{FI} \emph{Families of indecomposable objects in Calabi--Yau dimension one}, preliminary manuscript 53.
+\bibitem[TF]{TF} \emph{Formal families in Calabi--Yau dimension one}, preliminary manuscript 54.
+\bibitem[NT]{NT} \emph{The first negative trace and geometricity in Calabi--Yau dimension one}, preliminary manuscript 56.
+\end{thebibliography}
+\end{document}

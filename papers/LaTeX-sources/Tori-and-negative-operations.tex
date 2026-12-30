@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Tori and fractional Calabi--Yau categories}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Dtr}{\operatorname{tr}}
+\newcommand{\GGm}{\mathbb G_m}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\coch}{\mathrm{X}_*}
+\newcommand{\alt}{\bigwedge}
+\title[Tori and fractional Calabi--Yau categories]{Tori, negative $K$-groups and fractional Calabi--Yau categories}
+\hypersetup{pdftitle={Tori, negative K-groups and fractional Calabi-Yau categories}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+A torus of autoequivalences of a smooth proper Calabi--Yau category gives an integral exterior algebra of operations on its algebraic $K$-theory. The traces of the degree $-1$ operations recover the infinitesimal action. For tame fractionally Calabi--Yau categories we obtain the same obstruction to geometricity on a cyclic cover of a tensor power. We also give degree bounds for transformations into arbitrary equivalences of finite order modulo shifts, including a characterization of equality at each endpoint.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $k$ be algebraically closed. Categories are small idempotent-complete $k$-linear stable $\infty$-categories, and functors are linear and exact. Let $\C$ be smooth, proper, nonzero and indecomposable. Write $S$ for its Serre functor. Assume
+\begin{equation}\label{tc:frac}
+                    S^m\simeq[d],\qquad m>0,\quad m\in k^\times,
+                    \qquad\delta=d/m .
+\end{equation}
+We call such a relation tame. The letter $B$ denotes the reduced identity component of the group of autoequivalences up to isomorphism. For an arbitrary smooth proper category $\D$ write $\E_\D=\Fun_k(\D,\D)$.
+
+\begin{mainthm}\label{th:Ffrac}
+One has $\delta\ge0$, $\HH^0(\C)=k$ and $B$ is semiabelian. Suppose $F$ is an autoequivalence satisfying $F^n\simeq[c]$ with $n>0$ invertible in $k$. Then
+\[
+   \Nat(\id,F[i])\ne0\quad\Longrightarrow\quad
+                         0\le i+\frac cn\le 2\delta .
+\]
+At the lower endpoint $F[i]\simeq\id$, and at the upper endpoint $F[i]\simeq S^2$.
+If $\delta=0$ then $\C\simeq\Perf(k)$.
+\end{mainthm}
+
+Here $\Nat$ denotes the morphism space in degree zero in the linear functor category. The assertions for powers of $S$ in characteristic zero were proved in \cite[Theorem C]{Frob}. We include the cyclic construction with the changes required for arbitrary characteristic. In Theorem~\ref{tc:tame2} we allow both power relations to hold up to torus symmetries. The trace inputs are \cite[Theorem C]{TrSus} and \cite[Lemma 6.4]{ResN}. In characteristic zero one can instead use \cite{Frob} throughout the proof of the geometric obstruction.
+
+We use nonconnective algebraic $K$-theory. A category is geometric if it occurs as an admissible subcategory of $\Perf(X)$ for a smooth projective variety $X$.
+
+\begin{mainthm}\label{tc:tor}
+Suppose $T\subset B$ is a torus of rank $r$. Put $\Lambda=\coch(T)$. There is a nonzero smooth proper category $\D$ with Serre functor a shift and a graded ring map for composition
+\[
+             \alt\nolimits^\bullet_\ZZ\Lambda\longrightarrow
+                            K_{-\bullet}(\E_\D),\qquad \lambda\mapsto z_\lambda .
+\]
+Here a basis of $\Lambda$ may be chosen in defining the map. The composite $\Lambda\otimes_\ZZ k\to K_{-1}(\E_\D)\otimes_\ZZ k
+ \xrightarrow{\Dtr}\HH_{-1}(\E_\D)$ is injective. For $m=1$ one takes $\D=\C$. In general $\D$ is a cyclic equivariant category of $\C^{\otimes 2m^3}$.
+
+If $r>0$, neither $\D$ nor $\E_\D$ is geometric, and $\E_\D$ admits no bounded $t$-structure. For every $q>0$ the traces of the ordered external products of $q$ basis classes span a space of dimension $r^q$ in $\HH_{-q}(\E_\D^{\otimes q})$. In characteristic zero they give a free subgroup of rank $r^q$ in $K_{-q}(\E_\D^{\otimes q})$.
+\end{mainthm}
+
+The products in the last assertion are external. No faithfulness for the higher exterior powers under composition is assumed. In the Calabi--Yau case the formula for a basis cocharacter is
+\[
+              [P_\lambda(t)]=[\Delta_\C]+[t]z_\lambda,\qquad
+                \Dtr(z_\lambda)=d\lambda(1)\cap(-).
+\]
+Here $P_\lambda$ is a family of kernels lifting $\lambda$ on $\GGm$, and the tangent is taken on $t\partial_t$. Thus the first negative group occurring in the obstruction is the group for endofunctors. When passing to a cover, the obstruction concerns geometricity of the cover itself.
+
+For a connected finite-dimensional algebra of finite global dimension satisfying \eqref{tc:frac}, the reduced connected outer group is a torus. A positive-dimensional example would consequently disprove geometricity over fields. We do not know such an algebra. This links the question to \cite[Question 1.10]{CDIM}, which also allows twisted relations.
+
+\section{Bounds for powers of the Serre functor}\label{sec:Fcy}
+
+Write $\E_\D=\Fun_k(\D,\D)\simeq\D^{\op}\otimes\D$ for a smooth proper $\D$. We use the identification
+\begin{equation}\label{eq:Fcap}
+ \Tr_{\Delta_\D}(u)=u\cap(-)
+     \quad\text{in }\HH_{-i}(\E_\D)=\End^{-i}(\HH_\bullet(\D)),
+                 \qquad u\in\HH^i(\D).
+\end{equation}
+In fact the identity of the diagonal gives the identity operator under trace duality. The endomorphism $u$ is the action on this object of the cohomology class from the output factor. Inserting this endomorphism in the trace coend acts by cap product on that factor, giving \eqref{eq:Fcap}. We also use the identification of Hochschild homology with the mapping complex from the inverse Serre functor to the diagonal, by smooth proper duality.
+
+\begin{proposition}\label{pr:Fcy}
+Suppose $\D\ne0$ and $S_\D\simeq[e]$. Then
+\[
+ e\ge0,\qquad \HH^i(\D)=0\quad(i\notin[0,2e]),\qquad
+                  \HH^0(\D)\text{ is finite étale over }k.
+\]
+Every family of autoequivalences over $\bbA^1$ through the identity has zero tangent at the identity.
+\end{proposition}
+\begin{proof}
+Cap product with the volume class in $\HH_e(\D)$ given by the Serre isomorphism identifies $\HH^i(\D)$ with $\HH_{e-i}(\D)$. Apply \cite[Theorem C]{TrSus} in $\E_\D$ to \eqref{eq:Fcap}. This proves the negative degree assertion and reducedness in degree zero, geometrically since it applies after scalar extension. The Serre functor of $\E_\D$ is $[2e]$, proving the upper bound and $e\ge0$. Apply \cite[Lemma 6.4]{ResN} to the same diagonal for the last assertion.
+\end{proof}
+
+For an indecomposable nonzero $\C$ assume $S^m\simeq[d]$ and write $\delta=d/m$. We pass to a cyclic group acting by a shifted Serre functor on a tensor power. An action must be constructed before using the vanishing of negative Hochschild cohomology.
+
+\begin{lemma}\label{lem:Fcover}
+For $N=2m^3$ put $\B=\C^{\otimes N}$, $e=N\delta$ and $\tau=S_\B[-e]$. There is a coherent $C_m$-action generated by $\tau$ such that
+\[
+            \D=\B^{hC_m}\quad\text{is smooth proper with}\quad S_\D\simeq[e].
+\]
+The action is the diagonal of $m$ copies of an action on $\C^{\otimes 2m^2}$.
+\end{lemma}
+\begin{proof}
+The finite-dimensional commutative algebra $\HH^0(\C)$ is local since an idempotent splits the identity and the category. The same holds for all tensor powers. Indeed in the graded-commutative algebra $\HH^\bullet(\C)$ all homogeneous elements of nonzero degree are nilpotent, and they generate a nilpotent ideal together with the radical in degree zero. Products in opposite degrees belong to the radical in degree zero. Use the tensor formula for Hochschild cohomology and take degree zero.
+
+On $\B_0=\C^{\otimes 2m}$ take $s=S_{\B_0}[-2d]$ and choose $\theta\colon s^m\simeq\id$. In the homotopy category the two reductions of $s^{m+1}$ differ by a unit $c$ of $Z=\HH^0(\B_0)$. With the conjugation action of $s$ on $Z$, one has
+\[
+                         c\,s(c)\cdots s^{m-1}(c)=1.
+\]
+Indeed moving the reduction past $m$ factors compares the two reductions of $s^{2m}$ by $\theta$, which agree by naturality. Changing $\theta$ by a central unit changes $c$ by a multiplicative coboundary. Its residue in $k^\times$ has $m$th power one.
+
+Replace $s$ and $\theta$ by their $m$th external tensor powers on $\B_1=\B_0^{\otimes m}$. Now the defect has residue one. Put $J=\operatorname{rad}\HH^0(\B_1)$. The group $1+J$ has a finite stable filtration with quotients $J^a/J^{a+1}$. Each quotient has zero first cyclic cohomology since $m$ is a unit. Thus the defect is a coboundary in $1+J$. Adjust the reduction to make it commute with the generator. Reduction of powers modulo $m$ now gives a group action up to the first coherence, equivalently a lift to the $2$-truncation of the classifying space of autoequivalences. Indeed the associativity constraint for three powers is precisely independence of the order of these reductions.
+
+The higher homotopy groups of that classifying space in degrees $a\ge3$ are $\HH^{2-a}(\B_1)$. All subsequent obstructions vanish since the positive cohomology of $C_m$ with coefficients in a $k$-vector space is zero. This gives a coherent action. Take its $m$-fold diagonal as in the statement.
+
+For a finite group of invertible order the fixed category is smooth proper \cite[Proposition 3.15]{BP}. Recall the kernel calculation. Mapping complexes are invariant summands. By induction and forgetting,
+\[
+          \E_\D\simeq(\B^{\op}\otimes\B)^{h(C_m\times C_m)} .
+\]
+Indeed tensoring the two equivariant categories gives the displayed functor, fully faithful by the formula for mapping complexes on external products. Objects induced from external products generate the right side since every object is a summand of the induction of its underlying object. The identity kernel corresponds to induction of $\Delta_\B$ from the diagonal subgroup, as seen by forgetting both actions, which gives the sum of all translates with their permutation structure. This also exhibits the perfect diagonal. Adjunction yields
+\begin{equation}\label{eq:Fsector}
+      \HH^l(\D)=\bigoplus_{a\in\ZZ/m}
+                          \Nat(\id_\B,\tau^a[l])^{C_m}.
+\end{equation}
+The multiplication is composition with translates. This follows by extending each map on the identity summand to the other summands by equivariance.
+
+The Serre functor on $\D$ is induced by the canonically equivariant $S_\B$, by taking invariants of the perfect pairings. Its commutation with $\tau$ is the ordinary commutation of powers and an even shift. In fact the Serre trace is invariant under the Serre functor by naturality of the pairing and an even shift preserves the trace. Thus the identification $S_\B=\tau[e]$ respects the equivariant structures, where $\tau$ is equipped with the commutation coming from the cyclic action. This can be checked in degree zero on the generator, since maps between equivariant kernels are computed by invariants on homotopy groups. The latter $\tau$ acts as the identity on $\D$ by the linearizations. This gives $S_\D\simeq[e]$.
+\end{proof}
+
+\begin{proof}[Proof of the center and the bounds for powers of $S$]
+Use Lemma~\ref{lem:Fcover}. The category $\D$ is nonzero by induction. Hence $\delta\ge0$ by Proposition~\ref{pr:Fcy}. Suppose $\Nat(\id_\C,S^j[i])$ contains a nonzero element. Its $2m^2$-fold external tensor power is nonzero in
+\[
+           \Nat\big(\id_{\B_1},(s^{\boxtimes m})^j[2m^2(i+j\delta)]\big).
+\]
+Choose a nonzero eigenvector in this space for the cyclic action. Its $m$th external tensor power is invariant and gives a nonzero element in sector $j$ of \eqref{eq:Fsector} with $l=N(i+j\delta)$. Proposition~\ref{pr:Fcy} gives $0\le i+j\delta\le2\delta$. Here the action on the natural transformation space uses the commutation from the group action when reducing $j$ modulo $m$.
+
+For $i=j=0$ the same argument applied to a nonzero nilpotent in $\HH^0(\C)$, choosing the eigenvector in the invariant radical of the local ring at the intermediate stage, gives a nonzero nilpotent in $\HH^0(\D)$. This is impossible, so $\HH^0(\C)=k$. The negative bound for $j=0$ now gives $\HH^0(\B)=k$ as well.
+
+If $i+j\delta=0$, the constructed homogeneous class has $m$th power in the identity sector $k$ of $\HH^0(\D)$. This power is nonzero by reducedness. Hence the class is invertible, which by sector multiplication gives
+\[
+                          (S^j[i])^{\boxtimes N}\simeq\id_\B.
+\]
+Put $V=S^j[i]$. Expand the isomorphism and its inverse by Künneth. Some composite term is nonzero on every factor. Each degree of this term in $\HH^\bullet(\C)^{\otimes N}$ is zero since their sum is zero and the degrees are nonnegative. Thus $\id_\C$ splits off a shift of $V$. Since its degree-zero endomorphism ring is $k$, this shift of $V$ equals the identity. The shift is zero by taking external powers again and using properness. For the upper endpoint use Serre duality in $\E_\C$, which carries the nonvanishing to $(2-j,-i)$ since the Serre functor takes the diagonal to $S^2$.
+\end{proof}
+
+\begin{corollary}
+For $\delta=0$ one has $\C\simeq\Perf(k)$.
+\end{corollary}
+\begin{proof}
+The diagonal is exceptional by the bounds. Its character in $\HH_0(\E_\C)$ is nonzero since its Euler characteristic with itself is one, by the trace pairing \cite{Lef}. Thus $\HH_\bullet(\C)\ne0$ by Künneth. By duality $\Nat(\id,S[i])$ is nonzero for some $i$, so the endpoint assertion gives $S\simeq\id$.
+
+Now the exceptional diagonal generates an orthogonal summand of $\E_\C$, which is indecomposable by the tensor formula for $\HH^0$. Therefore $\E_\C\simeq\Perf(k)$. For any nonzero indecomposable $x\in\C$, the graded endomorphism algebra of $x^\op\boxtimes x$ is a graded matrix algebra. Its tensor factor $\Ext^\bullet(x,x)$ must be graded simple. In this factor the radical in degree zero together with all nonzero degrees forms a proper graded ideal, since a product in opposite nonzero degrees cannot be invertible. Indeed $x$ cannot split off a nontrivial shift of itself by properness and indecomposability. Hence $x$ is exceptional. Its summand in $\C$ is again orthogonal, proving the assertion.
+\end{proof}
+
+\section{Other equivalences of finite order modulo shifts}
+
+\begin{proof}[Proof of the general bounds in Theorem~\ref{th:Ffrac}]
+The assertions already proved for powers of $S$ apply component by component. Indeed a smooth proper category splits into a finite orthogonal sum indexed by the primitive idempotents of the finite-dimensional commutative algebra $\HH^0$, and the Serre relation restricts to each component. In particular every such category satisfying \eqref{tc:frac} has reduced center and Hochschild cohomology supported in $[0,2\delta]$.
+
+Take $\B_0=\C^{\otimes n}$ and $s=F^{\boxtimes n}[-c]$. It satisfies $s^n\simeq\id$. Since $\HH^{<0}(\C)=0$ and $\HH^0(\C)=k$, the same holds on every tensor power. The defect of a chosen reduction $s^n\simeq\id$ is therefore an $n$th root of unity, by the calculation in Lemma~\ref{lem:Fcover}. On $\B_1=\B_0^{\otimes n}$ the generator $s^{\boxtimes n}$ acts coherently by $C_n$. Take the $n$-fold diagonal action on $\B=\B_1^{\otimes n}$, with generator $g$. Put $N=n^3$ and $\D=\B^{hC_n}$.
+
+The Serre functor on $\D$ comes from $S_\B$ with its canonical equivariance. On $\B$ we have $S_\B^m\simeq[Nd]$. The transported equivariance on the shift differs from its canonical one by a character of $C_n$, since the automorphisms of the shift form the discrete group $k^\times$. Hence
+\[
+                            S_\D^{mn}\simeq[Ndn].
+\]
+Apply the preceding paragraph to $\D$ with dimension $N\delta$.
+
+A nonzero transformation into $F[i]$ gives by external power a nonzero class in $\Nat(\id_{\B_1},s^{\boxtimes n}[n^2 i+nc])$. Take the external $n$th power of a nonzero eigenvector in this space. It gives a nonzero invariant of degree $N(i+c/n)$ in the $g$-sector of $\HH^\bullet(\D)$, by \eqref{eq:Fsector}. This proves the bounds. In degree zero the class is invertible by reducedness and the description of the identity sector. Thus $(F[i])^{\boxtimes N}$ is the identity, so $F[i]\simeq\id$ by the splitting argument of \S\ref{sec:Fcy}. At the upper endpoint apply the lower endpoint to $S^2F^{-1}[-i]$, using Serre duality on $\E_\C$ and the canonical commutation of $S$ and $F$. Its $mn$th power is the identity.
+\end{proof}
+
+For instance an automorphism of finite tame order distinct from the identity cannot receive a degree-zero transformation from the identity, even if the automorphism lies outside the identity component. For an arbitrary autoequivalence $V$, the locus $\{b\in B:\Nat(\id,bV)\ne0\}$ is closed by properness and semicontinuity on the gerbe of lifts. For $V=\id$ it meets the prime-to-characteristic torsion only at the identity.
+
+\section{The connected group and its cocharacters}\label{sec:Ftorus}
+
+By the vanishing of negative cohomology and the center calculation, \cite[Proposition 8.2]{HP} applies. The group of isomorphism classes, sheafified in the flat topology, is a group algebraic space locally of finite type over $k$. The space of lifts to kernels is a $\GGm$-gerbe over it. The tangent space at the identity is $\HH^1(\C)$ by the deformation theory of the diagonal. We use the usual facts that a group algebraic space locally of finite type over a field is a scheme and its identity component is of finite type. In particular $B$ is a smooth connected algebraic group. In positive characteristic we use only the injection $\Lie(B)\hookrightarrow\HH^1(\C)$.
+
+\begin{lemma}\label{lem:Flift}
+Let $U\subset B$ be either $\GG_a$ or a torus. For the category $\D$ of Lemma~\ref{lem:Fcover} there is a kernel $P\in(\E_\D)_U$ inducing an equivalence over $U$, with $P_1\simeq\Delta_\D$ at the group identity. It satisfies
+\[
+                        P_{uv}\simeq P_u\circ P_v
+                    \quad\text{over } U\times U .
+\]
+The map $\Lie(U)\to\HH^1(\D)$ given by the first order classes is injective. When $S$ is a shift we can take $\D=\C$ and $P$ to lift the inclusion.
+\end{lemma}
+\begin{proof}
+The gerbe splits on the affine line and on each one-dimensional subtorus, by regularity and Tsen's theorem. In the torus case take a product decomposition and compose the lifts on the factors. This gives a family $F$ on $U$ lifting the inclusion. Normalize it at the unit. The multiplication identity holds for this family since two lifts differ by a line bundle and $\Pic(U\times U)=0$. This suffices when $S$ is a shift.
+
+In general let $H$ act on the first factor of $\B$ by $F$ and on the others by the identity. The relative Serre functor commutes with this equivalence by duality, so choose an isomorphism $H\tau\simeq\tau H$ equal to the identity at the unit of $U$. Its $m$-fold comparison with the reduction of $\tau^m$ is a scalar unit on $U$ since $\HH^0(\B)=k$. On $\GG_a$ this unit is one. On a torus it is a character. Pull the family back by $[m]\colon U\to U$ in the latter case and multiply the commutation by the reciprocal character to make the comparison one. The new family is still multiplicative up to isomorphism, with injective tangent map since $m$ is a unit. These data give an equivariant equivalence since isomorphism spaces of equivalences are discrete over affines by negative-degree vanishing.
+
+For multiplication compare the two equivariant structures over $U\times U$ using the underlying multiplication isomorphism. The ratio on the cyclic generator is a scalar whose $m$th power is one. It is one at the pair of units and hence everywhere. This proves the multiplication identity on passing to $\D$. To check the tangent precompose with induction and postcompose with forgetting. This gives the direct sum of the translates of the family on $\B$. Taking the entry of its first order class indexed by the identity on both sides recovers the original tangent on $\B$. The injection from the first factor follows by Künneth.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:Ffrac}]
+A copy of $\GG_a$ contradicts Proposition~\ref{pr:Fcy} by Lemma~\ref{lem:Flift}. The connected affine part in Chevalley's theorem is consequently a torus. It is central since the group is connected and the automorphisms of a torus as a group are discrete. The commutator descends to a morphism from the product of two abelian varieties to this torus, hence is constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tc:tor}]
+Take $P$ from Lemma~\ref{lem:Flift} for $U=T$ and put $R_*=K_*(\E_\D)$ with the product given by composition. By the Laurent splitting with coefficients \cite[\S2]{ResN} there is a unique $z_\lambda\in R_{-1}$ such that
+\[
+               [P_{\lambda(t)}]=1+[t]z_\lambda
+                            \quad\text{in } K_0(\GGm;\E_\D).
+\]
+The constant term is fixed by evaluation at one. The splitting in two variables has direct summands indexed by $1,[s],[t],[s][t]$. Compare the two expressions for $[P_{\lambda(st)}]$ over $\GGm^2$ using multiplicativity and $[st]=[s]+[t]$. The coefficient of $[s][t]$ gives $z_\lambda^2=0$. Commutativity of the two kernels for $\lambda(s)$ and $\mu(t)$ gives
+\[
+                         z_\lambda z_\mu+z_\mu z_\lambda=0
+\]
+by the same comparison, with the suspension sign for interchanging the scalar symbols. Choose a basis $\lambda_1,\ldots,\lambda_r$ and define the exterior algebra map by their $z_{\lambda_j}$.
+
+There is a minor integral issue here. Over the same parameter the product has a cross term with scalar $[t]^2=[-1][t]$, by the Steinberg relation in $K_2(k(t))$ and injectivity from the Laurent ring. The latter follows also by the residue at zero followed by specialization at one on the constant summand. The integral map in the theorem sends a general $\lambda=\sum a_j\lambda_j$ to $\sum a_j z_{\lambda_j}$, using this choice of basis. Its value differs from the Laurent coefficient for $\lambda$ by a multiple of $[-1]$, annihilated by $2$, as one sees by multiplying the one-variable formulas. Both have the same Dennis trace, since $[-1]$ has zero trace over $k$.
+
+By \cite[Lemma 6.4]{ResN} the trace of the Laurent coefficient is the trace of the tangent class on the diagonal. By \eqref{eq:Fcap} this is cap product by that class. Applying the operator to the volume of $\D$ recovers the class under the duality isomorphism. Thus Lemma~\ref{lem:Flift} gives the asserted injection, including after tensoring with $k$. The result on external products follows by Hochschild Künneth and multiplicativity.
+
+If $\E_\D$ had a bounded $t$-structure then $K_{-1}(\E_\D)=0$ by \cite[Theorem 1.1]{AGH}. Geometricity also implies vanishing by regularity and the splitting for admissible subcategories. Geometricity of $\D$ implies that of $\E_\D$ by taking the exterior product with the opposite embedding.
+\end{proof}
+
+\begin{corollary}
+Let $A$ be a connected finite-dimensional algebra of finite global dimension satisfying \eqref{tc:frac} on $\Perf(A)$. Then
+\[
+     Z(A)=k,\qquad \HH^i(A)=0\quad(i>2\delta),\qquad
+                    \Out(A)^0_{\red}\text{ is a torus}.
+\]
+If this torus is positive-dimensional the cyclic category in Theorem~\ref{tc:tor} gives a counterexample to geometricity.
+\end{corollary}
+\begin{proof}
+The first two claims follow from Theorem~\ref{th:Ffrac} applied with $F=\id$. Twisting the regular bimodule defines an inclusion of the outer automorphism group in the group of equivalences. Indeed an isomorphism to the regular bimodule identifies the twist with conjugation by the image of the unit, locally in the flat topology. This proves the assertion on the kernel in families. The reduced connected outer group is affine and a connected affine subgroup of a semiabelian variety is a torus.
+\end{proof}
+
+\section{Twists in a torus}\label{tc:spread}
+
+There is a useful strengthening of the degree bounds. In this section drop \eqref{tc:frac} and retain smoothness, properness and indecomposability. By a family of torus symmetries $\rho$ we mean a kernel on a split torus $T$ with values in autoequivalences, with value the identity at one and with an isomorphism
+\[
+                   \rho_{uv}\simeq\rho_u\circ\rho_v
+                      \qquad\text{over }T\times T .
+\]
+We require only this isomorphism. In particular Lemma~\ref{lem:Flift} and its proof supply such families for all tori in $B$ in the setting of Theorem~\ref{th:Ffrac}.
+
+\begin{mainthm}\label{tc:tame2}
+Suppose for torus symmetries $\rho,\sigma$, possibly on different tori, that
+\[
+                  S^m\simeq\rho_u[d],\qquad F^n\simeq\sigma_v[c]
+\]
+for some $k$-points $u,v$ and positive integers $m,n$ invertible in $k$. Then $\delta=d/m\ge0$, $\HH^0(\C)=k$, and the degree bounds and both endpoint assertions of Theorem~\ref{th:Ffrac} hold for $F$. In particular
+\[
+                 \Nat(\id,\rho_t[i])=0\qquad
+                   (i\le0,\ \rho_t\not\simeq\id).
+\]
+\end{mainthm}
+
+\begin{proof}
+Over the algebraic closure of a finite field all points of split tori have finite order prime to the characteristic. Taking powers thus gives exactly the hypotheses of Theorem~\ref{th:Ffrac}, with unchanged ratios.
+
+In general spread the category, kernels, points, power relations and multiplication isomorphisms over an integral finitely generated subring of $k$, using \cite{ToSp}. This involves a finite list of perfect kernels and maps on finitely presented affine bases. Equivalences can be spread together with their inverses, and the Serre kernel commutes with scalar extension by duality. Take $mn$ invertible and shrink so that the dimensions of the relevant morphism spaces, including $\HH^0$, are constant and formation of their degree-zero parts commutes with base change. We can ensure indecomposability on all geometric fibers. Indeed a finite free center has a finite presentation for its scheme of idempotents. Existence of an idempotent other than zero and one is constructible and fails at the geometric generic point.
+
+For an endpoint one also needs isomorphism to a specified kernel. This is a constructible condition. Choose coordinates for the two morphism spaces and impose the inverse identities by composition, shrinking as above. The image of this finite type scheme is the required locus for geometric fibers. Every closed point has finite residue field. Thus the claims on those fibers imply the same claims over $k$, since the base is Jacobson. This argument is made for one fixed degree $i$ at a time. Taking $F=\rho_t$ gives the last assertion.
+\end{proof}
+
+For instance let $A$ be a finite-dimensional connected algebra of finite global dimension, and suppose $S^m[-d]$ is the twist by an automorphism $\phi$ diagonalizable on $A$ as a vector space. In the algebraic group of automorphisms, the reduced closure of the cyclic group generated by $\phi$ is diagonalizable. Its identity component is a torus and its component group has order invertible in $k$. Thus for $m$ invertible Theorem~\ref{tc:tame2} applies after replacing the relation by a power. In particular $Z(A)=k$, $\HH^i(A)=0$ for $i>2d/m$, and a non-inner diagonalizable automorphism has zero twisted center, by applying the same observation to the second relation.
+
+\begin{thebibliography}{AMMN}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[BP]{BP} A. Bayer and A. Perry, \bibpaper{2202.04195}{Kuznetsov's Fano threefold conjecture via K3 categories and enhanced group actions}
+\bibitem[CDIM]{CDIM} A. Chan, E. Darpö, O. Iyama and R. Marczinzik, \bibpaper{2012.11927}{Periodic trivial extension algebras and fractionally Calabi--Yau algebras}
+\bibitem[CT]{Lef} D.-C. Cisinski and G. Tabuada, \bibpaper{1111.0257}{Lefschetz and Hirzebruch--Riemann--Roch formulas via noncommutative motives}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[RN]{ResN} \emph{Residues, extension of objects and negative $K$-theory}, companion manuscript, preliminary version.
+\bibitem[TS]{TrSus} \emph{Hochschild traces and suspension in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[To]{ToSp} B. Toën, \href{https://www.math.univ-toulouse.fr/~btoen/defdgalg.pdf}{Bull. Lond. Math. Soc. \textbf{40} (2008), 642--650}, doi 10.1112/blms/bdn043.
+\bibitem[Tr]{Frob} \emph{Traces in smooth proper categories}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{One-dimensional tests}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\V}{\mathcal V}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\KS}{\operatorname{KS}}
+\title[One-dimensional tests]{One-dimensional tests in Calabi--Yau dimension one}
+\hypersetup{pdftitle={One-dimensional tests in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. We use the calculation of maps at the two ends in \cite{DE}. The application to a hypothetical nonspherical category uses \cite{RB,GS}.}
+\begin{document}
+\begin{abstract}
+Let $M$ be an object with finite cohomology in each degree in the Ind-completion of a smooth proper category with Serre functor the shift by one. Assume it has scalar endomorphisms, no self-extensions in degree one, and is nonzero at both ends of the grading. We construct compact objects $X$ with a one-dimensional space of maps to $M$. Every such indecomposable occurs in an injective family on the entire multiplicative group. Two linear orders determine which maps between these objects act nontrivially on the chosen test. For an exceptional or periodic spherical test the construction splits all degreewise dimensions simultaneously.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic zero. Let $\C$ be a small idempotent-complete smooth proper $k$-linear stable $\infty$-category with Serre functor identified with $[1]$. Write $\Lf\subset\Ind\C$ for the full subcategory on objects $M$ such that $\Hom(X,M)$ is finite-dimensional for every compact $X$. We use cohomological degrees and $\Hom=\Ext^0$. Assume
+\begin{equation}\label{li:ass}
+      \End(M)=k,\qquad \Ext^1(M,M)=0,
+      \qquad M\text{ is unbounded on both sides on a generator}.
+\end{equation}
+Put $v_j(X)=\dim\Hom(X,M[j])$ on $\C$. In the terminology below a test is the functor represented by $M$ on the compact objects.
+
+\begin{mainthm}\label{li:split}
+For any compact $X$ with $v_0(X)=r>0$ there are a compact $X_0$ with $v_0(X_0)=0$ and indecomposable compact objects $X_1,\ldots,X_r$ with $v_0(X_i)=1$. They can be chosen to satisfy
+\begin{equation}\label{li:add}
+                         v_j(X)=\sum_{i=0}^r v_j(X_i)
+\end{equation}
+whenever $\Ext^j(M,M)=\Ext^{j+1}(M,M)=0$. If the graded endomorphism algebra of $M$ is $k$ or a Laurent algebra on an invertible element of nonzero even degree, the equality holds for all $j$.
+\end{mainthm}
+This splits the numbers. There need be no isomorphism $X\simeq\bigoplus X_i$.
+
+\begin{mainthm}\label{li:orbits}
+The indecomposable compact objects with $v_0=1$ are partitioned into families $(X_{a,t})_{t\in k^\times}$ indexed by a set $D$. Each family is algebraic over $\GG_m$ and separates isomorphism classes over algebraically closed extensions for the given parameters. There are two linear orders $<_+,<_-$ on $D$. Some map $X_{a,t}\to X_{b,s}$ acts nontrivially on $\Hom(-,M)$ precisely when
+\[
+                     (a,t)=(b,s)\quad\text{or}\quad
+                             a<_+ b\text{ and }a<_- b.
+\]
+With $F/k$ any field extension, the change of class along each family is
+\begin{equation}\label{li:class}
+          [X_{a,t}]-[X_{a,1}]=\pm[t]\,[M]\qquad(t\in F^\times)
+                      \quad\text{in }K_0(\C_F).
+\end{equation}
+Here $[M]\in K_0(\Lf)=K_{-1}(\C)$ and the sign depends only on the convention for the two ends.
+\end{mainthm}
+
+In the hypothetical nonspherical case of \cite{RB}, \cite{GS} provides tests as in \eqref{li:ass} of class a generator. Theorem~\ref{li:orbits} gives entire multiplicative curves of ordinary compact objects, with the unit in \eqref{li:class} to the first power. We explain the periodic application in Section~\ref{li:periodic}.
+\section{Two orders}\label{li:ends}
+
+For $U,V\in\Lf$ write $E(U,V)=\Map(U,V)$, and let $E^+(U,V)$ and $E^-(U,V)$ denote maps at the two ends. They are computed after killing the objects bounded above and bounded below, respectively. Write $R=E^+\oplus E^-$. We recall \cite[Section 2]{DE}. There is a natural triangle of bimodules
+\begin{equation}\label{li:exact}
+                   J\longrightarrow E\xrightarrow{\rho} R
+                                  \xrightarrow{\delta}J[1],
+             \qquad J(U,V)^\vee\simeq E(V,U[1]).
+\end{equation}
+The first term is the coend $\int^{T\in\C}\Map(U,T)\otimes_k\Map(T,V)$. Its image on cohomology consists of maps through compact objects. Equivalently, for a filtered compact presentation of $V$ take the colimit of maps from $U$ into those stages. For compact $T$ we have
+\begin{equation}\label{li:serre}
+                     \Map(U,T)^\vee\simeq\Map(T,U[1]).
+\end{equation}
+One obtains these formulas using $\Lf=\C\otimes_k\V$, where $\V$ consists of complexes with finite-dimensional cohomology in each degree. For the vector space factor of the first triangle one uses the inclusion of the direct sum of the spaces of graded maps in their product. Its cokernel consists of the two independent tails. In particular an object zero at both ends is compact.
+
+Write $\rho_\pm$ for the two restrictions. By \eqref{li:ass}, $\rho_\pm M$ are both nonzero. The sequence \eqref{li:exact} in degree zero at $(M,M)$ is
+\[
+                 0\to k\to H^0 R(M,M)\to k^\vee\to0.
+\]
+Thus $H^0 E^\pm(M,M)=k$, with restriction to the two factors the diagonal.
+
+Consider all objects $N$ occurring in a triangle
+\begin{equation}\label{li:mod}
+                        X\longrightarrow M^n\xrightarrow{p}N
+                                       \longrightarrow X[1],
+                    \qquad X\in\C ,
+\end{equation}
+and their summands. Maps of degree zero between any two such objects form finite-dimensional spaces, by the triangles, \eqref{li:serre} and \eqref{li:ass}. The additive category thus obtained has unique decomposition into indecomposables with local degree-zero endomorphism rings. At either end the images of the summands correspond to vector spaces, by the scalar degree-zero endomorphisms of $\rho_\pm M$. Write $U_\pm$ for the corresponding spaces for a summand $U$, and
+\[
+             L(U,V)=\im\big(\Hom(U,V)\to
+                \Hom_k(U_+,V_+)\oplus\Hom_k(U_-,V_-)\big).
+\]
+
+\begin{lemma}\label{li:perp}
+The spaces $L(U,V)$ and $L(V,U)$ are orthogonal complements under
+\[
+                (a,b)\longmapsto
+                    \Tr(b_+a_+)-\Tr(b_-a_-).
+\]
+\end{lemma}
+\begin{proof}
+The kernel of the connecting map on $H^0R(U,V)$ is $L(U,V)$, and by \eqref{li:exact} its target $H^1J(U,V)$ is dual to $\Hom(V,U)$. We identify the pairing. Pairing $\delta a$ with a reverse map $b$ amounts by naturality to applying the functional
+\[
+            c\longmapsto\la\delta c,1_U\ra
+            \quad\text{on } H^0 R(U,U)
+\]
+to $\rho(b)a$. For $U=M$ this functional is a nonzero multiple of the difference of coordinates by the diagonal sequence above. The same multiple gives the difference of traces on $M^n$, by cycling the summand maps. For $N$ as in \eqref{li:mod}, use $\rho(p)$ to identify its two end spaces with those of $M^n$. For $c\in H^0R(N,N)$, write $c=\rho(p)c'$ and cycle $p$ to obtain the functional at $M^n$ applied to $c'\rho(p)$. This proves the same formula for $N$ and then for summands by cycling their inclusions and projections. This argument does not require lifting $c'$ to an ordinary map.
+\end{proof}
+
+\begin{proposition}\label{li:orders}
+Each noncompact indecomposable $B$ among these objects has one line at each end. Its image $L(B,B)$ is diagonal. On their isomorphism classes there are two linear orders such that for distinct $B,D$ the space $L(B,D)$ consists of the full coordinate at each end where $B$ precedes $D$ and zero in every other coordinate.
+\end{proposition}
+\begin{proof}
+Let $n_\pm=\dim B_\pm$. The trace of the identity gives $n_+=n_-$ by Lemma~\ref{li:perp}. The image algebra is local with residue $k$. In a basis at each end adapted to a composition series it is triangular with common scalar diagonal. Consequently
+\[
+          \frac{n_+^2+n_-^2}{2}=\dim L(B,B)
+            \le1+\frac{n_+(n_+-1)+n_-(n_--1)}2.
+\]
+Hence $n_++n_-\le2$, proving the line assertion and the diagonal description.
+
+For distinct indecomposables $B,D$, composites in either direction are nonunits, hence have zero residue. At each end at most one of the two directions has a nonzero coordinate. By Lemma~\ref{li:perp} the two dimensions sum to two. Thus every coordinate occurs in exactly one direction and can be used independently. Composition gives transitivity at each end.
+\end{proof}
+
+This degree-zero argument is related to the flag calculation of \cite[Section 3]{EL}. Here the two restrictions and the difference of traces arise from the grading.
+\section{Evaluation on one degree}\label{li:evaluate}
+
+For compact $X$ with $v_0(X)=r>0$ take the map $a\colon X\to M^r$ given by a basis of $\Hom(X,M)$. Use \eqref{li:mod} with this map. The object $N$ and the triangle up to basis change are independent of the choice. We claim
+\begin{equation}\label{li:full}
+ \Hom(M,N)\xrightarrow{\ \sim\ }H^0R(M,N),\qquad
+                  \Ext^1(N,M)=0 .
+\end{equation}
+In fact the image of $\Hom(N,M)$ in $\Hom(M^r,M)$ is zero since composition with $a$ is an isomorphism from the latter space to $\Hom(X,M)$. This gives $L(N,M)=0$ and also the asserted degree-one vanishing by \eqref{li:ass}. Lemma~\ref{li:perp} gives surjectivity on maps from $M$ at the ends. For injectivity use the sequence
+\[
+          0\to\Hom(M,M^r)\longrightarrow\Hom(M,N)
+                          \longrightarrow\Ext^1(M,X)\to0 .
+\]
+The first map is injective since it is so at the ends. Both outside spaces have dimension $r$ by \eqref{li:serre}, giving the claim.
+
+By Proposition~\ref{li:orders} write
+\[
+                       N=T\oplus B_1\oplus\cdots\oplus B_r ,
+\]
+where $T$ is compact and each $B_i$ is a noncompact indecomposable. For each $i$ take any $p_i\colon M\to B_i$ with nonzero entries at both ends. This is possible by \eqref{li:full}. Set
+\[
+                    X_i=\fib(p_i),\qquad X_0=T[-1].
+\]
+All are compact by the calculation at the two ends. We have $v_0(X_0)=0$ by $\Ext^1(T,M)=0$. Since $L(B_i,M)=0$ the map $\Hom(B_i,M)\to\Hom(M,M)$ vanishes. Using $\Ext^1(B_i,M)=0$ gives $\Hom(X_i,M)=k$ generated by the fiber map. If $X_i$ were decomposable, some nonzero compact summand would map to zero in $M$ and its shift would split off $B_i$, which is impossible.
+
+\begin{proof}[Proof of Theorem~\ref{li:split}]
+Compare $p$ with the direct sum $p'$ of the $p_i$ and the zero map from zero to $T$. Their fibers are $X$ and $\bigoplus_{i=0}^r X_i$. When $\Ext^j(M,M)=\Ext^{j+1}(M,M)=0$, either fiber has the space of maps to $M[j]$ equal to $\Ext^{j+1}(N,M)$. For $j=0$ the equality of dimensions was proved above. For $j=-1$, assuming $\Ext^{-1}(M,M)=0$, the answer in either case is $\Hom(N,M)$ by $L(N,M)=0$. These arguments cover every degree for an exceptional $M$. For Laurent endomorphisms repeat the same calculations modulo its period.
+\end{proof}
+
+\begin{corollary}\label{li:binary}
+Suppose $M$ has Laurent endomorphisms of even period $m$. Choose a compact $X$ minimizing the positive values of $\sum_{j\bmod m}v_j(X)$. Then $v_j(X)$ is zero or one for every $j$.
+\end{corollary}
+\begin{proof}
+Shift to bring any chosen positive coordinate to degree zero and apply Theorem~\ref{li:split}. Each $X_i$ for $i\ge1$ contributes at least the minimum to the sum, so $r=1$.
+\end{proof}
+
+In the exceptional case, one may prescribe any finite set of degrees and obtain the same binary conclusion on that set with a nonzero entry there. Indeed minimize the positive sum on the set and apply the theorem to the shifted test $M[j]$ for each of its degrees. This reasoning makes no uniform assertion on the remaining degrees.
+\section{The compact families}\label{li:families}
+
+Take $D$ to consist of those isomorphism classes of noncompact indecomposable $B$ in Section~\ref{li:ends} for which
+\begin{equation}\label{li:list}
+      \Hom(M,B)\xrightarrow{\ \sim\ }H^0 R(M,B),\qquad
+                   \Ext^1(B,M)=0 .
+\end{equation}
+The summands $B_i$ of Section~\ref{li:evaluate} belong to $D$. Choose a basis on each of the two lines of a representative $B$ for $a\in D$. For $t\in k^\times$ take the map $p_t\colon M\to B$ with entries $(1,t)$ at the ends, and put
+\[
+                         X_{a,t}=\fib(p_t).
+\]
+The proof of Section~\ref{li:evaluate} shows these are indecomposable compacts with $v_0=1$, since $L(B,M)=0$ by Lemma~\ref{li:perp}.
+
+\begin{proof}[Proof of Theorem~\ref{li:orbits}, except for \eqref{li:class}]
+The maps $p_t$ form a linear pencil. Their common fiber construction gives a compact family over $S=k[t,t^{-1}]$. Indeed work with the two fixed maps extending the two coordinate vectors in \eqref{li:list} and take their linear combination over $S$. On graded cohomology evaluated at a generator, sufficiently far along either end one map is invertible and the other zero. This follows from their restrictions at the ends, since maps on the graded underlying spaces agree eventually there. Thus the cofiber over $S$ has bounded finitely generated cohomology over $S$, hence is perfect there and compact over $\C_S$ by smoothness. The construction commutes with specialization.
+
+Given an indecomposable compact $X$ with $v_0=1$, use \eqref{li:mod} for its unique map to $M$ up to scalar. We have $N=B\oplus T$ with $T$ compact. By \eqref{li:full}, $\Hom(M,T)=0$, so $T[-1]$ splits off $X$ and $T=0$. Then $B$ satisfies \eqref{li:list}. The two coordinates of $p$ are nonzero and scaling gives $X\simeq X_{a,t}$.
+
+Write $q_s\colon M\to B'$ for the second pencil, with indices $(b,s)$. A map between the fibers inducing a nonzero map on the test may be scaled to induce the identity in the chosen bases. It extends to a map of triangles with identity on $M$, and conversely such a diagram suffices. Thus we need $u\colon B\to B'$ with $u p_t=q_s$. By \eqref{li:list} this is equivalent to
+\[
+                            (1,s/t)\in L(B,B').
+\]
+Proposition~\ref{li:orders} proves exactly the criterion in the theorem. Applying it in both directions proves separation. These assertions about the compact families hold on geometric points as well. For example the isomorphism relation is constructible, using maps and inverse maps on rank strata. A failure of separation in one family or between two of the prescribed families over any extension would therefore give one over $k$.
+\end{proof}
+
+\begin{lemma}\label{li:boundary}
+The rule for the class of this pencil is \eqref{li:class}.
+\end{lemma}
+\begin{proof}
+Work over $F$. In the localization of $\Lf_F$ by $\C_F$ the two maps $p_1,p_t$ are invertible. Their ratio on $M_F$ is the identity on one end and multiplication by $t$ on the other. Its boundary in $K_0(\C_F)$ is, up to the boundary sign, the difference of the classes of their fibers. This is the additivity description of the boundary in localization \cite{BGT}, obtained by subtracting the two paths for the cofibers.
+
+To identify the boundary, write $\V$ for the degreewise finite complexes over $F$. In the quotient by perfect complexes the two ends give a product decomposition. For the vector spaces this follows by splitting the grading into halves, with all cross maps factoring through bounded complexes. Tensor the decomposition with $\C_F$. The projection of $K_0(\Lf_F)$ to either one of the ends is an isomorphism on $K_0$ since the category with the complementary bound has zero motive by the infinite sum of shifts. On that end the boundary to $K_{-1}(\C_F)$ is exactly the suspension isomorphism up to sign by the localization of the opposite half by the perfect complexes \cite[Section 2]{FA}. The automorphism on the second end above represents the product of $[t]\in K_1(F)$ with the projection of $[M_F]$. Compatibility of localization with exterior products proves the formula.
+\end{proof}
+
+For a test $M$ whose class pairs nontrivially under the Dennis trace with the opposite volume, \eqref{li:class} gives a nonzero logarithmic trace form by \cite[Section 2]{RB}. In fact the trace is a nonzero constant multiple of $dt/t$, with the same constant up to sign for every family.
+\section{Periodic tests}\label{li:periodic}
+
+Suppose $\C$ is nonzero and indecomposable and has no spherical object. By \cite{RB,GS} one can find $M$ as in \eqref{li:ass} with $[M]$ a generator of $K_{-1}(\C)$. We give the precise assertions, including one for periodic tests without a full determination of their self-extensions.
+
+Use $B_m=k[u,u^{-1}]$ for positive even $m$ with $|u|=-m$, and $\C_m=\C\otimes_k\Perf(B_m)$. Denote rescaling by $P\mapsto P_t$, extension by $\per_m$ and forgetting $u$ by $P\mapsto M$.
+
+\begin{proposition}\label{li:unroll}
+Suppose $P\in\C_m$ has primitive nonzero index and $\End(P)=k$. Then $M$ satisfies \eqref{li:ass}. If the self-extension dimensions are $\mathbf1_{j\equiv0}+\mathbf1_{j\equiv1}$ modulo $m$, the graded endomorphism algebra of $M$ is $B_m$. If instead
+\[
+      \dim\Ext^j(P,P)={\bf1}_{j=0}+{\bf1}_{j=1}
+                       \qquad(-b\le j\le b+1)
+\]
+for $b\ge1$, we have $\Ext^j(M,M)=0$ for $0<|j|\le b$.
+\end{proposition}
+\begin{proof}
+The index excludes a nontrivial rescaling stabilizer since its order divides the index coefficient \cite[Section 2]{SI}. Moreover $P_t$ cannot be isomorphic to any shift of $P$ for $t\ne1$. The proof in \cite[Corollary 5.1]{GS} uses only the scalar endomorphisms and trivial stabilizer. The same corollary and its proof give vanishing of maps between distinct rescalings in degrees zero and one and in every degree of the indicated gap. In the first case the vanishing holds in all degrees. Indeed the jump formula of \cite[Sections 4--6]{RS} allows jumps only at a shift of $P$, and the generic degree-zero dimension vanishes by the specialization formula there.
+
+Use the relative complex of maps $D$ from $P$ to $P_t$ on $\GG_m$. As a complex over $k$ it computes $J(M,M)$. To see this, forget $t$ while retaining the new periodic variable. The target becomes $\per_m M$ in the Ind-completion, by the Laurent change of variables in \cite[Section 5]{RS}. Taking maps from the compact $P$ commutes with the filtered compact presentation of $M$ in that formula. On compact $Y$ one has
+\[
+                   \Map_{\C_m}(P,\per_m Y)=\Map_{\Ind\C}(M,Y)
+\]
+by the two Serre pairings and extension adjunction. Taking the colimit gives the claimed formula.
+
+Each $H^jD$ is finite over $k[t,t^{-1}]$. The sequence for reduction to a point $s$ reads
+\[
+    0\to (H^jD)/(t-s)\longrightarrow\Ext^j(P,P_s)
+                 \longrightarrow (H^{j+1}D)[t-s]\to0 ,
+\]
+where the last term is the kernel of multiplication by $t-s$. In degree zero the specialization image at $1$ is zero, since it consists of maps through gradable objects \cite[Section 5]{RS}. Hence $H^0D=0$. In degree one there is exactly one copy of $k[t,t^{-1}]/(t-1)$, by the calculation at a mouth in \cite[Section 6]{RS}. Here primitivity places $P$ at a mouth since the index is additive along its ray. All other cohomology in a vanishing degree is zero by reduction. Now
+\[
+                       \Ext^j(M,M)=(H^{1-j}D)^\vee
+\]
+by \eqref{li:exact}. This proves the assertions, since the invertible periodicity supplies the Laurent powers.
+\end{proof}
+
+\begin{corollary}\label{li:application}
+Under the hypotheses of this section there is an indecomposable periodic object $P$ of primitive index, with scalar endomorphisms, and an algebraic family of pairwise nonisomorphic ordinary mouths $X_t$ over $\GG_m$ such that
+\[
+           \dim\Hom_{\C_m}(\per_m X_t,P)=1,\qquad
+           [X_t]-[X_1]=\pm[t]\gamma .
+\]
+In the case of a periodic spherical test as in Proposition~\ref{li:unroll}, one may arrange that every degree in a period has dimension at most one on every $X_t$.
+\end{corollary}
+\begin{proof}
+Take $P$ from \cite[Theorem A]{GS}. Apply Proposition~\ref{li:unroll} and Theorems~\ref{li:split} and~\ref{li:orbits}, using compact generation to start with a nonzero test and using adjunction. For the last assertion take a smallest positive total as in Corollary~\ref{li:binary}, discard any summands with zero total and shift. Along the family all the $v_j$ are then unchanged by the fiber calculation of Section~\ref{li:evaluate} with $r=1$.
+
+Finally all the indecomposables with $v_0=1$ are mouths. If $Y_n$ is the $n$th vertex on the ray with mouth $Y_1$, then $v_0(Y_n)=n v_0(Y_1)$ by the almost split triangles \cite{TF}. The defect vanishes since $M$ has no compact summand. Indeed a nonzero composite with an almost vanishing class would give reverse maps by \eqref{li:serre} whose composite has nonzero residue on a compact indecomposable, splitting it off $M$.
+\end{proof}
+
+A line in the degree-zero test does not imply scalar endomorphisms of the compact object. The argument controls only the image on that line.
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[RS]{RS} \emph{Rescaling and the first negative trace}, preliminary manuscript 57.
+\bibitem[RB]{RB} \emph{A rank bound for the first negative group in Calabi--Yau dimension one}, preliminary manuscript 60.
+\bibitem[SI]{SI} \emph{The size of a periodic index in Calabi--Yau dimension one}, preliminary manuscript 61.
+\bibitem[DE]{DE} \emph{Duality at the ends in Calabi--Yau dimension one}, preliminary manuscript 62.
+\bibitem[EL]{EL} \emph{Excluding a logarithmic point}, preliminary manuscript 51.
+\bibitem[TF]{TF} \emph{Formal families in Calabi--Yau dimension one}, preliminary manuscript 54.
+\bibitem[GS]{GS} \emph{Gaps in periodic self-extensions in dimension one}, preliminary manuscript 64.
+\end{thebibliography}
+\end{document}

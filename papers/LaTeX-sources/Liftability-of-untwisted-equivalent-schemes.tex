@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Liftability of untwisted equivalent schemes}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ol}{\overline}
+\newcommand{\eps}{\epsilon}
+\newcommand{\et}{\textup{ét}}
+\newcommand{\ob}{\operatorname{ob}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\ts}{\widetilde S}
+\newcommand{\tc}{\widetilde C}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mul}{\mathrm{mult}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\im}{\operatorname{im}}
+\title[Liftability of untwisted equivalent schemes]{Liftability of untwisted equivalent schemes}
+\hypersetup{pdftitle={Liftability of untwisted equivalent schemes}}
+\date{}
+\thanks{Preliminary manuscript. All arguments needed for the example are given here.}
+\begin{document}
+\begin{abstract}
+We give two smooth projective schemes over the dual numbers in characteristic two, with isomorphic special fibers and equivalent perfect categories. Across a square-zero extension of the dual numbers the first lifts always. The second lifts if and only if a specified point of $\mu_2$ lifts. This gives different answers both for lifting to second order in equal characteristic and for lifting to the dual numbers over the second Witt vectors. The equivalence is given by an ordinary line bundle on a relative product.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic two and $B=k[\eps]/\eps^2$. Consider local Artinian square-zero extensions $R\to B$, with ideal $I$. We impose no $k$-algebra structure on $R$. For any lift $\xi$ of $1+\eps$ put
+\[
+                               a_R=\xi^2-1\in I.
+\]
+This is independent of the lift since $2I=I^2=0$. Also $\xi^4=1$.
+
+\begin{mainthm}\label{ut:main}
+There exist smooth projective $B$-schemes $X,Y$ of relative dimension eighteen with isomorphic connected special fibers and a $B$-linear equivalence of stable $\infty$-categories
+\[
+                              \Perf(X)\simeq\Perf(Y)
+\]
+such that for every $R$ as above
+\begin{enumerate}
+\item $X$ has a smooth projective lift to $R$,
+\item $Y$ has a smooth lift to $R$ if and only if $a_R=0$.
+\end{enumerate}
+\end{mainthm}
+
+For $R=k[t]/t^3$ with $t\mapsto\eps$ one has $a_R=t^2$. For $R=W_2(k)[\eps]/\eps^2$ one has $a_R=2\eps$. Thus even the primary obstruction to continuing a first order deformation can distinguish two untwisted equivalent schemes. This concerns the specified deformations over $B$. Their common special fiber lifts to the second Witt vectors.
+
+For the relation with the lifting question see Moore \cite[Theorem B and \S1.2]{Mo}. The comparison there holds for classical schemes in odd characteristic, and in characteristic two under an injectivity assumption. The example below gives a negative answer without that assumption over an Artinian base. The mechanism for the scheme obstruction is related to \cite{IO}. To get an untwisted equivalence we realize the obstructed torsor inside a relative Picard scheme, using a bilinear form which is symmetric modulo two and invariant modulo four. The equivalence is the relative form of the line bundle construction of \cite{AAFH,La}.
+\section{An invariant form modulo four}\label{ut:lattice}
+
+Put $H=(\ZZ/4)^2$ with additive notation. Write $e_x=[x]-[0]$ in its integral augmentation ideal $L_0$. Thus $u e_v=e_{u+v}-e_u$. For $x=(x_1,x_2)$ take representatives in $\{0,1,2,3\}$. Set
+\[
+             f(x)=\lfloor x_1/2\rfloor (x_2\bmod 2).
+\]
+In particular $f(x)+f(-x)\equiv x_1x_2\bmod2$. Define a bilinear form on $L_0$ with values in $\ZZ/4$ by
+\begin{equation}\label{ut:matrix}
+       M(e_x,e_y)=x_1y_2+f(y-x)-f(-x)-f(y).
+\end{equation}
+
+We can use a quotient of rank eight. Let $I_4$ be the augmentation ideal of $\ZZ[\ZZ/4]$, and take $L$ to be the image of $L_0$ in $I_4\oplus I_4\oplus\ZZ[\mathrm i]$ by
+\[
+           e_x\longmapsto
+            \big([x_1]-[0],[x_2]-[0],\mathrm i^{x_1}(-1)^{x_2}-1\big),
+                  \qquad \mathrm i^2=-1.
+\]
+This is an $H$-lattice, with the last action by the indicated character. We still write $e_x$ for the images. Put $V=L^\vee\otimes k$.
+
+\begin{lemma}\label{ut:form}
+The lattice $L$ has rank eight. The form $M$ descends to $L$ and is $H$-invariant. Its reduction $m$ modulo two is symmetric. The alternating form
+\[
+                           \pi=(M-M^t)/2\bmod2
+\]
+on $L/2L$ has no $H$-invariant quadratic refinement, even with values in $k$.
+\end{lemma}
+\begin{proof}
+Over $\CC$ the eight characters in the displayed quotient are distinct and all occur in the image. The first summand $x_1 y_2$ of \eqref{ut:matrix} is a product of invariant linear forms modulo four factoring through the two cyclic projections. The remaining expression is the restriction to the augmentation ideal of the translation invariant matrix $f(y-x)$. Over $\CC$ the translates of $f$ are spanned by the constant function, functions of one coordinate and the two characters $\mathrm i^{\pm x_1}(-1)^{x_2}$. Indeed the function $\lfloor x_1/2\rfloor$ has zero coefficient at $(-1)^{x_1}$. The integral matrix therefore vanishes on the kernel of the displayed map in either variable, already over $\ZZ$. Symmetry modulo two follows from $f(x)+f(-x)\equiv x_1x_2$.
+
+If $q$ were an invariant refinement, the expression
+\[
+              \pi(e_u,u e_v)=q(e_{u+v})-q(e_u)-q(e_v)
+\]
+would be symmetric in $u,v$. Before division by two we have
+\begin{align*}
+ M(e_u,u e_v)&=u_1v_2+f(u)+f(v)-f(u+v),\\
+ M(u e_v,e_u)&=v_1u_2+f(-u)+f(-v)-f(-u-v).
+\end{align*}
+The difference of these two rows changes by $2(u_1v_2-v_1u_2)$ upon exchanging $u,v$, up to sign. Taking the two standard generators gives the contradiction.
+\end{proof}
+
+\subsection*{The cocycle}
+Choose a function $Q\colon L/4L\to\ff$ with $Q(0)=0$ and polar form $m$. One can take
+\[
+           Q(x)=\sum_i m_{ii}\binom{x_i}{2}
+                      +\sum_{i<j}m_{ij}x_i x_j\bmod2
+\]
+in any integral basis of $L$. Write $e(x)=m(x,x)$ and choose an integral lift $E_0\in L^\vee$ of $e$. Put $G=H\times\langle z\rangle$ where $z$ acts by $-1$ on $L$ and has order two. For $g\in G$ define
+\[
+                     d_g=gQ-Q,\qquad (gQ)(x)=Q(g^{-1}x).
+\]
+These differences are linear by invariance of $m$. They define a cocycle in $L^\vee/2$, with $d_z=e$. Consider the boundary
+\begin{equation}\label{ut:kappa}
+     \kappa=\partial[d]\in H^2(G,L^\vee/2)
+     \quad\text{for}\quad
+     0\to L^\vee/2\xrightarrow{2}L^\vee/4\to L^\vee/2\to0 .
+\end{equation}
+
+\begin{lemma}\label{ut:cross}
+The mixed component of $\kappa$ over $k$ in
+$H^1(H,V)\otimes H^1(\langle z\rangle,k)$ is nonzero.
+\end{lemma}
+\begin{proof}
+Lift $d_s$ integrally to $D_s$ for $s\in H$ and use $E_0$ for $z$. Evaluating a boundary cocycle on $(s,z)$ minus $(z,s)$ gives
+\[
+                  b_s+d_s,\qquad b_s=(sE_0-E_0)/2\bmod2 .
+\]
+This computes the mixed component, since $z$ acts trivially on $V$ and the difference of the two bar chains represents the cross product. Equivalently this operation vanishes on inflated normalized cocycles and takes a product with the generator for $z$ to its first factor, up to coboundary.
+
+The function
+\[
+                   q(x)=\frac{M(x,x)-E_0(x)}2+Q(x)\pmod2
+\]
+has polar form $\pi$, since the first term has polar form $m+\pi$. It vanishes on $2L$, hence descends to $L/2L$. Its defect $s q-q$ is $b_s+d_s$. If this class vanished over $k$, an adjustment by a linear form would give an invariant refinement, contradicting Lemma~\ref{ut:form}.
+\end{proof}
+\section{A torsor with a prescribed lifting obstruction}\label{ut:obs}
+
+Choose connected finite étale covers of smooth projective connected curves
+\[
+                    \tc\to C,\qquad \td\to D
+\]
+with groups $H$ and $\langle z\rangle$ respectively. For the first, take the square of a cyclic degree-four étale isogeny of ordinary elliptic curves and restrict to a smooth sufficiently ample curve downstairs. Its inverse image is smooth and connected by ampleness. The second can be an étale double isogeny. Put $S=C\times D$ and $\ts=\tc\times\td$. Write $\V$ for the descent of $V$ to $C$ and its pullbacks. The action of $z$ on $V$ is trivial. The image
+\begin{equation}\label{ut:nonzero}
+                    \omega\in H^2(S,\V)
+                      \quad\text{of }\kappa
+\end{equation}
+is nonzero. Indeed the mixed component of Lemma~\ref{ut:cross} maps injectively by Künneth and the initial injections in the two descent spectral sequences, using that functions on the covers are constant. The two pure components vanish since the bases are curves.
+
+Let $E/k$ be an ordinary elliptic curve. Set $J=\Hom(L,E)$, the product of eight copies of $E$ with the contragredient action. Use an identification of the connected fourth torsion $E[4]^0$ with $\mu_4$, also identifying $\Lie E=k$. Such an identification lifts to any of the local Artinian bases considered below, by duality with the constant étale quotient of the dual fourth torsion. Use the notation
+\[
+                   (1+\eps)^{d_g}\in J_B[4](B)
+\]
+for the homomorphism on $L$ given by this character. It is the infinitesimal point $\eps d_g$. Descend $\ts_B\times J_B$ by the action on the cover and the affine action
+\[
+                         x\longmapsto g x+\eps d_g .
+\]
+Let $h\colon Z\to S_B$ be the resulting torsor. Its tangent bundle over $B$ splits as $h^*(T_{S_B/B}\oplus \V_B)$ since the affine maps are constant along the cover.
+
+\begin{proposition}\label{ut:ob}
+If $a_R\ne0$ then $Z$ has no smooth lift to $R$.
+\end{proposition}
+\begin{proof}
+Lift the curves to $R$ with their specified constant reductions over $B$. This is possible since the obstruction is in degree two on a curve. Lift the point on $E$ and the two finite étale covers. Lift the affine gluing maps using $\xi^{D_g}$ in the fourth torsion of the lifted $J$, where $D_g$ lifts $d_g$ integrally. The defect of the cocycle law on $(g,g')$ is then
+\[
+          \xi^{D_g+gD_{g'}-D_{gg'}}
+             = 1+a_R\big((D_g+gD_{g'}-D_{gg'})/2\bmod2\big)
+\]
+in multiplicative coordinates. Thus the obstruction in the vertical direct summand of the tangent cohomology is
+\[
+                         h^*(\omega\otimes a_R)
+                \in H^2(Z,h^*\V_B\otimes_B I).
+\]
+Indeed over a square-zero thickening the automorphisms lifting the identity are the additive sheaf of vector fields with coefficients in the ideal. The defects on triple overlaps represent the obstruction of the local smooth lifts. Here the linear parts and the base satisfy the gluing law exactly.
+
+We check injectivity of $h^*$ in this formula, including when $I$ is not free over $B$. Take a commutative extension of $E$ by $\Ga$ representing a basis of $H^1(E,\OO_E)$. For existence, rigidify a torsor of this class at zero. The sum of its two pullbacks and its pullback by addition have equal classes on $E^2$ by Künneth. Their unique rigidified identification gives the group law and its compatibilities, by the same uniqueness over products. Take $\Hom(L,-)$ of this extension. A linear splitting on Lie algebras for the original extension gives a $G$-equivariant one for the product. Accordingly the infinitesimal translations $\eps d_g$ lift to infinitesimal translations satisfying the cocycle law. Descending the vector extension gives a class in
+\[
+                             H^1(Z,h^*\V_B)
+\]
+whose image identifies $\V_B^\vee$ with $R^1h_*\OO_Z$. This can be checked on the cover, where it is the constant product construction.
+
+By flat base change on the cover and the constant product calculation, the source of the possible Leray differential into $H^2(S_B,\V_B\otimes_B I)$ is
+\[
+                   H^0(S_B,\End(\V_B)\otimes_B I).
+\]
+Every such section acts on the class just constructed, giving a lift to $H^1(Z,h^*\V_B\otimes_B I)$. Hence this differential is zero. Since $h_*\OO_Z=\OO_{S_B}$, also with coefficients by the same product calculation, this proves injectivity. Finally $H^2(S_B,\V_B\otimes_B I)=H^2(S,\V)\otimes_k I$, so \eqref{ut:nonzero} proves the assertion.
+\end{proof}
+\section{The liftable scheme}
+
+Put $P=\widehat J$ with the dual action. Recall that the action on the dual uses inverse pullback. Our choices identify the étale quotient of $P[4]$ with $L/4L$ and its Cartier dual with $J[4]^0$. The same identifications hold over $R$ after lifting $E$. For a fourth root of unity $\xi$ as in \S1 the rule
+\begin{equation}\label{ut:gamma}
+      \gamma_R\colon P_R[4]\longrightarrow J_R[4]^0,\qquad
+            \gamma_R(t)(v)=\xi^{M(\ol t,v)}
+\end{equation}
+uses $\ol t\in L/4L$ in the étale quotient and $v\in L$. It is $G$-equivariant since $M$ is invariant. Let
+\[
+               A_R=(J_R\times_R P_R)/\Gamma_{\gamma_R}
+\]
+where the graph consists of $(\gamma_R(t),t)$. This is an abelian scheme by the quotient theorem for a finite flat subgroup. Its reduction $A_B$ is independent of the choices of lifts. Over $k$ the quotient map is $(1,[4])$ with target $J\times P$. Over $B$ there is an exact sequence
+\begin{equation}\label{ut:seq}
+                0\longrightarrow J_B\longrightarrow A_B
+                           \xrightarrow{\rho}P_B\longrightarrow0,
+             \qquad \rho([x,y])=4y .
+\end{equation}
+
+Let $X\to S_B$ be the descent of $A_B$ from $\ts_B$ by $G$. For every $R$, the same construction over the lifted curves gives a smooth projective lift. Indeed all the abelian schemes upstairs are projective over their Artinian bases. A tensor product over the group orbit of an ample line bundle gives an equivariant ample line bundle for descent along the finite étale cover. In particular $X$ is projective over $B$.
+
+\begin{lemma}\label{ut:lie}
+The inclusion $\Lie J_B\to\Lie A_B$ splits $G$-equivariantly.
+\end{lemma}
+\begin{proof}
+Since $\gamma_B$ is zero on $P_B[4]^0$, the homomorphism $y\mapsto [0,y]$ induces a map
+\[
+            P_B[8]^0/P_B[4]^0\longrightarrow A_B .
+\]
+Its composite with $\rho$ identifies the source with $P_B[2]^0$, by the multiplicative description of the connected torsion of an ordinary elliptic curve. On Lie algebras the latter subgroup maps isomorphically to $\Lie P_B$ since $2=0$ in $B$. This gives the splitting of \eqref{ut:seq} on Lie algebras.
+\end{proof}
+\section{Descent of a line bundle}\label{ut:line}
+
+Let $\PP$ be the normalized Poincaré line bundle on $J_B\times_B P_B$. Let $p$ be the quotient map to $A_B$.
+
+\begin{lemma}\label{ut:desc}
+There is a line bundle $N$ on $A_B$ with $p^* N\simeq\PP^{\otimes4}$ and special fiber the Poincaré bundle on $J\times P$. Under the action on line bundles by inverse pullback,
+\begin{equation}\label{ut:change}
+        gN\otimes N^{-1}\quad\text{has class}\quad
+                          \widehat\rho(\eps d_g)\in\widehat A_B(B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For clarity we compute the descent on the finite flat graph. There are canonical lifts of translation by $(u,0)$ and by $(0,t)$ for $u\in J_B[4]$, $t\in P_B[4]$, each multiplicative within its respective subgroup. Use respectively the descriptions
+\[
+                    \PP(4x,y),\qquad \PP(x,4y)
+\]
+of $\PP(x,y)^{\otimes4}$. Their commutator is the Cartier pairing of $u,t$ up to inversion. Indeed the two orders of translation compare the trivializations of $\PP(u,t)^{\otimes4}$ obtained from $4u=0$ and $4t=0$, which is the biextension description of this pairing.
+
+Take the ordered product of the two lifts for $(\gamma_B(t),t)$. Its multiplicative defect on $t,t'$ is the pairing of $\gamma_B(t)$ with $t'$ up to exchange or inversion. All conventions give the same value
+\[
+                       (1+\eps)^{m(\ol t,\ol t')}
+\]
+since $m$ is symmetric and $(1+\eps)^2=1$. Multiplication by $(1+\eps)^{Q(\ol t)}$ gives a genuine graph linearization by the polar identity for $Q$. Descent gives $N$. Over $k$ this is the canonical descent through the second multiplication by four.
+
+The two original lifts are functorial for the linear action. Thus the ratio of the transported graph linearization to the chosen one is the character $(1+\eps)^{d_g(\ol t)}$. A character of $P_B[4]$ corresponds by Cartier duality to a point of $J_B[4]$, or equivalently to a line on $P_B$ trivialized after $[4]$. The graph torsor $p$ is the pullback of $[4]$ by $\rho$, as is seen by keeping the second coordinate $y$ of a lift. The character therefore changes the descended bundle by the pullback of the corresponding line from $P_B$. This gives \eqref{ut:change}.
+\end{proof}
+
+The homomorphism $\lambda_N\colon A_B\to\widehat A_B$ given by $x\mapsto t_x^*N\otimes N^{-1}$ is $G$-equivariant by \eqref{ut:change}. It is an isomorphism since this holds over $k$, where it exchanges the two dual factors. Its restriction to $J_B$ equals $\widehat\rho$, by the special fiber calculation and rigidity. Indeed two lifts of a pointed homomorphism can differ only by a map on the special fiber to the vector group of the target tangent space, constant and zero at the origin.
+
+\subsection*{The partner}
+Let $Y$ be the descent over $S_B$ of the component of the Picard scheme of $A_B$ containing $N$, with its natural action by $G$. In the coordinates $x\mapsto N\otimes\lambda_N(x)$ it is precisely the descent of $A_B$ with affine action
+\begin{equation}\label{ut:aff}
+                         x\longmapsto g x+\eps d_g,
+\end{equation}
+using the inclusion $J_B\subset A_B$. This description gives smoothness, projectivity and the identification $Y_k\simeq X_k$. The latter is connected.
+
+The rigidification at the zero section of $X/S_B$ gives a universal line bundle on $X\times_{S_B}Y$. In fact it exists in the chosen coordinates on the cover and descends uniquely as a rigidified family. The associated integral transform is an equivalence. On every geometric fiber this is the Poincaré transform preceded by tensoring with a line bundle, hence is an equivalence by Mukai duality \cite{Mu}. The relative unit and counit are maps of perfect kernels and restrict to the fiber units and counits by smooth proper duality and base change. Their cones vanish by derived Nakayama, including over the nonreduced base. Thus the equivalence is even $\Perf(S_B)$-linear.
+\section{Comparison of obstructions}
+
+\begin{proof}[Proof of Theorem~\ref{ut:main}]
+We have constructed $X$ and $Y$ and the equivalence. The inclusion $J_B\subset A_B$ respects the affine actions defining $Z$ and $Y$. It gives an immersion $i\colon Z\hookrightarrow Y$ over $S_B$. The differential
+\[
+                             T_{Z/B}\longrightarrow i^*T_{Y/B}
+\]
+is split. Indeed on the common cover both tangent bundles are sums of the tangent bundle of the base and the Lie algebra of the respective group. The translations in \eqref{ut:aff} are constant on the cover, so the splitting on the vertical terms from Lemma~\ref{ut:lie} descends together with the identity on the base.
+
+The absolute lifting obstructions relative to $R\to B$ satisfy
+\[
+                     di(\ob_Z)=i^*\ob_Y
+                        \quad\text{in }H^2(Z,i^*T_{Y/B}\otimes_B I)
+\]
+by naturality of the cotangent triangle. Thus $a_R\ne0$ precludes a lift of $Y$ by Proposition~\ref{ut:ob}. If $a_R=0$ the characters $\xi^{D_g}$ already satisfy the cocycle law in $J_R[4]$. Use them in the lifted affine action on $A_R$ over the lifted cover. This gives a smooth projective lift of $Y$, completing the proof.
+\end{proof}
+
+\begin{corollary}
+Let $U=X_k\simeq Y_k$. The two tangent vectors of the deformation functor of $U$ specified by $X,Y$ have different vanishing behavior for the primary obstruction in $H^2(U,T_U)$. Their images in $\HH^2(U/k)$ lie in the same orbit under exact $k$-linear autoequivalences of $\Perf(U)$.
+\end{corollary}
+\begin{proof}
+Use $k[t]/t^3\to B$ in the theorem. The assertion about the first order categorical classes follows by reducing the equivalence to the special fiber and using naturality of the first order deformation class.
+\end{proof}
+\begin{thebibliography}{AAFH}
+\bibitem[AAFH]{AAFH} N. Addington, B. Antieau, S. Frei and K. Honigs, \bibpaper{1906.02261}{Rational points and derived equivalence}
+\bibitem[IO]{IO} \emph{A lifting obstruction in characteristic two}, companion manuscript, preliminary version.
+\bibitem[La]{La} T. Lane, \bibpaper{2411.10274}{Semi-homogeneous sheaves and twisted derived categories}
+\bibitem[Mo]{Mo} S. A. Moore, \bibpaper{2512.24347}{The period map from commutative to noncommutative deformations}
+\bibitem[Mu]{Mu} S. Mukai, \emph{Duality between $D(X)$ and $D(\widehat X)$ with its application to Picard sheaves}, Nagoya Math. J. \textbf{81} (1981), 153--175.
+\end{thebibliography}
+\end{document}

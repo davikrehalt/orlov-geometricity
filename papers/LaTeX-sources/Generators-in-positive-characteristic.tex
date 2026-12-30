@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Generators in positive characteristic}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Enda}{\operatorname{End}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Gr}{\operatorname{gr}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\HHabs}{\HH_{\mathrm{abs}}}
+\newcommand{\Fin}{\mathcal F}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ff}{\mathbb F_p}
+\title[Generators in positive characteristic]{Generators in positive characteristic}
+\hypersetup{pdftitle={Generators in positive characteristic}}
+\date{}
+\thanks{Preliminary manuscript. The arguments are independent of the other manuscripts.}
+\begin{document}
+\begin{abstract}
+Suppose a linear stable category in characteristic $p$ has a generator with eventually vanishing self-extensions. Given one coherent natural transformation from the identity to its shift by $d\ge2$, there is a generator on which it vanishes. The transformation may be absolute. For smooth proper categories every second Hochschild cohomology class is therefore represented by a deformation of a generator algebra over the dual numbers. The odd-degree step uses a filtration of length $p$.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+\section{Statement}
+
+Let $k$ be a field of characteristic $p>0$ and $\C$ an idempotent-complete $k$-linear stable $\infty$-category. Write
+\[
+      \HHabs^d(\C)=\pi_0\Map_{\Fun(\C,\C)}(\id,\id[d])
+\]
+for the group of absolute transformations. The functors in this expression are exact. Coherent $k$-linear transformations may be used by forgetting linearity. A generator means a generator under finite stable operations and retracts.
+
+\begin{mainthm}\label{kg:kill}
+Suppose $g\in\C$ satisfies $\Ext^i(g,g)=0$ for $i\gg0$. For every $a\in\HHabs^d(\C)$ with $d\ge2$ there is an object $h$ such that
+\[
+                     \thick(h)=\thick(g),\qquad a_h=0 .
+\]
+\end{mainthm}
+
+Here $a_h=0$ means that the map $h\to h[d]$ is nullhomotopic. The generator is allowed to depend on the transformation. No vanishing of absolute Hochschild cohomology in large degrees is required.
+
+\begin{mainthm}\label{kg:def}
+Let $\C$ be smooth and proper over $k$. Every $\theta\in\HH^d(\C/k)$, $d\ge2$, is represented, for some generator $h$, by a square-zero deformation of $A=\End(h)$ over $k\oplus k[d-2]$. The deformed algebra is perfect over the base and smooth. In degree two the base is $k[\epsilon]/\epsilon^2$.
+\end{mainthm}
+
+The class of an algebra deformation in this statement is taken by the associative cotangent triangle, as detailed in \S\ref{kg:inf}. Compare the characteristic morphism of Lowen \cite{Lo}. For formal deformations and the problem of lifting a generator see Lowen--Van den Bergh \cite{LV} and Blanc--Katzarkov--Pandit \cite{BKP}. In the infinitesimal case a cone on $a_g$ can carry a further obstruction. We use that obstruction recursively. In odd degree a cone is replaced by $p$ successive terms. Each step raises the degree of the remaining obstruction, and only the last one has to vanish on $g$.
+\section{A free algebra in small weights}\label{kg:free}
+
+Write $t=d-1$ and
+\[
+     l=\begin{cases}2&d\text{ even},\\p&d\text{ odd}.\end{cases}
+\]
+Use integer weights, with convolution tensor product and the ordinary symmetry on weights, so signs come from suspensions alone. Let $F$ be the free unital $E_2$-algebra in graded $p$-local spectra on a class $z$ of weight one and cohomological degree $d$. Thus $z$ is a map $\Sp_{(p)}[-d]\to F_1$. We have $F_0=\Sp_{(p)}$, $F_1=\Sp_{(p)}[-d]$, and $F_j=0$ for $j<0$.
+
+\begin{lemma}\label{kg:weights}
+For $2\le j<l$ one has $F_j=0$.
+\end{lemma}
+\begin{proof}
+The only case to consider is $d$ odd and $p$ odd. The weight $j$ term is
+\[
+       \big(\Sigma^\infty_+ E_2(j)\otimes
+                        (\Sp_{(p)}[-d])^{\otimes j}\big)_{h\Sigma_j}.
+\]
+Since $j!$ is invertible, its $\ZZ_{(p)}$-homology is given by ordinary coinvariants on homology. Recall that the homology of the little two-disks operad is generated by the two binary classes, product and bracket \cite[Theorem 6.3]{Si}. For the spanning assertion with local integer coefficients one can also forget the last point of an ordered configuration. The fiber is a punctured plane. Its first homology has a constant basis of small circles around the marked points. The zero row of the homology spectral sequence lifts by placing the last point apart, and the first row lifts by replacing a marked point by a rotating pair in a small disk. This proves generation by induction.
+
+In a binary tree with at least two leaves there is a pair of sibling leaves. Transposing these fixes the product and the circle class, since the antipodal map of the circle has degree one. It negates the label on the two inputs since $d$ is odd. Hence all coinvariants vanish. The spectra are bounded below, so the assertion follows by the lowest-degree Hurewicz isomorphism.
+\end{proof}
+
+We use right $F$-modules. The monoidal structure on them gives a natural map of cohomological degree $d$ and weight one on every module $M$, denoted $z_M$, by tensoring the map of units $z$ on the right with $M$. In other words the map is $z\otimes\id_M$. The weight records the increase of the output relative to the input. We will first calculate this map after the change of scalars $F\to F_k=k\otimes_{\Sp}F$. The tensor product on graded modules and the map $z_M$ commute with this change, by the relative tensor product construction of the monoidal structure.
+\section{A filtered module}\label{kg:tower}
+
+For $0\le i<l$ let $Q_i$ be $F[it]$ with free generator of weight $-i$. A map of weight $w$ and degree $n$ from $Q_i$ to $Q_j$ has class in
+\begin{equation}\label{kg:entries}
+                       \pi_{-n-(j-i)t} F_{w+j-i}.
+\end{equation}
+Choose a decreasing filtration $M=M^0\supset M^1\supset\cdots\supset M^l=0$ with successive cofibers $Q_i$ and adjacent connecting maps
+\[
+                   Q_i\longrightarrow Q_{i+1}[1]
+\]
+given by $z$, using the shifts of one fixed map. This is possible since all weight-zero mapping spectra from $Q_i$ to $Q_j$ with $j\ge i+2$ vanish by Lemma~\ref{kg:weights}. Indeed one builds $M^i$ from $M^{i+1}$ by lifting the adjacent connecting map to $M^{i+1}[1]$, with contractible choice of lift. The same description gives the filtration on any interval of indices.
+
+\begin{lemma}\label{kg:residual}
+Over $F_k$, the class of $z_M$ is represented by a composite
+\[
+     M_k\longrightarrow Q_{0,k}
+             \xrightarrow{\ b\ }Q_{l-1,k}[d]\longrightarrow M_k[d],
+\]
+where $b$ is given, after forgetting weights and undoing shifts, by an element of cohomological degree $lt+1$ in $F_k$.
+\end{lemma}
+\begin{proof}
+Filter maps between the underlying objects by the increase in filtration index. Concretely, step $r$ is the spectrum of maps of filtrations from $M_k^\bullet$ to $M_k^{\bullet+r}$, extending by the full object on the left and zero on the right. Its successive quotient is the sum of the mapping spectra from $Q_{i,k}$ to $Q_{i+r,k}$. Indeed take the pointwise cofiber in the target filtration. The new diagram has zero transition maps, so maps to it are maps from the successive cofibers in the source. This description uses a string of arrows, freely generated by the consecutive arrows. Step $1-l$ is the full spectrum of maps, and step $l$ is zero.
+
+Work in weight one. By \eqref{kg:entries} and Lemma~\ref{kg:weights} the only possibly nonzero steps on the associated graded are
+\[
+ \begin{array}{c|c}
+  r&\text{coefficients}\\ \hline
+  -1& (F_k)_0=k\\
+   0& (F_k)_1=k[-d]\\
+   l-1& (F_k)_l .
+ \end{array}
+\]
+The map $z_M$ is filtered and on each diagonal entry it gives $z$, with the shift sign $(-1)^{dit}=1$. We claim this diagonal is a first boundary.
+
+The first differential on entries is composition with the adjacent connecting maps on the two sides, with the sign of the graded commutator. This follows by taking two successive pieces on each side. The obstruction to a map on the two pieces is the difference of the two composites with their connecting maps, with the sign $(-1)^n$ for a degree $n$ map upon interchanging its suspension with $[1]$. For $r=-1$, take degree $t$ entries $c_i$ times the identity from cell $i$ to cell $i-1$, $1\le i<l$, and put $c_0=c_l=0$. If $t$ is even the resulting diagonal has coefficients
+\[
+                             c_i-c_{i+1},\qquad 0\le i<l .
+\]
+Take $c_i=-i$, using $l=p=0$ in $k$. If $t$ is odd then $l=2$, and the two entries are both $c_1$ since the commutator is a sum. Take $c_1=1$. Equivalently in this case the degree $t$ identity between the two adjacent shifts composes with the single connecting map on either side to give the same $z$.
+
+Subtracting this boundary leaves a class in step one. More explicitly the boundary from the quotient at $-1$ to step zero maps to zero in the unfiltered group. Its image in the quotient at zero is the diagonal just computed. All steps strictly between zero and $l-1$ have zero quotient. Step $l-1$ consists precisely of maps from the bottom quotient to the top subobject. Formula \eqref{kg:entries} gives $d+(l-1)t=lt+1$.
+\end{proof}
+
+\begin{lemma}\label{kg:gen}
+After forgetting weights, the stable subcategory generated by $M$ contains the fiber of a map
+\[
+                            F\longrightarrow F[lt+2].
+\]
+\end{lemma}
+\begin{proof}
+By the interval description one has $(M/M^{l-1})[t]\simeq M^1$, after forgetting weights. The adjacent maps match after shifting, allowing a sign change on alternate cells if needed. Take the composite
+\[
+                  M[t]\longrightarrow (M/M^{l-1})[t]
+                           \simeq M^1\longrightarrow M .
+\]
+The cofiber sequence for a composite identifies its cofiber with an extension of $Q_0$ by $Q_{l-1}[t+1]$. The connecting map has degree $lt+2$ as asserted.
+\end{proof}
+\section{Evaluation on a generator}\label{kg:evaluate}
+
+Let $\E$ be the thick subcategory generated by the identity in the category of exact endofunctors of $\C$, using absolute transformations. Composition is exact in both variables and preserves $\E$. This gives $\E$ a monoidal structure. Separately, $\E$ is a $k$-linear stable category by tensoring values with perfect complexes. We only use the latter structure on the underlying category.
+
+\begin{proof}[Proof of Theorem~\ref{kg:kill}]
+Restrict to $\thick(g)$, which is essentially small. Write $H=\End_{\E}(\id)$. The monoidal category $\E$ identifies with the perfect right modules of the $E_2$-ring $H$. Indeed apply \cite[Proposition 7.1.2.6]{HA} to its Ind-completion, whose unit is a compact generator. Since $H$ is $p$-local, $a$ induces an $E_2$-map $F\to H$ after forgetting weights. Let
+\[
+                        J\colon\Perf(F)\longrightarrow\E
+\]
+be the monoidal extension of scalars and put $P=J(M)$. In particular
+\[
+                              J(z_M)=a_P ,
+\]
+where $a_P$ is $a$ postcomposed on the output of $P$, with component $a_{P(x)}$ at $x$.
+
+As an exact functor, $J$ factors through $\Perf(F_k)$. Indeed the $E_1$-map $F\to\End_\E(\id)$ classifying $J$ extends to $F_k$ by the $k$-linearity of the underlying category, or equivalently by the universal property of tensoring a stable category with $\Perf(k)$. This factorization is used only to carry the equality of maps in Lemma~\ref{kg:residual} into $\E$. It gives a transformation $a'\in\HHabs^{lt+1}$ such that
+\[
+               a_{P(x)}\colon P(x)\longrightarrow x
+                        \xrightarrow{\,a'_x\,} x[lt+1]
+                        \longrightarrow P(x)[d] .
+\]
+In particular $a'_x=0$ implies $a_{P(x)}=0$.
+
+For each $x\in\thick(g)$ we have $\Ext^i(x,x)=0$ for $i\gg0$ by finite construction. Evaluating Lemma~\ref{kg:gen} at $x$ gives in $\thick(P(x))$ the fiber of a map $f\colon x\to x[lt+2]$. A high iterate of $f$ vanishes, and its fiber belongs to the thick subcategory generated by the fiber of $f$, by the cofiber sequences for composition. Thus $x\in\thick(P(x))$. The reverse inclusion follows from the filtration.
+
+Since $lt+1>d$, descending induction on $d$ proves the theorem. For large $d$ take $g$ itself. In the induction step first choose a generator $x$ of $\thick(g)$ killing $a'$ and then take $h=P(x)$.
+\end{proof}
+\section{Square-zero deformations}\label{kg:inf}
+
+Here is the patching observation we need. It will also apply when the two maps from the field differ. We identify discrete rings with their Eilenberg--Mac Lane spectra.
+
+\begin{lemma}\label{kg:patch}
+Let $D=k\oplus k[m]$, $m\ge1$, with square-zero multiplication on the second summand. Let $f_0,f_1\colon k\rightrightarrows D$ be maps of commutative ring spectra inducing the identity on $\pi_0$, and set $R=k\times_D k$ using these maps. The functor
+\[
+           \Perf(R)\longrightarrow
+              \Perf(k)\times_{\Perf(D)}\Perf(k)
+\]
+is a symmetric monoidal equivalence.
+\end{lemma}
+\begin{proof}
+The map of endomorphism spectra of the units is an equivalence by the pullback square. This gives full faithfulness by finite construction. In the target, an object is a pair of perfect complexes identified after extension to $D$. Write the complexes as finite sums of shifts of $k$. A matrix entry $D[i]\to D[j]$ can be nonzero only for $j=i$ or $j=i-m$. Hence one can choose a triangular representative for the gluing equivalence, filtering by increasing suspension. In detail, the blocks with target index greater than the source index are nullhomotopic, and choosing nullhomotopies replaces those entries by zero. The diagonal blocks are invertible over $k$ by reduction. The smallest index block therefore defines a subdiagram consisting of matching sums of shifts of the unit, with the cofiber obtained by deleting that block. Induction proves generation by the unit.
+\end{proof}
+
+If $B$ is an $E_1$-algebra over $R$ and a right module $N$ is perfect after extension to each of the two copies of $k$, then $N$ is perfect. Indeed mapping from $N$ into $Y$ is the pullback of the three corresponding mapping spectra after extension. This follows by tensoring the pullback square with $Y$ over $R$ and applying adjunction. The three functors preserve filtered colimits by hypothesis and base change to $D$. In particular smoothness of an algebra in the pullback follows from smoothness of its two reductions, by applying this observation to its diagonal.
+
+\begin{proof}[Proof of Theorem~\ref{kg:def}]
+Choose $h$ by Theorem~\ref{kg:kill} applied to the underlying absolute transformation of $\theta$ and an initial generator, which exists by smoothness and properness. Set $A=\End(h)$ and $V=A^\op\otimes_k A$. The associative cotangent triangle \cite[Theorem 7.3.5.1]{HA} is
+\[
+                \LL_{A/k}^{E_1}\longrightarrow A\otimes_k A
+                                     \longrightarrow A
+\]
+in bimodules. Mapping to $A[d-1]$ gives an exact sequence
+\[
+       \pi_0\Der_k(A,A[d-1])\longrightarrow
+               \HH^d(A/k)\longrightarrow\Ext^d(h,h).
+\]
+Here the second map is evaluation at $h$, since the middle term of the triangle is the free bimodule on one generator. Identify $\HH^d(A/k)$ with $\HH^d(\C/k)$ by $\C\simeq\Perf(A)$. Choose a derivation over $\theta$, represented by a section $s\colon A\to A\oplus A[d-1]$ of $E_1$-algebras.
+
+Use $D=k\oplus k[d-1]$ and both structure maps the canonical inclusion. Then $R=k\oplus k[d-2]$, since the trivial square-zero extension functor preserves limits of modules. The section extends to a $D$-linear algebra equivalence
+\[
+                    s_D\colon A\otimes_k D\longrightarrow A\otimes_k D .
+\]
+It reduces to the identity, which detects equivalences since $D$ is an extension of two shifts of $k$ as a module. Glue the two copies of $A$ by $s_D$ using Lemma~\ref{kg:patch} and its symmetric monoidal structure. The resulting algebra is the square-zero pullback of $s$ and the zero section. Its class, by definition the image of the derivation in the displayed exact sequence with this ordering of the sections, is $\theta$. It is perfect over $R$ by the lemma and smooth by the observation following it.
+\end{proof}
+\begin{thebibliography}{BKP}
+\bibitem[BKP]{BKP} A. Blanc, L. Katzarkov and P. Pandit, \bibpaper{1705.00655}{Generators in formal deformations of categories}
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher algebra}}, 2017.
+\bibitem[Lo]{Lo} W. Lowen, \bibpaper{0707.2602}{Hochschild cohomology, the characteristic morphism and derived deformations}
+\bibitem[LV]{LV} W. Lowen and M. Van den Bergh, \bibpaper{1505.03698}{The curvature problem for formal and infinitesimal deformations}
+\bibitem[Si]{Si} D. Sinha, \bibpaper{math/0610236}{The homology of the little disks operad}
+\end{thebibliography}
+\end{document}

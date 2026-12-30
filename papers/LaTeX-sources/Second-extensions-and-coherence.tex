@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Second extensions and coherence}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\ps}{\operatorname{PsPerf}}
+\newcommand{\HHom}{\operatorname{RHom}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\gr}{\operatorname{gr}}
+\title{Second extensions and coherence}
+\hypersetup{pdftitle={Second extensions and coherence}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Suppose the self-extensions of a generator vanish above degree two. A sequence of first extensions with zero consecutive products and surjective left multiplications onto second extensions gives a bounded $t$-structure and universal vanishing of negative $K$-groups in the smooth proper case. If the second extension space is a line, it suffices that the product be nonzero and not proportional to a tensor square. The proof gives a coherence criterion for complete associative algebras with several power series relations. Only their quadratic parts enter the criterion.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The product test}
+
+Let $\C$ be a smooth proper idempotent-complete $k$-linear stable $\infty$-category over a field and let $G\ne0$ be a generator. Assume
+\[
+          \Ext^{>2}(G,G)=0,\qquad
+          V=\Ext^1(G,G),\quad U=\Ext^2(G,G).
+\]
+Write products in $\End_\C(G)$ with the map applied first on the right. We allow arbitrary negative self-extensions.
+
+\begin{mainthm}\label{sc:main}
+Suppose there are $\alpha_1,\alpha_2,\ldots\in V$ satisfying
+\begin{equation}\label{sc:cond}
+             \alpha_i V=U,\qquad \alpha_i\alpha_{i+1}=0
+                                   \quad(i\ge1).
+\end{equation}
+Then $\Ext^{>0}(G,-)=0$ defines the aisle of a bounded $t$-structure on $\C$. Its formation commutes with arbitrary extension of the ground field. All negative $K$-groups of $\C$ and of its admissible subcategories vanish after every field extension.
+\end{mainthm}
+
+A constant sequence is allowed. In particular, a single class $\alpha$ with $\alpha^2=0$ and $\alpha V=U$ suffices. There is no condition on the higher products of $\alpha$. Reversing the order of both products in \eqref{sc:cond} gives the corresponding result with the $t$-structure on $\C^\op$. This also gives a bounded $t$-structure on $\C$ by duality.
+
+\begin{mainthm}\label{sc:line}
+If $\dim U=1$, the conclusion of Theorem~\ref{sc:main} holds whenever the product $V\otimes V\to U$ cannot be written
+\[
+                         (a,b)\longmapsto \ell(a)\ell(b)u
+                \qquad(\ell\in V^\vee,\ u\in U).
+\]
+\end{mainthm}
+
+\begin{proof}[Proof of Theorem~\ref{sc:line} from Theorem~\ref{sc:main}]
+Let $L$ be the left radical of the form. In rank at least two, pick $\alpha_1\notin L$. For each $\alpha_i$ the hyperplane $\ker(\alpha_i\cdot -)$ cannot lie in $L$, so one can choose $\alpha_{i+1}$ there outside $L$. In rank one the form is $\ell\otimes r$ times a basis vector with $\ell,r$ independent. Take a constant sequence in $\ker r$ outside $\ker\ell$.
+\end{proof}
+
+The method is to apply the truncation criterion of \cite{PT} to the positive self-extensions. Its two hypotheses are discreteness and coherence of the Koszul dual. For the second we prove a bound on second syzygies by repeating the same comparison at every step of \eqref{sc:cond}. The bound survives arbitrary terms of higher order in the relations. For the graded coherence of an algebra with one homogeneous quadratic relation see Piontkovski \cite[Theorem 1.2]{Pi}.
+\section{Quadratic relations}
+
+Let $W,R$ be finite dimensional and let $r\colon R\to W\otimes W$ be linear. We use the following more general form of the product test. Take nonzero finite dimensional spaces $L_i$, $i\ge0$, and maps
+\[
+      q_i\colon W\otimes L_{i-1}\longrightarrow L_i,\qquad
+      p_i=(1\otimes q_i)(r\otimes1)\colon R\otimes L_{i-1}
+                                                \longrightarrow W\otimes L_i
+                  \quad (i\ge1).
+\]
+Our assumptions are
+\begin{equation}\label{sc:matrix}
+        p_i\text{ injective},\qquad q_{i+1}p_i=0,\qquad
+        \liminf_{s\to\infty}
+             \frac{\dim L_s}{\sum_{i=1}^s\dim L_i}=0 .
+\end{equation}
+For instance all $L_i$ may be $k$. The last condition is only used for coherence.
+
+Put $\Gamma=T(W)/(r(R))$. For any right $\Gamma$-module $M$ use the complex
+\begin{equation}\label{sc:sequence}
+          M\otimes R\xrightarrow{D}M\otimes W
+            \xrightarrow{d}M,\qquad
+          D=(d\otimes1)(1\otimes r),
+\end{equation}
+where $d$ multiplies on the right. We use subscripts $D_i,d_i$ after tensoring by $L_i$, and use $P_i,Q_i$ for $1_M\otimes p_i,1_M\otimes q_i$. The identities are
+\begin{equation}\label{sc:id}
+                   d_i P_i=Q_i D_{i-1},\qquad Q_{i+1}P_i=0 .
+\end{equation}
+
+\begin{lemma}\label{sc:quadratic}
+For $M=\Gamma$ the complex \eqref{sc:sequence} resolves the left residue module.
+\end{lemma}
+\begin{proof}
+Exactness in the middle follows by splitting words at their last letter. In a sum of multiples of relations, a term with a nonempty right factor is zero after this splitting and reduction of the prefix modulo relations. The remaining terms give precisely the image of $D$. The cokernel assertion is immediate.
+
+We show that $d_iP_i$ is injective for all $i\ge1$ by induction on the degree of the coefficient in $\Gamma$. If $d_iP_i v=0$, write $P_i v=D_i u$. In degree zero this forces $P_i v=0$. In positive degree $u$ has coefficients of degree one less and
+\[
+                d_{i+1}P_{i+1}u=Q_{i+1}D_i u=Q_{i+1}P_i v=0.
+\]
+By induction $u=0$ and hence $v=0$, since $P_i$ is injective. By the first identity in \eqref{sc:id}, $D_0$ is injective. As $L_0\ne0$, this proves the assertion.
+\end{proof}
+
+Give $W$ weight one and cohomological degree zero. Give a copy of $R$ weight two and degree $-1$. Let $B_{\rm quad}$ be the tensor algebra on these two spaces with differential zero on $W$ and $r$ on $R$.
+\begin{lemma}\label{sc:weight}
+$H^*B_{\rm quad}=\Gamma$ in degree zero.
+\end{lemma}
+\begin{proof}
+Induct on weight $j$. In weight $j>0$, the words ending in $W$ form a subcomplex. The quotient consists of words ending in $R$. Writing $B_j$ for the weight $j$ part, one obtains
+\[
+                    B_{j-1}\otimes W\longrightarrow B_j
+                       \longrightarrow (B_{j-2}\otimes R)[1],
+\]
+with negative weights taken as zero. By induction the only possible negative cohomology is the kernel of the connecting homomorphism
+\[
+                 \Gamma_{j-2}\otimes R\longrightarrow\Gamma_{j-1}\otimes W.
+\]
+It is $D$ of Lemma~\ref{sc:quadratic}, hence injective. Degree-zero cohomology is the quotient by the relations.
+\end{proof}
+\section{Arbitrary terms of higher order}
+
+Let $f\colon R\to\prod_{a\ge2}W^{\otimes a}$ have quadratic part $r$. Write $B_f$ for the completed tensor algebra with the preceding weights and degrees, now with differential $f$ on $R$. Let
+\[
+              \Lambda=\widehat T(W)/\overline{(f(R))},
+              \qquad \fm=\ker(\Lambda\to k).
+\]
+All algebraic assertions on modules over $\Lambda$ refer to ordinary modules.
+
+\begin{lemma}\label{sc:complete}
+The algebra $B_f$ is discrete with $H^0 B_f=\Lambda$ and $\gr_{\fm}\Lambda=\Gamma$. There is a finite free resolution of the left residue module
+\begin{equation}\label{sc:res}
+      0\longrightarrow\Lambda\otimes R\xrightarrow{D}\Lambda\otimes W
+      \xrightarrow{d}\Lambda\to k\to0,
+\end{equation}
+where $D$ is obtained by removing the last letter of each word of $f$, using the prefix as coefficient and that letter as basis vector.
+\end{lemma}
+\begin{proof}
+Use the complete decreasing filtration by weight. Its associated graded is $B_{\rm quad}$. By Lemma~\ref{sc:weight} a negative cocycle can be killed in its first weight by subtracting a boundary. Iterating gives a convergent primitive. Also the image of a degree $-1$ element whose differential starts in weight $j$ is the image of one of weight at least $j$. Indeed each lower leading term is a cycle for the graded differential, hence a boundary and removable without changing the image. Thus degree-zero cohomology has associated graded $\Gamma$.
+
+For clarity, the image in degree zero is closed. The terms are products of finite dimensional spaces with the inverse limit topology, and continuous linear images between such spaces are closed. This last fact follows by dualizing the map on the direct sums of the finite dimensional duals. The image contains the algebraic ideal and is contained in its closure by continuity. The weight filtration on the quotient is $\fm$-adic since series of length at least $a$ split into finitely many parts by the last $a$ letters. This proves the first assertions.
+
+Give the three free terms of \eqref{sc:res} generator weights $2,1,0$ respectively. The associated graded sequence is exact by Lemma~\ref{sc:quadratic}. Successive lifting of a preimage in the first remaining weight gives exactness by completeness, and separatedness gives injectivity on the left.
+\end{proof}
+
+We shall need lifts of both identities \eqref{sc:id}. Use the notation there with \eqref{sc:res} in place of \eqref{sc:sequence}, first on the free left modules. All the maps below are left linear.
+\begin{lemma}\label{sc:lifts}
+There exist $P_i,Q_i$ satisfying \eqref{sc:id} whose reductions modulo $\fm$ are $p_i,q_i$. Each $P_i$ is split injective.
+\end{lemma}
+\begin{proof}
+Start with a constant lift $Q_1$. Given $Q_i$, the image of $Q_iD_{i-1}$ is in $\fm\otimes L_i$, so it lifts to $P_i$ along $d_i$. Its reduction is forced to be $p_i$ by the linear terms of $D$ and the identification $W=\fm/\fm^2$. A lift of a retraction of $p_i$ composed with $P_i$ is invertible by completeness. Thus $P_i$ has a retraction $S_i$. For the next step take
+\[
+                   Q_{i+1}=(1\otimes q_{i+1})(1-P_i S_i).
+\]
+Its reduction is still $q_{i+1}$ since $q_{i+1}p_i=0$, and $Q_{i+1}P_i=0$ exactly.
+\end{proof}
+
+The lifts can vary even if all the initial $q_i$ are the same. In particular nothing requires a single choice of coordinates making a fixed letter annihilate all the lifted columns.
+\section{A bound on second syzygies}
+
+\begin{theorem}\label{sc:coherence}
+Under \eqref{sc:matrix} the algebra $\Lambda$ is right coherent. Every finitely presented right module $M$ has a finite free resolution of length at most two and
+\begin{equation}\label{sc:bound}
+                    \dim_k\Tor_2^\Lambda(M,k)
+                      \le \dim_k\Tor_1^\Lambda(M,k).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $b=\dim_k\Tor_1^\Lambda(M,k)<\infty$. The module $M$ is separated for the $\fm$-adic filtration. In a finite presentation the image in a finite free module is closed by the linear duality argument in Lemma~\ref{sc:complete}. The quotient filtration is precisely $M\fm^a$ and each quotient is finite dimensional.
+
+Tensor \eqref{sc:res} and the lifts of Lemma~\ref{sc:lifts} over $\Lambda$ with $M$. Use the same letters for the resulting maps. Put
+\[
+       K_i=\ker(d_iP_i)\subset M\otimes R\otimes L_{i-1},
+       \qquad
+       J_i=D_i^{-1}(\im P_i)\subset M\otimes R\otimes L_i .
+\]
+Then $J_i\subset K_{i+1}$ by \eqref{sc:id}. For $v\in J_i$ write $D_iv=P_i T_i v$. Since $P_i$ is split injective and $d_iD_i=0$, this defines a map $T_i\colon J_i\to K_i$. It has
+\begin{align*}
+           \ker T_i&=\Tor_2^\Lambda(M,k)\otimes L_i,\\
+           \coker T_i&\lhook\joinrel\longrightarrow
+                                      \Tor_1^\Lambda(M,k)\otimes L_i .
+\end{align*}
+Indeed the second arrow takes $w$ to the class of $P_iw$. If this is a boundary the very definition of $J_i$ gives a preimage.
+
+For a subspace of a finite sum of copies of $M$ write a superscript $(a)$ for its image modulo $M\fm^a$. Let $c_a$ be the dimension of the image of $\ker D=\Tor_2^\Lambda(M,k)$ in $(M/M\fm^a)\otimes R$. The map $T_i$ is the restriction of $S_iD_i$, so it passes to these images. Its cokernel there has dimension at most $b\dim L_i$ and its kernel contains the image of its original kernel. Thus
+\[
+      \dim K_{i+1}^{(a)}\ge\dim J_i^{(a)}
+              \ge\dim K_i^{(a)}+(c_a-b)\dim L_i .
+\]
+Summing for $1\le i\le s$ yields
+\[
+          (c_a-b)\sum_{i=1}^s\dim L_i
+                   \le\dim(M/M\fm^a)\,\dim R\,\dim L_s .
+\]
+For fixed $a$, condition \eqref{sc:matrix} forces $c_a\le b$. By separatedness any finite independent set in $\ker D$ stays independent in a sufficiently large quotient. This proves \eqref{sc:bound}.
+
+We give the generation argument to avoid a finiteness assumption on syzygies. A submodule $N$ of a finite free right module with $N/N\fm$ finite dimensional is finitely generated. Lift a basis and let $N'$ be its span over $\Lambda$. Then $N=N'+N\fm^a$ for every $a$, and $N'$ is closed as the image of a finite free module. Hence $N=N'$. Take a minimal surjection from a finite free module onto $M$, then one onto its kernel. The successive kernels modulo $\fm$ identify with $\Tor_1$ and $\Tor_2$ by minimality. The bound just proved therefore supplies a third finite free term. Its kernel modulo $\fm$ vanishes by \eqref{sc:res}, and hence it vanishes by the same argument.
+
+In particular a cokernel of any finite matrix has a resolution of length at most two by finite free modules. Comparing its two presentations by the pullback proof of Schanuel's lemma gives finite generation of the kernel of the original matrix. This is right coherence.
+\end{proof}
+\section{Application to truncation}
+
+\begin{proof}[Proof of Theorem~\ref{sc:main}]
+Put $A=\End_\C(G)$. By \cite[Proposition 2.1]{PT} choose an augmented $E_1$-algebra $E$ with $H^{<0}E=0$, $H^0E=k$ and a unital map $E\to A$ inducing isomorphisms on positive cohomology. Put
+\[
+                   B=\End_E(k),\qquad W=V^\vee,\qquad R=U^\vee
+\]
+using right modules. Filter $E$ increasingly by $\tau^{\le j}E$. This is multiplicative since tensor products add upper bounds. Its associated graded is the ordinary graded algebra $H^*E$ with $H^jE$ in weight $j$. Indeed at fixed total weight the spaces of coherent structure maps between the pure pieces are discrete.
+
+Give the two-sided bar construction $k\otimes_E k$ the induced weight filtration. It is exhaustive, with finite dimensional graded pieces, since a reduced bar of weight $j$ has at most $j$ letters. Associated graded commutes with tensor products and realization and gives the bar construction for $H^*E$. Dualizing gives a complete decreasing filtration on $B$. The associated graded is $B_{\rm quad}$ of Lemma~\ref{sc:weight} for
+\[
+                          r(\lambda)(a,b)=\lambda(ba).
+\]
+Here the order comes from using right modules. In composition the inner map uses the initial segment of a bar and the outer map uses the remaining segment. Multiplication in the endomorphism algebra thus uses reversed input order. The common sign on the differential is absorbed in the identification of $R$.
+
+Take $L_i=k$ and $q_i(w)=w(\alpha_i)$. Then $p_i$ is dual to left multiplication by $\alpha_i$, and $q_{i+1}p_i$ is evaluation on $\alpha_i\alpha_{i+1}$. Thus \eqref{sc:matrix} holds. The associated graded of $B$ is discrete by Lemma~\ref{sc:weight}. The finite weight quotients are therefore discrete with surjective transitions. Passing to their limit gives a discrete algebra with associated graded $\Gamma$.
+
+Choose lifts of $W$ to filtration one. They give a map $\widehat T(W)\to H^0B$ surjective in every filtration by successive approximation. Each $r(\lambda)$ maps to filtration at least three and can therefore be corrected by terms of weight at least three to lift to a relation $f(\lambda)$. Make the choice linearly in $\lambda$. The resulting map $\Lambda\to H^0B$ from Lemma~\ref{sc:complete} is an isomorphism on associated graded and hence an isomorphism by completeness and separatedness.
+
+Theorem~\ref{sc:coherence} now gives the remaining hypothesis of \cite[Theorem A]{PT}. The sequence \eqref{sc:cond} still works after every field extension, so \cite[Theorem B and \S6]{PT} give the assertions on negative groups and change of fields.
+\end{proof}
+
+The proof shows more generally that \eqref{sc:matrix} for the indicated $r$ suffices for all the conclusions of Theorem~\ref{sc:main}. It also gives the corresponding $t$-structure on $\ps(A)$ for a proper $E_1$-algebra with the same product test.
+
+\begin{example}
+Take two generators $x,y$ and the relation $yx-xy-x^3$ in the completed algebra. The test uses the constant functional taking $x$ to one and $y$ to zero. There is no map to $k[[t]]$ taking $x$ to $t$ modulo $t^2$, since the relation forces the cube of its image to vanish. This illustrates why no formal deformation in the chosen direction is required.
+\end{example}
+
+\begin{example}
+For the completed algebra with relations $yz-zy,zx$ the test applies to the opposite algebra, using the functional dual to $z$. The given algebra is right incoherent. The right annihilator of $z$ contains all $y^i x$, $i\ge0$. Its image under $z\mapsto0$ in the free series algebra on $x,y$ consists exactly of the series supported on words containing $x$. Indeed all such words are killed on the left by $z$ in the given algebra, and setting $x=0$ gives the domain $k[[y,z]]$. The images of $y^i x$ are independent modulo right multiplication of this ideal by the augmentation ideal. Thus the annihilator cannot be finitely generated. The corresponding graded example occurs in \cite[p.~1]{Pi}.
+\end{example}
+\section{Uniform estimates}
+
+Set $d_G(X)=\sum_i\dim_k\Ext^i(G,X)$ and denote the cohomology objects for Theorem~\ref{sc:main} by $H^j_t X$.
+
+\begin{proposition}\label{sc:norm}
+Under the hypotheses of Theorem~\ref{sc:main} or its matrix version, one has
+\[
+ \begin{split}
+        d_G(\tau^{\le s} X)&\le 2d_G(X),\qquad
+        d_G(\tau^{>s}X)\le 2d_G(X),\\
+        \sum_j d_G(H^j_t X)&\le 3d_G(X).
+ \end{split}
+\]
+The same estimates hold over every field extension.
+\end{proposition}
+\begin{proof}
+Take the $t$-exact functor of \cite[Theorem A]{PT} to $\Perf(\Lambda)$ and let $M_j$ be the ordinary cohomology modules of the image of $X$. Reduction to the residue field recovers $\Map(G,X)$. The spectral sequence of the cohomology filtration is
+\[
+            E_2^{-i,j}=\Tor^\Lambda_i(M_j,k)\ \Longrightarrow\
+                                          \Ext^{j-i}(G,X).
+\]
+There are only three columns. The only possible differentials run from $(-2,j)$ to $(0,j-1)$. Let $\rho_j$ be their ranks. By Theorem~\ref{sc:coherence}
+\[
+            \rho_j\le\dim\Tor_2^\Lambda(M_j,k)
+                     \le\dim\Tor_1^\Lambda(M_j,k).
+\]
+The middle column survives, hence $\sum_j\rho_j\le d_G(X)$. Taking dimensions gives $\sum_j d_G(H^j_t X)=d_G(X)+2\sum_j\rho_j$.
+
+For a single cut only the differential of rank $\rho_{s+1}$ crosses the cut. Indeed naturality for inclusion of the lower truncation and projection to the upper one identifies every internal differential with the original one. Each side therefore has dimension at most $d_G(X)+\rho_{s+1}$. The proof works unchanged over extensions.
+\end{proof}
+
+\begin{corollary}
+If $X$ is a finite dimensional noetherian regular separated $k$-scheme then $K(\C_X)$ with arbitrary closed support is connective. Every object over an open of $X$ extends to an object over $X$.
+\end{corollary}
+\begin{proof}
+The estimates give the hypothesis of \cite[Theorem B]{Tr}, which uses integral polynomial invariance for smooth proper coefficients.
+\end{proof}
+\begin{thebibliography}{PT}
+\bibitem[Pi]{Pi} D. Piontkovski, \bibpaper{math/0606279}{Coherent algebras and noncommutative projective lines}
+\bibitem[PT]{PT} \emph{Truncations from the positive part}, preliminary manuscript 127.
+\bibitem[Tr]{Tr} \emph{Truncations over function fields, negative $K$-theory and mass}, preliminary manuscript 30.
+\end{thebibliography}
+\end{document}

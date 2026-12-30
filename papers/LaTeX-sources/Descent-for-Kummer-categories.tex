@@ -1,0 +1,567 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Descent for noncommutative abelian surfaces}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\fM}{\mathfrak M}
+\newcommand{\fZ}{\mathfrak Z}
+\newcommand{\fX}{\mathfrak X}
+\newcommand{\fB}{\mathfrak B}
+\newcommand{\fY}{\mathfrak Y}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\idc}{\operatorname{id}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\HHov}{\widehat H}
+\newcommand{\HHoo}{\widetilde H}
+\newcommand{\In}{\operatorname{Ind}}
+\newcommand{\Co}{\operatorname{Coh}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\num}{\mathrm{num}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\Ob}{\operatorname{Ob}}
+\title[Descent for noncommutative abelian surfaces]{Descent and finite group actions\\ on noncommutative abelian surfaces}
+\hypersetup{pdftitle={Descent and finite group actions on noncommutative abelian surfaces}}
+\date{}
+\thanks{Preliminary manuscript. The argument uses the results on Kummer categories in \cite{KG} and on the universal functor in \cite{UF}.}
+\begin{document}
+\begin{abstract}
+Let $k$ be a subfield of $\CC$. We propose a proof that every $k$-form of a complex noncommutative abelian surface obtained from a Kummer pair is admissible in the category of perfect complexes on a smooth projective $k$-scheme. The same holds after taking invariants for any finite group of $k$-linear autoequivalences. No K3 presentation or inversion is required over $k$. We use the universal cover of the domain of invariant charges to produce a common fixed stability condition. The group of lifts commuting with a chosen inversion is an extension by the two-torsion of an abelian fourfold. The corresponding action on the fiber at the origin of a twisted vector bundle contains the trivial character exactly once. Taking invariants removes an auxiliary factor integrally. We also prove a descent criterion for forms of K3 categories.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Throughout, categories are small idempotent-complete linear stable $\infty$-categories, functors are exact, and group actions include their coherences. For a field $k$, geometricity means occurrence as a semiorthogonal component of $\Perf(X)$ for a smooth projective $k$-scheme $X$. We use the integral criterion of \cite[Theorem 2.1]{Int}. For smooth proper $\C$ put
+\[
+ Q_\C=K_0(\Fun_k(\C,\C))/I_\C,\qquad
+                \OOo_\C=[\id_\C]\bmod I_\C,
+\]
+where $I_\C$ is generated by composites through categories $\Perf(X)$ as above. By that criterion geometricity is equivalent to $\OOo_\C=0$.
+
+Let $T$ be a complex projective K3 surface. A \emph{Kummer pair} $(T,j)$ consists of such a surface and a coherent symplectic involution of $\Perf(T)$ fixing a distinguished stability condition, with the following integral action. There is an orientation-preserving isometry of Mukai lattices intertwining the action with the character involution in the McKay presentation
+\[
+       \Perf(\Km(A))\simeq \Perf(A)^{h\la[-1]_A^*\ra}
+\]
+for some abelian surface $A$. The isometry need not respect Hodge structures. Write
+\[
+                  \A(T,j)=\Perf(T)^{h\la j\ra}.
+\]
+
+\begin{mainthm}\label{a:main}
+Let $k\subset\CC$, and let $\A$ be a smooth proper $k$-linear category with $\A_\CC\simeq\A(T,j)$ for a Kummer pair. For any action of a finite group $G$ on $\A$ over $k$, the category $\A^{hG}$ is geometric over $k$. In particular $\A$ is geometric over $k$.
+\end{mainthm}
+
+This includes forms of categories of abelian surfaces. Neither invariance of a stability condition nor a restriction on the action on the two-form is assumed.
+
+Taking the trivial group, the point is descent to $k$. If $L/k$ is finite separable and $\C_L$ is geometric, extension and restriction of scalars only give
+\[
+                             [L:k]\,\OOo_\C=0.
+\]
+Indeed the intermediate varieties over $L$ are smooth projective over $k$, and their composite on $\C$ is tensoring with $L$ as a $k$-space. In Theorem~\ref{a:main} we obtain an integral factorization over $k$ without dividing by any extension degree.
+
+\begin{corollary}\label{a:fib}
+Let $\A$ be a smooth proper family of $2$-Calabi--Yau categories over a connected complex scheme $S$ of finite type. Suppose one complex fiber is the category of an abelian surface. For every $s\in S$ the category $\A_s$ is geometric over $\kappa(s)$, also after taking invariants for any finite group acting on that fiber.
+\end{corollary}
+
+In particular this concerns the family announced by Bayer, Perry, Pertusi and Zhao in \cite[Theorem 5.23(1)]{Pt}, on the component through the abelian surface. It includes the function field of each irreducible subvariety. The only input about that construction is the asserted existence of the family. The conclusion that the complex fibers admit Kummer presentations is from \cite[Theorem D]{KG}.
+
+\subsection{The two ingredients}
+Write $i$ for the character involution of $\A(T,j)$ and
+\[
+                         B=\Aut^0(\A(T,j)).
+\]
+We use that $B$ is an abelian fourfold with a perfect commutator pairing, that $i$ acts on it by inversion and that the gerbe of lifts on $B$ gives the endofunctor category. These are results of \cite{KG}. The involutions acting by inversion form a torsor under $B$. To make a symmetry commute with $i$ one must therefore divide a point of $B$ by two. A compatible choice for a group of symmetries need not have been given. We use the group of \emph{all} such choices. Its kernel $B[2]$ acts on a fiber by the regular representation, by the perfect commutator. This multiplicity calculation will be used in \S\ref{a:remove}.
+
+The second ingredient is an equivariant calculation for K3 categories. We give the following special case without an auxiliary factor. Suppose $\D$ is smooth proper over $k\subset\CC$ with $\D_\CC$ the category of a twisted projective K3 surface, and $G$ acts on $\D$ over $k$. Scalar extension gives a semilinear action of $\Aut(\CC/k)$ on $\D_\CC$. In the action on stability conditions we transport the slicing and precompose the charge with the inverse numerical map. There is no action on the complex values of a charge.
+
+\begin{mainthm}\label{a:K3}
+Assume $G$ and $\Aut(\CC/k)$ fix a common distinguished stability condition on $\D_\CC$. Put
+\[
+                     L=K_\num(\D_\CC)^{G\times\Aut(\CC/k)}
+\]
+with pairing $-\chi$. Then $\D^{hG}$ is geometric over $k$ unless $L$ has rank two and determinant congruent to three modulo eight. In the latter case, in $Q_{\D^{hG}}$ one has $1+t=0$, where $t$ is tensor product by the character on the Serre trace line of $\D$.
+\end{mainthm}
+
+The lattice in the proof of Theorem~\ref{a:main} lies in $U(2)^{\oplus4}$, so the exception does not arise. The needed fixed stability condition will be obtained from the topology of the $j$-fixed locus in $\Stab^\dagger(T)$.
+
+\subsection{Dependencies}
+We use the projective space functor calculation of \cite[Theorem A]{UF}, including its extension to the stack on a wall in \cite[\S12]{UF}. In particular this approach to descent uses a stronger input on K3 moduli spaces than the argument for a complex Kummer pair in \cite{KG}. The latter argument is independent of this paper.
+
+\section{Fields and finite groups}\label{a:fields}
+
+Let $E/k$ be a finite Galois extension inside $\CC$. A group $H$ with a homomorphism $\epsilon\colon H\to\Gal(E/k)$ acts semilinearly on an $E$-linear category if $h$ acts by an $\epsilon(h)$-linear equivalence. We take invariants of the underlying $k$-linear category. On a tensor product over $E$ of two systems with the same $\epsilon$, the action is again semilinear. It applies $\epsilon(h)$ to a scalar only once.
+
+For a category $\D$ with this action we consider all the induced equivalences of $\D_\CC$ indexed by
+\begin{equation}\label{a:aut}
+       \{(h,\gamma)\in H\times\Aut(\CC/k):
+                              \gamma|_E=\epsilon(h)\}.
+\end{equation}
+For example when $H=G\times\Gal(E/k)$ acts on the extension of a $k$-linear category with $G$-action, \eqref{a:aut} gives exactly the action in Theorem~\ref{a:K3}.
+
+\subsection{Invariants and change of fields}
+
+For a finite group acting on a smooth proper category in characteristic zero its invariants are smooth proper \cite[Lemma 3.14 and Proposition 3.15]{BP}. The semilinear case follows by first regarding the $E$-linear category as $k$-linear, which preserves smoothness and properness by separability. For the first assertion one can use the diagonal idempotent of $E\otimes_k E$. More generally for finite separable $E/k$ the tensor product over $E$ is a summand of the tensor product over $k$ cut out by this idempotent.
+
+We use two standard equivalences. First, if $H_0\triangleleft H$, then
+\begin{equation}\label{a:iter}
+                  \D^{hH}\simeq(\D^{hH_0})^{h(H/H_0)}.
+\end{equation}
+This follows from computing the limit by right Kan extension along $BH\to B(H/H_0)$. Second, for a category $\C$ over $k$,
+\begin{equation}\label{a:gal}
+                     (\C_E)^{h\Gal(E/k)}\simeq\C .
+\end{equation}
+Indeed the comparison on maps between extended objects is ordinary Galois descent for complexes. Their lifts generate up to summands. To see this, any equivariant object is a retract of the induction of its underlying object, by averaging. The latter is generated by inductions of extended objects. The induction of an extended object descends, as follows either from vector space descent on the permutation factor or from the tensor square formula for $E/k$. The same argument gives descent along a further finite Galois extension $E'/k$ containing $E$. Inflate $H$ to
+\[
+                  H\times_{\Gal(E/k)}\Gal(E'/k)
+\]
+and let it act by extension of scalars. Taking invariants gives the original invariant category by \eqref{a:iter} and \eqref{a:gal}.
+
+\subsection{Scalar discrepancies}
+Suppose $\D$ has $\HH^{<0}=0$ and $\HH^0=E$, with Hochschild cohomology relative to $E$. Given a homomorphism into the isomorphism classes of its semilinear autoequivalences, choose representatives and multiplication isomorphisms. The two products on triples differ by scalars giving a cocycle
+\[
+                        c\in Z^3(H,E^\times)
+\]
+with the indicated semilinear action on $E^\times$. The cocycle identity is the comparison on four factors. Isomorphism spaces between equivalences are discrete by the negative vanishing, so making this discrepancy trivial gives a coherent action. On the opposite category use the inverses of the opposite comparisons, giving discrepancy $c^{-1}$. Conjugation on the endofunctor category is therefore coherent. Conjugation by isomorphic equivalences is canonically identified, independently of the scalar ambiguity in an isomorphism.
+
+\begin{lemma}\label{a:kill}
+Suppose two such systems on $\D$ and $\B$ have opposite discrepancies, so their product on $\D\otimes_E\B$ is coherent. To prove geometricity of its invariants one may pass to a larger finite Galois extension as above, pull back along a further surjection of finite groups, and make the two systems coherent by inverse changes of multiplication isomorphisms.
+\end{lemma}
+\begin{proof}
+Put $r=|H|$. By restriction and transfer $c^r$ is the coboundary of a two-cochain. After a finite Galois enlargement containing the $r$-th roots of its finitely many entries and $\mu_r$, adjust the inflated cocycle by the coboundary of these roots. It now takes values in $\mu_r$. For the resulting group $H_1$ embed this finite module in the finite coinduced module of functions on $H_1$ with values in its underlying abelian group. Denote the cokernel by $D$. The class is the boundary of an element of $H^2(H_1,D)$ since higher cohomology of a coinduced module vanishes.
+
+Pull back by the extension $H_2\to H_1$ represented by that element. Its class becomes zero because the pulled back extension has a diagonal section. Thus we can kill the two discrepancies by inverse changes of comparison maps. The product remains the pulled back action. The kernel of $H_2\to H_1$ acts trivially on that product. Its trivial representation gives a canonical summand of the kernel invariants, preserved by the residual group. Equivalently inflation of equivariant objects is fully faithful on maps by averaging, with adjoints given by kernel invariants. Thus the earlier invariant category is admissible in the new one, as required.
+\end{proof}
+
+\subsection{Opens of moduli of objects}
+We use the moduli stack of objects of a smooth proper category, restricted to the classical open of objects without negative self extensions. This is an Artin stack locally of finite presentation, by the moduli theorem in \cite[Theorem 7.4]{HP} and the truncation criterion there. Indeed the classical functor on this open is groupoid-valued by perfectness of the relative mapping complexes and the fiberwise vanishing. The mapping complex has no negative cohomology on geometric fibers when the two objects belong to a common phase. In this case one uses the affine space of maps with the equations for a two-sided inverse. In general the same description works on the open neighborhood of the isomorphism locus on which both cross complexes have no negative degrees. We will only require affineness of the diagonal on stacks of a common phase.
+
+\begin{lemma}\label{a:open}
+An open substack of the complexification of this stack invariant under all $\Aut(\CC/E)$ descends to an open over $E$. The same holds for a pair of nested opens.
+\end{lemma}
+\begin{proof}
+Take an affine smooth chart of finite type over $E$. The reduced ideal of the closed complement after extension to $\CC$ is invariant. Intersect with the scalar extensions of an increasing sequence of finite dimensional subspaces exhausting the coordinate ring. Each invariant subspace so obtained is defined over $E$, as its reduced row echelon matrix has entries fixed by $\Aut(\CC/E)$. The fixed field is $E$, by characteristic zero and extension of embeddings using a transcendence basis. The ideals therefore descend and the opens agree on overlaps by faithful flatness. This proves the assertion.
+\end{proof}
+
+\section{A factorization over the ground field}\label{a:good}
+
+Here all fields have characteristic zero. We recall two facts about the use of a stack as an intermediate category.
+
+\begin{lemma}\label{a:gm}
+Let $\fX$ be of finite type over $E\subset\CC$ with affine diagonal and a vector bundle $W$ faithful on all geometric stabilizers. Suppose $\fX_\CC$ admits a proper good moduli space. Then $\fX$ admits a proper good moduli space over $E$.
+\end{lemma}
+\begin{proof}
+Work on open and closed pieces with fixed rank $r$, and write $P$ for the frame space of $W$. It is an algebraic space since its stabilizers are trivial. If $Y$ is the complex good moduli space, then $P_\CC\to Y$ is affine by cohomological affineness \cite[Proposition 3.3]{Alp}. It is of finite presentation. On affine étale charts of $Y$ the structure ring is the ring of invariants for $\GL_r$.
+
+Spread $Y$ as a proper algebraic space and this affine morphism, with its invariance under $\GL_r$, over a finitely generated integral $E$-subalgebra of $\CC$. This uses the limit results for algebraic spaces \cite{StD}. For affineness one may spread the finitely presented algebra of the relative spectrum and the isomorphism of its spectrum with the given frame space. After localization the invariant rings on a finite collection of affine étale charts are still the respective base rings. Indeed the algebras of invariants are of finite type and their formation commutes with base change by the Reynolds projection. Thus equality over $\CC$ gives equality over the fraction field and then after localization, by finite presentation. The spread morphism from the quotient stack is a good moduli space on each fiber, by exactness of invariants.
+
+A closed point gives the required map over a finite extension. Over a finite Galois extension containing it, uniqueness by the universal property \cite[Theorem 6.6]{Alp} gives a descent datum on the target with the map from the stack. It is effective by étale descent of algebraic spaces \cite{StD}. Properness and the good moduli space property descend, the latter also by the frame calculation.
+\end{proof}
+
+\begin{proposition}\label{a:stack}
+Let $\fX$ be of finite type over $k$ with affine diagonal, a faithful vector bundle on stabilizers and a proper good moduli space. For a smooth proper category $\C$ over $k$ and a functor $F\colon\C\to\Perf(\fX)$, the right adjoint $R$ exists and
+\[
+                               [RF]\in I_\C.
+\]
+\end{proposition}
+\begin{proof}
+This is \cite[Proposition 11.1]{UF}. We specify why it holds over the ground field. Write $\pi\colon\fX\to Y$ for the good moduli space. On an affine étale cover of $Y$ the stack is an affine quotient by $\GL_r$, as above. Finite dimensional representations of $\GL_r$ give compact generators there, and the associated bundles are global since we used the frame space. A finite sum $V$ of these bundles generates the image of $F$ locally up to summands. Indeed one can use one generator of $\C$ and finitely many charts. These assertions use only characteristic zero. Coherent direct images are coherent, giving properness of $\Perf(\fX)$ and hence the right adjoint by smoothness and properness of $\C$.
+
+Write $\cR=\pi_*\mathcal End(V)$ and $P_x=R\pi_*(V^\vee\otimes F(x))$. The $P_x$ are locally perfect right $\cR$-modules, with
+\[
+       \Map_\C(x,RF(y))=
+           R\Gamma(Y,P_y\otimes_\cR\cR\otimes_\cR P_x^\vee).
+\]
+The superscript $\vee$ here is the $\cR$-dual. The expression is additive in the class of the middle bimodule in the coherent Grothendieck group. By the argument of \cite[\S11]{UF} this group is generated by
+\[
+                  [Rf_*(M\otimes_{\OO_Z}N)],\qquad
+                 f\colon Z\to Y,\quad Z/k\ \text{smooth projective},
+\]
+for coherent left and right modules over the ordinary pullback algebra. In that argument at a generic point one uses the Brauer--Severi variety of a simple quotient over its center. The tautological splitting bundle and its dual contract to the diagonal over that center, so there is no degree factor. Chow's lemma, resolution of singularities and induction on support give the displayed generators, also for nonclosed $k$ of characteristic zero. The projection formula factors the endofunctor classes through $\Perf(Z)$.
+\end{proof}
+
+If a finite group acts on such a stack over $k$, the quotient still has these properties. One takes the direct sum of the translates of a faithful bundle of positive rank. Elements with nonidentity image in the finite group permute its summands nontrivially. The quotient of the good moduli space is proper and the composite is a good moduli space on the quotient stack, by finite pushforward and exactness of invariants. This applies also to a semilinear action over $E/k$, viewing the stack as a stack over $k$.
+
+\section{A semilinear K3 calculation}\label{a:semi}
+
+Retain the finite Galois extension $E/k$ and a finite group $H$ with map $\epsilon$ as in \S\ref{a:fields}. Let $\D$ be smooth proper over $E$, with $\D_\CC$ the category of a twisted projective K3 surface. Suppose a system of semilinear equivalences of $\D$ with scalar discrepancy is given. Assume \eqref{a:aut} fixes a common distinguished condition. Write $N=K_\num(\D_\CC)$, with pairing $-\chi$, and let $L$ be the sublattice fixed by \eqref{a:aut}.
+
+The action on $N$ has finite image. Indeed finitely many objects of $\D_\CC$ suffice to span $N$. Spread them over algebras of finite type over $E$. Their numerical classes are constant on each connected component of the complexified parameter spaces, by constancy of Euler characteristics against each fixed object. Hence they have finite orbit under $\Aut(\CC/E)$. There are only finitely many cosets to consider. Let $b$ be the order of the image on $N$, and $\pi$ the averaging projection to $L_\QQ$. Then $b\pi(N)\subset L$. The invariant lattice has positive index two by the fixed charge.
+
+Allow a second smooth proper $E$-linear category $\B$ with opposite discrepancy, of the following type. It either is the unit with its natural semilinear action, or is the category of twisted perfect complexes on a smooth projective geometrically connected $E$-scheme, and the equivalences on it carry simple geometric point objects to simple geometric point objects in degree zero. In the latter case we use a Brauer twist. Put
+\[
+                         \C=(\D\otimes_E\B)^{hH}.
+\]
+
+\begin{theorem}\label{a:relation}
+If $L$ is not binary of determinant three modulo eight, then $\C$ is geometric over $k$. More precisely for coherent actions on both factors and every primitive $v\in L$ with $v^2>4b^2$ one has
+\begin{equation}\label{a:poly}
+                1+t+\cdots+t^{v^2/2}=0\quad\text{in }Q_\C ,
+\end{equation}
+where $t$ is tensoring by the semilinear $H$-line $\HH_{-2}(\D/E)$.
+\end{theorem}
+
+\subsection{The semistable locus}
+
+We prove the relation for coherent actions. Make a small perturbation of the invariant condition to an invariant $\sigma$ such that classes with nonzero collinear charges have proportional projections to $L_\QQ$. Indeed on a sufficiently small metric ball the charge map is injective and a local homeomorphism. The action fixes the center and preserves the stability metric, including the scalar conjugations, by the convention of \S1. Thus invariant charges nearby lift to invariant conditions. Avoid the countably many proper real algebraic loci of collinearity for pairs with independent projections.
+
+An invariant primitive $v$ is primitive in $N$ by saturation. Choose a phase for its charge. The stacks of semistable objects of classes $v$ and $2v$ at this phase are finite type opens of the moduli of objects of $\D_\CC$, with proper good moduli spaces \cite[\S4.4, in particular Theorem 4.4.3]{HLD}. They have affine diagonal by the vanishing of negative maps on a common phase. Their stable opens and the stacks themselves descend to $E$ by Lemma~\ref{a:open}. This uses invariance under all $\Aut(\CC/E)$, since a semilinear equivalence carries the moduli problem on complex points to the corresponding one for the transported slicing. Equality of opens can be checked on closed points of finite type charts. The same argument with \eqref{a:aut} gives the action of $H$ over $k$. The universal families inherit it by functoriality.
+
+We record precisely the wall calculation we use. Write $\fM$ for the stack of the class $v$ over $E$ and $P$ for its universal family. On it use the functor
+\[
+              F_0(x)=\Map_\D(P,x).
+\]
+
+\begin{lemma}\label{a:cup}
+The stack $\fM$ has a proper good moduli space and a faithful vector bundle on stabilizers. For the right adjoint $R_0$ of $F_0$ the unit and cup product induce an equivalence
+\begin{equation}\label{a:alpha}
+         \id_\D\otimes_E R\Gamma(\fM,\OO_{\fM})
+                               \xrightarrow{\ \sim\ }R_0F_0.
+\end{equation}
+The coefficient complex, with its semilinear action, is the direct sum
+\[
+       \bigoplus_{r=0}^{v^2/2}\HH_{-2}(\D/E)^{\otimes r}[-2r].
+\]
+\end{lemma}
+\begin{proof}
+Over $\CC$ apply \cite[Lemmas 12.1--12.2 and Proposition 12.3]{UF}. In those arguments the only numerical input involving the order of the group is the lower bound $1/b$ on each positive coefficient $a_i$ when a stable factor has class $x_i=a_i v+z_i$ with $\pi(z_i)=0$. Here that bound follows from $b\pi(N)\subset L$ and primitivity, with $\sum a_i$ equal to one or two. The complementary summands are negative definite. In particular
+\[
+      \sum_{i<j}(x_i,x_j)
+          =v^2\sum_{i<j} a_i a_j-\tfrac12\sum_i z_i^2
+                    >4\binom{s}{2}
+\]
+for a strictly semistable list of $s$ factors. The same bound on the coefficients gives $(u,v-u)>4$ for every proper partial sum at a wall for $v$. Thus the dimension estimate and the strict weight inequality for restriction to a chamber used there both apply. This use of the wall calculation is nonequivariant on the complex fiber. There is no requirement of a chamber preserved by \eqref{a:aut}.
+
+In particular a stable object of class $2v$ exists and can be chosen over a finite extension of $E$, by taking a closed point on an atlas of the descended nonempty stable open. For such an object $D$ the complex $\Map(D,P)[1]$ is a vector bundle faithful on stabilizers over that extension. Indeed maps in degree zero vanish in both directions by stability and the charge, and the rank on each stable factor is $2a_i v^2>0$. Pushing the bundle down along the finite extension gives a faithful bundle over $E$. Lemma~\ref{a:gm} applies.
+
+Right adjoints now exist as in Proposition~\ref{a:stack}. Their composites with the functor are computed by the mapping complexes on $\fM$, so \eqref{a:alpha} commutes with extension of the field. Base change of these complexes follows from flat base change on the proper good moduli space and the affine quotient charts used in Lemma~\ref{a:gm}. Over $\CC$ restriction to a nearby chamber preserves both sides, with the indicated map, by \cite[Proposition 12.3]{UF}. The equivalence then follows from \cite[Theorem A]{UF}. The same restriction identifies the structure sheaf cohomology with the truncated polynomial ring on a line in degree two. These assertions descend by faithful flatness.
+
+The degree-two line is identified with $\HH_{-2}(\D/E)$ by the trace of the universal functor. Explicitly, compose the action of $F_0$ on Hochschild homology with the map to functions on the stack, in homological degree $-2$. This construction is natural for semilinear equivalences. It is nonzero after extension to $\CC$ and restriction to the chamber by the trace calculation of \cite[\S\S2 and 12]{UF}. Hence it is an isomorphism of the lines over $E$. Multiplication gives the asserted powers. The splitting of the coefficient complex into its cohomology with group action follows by averaging splittings of $E$-vector spaces.
+\end{proof}
+
+\subsection{Passage to invariants}
+
+For a nontrivial second factor let $\fZ$ be the scalar gerbe of its simple twisted point sheaves. The point hypothesis induces a semilinear action on $\fZ$ by the flatness criterion for length-one sheaves in families. The functor $J$ given by mapping from the universal point identifies $\B$ fully faithfully with the weight $-1$ part of $\Perf(\fZ)$, as can be checked étale locally or by \cite[Proposition 15.3]{UF}. For the unit factor just take $\fZ=\Spec E$ and $J=\id$.
+
+Use $F_0\boxtimes J$ on $\D\otimes_E\B$ and pass to invariants. Its target is
+\[
+                       \Perf([(\fM\times_E\fZ)/H]).
+\]
+The product has a proper good moduli space and a faithful bundle on stabilizers by the direct sum of pullbacks, using an Azumaya representative on the gerbe. The quotient has the same properties by \S\ref{a:good}. On exterior products the right-adjoint composite before taking invariants is $(R_0F_0)\otimes\id_\B$ by the Künneth formula and full faithfulness of $J$. The comparison extends by thick closure. It is equivariant, as is \eqref{a:alpha} by construction. The adjunction also passes to invariants by the equivariance of its unit and counit. Proposition~\ref{a:stack} therefore gives \eqref{a:poly}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{a:relation}]
+Put $Q(v)=v^2/2$. By \cite[Proposition 13.1]{UF}, the greatest common divisor of $1+Q(v)$ over the indicated primitive vectors is one, except for a binary lattice of determinant three modulo eight, when it is two. Recall that one can prescribe a nonzero residue modulo a prime and choose primitive lifts of arbitrarily large positive square by a progression in an independent positive direction. For an odd prime, $Q$ cannot equal $-1$ on every nonzero residue, by scaling or, at three, the parallelogram identity. Over $\mathbb F_2$ it can equal one on all nonzero vectors only in rank at most two, giving the determinant condition. In this case addition of twice a second basis vector to the first varies $Q$ by two modulo four.
+
+For $N_r(t)=1+\cdots+t^{r-1}$ use $N_r(t)-t^{r-s}N_s(t)=N_{r-s}(t)$ when $r>s$. Thus the greatest common divisor gives another relation. When it is one, the integral criterion gives geometricity. For systems with discrepancies use Lemma~\ref{a:kill} before this proof. The group of numerical transformations in \eqref{a:aut} is unchanged by inflation and extending the coefficient field inside $\CC$, since each original pair lifts with the same scalar automorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{a:K3}]
+Take $E=k$, $H=G$ and the unit for $\B$. The line $\HH_{-2}$ is dual to the line of Calabi--Yau volume classes by the trace pairing, giving the stated character convention. The binary relation also follows from the preceding proof.
+\end{proof}
+
+\section{The cover of invariant charges}\label{a:cover}
+
+Work over $\CC$ with a Kummer pair $(T,j)$, and write $\T=\Perf(T)$, $\A=\T^{h\la j\ra}$. Let $i$ be the dual involution of $\A$. There are equivalences of pairs
+\begin{equation}\label{a:dual}
+              \A^{h\la i\ra}\simeq\T,\qquad
+                 \text{character involution}\ \longleftrightarrow\ j .
+\end{equation}
+We recall the properties used from \cite[\S\S4, 12, 15 and 19]{KG} and \cite[\S9]{Fin}.
+\begin{enumerate}
+\item $B=\Aut^0(\A)$ is an abelian fourfold, the commutator of its gerbe of lifts is an isomorphism $B\to\widehat B$, and $i$ acts on $B$ by inversion. The kernel of the conjugation action on $B$ is $B(\CC)\times\ZZ$, where the last factor consists of shifts.
+\item $\HH^\bullet(\A)=\bigwedge^\bullet W$ for $W=\HH^1(\A)=\Lie B$, and $i$ acts trivially on even Hochschild homology.
+\item $B$ preserves each numerical stability condition of rational charge on $\A$. Inducing a $j$-fixed distinguished condition from $\T$ gives a stability condition on $\A$ preserved by $i$. Inducing it again in \eqref{a:dual} gives the original condition up to multiplication of the charge by two, by the norm identities \cite{MMS,El}.
+\end{enumerate}
+
+Let $M=K_\num(\T)^j$. The full invariant Mukai lattice of $j$ is $U(2)^{\oplus4}$. No root is perpendicular to a positive four-plane in it \cite[Lemma 9.1]{Fin}. Thus every positive two-plane in $M_\RR$, together with the period plane, avoids all root hyperplanes. Denote by $\mathscr P$ the domain of ordered positive frames in $M_\RR$ with the distinguished orientation, and set
+\[
+             \mathscr S=\Stab^\dagger(T)^j .
+\]
+
+\begin{lemma}\label{a:delta}
+Let $\delta$ be a complex-linear autoequivalence of $\T$ commuting with $j$ up to isomorphism and acting trivially on the Mukai lattice. For every $\sigma\in\mathscr S$ with rational charge, $\delta(\sigma)=\sigma[2m]$ for some integer $m$.
+\end{lemma}
+\begin{proof}
+Choose a commutation with $j$ compatible with its square, by rescaling an isomorphism using a square root. This gives $\delta_\A$ acting on $\A$. It acts trivially on even Hochschild homology. In fact forgetting $\A\to\T$ is injective on that part by the norm $1+i$, and $\delta$ acts trivially there by the Mukai identification. Cap product with the volume shows that $\delta_\A$ acts trivially on $\bigwedge^2 W$. In dimension four the kernel of the exterior square representation is $\{\pm1\}$. Thus, after possibly composing with $i$, the action on $\Lie B$ and hence on $B$ is trivial. The conjugation kernel in (i) now gives
+\[
+                      \delta_\A\simeq i^e b[l],\qquad b\in B(\CC).
+\]
+By (iii) the induced condition on $\A$ is moved only by $[l]$. Inducing again proves the same assertion on $\T$ since the two inductions are functorial for the chosen commutation. The charge is fixed and nonzero, so $l$ is even.
+\end{proof}
+
+\begin{proposition}\label{a:universal}
+The charge map $\mathscr S\to\mathscr P$ is the connected universal cover. Any semilinear autoequivalence of $\T$ commuting with $j$ up to isomorphism preserves $\mathscr S$.
+\end{proposition}
+\begin{proof}
+The full charge map on the distinguished component is a covering \cite{Br}. The fixed lifts above $\mathscr P$ are carried into one another along paths in the base, by uniqueness of path lifting. They give a nonempty covering of $\mathscr P$, which is connected as a domain of oriented positive frames. For any two lifts over one rational charge there is a unique cohomologically trivial autoequivalence taking the first to the second by \cite[Lemma 2.1]{Fin}. Conjugating by $j$ gives another such equivalence, so it commutes with $j$. Lemma~\ref{a:delta} shows the fiber is exactly the set of even shifts.
+
+The base retracts to a circle. Indeed the oriented positive planes of the chosen component are graphs of strict contractions from a fixed positive plane to its negative complement. The frames on them have fiber $\GL_2^+(\RR)$. One turn of the rotation of frames lifts to a shift by two up to sign, by the action of the universal covering group of $\GL_2^+(\RR)$. These shifts act freely on slicings. This proves connectedness and simple connectedness of the covering space.
+
+For the second assertion factor a semilinear equivalence into literal scalar conjugation to a surface $T^\gamma$ and a linear equivalence $f$ back to $\T$. Scalar conjugation carries the distinguished component to the distinguished component by the description of geometric stability conditions, since it preserves coherent sheaves, points, slopes and intersection numbers. This also gives the fixed locus for $j^\gamma$. The integral actions of $j$ and $j^\gamma$ are of the same type here, since $f$ intertwines them.
+
+Take a rational charge and a fixed lift on $T^\gamma$. The Hodge isometry of $f$ is oriented \cite{HMS} and gives a charge in $\mathscr P$ on $T$. Choose a lift there in $\mathscr S$. By \cite[Lemma 2.1]{Fin} the Hodge isometry has a unique lift $f_0$ carrying the two specified stability conditions to one another. Uniqueness makes $f_0$ intertwine $j^\gamma$ and $j$. Now $ff_0^{-1}$ satisfies Lemma~\ref{a:delta}. This places the image under $f$ in the distinguished component. Applying the argument also to the inverse proves preservation of the fixed locus.
+\end{proof}
+
+\begin{corollary}\label{a:fixed}
+Suppose $(T,j)$ is defined over $E$, and let a finite group act on its category by semilinear equivalences up to isomorphism over $E/k$ commuting with $j$. Then the transformations \eqref{a:aut} fix a common distinguished stability condition, also fixed by $j$.
+\end{corollary}
+\begin{proof}
+The group in \eqref{a:aut} acts on $\mathscr S$ through a finite group. Indeed, after a finite extension all Néron--Severi classes are fixed by scalar conjugations over that extension. Those conjugations fix a geometric stability condition defined using a polarization over $E$ and act trivially on the numerical group. Thus they fix the whole distinguished component by the local homeomorphism property and connectedness.
+
+On $M_\RR$ take an invariant positive definite metric for this finite action. The positive eigenspace for the Mukai form relative to it is an invariant positive two-plane $V$. The circle of oriented orthonormal frames of $V$ is preserved and acted on by rotations, by preservation of the positive orientation. Its inclusion in $\mathscr P$ is a homotopy equivalence. Its inverse image in $\mathscr S$ is therefore one real line. The lifted rotations act by translations in the angle coordinate. A finite group of translations is trivial, which proves the corollary.
+\end{proof}
+
+\section{Presentations and commutations}\label{a:present}
+
+Return to $\A$ over $k$ as in Theorem~\ref{a:main}. An \emph{inversion} on the complex fiber means a coherent involution inducing $-1$ on $B$ by conjugation. Any two such inversions are conjugate by a member of $B$ by \cite[Corollary 12.4]{KG}. Indeed they differ by a translate and a shift, the shift is zero by squaring, and conjugating by a half of the translate accounts for the difference. The possible coherent structures are isomorphic by the scalar square-root argument.
+
+\begin{lemma}\label{a:presentations}
+There exists a finite Galois extension $E/k$ in $\CC$ over which $\A_E$ has an inversion $i$ with $\A_E^{h\la i\ra}\simeq\Perf(T_E)$ for a projective K3 surface $T_E/E$. After extension to $\CC$ the resulting pair, with its character involution, is a Kummer pair.
+\end{lemma}
+\begin{proof}
+Let $\bar k$ be the algebraic closure of $k$ in $\CC$. The neutral component of the autoequivalence space and its gerbe of lifts exist over $\bar k$ by \cite[\S8]{HP}. The vanishing of negative Hochschild cohomology and the scalar center hold by extension to $\CC$. The component containing a given complex inversion has a $\bar k$-point. Indeed these spaces are locally of finite type and their connected components over the algebraically closed field stay connected after extension. Every lift in this component over $\CC$ is a translate of the given inversion, hence an inversion up to isomorphism of functors. Choose a lift over $\bar k$. Its square is isomorphic to the identity over $\bar k$ since this holds after extension and the isomorphism space is of finite type. The required equality of the two reductions of the cube holds after extension and hence before it. The condition is independent of rescaling the square isomorphism. Thus $i$ exists over $\bar k$.
+
+Put $\T_{\bar k}=\A_{\bar k}^{h\la i\ra}$. The complexification with its dual involution is equivalent to the original pair, by conjugacy and equivariant duality. We explain the passage of the surface presentation from $\CC$ to $\bar k$, since the extension can be transcendental. In the rigidified algebraic space of simple objects of $\T_{\bar k}$ with no negative self extensions consider, after extension to $\CC$, the family of skyscraper sheaves on $T$ in the given equivalence. It defines a quasi-finite étale map from $T$ to that space. In fact in a neighborhood of any point of this family the objects are length-one sheaves in degree zero by openness of flat sheaf families and preservation of the Hilbert polynomial. Modulo lines this locus is the surface itself. The target is locally of finite presentation and quasi-separated, by the description of the isomorphism spaces in \S\ref{a:fields}.
+
+By the Hilbert stack of quasi-finite maps from proper sources \cite[Theorem 2]{HR}, in the form of \cite[Lemma 4.4]{KG}, this étale map is defined over $\bar k$ up to isomorphism. More explicitly the locus of étale maps in the Hilbert stack is open by properness and formally étale by invariance of the étale site under nilpotent thickenings. It is locally of finite presentation over $\bar k$, hence its complex point comes from a $\bar k$-point. One may restrict the target to a quasi-compact open containing the image. This also shows that the source over $\bar k$ is a projective K3 surface. For projectivity one may spread an ample line bundle and specialize over $\bar k$, using openness of ampleness on a proper family.
+
+The scalar gerbe on that surface has a section over $\CC$. It has one over $\bar k$ by spreading the family of objects and the identification in the rigidification, then taking a closed point of a nonempty open. The change of family over $\CC$ is tensoring by a line on the surface. The equivalence defined by the resulting family is an equivalence over $\bar k$ since it is one after extension, by the unit and counit. The induced character involution in this presentation is conjugate to the original one by a surface isomorphism and a line bundle. In particular it fixes a distinguished stability condition.
+
+All these data descend to a finite extension of $k$. For the category data one uses that kernels between smooth proper categories are perfect objects of their tensor product. Objects, maps, the isomorphism equations and the square compatibility spread through the filtered union of finite extensions. Take a Galois closure.
+\end{proof}
+
+\subsection{The group of all choices}
+Let
+\[
+              H=G\times\Gal(E/k),\qquad h\longmapsto g_h
+\]
+be the coherent semilinear action on $\A_E$. Then $(\A_E)^{hH}=\A^{hG}$. We retain the notation $B$ for the abelian fourfold of connected autoequivalences over $E$. It is defined over $k$ for the original category, and all its stated geometric properties can be checked after extension to $\CC$.
+
+For each $h$ we have on isomorphism classes
+\[
+                 g_h i g_h^{-1}=c_h i,\qquad c_h\in B.
+\]
+Indeed the left side is an inversion over an algebraic closure. The point $c_h$ is defined over $E$. The set of classes $a=b g_h$ commuting with $i$ is given by
+\begin{equation}\label{a:half}
+                               2b=-c_h .
+\end{equation}
+Enlarge $E$ finitely and replace $H$ accordingly so that all these points, including all of $B[2]$, are rational and we have lifts to actual equivalences. The comparisons of products and the isomorphisms commuting with $i$ can be chosen there, with the latter compatible with $i^2=1$. To justify a single finite enlargement, start with the original finite Galois field and take the finitely many solutions over $\bar k$. Choose lifts, commutations and compatible square normalizations there. Include all conjugates of this finite list of data, as well as the isomorphisms comparing products whose classes agree. There are only finitely many such conjugates and comparisons after fixing the list, and each uses finite data over $\bar k$. Elements over the identity of the original Galois group just act on the resulting list by scalar conjugation. Taking a finite Galois field containing all choices suffices.
+
+Let $\HHov$ consist of pairs $(h,a)$ with $a$ such a class. Composition gives
+\begin{equation}\label{a:Hhat}
+                 1\longrightarrow K=B[2](E)
+                   \longrightarrow\HHov\longrightarrow H\longrightarrow1 .
+\end{equation}
+We write $g$ also for the inflated action, trivial on $K$, and $a$ for the chosen representatives on $\HHov$. They have multiplication isomorphisms with a possible scalar discrepancy. In particular the action on $\A_E^\op\otimes_E\A_E$ by conjugation by $a$ is coherent.
+
+There is a second finite extension
+\begin{equation}\label{a:Htilde}
+                    1\longrightarrow\la j\ra\longrightarrow\HHoo
+                            \longrightarrow\HHov\longrightarrow1.
+\end{equation}
+Its elements specify in addition a commutation of $a$ with $i$ compatible with the square. The two choices differ by sign. Multiplication commutes past the two factors and uses the comparison for their product. Its scalar ambiguity cancels, so this law is associative. The extension is central. On $\T=\A_E^{h\la i\ra}$ the corresponding lifted system has the same scalar discrepancy as $a$, pulled back to $\HHoo$. The central kernel acts by the dual involution $j$ of \eqref{a:dual}.
+
+\section{Geometricity with an auxiliary factor}\label{a:aux}
+
+For the actions just constructed consider the smooth proper category over $k$
+\begin{equation}\label{a:W}
+       \mathcal W=
+       (\A_g\otimes_E\A_a^\op\otimes_E\A_a)^{h\HHov}.
+\end{equation}
+Subscripts on $\A_E$ indicate the systems of equivalences. The two appearances of $a$ cancel the scalar discrepancy. We first prove geometricity of $\mathcal W$.
+
+\begin{proposition}\label{a:with}
+The category $\mathcal W$ is geometric over $k$.
+\end{proposition}
+\begin{proof}
+Permute the factors and put $\B=\A_a^\op\otimes_E\A_g$. If $\fB$ is the gerbe of lifts over $B$, the tautological family gives an equivalence
+\begin{equation}\label{a:transform}
+                  \Perf(\fB)_{-1}\simeq \A_E^\op\otimes_E\A_E
+\end{equation}
+of the weight $-1$ category with the category of endofunctors. This is \cite[Proposition 4.1]{KG} after extension to $\CC$. It holds over $E$ by the unit and counit, since the gerbe class on the smooth projective variety $B$ is a Brauer class and the transform has both adjoints. The assertion on the Brauer class follows also from existence of an Azumaya representative over $\CC$ by spreading a twisted vector bundle, specializing and pushing it down from a finite extension.
+
+Under \eqref{a:transform} the system on $\B$ preserves simple geometric point objects in degree zero. Such objects correspond to the connected autoequivalences $x$ themselves. Their images are
+\[
+                  g_h x a^{-1}=(g_h x g_h^{-1})\,b^{-1}\in B
+                         \quad(a=b g_h).
+\]
+The system has discrepancy inverse to that on $\T$. Consequently it gives a coherent action together with the lifted system on $\T$. There is an equivalence
+\begin{equation}\label{a:involution}
+                 (\T\otimes_E\B)^{h\HHoo}
+                           \simeq(\A_a\otimes_E\B)^{h\HHov}
+                           \simeq\mathcal W .
+\end{equation}
+Indeed take invariants first for the central subgroup in \eqref{a:Htilde}. It acts on $\T$ by $j$ and trivially on $\B$, so equivariant duality gives $\A_E\otimes_E\B$. Tensoring by the smooth proper $\B$ commutes with invariants by dualizability. For the residual action, the double induction representing an object $X$ uses $X\oplus iX$ with its sign operator. A commutation with $i$ identifies its transform with the double induction of $aX$. This identification is functorial for multiplication by the definition of \eqref{a:Htilde}. The sign change of a commutation is precisely the central action already taken into account. Tensoring the comparisons with those on $\B$ cancels the scalar discrepancies, giving the indicated equivariance.
+
+Apply Corollary~\ref{a:fixed} to the lifted system on $\T$. Each of its members commutes with $j$ by construction. Its absolute semilinear transformations have a common distinguished fixed condition. The invariant numerical lattice is contained in the fixed Mukai lattice of $j$, namely $U(2)^{\oplus4}$. In particular all pairings are even, ruling out the binary exception of Theorem~\ref{a:relation}. That theorem applies to the left side of \eqref{a:involution}.
+\end{proof}
+
+\section{The multiplicity at the origin}\label{a:remove}
+
+In this section the action on the right side of \eqref{a:transform} is conjugation by $a$, so the group is $\HHov$ and the kernel $K$ acts by conjugation by all two-torsion translations. Under \eqref{a:transform} the action is the natural one on the multiplicative gerbe of lifts. This follows from equivariance of the tautological family for conjugation. The unit of the gerbe over the origin gives an equivariant evaluation
+\[
+                        \ev_0\colon\Perf(\fB)_{-1}\to\Perf(E).
+\]
+
+\begin{lemma}\label{a:regular}
+There is an $\HHov$-equivariant twisted vector bundle $V$ on $B$ such that $\ev_0(V)$ on restriction to $K$ is the regular representation of $K$. Its $K$-invariant line is canonically the unit semilinear $H$-line.
+\end{lemma}
+\begin{proof}
+Define a lift of the multiplication-by-two map $[2]\colon B\to B$ to $\fB$ by
+\begin{equation}\label{a:ell}
+             s(x)=\widetilde x\,(i\widetilde x i^{-1})^{-1}.
+\end{equation}
+The scalar weight of the expression in the chosen lift $\widetilde x$ is zero. Equivalently, replacing that lift by its tensor product with a line introduces the line and its inverse. Thus \eqref{a:ell} descends on $B$. It lies over $2x$ by inversion. It is $\HHov$-equivariant because $a$ commutes with $i$ on isomorphism classes. Indeed the two occurrences in conjugation by $i$ remove any dependence on the scalar of a commutation. This also gives the product compatibility, and $s(0)$ is canonically the unit.
+
+This section trivializes the gerbe $[2]^*\fB$. Take the weight $-1$ line given by the trivialization and push it forward by the finite étale map $[2]^*\fB\to\fB$. The result $V$ has rank $|K|$. Its evaluation at zero is a direct sum of lines indexed by $x\in K$, the comparison lines between $s(x)$ and the unit or their duals according to the twisting convention. The summand $x=0$ is the unit line, with its canonical semilinear structure.
+
+For $z\in K$ the action on the base $B$ is trivial. The action on the gerbe of lifts is tensoring by a rigidified degree-zero line $L_z$ on $B$, obtained by commuting a lift of $z$ through the universal lift. By the perfect commutator,
+\[
+                       z\longmapsto L_z
+\]
+is an isomorphism $B[2]\to\widehat B[2]$. The equivariance of \eqref{a:ell} gives the normalized trivialization of $[2]^*L_z$. It is normalized because the comparison at zero is that of the unit, and such a trivialization is unique as $B$ is proper and geometrically connected. For $x\in K$, the scalar of $z$ on the summand indexed by $x$ is the value of this trivialization in the rigidified fiber $(L_z)_0$, up to inversion. Indeed the action on the unit over zero uses the rigidification, while the action on $s(x)$ uses the pulled back comparison.
+
+For clarity, the values on $K$ of the normalized trivialization are exactly the descent character of $L_z$ for $[2]$, up to inversion. Translation by $x$ changes the trivialization by a constant since the source is proper, and that constant is read at zero. If the character is trivial, the trivialization descends to $B$, so $L_z$ is trivial. Thus the characters in the variable $x$ as $z$ varies are all characters of $K$. Equivalently the matrix of scalars is the perfect two-torsion pairing. Transposing it shows that the summands of $\ev_0(V)$ have pairwise distinct characters in the variable $z$. The unique trivial one is indexed by zero. This proves both assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{a:main}]
+Use \eqref{a:transform} to write
+\[
+             \mathcal W\simeq
+                  (\A_g\otimes_E\Perf(\fB)_{-1})^{h\HHov}.
+\]
+Inflate an $H$-equivariant object of $\A_g$ to $\HHov$ and take its exterior product with $V$. In the other direction apply $\id\otimes\ev_0$, then take invariants for $K$, which acts trivially on $\A_g$. The residual action is that of $H$. Explicitly the averaging idempotent for $K$ commutes with the $\HHov$-action by normality, and the induced action on its image factors through the quotient. By Lemma~\ref{a:regular} the composite is canonically the identity on
+\[
+                     (\A_g)^{hH}\simeq\A^{hG}.
+\]
+By Proposition~\ref{a:with} the intermediate category is geometric. The integral criterion \cite[Theorem 2.1]{Int} applies to this functorial retraction.
+\end{proof}
+
+\begin{remark}
+If one forgets the $K$-action, the evaluation of $V$ has dimension $2^8$. Taking the trivial summand for the extra kernel, before forgetting its action, is what yields multiplicity one. This argument needs no splitting of either group extension \eqref{a:Hhat} or \eqref{a:Htilde}.
+\end{remark}
+
+\section{Extensions and residue fields}\label{a:residue}
+
+\begin{corollary}\label{a:extension}
+Let $\A/k$ be as in Theorem~\ref{a:main}. For every field extension $K/k$ and every finite group acting over $K$ on $\A_K$, the invariant category is geometric over $K$. The action need only be defined over $K$.
+\end{corollary}
+\begin{proof}
+Choose a countable field of definition $k_0\subset k$ for $\A$. Then choose a countable intermediate field $k_0\subset K_0\subset K$ over which the action is defined. To recall the countability assertion, a finite construction of the diagonal gives a generator over a field, and its endomorphisms are an associative algebra object in perfect complexes. The operations and their coherence diagrams involve countably many finite data. The same holds for the diagonal as a perfect bimodule, its comparison isomorphisms and the kernels, comparisons and coherences of a finite group action. One can thus descend the data and smoothness and properness to countable subfields, as in \cite[Lemma 8.1]{KG}.
+
+Embed $K_0$ into $\CC$ over $k_0$, using the transcendence degree of $\CC$ over $k_0$. The complexification of the descended category is the original complexification, since the category was defined already over $k_0$. Theorem~\ref{a:main} applies over $K_0$. Extend to $K$, using scalar extension of the admissible inclusion and its adjoints. Finite invariants commute with extension of fields here by averaging and generation by induced objects.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{a:fib}]
+For every complex point of $S$ the fiber is equivalent to the category of a Kummer pair by \cite[Theorem D]{KG}. Indeed the member at the given point is of this type by McKay duality. Propagate along a chain of irreducible affine subvarieties with successive members meeting in a complex point, applying that theorem on each member.
+
+Take an affine open containing $s$. Descend this open and the family on it to a countable subfield $k_0$ of $\CC$ as in the preceding proof, using the finite construction of the relative diagonal over the affine base. There exists a field embedding $\kappa(s)\hookrightarrow\CC$ over $k_0$. In fact $\kappa(s)$ is finitely generated over the original copy of $\CC$, so its transcendence degree over $k_0$ equals that of $\CC$. The embedding need not preserve the original copy of $\CC$ in $\kappa(s)$. With this embedding the complexification of $\A_s$ is the fiber at a complex point of the chosen open, by the common field of definition. Theorem~\ref{a:main} now gives geometricity over $\kappa(s)$ itself.
+\end{proof}
+
+In particular the extension in Corollary~\ref{a:extension} can have arbitrary cardinality. These assertions concern categories whose complex geometry is specified. They do not establish descent of geometricity for an arbitrary smooth proper category that becomes geometric after extension of fields.
+
+\begin{thebibliography}{AMMN}
+\bibitem[Alp]{Alp} J. Alper, \bibpaper{0804.2242}{Good moduli spaces for Artin stacks}
+\bibitem[BP]{BP} A. Bayer and A. Perry, \bibpaper{2202.04195}{Kuznetsov's Fano threefold conjecture via K3 categories and enhanced group actions}
+\bibitem[Br]{Br} T. Bridgeland, \bibpaper{math/0307164}{Stability conditions on K3 surfaces}
+\bibitem[El]{El} A. Elagin, \bibpaper{1403.7027}{On equivariant triangulated categories}
+\bibitem[Fin]{Fin} \emph{Finite symplectic actions on K3 categories and integral equivariant duality}, companion manuscript, preliminary version.
+\bibitem[HLD]{HLD} D. Halpern-Leistner, \bibpaper{2010.01127}{Derived $\Theta$-stratifications and the $D$-equivalence conjecture}
+\bibitem[HMS]{HMS} D. Huybrechts, E. Macrì and P. Stellari, \bibpaper{0710.1645}{Derived equivalences of K3 surfaces and orientation}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[HR]{HR} J. Hall and D. Rydh, \bibpaper{1011.5484}{The Hilbert stack}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[KG]{KG} \emph{Geometricity of noncommutative abelian surfaces and equivariant K3 categories}, companion manuscript, preliminary version.
+\bibitem[MMS]{MMS} E. Macrì, S. Mehrotra and P. Stellari, \bibpaper{0705.3752}{Inducing stability conditions}
+\bibitem[Pt]{Pt} L. Pertusi, \bibpaper{2602.24016}{Noncommutative varieties and stability conditions}
+\bibitem[StD]{StD} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/07SK}{Tag 07SK}, \href{https://stacks.math.columbia.edu/tag/08K1}{Tag 08K1} and \href{https://stacks.math.columbia.edu/tag/0ADV}{Tag 0ADV} on limits and descent of algebraic spaces.
+\bibitem[UF]{UF} \emph{Universal functors on K3 moduli spaces and the integral diagonal}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

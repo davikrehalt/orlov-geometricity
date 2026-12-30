@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Generic vanishing for a spanning family}
+\newcommand{\Sc}{\mathbb S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\sG}{\mathcal G}
+\newcommand{\ob}{\mathfrak o}
+\newcommand{\suppdim}{\operatorname{dim\,supp}}
+\title{Generic vanishing for a spanning family}
+\hypersetup{pdftitle={Generic vanishing for a spanning family}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $\sG$ be a family of objects of a fixed smooth proper category $\C$ parametrized by a smooth proper scheme $T$. Assume the objects obtained by twisting and integrating $\sG$ generate. For each closed point $x$, require the locus of nonvanishing of $\Ext^i(\sG_x,\sG_y)$ in the second variable to have codimension at least $i$ for $i>0$. We obtain a bounded $t$-structure whose heart has a faithful exact functor to coherent sheaves on $T$. Over a field of characteristic zero this gives geometricity. The proof allows positive-dimensional families without a finite generating set of fibers.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a smooth proper idempotent-complete $k$-linear stable $\infty$-category over a field. Let $T$ be a smooth proper $k$-scheme. A family of objects of $\C$ parametrized by $T$ is an object $\sG\in\C_T=\C\otimes_k\Perf(T)$. Its fiber at $x\in T$ is the pullback $\sG_x\in\C_{\kappa(x)}$. We use relative mapping complexes and write $X_T=X\boxtimes\OO_T$ for the constant family with value $X$. Assume
+\begin{equation}\label{pv:span}
+                  R\Gamma(T,\sG\otimes V),\qquad V\in\Perf(T),
+                \quad\text{generate }\C\text{ up to summands}.
+\end{equation}
+Only one generator of $\Perf(T)$ is needed in this test.
+
+\begin{mainthm}\label{pv:main}
+Suppose \eqref{pv:span} holds and for every closed $x\in T$ one has
+\begin{equation}\label{pv:pair}
+         \codim_{T_{\kappa(x)}}\{y\mid
+                 \Ext^i(\sG_x,\sG_y)\ne0\}\ge i\qquad(i>0),
+\end{equation}
+where both objects are extended to the field of $y$. Then there is a bounded $t$-structure on $\C$ with both halves detected by ordinary cohomology of
+\[
+               F(X)=\Map_{\C_T}(\sG,X_T)\in\Perf(T).
+\]
+Its heart is noetherian. In characteristic zero, $\C$ is geometric. Over a perfect field of positive characteristic $p$, the integral diagonal obstruction is killed by a power of $p$.
+\end{mainthm}
+
+Here geometricity means admissibility in perfect complexes on a smooth projective scheme. The obstruction is the class of the identity in $K_0(\C^\op\otimes\C)$ modulo composites through such schemes \cite[Theorem 2.1]{Int}.
+
+For one generator deforming over a pointed base, a local codimension test gives a length heart \cite{GV}. The global test above allows different behavior. For example on a smooth projective variety take the diagonal family of skyscraper sheaves. The conditions hold, but on a positive-dimensional integral variety no finite set of its closed fibers generates. The heart obtained from the global test need not have finite length.
+
+The geometricity argument uses a general observation about abelian categories.
+
+\begin{mainthm}\label{pv:faithful}
+Suppose a smooth proper $\C$ admits a bounded $t$-structure and an exact faithful $k$-linear functor from its heart to $\Coh(X)$ for a finite dimensional noetherian $k$-scheme $X$. In characteristic zero $\C$ is geometric. Over a perfect field of characteristic $p>0$ its integral diagonal obstruction is killed by a power of $p$.
+\end{mainthm}
+
+We do not require fullness on the heart, an extension of the functor to the stable categories, or a description of its image by sheaf-theoretic operations.
+\section{A faithful functor on the heart}
+
+\begin{lemma}\label{pv:division}
+A division algebra $D$ admitting a unital map into matrices over a field extension of $k$ is finite over its center.
+\end{lemma}
+\begin{proof}
+Extend scalars in the matrices to an algebraic closure $L$ of that field. Restrict to a nonzero $D$-invariant $L$-subspace of least positive dimension. Every element of the center $Z$ of $D$ acts there by a scalar, by taking an eigenspace. This embeds $Z$ into $L$. The resulting map from $D\otimes_Z L$ is injective. Indeed this ring is simple. Take in a nonzero ideal an element with a minimal number of tensor terms and normalize the first $D$-coefficient to one. The $L$-coefficients are independent over $Z$, and commutators with $D$ have fewer terms. Hence all $D$-coefficients are central and the element is a unit. The injection into a finite dimensional matrix algebra over $L$ gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pv:faithful}]
+Write $\cH$ for the heart and $J$ for the given functor. Faithfulness and exactness reflect zero objects and strict inclusions, so the heart is noetherian. Filter it by the Serre subcategories
+\[
+                \cH_d=\{U\in\cH\mid\dim\supp J(U)\le d\},
+                           \qquad \cH_{-1}=0 .
+\]
+On $\cH_d$ take the stalks at all points $\eta$ with $\dim\overline{\{\eta\}}=d$. These stalks are finite length modules over $\OO_{X,\eta}$, since their support there consists at most of the closed point. Only finitely many are nonzero on a fixed object, corresponding to generic points of components of the support of dimension $d$. The common kernel is $\cH_{d-1}$. We get an exact faithful functor
+\[
+             \cH_d/\cH_{d-1}\longrightarrow
+                     \bigoplus_\eta \operatorname{mod}_{\rm fl}(\OO_{X,\eta}).
+\]
+Faithfulness follows by applying the kernel assertion to images. In particular every object of this quotient has finite length, bounded by the sum of the stalk lengths.
+
+For a simple object of the quotient choose a nonzero such stalk and reduce modulo its maximal ideal. The endomorphism division ring acts on the resulting nonzero finite dimensional vector space over $k(\eta)$. Apply Lemma~\ref{pv:division}.
+
+Refine each length quotient by well-ordering its simple objects and taking the inverse images of subcategories with factors in initial segments. As in \cite[Lemma 2.1]{Loc}, the resulting Serre filtration gives a filtration of $\C$ by the thick subcategories with cohomology in the respective steps. Each nonzero successive quotient is generated by a single object with no negative self-extensions and with the endomorphism division ring just considered. The opposite filtration has the opposite division rings. Now \cite[Theorem B]{Loc} decomposes the diagonal class by contractions through smooth projective schemes after inverting the exponential characteristic. This proves the assertion by \cite[Theorem 2.1]{Int}.
+\end{proof}
+\section{The adjunction criterion}
+
+\begin{proposition}\label{pv:adj}
+Let $F\colon\C\to\Perf(T)$ have adjoints $L\dashv F\dashv R$. Suppose
+\begin{enumerate}
+\item $L(\Perf(T))$ generates $\C$ up to summands,
+\item $FR$ takes complexes in degrees at least zero to complexes in degrees at least zero.
+\end{enumerate}
+Then the preimages under $F$ of the ordinary two halves give a bounded $t$-structure on $\C$. All conclusions of Theorem~\ref{pv:faithful} apply.
+\end{proposition}
+\begin{proof}
+Extend the three functors by filtered colimits to the Ind-completions. The adjunctions persist, as is seen on the compact generators. The first assumption gives conservativity of the extended $F$ by adjunction. On $\Ind(\Perf(T))=\QC(T)$ use the usual $t$-structure. Its aisle is generated by the coherent sheaves under extensions and colimits, since quasi-coherent sheaves are filtered unions of coherent subsheaves and a complex bounded above is the colimit of its lower truncations. Coherent sheaves are perfect by regularity.
+
+We have $FL\dashv FR$. The second assumption shows that $FL$ takes the ordinary aisle on perfect complexes into itself by orthogonality. Thus the extended $FL$ preserves the aisle by the generation just recalled.
+
+On $\Ind(\C)$ take the $t$-structure generated by $L(\Coh(T))$ under extensions and colimits on the aisle side \cite[Proposition 1.4.4.11]{HA}. The calculation for $FL$ shows $F$ preserves this aisle. On the strict right half the test is exactly that $F$ have values in degrees at least one, by adjunction with $L$. Hence $F$ is $t$-exact and detects both halves by conservativity.
+
+Finally $F$ detects compactness. If $F(Y)$ is perfect, then $\Map(LV,Y)=\Map(V,FY)$ is perfect over $k$ for every perfect $V$ by properness of $T$. The same holds with $LV$ replaced by any object of $\C$ by the first assumption. Smoothness now gives compactness of $Y$, by tensoring a finite construction of the diagonal with the module of its maps. Since ordinary truncations on $T$ preserve perfect complexes, both truncations of an object of $\C$ are therefore compact. Boundedness follows from boundedness on perfect complexes of $T$. On the heart $F$ is exact and faithful, so Theorem~\ref{pv:faithful} applies.
+\end{proof}
+\section{Cohomology of the kernel}
+
+For projections $p_1,p_2\colon T\times T\to T$ put
+\[
+                   D=\Map_{\C_{T\times T}}(p_1^*\sG,p_2^*\sG),
+                     \qquad K=D^\vee .
+\]
+The hypothesis of Theorem~\ref{pv:main} controls precisely the restriction of $K$ to the fibers of $p_1$.
+
+\begin{lemma}\label{pv:tor}
+If \eqref{pv:pair} holds, then $K\otimes p_1^*W$ has cohomology in degrees at least zero for every coherent sheaf $W$ on $T$.
+\end{lemma}
+\begin{proof}
+For each closed $x\in T$, restrict $D$ to $T_{\kappa(x)}$ in the second factor. The fiber at $y$ computes the mapping complex in \eqref{pv:pair}. Thus the dual of the restriction has no negative cohomology by the regular local codimension criterion \cite[Lemma 4.1]{GV}. Explicitly the $i$-th cohomology of the restricted complex is supported in codimension at least $i$, by the top-degree test on residue fields. Its Ext into the structure sheaf vanishes in degrees less than $i$, by regularity. Dualizing the cohomology filtration gives the claim.
+
+Check the result at any closed point $z$ of $T\times T$, writing $x=p_1(z)$, $A=\OO_{T,x}$ and $B=\OO_{T\times T,z}$. Let $I$ be the maximal ideal of $A$. We have just proved the assertion for tensoring $K_z$ over $A$ with $A/I$, hence with every finite length $A$-module by extensions. Apply this to $W_x/I^n W_x$ and take the inverse limit. The bound below persists under limits. As $A\to B$ is flat and $K_z$ is perfect over $B$, this limit is the $IB$-adic completion of $K_z\otimes_A W_x$. Indeed one may use a bounded finite free complex for $K_z$, and the tower is termwise surjective. Completion is faithfully flat over the noetherian local ring $B$ for this ideal contained in its maximal ideal. This proves the bound at $z$, which suffices by coherence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pv:main}]
+With $\Sc$ the Serre functor of $\C$ and $\omega_T^\bullet$ the dualizing complex of $T$, the adjoints of $F$ are
+\[
+        L(V)=R\Gamma(T,\sG\otimes V\otimes\omega_T^\bullet),
+         \qquad R(W)=R\Gamma(T,\Sc\sG\otimes W).
+\]
+Here $\Sc$ acts on the category factor. The formulas follow from Serre duality in the two factors, first for exterior products and then by exactness. Since the dualizing complex is invertible, \eqref{pv:span} gives the generation needed in Proposition~\ref{pv:adj}.
+
+By the projection formula and relative Serre duality the composite is
+\[
+                        FR(W)=Rp_{2*}(p_1^*W\otimes K).
+\]
+Indeed the mapping complex from $p_2^*\sG$ to $\Sc p_1^*\sG$ is $D^\vee$. By Lemma~\ref{pv:tor} the tensor product lies in degrees at least zero for a coherent sheaf $W$, and derived direct image preserves this lower bound. Applying the finite cohomology filtration gives the second assumption of Proposition~\ref{pv:adj}.
+\end{proof}
+
+\begin{remark}
+For $0\le i\le\dim T$ the exceptional loci of \eqref{pv:pair} may vary with $x$. No simplicity, mutual orthogonality, or identification of $T$ with a space of isomorphism classes is required.
+\end{remark}
+\begin{thebibliography}{Loc}
+\bibitem[GV]{GV} \emph{Generic vanishing for a generator}, preliminary manuscript 130.
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[Loc]{Loc} \emph{Geometricity by localization at simple objects}, preliminary manuscript 11.
+\end{thebibliography}
+\end{document}

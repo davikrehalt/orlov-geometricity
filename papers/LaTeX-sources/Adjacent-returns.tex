@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Adjacent returns}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\ga}{\Gamma}
+\newcommand{\UU}{\mathscr U}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\Ulim}{\prod\nolimits_{\UU}}
+\newcommand{\Ac}{\mathsf A}
+\newcommand{\colim}{\operatorname*{colim}}
+\title[Adjacent returns]{Adjacent returns in dimension one}
+\hypersetup{pdftitle={Adjacent returns in dimension one}}
+\date{}
+\thanks{Preliminary manuscript. This argument uses the order of occurrences in \cite{OS} and the stationary distribution of \cite{AM,GS}.}
+\begin{document}
+\begin{abstract}
+Consider the exceptional degreewise finite objects in the stationary distribution attached to a hypothetical nonspherical category in Calabi--Yau dimension one. We find two shifts with equal matrix data on an arbitrarily large interval and adjacent in the cyclic order of a compact test, when restricted to the intervening integer degrees. The corresponding object with two end lines receives maps from both shifts that are isomorphisms on any prescribed finite range of cohomology. The proof counts the summands of a simultaneous evaluation after passage to a limit.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a nonzero indecomposable small idempotent-complete smooth proper $k$-linear stable $\infty$-category with Serre functor $[1]$, over an algebraically closed field of characteristic zero. Suppose $\C$ has no spherical object. We use the reduction to countable $k$ of \cite[Section 2]{AM}, and fix a generator $G$. Work with the distribution of \cite{AM,GS} and assume that its degreewise finite objects are almost surely exceptional, the conclusion of \cite[Theorem B]{EP}. We write $\Hom=\Ext^0$ and use cohomological grading.
+
+For a sample $M$ over an algebraically closed extension $K/k$ put $M_j=M[j]$ and
+\[
+             v_j(X)=\dim_K\Hom(X_K,M_j),\qquad
+                     H^a(Y)=\Ext^a(G_K,Y).
+\]
+A compact mouth $X$ gives a cyclic order on the integers with multiplicities $v_j(X)$ by \cite[Theorem A]{OS}. We use the two incident maps to the summand assigned to a directed arc in that theorem. At a vertex of multiplicity one each such map is specified up to a nonzero scalar.
+
+\begin{mainthm}\label{ad:main}
+There is a compact mouth $X$ over $k$ for which the following assertions hold for arbitrarily large integers $b$. One can choose a sample $M$ and a positive even $L>10b$ such that
+\begin{enumerate}
+\item $v_0(X)=v_L(X)=1$. In the cyclic order restricted to $0,\ldots,L$ the two indicated occurrences are consecutive in one of the two directions.
+\item For the edge $D$ of that directed arc in the two-vertex evaluation there are incident maps
+\[
+                    p\colon M\to D,\qquad q\colon M_L\to D
+\]
+which are isomorphisms on $H^a$ for $|a|\le b$. Moreover
+\[
+        \Hom(M_j,D)=\Hom(D,M_{j+1})=0\qquad (0<j<L).
+\]
+\item In a graded presentation of the sample, the matrices in radius $b$ about $0,L$ agree after equivalences. Repeating the interval of length $L$ with this identification gives a periodic object $P$ of index $\gamma$ with
+\[
+                  \dim\Ext^j(P,P)={\bf1}_{j=0}+{\bf1}_{j=1}
+                                   \qquad(-b\le j\le b+1).
+\]
+\end{enumerate}
+In a sequence of these choices with $b$ tending to infinity, the common matrix data may be taken to converge on every finite interval to a presentation of an exceptional object over an extension field.
+\end{mainthm}
+
+In \textup{(iii)} we use the half-open interval $[0,L)$ for the actual repetition. The samples here may depend on $b$. The conclusion in \textup{(ii)} holds throughout the intervening range, independently of the return time $L$. We prove a slightly more precise assertion about the limit of the two maps in Section~\ref{ad:last}.
+\section{Records and change of field}\label{ad:records}
+
+We give details of the compactness argument, including the role of the field. Write $\C=\Perf(A)$ with $G$ the free left module and use the retraction of \cite[Sections 1--3]{IN}
+\[
+        A\xrightarrow{i}B\xrightarrow{r}A,\qquad ri\simeq\id,\qquad
+        B=(k\langle x_1,\ldots,x_s\rangle,\partial x_j=f_j(x_{<j})).
+\]
+Write $\ga$ for the graded algebra on the $x_j$ with relations $f_j=0$. A graded $\ga$-module $Z$ gives an action of $B$ with zero differential and $M=i^*Z$. Use matrices with finite-dimensional pieces. A record consists of the dimensions and all polynomial equalities over $k$ among the matrix entries, as in \cite[Section 3]{AM}. Include a parity coordinate when shifting by odd integers. The topology is that of the countable product of discrete records, using the one-point compactification on dimensions and padding with zeros. Only records finite in each degree will be used. A record is realized over an algebraically closed field by using the fraction field of the domain specified by the equalities and then taking an algebraic closure. All other realizations are obtained by extending scalars up to field isomorphism.
+
+We restrict to a full measure set invariant under even shifts on which the conclusions of \cite{DE,AM,GS,EP} hold. We include odd shifts when needed. In particular
+\begin{enumerate}
+\item $M$ is unbounded on both sides with $\Ext^*(M,M)=K$, and its class in $K_0(\Lf_K)$ is $\gamma_K$ or $-\gamma_K$ according to the parity. Here $\Lf_K$ is the degreewise finite category of \cite{OS}, and the class has infinite order and persists on field extension \cite{RB}.
+\item $Z\simeq r^*M$. On every finite interval the action can be made $k$-valued by equivalence \cite[Theorem B]{DE}.
+\end{enumerate}
+The self-map assertion persists under field extension. Indeed the complexes of products of \cite[Lemma 4.1]{DE} compute the mapping complexes with a shifted copy. The images of cocycles on each finite set of coordinates are obtained by stabilization in finite-dimensional spaces. Ranks of these images modulo restrictions of boundaries are preserved, and these restrictions detect cohomology \cite[Section 3]{GS}.
+
+\begin{lemma}\label{ad:base}
+Every such $Z$ is equivalent, over a common extension, to the scalar extension of an action over $k$. For two records in this set, the corresponding $M$ are equivalent over a common extension if and only if on every finite diagram of compact objects over $k$ the diagrams $\Hom(-,M)$ are isomorphic over a common extension. This condition for each finite diagram is both open and closed on products of compact subsets of the indicated records.
+\end{lemma}
+\begin{proof}
+We recall the comparison rule of \cite[Section 3]{IN}. Between two actions the comparison consists of an invertible graded map and a homotopy for each generator, satisfying the equations on the finitely many words in their differentials. On a finite interval one needs only a fixed extra margin to change the first action to the second on the interval by equivalence. The change is supported on a bounded enlargement and uses the comparison on the larger interval. This is the recursion of \cite[Section 6]{DE}.
+
+Choose nested intervals exhausting the integers. We can realize compatible $k$-patterns on them, each occurring in an action equivalent to $Z$. Indeed suppose the old pattern chosen. Make an equivalent action $k$-valued on an interval containing the new one and all margins needed to make a correction on the old one. There is a comparison there to an action with the prescribed old pattern. Treat the target away from that pattern, the comparison and inverse matrices as variables, imposing the internal equations on the required enlarged interval. This finite system over $k$ has a solution and hence one over $k$. Apply the correction on the old interval, using zero homotopies and identity changes of bases outside the enlarged interval in the recursion. The result is still $k$-valued on the new interval. The compatible patterns give an action over $k$. Every finite subsystem for a global comparison with $Z$ is soluble by the construction. All equations together thus generate a proper ideal, giving a comparison over a field extension.
+
+For finite diagrams the assertion about topology follows by computing maps from the given compact objects with finite cells and projectors, as in \cite[Section 3]{AM}. This uses a finite interval. At a given record use a $k$-pattern on a slightly larger interval to which comparison is possible. This comparison on the required margin is a finite constructible condition over $k$, hence holds on a neighborhood of the record. The whole finite diagram there is obtained by extension of scalars from the fixed diagram over $k$. Thus its isomorphism class up to extension is locally constant, proving the asserted property.
+
+Use the first paragraph of the conclusion to write the objects over $k$ as $M',M''$. If the finite diagrams are isomorphic, then over some extension $F/k$ there is a natural isomorphism on all compact objects over $k$ with values extended to $F$. Indeed impose the matrix equations for naturality and for inverse maps, again using finite solvability. Write $M'$ as a filtered colimit of compact objects $T_\nu$ over $k$. There is an isomorphism
+\begin{equation}\label{ad:lift}
+        \Hom(M'_F,M''_F)\xrightarrow{\ \sim\ }
+                               \lim_\nu\Hom((T_\nu)_F,M''_F).
+\end{equation}
+By \cite[Section 2]{DE} the left side is the dual of $H^1J(M''_F,M'_F)$, where $J$ is composition through compacts. The latter space is $\colim_\nu\Ext^1(M''_F,(T_\nu)_F)$ and compact duality proves \eqref{ad:lift}. Apply the natural isomorphism to the structure maps from the $T_\nu$. The resulting map in \eqref{ad:lift} induces the required isomorphism on every shift of $G$, since maps from a compact to $M'$ factor through some $T_\nu$ and extend by scalars. Thus the map is invertible. The converse is immediate.
+\end{proof}
+
+Equivalence of records below means this equivalence of the $M$ over an extension. It is a closed relation on any compact set under consideration. At equivalent records the two actions $Z$ are also equivalent by property \textup{(ii)}. When several are realized over the same field all these assertions hold over one extension of that field. Indeed the actions over $k$ just constructed eliminate the choice of embeddings of the fields of the records.
+
+\subsection{Limits of diagrams}
+We use a nonprincipal ultrafilter $\UU$ on the positive integers. Given fields $K_n$ and a sequence of objects over them whose dimensions on $H^a$ are bounded for each fixed $a$, write $K=\Ulim K_n$ and take the degreewise ultraproduct. Here and below finite exceptions have no effect. We spell out the exactness used in this operation. On complexes take the filtered colimit over sets in $\UU$ of the products over those sets. Products of vector spaces and filtered colimits are exact. The resulting functor is lax symmetric monoidal. In particular the field object is the ordinary ultraproduct field, and the constant algebra gives an action by $A_K$ on the resulting modules. This is an exact functor on the families of modules. In each degree of the underlying cohomology it is the ordinary ultraproduct of vector spaces. Maps from any fixed compact and maps of finite diagrams of compacts commute with the operation, by finite constructions and summands. For matrix actions the result after $i^*$ is given by the ultraproduct matrices, by naturality in the algebra. When the records converge this realizes the limit record. These arguments use only limits and colimits of modules as in \cite{HA}.
+\section{A bound for simultaneous evaluations}\label{ad:sim}
+
+Fix an absolutely indecomposable compact mouth $X$ over $k$. For a record write $U=\Hom(X_K,M)^\vee$, $v=\dim U$ and
+\[
+          X_K\longrightarrow M\otimes U\xrightarrow{w}N
+                                  \longrightarrow X_K[1]
+\]
+for the evaluation triangle. Suppose $v=r_0>0$. We use \cite[Lemma 2.2]{OS}, which identifies $\Hom(M,N)$ with $U\oplus U$ by the two end coordinates in the bases given by $w$. For all sufficiently large $a>0$ the action on $H^a$ of a map with coordinates $(z_+,z_-)$ is $H^a(w)(1\otimes z_+)$, and for all sufficiently negative $a$ the corresponding formula uses $z_-$. Indeed equality at an end implies equality on the underlying graded cohomology sufficiently far there. Use a basis of the finite-dimensional space of maps. Call $s_0$ a bound if both assertions hold for $|a|>s_0$, with $w$ invertible there.
+
+\begin{lemma}\label{ad:meas}
+One can choose a measurable bound on the indicated records, unchanged by extensions and equivalences.
+\end{lemma}
+\begin{proof}
+Use the least nonnegative bound large enough also for $H^a(X_K)$ and $H^{a+1}(X_K)$ to vanish for $|a|>s_0$. For a finite list of such degrees, require that for every pair $(z_+,z_-)$ the indicated actions in that list be realized by a single map $M\to N$. These are conditions on finite-dimensional linear maps. For a convergent sequence of records in our set, the ultraproduct comparison on $\Hom(M,N)$ is an isomorphism. Indeed use the short exact sequence
+\[
+           0\longrightarrow U\longrightarrow\Hom(M,N)
+                        \longrightarrow\Ext^1(M,X_K)\longrightarrow0.
+\]
+The first space commutes with the ultraproduct. The same holds for the last space by compact duality, since the perfect pairing is the Serre trace of the composite at $X_K$, compatible with the ultraproduct. Exactness follows from \cite[Lemma 2.2]{OS} or the triangle. The same argument works for scalar extension. Thus the finite conditions are locally constant on the indicated set by passage to a subsequence if necessary.
+
+Requiring them for every finite list suffices by finite-dimensional linear solvability. A simultaneous solution has the given coordinates since the identities act nontrivially arbitrarily far at either end. It is therefore the unique lift. This gives measurability, and the definition gives the invariance.
+\end{proof}
+
+Fix a compact set $K_0$ of these records, with the same $v=r_0>0$, same parity and a uniform bound $s_0$. Let $\T$ be a finite list of compact tests over $k$ with specified maps between them, always including $X$. At a finite set $H$ of shifts of a single sample, use the path realization of \cite[Proposition 3.1]{OS}. For every edge there are two incident maps from the copies of $M_j$ at its endpoint occurrences. They are specified up to scalars in that realization. Say that the edge passes the tests if both incident maps are isomorphisms on $\Hom(T_K,-)$ for every $T\in\T$.
+
+\begin{proposition}\label{ad:bound}
+Fix a positive integer $d$. Suppose $z,z'\in K_0$ are equivalent records, possibly equal. There is a relatively open set $V$ containing both in $K_0$ with the following property. For any $1\le |H|\le d$ with the shifted records all in $V$, at most $r_0$ edges of the cyclic path fail the tests.
+\end{proposition}
+\begin{proof}
+Suppose otherwise. Take sequences of counterexamples with the records tending to the set $\{z,z'\}$. Pass to a fixed number $h$ of shifts, labeled $1,\ldots,h$, with each record converging to one of the two points. Denote the corresponding shifted objects by $M_s$ for these labels. Pass also to a fixed pattern of the $hr_0$ occurrences around the path and mark $r_0+1$ failing edges with particular failed isomorphisms on tests.
+
+Use the path realization in each example. Thus
+\[
+       W=\bigoplus_{s=1}^h M_s\otimes U_s,\qquad
+       X_K\longrightarrow W\xrightarrow{w_H} N_H
+                                 \longrightarrow X_K[1].
+\]
+A basis of $U_s$ is indexed by the occurrences at $s$. Write $e$ for the projector on one of the edge summands. The components of $e w_H$ vanish except at its incident occurrences. There is also the projection $\pi_s\colon N_H\to N_s$ from the evaluation at all the shifts to that at $s$ alone. At either end, in the coordinates of $w_H$, $e$ selects the one incident occurrence there. In particular if this occurrence is $(s,a)$, the composite
+\[
+          M_s\xrightarrow{(s,a)} W\xrightarrow{w_H}N_H
+                        \xrightarrow{e}N_H\xrightarrow{\pi_s}N_s
+\]
+on $H^l$ sufficiently far at that end is the inclusion of the corresponding basis vector followed by $H^l(w_s)$. It is zero there for the other basis vectors at $s$. The bound $s_0$ works uniformly for these claims, since this is a map to the \emph{single} evaluation $N_s$. The same statement applies to every diagonal block at every vertex.
+
+Take the ultraproduct, extending the coefficient field further if necessary. All objects used have bounded dimensions in each fixed degree by the triangles and convergence of the records. By Lemma~\ref{ad:base} the $h$ objects at the vertices now identify with one exceptional object $M_*$ unbounded on both sides. The $U_s$ retain their bases. Each summand projector still has nonzero image, by the preceding formula and unboundedness. More precisely the diagonal blocks at the ends are still the prescribed coordinate projectors. To see this, apply the uniform formula in each degree $|l|>s_0$ and use the scalar endomorphisms at each end of $M_*$. The off-diagonal blocks between distinct vertices need not stay zero under this passage.
+
+The new evaluation has cofiber
+\[
+                   M_*^{(h-1)r_0}\oplus N_* ,
+\]
+where $N_*$ is the single evaluation cofiber with $M_*$. Indeed all the $h$ evaluations become copies of the same evaluation up to change of basis. The object $N_*$ has exactly $r_0$ indecomposable summands by \cite[Lemma 2.2]{OS} and indecomposability of $X_K$. None is $M_*$, since $\Hom(M_*,N_*)$ maps onto all the end coordinates. We have $hr_0$ nonzero summands in the ultraproduct decomposition. Thus each is indecomposable and exactly $(h-1)r_0$ of them are copies of $M_*$.
+
+For each of these copies both incident maps are nonzero by the diagonal calculation, hence are isomorphisms between copies of the same exceptional object. If both incidences at one occurrence were combined in the fiber presentation, the edge would form a cycle by itself. This can happen here only for $hr_0=1$, where there is nothing to prove. In all other cases each of the two incident maps is the corresponding single component of the evaluation arrow. The asserted invertibility contradicts the $r_0+1$ marked failures, since the finite tests commute with the ultraproduct.
+\end{proof}
+\section{Intervening occurrences}\label{ad:between}
+
+Fix a finite interval of integers $J$ and take its cyclic order with multiplicities $v_j(X)$. For a subset $H\subset J$ erase the other vertices. We use an observation about the path composition of \cite[Proposition 4.1]{OS}.
+
+\begin{lemma}\label{ad:subquotient}
+Suppose an edge from an occurrence at $i$ to one at $i'$ in the order over $H$ passes the tests. For every occurrence at $j$ in its open arc over $J$,
+\[
+               \dim\Hom(T_K,M_i)\le\dim\Hom(T_K,M_j)
+                                                \qquad (T\in\T).
+\]
+The same holds with $i'$ in place of $i$. If equality holds throughout, the diagrams of $\Hom(-,M_i)$ and $\Hom(-,M_j)$ on these tests are isomorphic.
+\end{lemma}
+\begin{proof}
+Let $D$ be the edge over $H$. Write the path over $J$ with internal vertices $a_1,\ldots,a_{l-1}$ and edges $D_1,\ldots,D_l$. Its composition is the triangle
+\[
+           \bigoplus_{u=1}^{l-1} M_{a_u}
+                 \xrightarrow{d}\bigoplus_{u=1}^{l} D_u
+                          \longrightarrow D.
+\]
+The two outer incident maps into $D$ factor through $D_1,D_l$ respectively. For $x\in\Hom(T_K,M_i)$ choose $y\in\Hom(T_K,M_{i'})$ giving the same image in $\Hom(T_K,D)$. The difference on the two outside components lifts along $d$ to a tuple $(w_u)$ of maps to the internal copies. Fix the occurrence $a_m=j$. All possible pairs $(x,w_m)$ so obtained form a linear relation natural under precomposition. It surjects onto the first space. Its projection to the second is injective. Indeed if $w_m=0$, the part with $u<m$ already lifts the first outside component alone, by the two incident entries of each column of $d$. Thus the image of $x$ in $\Hom(T_K,D)$ is zero, whence $x=0$. This proves the inequality. Under equality both projections are isomorphisms, giving isomorphisms natural on the tests. The same argument starts at the other end.
+\end{proof}
+
+We record the uniform consequence for a compact set $K_1$ of records, now permitting finitely many different positive values of $v$ and both parities, still with a uniform bound $s_0$. Take a relatively open set $V$ in a single $(v,\text{parity})$ stratum furnished by Proposition~\ref{ad:bound} with $r_0=v$ and $d=2(r_0+1)$. In $J$ retain all vertices whose records belong to $V$. At most $r_0$ of the resulting edges fail the tests, independently of the length of $J$. Indeed otherwise retain just the endpoint vertices of $r_0+1$ failures. These edges persist with their incident maps, by \cite[Proposition 4.1]{OS}. The endpoint vertices number at most $d$, which contradicts the proposition. The same assertion applies to any subset of the vertices in $V$.
+
+\begin{proposition}\label{ad:neighbors}
+Fix $K_1,\T$ as above. For any $J$ consider directed consecutive pairs in its cyclic order with both endpoint records in $K_1$. With at most a constant number of exceptions, independent of $J$ and the sample, the two endpoint diagrams on $\T$ are isomorphic.
+\end{proposition}
+\begin{proof}
+By compactness and Proposition~\ref{ad:bound} with $z=z'$, partition $K_1$ into finitely many classes each contained in such a $V$. Erase all but the vertices of one class. Mark the initial and final occurrences of the failed edges. The total number of marks over all classes is bounded by twice the sum of the corresponding $r_0$. If the class occurs at just one vertex, we may mark all its occurrences as well, within the same bound after increasing it.
+
+Take a pair with neither occurrence marked. If both are in the same class the edge itself passes the tests, which gives the assertion. Otherwise the second lies in the open arc of the first to the next occurrence of its own class, and the first in the open arc from the preceding occurrence of the second class to the second. Both edges pass the tests. Lemma~\ref{ad:subquotient} in the two directions yields equality of dimensions and then an isomorphism of diagrams. Pairs with a mark contribute only boundedly many exceptions.
+\end{proof}
+
+There is a useful uniform strengthening. Given an open neighborhood $\mathcal W$ of the equivalence relation in $K_1^2$, all but boundedly many of the indicated pairs belong to $\mathcal W$. In fact the complement is compact. Lemma~\ref{ad:base} covers it by finitely many failures of isomorphism on finite test diagrams. Include all these in $\T$.
+\section{Selection of adjacent returns}\label{ad:select}
+
+We first choose $X$. At almost every sample some shift of $G$ has a nonzero map to $M$. By Lemma~\ref{ad:base} we can work with a form of $M$ over $k$. The hypotheses on the form follow from the finite restriction calculations for maps and faithful scalar extension. Apply \cite[Theorem A]{OD} to obtain an indecomposable compact $X$ over $k$ with $v_0(X)=1$. It is a mouth by \cite[Theorem B]{CW}. The degree-zero endomorphism algebra stays local after extension, since the residue field is $k$, and the same argument gives the mouth property after extension. There are countably many compact objects over $k$ up to equivalence \cite[Section 2]{AM}. Thus choose one $X$ with
+\[
+                         c=\Prb(v_0(X)=1)>0
+\]
+in the given distribution of even translates.
+
+Use also the distribution obtained by mixing this distribution equally with its translate by one, retaining the parity. This is stationary for translation by one. Put $v=v_0(X)$. It has finite expectation by a finite construction of $X$ from $G$ and the expectation estimate in \cite[Section 3]{AM}. We can choose a compact set $K_1$ of the kind used in Section~\ref{ad:between} such that in the mixed distribution
+\begin{equation}\label{ad:small}
+                   \EE\big[v\,{\bf1}_{\text{outside }K_1}\big]<c/16.
+\end{equation}
+Indeed one may first discard $v=0$, cut off large $v$ and the bound in Lemma~\ref{ad:meas}, and use inner regularity on the countable product of compact metrizable spaces. Use the full measure good sets in Section~\ref{ad:records} throughout.
+
+We can impose one more condition on $K_1$. For each finite range of degrees the bounds needed in the closing calculation of \cite[Section 4]{GS} may be taken uniform on $K_1$. We recall that calculation. For the complexes $D(Z)$ of \cite[Lemma 4.1]{DE} fix a finite set of cohomological degrees and any integer $a>0$. A sufficiently large radius $R$ ensures that a local solution on this radius agrees in radius $a$ with a global cocycle. The bound is measurable and can be chosen to work for all equivalent actions, by \cite[Lemma 3.1]{GS}. Impose a common upper bound on each of these countably many functions, discarding a summable sequence of arbitrarily small amounts for the finite measure $v\,d\Prb$ before choosing the compact subset. In particular, for a given finite range one first chooses a common radius for the required solutions one degree lower and then an outer radius at that common radius for the solutions in the given degrees. This supplies common radii for the proof of \cite[Lemma 4.1]{GS} at any two points of $K_1$.
+
+Fix $b>0$. In $K_1$ let $K_e$ denote the compact part of even parity with $v=1$. Consider the compact relation of equivalence in $K_e^2$. By Proposition~\ref{ad:bound} cover it by finitely many products $V\times V$, using as tests all shifts of $G$ for $H^a$, $|a|\le b$, and $X$. The relative open sets $V\subset K_e$ use $d=4$. For a consecutive pair in the order over $J$ with both records in such a $V$, its edge is unchanged when retaining just the vertices in $V$. Thus, apart from a bounded number of pairs, the edge passes these tests by Section~\ref{ad:between}. The same holds after retaining just the two endpoints.
+
+Enlarge the test list for Proposition~\ref{ad:neighbors} as necessary. Apart from boundedly many pairs in $K_1^2$ starting in $K_e$, the second belongs to $K_e$ and the pair belongs to one of the products just chosen. This uses the strengthening of that proposition, since equivalence preserves both the parity by the index and the dimension $v$. We may impose at the same time the following requirements on the pair.
+\begin{enumerate}
+\item Its distance in the product topology to the equivalence relation is less than $1/b$, in a fixed compatible metric.
+\item The two records admit a comparison of their graded actions on a prescribed finite interval, including the margins for a correction on any prescribed smaller radius $R_b\ge b$.
+\item Their integer separation is larger than any prescribed finite $l_b$.
+\end{enumerate}
+
+For \textup{(ii)}, one needs a comparison for two actions already given in the same field. For equivalent records the two actions are isomorphic over an extension by Lemma~\ref{ad:base}, even for independent embeddings of the record fields. The existence of the finite comparison thus holds for all joint records over each such pair. It holds over a neighborhood of the relation in $K_1^2$. Otherwise take a convergent sequence of failures approaching the relation and use the ultraproduct of the two actions together. Their limit records are equivalent, so the finite equations are soluble over an extension of the ultraproduct field. They are soluble over that algebraically closed field and hence along the ultrafilter, a contradiction. Here the last implication follows by constructibility and the finite Boolean combinations of polynomial tests. For \textup{(iii)} the finitely many nontrivial translates by at most $l_b$ give closed graphs in $K_1^2$ disjoint from equivalence, by exceptionality. Translation of the entire matrix record includes the usual signs for shifts. Within $K_e$ the two occurrences in a nontrivial cycle are at different integers.
+
+Take $J=[0,2n)$ in the original distribution, with $n$ arbitrarily large. The expected number of even vertices with $v_j=1$ is $nc$. The expected number of occurrences outside $K_1$ is less than $nc/8$ by \eqref{ad:small}. Thus some sample has at least $3nc/4$ more even simple occurrences than twice the number of occurrences outside $K_1$. This uses measurability only for the numbers of occurrences in the specified record sets. At most twice the latter number of directed pairs can meet an outside vertex. All the other exclusions above cost a bounded number independent of $n$. Choose $n$ sufficiently large and take one of the remaining pairs beginning at an even simple occurrence. Both vertices are even and simple. They are consecutive in a specified direction, which is retained on erasing the vertices outside the closed integer interval between them. Translating by the smaller integer puts the endpoints at $0,L$ and preserves the cyclic orientation.
+
+This proves \textup{(i)} and the assertion on $p,q$ of \textup{(ii)} of Theorem~\ref{ad:main}. The vanishing for $\Hom(M_j,D)$ follows from \cite[Theorem A]{OS}. In the triangle of \cite[Section 2]{DE}, the map $\Hom(M_{j+1},D)\to H^0 R(M_{j+1},D)$ is surjective for every $j$ by the incident maps and vanishing of the target elsewhere. Hence
+\[
+         H^0 J(M_j,D)=0,\qquad
+                \Hom(D,M_{j+1})=H^0 J(M_j,D)^\vee=0
+                                                \quad (0<j<L),
+\]
+as required.
+\section{At the two cuts}\label{ad:last}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{ad:main}]
+Choose $R_b$ sufficiently large for the common bounds in Section~\ref{ad:select} on the degrees $-b,\ldots,b+2$, for the exchange of tails of \cite[Lemma 4.1]{IN}, and for the relations of $\ga$. Choose $l_b$ larger than $10R_b$ and large enough that the correction at $L$ leaves the data at $0$ unchanged. The finite comparison in Section~\ref{ad:select} and \cite[Proposition 3.3]{IN} allow the data about $L$ to be made identical to those at $0$ in radius $R_b$ by changing the action by equivalence. All the conclusions concerning the maps are invariant under this change.
+
+Repeat the corrected interval $[0,L)$ with period $L$. The relations hold at the cut by agreement of the data. The class is $\gamma$ by exchange of tails with the original sample, using the common interval about zero. This gives an object $P$ of $\C_K\otimes\Perf(K[u,u^{-1}])$, $|u|=-L$, by restriction along $i$ and smoothness. As in \cite[Sections 4--5]{GS}, writing $h_j=\dim\Ext^j(P,P)$, we have
+\[
+                 h_j+h_{j-1}\le {\bf1}_{j=0}+2{\bf1}_{j=1}
+                         +{\bf1}_{j=2}\qquad(-b\le j\le b+2).
+\]
+Indeed the complexes on the original sample and on finite support have cohomology dimensions $\mathbf{1}_{j=0}+\mathbf{1}_{j=1}$ and $\mathbf{1}_{j=1}+\mathbf{1}_{j=2}$ respectively, by exceptionality and duality. The closing inequality uses only the common radii, the agreement at the cuts and the connecting isomorphism at one end, which holds for the exceptional object unbounded on both sides. Since $h_1=h_0\ge1$, the desired small-degree assertion follows. No cost comparison for this particular return is needed.
+
+Take $b\to\infty$. By compactness pass to a subsequence with both initial records convergent in $K_e$. They are equivalent in the limit. On every fixed interval around the origin the corrected data are unchanged for large $b$, and around $L$ they agree with those at the origin. Thus the common limit, understood by the polynomial records or realized by an ultraproduct, is a presentation of an exceptional object, as asserted.
+\end{proof}
+
+We make explicit a consequence useful for mapping complexes. Use $Z_b$ for the corrected graded action at zero, $Z'_b=Z_b[L]$ for the action at the other cut. In a degreewise ultraproduct they give the very same action $Z_*$. By the isomorphisms on $H^a$ of Theorem~\ref{ad:main}\textup{(ii)}, the two maps
+\[
+                        i^* Z_* \rightrightarrows D_*
+\]
+are equivalences. Since the source is exceptional they agree up to a nonzero scalar. In particular the two maps agree up to scalar in the stable category, and this equality is stronger than equality of their actions on the graded vector spaces.
+
+The theorem concerns two shifts within a sample and a single interval of the grading. The cyclic order on all occurrences may still be dense. No global isolation of either endpoint in that order is used.
+\begin{thebibliography}{AM}
+\bibitem[AM]{AM} \emph{Attainment of the periodic minimum in Calabi--Yau dimension one}, preliminary manuscript 63.
+\bibitem[CW]{CW} \emph{Cyclic words and compact objects in dimension one}, preliminary manuscript 66.
+\bibitem[DE]{DE} \emph{Duality at the ends in Calabi--Yau dimension one}, preliminary manuscript 62.
+\bibitem[EP]{EP} \emph{Excluding a periodic test in dimension one}, preliminary manuscript 70.
+\bibitem[GS]{GS} \emph{Gaps in periodic self-extensions in dimension one}, preliminary manuscript 64.
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[IN]{IN} \emph{A finite interval for negative $K$-theory}, preliminary manuscript 46.
+\bibitem[OD]{OD} \emph{One-dimensional tests in Calabi--Yau dimension one}, preliminary manuscript 65.
+\bibitem[OS]{OS} \emph{The order of the shifts in dimension one}, preliminary manuscript 71.
+\bibitem[RB]{RB} \emph{A rank bound for the first negative group in Calabi--Yau dimension one}, preliminary manuscript 60.
+\end{thebibliography}
+\end{document}

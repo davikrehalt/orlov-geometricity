@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{The first obstruction in diagonal dimension one}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\crit}{\mathfrak o}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Cone}{\operatorname{cofib}}
+\title{The first obstruction in diagonal dimension one}
+\hypersetup{pdftitle={The first obstruction in diagonal dimension one}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+For a smooth proper linear category of diagonal dimension at most one over an algebraically closed field, we construct a finite list of generators on which the first obstruction to realizing a graded diagram as an exact functor is complete. Realizations are unique up to equivalence. The assertion holds for any idempotent-complete stable target and persists on enlarging the list. In particular the graded mapping algebra of this list together with its universal Massey product determines the category. The proof modifies a section of the first bar augmentation by factoring certain arrows through radical maps.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed and $\C$ a smooth proper $k$-linear stable $\infty$-category. All categories are idempotent-complete, and functors are linear and exact unless specified otherwise. Suppose the diagonal of $\C$ is a summand of a cone between finite sums of exterior products. In the terminology of Elagin and Lunts \cite{EL}, the diagonal dimension is at most one. Allowing summands also in the two terms gives the same condition by adding complements.
+
+For a finite list $P=(P_i)$ write $R(i,j)=H^*\Map_\C(P_i,P_j)$ and use $R$ also for the graded algebra with these vertices. A graded diagram $V$ in $\D$ consists of objects $V_i$ and graded maps
+\[
+                  R(i,j)\longrightarrow H^*\Map_\D(V_i,V_j)
+\]
+preserving identities and products. Its morphisms have components in $H^0$ and commute with every homogeneous arrow. Denote this additive category by $\cR_P(\D)$. A realization of $V$ is an exact functor $\C\to\D$ with an isomorphism of its restricted diagram with $V$.
+
+There is a first obstruction
+\begin{equation}\label{fo:obs}
+          \crit(V)=V_*[m_3^\C]-V^*[m_3^\D]\in
+                    \HH^{3,-1}(R,B_V),\qquad
+          B_V(i,j)=H^*\Map_\D(V_i,V_j).
+\end{equation}
+The bimodule actions use $V$. The universal Massey products are taken on the finite lists in question. Equivalently, vanishing says that one can make the diagram coherent on pairs of composable arrows, with compatible homotopies on triples. We recall this in \S\ref{fo:arity}.
+
+\begin{mainthm}\label{fo:main}
+There is a finite list $P$ of indecomposable objects generating up to summands, without repetitions up to shift, such that the following statements hold for every stable $k$-linear target $\D$.
+\begin{enumerate}
+\item A graded diagram has a realization if and only if $\crit(V)=0$.
+\item Two functors with isomorphic restricted diagrams are equivalent. Every summand of a realized diagram is realized by a summand of the functor.
+\end{enumerate}
+These assertions persist on adjoining finitely many further indecomposables without repetitions up to shift.
+\end{mainthm}
+
+The uniqueness is of the functor up to equivalence. We do not assert that a prescribed isomorphism lifts, or that the space of lifts is contractible. We give a more precise comparison of morphisms in Proposition~\ref{fo:radlift}.
+
+\begin{mainthm}\label{fo:recognition}
+For a list as in Theorem~\ref{fo:main}, suppose a second category has a generating list with an isomorphism of the graded mapping algebras preserving vertices and carrying one universal Massey product to the other. Then the categories are equivalent.
+\end{mainthm}
+\begin{proof}
+The graded isomorphism gives a diagram with zero obstruction. A realization is fully faithful on the generators and hence on their stable closure under summands. The image generates.
+\end{proof}
+
+For modules, Benson, Krause and Schwede \cite[Theorems 3.7 and 6.2]{BKS} identify the first obstruction with the obstruction to being a summand of a realizable module. The issue here is lifting the summand and proving uniqueness. For other recognition results using a universal Massey product, in the presence of cluster tilting objects, see \cite{JKM}.
+
+In \S\ref{fo:simple} we give a consequence for geometricity. For suitable lists every vertex simple with zero obstruction has projective dimension at most one. If all the simple obstructions vanish the category has a full exceptional collection.
+\section{Factoring arrows}
+
+Use the Serre functor $\bS$ and write $\tau=\bS[-1]$. By properness and idempotent completeness every object is a finite sum of indecomposables with local endomorphism rings in degree zero. We use the radical in degree zero, treating a homogeneous map by shifting its target. Between indecomposables the radical consists of the nonisomorphisms. No nonzero indecomposable is isomorphic to a nontrivial shift of itself, by properness.
+
+\begin{lemma}\label{fo:loop}
+For every indecomposable $Y$, each radical map $\tau Y\to Y$ is a sum of composites of two radical maps.
+\end{lemma}
+\begin{proof}
+We include the argument, in particular the case $\tau Y\simeq Y$. Take the Auslander--Reiten triangle
+\[
+             \tau Y\longrightarrow E_Y\longrightarrow Y
+                       \xrightarrow{\delta_Y}\bS Y
+\]
+in which $\delta_Y$ corresponds by duality to the residue functional on $H^0\End(Y)$. A non-retraction to $Y$ is killed by $\delta_Y$, since all its composites with maps out of $Y$ have zero residue. Thus it factors through $E_Y$. Dually a non-section out of $\tau Y$ factors through $E_Y$. The two almost split maps are radical and minimal. For instance a zero summand of the map to $Y$ splits off from $\tau Y$, impossible by indecomposability and $\delta_Y\ne0$. This gives minimality by the Fitting decomposition. The dual argument applies at the other end.
+
+Call a radical map between indecomposables irreducible if it is nonzero modulo the square of the radical. The indecomposable summands of $E_Y$ are precisely the sources of irreducible arrows to $Y$, and also the targets of irreducible arrows out of $\tau Y$. Indeed the factorization property gives one inclusion. If a component of a minimal almost split map were a sum of products of two radical maps, factoring the last maps through the almost split map would replace the corresponding identity column by a radical column, contradicting minimality.
+
+An irreducible map $\tau Y\to Y$ therefore requires both $\tau Y$ and $Y$ as summands of $E_Y$. For $h(Z)=\dim_k H^*\Map(Y,Z)$ we have
+\[
+                        h(E_Y)<h(\tau Y)+h(Y)
+\]
+because $\delta_Y$ is nonzero. This rules out $\tau Y\not\simeq Y$.
+
+Suppose $\tau Y\simeq Y$ and $E_Y$ contains $Y$. Then $h$ is invariant under $\tau$. Consider the undirected graph of $\tau$-orbits joined by irreducible arrows, starting at $Y$. If orbits are adjacent, each occurs among the middle summands for a representative of the other, by the two descriptions above. The graph is locally finite. All orbits reached are finite, since a power of $\tau$ fixing a vertex permutes the summands in its middle term.
+
+On a simple path with values $h_0,h_1,\ldots$ starting at $Y$ we have $h_1<h_0$, using the summand $Y$ and strict inequality at $Y$. At every interior vertex,
+\[
+                           h_{j-1}+h_{j+1}\le2h_j.
+\]
+This follows by applying $\Map(Y,-)$ to its triangle. The successive differences are therefore strictly negative. Nonnegativity bounds the length of every simple path. The component consists of finitely many indecomposables.
+
+The shift $Y[1]$ is outside this component, since otherwise shift would permute the finite component. Every map from the component to $Y[1]$ factors through the left almost split map at its source. Its middle summands are still in the component. Iteration forces the map to vanish, by nilpotence of the radical of the finite-dimensional endomorphism algebra of the sum of the component. This contradicts $\delta_Y\colon Y\to Y[1]$.
+\end{proof}
+\section{A section of the first bar augmentation}
+
+Take a finite generating list of indecomposables without repetitions up to shift. Let $J$ be the graded radical, so $R/J$ is the product of the vertex fields. Here $J$ is nilpotent. Indeed in a nonzero product of homogeneous radical maps all the partial targets with their shifts must admit nonzero maps in degree zero from the initial object. Only a finite list of shifts is possible by properness. Apply ordinary radical nilpotence to the sum of this list, for each initial vertex.
+
+Write $Q_0$ for simultaneous evaluation before taking its counit, and let $T$ be the cofiber of $Q_0\to\one_\C$. The normalized bar has first two terms
+\[
+   Q_0=\bigoplus_i P_i\otimes\Map(P_i,-),\qquad
+   Q_1=\bigoplus_{i,j}P_i\otimes J(i,j)\otimes\Map(P_j,-).
+\]
+Here a graded vector space denotes the split complex, with choices of representatives. Let $F$ be the cofiber of the difference of the two compositions $Q_1\to Q_0$. Its augmentation $e$ occurs in a triangle
+\[
+                      F\xrightarrow e\one_\C\longrightarrow T^2 .
+\]
+Equivalently these are the first two lengths of the normalized two-sided bar. The next term, before its shift, has two consecutive radical slots. Its attaching map $Q_2[1]\to F$ is killed by $e$ and projects to $Q_1[1]$ by the three ordinary faces, the middle one with the opposite sign. These statements follow either from the skeletal filtration or by the two evaluation triangles and their next connecting map. For the bar conventions see \cite[\S2]{Bar}.
+
+For a suitable initial list, $e$ has a section. Indeed include the indecomposable summands up to shift of the output objects of the exterior products in the hypothesis. They generate by evaluating the diagonal. Each such product is killed by $\one_\C\to T$ applied on the output side. A cone between two sums of such products is killed by the twofold composite, by factorization and naturality, and likewise any summand. This gives the section.
+
+\begin{proposition}\label{fo:section}
+After a finite enlargement there is a section $s$ of $e$ such that, for each $P_i$,
+\[
+                 s_{P_i}-\iota_i\colon P_i\longrightarrow F(P_i)
+\]
+factors through a finite sum of shifts of generators by a radical map out of $P_i$. Here $\iota_i$ is the canonical map through the identity summand of $Q_0(P_i)$. The property holds for every further enlargement.
+\end{proposition}
+\begin{proof}
+Project a section to $Q_1[1]$. Serre duality and Yoneda identify its class with a finite sum of terms
+\begin{equation}\label{fo:pair}
+ a\colon P_i\to P_j[p],\qquad
+ b\colon \bS P_j[p-1]\to P_i ,
+\end{equation}
+where $a$ ranges through homogeneous bases of the radical. In fact
+\[
+ \Nat(\one_\C,P_i\otimes\Map(P_j,-)[1-p])
+                         \simeq \Map(\bS P_j,P_i[1-p]).
+\]
+On evaluation at $X$, contracting the coefficient against a homogeneous map $X\to\bS P_j$ with the appropriate shift gives composition with $b$.
+
+Whenever $b$ is invertible, $a$ becomes a radical map $\tau(P_j[p])\to P_j[p]$. Apply Lemma~\ref{fo:loop} and write $a$ as a sum of products $vu$ of radical maps, absorbing shifts in the intermediate objects. Adjoin representatives of the finitely many intermediate indecomposables. The old section maps to a section for the enlarged list by inclusion of bar terms.
+
+For each product, add to the section the appropriate signed composite through $Q_2[1]\to F$, using the word $(u,v)$ and coefficient $b$. By the three faces this subtracts the product term and adds two single-arrow terms with coefficients obtained by composing $b$ with $u$ or with the Serre translate of $v$, with shifts. Both coefficients are radical. The augmentation is unchanged. Thus all coefficients in \eqref{fo:pair} can be taken radical. They stay radical under any further enlargement.
+
+On evaluating at $P_i$, the projection of $s_{P_i}$ into $Q_1(P_i)[1]$ now has only radical components, by the contraction formula. The projection of $\iota_i$ is zero. The difference lies in the fiber $T^2(P_i)[-1]$ of $e_{P_i}$. Its map to $Q_1(P_i)[1]$ is split injective in the stable category. Indeed $T(P_i)$ is a sum of shifts of generators by splitting off the identity, and evaluation on this sum is split. The inclusion of the fiber into the second bar piece is exactly the resulting shifted fiber inclusion. Composing with a retraction gives the stated factorization.
+\end{proof}
+
+We may take one common list for $\C$ and $\C^{\op}$ by applying the proposition to each and taking the union.
+\section{Lifting summands}
+
+Fix the list and section of Proposition~\ref{fo:section}. Write $\res B$ for the graded diagram of a functor $B\colon\C\to\D$. In $\cR_P(\D)$ let $\cI$ consist of those maps $w\colon V\to W$ whose component at $i$ is a sum of composites
+\begin{equation}\label{fo:fac}
+ V_i\xrightarrow{V(a)}V_j[p]\longrightarrow W_i,\qquad
+                              a\in J^p(i,j).
+\end{equation}
+The second arrows are arbitrary degree-zero maps. The superscript $p$ here denotes cohomological degree. This is an ideal. For a composite of $n$ members, naturality moves the radical arrows to the source, giving products of $n$ radical arrows there. Hence $\cI$ is nilpotent, with an exponent independent of $\D$.
+
+\begin{proposition}\label{fo:radlift}
+Restriction modulo $\cI$ is full on the given functors and has nilpotent kernel on degree-zero maps. Consequently restricted diagrams detect equivalence classes and their summands lift.
+\end{proposition}
+\begin{proof}
+Let $u\colon\res B\to\res B'$ be a map of diagrams. It gives a map
+\[
+                             \widehat u\colon BF\to B'F.
+\]
+Indeed on $BQ_0,BQ_1$ use its components on the output factors. Compatibility with the face using the input is automatic, and for the other face choose homotopies for the finitely many homogeneous basis arrows. This gives a map of cofibers, compatible with the maps from $BQ_0$. Consider
+\[
+                 B\xrightarrow{Bs}BF\xrightarrow{\widehat u}B'F
+                                      \xrightarrow{B'e}B' .
+\]
+Using the identity summand $\iota_i$ of Proposition~\ref{fo:section} in place of $s_{P_i}$ gives the prescribed component of $u$ at $P_i$. The difference has form \eqref{fo:fac}. This proves fullness modulo $\cI$.
+
+The kernel of restriction itself has square zero on degree-zero maps. If a transformation vanishes at all $P_i$, it vanishes after precomposition with $Q_0$ and $Q_1$. A composite of two such transformations vanishes after precomposition with $F$ by the triangle rule, hence vanishes by the section. Together with nilpotence of $\cI$ this proves the assertion on the kernel.
+
+An isomorphism and its inverse now lift modulo nilpotents, giving an equivalence since both composites are invertible. An idempotent in the endomorphisms of a restricted diagram lifts modulo $\cI$ to an idempotent of the functor, by lifting idempotents across a nilpotent ideal. Its restriction is conjugate to the given idempotent. Indeed for idempotents $p,q$ equal modulo a nilpotent ideal, $pq+(1-p)(1-q)$ is an invertible intertwiner. Splitting the lifted idempotent proves the summand assertion.
+\end{proof}
+\section{Realization}\label{fo:arity}
+
+We recall the meaning of \eqref{fo:obs}. Use strictly unital minimal $A_\infty$ presentations on the two lists over the vertex fields, by splitting complexes over $k$ and retaining the identity representatives \cite[\S3]{Ke}. Write $v$ for the graded maps of $V$. The first possible correction to $v$ is a normalized bilinear cochain of internal degree $-1$. The arity-three equation says that its Hochschild coboundary is
+\[
+                 v m_3^\C-m_3^\D(v,v,v)
+\]
+up to the overall choice of sign for the correction. The two terms are cocycles by the arity-four identities. This proves that \eqref{fo:obs} vanishes exactly when the given maps lift through the arity-three equations. The same description on mapping complexes consists of maps $v_1$, homotopies $v_2$ between the two compositions for each pair, and homotopies $v_3$ filling the associativity diagrams for triples. Passing between these descriptions uses just the first three components of transfer and composition. A realized diagram necessarily has zero obstruction.
+
+\begin{lemma}\label{fo:summand}
+If $\crit(V)=0$, then $V$ is a summand of a restricted diagram.
+\end{lemma}
+\begin{proof}
+Use the maps $v_1,v_2,v_3$ just described. Consider the functor $L$ given at $X$ by the cofiber of the two faces, taken with opposite signs,
+\begin{equation}\label{fo:partial}
+ \bigoplus_{i,j} V_i\otimes\Map(P_i,P_j)\otimes\Map(P_j,X)
+        \rightrightarrows \bigoplus_i V_i\otimes\Map(P_i,X).
+\end{equation}
+One face acts by $v_1$, the other by composition in $\C$. We include identity slots here. The maps are natural in $X$ and the coefficients are perfect over $k$.
+
+The identity summands give a map of graded diagrams $V\to\res L$. Indeed for $c\colon P_i\to P_j[p]$ the two composites agree by the relation on $(c,\id_{P_j})$ in \eqref{fo:partial}. To retract this map, at $P_a$ use evaluation by $v_1$ on the right term in \eqref{fo:partial}. On the left term its two composites are homotopic by $v_2$. This gives $r_a\colon L(P_a)\to V_a$ with the required composite on the identity summand.
+
+We verify compatibility with an arrow $c\colon P_a\to P_b[p]$. On the length-zero term, for an input $f\colon P_i\to P_a$ the comparison is the homotopy between $v_1(cf)$ and $v_1(c)v_1(f)$. On the length-one term a pair $f\colon P_i\to P_j$, $g\colon P_j\to P_a$ requires compatibility of this homotopy with the two homotopies defining $r_a,r_b$. The two paths start with $v_1(c)v_1(g)v_1(f)$ and end with $v_1(cgf)$. One multiplies $c,g$ first and the other $g,f$ first, inserting the associators of the two categories. The specified filling is precisely $v_3(c,g,f)$. These homotopies are linear on the tensor products of the mapping complexes, so the comparison descends to the cofiber. This proves naturality of the classes of the $r_a$. There are no further coherences to check for a morphism of graded diagrams.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fo:main}]
+Apply Proposition~\ref{fo:radlift} to the summand in Lemma~\ref{fo:summand}. Further enlargements retain the section of Proposition~\ref{fo:section} with the property used in that proof.
+\end{proof}
+
+The construction selects a summand of a functor. It does not require that the chosen partial system of homotopies itself extend to all arities.
+\section{Vertex simples}\label{fo:simple}
+
+Use a common list for $\C$ and its opposite. Write
+$M_X(i)=H^*\Map(P_i,X)$, a contravariant graded module. By smooth proper duality $\C\simeq\Fun_k(\C^{\op},\Perf(k))$. Theorem~\ref{fo:main} therefore gives a bijection between equivalence classes of objects of $\C$ and isomorphism classes of finite-dimensional graded contravariant modules $M$ with zero first obstruction. In particular this functor on objects preserves indecomposability in both directions.
+
+\begin{lemma}\label{fo:pd}
+If $M_X$ is semisimple, then $M_X$ has graded projective dimension at most one.
+\end{lemma}
+\begin{proof}
+Let $a\colon X\to Q_1(X)[1]$ be the projection of $s_X$. We first show $M_a=0$. For $f\colon P_i\to X$ homogeneous, a component of $af$ after contraction is of the form
+\[
+                   P_i\xrightarrow f X\xrightarrow g\bS P_j
+                              \xrightarrow b P_h ,
+\]
+with shifts understood, where $b$ is radical by the construction in Proposition~\ref{fo:section}. Pair this composite with an arbitrary map $P_h\to\bS P_i$ in complementary degree. The resulting composite $\bS P_j\to\bS P_i$ is the Serre translate of a radical map $d\colon P_j\to P_i$ with shifts. By naturality of the pairing the scalar is, up to sign, the pairing of $g$ with $fd$. This vanishes by semisimplicity. Nondegeneracy gives the claim.
+
+In the two evaluation triangles at $X$ write $c\colon Q_0(X)\to F(X)$ and $q\colon Q_0(X)\to X$. Then
+\[
+                             s_X q=c .
+\]
+Indeed the difference factors through $T^2(X)[-1]$, the fiber of $e_X$, and its projection to $Q_1(X)[1]$ is zero since $M_a=0$ and the source is a sum of shifts of generators. The map from this fiber to $Q_1(X)[1]$ is injective on $M$ by the surjectivity of evaluation on $M$. Thus the difference is zero already in the fiber.
+
+It follows that $T(X)$ is a summand of $Q_1(X)[1]$. To see the compatibility of the two maps on cofibers, split $F(X)$ by $s_X$ as $X\oplus T^2(X)[-1]$. The map $c$ has coordinates $(q,0)$. Now $M_{T(X)}[-1]$ is the kernel of $M_{Q_0(X)}\to M_X$ and is projective. This proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{fo:sim}
+For a vertex simple $L_i$ the following are equivalent.
+\begin{enumerate}
+\item Its first obstruction vanishes.
+\item It is realized by an object of $\C$.
+\item It has graded projective dimension at most one.
+\end{enumerate}
+In this case its realization is exceptional. If the conditions hold for every vertex, the category has a full exceptional collection and is geometric.
+\end{corollary}
+\begin{proof}
+The theorem and lemma give the first implications. A projective resolution of length one lifts by taking the cofiber of the corresponding map of sums of shifted generators. This proves the converse.
+
+In the minimal resolution of $L_i$ the degree-zero projective is represented by $P_i$. The first projective, if present, has no summand represented by a shift of $P_i$. Otherwise a radical homogeneous endomorphism of $P_i$ would induce a monomorphism on its representable module, impossible by radical nilpotence. Applying maps into the realizing object to the lifted resolution gives its exceptionality.
+
+Finally, when every simple has projective dimension at most one, the radical of each representable is a sum of shifted representables. Each nonzero irreducible arrow into a vertex therefore comes from a vertex with strictly smaller total dimension of its representable. All radical maps are sums of products of such arrows by nilpotence. Ordering by this dimension makes the original list a full exceptional collection. Apply Orlov's gluing theorem \cite{Orl}.
+\end{proof}
+\section{Dependence on the list}
+
+The enlargement cannot simply be omitted. Suppose $\operatorname{char}k=2$. Let $E=k\times k$, $G=E$, and form the category of triples
+\[
+                 (x,y,x\to G\otimes y),\qquad
+                           x\in\Perf(E),\quad y\in\Perf(k).
+\]
+The two exceptional generators $B=(G,k,\id)$ and $P=(0,k,0)$ have one arrow $P\to B$ in degree zero and one arrow $B\to P$ in degree one, with both products zero. The objects $(k_1,0,0)$ and $(k_2,0,0)$ of the two factors of $\Perf(E)$ have the same graded module, the simple at $B$. They are inequivalent.
+
+In fact the twofold evaluation map on this very list vanishes. Here are details to see the role of the characteristic. Put $i(x)=(x,0,0)$, $p(x,y,f)=x$ and $j(y)=(0,y,0)$, $j'(y)=(G\otimes y,y,\id)$. For $T$ the cone of evaluation on $B,P$, one has $T^2i=iS$ where $S$ is the cone of evaluation on $G$. The proof and the pullback square of \cite[Lemma 2.1 and Proposition 3.2]{Cycle} work with a line of just one vertex. Indeed $\Map(B,T^2 B)=\bar E[1]$ with $\bar E=E/k$, and evaluation on the line is evaluation at $k$. Under $B\to iG$ the map on $H^{-1}$ into $\Map(G,SG)$ includes the pure differentials $dE$ into $\ker(E\otimes E\to E)$, by the evaluation boundary. Equivalently the first step on $iG$ has entries $SG,E[1]$ with structure map the boundary, giving this identification after the second step.
+
+By taking horizontal fibers in the pullback, as in \cite[\S4]{Cycle}, the twofold map corresponds to the identity of $S$ modulo maps through its boundary defined by $dE$. For a primitive idempotent $x$ of $E$, the map defined by $dx$ sends $dx$ to $(1-2x)\,dx=dx$. This is the identity by separability. Thus even a list realizing the required exponent can miss the distinction between two objects.
+\begin{thebibliography}{BKS}
+\bibitem[Bar]{Bar} \emph{Nilpotence and the sparse diagonal}, companion manuscript, preliminary version.
+\bibitem[BKS]{BKS} D. Benson, H. Krause and S. Schwede, \href{https://www.math.uni-bonn.de/people/schwede/BKS-TransAMS.pdf}{\emph{Realizability of modules over Tate cohomology}}, Trans. Amer. Math. Soc. \textbf{356} (2004), 3621--3668.
+\bibitem[Cy]{Cycle} \emph{Evaluation on an exceptional cycle}, companion manuscript, preliminary version.
+\bibitem[EL]{EL} A. Elagin and V. A. Lunts, \bibpaper{1901.09461}{Three notions of dimension for triangulated categories}
+\bibitem[JKM]{JKM} G. Jasso, B. Keller and F. Muro, \bibpaper{2208.14413}{The derived Auslander--Iyama correspondence}
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\end{thebibliography}
+\end{document}

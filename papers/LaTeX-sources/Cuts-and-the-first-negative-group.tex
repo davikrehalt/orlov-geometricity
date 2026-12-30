@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Cuts and the first negative group}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Bf}{\mathcal B}
+\newcommand{\bD}{\mathrm D^{\mathrm b}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\calk}{\operatorname{Calk}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ex}{\operatorname{Ex}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\title[Cuts and the first negative group]{Cuts and the first negative $K$-group\\ of a smooth proper category}
+\hypersetup{pdftitle={Cuts and the first negative K-group of a smooth proper category}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $g$ generate a smooth proper category over a field. If $\Ext^{>b}(g,g)=0$, each element of $K_{-1}$ is represented by an exact functor to complexes of vector spaces modulo finite rank whose value at $g$ occupies at most $b$ consecutive degrees. The proof compares two ways of suspending by means of a category of complexes with only finitely many infinite-dimensional homotopy groups. When $\Ext^\bullet(g,g)$ lies in degrees zero and one, vanishing becomes a lifting problem for ordinary exact functors on a hereditary exact category.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\C$ be a small idempotent-complete smooth proper $k$-linear stable $\infty$-category over a field. We use exact $k$-linear functors. Homotopy degrees are homological, so that
+\[
+ \pi_j\Map(x,y)=\Ext^{-j}(x,y),\qquad [1]=\Sigma .
+\]
+Write $\Vect_\kappa$ for vector spaces of dimension at most an infinite cardinal $\kappa$ and $\calk_\kappa$ for the category with the same objects and
+\[
+ \Hom_{\calk_\kappa}(U,V)=
+ \Hom_k(U,V)/\{\text{maps of finite rank}\}.
+\]
+This is the semisimple abelian quotient by finite-dimensional spaces, in the sense that every short exact sequence splits. Put
+\[
+ \B=\bD(\Vect_\kappa),\qquad
+ \Q=\bD(\calk_\kappa),\qquad q\colon\B\longrightarrow\Q .
+\]
+The usual suspension and duality give an isomorphism
+\begin{equation}\label{eq:class}
+ K_0\Fun_k(\C^\op,\Q)\simeq K_{-1}(\C).
+\end{equation}
+A functor represents zero exactly when it lifts through $q$ to an exact functor with values in $\B$. This is a consequence of the density theorem, recalled in \S\ref{sec:compare}.
+
+\begin{mainthm}\label{th:amplitude}
+Suppose $g$ generates $\C$ up to summands and $\Ext^j(g,g)=0$ for $j>b$, with $b\ge0$. Each class in $K_{-1}(\C)$ has a representative
+\[
+ F\colon\C^\op\longrightarrow\Q,\qquad
+                    \pi_j F(g)=0\quad(j\notin[-b,-1]).
+\]
+One can take $\kappa=\aleph_0$.
+\end{mainthm}
+
+In particular there is no assumption on the negative self-extensions of $g$. The case $b=0$ recovers vanishing. More generally one may impose different bounds on the separate objects of a generating set. For instance, if $g=\bigoplus_i g_i$ one can replace $b$ at $g_i$ by the largest $a$ for which $\Ext^a(g_i,g)\ne0$. Theorem~\ref{th:several} gives simultaneous bounds also on objects outside the chosen set.
+
+For the second assertion suppose that $\Ext^\bullet(g,g)$ is concentrated in $[0,1]$. Write $\cH$ for the extension and summand closure of the finite sums of $g$. This is an ordinary exact category with the exact sequences induced by $\C$.
+
+\begin{mainthm}\label{th:her}
+The category $\cH$ is hereditary and $\C$ is the idempotent completion of $\bD(\cH)$. Every class in \eqref{eq:class} has a representative obtained by extending an ordinary exact functor
+\[
+                   u\colon\cH^\op\longrightarrow\calk_\kappa .
+\]
+Consequently $K_{-1}(\C)=0$ if and only if every such $u$ lifts to an exact functor $\cH^\op\to\B$.
+\end{mainthm}
+
+A lift here takes an exact sequence to a cofiber sequence of bounded complexes. Its reduction is identified with $u$ in degree zero. There is a common bound on its amplitude, since a bound on the lift at $g$ suffices. The assertion does not require a lift taking values in vector spaces in degree zero.
+
+Vanishing of the first negative group is necessary for geometricity in the sense of Orlov \cite[Question 4.4]{Orl}, by the splitting on $K$-theory and regularity. It is known for categories with a bounded $t$-structure \cite[Theorem 1.1]{AGH}. The cut used here takes place in $\Ind(\C)$ and may leave $\C$ even on compact inputs. The comparison is designed to retain precisely the part of that cut which is invisible modulo finite rank away from its boundary. The argument does not settle general vanishing.
+\section{Comparison of the two suspensions}\label{sec:compare}
+
+Put $\cP=\Perf(k)$. Work inside $\Mod_k$ with complexes of vector spaces of dimension at most $\kappa$ in each homotopy degree. Take essentially small representatives throughout. In addition to $\B$ we use the full stable subcategories
+\[
+\begin{array}{ll}
+ \V & \pi_j\text{ is finite-dimensional for every }j,\\
+ \W & \pi_j\text{ is finite-dimensional for all but finitely many }j .
+\end{array}
+\]
+A subscript $+$ or $-$ imposes boundedness below or above, respectively, on the homotopy groups. Thus $\B=\W_+\cap\W_-$ and $\cP=\V_+\cap\V_-$.
+
+\begin{lemma}\label{lem:quot}
+The inclusions induce equivalences
+\[
+ \V/\V_- \ \longleftarrow\ \V_+/\cP\
+       \longrightarrow\ \W_+/\B\
+       \longrightarrow\ \W/\W_- .
+\]
+Degreewise reduction gives $\B/\cP\simeq\Q$ and $\W_+/\V_+\simeq\Q$. These equivalences are compatible with $\B\to\W_+$.
+\end{lemma}
+
+\begin{proof}
+For the first and third arrows, split a complex into its two tails. A map from a bounded below complex to a bounded above complex factors through a bounded complex, finite-dimensional in the case of $\V$. For the middle arrow every object of $\W_+$ splits as a sum of one in $\B$ and one in $\V_+$. A map from an object of $\V_+$ to an object of $\B$ factors through $\cP$.
+
+In each case these facts give essential surjectivity and the cofinality of denominators for maps out of an object of the smaller numerator. Indeed, factor the map to the cone of a denominator through the stated intersection and take its fiber. This refines the denominator, also for a roof representing zero. Applying the argument to every shift proves full faithfulness.
+
+For the last assertions use bounded complexes first. A map becomes invertible precisely when its kernel and cokernel on homotopy are finite-dimensional. Splittings of vector spaces identify maps in the quotient with degreewise maps modulo finite rank. In detail, a map with finite-dimensional kernel and cokernel has an inverse modulo finite rank by splitting off these spaces. A map vanishing modulo finite rank factors through a bounded finite-dimensional complex. This computes the quotient on every shift. Every bounded complex in $\Q$ is a sum of shifts of spaces and lifts. Finally $\B/\cP\to\W_+/\V_+$ is an equivalence by the same argument with denominators, using that maps from $\B$ to $\V_+$ factor through $\cP$.
+\end{proof}
+
+We write $\C(\D)=\Fun_k(\C^\op,\D)$ for stable idempotent-complete $\D$. For the subcategories of $\Mod_k$ above, this notation imposes the indicated condition on every value of a functor.
+
+\begin{lemma}\label{lem:tensor}
+There is a natural equivalence $\C\otimes_k\D\simeq\C(\D)$ taking $x\otimes V$ to $\Map(-,x)\otimes V$. The functor $\D\mapsto\C(\D)$ preserves localization sequences.
+\end{lemma}
+\begin{proof}
+The evaluation by mapping complexes takes values in $\cP$ by properness. Smoothness gives the diagonal in $\C^\op\otimes_k\C$. Evaluation and this coevaluation satisfy the two identities by Yoneda, giving the asserted tensor description by duality. Tensoring preserves localization sequences \cite[\S5]{HSS}. Equivalently one can check full faithfulness on exterior products and use the universal property of the quotient.
+\end{proof}
+
+In particular $\C(\Mod_k)\simeq\Ind(\C)$, using a larger universe as necessary. We write $Y(P)=\Map(P,Y)$ for its evaluations.
+
+\begin{proposition}\label{prop:both}
+Inclusions and reduction give a diagram of isomorphisms
+\[
+\begin{array}{ccccc}
+ K_0\C(\V)&\longrightarrow&K_0\C(\W/\W_-)&\longleftarrow&
+ K_0\C(\W_+)\\
+ &&&&\big\downarrow\\[-2pt]
+ &&&&K_0\C(\Q).
+\end{array}
+\]
+Each group identifies with $K_{-1}(\C)$. In particular, given $X\in\C(\V)$ and $Y\in\C(\W_+)$ with a map $Y\to X$ whose cone is in $\C(\W_-)$, the class of $X$ corresponds under this diagram to that of the reduction of $Y$.
+\end{proposition}
+
+\begin{proof}
+Here and below Verdier quotients in tensor products are idempotent completed. The functors $V\mapsto\bigoplus_{j\ge0} V[\pm2j]$ show that $\C(\V_\pm)$ has zero $K$-theory by additivity. The ordinary countable sum of copies gives the same conclusion for $\C(\B)$. All sums in these arguments are taken on the coefficient categories and then tensored with $\C$.
+
+The top arrows are isomorphisms by Lemma~\ref{lem:quot} and localization, killing respectively $\C(\V_-)$ and $\C(\B)$. Reduction on the right kills $\C(\V_+)$ with quotient $\C(\Q)$, giving the vertical isomorphism. Finally the boundary for $\cP\to\B\to\Q$ after tensoring by $\C$ gives \eqref{eq:class}. The last assertion follows by applying the top arrows. This comparison fixes the identification used here without a choice of sign for interchanging two boundary maps.
+\end{proof}
+
+\begin{proposition}\label{prop:lift}
+An object of $\C(\Q)$ lifts to $\C(\B)$ if and only if its class in \eqref{eq:class} vanishes.
+\end{proposition}
+\begin{proof}
+In the localization
+\[
+            \C\longrightarrow\C(\B)\longrightarrow\C(\Q)
+\]
+the essential image of the second arrow is a full stable subcategory dense up to summands. Its image on Grothendieck groups is zero by the countable sum argument. Apply Thomason's classification \cite[Theorem 2.1]{Th}.
+\end{proof}
+\section{The cut}\label{sec:cut}
+
+Fix a set $\cS$ of at most $\kappa$ compact objects generating $\C$ up to summands. For $P\ne0$ put
+\[
+ \ell(P)=\inf\{\,j\mid \pi_j\Map(P,s)\ne0\text{ for some }s\in\cS\,\}.
+\]
+Assume $\ell(P)>-\infty$ for every $P$. This is automatic for finite $\cS$. Write $\A$ for the closure of $\cS$ in $\Ind(\C)$ under colimits and extensions. For $P\ne0$ put
+\[
+                    a(P)=\inf\{\,i\mid P[i]\in\A\,\}.
+\]
+This integer exists. In fact some shift of each compact belongs to $\A$, since this condition is thick. Every $Y\in\A$ satisfies $\pi_jY(P)=0$ for $j<\ell(P)$ by compactness of $P$ and the corresponding closure property for complexes. Taking $Y=P[i]$ shows $i\ge\ell(P)$ whenever $P[i]\in\A$.
+
+\begin{mainthm}\label{th:several}
+For each $z\in K_{-1}(\C)$ there is a representative $F$ in \eqref{eq:class} such that, simultaneously for all nonzero compacts $P$,
+\begin{equation}\label{eq:support}
+             \pi_j F(P)=0\qquad\text{unless}\qquad
+                              \ell(P)\le j<a(P).
+\end{equation}
+\end{mainthm}
+
+\begin{proof}
+By Proposition~\ref{prop:both} take $X\in\C(\V)$ representing the required class on the top left. Differences of classes are represented by direct sums using a shift on the second term. In $\Ind(\C)$ form the cut
+\begin{equation}\label{eq:cut}
+ Y\longrightarrow X\longrightarrow Z,\qquad
+          Y\in\A,\qquad \pi_j Z(s)=0\quad(s\in\cS,\ j\ge0).
+\end{equation}
+Here is the construction with the size bound. Starting at $X_0=X$, take $X_{n+1}$ to be the cofiber of
+\[
+            \bigoplus_{s\in\cS,\ j\ge0}\ \bigoplus_{v\in B_{s,j,n}}
+                      s[j]\longrightarrow X_n,
+\]
+where $B_{s,j,n}$ is a basis of $\pi_j X_n(s)$ and the maps represent its vectors. Each sum has at most $\kappa$ terms and the homotopy groups tested by any compact have dimension at most $\kappa$ throughout, by properness and induction. Set $Z=\operatorname{colim}_n X_n$ and $Y=\fib(X\to Z)$. Compactness gives the last vanishing of \eqref{eq:cut}. The fibers of $X\to X_n$ build $Y$ by extensions and a colimit.
+
+The mapping space from any object of $\A$ to $Z$ is contractible. In particular
+\[
+        \pi_j Y(P)=0\quad(j<\ell(P)),\qquad
+        \pi_j Z(P)=0\quad(j\ge a(P)).
+\]
+As $X(P)$ is finite-dimensional in every degree, $Y(P)$ has finite-dimensional homotopy in degrees $j\ge a(P)$ and $Z(P)$ in all sufficiently low degrees. Thus
+\[
+                  Y\in\C(\W_+),\qquad Z\in\C(\W_-).
+\]
+Reduce $Y$ by the functor $\W_+\to\Q$ of Lemma~\ref{lem:quot}. Its reduction satisfies \eqref{eq:support} and has class $z$ by Proposition~\ref{prop:both}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:amplitude}]
+Take $\cS=\{g\}$. Then $\ell(g)\ge-b$ and $a(g)\le0$. For the bound on a summand $g_i$ use $g_i\in\A$ and the formula for $\ell(g_i)$.
+\end{proof}
+
+\begin{corollary}\label{cor:local}
+Let $\mathcal U\subset\C$ be the thick subcategory generated by the $P$ with $\ell(P)=a(P)$. Every class in $K_{-1}(\C)$ is represented by a functor factoring through $(\C/\mathcal U)^\op$. In particular, if every exact functor from that quotient to $\Q$ lifts to $\B$, then $K_{-1}(\C)=0$.
+\end{corollary}
+\begin{proof}
+The interval in \eqref{eq:support} is empty at each indicated $P$. Apply the universal property of the quotient and Proposition~\ref{prop:lift}.
+\end{proof}
+
+The cut also separates an objectwise finiteness assertion from the vanishing assertion. Suppose $\pi_jY(P)$ is finite-dimensional in \eqref{eq:support} for each $P$ and every $X$ as above. Then $F=0$ in the proof. For vanishing of $K_{-1}$ it suffices that $F$ lift. The lift is allowed to change the cut.
+\section{Hereditary exact categories}\label{sec:her}
+
+Let $\cS$ be as in \S\ref{sec:cut}, with
+\begin{equation}\label{eq:her}
+          \Ext^j(s,t)=0\qquad(s,t\in\cS,\ j\notin[0,1]).
+\end{equation}
+Write $\cH$ for its closure under finite sums, extensions and summands. The lower bound on $\ell(P)$ required in \S\ref{sec:cut} holds since it holds on $\cS$ and the condition of having some finite lower bound is thick in $P$.
+
+\begin{lemma}\label{lem:real}
+The category $\cH$ is an idempotent-complete hereditary exact category. The realization $\bD(\cH)\to\C$ is fully faithful and induces an equivalence on idempotent completions.
+\end{lemma}
+
+\begin{proof}
+The vanishing \eqref{eq:her} passes to $\cH$ in each variable. In particular its mapping spaces are discrete. Extension closure gives the exact structure from cofiber sequences. Explicitly, negative vanishing gives the kernel and cokernel identities and extension closure gives pullbacks of deflations, pushouts of inflations and closure under composition.
+
+First extensions are the groups $\Ext^1_\C$ by taking the connecting maps of extensions. A product of two first extensions is zero already in $\cH$. In fact if $V\to W\to U$ is the second extension, then
+\[
+              \Ext^1_\C(W,D)\longrightarrow\Ext^1_\C(V,D)
+\]
+is surjective for $D\in\cH$, since $\Ext^2_\C(U,D)=0$. The same is true for first extensions in $\cH$, so the product with the second extension vanishes. This proves hereditary vanishing by Yoneda products.
+
+The bounded derived category is the stable hull \cite[Theorem 1 and (1)]{Kl}. Recall that a positive-degree map from $U$ to $D[n]$ in $\bD(\cH)$ is killed on pulling back by a deflation to $U$. In a roof $U\leftarrow M^\bullet\to D[n]$ use the degree-zero cycles of $M^\bullet$ mapping onto $U$. Indeed the acyclic cone of the denominator gives a deflation from $M^0$ to $U\oplus Z^1 M$, with $Z^1 M$ defined by splitting off $U$. Pull back along the first summand. The composite to $D[n]$ vanishes already on complexes. The extension and exactness properties of the stable hull now identify the first extensions. Inductively every higher map factors as a product of first extensions by the triangle of the deflation. Negative groups vanish by full faithfulness on mapping spaces. Thus realization is fully faithful on the generators in every degree. Finite constructions and then passage to summands prove the claim.
+\end{proof}
+
+Write $\Ex(\cH^\op,\calk_\kappa)$ for the additive category of exact linear functors. Say $u$ admits a bounded lift if it has a lift to $\B$ as in Theorem~\ref{th:her}, with boundedness required at each object.
+
+\begin{theorem}\label{th:formula}
+Under \eqref{eq:her}, passage to the stable hull gives an isomorphism
+\[
+ \frac{K_0^\oplus\big(\Ex(\cH^\op,\calk_\kappa)\big)}
+      {\la [u]\mid u\text{ admits a bounded lift}\ra}
+                \ \xrightarrow{\ \sim\ }\ K_{-1}(\C).
+\]
+Here $K_0^\oplus$ uses only direct sums. Every element has an individual functor as representative, and this representative admits a bounded lift precisely for the zero element.
+\end{theorem}
+
+\begin{proof}
+The universal property in Lemma~\ref{lem:real} identifies exact functors out of $\C^\op$ with exact functors on $\cH^\op$ taking conflations to cofiber sequences in the stable target. In the linear setting one can equivalently extend from $\cH^\op$ to finite complexes by the linear Yoneda property, kill the total objects of conflations and pass to summands. These total objects generate the bounded acyclic complexes by cutting at cycles. Therefore Proposition~\ref{prop:lift} gives the assertion about zero for an individual functor.
+
+For $s\in\cS$ one has $\ell(s)\ge-1$ and $a(s)\le0$. Apply Theorem~\ref{th:several} to the negative of the desired class and shift by one. On $\cS$ the resulting functor takes values in degree zero, hence also on $\cH$. It restricts to an ordinary exact functor since the heart of $\Q$ is $\calk_\kappa$. This proves the representative assertion. Finally any difference $[u]-[v]$ can be written as $[u\oplus w]$ in the displayed quotient by choosing $w$ representing the negative of the image of $v$. Indeed $v\oplus w$ admits a bounded lift. This proves injectivity as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:her}]
+Apply Lemma~\ref{lem:real} and Theorem~\ref{th:formula} to $\cS=\{g\}$.
+\end{proof}
+\section{What the lift requires}
+
+Two observations delimit the lifting problem. The first applies to any additive category with finite-dimensional morphism spaces.
+
+\begin{lemma}
+Every linear functor to $\calk_\kappa$ admits an ordinary additive lift on the additive closure of any finite list of objects, including all their summands.
+\end{lemma}
+\begin{proof}
+Take the sum of the list. It suffices to lift the action of its finite-dimensional endomorphism algebra $R$ on a space $V$ modulo finite rank. The zero object has the zero lift. Otherwise choose a unital linear lift $\rho\colon R\to\End_k(V)$ of the action. Let $D$ be the sum of the images of
+\[
+                   \rho(a)\rho(b)-\rho(ab)\qquad (a,b\in R).
+\]
+This is finite-dimensional by considering basis pairs. The finite-dimensional space $\rho(R)D$ contains $D$ and is preserved by every $\rho(a)$, again by the equation defining $D$. Thus $V/\rho(R)D$ carries an actual action. The quotient identifies it with $V$ in $\calk_\kappa$. Splitting idempotents gives the required lift.
+\end{proof}
+
+The second observation concerns the degree of a lift, even for the projective line.
+
+\begin{example}\label{ex:line}
+There is an ordinary exact functor
+\[
+        \operatorname{Coh}(\bbP^1_{\QQ})^\op\longrightarrow\calk_{\aleph_0}
+\]
+which has a bounded lift and has no ordinary exact lift to $\Vect_{\aleph_0}$.
+\end{example}
+
+\begin{proof}
+Set $K=\QQ(t)$ and
+\[
+                V=\bigoplus_{m\ge1}\QQ[t]_{(t-m)}^{\oplus m}.
+\]
+This space has countable dimension. Multiplication by each nonzero polynomial is injective with finite-dimensional cokernel. It therefore gives a $K$-action in $\calk_{\aleph_0}$ by inverting the nonzero polynomials. Take the functor
+\[
+          u(E)=\Hom_K(E_\eta,K)\otimes_K V
+\]
+where $\eta$ is the generic point. This functor is exact. A bounded lift exists by Proposition~\ref{prop:lift} and regularity of $\bbP^1$. One can also lift directly on the full exceptional pair $\OO,\OO(1)$, using multiplication by $1,t$ on $V$ for the two arrows. This extends to perfect complexes since the two vertices have only the two forward arrows in addition to identities. Reduction agrees with the derived extension of $u$ by the same presentation.
+
+For a map $f$ with finite kernel and cokernel put $\operatorname{ind} f=\dim\ker f-\dim\coker f$. The index is invariant under finite-rank changes and additive under composition, by the kernel and cokernel exact sequence. In particular the index is defined on isomorphisms in $\calk_{\aleph_0}$ between specified spaces. A representative of such an isomorphism has finite kernel and cokernel since it has an inverse modulo finite rank.
+
+Consider the injections $\OO\to\OO(1)$ given by $1$ and $t-m$ in the affine coordinate. On applying $u$ the corresponding maps have indices $0$ and $-m$, respectively, using the same generic trivializations. Any ordinary lift, with any two identifications after reduction, changes these indices by a common integer. An exact contravariant lift would make all these maps surjective and hence all the indices nonnegative, which is impossible.
+\end{proof}
+
+In this example the direct lift on the exceptional pair absorbs the cokernels into a neighboring degree on the skyscraper sheaves. The unbounded dimensions of those finite cokernels present no difficulty for a common bound on the degrees.
+\section{Testing the other negative groups}
+
+The same bound on the number of degrees suffices for a simultaneous test in all negative degrees. The field must be varied in this statement.
+
+\begin{lemma}\label{lem:res}
+For every linear stable category $\T$ and every integer $j$, multiplication by the parameter gives a split injection
+\[
+     K_j(\T)\longrightarrow K_{j+1}(\T_{k(t)}),
+     \qquad z\longmapsto [t]\cdot z .
+\]
+\end{lemma}
+\begin{proof}
+Write $R=k[t]_{(t)}$. Tensor the localization sequence
+\[
+ \Perf_{\{0\}}(R)\longrightarrow\Perf(R)\longrightarrow\Perf(k(t))
+\]
+with $\T$ and apply the boundary in nonconnective $K$-theory. By compatibility with exterior products the boundary sends $[t]\cdot z$ to $[k]\cdot z$, up to the sign convention. Indeed the cone of $t\colon R\to R$ is the residue field. Forgetting to $k$ on the supported perfect complexes is defined since each has finite length cohomology in finitely many degrees. It sends $k$ to the unit. Adjusting the sign gives the retraction. No purity assertion with coefficients is necessary.
+\end{proof}
+
+\begin{corollary}
+With $g$ and $b$ as in Theorem~\ref{th:amplitude}, let $K=k(t_1,\ldots,t_r)$, allowing $r=0$. The following conditions are equivalent.
+\begin{enumerate}
+\item For every $r\ge0$ the group $K_{-1}(\C_K)$ vanishes.
+\item For every $r\ge0$ all negative $K$-groups of $\C_K$ vanish.
+\item For every $r\ge0$ each exact $K$-linear functor
+\[
+             (\C_K)^\op\longrightarrow\bD(\calk_{\aleph_0}(K))
+\]
+supported at $g_K$ in $[-b,-1]$ lifts to $\bD(\Vect_{\aleph_0}(K))$.
+\end{enumerate}
+If $\Ext^\bullet(g,g)$ is concentrated in $[0,1]$, in (iii) it suffices to use ordinary exact functors on the opposite of the extension and summand closure of finite sums of $g_K$.
+\end{corollary}
+
+\begin{proof}
+Apply the preceding lemma repeatedly, starting over each $K$, for (i) $\Rightarrow$ (ii). The converse is immediate. Scalar extension preserves generation up to summands, smoothness, properness and the given degree bounds. Thus Theorem~\ref{th:amplitude} and Proposition~\ref{prop:lift} give (i) $\Leftrightarrow$ (iii). For the last assertion use Theorem~\ref{th:her} over $K$.
+\end{proof}
+\begin{thebibliography}{HSS}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Kl]{Kl} J. Klemenc, \bibpaper{2010.04957}{The stable hull of an exact $\infty$-category}
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\end{thebibliography}
+\end{document}

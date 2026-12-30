@@ -1,0 +1,638 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Categories of diagonal dimension one}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\dual}{\mathsf D}
+\newcommand{\utau}{\tau_H}
+\newcommand{\ad}{\operatorname{add}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\trans}{\mathsf t}
+\newcommand{\deldim}{\operatorname{Ddim}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gal}{\operatorname{Aut}}
+\title{Categories of diagonal dimension one}
+\hypersetup{pdftitle={Categories of diagonal dimension one}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We classify smooth proper linear stable categories of diagonal dimension at most one over a field. They are the perfect categories of graded tensor algebras of tensor-nilpotent bimodules over separable semisimple algebras. Over an algebraically closed field these are the finite acyclic graded quivers. We obtain a derivation of graded maps from a section of the first two lengths of the bar construction. It forces a finite set of translation orbits forming a component of the Auslander--Reiten quiver up to shift. A slice of such a component gives generators whose graded maps form a path algebra. In particular the categories in question are geometric.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field with algebraic closure $\Omega$. Let $\C$ be a nonzero smooth proper idempotent-complete $k$-linear stable $\infty$-category. We use the diagonal dimension of Elagin and Lunts \cite[Definition~4.1]{EL}. Thus $\deldim_k\C\le1$ means that the diagonal is a summand of a cone between finite sums of exterior products. As endofunctors the exterior products have the form $U\otimes_k\Map(V,-)$.
+
+\begin{mainthm}\label{d1:main}
+The following are equivalent.
+\begin{enumerate}
+\item $\deldim_k\C\le1$.
+\item $\deldim_\Omega\C_\Omega\le1$.
+\item $\C\simeq\Perf(T_S W)$ for a separable semisimple finite-dimensional $k$-algebra $S$ and a finite-dimensional graded $S$-bimodule $W$ with $W^{\otimes_S n}=0$ for some $n>0$.
+\end{enumerate}
+The tensor algebra is taken in complexes with zero differential.
+\end{mainthm}
+
+Over $\Omega$ the description is equivalently by a finite acyclic quiver with arrows in arbitrary integral degrees. We take a category to be geometric if it is admissible in the perfect complexes on a smooth projective scheme.
+
+\begin{mainthm}\label{d1:geo}
+Under the conditions of Theorem~\ref{d1:main}, $\C$ has a semiorthogonal decomposition into the categories $\Perf(D_i)$ of finite-dimensional division algebras with centers separable over $k$. In particular $\C$ is geometric. Over an algebraically closed field it has a full exceptional collection.
+\end{mainthm}
+
+The intermediate criterion concerns the category of all indecomposables. Put $\tau=\bS[-1]$ with $\bS$ the Serre functor. Let $\Gamma$ be the graph of indecomposables modulo $\tau$ and shifts, joined by irreducible arrows in either direction. Connectedness of $\C$ means indecomposability as an orthogonal product.
+
+\begin{mainthm}\label{d1:orbit}
+Suppose $k$ is algebraically closed and $\C$ is connected. The conditions of Theorem~\ref{d1:main} are equivalent to the existence of a finite connected component of $\Gamma$.
+\end{mainthm}
+
+Sections~\ref{d1:basic}--\ref{d1:finite} prove the orbit condition from the diagonal bound. The key construction gives a derivation on graded maps which fixes the almost vanishing arrows outside a finite list. If every component of $\Gamma$ were infinite, an inner correction would make this derivation nilpotent on sufficiently large finite lists.
+
+The converse occupies \S\S\ref{d1:slices}--\ref{d1:hereditary}. In the case of free translation orbits choose an acyclic slice. Its internal paths a priori describe the maps only modulo the infinite radical. The crucial observation is that every map into the slice from an outside indecomposable factors through the translated slice. By Serre duality this gives presentations by internal paths for every object. The Serre translates then give a tilting module over the hereditary algebra of the slice. Applying the same argument on the opposite side eliminates the infinite radical.
+
+Finally \S\ref{d1:descent} chooses invariant slices and descends their vertices in orthogonal blocks. Inseparability is allowed throughout.
+\section{Graded maps and translation}\label{d1:basic}
+
+Until \S\ref{d1:descent} let $k$ be algebraically closed. Choose indecomposable representatives up to shift and put
+\[
+                     \A(X,Y)=H^*\Map(X,Y).
+\]
+We use path order for multiplication. We include shifts by taking the corresponding homogeneous components. Properness excludes nontrivial shift periods. Krull--Schmidt holds by finite dimensionality in degree zero and idempotent completeness. Write $J$ for the radical, spanned between indecomposables by the homogeneous nonisomorphisms after shifting. The radical on any finite list up to shift is nilpotent. In a nonzero product starting at a fixed vertex, each intermediate shifted vertex receives a nonzero degree-zero map from that vertex, leaving only finitely many shifts. Apply ordinary radical nilpotence on their sum. In particular each total endomorphism algebra is local with residue $k$.
+
+Use the triangle
+\begin{equation}\label{d1:ar}
+       \tau X\xrightarrow{(u_j)}\bigoplus_j B_j
+                \xrightarrow{(v_j)}X\xrightarrow{\delta_X}\bS X
+\end{equation}
+where $\delta_X$ corresponds to the residue functional under Serre duality. This almost vanishing map kills radical maps on both sides. Thus every radical map to $X$ factors through $(v_j)$, and dually for $\tau X$. Both almost split maps are minimal. For instance a zero summand of the map to $X$ would split off from $\tau X$, impossible by indecomposability and $\delta_X\ne0$. This gives minimality by the Fitting decomposition. The two families give bases of the irreducibles $J/J^2$ out of $\tau X$ and into $X$ with the indicated multiplicities. Indeed a dependence modulo $J^2$ would allow replacement of a column of the identity matrix by a radical column, by factoring last arrows through $(v_j)$ or first arrows through $(u_j)$. This contradicts minimality. The square here allows all intermediate indecomposables.
+
+Call an orbit periodic when it is finite on vertices modulo shifts. The graph $\Gamma$ is locally finite by \eqref{d1:ar}. Neighbors of a periodic orbit are periodic since a power of translation fixing a vertex up to shift permutes the finitely many neighbors before taking translation orbits.
+
+\begin{lemma}\label{d1:ray}
+An infinite component of periodic orbits is a ray. The arrows between consecutive orbits form one family under translation and shifts in each direction, of multiplicity one, and the periods are equal.
+\end{lemma}
+\begin{proof}
+Let $m_{ij}$ count summands from orbit $j$ in the middle term at orbit $i$. For distinct orbits, adjacency gives $m_{ij},m_{ji}>0$ by the two descriptions of the summands. Fix an orbit $a$ and take $V$ to be the sum of its vertices up to shift. The numbers $h_i=\dim_k\A(V,X_i)$ are constant on orbits and satisfy
+\[
+                       2h_i\ \ge\ \sum_j m_{ij}h_j ,
+\]
+strictly at $a$ by the connecting map. They are positive throughout by connectedness. On any simple infinite path the successive differences are nonincreasing, hence nonnegative.
+
+Start such a path at $a$, possible by local finiteness. The first neighbor contributes at least $h_a$, and each other neighbor at least $h_a/2$ by its own inequality. Strictness therefore excludes loops, degree at least three and multiplicity greater than one in any direction. Apply this with every choice of $a$. The component is a ray or a doubly infinite line. On the line the values would be constant, contrary to strictness. Finally the unique incoming arrow from the adjacent orbit corresponds to the unique outgoing one in the reverse description of the same triangle. This is a bijection of the two finite sets of vertices commuting with translation.
+\end{proof}
+
+\begin{lemma}\label{d1:noloop}
+If every component of $\Gamma$ is infinite, no vertex up to shift has a self-arrow modulo $J^2$. Every degree-zero derivation on the graded maps preserves $J$.
+\end{lemma}
+\begin{proof}
+For periodic vertices use Lemma~\ref{d1:ray}. At a free vertex $X$, a self-arrow would force both $X$ and $\tau X$ up to shift to occur in the middle of \eqref{d1:ar}. This contradicts the strict inequality
+\[
+                 \dim_k\A(X,\textstyle\bigoplus B_j)
+                        <\dim_k\A(X,\tau X)+\dim_k\A(X,X).
+\]
+A derivation on maps between distinct vertices up to shift preserves their radical automatically. Every radical map at one vertex factors through the middle of \eqref{d1:ar}, which contains no copy of that vertex up to shift. Now use the product rule.
+\end{proof}
+\section{A derivation from the diagonal}\label{d1:deriv}
+
+Assume $\deldim_k\C\le1$. Choose a finite list $P_i$ of indecomposables up to shift which contains the summands of the output objects of the exterior products in this bound. Write $P$ for this list and use the endofunctors
+\[
+                  Q=\bigoplus_i P_i\otimes_k\Map(P_i,-),
+                       \qquad T=\cofib(Q\xrightarrow{\epsilon}\one_\C).
+\]
+Write $\eta$ for the map to $T$. Then the composite $\one_\C\to T\to T^2$ vanishes. Indeed $\eta$ vanishes on each of the exterior products by the section of evaluation on $P_i$. On an extension of two such sums the first application of $\eta$ factors through the final quotient, by exactness. Applying $\eta$ again gives zero by naturality. This passes to summands.
+
+The square of evaluations has total cofiber $T^2$. Consequently the augmentation
+\begin{equation}\label{d1:aug}
+    F=\cofib\bigl(Q^2\xrightarrow{(\epsilon Q,-Q\epsilon)}
+                         Q\oplus Q\bigr)\xrightarrow{\epsilon+\epsilon}\one_\C
+\end{equation}
+has a section $s$. The homotopy between the two evaluations is part of this augmentation.
+
+Use strictly unital minimal transfer on the graded maps of our representatives \cite[\S3]{Ke}, splitting each mapping complex and retaining the identities. We need only the product and the ternary operation $m=\pm m_3$ of degree $-1$. Our sign convention gives
+\begin{align}
+ (-1)^{|u|}u m(v,w,t)-m(uv,w,t)+m(u,vw,t) \nonumber\\
+                     {}-m(u,v,wt)+m(u,v,w)t=0 . \label{d1:cocycle}
+\end{align}
+Project $s$ to $Q^2[1]$ and evaluate on the identity of $X$. Its value is
+\[
+       Z_X=\sum x|a|y,\qquad X\xrightarrow{x}P_i
+                 \xrightarrow{a}P_j\xrightarrow{y}X ,
+             \qquad |x|+|a|+|y|=1 .
+\]
+Bars denote tensor slots. With the shift on the entire tensor, the two faces in \eqref{d1:aug} and naturality give
+\begin{equation}\label{d1:faces}
+            \sum xa|y=0,\qquad \sum x|ay=0,\qquad
+                 Z_X f=(-1)^{|f|} f Z_Y\quad(f\colon X\to Y).
+\end{equation}
+In the last equation multiply on the outer slots. Set $c_X=m(Z_X)$, using the sign of the augmentation. Then
+\begin{equation}\label{d1:res}
+                           \res c_X=1\quad(X\notin P).
+\end{equation}
+
+To spell out the calculation, apply $\Map(X,-)$ at $X$ to \eqref{d1:aug}. On the split mapping complexes the source of the cone map is the sum of the triple tensors above before the shift, and the two maps compose the first or the last pair. The target consists of two sums of double tensors. The augmentation multiplies the pairs there. On the shifted triple tensor it is the homotopy between the two ways of composing three arrows. In minimal transfer this is $m$, with an overall sign fixed by the cone convention. Indeed one can take the ternary operation to be this associativity homotopy on split complexes, whose next coherence is \eqref{d1:cocycle}. For example, with associative composition on the unsplit complexes, write $\hat u$ for a chosen representative and choose $r(u,v)$ with differential $\hat u\hat v-\widehat{uv}$. The two comparisons with multiplication of three representatives differ by
+\[
+       r(u,v)\hat w+r(uv,w)
+                       -(-1)^{|u|}\hat u\,r(v,w)-r(u,vw).
+\]
+Its class is the ternary term up to the common sign. The alternating expression in \eqref{d1:cocycle} before passage to classes is the differential of $-(-1)^{|u|+|v|}r(u,v)r(w,t)$. The two copies of $Q$ in \eqref{d1:aug} keep the two faces separate. Hence on the identity the composite with $s$ has value $c_X$ plus products through the $P_i$. Outside the list these additional products are radical, proving \eqref{d1:res}.
+
+\begin{proposition}\label{d1:der}
+There is a degree-zero derivation $d$ on $\A$ satisfying
+\[
+     d(\delta_X)=\delta_X\quad(X\notin P),\qquad
+     d(f)\in\sum_i J(X,P_i)J(P_i,Y)
+                       \quad(f\colon X\to Y,\ X,Y\notin P).
+\]
+\end{proposition}
+\begin{proof}
+For homogeneous $f\colon X\to Y$ put
+\[
+                   L(f)=m(Z_X f),\qquad d(f)=c_X f-L(f).
+\]
+For $g\colon Y\to U$ compute $L(fg)$ using $(-1)^{|f|}f Z_Y g$. Equation \eqref{d1:cocycle} on $f,x,a,yg$ and \eqref{d1:faces} give
+\[
+                  L(fg)=fL(g)+(L(f)-f c_Y)g .
+\]
+This proves the product rule. Applying \eqref{d1:cocycle} instead to $Z_X,f$ gives
+\[
+                         d(f)=-\sum(-1)^{|x|}x\,m(a,y,f).
+\]
+This is the required factorization when both endpoints lie outside the list. Finally $Z_X\delta_X=0$ when $X$ is outside, since $y$ is then radical. Use \eqref{d1:res} and almost vanishing.
+\end{proof}
+\section{Existence of a finite component}\label{d1:finite}
+
+\begin{proposition}\label{d1:exist}
+If $\deldim_k\C\le1$, the graph $\Gamma$ has a finite component.
+\end{proposition}
+\begin{proof}
+Suppose all components are infinite. The derivation of Proposition~\ref{d1:der} preserves the radical by Lemma~\ref{d1:noloop}. Extend it to maps between shifts by the grading, so that it commutes with simultaneous shift. We use the induced operators on $\Irr(X,Y)=(J/J^2)(X,Y)$.
+
+For each $X$ define $b_X$ by
+\[
+           \tr_X(dh)=\tr_X(b_X h)
+                    \qquad(h\colon X\to\bS X),
+                  \qquad b_X\in\A^0(X,X)
+\]
+using the perfect Serre pairing. Put $\gamma_X=\res b_X$. Testing on $\delta_X$ gives $\gamma_X=1$ outside the list $P$. The operator on $\Irr(\tau X,\tau Y)$ transported back along $\tau$ is
+\begin{equation}\label{d1:trans}
+                             d_{X,Y}+(\gamma_Y-\gamma_X)\id.
+\end{equation}
+Indeed for $f\colon X\to Y$ and $g\colon Y\to\bS X$ in complementary degrees expand the derivative of the products in $\tr_X(fg)=\pm\tr_Y(g\,\bS f)$ by Leibniz. The terms with $dg$ cancel by cyclicity of the pairing and the remaining terms give
+\[
+                  d(\bS f)-\bS(df)=\bS(f b_Y-b_X f).
+\]
+The signs are unchanged on replacing $f$ by $d f$. On irreducibles the radical parts of the $b$'s disappear. This proves \eqref{d1:trans}. Changes of the identifications with shifted representatives contribute only inner conjugation, trivial on these operator formulas on irreducibles.
+
+The sum of $\gamma_X-1$ along each orbit is zero. For adjacent free orbits, sum \eqref{d1:trans} along simultaneous translations of an irreducible, identifying the spaces by translation. The operators vanish on both tails by Proposition~\ref{d1:der}. Hence the two sums agree. On periodic orbits sum over one common period by Lemma~\ref{d1:ray}. Transport around the period fixes the operators since the irreducible spaces are lines. Thus the sums agree without division by the period. Each component is infinite and the support finite, giving the assertion.
+
+Choose finitely supported scalars $a_X$ with
+\[
+                             a_{\tau X}-a_X=\gamma_X-1 .
+\]
+This is possible by summing differences on lines and finite cycles. The derivation $d_1(f)=d(f)-(a_Y-a_X)f$ is translation invariant on irreducibles. Thus it vanishes on the arrows in free orbits by translating far enough.
+
+On each periodic ray the operator is scalar on each arrow line and depends only on the oriented edge. Scalars in the two directions on an edge sum to zero. To see this, use the relation $\sum_j u_jv_j=0$ at an interior vertex $X$ in \eqref{d1:ar}. Its two terms have a unique relation modulo $J^3$, up to scalar. Indeed, if $\sum_j t_j u_j v_j\in J^3$, factor the last arrow of each triple through $(v_j)$ to write this sum as $\sum_j z_jv_j$ with $z_j\in J^2$. Exactness gives
+\[
+                    (t_j u_j-z_j)_j=(b u_j)_j
+                         \qquad (b\in\A^0(\tau X,\tau X)).
+\]
+Hence each $t_j=\res b$. Applying $d_1$ to the relation therefore shows that the sums of the opposite scalars are equal on successive edges. They vanish on the tail. Integrate the edge differences from that tail to get finitely supported scalars $a'_X$ constant on orbits, zero off these rays, with $d_1=(a'_Y-a'_X)\id$ on all irreducibles. Subtract this inner derivation to obtain $d_2$ zero on every full irreducible space.
+
+Take the finite list $P$ together with both scalar supports, and include all neighbors of its vertices in the quiver up to shift. Add a pair $X,\bS X$ outside the original list and both supports. This is possible because there are infinitely many vertices. Write $J_0$ for the radical using this finite enlargement only. Then
+\[
+                              d_2(J_0)\subset J_0^2 .
+\]
+In fact for a pair incident to $P$ or either support the full radical square is already obtained on the enlargement, by factoring first or last arrows through the corresponding almost split map. For the other pairs the corrections vanish and Proposition~\ref{d1:der} gives the inclusion directly. Since $d_2$ kills identities, nilpotence of $J_0$ and Leibniz imply nilpotence of $d_2$ on these spaces of maps. This contradicts $d_2(\delta_X)=\delta_X\ne0$.
+\end{proof}
+\section{Acyclic slices}\label{d1:slices}
+
+Assume now that $\C$ is connected and that $\Gamma$ has a finite connected component $D$. We no longer assume the diagonal bound.
+
+\subsection*{Periodic orbits}
+If one orbit in $D$ is periodic, all are. The corresponding finite list up to shifts splits off as an orthogonal factor. Indeed a map out of these vertices to an outside indecomposable factors through a left almost split map. The new sources still lie in the component, so repetition gives zero by radical nilpotence on the finite list. Dually there are no reverse maps. The orthogonal parts are stable by orthogonality and decomposition into indecomposables. Hence the category has finite type up to shift.
+
+In this case we recall the classification step. A zero middle term gives an isolated vertex up to shift and $\Perf(k)$. Otherwise the Auslander--Reiten quiver before identifying shifts is connected. Nonzero maps between indecomposables give paths by radical nilpotence. Also $X$ is connected to $\tau X$ by the middle terms and to $\tau X[1]$ by $\delta_X$, so each component is shift invariant. Local finiteness holds by properness and finiteness up to shift. By the Xiao--Zhu theorem \cite[Theorem~3.5]{Kr} the quiver is $\ZZ\Delta/G$ for a Dynkin tree. On the repetition quiver there is an integer height with finite fibers increasing by one on arrows. Automorphisms change it by constants. A nonzero constant for an element of $G$ would make the quotient finite, contrary to the absence of shift periods. Hence the height descends and the quiver has no oriented cycles. The tilting construction of \cite[Lemma~5.2]{Kr} gives generators with maps concentrated in degree zero and endomorphisms a hereditary Dynkin species. The division algebras are $k$, and the $E_1$-algebra is its degree-zero algebra. This proves the required path algebra description.
+
+\subsection*{Free orbits}
+Suppose all orbits in $D$ are free. Choose representatives $X_i$. An irreducible family $X_i\to\tau^\ell X_j$ has displacement $\ell$, and its partner by \eqref{d1:ar} is $X_j\to\tau^{-\ell-1}X_i$. We include multiplicities. Even for a loop the partners have distinct displacements.
+
+\begin{lemma}\label{d1:cycle}
+Every nonempty directed closed walk of families has strictly negative total displacement.
+\end{lemma}
+\begin{proof}
+It suffices to treat simple cycles. Suppose one has successive displacements $\ell_0,\ldots,\ell_{n-1}$ with sum $L\ge0$, indexing vertices cyclically. Put
+\[
+                h_i(t)=\dim_k\A(X_0,\tau^tX_i).
+\]
+By the triangle ending at $\tau^tX_i$,
+\[
+           h_i(t)+h_i(t+1)\ \ge\
+                   h_{i-1}(t-\ell_{i-1})+h_{i+1}(t+\ell_i+1).
+\]
+The terms on the right come from the preceding family and the partner of the following family. They count distinct middle summands. For a loop this follows from $2\ell_i\ne-1$, and for a cycle of length two coincidence would give $L=-1$. The inequality is strict at $i=t=0$ by the connecting map.
+
+Put $p_0=0$, $p_{i+1}=p_i+\ell_i$ and $a_i(t)=h_{i+1}(t+p_{i+1})-h_i(t+p_i)$. Thus $a_i(t+1)\le a_{i-1}(t)$ for $1\le i<n$ and $a_0(t+1)\le a_{n-1}(t-L)$. Going around the cycle shows each $a_i$ nonincreasing under the positive step $N=n+L$, with strict inequality somewhere. So is their sum $A(t)=h_0(t+L)-h_0(t)$. This excludes $L=0$. For $L>0$ the function
+\[
+                    \sum_{r=0}^{N-1}\sum_{s=0}^{L-1}h_0(t+r+s)
+\]
+has second forward difference $A(t+N)-A(t)$. A nonnegative concave function on all of $\ZZ$ must be constant. This contradicts strictness.
+\end{proof}
+
+Choose integers $q_j\ge q_i+\ell$ on every family $i\to j$, by taking the maximal displacement of a walk ending at each vertex with arbitrary start, allowing empty walks. The lemma reduces the maximum to simple paths. Replace $X_i$ by $\tau^{q_i}X_i$. All displacements are now nonpositive. The partner rule leaves only $0,-1$. The internal arrows of displacement zero form an acyclic quiver $Q$ by the lemma. We call $\Sigma=\{X_i\}$ a slice, with the two families for each internal arrow given by
+\begin{equation}\label{he:pairs}
+                       X_i\to X_j,\qquad \tau X_j\to X_i .
+\end{equation}
+\subsection*{The infinite radical}
+Set $P=\bigoplus_i X_i$, $R=\A(P,P)$ and $K=J^\infty(P,P)$ where $J^\infty=\bigcap_{l\ge1}J^l$ in the full category. Let $H$ denote the graded path algebra of the internal quiver. Write $\ad P$ for sums of shifts of the slice vertices, allowing summands.
+
+\begin{lemma}\label{he:factor}
+Any homogeneous choice of representatives of the internal arrows gives a split presentation $R=H\oplus K$ with $K$ an ideal. The following factorizations hold.
+\begin{enumerate}
+\item Every map from an indecomposable outside $\ad P$ to $\ad P$ factors through $\ad(\tau P)$. Dually a map in the other direction factors through $\ad(\tau^{-1}P)$.
+\item A matrix of maps on $\ad P$ has entries in $K$ if and only if it factors through a sum of outside indecomposables. In that case it factors through $\ad(\tau P)$ and also through $\ad(\tau^{-1}P)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Modulo $J^\infty$, maps are spanned by paths of irreducibles, since $J^l/J^{l+1}$ is spanned by paths of length $l$ and the filtration stabilizes on each space. By the displacements any path between slice vertices stays in the slice, and there are no paths from $\Sigma$ to $\tau\Sigma$. In particular maps through outside indecomposables belong to $K$.
+
+For independence, group an internal combination in $J^\infty$ by its last arrows into $X_j$. Its identity term is zero. Complete the chosen arrows to the right almost split map $(v_i)$ in \eqref{d1:ar}. Any lifts of bases can be used, since they give a change on the middle term invertible modulo its radical. The same value has an expression $\sum z_i v_i$ with $z_i\in J^\infty$. Indeed use arbitrarily long products and factor their last arrow through $(v_i)$, then use stabilization on the finitely many preceding spaces. By exactness the difference of the coefficient tuples factors through $\tau X_j$. All coefficients of the path combination thus belong to $J^\infty$. Induct on path length.
+
+For (i) factor through the right almost split map at the target. Repeat at predecessors inside $\Sigma$. Acyclicity terminates the process at $\tau\Sigma$, and the reverse direction is dual. For a map on the slice apply the same procedure, separating off scalar parts at each step. The result is a sum of internal paths and terms through $\tau\Sigma$. For an element of $K$ the internal sum vanishes by independence. Now use (i) on the other side to conclude.
+\end{proof}
+\section{Approximations by the slice}
+
+Set $M_Y=\A(P,Y)$, a graded left $R$-module. A map $h$ is a $P$-ghost if $M_h=0$. By Serre duality,
+\begin{equation}\label{he:ghost}
+               h\,a=0\quad\text{for any $P$-ghost $h$ and any
+               subsequent map $a$ to $\ad(\tau P)$.}
+\end{equation}
+Indeed the pairing against every map from a shift of $P$ is zero.
+
+\begin{proposition}\label{he:pres}
+If $Y$ is indecomposable and $M_Y\ne0$, there is a triangle
+\begin{equation}\label{he:tr}
+            P_1\xrightarrow{i}P_0\xrightarrow{p}Y
+                                   \xrightarrow{h}P_1[1]
+\end{equation}
+with $P_1,P_0\in\ad P$ and $i$ a matrix of paths in $H$. Applying $M$ gives a short exact sequence
+\begin{equation}\label{he:short}
+             0\longrightarrow M_{P_1}\longrightarrow M_{P_0}
+                              \longrightarrow M_Y\longrightarrow0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose $p$ inducing a surjection on $M$, possible by finite dimensionality, and form the triangle, provisionally writing $B$ for the fiber. The last map is a $P$-ghost, giving \eqref{he:short} with $B$ in place of $P_1$.
+
+Suppose $B'$ is an indecomposable summand of $B$ outside the slice. Write $e$ for its projector. By Lemma~\ref{he:factor},
+\[
+              e i=a b,\qquad B\xrightarrow{a}U\xrightarrow{b}P_0,
+                             \qquad U\in\ad(\tau P).
+\]
+Equation \eqref{he:ghost} implies $h\,a[1]=0$, so $a=i c$ by exactness. Thus $e i=i r$ with $r=c b$ radical, since $\tau\Sigma$ is disjoint from $\Sigma$ up to shift. Applying $e$ once more gives $e i=(e i)r$, hence $e i=0$. Then $B'[1]$ is a summand of $Y$, necessarily all of it. The map $p$ would be zero, contrary to the assumption. Hence $B=P_1$ belongs to $\ad P$.
+
+Write $i=i_H+i_K$ according to the splitting $R=H\oplus K$. The second term again factors through $\ad(\tau P)$, so the same argument gives $i_K=i r$ with $r$ radical. Then $i_H=i(1-r)$. Change the isomorphism of $P_0$ in the triangle by this unit. This proves the proposition.
+\end{proof}
+
+\begin{corollary}\label{he:all}
+The slice generates $\C$. Every object has a presentation \eqref{he:tr}--\eqref{he:short}.
+\end{corollary}
+\begin{proof}
+The objects $\tau X_i$ have nonzero $M$ by the almost vanishing maps. Hence $\bS P$ belongs to the stable subcategory generated by $P$. If $M_Z=0$, then $Z$ is right orthogonal to this subcategory. It is left orthogonal as well by Serre duality using $\bS P$. Every indecomposable lies in one of the two orthogonal subcategories by the proposition. Connectedness gives the claim.
+\end{proof}
+
+In particular the same argument applies to the opposite category with the opposite slice. The translation there is $\tau^{-1}$ and the internal quiver is $Q^{\op}$. In total maps the graded opposite is identified with the ordinary opposite by scaling degree $d$ by $(-1)^{d(d-1)/2}$. This identification carries the split presentation to its opposite, including the two actions on $K$.
+\section{Reduction to a hereditary algebra}
+
+We now use ordinary modules, forgetting cohomological degrees. A total map is a sum of homogeneous maps. The module convention is that maps of an arbitrary degree commute with the action, or equivalently are degree-zero maps after reindexing the target. In particular maps between the underlying modules of two finite graded modules are sums of homogeneous module maps. Shifting a vertex makes no difference to the underlying representable module, by the invertible homogeneous map to its shift.
+
+Set
+\[
+                             V_Y=H\otimes_R M_Y
+\]
+by the quotient in the splitting $R=H\oplus K$. We use left modules except when the opposite category is specified. The projective at vertex $i$ is $H1_i$, and $I_i=\dual(1_iH)$ denotes the corresponding injective, with $\dual$ vector space duality.
+
+\begin{lemma}\label{he:ind}
+For every $Y$ we have
+\[
+  M_Y\simeq R\otimes_H V_Y,\qquad
+  \Tor^H_1(R,V_Y)=0,\qquad
+  \Tor^R_1(H,M_Y)=0 .
+\]
+The modules $V_Y$ for indecomposable $Y$ up to shift are nonzero, indecomposable and pairwise nonisomorphic. The map
+\[
+                  \A(Y,Z)\longrightarrow \Hom_H(V_Y,V_Z)
+\]
+is surjective as a map of total spaces.
+\end{lemma}
+\begin{proof}
+Use \eqref{he:short}. The matrix $i$ is defined over $H$ and is injective over $R$. It is therefore injective over $H$ by restriction to the $H$ summands of $R=H\oplus K$. The two projective presentations give the displayed formulas. Every map of the $V$-modules lifts to the $M$-modules by induction, with the presentation identifications chosen to reduce to the identity.
+
+The functor $M$ is full on total maps. For a homogeneous module map $M_Y\to M_Z$ compose with $M_p$ and represent the result by a map $P_0\to Z$ of that degree. Its composite with $i$ is zero, since $P_1$ is on the slice up to sums and shifts. Thus it extends to $Y$, proving fullness by surjectivity of $M_p$. Endomorphism algebras of indecomposables are local on total maps, so their nonzero images under these full functors are indecomposable. Nonvanishing follows from Corollary~\ref{he:all} and induction of modules. An isomorphism between images of distinct vertices up to shift would lift, together with its inverse, to radical maps whose composite maps to the identity, contradicting nilpotence.
+\end{proof}
+
+\begin{lemma}\label{he:ext}
+As a left $H$-module $K$ satisfies
+\[
+                             \Ext^1_H(V_Y,K)=0
+\]
+for every $Y$. The corresponding assertion holds on the right with the modules from the opposite category.
+\end{lemma}
+\begin{proof}
+In the $H$-presentation of $V_Y$ coming from \eqref{he:tr}, a map from the first projective to $K$ is a matrix $a\colon P_1\to P$ in $K$, using total maps. It factors through $\ad(\tau P)$ by Lemma~\ref{he:factor}, so $h\,a[1]=0$ by \eqref{he:ghost}. Thus $a=i b$ for some $b\colon P_0\to P$. Project $b$ to its $K$ part. This preserves the equation since $i$ has entries in $H$ and the splitting is $H$-bilinear. Hence the map extends to the degree-zero projective, as required. The proof applies to the opposite slice.
+\end{proof}
+\subsection*{The negative translates}
+
+For the rest of the proof use matrices
+\[
+       B_{ij}=\dim_k 1_iH1_j,\qquad
+       A=B^{-1}=I-(\#\{\text{arrows }i\to j\})_{ij}.
+\]
+The ordinary hereditary algebra $H$ is connected. Put $\utau=\bS_H[-1]$ in its perfect category of left modules, where $\bS_H=\dual H\otimes_H^{\mathbf L}-$.
+
+\begin{proposition}\label{he:pre}
+For all $n\ge0$,
+\[
+                   V_{\tau^{-n}X_i}\simeq \utau^{-n}(H1_i).
+\]
+In particular $H$ has infinite representation type. The right $H$-module $K$ has no preprojective direct summand, and the same holds on the left.
+\end{proposition}
+\begin{proof}
+Infinite type already follows from Lemma~\ref{he:ind} and the free orbits. For $n\ge1$ apply $M$ to the triangle ending at $\tau^{-n}X_i$. It gives a short exact sequence, since all maps from the slice to the last vertex are radical, also after shifts. Reduction to $V$ preserves this sequence by the Tor assertion of Lemma~\ref{he:ind}. Let $D_n$ be the matrix whose $i$-th column is the dimension vector of $V_{\tau^{-n}X_i}$. The middle summands in \eqref{he:pairs} give
+\[
+              D_0=B,\qquad D_n A=-D_{n-1} A^\trans,\qquad
+                   D_n=(-B A^\trans)^n B .
+\]
+The operator $-B A^\trans$ is the inverse translation on dimension vectors, since $\bS_H$ takes projectives to injectives.
+
+We recall the hereditary description \cite[Theorem~2.4]{MY}. In infinite type the translates of projectives and their shifts have no repetitions. The objects $\utau^{-n}(H1_i)$ are modules for $n\ge0$. Indeed inverse translation of a noninjective indecomposable module is a module, and meeting an injective would give a repetition since $I_j=\utau(H1_j)[1]$. For the module assertion in the forward direction, every map from an indecomposable nonprojective module to $H$ vanishes as its image would be projective. A projective resolution therefore shows that $\utau$ of this module is the module $\dual\Ext^1_H(-,H)$. The inverse assertion is dual.
+
+These preprojectives are determined among indecomposables by their dimension vectors. For the vector of $H1_i$ this follows by the Euler pairing with $H1_i$, which is one, forcing a nonzero map to a projective. For a negative translate, apply $\utau$ until reaching that vector. No earlier step can start at a projective, since the next class would be negative whereas the prescribed next vector is positive in the sense of being nonnegative and nonzero. This proves the formula for $V$.
+
+If $K$ on the left contained $\utau^{-n}(H1_i)$, then
+\[
+             \Ext^1_H\bigl(\utau^{-n-1}(H1_i),K\bigr)\ne0
+\]
+by Serre duality. This contradicts Lemma~\ref{he:ext}. Apply the same argument to the opposite category for right modules.
+\end{proof}
+\section{The Serre translates}\label{d1:hereditary}
+
+Let $T_i=V_{\bS X_i}$ and $T=\bigoplus_i T_i$. We have $M_{\bS X_i}\simeq\dual(1_i R)$ as left modules, by pairing into the Serre trace at $X_i$. In particular these modules are injective. By induction with the Tor vanishing in Lemma~\ref{he:ind},
+\[
+       \Ext^1_H(V_Y,\res_H M_{\bS X_i})
+                              =\Ext^1_R(M_Y,M_{\bS X_i})=0.
+\]
+Moreover $\res_H M_{\bS X_i}\simeq T_i\oplus(K\otimes_H T_i)$, so
+\begin{equation}\label{he:rigid}
+                           \Ext^1_H(T,T)=0 .
+\end{equation}
+
+\begin{proposition}\label{he:tilt}
+There is an autoequivalence of the perfect category of left $H$-modules taking $H1_i$ to $T_i$.
+\end{proposition}
+\begin{proof}
+The surjection on total maps from the Serre translates to the $T_i$ kills the infinite radical on these vertices. Indeed $\bS\Sigma$ is $\tau\Sigma$ up to shift. By Lemma~\ref{he:factor} applied on that slice, a map in its infinite radical factors through $\ad P$. Every map from an outside indecomposable $Z$ to $\ad P$ induces zero under $V$. Its precomposition with maps from $P$ has entries in $K$ by the same lemma, so is zero on reduction. We obtain a surjection
+\begin{equation}\label{he:onto}
+                         H\longrightarrow \End_H(T)^{\op}
+\end{equation}
+with $\End$ in the usual composition convention. Here we identify the path algebra of the translated slice by Serre duality. The map preserves the vertex idempotents.
+
+We show this surjection is an isomorphism. Put $C_{ij}=\dim_k \A(X_i,X_j)$, and write $G$ for the matrix of projective classes of $T_j$ in the basis $[H1_i]$, with the classes as columns. The short exact presentations of Lemma~\ref{he:ind} and Serre duality give
+\begin{equation}\label{he:CG}
+                               C G=C^\trans .
+\end{equation}
+On the other hand, applying maps from the slice to the triangles ending on the slice gives
+\begin{equation}\label{he:CA}
+                              C A+C^\trans A^\trans=2I .
+\end{equation}
+Indeed the middle summands at $X_j$ are the predecessors on the slice and the translates of its successors. The connecting map has rank one on maps from $X_j$ in all degrees together and vanishes on maps from the other vertices. The two occurrences of its rank give the factor two.
+
+All these dimension calculations take place over $\ZZ$. In particular \eqref{he:CG}--\eqref{he:CA} give invertibility of $C$ over $\QQ$, also in characteristic two. We have
+\[
+                    G=C^{-1} C^\trans,\qquad
+                    A+G A^\trans=2 C^{-1}.
+\]
+Transpose the second identity and multiply on the left by $G$. Since $G(C^\trans)^{-1}=C^{-1}$, subtraction gives
+\[
+                         G A G^\trans=A,\qquad G^\trans B G=B.
+\]
+But $B$ is the Euler matrix in the projective basis. In view of \eqref{he:rigid} the last identity says $\dim_k\Hom_H(T_i,T_j)=B_{ij}$. This proves the assertion about \eqref{he:onto}.
+
+Give $T$ the right $H$-action so obtained. The functor $T\otimes_H^{\mathbf L}-$ is fully faithful on the projectives in all degrees, hence on perfect complexes. It has a right adjoint. A nonzero right orthogonal would contain a nonzero module up to shift, since every bounded complex over a hereditary algebra is a direct sum of shifts of its cohomology. This contradicts the nondegenerate Euler pairing and the fact that the columns of $G$ are a rational basis. Hence the functor is an equivalence.
+\end{proof}
+
+\begin{proof}[Proof of the path algebra description in Theorem~\ref{d1:orbit}]
+By Proposition~\ref{he:tilt} each $T_i$ belongs to the union of the translates and shifts of projectives. Indeed the connected hereditary algebra has infinite representation type, and this union is preserved by derived autoequivalences \cite[Definition~2.2, Theorem~2.4 and Lemma~3.2]{MY}. Since $T_i$ is a module it is preprojective or preinjective. It cannot be preprojective. Every preprojective is already $V_{\tau^{-n}X_j}$ with $n\ge0$, whereas $\bS X_i$ is distinct from all these vertices up to shift. Use Lemma~\ref{he:ind} and Proposition~\ref{he:pre}.
+
+Thus $T_i$ is preinjective. It is an indecomposable summand of
+\[
+           \res_H M_{\bS X_i}
+                 =\dual(1_i R)= I_i\oplus\dual(1_i K).
+\]
+The last summand contains no preinjective by the right module assertion of Proposition~\ref{he:pre}. Hence $T_i\simeq I_i$.
+
+By Lemma~\ref{he:ind} we have $\Tor_1^H(R,\dual H)=0$. Equivalently
+$\Ext^1_{H^{\op}}(R,H)=0$, so $R$ is projective on the right. Indeed a projective presentation of a right module over $H$ has projective kernel, and this vanishing splits the presentation. Now $K$ is right projective by the splitting $R=H\oplus K$. Proposition~\ref{he:pre} again implies $K=0$.
+
+The $E_1$-algebra of maps of $P$ therefore has cohomology $H$. Over the vertex ring lift the homogeneous arrows to maps. The free tensor algebra on these arrows maps to the $E_1$-algebra and induces the given isomorphism on cohomology. Corollary~\ref{he:all} proves the required equivalence, with the module convention corresponding to path order.
+
+\end{proof}
+\section{Descent over an arbitrary field}\label{d1:descent}
+\subsection*{The component in infinite type}
+
+We return to an arbitrary ground field $k$ and suppose Theorem~\ref{d1:main}(ii) holds. Let $\mathcal B$ be a connected factor of $\C_\Omega$. Use $\tau=\bS[-1]$, where $\bS$ is the Serre functor. Denote by $\Gamma$ the graph of indecomposables modulo $\tau$ and shifts, joined by irreducible arrows in either direction. Here and below finiteness of type counts indecomposables up to shift.
+
+\begin{lemma}\label{hf:unique}
+If $\mathcal B$ has infinite type, $\Gamma$ has precisely one finite connected component. All its translation orbits up to shift are free.
+\end{lemma}
+\begin{proof}
+Take one finite component by Proposition~\ref{d1:exist} applied to $\mathcal B$, which inherits the diagonal bound by restriction and projection. A periodic orbit there would force finite type by \S\ref{d1:slices}. On an acyclic slice $\Sigma$ of this component, let $P$ be the sum of representatives and $H$ the graded path algebra of its internal arrows. By \S\ref{d1:hereditary} this is the full algebra of graded maps on the slice and $P$ generates $\mathcal B$. Use
+\[
+                         M_Y=H^*\Map(P,Y).
+\]
+Use also the ordinary hereditary algebra underlying $H$. The total maps of $\mathcal B$ surject onto the ungraded module maps of the $M_Y$. Distinct indecomposables up to shift give distinct ungraded indecomposables, by Lemma~\ref{he:ind}. In particular the ordinary hereditary algebra has infinite type.
+
+We recall the behavior of the triangle ending at a vertex $Y$ outside $\Sigma$, always up to shift. Applying $M$ gives a short exact sequence
+\begin{equation}\label{hf:as}
+                0\longrightarrow M_{\tau Y}\longrightarrow M_{B_Y}
+                                \longrightarrow M_Y\longrightarrow0 .
+\end{equation}
+Indeed every map from the slice to $Y$ is radical, hence killed by the connecting map. The sequence is nonsplit even ungraded. A section would lift by fullness on total maps, and the composite with the right almost split map would be radical on $Y$ with image the identity. Every finite graded module is realized, by taking a cofiber on a graded projective presentation of length one. Hence the last arrow of \eqref{hf:as} is right almost split on graded modules. Use fullness in degree zero and the factorization in $\mathcal B$.
+
+The same sequence is almost split on ungraded modules. For $V=M_Y$ indecomposable nonprojective, $\utau V=\dual\Ext^1_H(V,H)$ has the natural grading from a graded projective resolution, with $\dual$ the vector space dual. The residue functional on $\End_H(V)$ is homogeneous of degree zero, since homogeneous maps of nonzero degree are nilpotent. Thus under Serre duality
+\[
+               \Ext^1_H(V,\utau V)=\dual\End_H(V)
+\]
+it gives a graded extension. This extension is right almost split even ungraded, as its pullback along any non-retraction pairs to zero with every map in the opposite direction. It remains right almost split on graded modules by projecting lifts to degree zero. The two graded right almost split maps are minimal, since the kernels are indecomposable and neither sequence splits. By mutual factorization they are isomorphic. This proves the assertion.
+
+If a vertex belongs to a different component, all its translates remain outside the slice. Its module therefore has both positive and negative translates that stay modules indefinitely, by \eqref{hf:as}. Thus it is regular. Moreover the modules of that component, allowing all translates, exhaust the neighboring vertices in the ordinary Auslander--Reiten quiver. This follows for predecessors by \eqref{hf:as}, and for successors by the sequence ending at the inverse translate. Consequently a second finite component would give a regular component with finitely many translation orbits. In Euclidean type the regular components are tubes \cite[\S3.6]{CB}. In wild type they have shape $\ZZ A_\infty$ by Ringel's theorem \cite{Ri}, recalled in \cite[\S11.4]{GLS}. Both have infinitely many translation orbits.
+\end{proof}
+\subsection*{Invariant slices}
+
+Put $G=\gal(\Omega/k)$. This group acts by semilinear equivalences on $\C_\Omega$, preserving the translation and the shift. Every object has finite orbit on isomorphism classes. Indeed any object descends to some finite extension inside $\Omega$. One can express it as a retract of a finite construction on scalar extensions of objects over $k$. The construction, the projector and the idempotent equation on components of maps all descend along the filtered union of the finite extensions. Split the projector there. In particular the finite orbit assertion also holds for actual objects before taking the quotient by shifts.
+
+\begin{proposition}\label{hf:slices}
+There is a finite $G$-invariant set $\mathcal P$ of isomorphism classes in $\C_\Omega$ giving the projectives of a presentation by a graded acyclic quiver. Distinct members of one $G$-orbit are completely orthogonal.
+\end{proposition}
+\begin{proof}
+It suffices to work in a single connected factor with its stabilizer. There are only finitely many factors, since compactness of the diagonal gives a generator which has finitely many indecomposable summands. The factors are permuted by $G$, so one can transport the choices. We continue to call the stabilizer $G$.
+
+In infinite type use the unique finite component of Lemma~\ref{hf:unique} and work up to shifts. In finite type the category is the perfect category of an ordinary Dynkin quiver by \S\ref{d1:slices}. In this case work with actual vertices, keeping shifts distinct. Its Auslander--Reiten quiver is the repetition quiver of the Dynkin quiver \cite[Theorem~2.4]{MY}. Use its projective slice. In either case take initial slice vertices $X_i$. The translation orbits are free and the irreducible families are the translates of
+\[
+                          X_i\to X_j,\qquad \tau X_j\to X_i
+\]
+for the internal arrows. The relevant collection of orbits is $G$-invariant.
+
+A choice of representatives $\tau^{q_i}X_i$ has all displacements zero or minus one precisely when
+\begin{equation}\label{hf:height}
+                     q_i\le q_j\le q_i+1
+                       \qquad\text{for every internal $i\to j$}.
+\end{equation}
+Every $G$-translate of the initial choice satisfies this condition. Take the componentwise maximum of the finitely many translates. It still satisfies \eqref{hf:height}, and is invariant since the action permutes coordinates and adds constants. Its internal orientation is acyclic. Indeed total displacement along a cycle is independent of the choice, and a nonempty cycle initially has negative displacement.
+
+We check that this choice still gives the projectives of a path algebra. In infinite type this follows from \S\S\ref{d1:slices}--\ref{d1:hereditary}, which apply to any such slice. In finite type one may subtract a common integer from the $q_i$, so all $q_i\le0$. Reach the desired choice by repeatedly replacing a source $X$ of the current slice by $\tau^{-1}X$. Indeed among the vertices still to be lowered there is a current source. If a vertex must be lowered, the initial vertices of all its current incoming arrows must also be lowered, by \eqref{hf:height} expressed in current coordinates. A source may be lowered one step, and this reverses its incident arrows.
+
+The replacement triangle is
+\[
+               X\longrightarrow B=\bigoplus_{X\to Z} Z
+                             \longrightarrow\tau^{-1}X .
+\]
+It preserves generation. For any other vertex $Y$ of the current slice the maps from $Y$ to the new vertex are those from $Y$ to $B$, since there are no paths to the source. Maps from the new vertex to $Y$ vanish since maps $B\to Y$ identify with maps $X\to Y$ by the first arrow of each path. The new vertex is exceptional by translation. These identifications give the reflected path algebra, also in the isolated case. This proves the assertion in finite type.
+
+In infinite type it remains to choose actual shifts. If a group element fixes a vertex up to shift it fixes any chosen representative up to isomorphism. A nonzero shift would yield infinitely many distinct translates by properness. Choose an actual representative in each orbit of vertices and transport it. Shifting the generators just changes the degrees of the arrows.
+
+Finally the group permutes the internal quiver. If a path of positive length joined one vertex to another in its group orbit, its translates under powers of one group element could be concatenated to give an oriented cycle. Thus distinct members of one orbit are orthogonal.
+\end{proof}
+\subsection*{Restriction of scalars}
+
+\begin{proof}[Proof of Theorems~\ref{d1:main} and \ref{d1:geo}]
+Condition (i) implies (ii) by extension of scalars. Suppose (ii) holds and order the $G$-orbits of Proposition~\ref{hf:slices} so that arrows between them point forward. Such an order exists. A cycle on the orbits could be lifted to a path between vertices of the same orbit by translating successive arrows, contradicting acyclicity and the last assertion of the proposition.
+
+For each orbit $O$ choose a representative $X$ defined over a finite extension $L/k$, and put
+\[
+                         F_O=\operatorname{Res}_{L/k} X_L .
+\]
+Restriction exists on perfect objects since $L$ is finite over $k$. We claim that
+\begin{equation}\label{hf:restriction}
+                   (F_O)_\Omega \simeq
+                      \bigoplus_{Y\in O}Y^{\oplus m_Y},
+                              \qquad m_Y>0 .
+\end{equation}
+Indeed $\Omega\otimes_k L$ is a product of local Artin algebras indexed by the embeddings of $L$ in $\Omega$. Filter their regular modules with successive quotients their residue fields and tensor with $X_L$ over $L$. The resulting filtration of the restriction after extension of scalars has layers the corresponding conjugates. Each orbit member occurs, since embeddings extend to automorphisms of the algebraic closure. All the extensions split by exceptionality and orthogonality. In particular \eqref{hf:restriction} holds without separability of $L$.
+
+Consequently $F_O$ has endomorphisms concentrated in degree zero with ordinary algebra $S_O$ simple separable over $k$. Indeed over $\Omega$ it is a product of matrix algebras with simple factors permuted transitively. The subcategory it generates is admissible and equivalent to perfect modules over this algebra, with the appropriate side convention. Admissibility follows by properness of $\C$ and semisimplicity of $S_O$, using the two representable adjoints. The ordered subcategories are semiorthogonal by scalar extension, and generate since the right orthogonal becomes zero over $\Omega$. Scalar extension detects zero objects by their identity maps. This proves the decomposition of Theorem~\ref{d1:geo} after passage to division algebras. Geometricity follows from \cite[Theorems~5.3 and 4.15]{Orl}.
+
+Put $F=\bigoplus F_O$, $S=\prod S_O$ and let $R$ be the graded algebra of maps of $F$. We use path order and the corresponding module convention. The diagonal blocks give $S$, and their complement $J$ of strictly forward maps is a nilpotent ideal. Set $W=J/J^2$ and choose a graded $S$-bimodule section into $J$. This is possible since $S$ is separable semisimple. Multiplication gives
+\[
+                              T_S W\longrightarrow R .
+\]
+It is surjective by nilpotence, and $W$ is tensor-nilpotent by the order of the blocks. The map is an isomorphism over $\Omega$. In fact \eqref{hf:restriction} replaces each vertex of a graded path algebra by copies, and its endomorphism block by a matrix algebra. The quotient by products of forward maps gives precisely the rectangular matrices on the arrows. Tensoring over each intermediate matrix algebra composes the rectangular matrix factors, leaving one rectangular matrix space per path. Thus dimensions agree, independently of the section. Faithful scalar extension proves the isomorphism over $k$.
+
+The actual $E_1$-algebra of maps of $F$ is an algebra over $S$, using its diagonal blocks which are concentrated in degree zero. The chosen lifts of $W$ in cohomology lift in complexes of $S$-bimodules by semisimplicity. Freeness gives an $E_1$-map from $T_S W$ inducing the preceding isomorphism. This gives (iii).
+
+Finally for $R=T_S W$ the diagonal has the resolution
+\[
+       R\otimes_S W\otimes_S R\longrightarrow R\otimes_S R
+                                \longrightarrow R
+\]
+by the difference of the two products and multiplication. Exactness follows word by word from the consecutive differences on the cuts. Both initial terms are summands of finite sums of exterior products by projectivity of the finite graded $S$-bimodules $W,S$. The cone of a map between summands is a summand of the cone obtained by extending it by zero on complements. Thus (iii) gives (i).
+\end{proof}
+\begin{thebibliography}{GLS}
+\bibitem[CB]{CB} W. Crawley-Boevey, \href{https://www.math.uni-bielefeld.de/~wcrawley/25RA/Representations_of_Algebras_final_version_2025-07.pdf}{\emph{Representations of Algebras}}, Bielefeld, 2025.
+\bibitem[EL]{EL} A. Elagin and V. A. Lunts, \bibpaper{1901.09461}{Three notions of dimension for triangulated categories}
+\bibitem[GLS]{GLS} C. Geiss, B. Leclerc and J. Schr\"oer, \bibpaper{1410.1403}{Quivers with relations for symmetrizable Cartan matrices I. Foundations}
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[Kr]{Kr} H. Krause, \bibpaper{1101.3233}{Report on locally finite triangulated categories}
+\bibitem[MY]{MY} Jun-ichi Miyachi and Amnon Yekutieli, \bibpaper{math/9904006}{Derived Picard groups of finite-dimensional hereditary algebras}
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\bibitem[Ri]{Ri} C. M. Ringel, \emph{Finite dimensional hereditary algebras of wild representation type}, Math. Z. \textbf{161} (1978), 235--255.
+\end{thebibliography}
+\end{document}

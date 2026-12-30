@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{One fewer arity after enlarging the list}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\bF}{\mathsf F}
+\title{One fewer arity after enlarging the list}
+\hypersetup{pdftitle={One fewer arity after enlarging the list}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+For a smooth proper linear category of diagonal dimension at most $d$, with $d$ positive, we construct a finite generating list on which coherence through arity $2d+1$ suffices to realize a graded diagram by an exact functor. The ground field is algebraically closed. A possible error in lifting the diagonal projector is measured by a Hochschild cocycle. We evaluate it on two copies of the last bar term of a section. A calculation with the resolutions of simple functors reduces the error to one factoring through a representable diagram, modulo a nilpotent ideal.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed. Work with idempotent-complete $k$-linear stable $\infty$-categories and exact linear functors. Suppose $\C$ is smooth proper and the diagonal is a summand of a filtered object with $d+1$ pieces which are finite sums of exterior products. We assume $d\ge1$. Equivalently there is a finite list $P$ of indecomposable generators, taken without repetitions up to shift, such that
+\[
+               \one_{\C}\longrightarrow T^{d+1}
+\]
+vanishes, where $T$ is the cone of simultaneous evaluation on $P$. See \cite[\S3]{FD}. We use $P$ for the initial list.
+
+\begin{mainthm}\label{oa:main}
+There exists a finite enlargement $Q$ of $P$ with the following property, for every stable linear target $\D$. A graded diagram on $Q$ in $\D$ is the restriction, up to isomorphism, of an exact functor $\C\to\D$ if and only if it lifts through arity $2d+1$. One may further enlarge $Q$ by any finite list of indecomposables without repetitions up to shift.
+\end{mainthm}
+
+As in \cite{FD}, a graded diagram consists of objects and maps on the graded spaces of morphisms preserving compositions and identities. A lift through arity $n$ means a strictly unital $A_n$-functor inducing those maps. We require only the graded diagram of the realizing functor to agree. In particular the theorem gives a test for an admissible embedding in the perfect complexes on a smooth projective scheme, by requiring isomorphisms on the graded spaces. The case $d=1$ is proved more directly in \cite{First}. For a prescribed list the bound $2d+2$ of \cite{FD} is sharp even over an algebraically closed field if arbitrary targets are allowed.
+
+We use the same projector as in \cite{FD}. The missing equation contributes to a single matrix entry, from the last layer to the first. Its value is governed by a word of length $2d+1$ with prescribed endpoints. The enlargement of the list will make finitely many such words into boundaries.
+\section{Arrows between shifts}
+
+Write $\bS$ for the Serre functor and $\tau=\bS[-1]$. For an indecomposable $Y$ write
+\[
+         \tau Y\longrightarrow E_Y\longrightarrow Y
+                      \xrightarrow{\delta_Y}\bS Y
+\]
+for the Auslander--Reiten triangle. The last arrow corresponds to the residue functional on $H^0\End(Y)$. It annihilates radical arrows on either side. We work with degree-zero arrows between indecomposables including all shifts. Write $J$ for the radical. An arrow in $J$ is irreducible if its class modulo $J^2$ is nonzero. We use the elementary fact that the summands of $E_Y$ are precisely the sources of irreducible arrows into $Y$ and also the targets of irreducible arrows out of $\tau Y$. See the proof of \cite[Lemma 2.1]{First}.
+
+\begin{lemma}\label{oa:noloop}
+There is no irreducible arrow $Y\to Y[t]$ or $\tau Y\to Y[t]$ for any integer $t$.
+\end{lemma}
+\begin{proof}
+The second kind gives one of the first kind by the two descriptions of the middle term. An arrow of the first kind forces $E_Y$ to contain $Y[-t]$ and $\tau Y[t]$. For
+\[
+        h(Z)=\dim_k H^*\Map(Y,Z)
+\]
+one has $h(E_Y)<h(Y)+h(\tau Y)$ by $\delta_Y\ne0$. Thus the two objects must be isomorphic. Put $a=-t$. We have $\tau Y=Y[2a]$ and $E_Y$ contains $Y[a]$. In particular $h$ is $\tau$-invariant. The case $a=0$ is excluded by \cite[Lemma 2.1]{First}. Assume $a\ne0$.
+
+We give the short argument describing the component up to shift. For any summand $W$ of $E_Z$, the middle term $E_W$ contains $\tau Z$. Hence $h(W)\ge h(Z)/2$. Starting with $Z_0=Y$, after removing $Z_0[a]$ there is room in $E_Y$ for at most one more summand, of strictly smaller $h$. If present write it $Z_1[a]$. Then $\tau Z_1=Z_1[2a]$ by translating the middle term and cancelling. Also $E_{Z_1}$ contains $Z_0[a]$. Continuing, after removing $Z_{j-1}[a]$ from $E_{Z_j}$ the remaining dimension is strictly less than $h(Z_j)$, hence allows at most one further summand $Z_{j+1}[a]$. Again $\tau Z_{j+1}=Z_{j+1}[2a]$. The positive integers $h(Z_j)$ decrease, so the process stops at $Z_r$.
+
+Put $P_j=\sum_n\dim H^n\Map(Y,Z_j)\,z^n$, $P_{r+1}=0$, $D=z^a+z^{-a}$. Applying maps from $Y$ to the triangles gives
+\[
+      DP_j=P_{j-1}+P_{j+1}\quad(1\le j\le r),\qquad
+                 (D-1)P_0-P_1=z^a(1+z).
+\]
+Only at $Y$ does the connecting map have nonzero rank, namely one in degree zero. The two missing dimensions occur in degrees zero and one. Define $U_{-1}=0$, $U_0=1$, $U_{j+1}=D U_j-U_{j-1}$. Then
+\[
+                          (U_{r+1}-U_r)P_r=z^a(1+z).
+\]
+The difference between highest and lowest exponents of the first factor is $2(r+1)|a|$, larger than that of the right side. This is impossible.
+\end{proof}
+\section{Two bar lengths}
+
+Let $\A$ be the ordinary $k$-linear category of indecomposables of $\C$, including all shifts, taking a skeleton and degree-zero morphisms. For $X,Y$ let $C_j(X,Y)$ be the space of words of $j$ radical arrows from $X$ to $Y$, tensoring over the vertex fields and taking a direct sum over the intermediate vertices. Use the differential which multiplies adjacent arrows with alternating signs. Denote its homology by $H_j(X,Y)$. We need only the following computation.
+
+\begin{lemma}\label{oa:bar}
+For $n\ge0$ the indicated groups are zero outside the cases in the right column.
+\[
+\begin{array}{c|l}
+ H_{3n}(X,Y)& X\simeq Y[-n]\\
+ H_{3n+1}(X,Y)& \text{there is an irreducible arrow }X\to Y[-n]\\
+ H_{3n+2}(X,Y)& X\simeq\tau Y[-n]
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+These groups are computed by taking the simple quotient of the contravariant representable $h_Y=\A(-,Y)$, resolving it and reducing the terms at the vertex $X$ modulo the radical. This follows from the normalized bar resolution. Another projective resolution is
+\[
+ \cdots\longrightarrow h_{Y[-1]}\longrightarrow h_{\tau Y}
+             \longrightarrow h_{E_Y}\longrightarrow h_Y ,
+\]
+continuing by shifts every three steps. Exactness is the sequence of maps into the triangle, using that the image at $h_Y$ is its radical. Reading off the summands gives the asserted vanishings, even if a term cancels.
+\end{proof}
+
+An almost vanishing arrow into $X$ will mean $\delta\colon\bS^{-1}X\to X$ from the triangle of $\bS^{-1}X$, up to a nonzero scalar. We only use such arrows when radical.
+
+\begin{corollary}\label{oa:word}
+If $c$ is a cycle of $d$ arrows from $X$ to $\bS^{-1}X[d]$, then the concatenation
+\begin{equation}\label{oa:bigword}
+                          c\mid\delta[d]\mid c[d]
+\end{equation}
+is a boundary, where $c[d]$ is the shifted word and the arrows are read in path order.
+\end{corollary}
+\begin{proof}
+The concatenation is a cycle since $\delta$ kills every adjacent radical arrow. If $d=3n+1$, a nonzero class of $c$ would require an irreducible arrow $X\to\bS^{-1}X[2n+1]$, impossible by applying $\bS$ and Lemma~\ref{oa:noloop}. If $d=3n+2$, it would require $X\simeq X[2n+1]$, excluded by properness. In either case replace $c[d]$ by a boundary. The cut immediately before it still contributes zero. Finally if $d=3n$, the word \eqref{oa:bigword} has length $6n+1$, from $X$ to $\bS^{-1}X[6n]$. Nonvanishing requires an irreducible arrow $X\to\bS^{-1}X[4n]$, again impossible.
+\end{proof}
+
+Every such bounding chain involves only finitely many new indecomposables up to shift, since the word spaces use direct sums.
+\section{Reading the section on the last bar piece}\label{oa:section}
+
+Let $F$ be the normalized bar interval of lengths $0,\ldots,d$ for $P$. Fix a section and augmentation
+\[
+                         \one_\C\xrightarrow s F\xrightarrow e\one_\C .
+\]
+Let $\A_P$ denote the full subcategory of $\A$ on all shifts of the list. We write words using degree-zero arrows between shifted objects. More explicitly, for a homogeneous arrow $g\colon B\to C$ of degree $p$, a word arriving at $B[t]$ continues by $B[t]\to C[t+p]$. This identifies a fixed internal degree of the graded bar with the ordinary bar between shifted vertices. Use a single shift $[j]$ on length $j$ and the alternating face signs, with the tensor factors ordered for composition. Equivalently, with suspended slots in path order and binary differential $b_2(sa,sb)=(-1)^{|a|}s(ba)$, the identification multiplies a length-$j$ word by
+$(-1)^{\sum_{h=1}^j(j-h)|a_h|}$. This changes the inner face signs to the ordinary alternating signs, up to an overall sign in each length.
+
+Fix an indecomposable $X$ on the list or on a further enlargement. The top piece of $s_X$ on cohomology is a sum of words
+\begin{equation}\label{oa:z}
+             z_X=\sum x\mid a_1\mid\cdots\mid a_d\mid y
+                         \quad\text{from }X\text{ to }X[d].
+\end{equation}
+The $a_i$ are radical arrows in $\A_P$, and $x,y$ are arbitrary. Indeed the piece on a path from $P_i$ to $P_j$ is the output $P_i$ tensored with the path and $\Map(P_j,-)[d]$. The sum of the ordinary two-sided bar faces of \eqref{oa:z} is zero since $s_X$ lifts across the attaching map.
+
+\begin{lemma}\label{oa:socle}
+If $X$ belongs to the original list, the part of \eqref{oa:z} with $x$ projected to the scalar identity is
+\[
+                             1\mid c_X\mid \delta[d],
+\]
+where $c_X$ is a cycle as in Corollary~\ref{oa:word}. This part is zero if $\bS^{-1}X$ is absent up to shift, or if the almost vanishing map is invertible. For a new $X$ there is no scalar part.
+\end{lemma}
+\begin{proof}
+For each fixed path, the coefficient comes from a natural transformation from the identity to a shifted $P_i\otimes\Map(P_j,-)$. Under Serre duality and Yoneda it corresponds to a map $b$ from the appropriate shift of $\bS P_j$ to $P_i$. Its value at $X$, contracted against a map $g$ from $X$ to that shift of $\bS P_j$, is $bg$. Thus when the initial output is $X$ the scalar part is the functional $g\mapsto\operatorname{res}(bg)$. It is zero unless $b$ can be an isomorphism. In that case it is a multiple of the residue functional, represented in the last slot by the almost vanishing map into $X$ with the required shift. If this arrow is invertible, every radical arrow into $X$ vanishes by the almost vanishing property, so there is no such path. Projecting the two-sided differential to the initial scalar gives the cycle condition on $c_X$, since the face into $\delta$ vanishes.
+\end{proof}
+
+Choose $Q$ by adjoining the finitely many representatives up to shift used in bounding the words \eqref{oa:bigword} for the $c_X$ of this lemma. We retain the bar $F$ of $P$ throughout. All remaining word complexes are on $\A_Q$.
+
+We also use the one-sided bar, whose length $j$ words have $j$ initial radical arrows followed by one unrestricted terminal coefficient. The differential $D$ merges neighbors, including the final pair. With a fixed starting vertex and a fixed terminal vertex this complex is exact in positive lengths, by the unit contraction splitting the final coefficient into its radical and scalar parts.
+
+Write $v_X$ for the part of $z_X$ with $x$ projected to the radical, now as a one-sided word with $d+1$ initial arrows. Then
+\begin{equation}\label{oa:v}
+                       D v_X=\pm c_X\mid\delta[d].
+\end{equation}
+Indeed the two-sided differential of the part with $x=1$ has only its first face left. When the scalar part is zero we omit all expressions involving $c_X$.
+\section{The missing equation}
+
+Let $f$ be a partial functor through arity $2d+1$ on $Q$, with graded diagram $V$. Put $n=2d+2$. To compute the defect in the next equation, set its $n$-th component to zero. The defect induces on cohomology a normalized Hochschild cocycle
+\[
+    K(b_1,\ldots,b_n)\in H^{2-n}\Map_\D(V_{B_0},V_{B_n})
+\]
+on strings $B_0\to\cdots\to B_n$ of degree-zero maps between shifts. Here $V_{B[p]}=V_B[p]$. We use the ordinary extension of the partial functor to shifts, by tensoring with the corresponding lines. To recall the cocycle check, on suspended tensors the defect is the first nonzero component of $b'f-fb$, where $b,b'$ are the two bar differentials and $f$ denotes the map of tensor coalgebras. The identity $b'(b'f-fb)+(b'f-fb)b=0$ in lengths $n,n+1$ gives the chain map property and then the Hochschild cocycle equation on cohomology. Strict units give normalization.
+
+Use the filtered matrix formulas of \cite[Lemma 2.1]{FD}. Apply $f$ on the output factors to $F$ and to its endomorphism $se$, giving $L\colon\C\to\D$ and $E\colon L\to L$. On restriction to $Q$ put
+\[
+       a_X=f_*(s_X),\quad r_X=f_*(e_X),\qquad
+                     Z_X=E_X-a_X r_X .
+\]
+These are maps on cohomology. The maps $a,r$ are natural on the graded diagrams, and $ra=1$. For the latter one needs only $d+2$ inputs. For naturality a possible excess of one input occurs in composing with $F(b)$ for an arrow $b$ of the list. But this arrow acts on the coefficients alone. The excess term contains an identity on the output and is zero by normalization of $K$.
+
+Let $\cI$ be the ideal of maps of diagrams whose components at $X$ are sums of maps factoring first by $V(\gamma)$ for radical arrows $\gamma$ out of $X$, then by arbitrary maps. This is the one-sided ideal of \cite[\S4]{First}. It is nilpotent since a product of $h$ maps in it factors componentwise through images of products of $h$ radical arrows, by naturality. The graded radical of a finite list is nilpotent by properness, as recalled there.
+
+\begin{lemma}\label{oa:defect}
+We have $Z^2=0$. For each $X$ the component of $rZa$ is, modulo terms factoring first through outgoing radical arrows under $V$, of the form
+\begin{equation}\label{oa:delta}
+                    V_X\xrightarrow{h_X}V_{\bS^{-1}X}
+                           \xrightarrow{V(\delta)}V_X.
+\end{equation}
+The expression is zero when the scalar part in Lemma~\ref{oa:socle} is absent.
+\end{lemma}
+\begin{proof}
+For a one-sided word with $n$ radical arrows and terminal coefficient $y$, denote by $K_*$ its evaluation by $K$ followed by $V(y)$, shifting the result by the indicated internal degree. The terminal vertex in our application is $X[2d]$, so the resulting map has degree zero at $X$. The Hochschild cocycle equation says that $K_*$ kills $D$-boundaries modulo terms factoring first through an outgoing radical arrow. Indeed the missing face is exactly the action of the first arrow on the source.
+
+We detail how the defect enters the matrices. Insert the two marked entries $e_X,s_X$ into the partial functor equations and put triangular twisting entries before and after them, as in \cite[Lemma 2.1]{FD}. The equations through length $n-1$ give the usual homotopy for composition. Only length $n$ can contribute an error. It uses $d$ strictly lowering entries on each side, so each drops length by one, from $d$ all the way to zero. The middle object $X$ has height zero. Thus $Z_X$ factors from the top piece to the bottom piece and its square is zero.
+
+Among the adjacent faces of the bar only the face acting on the output changes the output object. All the others insert an identity in $K$. Hence on a top input path the first $d$ slots read that path, and the next slot reads the terminal coefficient by $e_X$. Then $s_X$ contributes the first arrow of \eqref{oa:z} and the remaining $d$ slots read the new path. The last coefficient is left on the bottom piece. In $rZa$ the first $a$ uses only the top projection of $s_X$, and the final $r$ uses only the bottom restriction of $e_X$. Discarding terms that start with $V(x)$ for radical $x$, the result is therefore, up to a common sign,
+\begin{equation}\label{oa:formula}
+            K_*\big(c_X\mid\delta[d]\mid v_X[d]\big).
+\end{equation}
+Here the first copy of $z_X$ contributes its scalar part. The second contributes its radical part since the first arrow of that copy is an input of the normalized cocycle. To track signs one may label a length-$j$ summand at $X$ by its degree-zero path of shifted objects ending at $X[j]$, as in \S\ref{oa:section}. The adjacent output face is then the first arrow into the shortened summand shifted by one. Reading $d$ such faces on each side shifts the second path by $d$. The only signs beyond the tensor signs of extension to shifts are the fixed face and suspension signs, independent of the arrows. This also describes \eqref{oa:formula} using ordinary, unsuspended composition on the shifted vertices.
+
+Put $u=c_X\mid\delta[d]$. Its last arrow kills the next radical arrow. By \eqref{oa:v} the differential of $u\mid v_X[d]$ is
+\[
+                \pm u\mid c_X[d]\mid\delta[2d].
+\]
+By construction of $Q$, choose $B$ with reduced bar boundary $u\mid c_X[d]$. The last face against $\delta[2d]$ is zero on $B\mid\delta[2d]$. Thus, up to sign, this latter word has the same one-sided differential as the argument of \eqref{oa:formula}. Their difference is a boundary by one-sided exactness. Applying $K_*$ gives \eqref{oa:delta}.
+\end{proof}
+\section{Removing the representable terms}
+
+Use $\cR_Q(\D)$ for the additive category of graded diagrams on $Q$. Let $\cK$ be the ideal of maps factoring through finite sums of diagrams
+\[
+             U(Z)=W\otimes H^*\Map_\C(Y,Z)
+                      \simeq W\otimes H^*\Map_\C(Z,\bS Y)^\vee
+\]
+where $Y,\bS Y$ are on the list up to shift, $W$ is an object of $\D$ and the tensors denote the corresponding graded sums of shifts. These are restrictions of actual functors. Between restrictions of actual functors every map in $\cK$ lifts to a natural transformation. Indeed maps out of $U$ and into $U$ are both given by evaluation, at $Y$ and $\bS Y$ respectively, by the two Yoneda formulas. The same formulas compute these maps before restriction.
+
+\begin{lemma}\label{oa:remove}
+In $\cR_Q(\D)$ one has $rZa\in\cI+\cK$.
+\end{lemma}
+\begin{proof}
+For a term \eqref{oa:delta} put $Y=\bS^{-1}X$ and $W=V_Y$. Use $h_X$ to define a map from $V$ to $U$ by the second Yoneda formula and the identity at $Y$ to go back by the first one. At a vertex $Z$ the composite is a sum over dual bases of maps $Z\to X$ and $Y\to Z$ with shifts, with $h_X$ in between. All terms begin with outgoing radical arrows except the scalar at $Z=X$. Choose the identity and a basis of the radical there. The arrow dual to the identity is exactly $\delta$, by the residue normalization. Subtract the sum of these natural composites over the finitely many $X$ and use Lemma~\ref{oa:defect}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{oa:main}]
+Work first on the graded diagrams. Put $p=ar$ and $o=rZa$. The following two maps split a copy of $V$ in $\res L$:
+\[
+                  A=(1+Z)a,\qquad
+                  B=(1-2o)r+(1+2o)rZ .
+\]
+Indeed $BA=1$ by $Z^2=0$ and $ra=1$. Modulo $\cI+\cK$, $pZp=0$ and
+\[
+                  (\res E)^3=(p+Z)^3=(1+Z)p(1+Z)=AB .
+\]
+By Lemma~\ref{oa:remove} and the lifting property of $\cK$ we may therefore correct $E^3$ by an actual natural transformation so that its restriction is $AB$ modulo $\cI$.
+
+The preimage of $\cI$ under restriction of endomorphisms of $L$ is nilpotent. Indeed $\cI$ is nilpotent and the kernel is nilpotent by \cite[Lemma 3.1]{FD}. Consequently we can lift to an idempotent with the same image modulo $\cI$. Its restriction is conjugate to $AB$, since idempotents equal modulo a nilpotent ideal are conjugate. Splitting the lifted idempotent gives a realization of $V$.
+
+The reverse implication follows by restriction. No new choices of bounding chains are needed on further enlargement, since the last bar piece at any additional vertex has zero scalar part at its source.
+\end{proof}
+
+The separation of $\cI$ and $\cK$ matters. A componentwise sum of errors factoring through radical arrows on opposite sides need not be nilpotent. For instance, for a single Jordan block $x$ of size two with eigenvalue zero there is a matrix $y$ with $xy+yx=1$. In the proof the residue terms are assembled into natural maps through diagrams which lift by both Yoneda formulas.
+\begin{thebibliography}{Fi}
+\bibitem[FD]{FD} \emph{Finite determination by the diagonal}, companion manuscript, preliminary version.
+\bibitem[Fi]{First} \emph{The first obstruction in diagonal dimension one}, companion manuscript, preliminary version.
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\end{thebibliography}
+\end{document}

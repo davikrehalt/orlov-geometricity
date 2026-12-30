@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Linear syzygies and the diagonal}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\one}{\mathbf 1}
+\title{Linear syzygies and the diagonal}
+\hypersetup{pdftitle={Linear syzygies and the diagonal}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let a smooth proper linear stable category have a generating list with a section of the first bar augmentation, radical in the two outside factors of its last component. If the graded algebra of the list is Koszul for an auxiliary grading by path length, the category has a full exceptional collection. Only one condition on third syzygies is used. The proof contracts the universal Massey product against the last component of the section. At the vertices where the resulting scalar is nonzero every product of two arrows through the vertex vanishes.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Statement}
+
+Let $P_i$ be a finite generating list in a smooth proper idempotent-complete $k$-linear stable $\infty$-category $\C$ over a field. Write $A$ for the $E_1$-algebra of its maps, in path order, and $S$ for the product of the vertex fields $k$. Suppose
+\[
+           R=H^* A=\bigoplus_{l\ge0}R_l,\qquad R_0=S,\qquad V=R_1
+\]
+with $V$ generating over $S$. The index $l$ denotes an auxiliary length, independent of the cohomological grading. Thus $R$ is a quotient of the tensor algebra of $V$ over $S$ by length-homogeneous relations. Write $J=R_{>0}$. We tensor over $S$ unless indicated otherwise.
+
+Let $F$ be the first two lengths of the normalized two-sided bar of the diagonal. Suppose the augmentation has a section whose last projection on cohomology
+\begin{equation}\label{li:rad}
+          z\colon R\longrightarrow (R\otimes J\otimes R)[1]
+                   \qquad\text{has image in }(J\otimes J\otimes J)[1].
+\end{equation}
+This is the section used in \cite{Mono}. Over an algebraically closed field one exists after enlarging a list realizing diagonal dimension at most one, by \cite[Proposition~3.1]{First}. The condition on $R$ below must hold on the same list.
+
+\begin{mainthm}\label{li:main}
+Under \eqref{li:rad}, suppose $\Tor^R_3(S,S)$ is concentrated in length three. Then $\C$ has a full exceptional collection and is geometric. This applies in particular if $R$ is Koszul for the length grading.
+\end{mainthm}
+
+In fact it suffices for the scalar part of the universal Massey product to vanish on the lengths greater than three in $\Tor^R_3(S,S)$. Indeed take a minimal strictly unital $A_\infty$ presentation on $R$ over $S$, as in \cite[\S3]{Ke}. The scalar part
+\[
+               \mu=\res m_3\colon J^{\otimes3}\longrightarrow S
+\]
+is a cocycle on the reduced ordinary bar. By the stated condition it is cohomologous to its length-three component. Realize the change by a normalized quadratic component, lifting a scalar two-cochain through the inclusion of $S$. This leaves the hypothesis on the two bar pieces unchanged, as explained in \cite[\S2]{Mono}. Henceforth
+\begin{equation}\label{li:arrows}
+              \mu\text{ is supported on }V^{\otimes3}.
+\end{equation}
+\section{Contractions on arrows}
+
+Let $Z_i$ be the component of $z(1_i)$ in $V^{\otimes3}[1]$. Write $Z=\sum_i Z_i$, suppressing its shift so that $Z$ is a map from $S$ of cohomological degree one. It is a sum of closed strings, written $x|a|y$. Put
+\[
+ K=\ker(V\otimes V\to R_2),\qquad
+                  \sigma_i=\mu Z_i\in k.
+\]
+We call a vertex with $\sigma_i\ne0$ marked. We use ordinary tensor signs for homogeneous maps. In formulas with $\pm$ the overall sign will be immaterial. One can place the single bar shift $[l]$ on a term of bar length $l$ to use alternating binary faces. Thus all inner products in fixed positions use the signs of tensoring maps, up to signs depending only on the positions. Equivalently one can label the successive vertices by their shifts, so that all arrows in an input word have degree zero, and a copy of $Z$ has degree one on its last entry. Passing back tensors the shift lines with the maps and gives the Koszul signs.
+
+\begin{lemma}\label{li:contractions}
+The tensor $Z$ belongs to $(K\otimes V)\cap(V\otimes K)$. Its first factors are killed on the left by $J$ and its last factors on the right by $J$. On arrows out of $i$ and into $i$, respectively, the maps
+\begin{equation}\label{li:two}
+       D=(1\otimes\mu)(Z\otimes1),\qquad
+       D'=(\mu\otimes1)(1\otimes Z)
+\end{equation}
+are $\pm\sigma_i$ times the identity. At every marked vertex all products of an incoming and an outgoing arrow vanish.
+\end{lemma}
+\begin{proof}
+The ordinary two-face equation for $z(1_i)$ in total length three has the two faces in different bidegrees $(2,1)$ and $(1,2)$. Thus both vanish separately. Bimodule linearity on an arrow in total length four equates the left product on $Z$ with the right product, again in different multidegrees. These products therefore vanish separately. This argument uses the radical outside slots in \eqref{li:rad}.
+
+Apply the arity-four identity to $Z_i$ followed by an outgoing arrow $v$. All three terms with an inner binary multiplication vanish by the preceding paragraph. The remaining two terms give
+\[
+                 m_3(Z_i)\,v=\pm m_2(1\otimes m_3)(Z_i\otimes v).
+\]
+Taking length one gives the first equality in \eqref{li:two} with $\pm\sigma_i$ times the identity. The calculation with an incoming arrow followed by $Z_i$ gives the other. If the scalar is nonzero every outgoing arrow is in the span of the first factors, which proves the last assertion.
+\end{proof}
+
+\begin{lemma}\label{li:pair}
+If an arrow $x$ goes from a marked vertex $i$ to a marked vertex $j$, the space of all arrows out of $i$ and the space of all arrows into $j$ are each one-dimensional.
+\end{lemma}
+\begin{proof}
+Choose homogeneous arrow bases containing $x$. Keep in $Z_i$ only the part $B$ with first arrow $x$. Both inner products still vanish. The second vanishes by projection, and the first because $j$ is marked. The last factors are still killed on the right. The calculation of $D$ with $B$ in place of $Z_i$ therefore gives $\pm\mu(B)$ times the identity on all arrows out of $i$. It also gives the projection of $D$ to the line of $x$, which is nonzero. This proves the assertion at $i$. The argument with the last factor of $Z_j$ proves it at $j$.
+\end{proof}
+
+There are no loops at marked vertices. Otherwise the preceding lemma makes every term in $Z_i$ a triple of the same loop. Its total degree could not be one.
+\section{Contractions on relations}
+
+Let $C$ be the following endomorphism of pairs of arrows,
+\begin{equation}\label{li:pairmap}
+           C=(1\otimes1\otimes\mu)(Z\otimes1\otimes1).
+\end{equation}
+Its image belongs to $K$. On pairs starting at an unmarked $i$ one has
+\begin{equation}\label{li:sq}
+                           C^2=0 .
+\end{equation}
+Indeed in the double contraction one first has two copies of $Z_i$. The last factor of the first copy and the first two of the second are contracted by $\mu$. This applies $D'$ to the last factor of the first copy, which gives zero by Lemma~\ref{li:contractions}. Interchanging the order of the two contractions costs only the sign for interchanging two degree $-1$ maps.
+
+\begin{lemma}\label{li:rel}
+There is no quadratic relation supported entirely on unmarked vertices. In lengths greater than two there is no minimal relation ending at an unmarked vertex.
+\end{lemma}
+\begin{proof}
+We recall the calculation of \cite[Lemma~2.1]{Mono} before choosing a path functional. On a sum $t=\sum u|v$ with $\sum uv=0$, from $i$ to $k$, the projection to length two of the bar quotient gives $t$ modulo the ordinary inner boundaries on pairs. Under the nullhomotopy in that lemma there are three contributions, up to overall signs for each of the displayed maps,
+\begin{equation}\label{li:three}
+  (1\otimes1\otimes\mu)(t\otimes z(1_k)),\qquad
+  (1\otimes1\otimes\mu)(1\otimes z\otimes1)(t),\qquad
+  (1\otimes1\otimes\mu)(z(1_i)\otimes t).
+\end{equation}
+Here $z$ in the middle is inserted at the intermediate vertex, using its value on the identity. All tensors in these formulas have their shifts removed.
+
+To check this use the primitive with leading terms obtained by prepending a unit to $z$, to $u\otimes z$, and to $u\otimes v\otimes z$, respectively. These are the first three applications of the ordinary left bar contraction. The argument only uses the two-face equation and bimodule linearity, so works before any subdivision and for arbitrary linear relations. On taking outer residues the ordinary boundary of a length-three output is an inner boundary, and the term on $\sum uv$ vanishes. Since the last slot of $z$ is radical, the single ternary product must include it. It uses three, two or one of the slots of $z$, in that order in \eqref{li:three}. To see the tensor signs, each prepend operation places the new inputs to the left of the old value. In unsuspended slots the leading map on $j$ inputs is $1^{\otimes j}\otimes z$ with a leading unit, up to the sign of the contraction step. The ternary operation then passes the two uncontracted slots. All shifts of whole lengths affect only the common signs in \eqref{li:three}.
+
+On projecting to auxiliary length two there are no inner boundaries, and \eqref{li:arrows} leaves only $Z$ in all three places. Consequently on $t\in K$ the equation reads
+\[
+                 t=\pm\sigma_k t\ \pm(1\otimes D)t\ \pm C(t).
+\]
+If $t$ is supported on unmarked vertices, $t=\pm C(t)$. Now \eqref{li:sq} gives $t=0$.
+
+For a relation of length $l>2$ use the cut after its first arrow, so every $v$ has length $l-1$. The second and third terms of \eqref{li:three} vanish by \eqref{li:arrows}, and the first vanishes if $k$ is unmarked. Hence the cut is an inner boundary. This says precisely that the relation is zero modulo products of shorter relations with paths of positive length. Indeed the space of pairs modulo inner boundaries is $J\otimes_R J$. For $R=T_S(V)/I$ it identifies with the words of length at least two in the tensor algebra, modulo $VI+IV$ with all positive-length multiples understood. One lifts both entries to words and concatenates, and the inverse uses any cut. The kernel of multiplication is the space of minimal relations. This proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{li:free}
+The full graded category on the unmarked vertices is the path category of a finite acyclic graded quiver.
+\end{corollary}
+\begin{proof}
+Every path with a marked internal vertex vanishes by Lemma~\ref{li:contractions}. Thus for these corners one can project the presentation by killing the marked vertices. Choose homogeneous lifts of a basis of minimal relations. Those of higher length all end at marked vertices. For the quadratic ones the terms with a marked middle vertex already vanish separately. The remaining terms between unmarked endpoints would give relations supported entirely on unmarked vertices, hence vanish as tensors by Lemma~\ref{li:rel}. The projected presentation is free. Finite dimensionality excludes oriented cycles.
+\end{proof}
+\section{The marked vertices}
+
+\begin{lemma}\label{li:cone}
+A marked $P_i$ belongs to the stable subcategory generated up to summands by the sources of incoming arrows and targets of outgoing arrows at $i$.
+\end{lemma}
+\begin{proof}
+Choose homogeneous bases for the first and last factors of $Z_i$ and put the middle factors in a matrix. In path order this gives
+\[
+       P_i\xrightarrow X B\xrightarrow M E\xrightarrow Y P_i[1],
+\]
+where $B$ is the sum of shifted targets and $E$ the sum of shifted sources. More precisely, $X$ has one component for each first arrow, $Y$ one for each last arrow, and the entry of $M$ is the contraction of $Z_i$ against the two corresponding dual basis vectors. Absorb the degrees in the shifts. Both consecutive products vanish by Lemma~\ref{li:contractions}. Transfer gives the ternary product of the matrices as the triple bracket computed by the two chosen nullhomotopies. Its residue is $\pm\sigma_i$ by matrix contraction. A change of either nullhomotopy gives an outside radical factor.
+
+The bracket factors through $\cofib(M)[-1]$, by lifting along $X$ and extending along $Y$. Its value is invertible since the degree-zero endomorphism ring of $P_i$ is local. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{li:main}]
+Consider the full subquiver on marked vertices. At any arrow $i\to j$ there is just one arrow out of $i$ and one into $j$, counting all vertices. If there are two consecutive marked arrows $i\to j\to k$, then a nonzero term of $Z_i$ has to continue by an arrow $k\to i$. The three vertices are distinct since marked loops are impossible. Lemma~\ref{li:pair} now excludes all other incident arrows. In this isolated triangle we may omit one vertex by Lemma~\ref{li:cone}. The remaining pair is exceptional since all products of two arrows vanish there.
+
+The rest of the marked subquiver consists of isolated vertices and disjoint single arrows. Omit every isolated marked vertex and, for each such arrow $i\to j$, omit $i$. Lemma~\ref{li:cone} expresses each omitted vertex using only retained ones. Indeed the neighbors of the isolated vertices are unmarked, and the only marked neighbor of $i$ is $j$. A retained $j$ has no nonidentity incoming paths from retained vertices. Its sole incoming arrow comes from $i$, and a longer path through $i$ vanishes. It is therefore exceptional and can be placed first.
+
+Finally order the unmarked vertices by the acyclic quiver of Corollary~\ref{li:free}. Together these objects form a full exceptional collection. Orlov's gluing theorem \cite{Orl} gives geometricity.
+\end{proof}
+\begin{thebibliography}{Mono}
+\bibitem[Fi]{First} \emph{The first obstruction in diagonal dimension one}, companion manuscript, preliminary version.
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[Mo]{Mono} \emph{Monomial relations and the diagonal}, companion manuscript, preliminary version.
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\end{thebibliography}
+\end{document}

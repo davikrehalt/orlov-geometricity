@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Negative $K$-theory and contracting homotopies}
+\newcommand{\fp}{\mathrm{fp}}
+\newcommand{\ps}{\operatorname{PsPerf}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\Db}{\mathrm{D}^b}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\Zgen}{\ZZ[z,z^{-1}]}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\FF}{\mathfrak F}
+\newcommand{\minus}{\mathrm{red}}
+\title{Negative $K$-theory and contracting homotopies}
+\hypersetup{pdftitle={Negative K-theory and contracting homotopies}}
+\date{}
+\thanks{Preliminary manuscript. The comparison with Laurent projectives for a smooth proper category uses the integral polynomial invariance of \cite{PI}. The singularity category and negative groups are treated independently.}
+\begin{document}
+\begin{abstract}
+For a proper associative algebra $A$ over a field we construct an ordinary graded ring $H$, free of rank two over a graded algebra $S$ of noncommutative power series. Both remain coherent after adjoining any finite number of central variables. The graded singularity category of $H$ is the category of $A$-modules perfect over the field. This identifies its negative $K$-groups with the graded groups of $H$ one degree lower. When $A$ is smooth, vanishing of the first negative group is equivalent to a stable normalization of contracting homotopies with two Laurent variables. With one variable the normalization always exists in this setting.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field. We work with $k$-linear stable $\infty$-categories and nonconnective algebraic $K$-theory. Put
+\[
+                   \C=\ps(A)=\{M\in\operatorname{Mod}_A\mid
+                                   M\text{ is perfect over } k\}
+\]
+for a proper $E_1$-algebra $A$ over $k$. When $A$ is smooth, $\C=\Perf(A)$. Every nonzero smooth proper idempotent-complete category has this form by taking the endomorphisms of a generator. Indeed the diagonal belongs to the thick closure of finitely many exterior products, whose second entries generate by evaluation. We assume $A\ne0$.
+
+Use a minimal strictly unital presentation of $A$ on its cohomology, choose a graded complement $J$ to the unit, and put
+\[
+             W=(J[1])^\vee,\qquad
+             S^i=\prod_{r\ge0}(W^{\otimes r})^i,\qquad S=\bigoplus_i S^i .
+\]
+Use the bar convention of \S\ref{ct:ring}. It gives a degree-one derivation $\delta$ and $h\in S^2$ with $\delta^2=[h,-]$, $\delta h=0$. The ordinary graded algebra we use is
+\begin{equation}\label{ct:H}
+        H=S\la d\ra/
+        (d^2-h,\ da-(-1)^{|a|}ad-\delta a),\qquad |d|=1 .
+\end{equation}
+Its graded modules have no additional differential. Write $K^\gr(B)$ for the $K$-theory of the category of finite graded projectives over an ordinary graded algebra $B$, using maps of degree zero. All module categories below use right modules unless indicated.
+\begin{mainthm}\label{ct:A}
+The algebra $H$ is free over $S$ on $1,d$ on both sides. Both algebras are graded coherent on either side after any finite sequence of polynomial and Laurent polynomial extensions in degree zero. There is an exact sequence
+\[
+                  \Perf^\gr(H)\longrightarrow
+               \Db(\operatorname{mod}^\gr_{\fp} H)\longrightarrow \C
+\]
+whose quotient is already idempotent-complete. In particular
+\[
+              K^\gr_{-1}(H)=0,\qquad
+              K_{-i}(\C)\simeq K^\gr_{-i-1}(H)\qquad(i\ge1).
+\]
+Every finitely presented graded $H$-module of finite projective dimension has projective dimension at most one.
+\end{mainthm}
+
+For a commutative $k$-algebra $R$ put $S_R=S\otimes_k R$, $H_R=H\otimes_k R$. This tensor product is algebraic. With Laurent coefficients, the monomials in the parameters occurring at all word lengths together must lie in one finite set.
+
+\begin{mainthm}\label{ct:B}
+Assume $A$ smooth. Then $H$ is $K^\gr$-regular. For $R_r=k[t_1^{\pm1},\ldots,t_r^{\pm1}]$ there are isomorphisms
+\[
+       K_0^\gr(H_{R_r})\simeq
+          \Zgen\ \oplus\
+          \bigoplus_{i=2}^r K_{1-i}(\C)^{\oplus\binom ri} .
+\]
+The first summand is generated freely by the shifts of $H_{R_r}$. In particular $K_{-1}(\C)=0$ precisely when every finite graded projective over $H_{R_2}$ is stably graded free.
+\end{mainthm}
+
+Here and below the adjective finite on projectives means finitely generated. There is a formulation in terms of matrices. On a graded $S_R$-module $M$ a connection is an $R$-linear operator $D$ of degree one such that
+\begin{equation}\label{ct:D}
+             D(xa)=D(x)a+(-1)^{|x|}x\delta(a),\qquad D^2(x)=-xh .
+\end{equation}
+It makes $M$ an $H_R$-module by $xd=(-1)^{|x|+1}D(x)$. A contraction is an $S_R$-linear $j$ of degree $-1$ with $Dj+jD=1$. A standard summand is any shift of $H_R$ with the corresponding connection.
+
+\begin{mainthm}\label{ct:C}
+Assume $A$ smooth. Over $R_1$, every connection on a finite graded free $S_{R_1}$-module admitting a contraction admits a square-zero contraction after adding finitely many standard summands. Over $R_2$ the same statement is equivalent to $K_{-1}(\C)=0$.
+\end{mainthm}
+
+The new contraction is allowed to differ from the old one. Section~\ref{ct:nil} shows that nilpotence suffices in place of square zero. No restriction on $j^2$ is made initially. In particular, the assertion in two variables would suffice to exclude the moving point obstruction of \cite{ML}. We do not prove this assertion in general.
+\section{The ordinary ring}\label{ct:ring}
+
+We recall the signs and completion conventions, cf.\ \cite[\S2]{Po}. The letter dual to $a\in J$ has degree $1-|a|$. In the suspended bar convention, dualize the components of the operations landing in $J$ to obtain the values of $\delta$ on the letters. The components landing in $k1$ give the curvature, with sign specified by \eqref{ct:D}. Words are reversed under duality for the right module convention. Equivalently one can start with the tensor coalgebra of $J[1]$, with the degree-one coderivation obtained by projecting the suspended operations, and take the graded opposite of the dual if necessary to use right modules. The two components of the identity for the operations give
+\[
+                    \delta^2(a)=ha-ah,\qquad \delta h=0.
+\]
+Indeed the nested operations with inner output in $J$ give the square of the coderivation and its composite with the curvature. An inner output in the unit can survive only in a binary outer product, at the two ends and with opposite signs. Minimality makes $\delta$ increase word length and gives $h$ length at least two.
+
+For clarity, a finite graded space $V$ with operations of a unital module on the chosen algebra gives a connection on $V\otimes S$. The coefficient of a word in $D|_V$ records the module operation on the corresponding inputs, with the suspension signs. Each module equation is the coefficient of the same word in $D^2(x)+xh$. The successive module operations give the product of the two matrices. Replacing a consecutive block by an algebra operation gives the application of $\delta$ to the entries, with the sign in \eqref{ct:D}. A unit output leaves just the curvature term. The length-zero equation is the square of the differential on $V$. In particular, arbitrary operations are allowed in unbounded lengths. With this convention the complex of module transformations consists of all graded $S$-linear matrices, with differential
+\begin{equation}\label{ct:hom}
+                        f\longmapsto D'f-(-1)^{|f|}fD .
+\end{equation}
+In fact the entries are the normalized components of a transformation and the cuts in composition give matrix multiplication. This is the usual bar description and transfer for unital modules \cite[\S\S3,4]{Ke}. The right linearity convention for homogeneous maps is $f(xa)=f(x)a$. The Leibniz terms in \eqref{ct:hom} cancel. The same formula and the two curvatures give a differential with square zero.
+
+Thus the stable category of these finite free connections with the complexes \eqref{ct:hom} is $\ps(A)$. More explicitly, the bar resolution computes maps by these complexes, shifts change the sign of $D$, and cones use the upper triangular matrix with off-diagonal entry the given closed map. Every module perfect over $k$ admits such a presentation by transfer to its finite cohomology. A quasi-isomorphism on the values is invertible here. For example its cone is contractible by lifting a contraction modulo positive length and inverting the resulting closed endomorphism congruent to the identity, by the length filtration.
+
+In \eqref{ct:H} every element has a unique expression $a+bd$ and also a unique expression $a'+db'$. Moving $d$ to the right terminates, and compatibility with multiplication in $S$ follows from the derivation rule. The ambiguities $d^2a$ and $d^3$ are resolved by $\delta^2(a)=[h,a]$ and $\delta h=0$. One can equally use these rules to define an associative multiplication on $S\oplus Sd$. The other basis follows by the relation for $da$. Right multiplication by $d$ with the sign above identifies right $H_R$-modules with connections, for arbitrary $R$.
+
+Let $\mathfrak m$ denote the ideal of positive length in $S$. A degree-zero map between finite graded free $S$-modules is invertible if its constant term is invertible, by the geometric series. This also holds for $H$ using total length, assigning length one to $d$. Indeed the defining operations preserve the lower bounds on total length, and the two-term normal form is complete in each degree. It follows that graded finite projectives are graded free for both rings. To see this, diagonalize the constant term $e_0$ of a projector $e$ and use the invertible matrix
+\[
+                            ee_0+(1-e)(1-e_0).
+\]
+It intertwines the two projectors. Reduction distinguishes the shifts of the free module, giving $K^\gr_0(H)=\Zgen$ as an abelian group, and likewise for $S$.
+\section{Coherence in polynomial families}\label{ct:coherent}
+
+All assertions about kernels, free modules and presentations in this section are graded. Polynomial variables are central of degree zero. The elementary argument below is useful because polynomial extension need not preserve coherence in general.
+
+\begin{lemma}\label{ct:kernel}
+Every kernel of a matrix between finite free $S$-modules is a finite free direct summand of its source.
+\end{lemma}
+\begin{proof}
+Let $B\colon F\to F'$ be the matrix. Take a homogeneous basis of the image of $\ker B$ in $F/F\mathfrak m$, lift it in the kernel and complete the lifts to a basis of $F$ by the geometric series criterion. On the complementary free summand the kernel has zero constant term. In those coordinates write a vector in this kernel as
+\[
+                             x=\sum_w x_w w
+\]
+by its last letter, using a homogeneous basis of $W$. Then $Bx_w=0$ for each $w$. All $x_w$ lie in the complementary summand in these coordinates. Repetition shows that every coefficient is zero.
+\end{proof}
+
+\begin{proposition}\label{ct:poly}
+For $R$ a polynomial or Laurent polynomial ring in $r$ variables, $S_R$ is graded coherent and every finitely presented graded module has projective dimension at most $1+r$. The algebra $H_R$ is graded coherent. These statements hold on either side, and the two types of variables may be mixed.
+\end{proposition}
+\begin{proof}
+First take an $S[x_0,\ldots,x_r]$-linear matrix homogeneous also for polynomial degree, allowing polynomial shifts. Write $F$ for its source, $L$ for its kernel, and use a subscript $n$ for polynomial degree. Each $L_n\subset F_n$ is a finite free direct summand over $S$ by Lemma~\ref{ct:kernel}. In particular
+\[
+            \bigoplus_n L_n/L_n\mathfrak m
+                       \lhook\joinrel\longrightarrow
+            \bigoplus_n F_n/F_n\mathfrak m
+\]
+is an injection of graded $k[x_0,\ldots,x_r]$-modules. The module on the right is finite free with shifts. Lift a finite bihomogeneous generating set of the module on the left to $L$. In each polynomial degree the polynomial multiples of these lifts generate $L_n$ over $S$. Indeed they generate after reduction, so a subset gives a basis by the same geometric series criterion. This proves finite generation of $L$.
+
+Homogenize a matrix in $x_1,\ldots,x_r$ with the extra variable $x_0$ to a common polynomial degree. Every vector in the kernel homogenizes to a vector in the new kernel, since the resulting product is homogeneous and zero at $x_0=1$. Thus the original kernel is finitely generated. Inverting variables preserves this assertion by clearing denominators and flatness.
+
+For the dimension bound, over $S$ every finitely presented module has a projective resolution of length at most one by Lemma~\ref{ct:kernel}. All modules have flat dimension at most one by filtered colimits. Adjoining one polynomial variable raises the bound by at most one. For a module $N$ use the exact sequence
+\[
+           0\longrightarrow N[x]\xrightarrow{x-N(x)}
+           N[x]\longrightarrow N\longrightarrow0 ,
+\]
+where the source and middle are induced from the smaller ring and $N(x)$ is the given action. The same sequence works with Laurent polynomials. Coherence now gives the projective dimension bound on finitely presented modules since finitely presented flat modules are projective.
+
+Finally, any finite free $H_R$-module is finite free over $S_R$. Hence the kernel of a matrix between such modules is finitely generated over $S_R$, and therefore over $H_R$. The left module argument uses the first letter instead of the last and the other normal form.
+\end{proof}
+\section{The singularity category}\label{ct:exact}
+
+Write $\cL$ for the ordinary exact category of graded $H$-modules finite projective over $S$ with the short exact sequences of modules. These are split over $S$. By \S\ref{ct:ring} the objects are finite free connections and the morphisms are the closed degree-zero maps in \eqref{ct:hom}.
+
+\begin{lemma}\label{ct:contract}
+Let $M$ be finite projective over $S_R$ with connection $D$.
+\begin{enumerate}
+\item $M$ is projective over $H_R$ precisely when it admits a contraction.
+\item If $R$ is as in Proposition~\ref{ct:poly}, a contraction of square zero exists precisely when $M\simeq N\otimes_{S_R} H_R$ for some finite graded projective $N$ over $S_R$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On an induced module use $j(x\otimes1)=0$ and $j(D(x\otimes1))=x\otimes1$. These formulas define an $S_R$-linear map by the two-term normal form. They give $j^2=0$ and $Dj+jD=1$. Projecting a contraction onto a direct summand gives a contraction. Conversely, given $j$, the multiplication $M\otimes_{S_R}H_R\to M$ has the section
+\[
+                    x\longmapsto jDx\otimes1+(-1)^{|x|}jx\otimes d .
+\]
+The derivation terms cancel by \eqref{ct:H}, and $D^2(x)=-xh$ verifies compatibility with $d$. This proves (i).
+
+If $j^2=0$, put $N=\ker j=\im j$, the equality following from the contraction identity. This is finitely presented over $S_R$ by coherence. The exact sequence with middle term $M$ and outer terms $N$ and its shift shows that $N$ is projective, by dimension shifting and Proposition~\ref{ct:poly}. Multiplication induces an isomorphism $N\otimes_{S_R}H_R\to M$. Indeed $M=N\oplus D(N)$ as graded $R$-modules since $jD$ is the identity on $N$ and $1=jD+Dj$. This proves (ii).
+\end{proof}
+
+\begin{proposition}\label{ct:sg}
+The exact functor from $\cL$ to $\ps(A)$ induces an equivalence of stable categories
+\[
+                \Db(\operatorname{mod}^\gr_{\fp} H)/\Perf^\gr(H)
+                                \ \simeq\ \ps(A)
+\]
+before completion under summands. The only objects of $\cL$ of finite projective dimension over $H$ are the projectives.
+\end{proposition}
+\begin{proof}
+The category $\cL$ is Frobenius. Cones of identities are projective by Lemma~\ref{ct:contract}. Projectives are injective in $\cL$ since the complex \eqref{ct:hom} of maps into a contractible connection is contractible. Indeed a graded lift across a split inclusion over $S$ can be corrected to a closed lift by solving for its differential in the complex of maps from the quotient. The cone sequences give enough projectives and injectives. Each member of $\cL$ is finitely presented over $H$, for the multiplication from the module induced on the underlying $S$-module is onto with kernel finite projective over $S$. Conversely the first syzygy of any finitely presented graded $H$-module belongs to $\cL$ by Lemma~\ref{ct:kernel}, applied to a presentation restricted to $S$. An object of $\cL$ of finite projective dimension over $H$ is projective by splitting its resolution from the last term using injectivity in $\cL$. This proves also the last assertion of Theorem~\ref{ct:A}.
+
+The inclusion gives $\Db(\cL)\simeq\Db(\operatorname{mod}^\gr_{\fp} H)$. Indeed both sides compute the same positive extensions between terms of $\cL$ by projective resolutions there. The negative groups vanish between such terms on both sides, and the syzygy assertion gives generation. The functor from $\cL$ to $\ps(A)$ sends short exact sequences to cofiber sequences, by the triangular connection in a graded splitting. Thus it extends to the bounded derived category \cite{Kl} and kills the perfect subcategory.
+
+Here are details of full faithfulness on the quotient. Write $M^{(r)}$ for the $r$-fold suspension of $M\in\cL$ by cone sequences. The maps $M^{(r)}[-r]\to M$ in the bounded derived category have perfect cofibers. They compute maps out of $M$ in the quotient. Indeed for every bounded complex $B$ of projectives, maps
+\[
+                    M^{(r)}[-r]\longrightarrow B[i]
+\]
+vanish for each fixed $i$ and $r$ sufficiently large, by injectivity of each term of $B$ in $\cL$. This gives refinements of denominators with perfect cofibers and of denominators killing maps, by the exact sequence of maps into their cofibers. Consequently the group in degree $i$ of maps from $M$ to $N$ is
+\[
+                    \colim_r\Ext^{r+i}_{\cL}(M^{(r)},N).
+\]
+For $r+i>0$ dimension shifting identifies this with maps $M^{(r)}\to N^{(r+i)}$ modulo those through projectives. Such factorizations are exactly the boundaries in \eqref{ct:hom}, by the cone of the identity. These groups identify with degree $i$ maps between the connections, compatibly with the transition maps. Thus the induced functor is fully faithful in all degrees. It is essentially surjective by transfer as in \S\ref{ct:ring}.
+\end{proof}
+\section{Coherent modules over polynomial rings}\label{ct:G}
+
+For a graded coherent $B$ put $\cG(B)=\Db(\operatorname{mod}^\gr_{\fp} B)$ and $G(B)=K(\cG(B))$. We record the following argument for coherence in polynomial families. It avoids noetherianity of the category of finitely presented modules.
+
+\begin{proposition}\label{ct:Gprop}
+Suppose $B$ is graded right coherent after adjoining any finite number of polynomial variables of degree zero, including none. Then $G(B)$ is connective and unchanged by adjoining these variables. Moreover
+\[
+              \cG(B)\otimes_k\Perf(R)\simeq\cG(B_R)
+\]
+for every mixed polynomial and Laurent polynomial ring $R$ over $k$.
+\end{proposition}
+\begin{proof}
+The hypotheses pass to polynomial and Laurent polynomial extensions, by localization. First consider one variable $t$. Scalar extension gives a fully faithful functor
+\[
+           \cG(B)\otimes_k\Perf(k[t])\longrightarrow\cG(B[t]).
+\]
+On finitely presented modules this follows by taking resolutions by finite free modules in each degree and flat base change. This computation gives the mapping complexes since the targets can be taken bounded. Finite operations and retracts suffice for the general case.
+
+Let $M$ be a finitely presented graded $B[t]$-module. Homogenize a finite presentation in the variables $x_0,x_1$ and take the cokernel $N$. Thus $M$ is the polynomial degree zero part of $N[x_0^{-1}]$ with $t=x_1/x_0$. Write $N_n$ for the polynomial degree $n$ piece. These are finitely presented over $B$. For all sufficiently large $n$ there is a resolution
+\begin{equation}\label{ct:two}
+           0\longrightarrow N_{n-1}[t]\xrightarrow{x_1-tx_0}
+                   N_n[t]\longrightarrow M\longrightarrow0 .
+\end{equation}
+Indeed take the two-term complexes given by the first map, with transitions $x_0$. The cofiber of a transition is the corresponding strand of the Koszul complex of $x_0,x_1-tx_0$ on $N[t]$. This is a change of basis from $x_0,x_1$. Its homology is finitely generated by coherence and killed by both variables, so it vanishes in large polynomial degrees, taking $t$ of polynomial degree zero. The colimit of the two-term complexes is the presentation of $M$ by the difference of the given action and multiplication by $t$. This proves \eqref{ct:two} and essential surjectivity. In the Laurent case full faithfulness has the same proof, and any finite presentation comes by localization of one over $B[t]$. Iterate for the claimed equivalence.
+
+The categories $\cG(B_R)$ have bounded $t$-structures, so $G_{-1}(B_R)=0$ by \cite[Theorem 1.1]{AGH}. The Bass--Heller--Swan formula for stable categories \cite[Theorem 1.4]{Sa} exhibits $\Sigma G(B_R)$ as a summand of $G(B_R[t,t^{-1}])$ by the equivalence just proved. Iteration gives connectivity.
+
+To see polynomial invariance, tensor the sequence for the complement of $\infty$ in $\bbP^1$ with $\cG(B)$. By excision to an affine neighborhood of $\infty$ the supported term identifies with the kernel
+\[
+                    \cG(B[x])\longrightarrow\cG(B[x,x^{-1}]).
+\]
+It inherits a bounded $t$-structure. Its heart consists of finitely presented modules killed by a power of $x$, by finite generation. It contains the modules killed by $x$, which form a copy of $\operatorname{mod}^\gr_{\fp}B$, closed under subobjects and quotients in that heart. Every object has a finite filtration by such modules. Here finite presentation of the pieces follows by coherence and reduction modulo $x$. By the connective theorem of the heart \cite{Ba} and Quillen d\'evissage, the inclusion at infinity from $\cG(B)$ induces an isomorphism on the $K$-groups of the supported term in nonnegative degrees. Its group in degree $-1$ vanishes by \cite{AGH}.
+
+In the two projective line summands from $\OO(-1),\OO$, the map out of the support is therefore $(-1,1)$ in nonnegative degrees by the resolution of the point. The localization sequence gives $G_i(B)\simeq G_i(B[t])$ for $i\ge0$, induced by constants. In negative degrees both sides vanish. This proves the proposition.
+\end{proof}
+
+In particular $K^\gr(S_R)=G(S_R)$ by Proposition~\ref{ct:poly}. Polynomial invariance and the Laurent decomposition show that
+\begin{equation}\label{ct:S}
+          K_0^\gr(S)\xrightarrow{\sim} K_0^\gr(S_R)
+\end{equation}
+for all these $R$. Thus every finite graded projective over $S_R$ is stably graded free. Indeed its class is represented by its graded reduction to $k$ at zero letters and fixed scalar parameters. Equality in the Grothendieck group can be stabilized by a finite graded free module, by also adding a complement of the common projective.
+\section{The two Laurent variables}\label{ct:end}
+
+\begin{proof}[Proof of Theorem~\ref{ct:A}]
+By Propositions~\ref{ct:sg} and \ref{ct:Gprop} we have a fiber sequence
+\begin{equation}\label{ct:seq}
+                          K^\gr(H)\longrightarrow G(H)
+                                               \longrightarrow K(\C)
+\end{equation}
+with connective middle term. The second map is onto on $\pi_0$ since every object of $\C$ is represented by a finite free connection. The long exact sequence gives the asserted groups. All ring assertions were proved in \S\S\ref{ct:ring}--\ref{ct:exact}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ct:B}]
+For a polynomial ring $R$ over $k$ tensor the exact sequence of Theorem~\ref{ct:A} with $\Perf(R)$. The first term becomes $\Perf^\gr(H_R)$, as is seen on the shifts in internal degree of the free module. On $K$-theory the middle term is unchanged by Proposition~\ref{ct:Gprop}. The last term is unchanged by integral polynomial invariance \cite[Theorem A]{PI} since $\C=\Perf(A)$ is smooth proper. This proves $K^\gr$-regularity of $H$.
+
+The Bass--Heller--Swan formula now gives
+\[
+                    K^\gr(H_{R_r})\simeq
+                    \bigoplus_{i=0}^r
+                       \big(\Sigma^i K^\gr(H)\big)^{\oplus\binom ri}.
+\]
+Indeed one can at each step keep arbitrarily many further polynomial variables, so the Nil summands continue to vanish. Apply Theorem~\ref{ct:A} and the calculation of $K_0^\gr(H)$ in \S\ref{ct:ring}. The projection onto the zeroth summand evaluates the parameters at one. The same stabilization argument as for \eqref{ct:S} proves the final assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ct:C}]
+If the projectives are stably graded free, use Lemma~\ref{ct:contract}(i) and the standard contraction of the resulting free module. This applies for one variable, and also for two when $K_{-1}(\C)=0$.
+
+Conversely, let $P$ be a finite graded projective over $H_{R_2}$. It is projective over $S_{R_2}$ and becomes free over that ring after adding finitely many standard summands. Indeed \eqref{ct:S} suffices, since each shift of the free $S_{R_2}$-module occurs in the restriction of a standard summand with free complement. The resulting module admits a contraction by Lemma~\ref{ct:contract}(i). Apply the asserted normalization, then Lemma~\ref{ct:contract}(ii). This gives a stabilization of $P$ induced from a finite graded projective over $S_{R_2}$. By \eqref{ct:S} a further stabilization makes it free over $H_{R_2}$. Theorem~\ref{ct:B} gives the vanishing.
+\end{proof}
+
+\begin{remark}
+Changing the scalar extension to a completion would remove the obstruction. For instance allow arbitrary coefficients in $R_2$ at each word in each fixed degree, with no common finite bound on the monomials. A finite graded projector over the resulting algebra is conjugate to its reduction to length zero by the same matrix as in \S\ref{ct:ring}. Its reduction becomes free after stabilization over $R_2$. This last assertion follows already from $K_0(R_2)=\ZZ$ and the argument of \eqref{ct:S}. There is no resulting bound on the Laurent support of the conjugating matrix and its inverse.
+\end{remark}
+\section{Nilpotent contractions suffice}\label{ct:nil}
+
+Write $\langle a\rangle$ for the internal shift placing an element of degree $i$ in degree $i+a$. Use $R$ as in Proposition~\ref{ct:poly} and put
+\[
+             L_R=K_0^\gr(H_R)/\im K_0^\gr(S_R),
+\]
+where the map is induction. This section allows $A$ merely proper.
+
+\begin{proposition}\label{ct:powers}
+Let $M$ be finitely presented over $H_R$ and carry a contraction $j$ on its underlying connection. Then $M$ is perfect over $H_R$. For every $a>0$, all three modules
+\[
+               \ker j^{2a},\qquad\im j^{2a},\qquad M/\im j^{2a}
+\]
+are perfect. In $L_R$ the kernel and cokernel have class zero, and
+\[
+                           [M]=[\im j^{2a}].
+\]
+In particular any nilpotent contraction suffices for stable graded freeness of a projective $M$.
+\end{proposition}
+\begin{proof}
+The section in Lemma~\ref{ct:contract}(i) exhibits $M$ as a summand of a module induced from $S_R$. Its restriction to $S_R$ is finitely presented, hence perfect by Proposition~\ref{ct:poly}. Induction preserves perfectness. Since $D$ commutes with $j^2$, the kernel, image and cokernel are $H_R$-modules and finitely presented by coherence. All inherit contractions, so the first argument applies to them too.
+
+If $j^2=0$, the same computation as in Lemma~\ref{ct:contract}(ii) gives $M=N\otimes_{S_R}H_R$ with $N=\ker j$, now only required to be perfect over $S_R$. Thus its class in $L_R$ is zero. If $j^{2a}=0$, the finite filtration by images of $j^{2i}$ has subquotients of this kind. Apply this first to the kernel, then to the cokernel in the proposition. Additivity gives the equality and \eqref{ct:S} gives the assertion about projectives.
+\end{proof}
+
+\begin{corollary}
+In Theorem~\ref{ct:C} the two-variable assertion is unchanged if one asks only for a nilpotent contraction after stabilization. A projective of nonzero reduced class has nonzero powers $j^a$ for every contraction on every stabilization.
+\end{corollary}
+
+For example, if all the letters of $S$ have nonnegative degree then a degree $-1$ matrix on a fixed finite graded free module is nilpotent. This recovers vanishing of all negative groups for a smooth proper algebra with $H^{>1}A=0$ by Theorem~\ref{ct:B}, cf.\ \cite{One}. Letters of negative degree permit arbitrarily long products. Even though the powers then tend to zero in word length, the proof of Proposition~\ref{ct:powers} uses a finite filtration.
+\begin{thebibliography}{AGH}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[Ba]{Ba} C. Barwick, \bibpaper{1212.5232}{On exact $\infty$-categories and the theorem of the heart}
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[Kl]{Kl} J. Klemenc, \bibpaper{2010.04957}{The stable hull of an exact $\infty$-category}
+\bibitem[One]{One} \emph{A generator with no self-extensions above one}, preliminary manuscript 126.
+\bibitem[ML]{ML} \emph{Lifting a moving point}, preliminary manuscript 140.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[Po]{Po} \emph{Pole growth and the first negative group}, preliminary manuscript 125.
+\bibitem[Sa]{Sa} V. Saunier, \bibpaper{2209.05818}{The fundamental theorem of localizing invariants}
+\end{thebibliography}
+\end{document}

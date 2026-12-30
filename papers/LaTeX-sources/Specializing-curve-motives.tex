@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Specializing curve motives}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\Nor}{\operatorname{Tr}}
+\newcommand{\bF}{\overline F}
+\newcommand{\bk}{\overline k}
+\newcommand{\Kl}{\mathsf K_\ell}
+\newcommand{\un}{\mathbf 1}
+\newcommand{\AJ}{\mathrm{AJ}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\ett}{\text{\'et}}
+\title{Specializing curve motives}
+\hypersetup{pdftitle={Specializing curve motives}}
+\date{}
+\thanks{Preliminary manuscript. The specialization theorems used here are those of \cite{MS,He}, both of which use \cite{Pu}.}
+\begin{document}
+\begin{abstract}
+A smooth proper family over an equicharacteristic discrete valuation ring whose geometric generic identity factors by integral $K_0$-correspondences through curves has the same property on the geometric special fiber. In particular the latter category is geometric. The curves may have arbitrary reduction. The part of their Jacobians selected by the generic projector has good reduction, by specialization at height one. We factor a power of the projector using a class of dimension at most one on a product of abelian varieties. Specializing this class recovers the curve bound. We also give a version over the residue field.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $R$ be an equicharacteristic discrete valuation ring with fraction field $F$ and residue field $k$. Let $\A$ be a smooth proper $R$-linear category. We use small idempotent-complete stable $\infty$-categories and exact linear functors. Over a field $L$ our correspondences are
+\[
+        [\B,\D]_L=K_0(\B^{\op}\otimes_L\D)
+\]
+for smooth proper $\B,\D$, with composition by contraction. We write a smooth projective scheme in place of its category of perfect complexes. Say the identity of $\B$ \emph{factors through curves} if it factors in these groups through a smooth projective $L$-scheme of dimension at most one, allowing disjoint unions.
+
+\begin{mainthm}\label{cg:main}
+If the identity of $\A_{\bF}$ factors through curves, so does the identity of $\A_{\bk}$. In particular $\A_{\bk}$ admits an admissible embedding into $\Perf(Y)$ for some smooth projective $\bk$-scheme $Y$.
+\end{mainthm}
+
+There is no bound asserted here on the dimension of $Y$. The last implication is the integral criterion \cite[Theorem A]{Int}. The theorem also applies to every geometric fiber over an integral regular base containing a field, starting with the geometric generic fiber. Indeed a flag of primes given by successive members of a regular system of parameters in the local ring reduces the assertion to discrete valuation rings.
+
+\begin{mainthm}\label{cg:pointed}
+Suppose $k$ is perfect. Let $C$ be a disjoint union of smooth projective geometrically connected curves $C_i/F$, each with an $F$-point. Suppose
+\[
+         \A_F\xrightarrow{p} C\xrightarrow{q}\A_F,\qquad
+                         qp=d\,\id_{\A_F}
+\]
+in correspondences, for a positive integer $d$. Then $d^3\id_{\A_k}$ factors through curves over $k$.
+\end{mainthm}
+
+In either theorem one can work over a localization of $\ZZ$, by clearing denominators. For Theorem~\ref{cg:main} this refers to the factorization assertion. To deduce it from Theorem~\ref{cg:pointed}, complete $R$, choose a coefficient field and extend to $\bk[[t]]$, extending the original geometric generic point by an inclusion of algebraic closures. Replace any point in the given factorization by $\bbP^1$ using the structure sheaf. The curves, base points, classes and relation descend to a finite field extension of $\bk((t))$, by finite presentation and continuity of $K$-theory. Its valuation ring is again a complete discrete valuation ring with residue field $\bk$. The integral assertion takes $d=1$.
+\section{The part seen by Jacobians}
+
+For smooth proper categories over $F$ let $\cI(\B,\D)$ be the subgroup of $[\B,\D]_F$ generated by
+\[
+       \Nor_{L/F}(x\boxtimes y),\qquad
+       x\in K_0(\B_L^\op),\quad y\in K_0(\D_L),\quad [L:F]<\infty .
+\]
+Transfer is restriction of scalars. The projection formula makes these subgroups an ideal. In particular no separability is required of $L/F$. We use the same notation over other fields.
+
+Put $J_i=\Pic^0(C_i)$ and $J=\prod_iJ_i$. Use the convention that a kernel $E$ acts by $z\mapsto (p_2)_*(p_1^*z\cdot E)$. We identify $\Perf(C_i)^\op$ with $\Perf(C_i)$ by duality.
+
+\begin{lemma}\label{cg:jac}
+The action on $\Pic^0(C_{\bF})$ gives an isomorphism of rings
+\[
+           [C,C]_F/\cI(C,C)\ \xrightarrow{\ \sim\ }\ \End_F(J).
+\]
+\end{lemma}
+\begin{proof}
+Rank and determinant identify $K_0$ of each geometric component with $\ZZ\oplus\Pic$. In particular the degree-zero subgroup in rank zero is generated by $[\OO_x]-[\OO_{c_i}]$, where $c_i$ is the chosen base point. A kernel from $C_i$ to $C_j$ takes such a difference to the difference of its restrictions. This has rank zero and its determinant is the ratio of the two restrictions of the determinant line. This gives exactly the homomorphism $J_i\to J_j$ of the normalized divisorial correspondence \cite[III, Corollary 6.3]{Mi}. All such homomorphisms occur. Composition is detected on geometric points. Exterior products kill the subgroup by Riemann--Roch, and this remains true after transfer, by filtering the finite algebra obtained over $\bF$.
+
+If the homomorphism vanishes, the determinant line on $C_i\times C_j$ is a product of lines from the factors. Subtract exterior products to remove rank and determinant. On a smooth surface a class with trivial rank and determinant is generated by classes of closed points. Indeed modulo such classes, localization and generic length express a rank-zero class as a sum of the classes of integral divisors. For a divisor $D$ its class in this presentation is $[\OO]-[\OO(-D)]$. This formula is additive in $D$ modulo points, since tensoring a divisorial sheaf by a line leaves its generic lengths unchanged. Thus the class depends only on the divisor line. A closed point of the product is transferred from the exterior product of its two projections viewed as rational points over its residue field.
+\end{proof}
+
+For Theorem~\ref{cg:pointed} put $e=pq$ and write $h$ for its endomorphism of $J$. Since $h^2=dh$, its image abelian variety $H$ has maps
+\[
+        J\xrightarrow{r}H\xrightarrow{\iota}J,\qquad
+                    \iota r=h,\qquad r\iota=[d]_H .
+\]
+Take $f_i\colon C_i\to H$ to be the pointed Abel map followed by the inclusion of the $i$th factor and $r$. Pull the universal line on $J_j\times C_j$ back to $H\times C_j$ along $\iota_j$. It is normalized on both axes and is therefore
+\[
+               (1,g_j)^*\PP,\qquad g_j\colon C_j\longrightarrow H^\vee ,
+\]
+where $\PP$ is the Poincar\'e line on $H\times H^\vee$. Indeed the pointed family on $H$ parametrized by $C_j$ takes values in $\Pic^0(H)$.
+
+Let $a\colon C\to H$ be given by the graphs of the $f_i$ and $b\colon H\to C$ by these line bundles. The $(j,i)$ component of $ba$ is $(f_i,g_j)^*\PP$. Its divisorial correspondence is precisely $\iota_j r_i$. Consequently
+\begin{equation}\label{cg:e}
+                 e-ba\in\cI(C,C).
+\end{equation}
+\section{Good reduction of the image}
+
+Write $\Kl=L_{K(1)}K$ at a prime $\ell$ invertible in $R$. For a spectrum $M$ write $M/m$ for the cofiber of multiplication by $m$.
+
+\begin{lemma}\label{cg:inj}
+Let $D$ be a smooth projective curve over an algebraically closed field $L$ of characteristic different from $\ell$. For $m=\ell^s$, $s\ge1$, the natural map
+\[
+                    \pi_1(K(D)/m)\longrightarrow\pi_1(\Kl(D)/m)
+\]
+is injective.
+\end{lemma}
+\begin{proof}
+Take $D$ connected. Localization gives an injection on the left into
+$L(D)^\times/L(D)^{\times m}$. Indeed closed points contribute $\pi_1(K(L)/m)=0$, by divisibility of $L^\times$ and torsion-freeness of $K_0(L)$.
+
+On any smooth affine curve $U/L$, \'etale descent \cite[Theorem 3.9]{BCM} and cohomological dimension one \cite{Et} give
+\[
+                 \pi_1(\Kl(U)/m)=H^1_{\ett}(U,\mu_m).
+\]
+Here the only contributing homotopy sheaf is in degree two, given by the first Tate twist. Under this identification a unit maps to a fixed invertible multiple of its Kummer class. To see this, on $\GG_m$ the target is cyclic of order $m$ generated by the Kummer class of the coordinate. The image of the coordinate has order $m$ since its boundary at zero is the unit in $\pi_0(\Kl(L)/m)=\ZZ/m$, by comparison of localization sequences. Pull back along the given unit.
+
+Every element on the left in the lemma is represented on a sufficiently small affine open by a unit, by the generic calculation and continuity. If its image vanishes, the Kummer sequence makes that unit an $m$th power. The original injection finishes the proof.
+\end{proof}
+
+\begin{proposition}\label{cg:good}
+If $R$ is complete in Theorem~\ref{cg:pointed}, the abelian variety $H$ extends to an abelian scheme over $R$.
+\end{proposition}
+\begin{proof}
+Choose $\ell$ prime to $d$ and invertible in $R$. By \cite[Theorem A and Corollary 1.1]{He}, $\Kl(\A_{\bF})$ is equivariantly equivalent to $\Kl(\A_{\bk})$. Indeed after inverting $d$ the geometric generic identity factors through $C_{\bF}$. Inertia therefore acts trivially also after forming cofibers of $m=\ell^s$. Kernel classes defined over $F$ act equivariantly on the resulting homotopy groups, by additivity. Hence the image of $e=pq$ on $\pi_1(\Kl(C_{\bF})/m)$ is fixed by inertia.
+
+By Lemma~\ref{cg:inj} the same holds on $\pi_1(K(C_{\bF})/m)$. The Bockstein surjects equivariantly and compatibly with $e$ onto
+\[
+                    K_0(C_{\bF})[m]=J[m](\bF).
+\]
+Since $r\iota=[d]_H$, the image of $h$ here is precisely $\iota H[m](\bF)$. Thus the Tate module of $H$ is unramified. Apply the N\'eron--Ogg--Shafarevich criterion \cite[Theorem 1]{ST}.
+\end{proof}
+\section{Transfer and specialization}
+
+We now take $R$ complete. For smooth proper coefficients over $R$ we use the specialization $\spc_t(z)=\partial([-t]z)$ of \cite[Theorem A]{MS}, where $t$ is a uniformizer. It preserves composition of correspondences and takes the restriction of a relative class to its closed fiber.
+
+\begin{lemma}\label{cg:tr}
+For smooth proper $\B,\D$ over $R$ one has
+\[
+             \spc_t\cI(\B_F,\D_F)\subset\cI(\B_k,\D_k).
+\]
+When $k$ is perfect all classes on the right factor through finite \'etale schemes.
+\end{lemma}
+\begin{proof}
+For a finite extension $L/F$ let $R'$ be its valuation ring with residue field $l$ and parameter $u$. Write $t=c u^n$, with $c$ a unit. Pushforward along $R\to R'$ commutes with localization and carries closed pushforward to closed pushforward after transfer from $l$. Here $R'$ is finite free over $R$. Hence purity \cite[Theorem A]{Pu} and the projection formula give
+\begin{align*}
+       \spc_t\Nor_{L/F}(z)
+          &=\Nor_{l/k}\partial_u([-t]z)\\
+          &=\Nor_{l/k}\big(n\spc_u(z)+\gamma\partial_u(z)\big),
+      \qquad\gamma=n[-1]-[-\bar c]\in K_1(l).
+\end{align*}
+Indeed $[-t]=n[-u]+[-c]-n[-1]$, and a lifted factor of degree one on the left crosses the boundary with a minus sign.
+
+Take $z=x\boxtimes y$ with both classes in degree zero and suppress exterior product signs. Write $x_0=\spc_u(x)$, $x_1=\partial_u(x)$ and likewise for $y$. By the product and residue formulas of \cite[Theorem A]{MS} the class inside the transfer is
+\[
+         nx_0y_0+\gamma(x_1y_0+x_0y_1+[-1]x_1y_1).
+\]
+Each summand is an exterior product of classes in degree zero. In the last one attach $\gamma$ to $x_1$ and $[-1]$ to $y_1$, with the graded sign. This proves the inclusion. If $l/k$ is separable, transfer of an exterior product is composition through $\Perf(l)$ by the projection formula.
+\end{proof}
+\section{Preserving the dimension}
+
+\begin{proof}[Proof of Theorem~\ref{cg:pointed}]
+We can complete $R$ without changing the closed fiber. Write $\cH$ for the abelian scheme of Proposition~\ref{cg:good}. The correspondence $ab$ on $H$ is the transform of a class of dimension at most one. More precisely, on $H\times H^\vee\times H$ we have
+\begin{equation}\label{cg:trans}
+      ab=(p_{13})_*\big(p_{12}^*[\PP]\cdot p_{23}^*z\big),\qquad
+      z=\sum_i(g_i,f_i)_*[\OO_{C_i}]\in K_0(H^\vee\times H).
+\end{equation}
+This is flat base change and the projection formula for each graph.
+
+Extend $z$ to a class on $\cH^\vee\times_R\cH$ as follows. The ambient scheme is regular. In coherent $K$-theory the displayed pushforwards are combinations of structure sheaves of integral curves and closed points, by their supports and generic lengths. Take the closures of these integral subschemes. They are flat and projective over $R$, so their special fibers have dimension at most one, for instance by constancy of Hilbert polynomial. The resulting coherent classes are perfect and restrict on the closed fiber to classes supported in dimension at most one.
+
+The Poincar\'e line extends over the two abelian schemes. Applying \eqref{cg:trans} relatively to the extension just constructed and restricting to $k$ gives $\spc_t(ab)$, by proper base change. The specialized $z$ is a sum with integer coefficients of terms
+\[
+           (g,f)_*[\OO_D],\qquad D\longrightarrow
+                             \cH_k^\vee\times\cH_k ,
+\]
+with $D$ smooth projective of dimension at most one. Indeed one can again take integral subschemes, then normalize each curve, at the cost of classes of closed points. Here we use perfection of $k$. For each term read \eqref{cg:trans} in reverse. The transform factors through $D$ by the line $(1,g)^*\PP_k$ followed by the graph of $f$. This proves the curve bound for $\spc_t(ab)$.
+
+Finally, \eqref{cg:e} and the ideal property give
+\[
+        d^3\id_{\A_F}=qe^2p\equiv(qb)(ab)(ap)
+                                       \pmod{\cI(\A_F,\A_F)}.
+\]
+The three parenthesized arrows have sources and targets among $\A_F,H$, both fibers of smooth proper categories over $R$. Apply multiplicative specialization to their composite and Lemma~\ref{cg:tr} to the error. This proves the assertion.
+\end{proof}
+
+Using only $qep$ would give a factorization through the abelian scheme and points. The extra occurrence of $e$ retains the middle correspondence $ab$, which is what gives the dimension bound.
+\begin{thebibliography}{BCM}
+\bibitem[BCM]{BCM} B. Bhatt, D. Clausen and A. Mathew, \bibpaper{2001.11622}{Remarks on $K(1)$-local $K$-theory}
+\bibitem[Et]{Et} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/03SB}{\emph{Cohomology of torsion sheaves on curves}, Tag 03SB}.
+\bibitem[He]{He} \emph{Specialization at height one}, companion manuscript, preliminary version.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Mi]{Mi} J. S. Milne, \href{https://jmilne.org/math/CourseNotes/AV.pdf}{\emph{Abelian varieties}}, course notes, Chapter III.
+\bibitem[MS]{MS} \emph{Multiplicative specialization for smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Pu]{Pu} \emph{Purity for smooth proper coefficients}, companion manuscript, preliminary version.
+\bibitem[ST]{ST} J.-P. Serre and J. Tate, \href{https://annals.math.princeton.edu/1968/88-3/p05}{\emph{Good reduction of abelian varieties}}, Ann. of Math. (2) \textbf{88} (1968), 492--517.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1371 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Universal functors on K3 moduli spaces}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\num}{\mathrm{num}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ex}{\operatorname{ext}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\RHom}{\mathrm{R}\mathcal Hom}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\CH}{\operatorname{CH}}
+\title[Universal functors on K3 moduli spaces]{Universal functors on K3 moduli spaces\\ and the integral diagonal}
+\hypersetup{pdftitle={Universal functors on K3 moduli spaces and the integral diagonal}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $M$ be a moduli space of stable objects of primitive Mukai vector on a complex projective twisted K3 surface. We propose a proof of the projective space functor conjecture for the universal family in all dimensions. We also give an independent specialization argument for the identity of integral kernel classes at maximal Picard rank. The proof detects any additional summand by an endomorphism of the modular complex. We use the transport theorem of Markman, Mehrotra and Verbitsky and a local holomorphic structure on the family of projective bundles on the blowup of the diagonal. Applying the calculation on a stack of semistable objects gives geometricity of finite invariant categories outside one case for the invariant lattice. A discriminant calculation and a tensor product argument using two isogenies give a proposed proof in the remaining case.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Put $\D=\Perf(S,\alpha)$ for a projective complex K3 surface $S$ and a Brauer class $\alpha$. Let $v$ be a primitive algebraic Mukai vector and $\sigma\in\Stab^\dagger(S,\alpha)$ a $v$-generic stability condition. Fix the phase and write
+\[
+ M=M_\sigma(v),\qquad m=\dim M=v^2+2=2n,\qquad q=n-1.
+\]
+Assume $M$ is nonempty and $n\ge2$. It is a projective irreducible holomorphic symplectic variety of $\mathrm{K3}^{[n]}$-type \cite[Theorem 3.6]{BM}. Write $P$ for the universal family, with its twist, and $\gamma$ for the inverse of its twist on $M$. We use the convention
+\[
+ F\colon\D\longrightarrow\B=\Perf(M,\gamma),
+ \qquad F(x)_y=\Map_\D(P_y,x).
+\]
+Denote its left and right adjoints by $L,R$. Duality on the source and target interchanges this convention with the transform having kernel $P$, up to exchanging adjoints and a shift. Put $A=RF$ and $K=FR$. We regard them as kernels on $S^2$ and $M^2$, respectively, with the indicated twists. Let $\Delta_\D$ denote the identity kernel.
+
+The unit of adjunction followed by cup product on $M$ gives a morphism
+\begin{equation}\label{eq:alpha}
+ a\colon U=\bigoplus_{i=0}^q\Delta_\D\otimes H^{2i}(M,\OO_M)[-2i]
+                    \longrightarrow A.
+\end{equation}
+
+\begin{mainthm}\label{th:main}
+The morphism $a$ is an isomorphism. In particular $F$ is a $\bbP^{n-1}$-functor with shift $[-2]$.
+\end{mainthm}
+
+\begin{mainthm}\label{th:class}
+Without restriction on $n$ or the Picard rank,
+\[
+          [RF]=n[\Delta_\D]\quad\text{in}\quad
+          K_0(S\times S,\alpha^{-1}\boxtimes\alpha).
+\]
+\end{mainthm}
+
+Theorem~\ref{th:class} follows immediately from Theorem~\ref{th:main}. We give a proof by specialization in \S\ref{sec:height} which is independent of the analysis at the singularities of the modular sheaf.
+
+For the universal ideal of a Hilbert scheme the splitting was proved by Addington and by Markman--Mehrotra \cite{Ad,MM}. We use this result as the initial calculation. Other cases and the conjecture are discussed in \cite{Ad,ADM,MM}. Our proof uses the modular complex of \cite{MM} and its reflexive sheaf $E=\Hh^{-1}(K)$. We give the main numerical step. The map \eqref{eq:alpha} is always split injective. By two adjunctions one has
+\[
+ \Ext^{m-2}_{M^2}(K,K)=\End_{S^2}(A).
+\]
+The summand $U$ accounts for $n+22(n-1)+(n-2)=24(n-1)$ endomorphisms. Thus the upper bound $24(n-1)$ on the left suffices. Only the isomorphism class of $E$ up to tensoring by a line bundle and interchanging the factors is needed to test this bound.
+
+We use the transport of the projectivization of $E$ to the blowup of the diagonal of an arbitrary manifold of $\mathrm{K3}^{[n]}$-type \cite{MMV}. The upper bound fails, if at all, on a locally analytic exceptional set invariant under change of marking. For a period plane containing just one rational direction the orbit closure already contains a maximally totally real submanifold. This suffices for the analytic argument. In the case of maximal Picard rank we vary the polarized K3 surface in nineteen parameters. The possible extra summand is supported over isolated parameters. Its composite with the universal functor on both sides has fiber amplitude of length at most $2n$. This proves the splitting for $2n<19$.
+
+We give a proof in all dimensions on the original moduli space. On removing two distinct points the Hom bundle between the corresponding slices of $E$ has a hyperholomorphic connection. Its behavior at the punctures is controlled by the null-correlation bundle on projective space and the theorem of Jacob, Sá Earp and Walpuski \cite{JSW}. We prove a Hardy estimate for the twisted spin operator. In dimension four we need the angular energy on the seven-sphere and a cutoff argument at the critical constant. A weighted Dolbeault calculation on the blowup identifies its harmonic spinors with extensions between the slices of $K$. This comparison makes the extension dimensions constant along a twistor line. This proof uses neither the orbit calculation nor the nineteen-dimensional specialization.
+
+\subsection{An application}
+Let a finite group $G$ act coherently on $\D$ fixing $\sigma$ and $v$. Write $\chi$ for the character on $H^2(M,\OO_M)$ with the left action on cohomology. Let $\C=\D^{hG}$. Put
+\[
+ Q_\C=K_0\Fun_\CC(\C,\C)/I_\C,
+\]
+where $I_\C$ is generated by classes of composites through perfect complexes on smooth projective schemes. Characters act on equivariant objects by tensor product.
+
+\begin{mainthm}\label{th:eq}
+Under the hypotheses of Theorem~\ref{th:main}, in $Q_\C$ one has
+\[
+                   1+[\chi]+\cdots+[\chi]^{n-1}=0 .
+\]
+If the action on $\D$ admits two such choices of invariant generic stability condition and vector, with relatively prime values of $n$, then $\C$ is geometric.
+\end{mainthm}
+
+Here geometricity means occurrence as a semiorthogonal component of perfect complexes on a smooth projective scheme. The last assertion uses the integral criterion of \cite[Theorem 2.1]{KG}. The projection to the invariant lattice gives an arithmetic version in \S\ref{sec:eq}. Theorem~\ref{th:class} is an ordinary integral identity. In Theorem~\ref{th:eq} the equivariance of the actual map \eqref{eq:alpha} is essential.
+
+\subsection{Removing the genericity assumption}
+Now let $G$ fix some distinguished stability condition, with no assumption that an invariant generic one exists for a desired class. Let $L$ be the invariant part of the algebraic Mukai lattice, $Q(v)=v^2/2$, and $e$ the order of the character $\chi$ of the Serre trace. This agrees with the character in Theorem~\ref{th:eq}. Write $t=[\chi]$ and $N_s(t)=1+t+\cdots+t^{s-1}$.
+
+\begin{mainthm}\label{th:wall}
+For each primitive $v$ of $L$ with $v^2>4|G|^2$ one has
+\[
+                         N_{1+Q(v)}(t)=0\quad\text{in } Q_\C .
+\]
+\end{mainthm}
+
+\begin{mainthm}\label{th:binary}
+The category $\C$ is geometric if $e$ is odd or if $L$ is not a positive binary lattice of determinant three modulo eight. In particular it is geometric for every $G$ of prime power order. In the remaining case $1+t=0$ in $Q_\C$.
+\end{mainthm}
+
+The point of Theorem~\ref{th:wall} is that a vector primitive in $L$ can be divisible in the projection of the algebraic lattice to $L_\QQ$. The corresponding moduli space may then acquire strictly semistable points at every invariant stability condition. We use the full stack at such a wall. For large square the numerical bounds in \cite{HLD} imply that passage to a nearby chamber preserves all maps between the images of the universal functor. A stable object of class $2v$ at the wall gives a vector bundle faithful on the stabilizers. This permits integral factorization over the good moduli space. The numerical bound in Theorem~\ref{th:wall} is chosen for convenience.
+
+\subsection{The finite group theorem}
+The lattice exception in Theorem~\ref{th:binary} can be treated by additional arguments.
+
+\begin{mainthm}\label{th:complete}
+Let $G$ be a finite group acting coherently on the category of a twisted complex projective K3 surface and fixing a distinguished stability condition. Then its invariant category is geometric.
+\end{mainthm}
+
+If the two-form character is faithful, a calculation with the cyclotomic summands reduces the binary case to the lattice $A_2$. In this case we use the cubic fourfold construction of \cite{Inv}. For the general case we use Brauer induction and the prime order symplectic results of \cite{Fin}. A symplectic quotient can be the invariant category of a Kummer pair. An odd order symmetry of this category permits the removal of an auxiliary tensor factor using two isogenies of the connected group of autoequivalences. This is the content of \S\S\ref{sec:tensor}--\ref{sec:finite}.
+
+All categories are small idempotent-complete linear stable $\infty$-categories. We write $\Map$ for mapping complexes, $\Hom$ for morphisms in degree zero and $\ex^j$ for the dimension of $\Ext^j$. The convention for shifts is cohomological. Unless required for clarity, twists on mapping complexes on a product are suppressed.
+
+\section{A split map and an endomorphism count}\label{sec:split}
+
+In this section $\D$ may be an arbitrary smooth proper complex category with
+\begin{equation}\label{eq:2}
+ S_\D\simeq[2],\qquad \HH^{<0}(\D)=0,\qquad
+ \HH^0(\D)=\CC .
+\end{equation}
+Choose a Serre trace. Let $M$ be a projective irreducible holomorphic symplectic variety of dimension $m=2n\ge4$, and $P$ a twisted family in $\D$ over $M$. We impose the following conditions.
+\begin{enumerate}
+\item The complexes $\Map(P_y,P_z)$ are concentrated in $[0,2]$, with $\Hom(P_y,P_z)$ zero unless $y=z$, in which case it is generated by the identity.
+\item The Kodaira--Spencer map $T_yM\to\Ext^1(P_y,P_y)$ is an isomorphism for every $y$.
+\end{enumerate}
+The trace pairing in degree one is symplectic. It gives the symplectic form on $M$ up to scalar, by functoriality of the Kodaira--Spencer map and the trace. We fix a generator $h\in H^2(M,\OO_M)$. Then $1,h,\ldots,h^n$ give a basis of $H^*(M,\OO_M)$.
+
+Use the notation of \S1. Trivializing $\omega_M$, we have
+\[
+ R(b)=\int_M P\otimes b\,[2],\qquad
+ L=R[2q],\qquad K_{y,z}=\Map(P_z,P_y)[2].
+\]
+Integration denotes the direct image to the point with coefficients in $\D$. The adjunctions are related by the two Serre dualities. All formulas follow by applying perfect duality on $M$ to the mapping complexes. In particular they apply to an abstract family by dualizability of $\D$.
+
+\subsection{The trace coefficient}
+\begin{lemma}\label{lem:trace}
+For $u\colon x\to x[2]$ with Serre trace one, the ordinary trace $\Tr(Fu)$ in $H^2(M,\OO_M)$ is nonzero.
+\end{lemma}
+\begin{proof}
+Let $W$ be a twisted vector bundle of twist $\gamma^{-1}$ on $M$ and of rank $r$. Set
+\[
+ C=\frac{[K\otimes(W^\vee\boxtimes W)]}{r^2}
+                     \ \in K_0(M\times M)_\QQ .
+\]
+We first show that $c_m(-C)$ acts by the identity on $H^{m,0}(M)$. This is the diagonal calculation of \cite{Mk,MZ}. We give the argument for the indicated normalization. Over a dense open $V\subset M$ take a finite étale cover splitting the twist, and shrink so that $W$ becomes trivial there in a trivialization of the twist. On the square of the cover, $C$ is represented by the relative mapping complex shifted by two. Write $Z$ for the inverse image of the diagonal. Resolve the complex in degrees $-2,-1,0$ by vector bundles $D_1\to D_2\to D_3$. On $Z$ the kernel and cokernel lines at the ends can be taken trivial by shrinking.
+
+Blow up $Z$, writing $\pi$ for the map and $D$ for the exceptional divisor. Enlarge $\pi^*D_1$ along the kernel line by allowing a simple pole, and replace $\pi^*D_3$ by the kernel of the surjection onto $\OO_D$. The resulting complex is fiberwise exact at the ends. Indeed the first normal derivative sends an isomorphism to the difference of the two Kodaira--Spencer classes. The last derivative is its symplectic dual. Denote the middle cohomology bundle by $V'$. It has rank $m-2$, and the modification sequences give
+\[
+                 c(-\pi^*C)=c(V')(1-D^2).
+\]
+On an exceptional fiber $\bbP^{m-1}$ the class of $V'$ is $m[\OO]-[\OO(-1)]-[\OO(1)]$. Thus $c_{m-2}(V')$ restricts to the $(m-2)$nd power of the hyperplane class. Pushing forward gives $[Z]$. Finite flat descent with rational coefficients gives the diagonal on $V^2$. By localization the difference on $M^2$ is supported on the complement. A correspondence supported over a proper subset in one variable acts by zero on holomorphic top forms, by restriction to a resolution in the first variable or to the open target in the second.
+
+In the Chern character of $C$ only summands of the form $H^{j,0}\otimes H^{0,j}$ can contribute to the conjugate extreme component of $c_m(-C)$. They have $j\le2$. In fact the transform with kernel $r^2 C$ factors as
+\[
+ \Perf(M)\xrightarrow{W^\vee\otimes-}\B
+ \xrightarrow{R}\D\xrightarrow{F}\B
+ \xrightarrow{W\otimes-}\Perf(M).
+\]
+For $j>2$ the Hochschild group $\HH_{-j}(\D)$ vanishes by \eqref{eq:2} and Calabi--Yau duality. Apply the correspondence to $H^{m-j,m}$ and project to $H^{0,j}$, using Hochschild--Kostant--Rosenberg \cite{Ra}. Todd factors do not contribute to these entries. By perfect pairing this tests precisely the claimed component. Since $H^{1,0}(M)=0$, the component of $\ch_2(C)$ in $H^{2,0}\otimes H^{0,2}$ must be nonzero.
+
+It follows that $\HH_{-2}(\D)\to H^{0,2}(M)$ induced by $W\otimes F$ and projection is nonzero. Its source is a line, spanned by the Hochschild trace of $u$ since composing with the Calabi--Yau functional gives one. By naturality of trace the image is $\Tr(W\otimes Fu)=r\Tr(Fu)$. Here projection to $H^2(\OO_M)$ is ordinary trace, as follows by projecting Hochschild chains to forms of degree zero.
+\end{proof}
+
+\begin{proposition}\label{pr:split}
+The morphism $a$ in \eqref{eq:alpha} is split injective. Set $b=\dim\HH^2(\D)$. Then
+\begin{equation}\label{eq:detect}
+     \ex^{2q}(K,K)\ \ge\ (b+2)q.
+\end{equation}
+Equality holds precisely when $a$ is an isomorphism.
+\end{proposition}
+\begin{proof}
+Use $h^i$ to trivialize the coefficient lines of $U$. Write $\eta\colon\Delta_\D\to RF$ for the unit, and $\epsilon\colon RF\to\Delta_\D[-2q]$ for the counit of $L\dashv F$ with the shift removed. The $i$th component of $a$ is $R(h^i)F\circ\eta$ in shifted notation. Define $c\colon A\to U$ by the components $\epsilon\circ R(h^{q-j})F$. The matrix $ca$ has entries in $\HH^{2(i-j)}(\D)$, so it is triangular. Each diagonal entry is the same scalar $\lambda$, represented by $\epsilon\circ R(h^q)F\circ\eta$.
+
+For an object $x\ne0$ choose $u\colon x\to x[2]$ of Serre trace one. The defining adjunction of Serre traces gives
+\[
+ \lambda=\Tr^{\rm Serre}_{\B}\big(h^q\,F(u)\big)
+         =\int_M \omega\, h^q\Tr(Fu),
+\]
+where $\omega$ is the volume form used for the Serre identification. Indeed the identity of $Fx$ corresponds to $\eta_x$ under the right adjunction. Its dual functional under Serre duality is obtained by composing with the left counit. This is the displayed equality evaluated on $h^q F(u)$. Lemma~\ref{lem:trace} gives $\lambda\ne0$. Hence $(ca)^{-1}c$ splits $a$.
+
+For the second assertion use
+\[
+ \Map(K,K)=\Map(R,RFR)=\Map(\Delta_\D,A^2)
+          =\Map(A,A)[-2q].
+\]
+The middle equality uses $F\dashv R$ on the source side, and the last uses $A^L=LF=A[2q]$. The Serre functor on $\D^{\op}\otimes\D$ is $[4]$, so the only even Hochschild cohomology groups have degrees $0,2,4$ and dimensions $1,b,1$. Hence
+\[
+ \dim\End(U)=n+b(n-1)+(n-2).
+\]
+Any nonzero complement has a nonzero identity. This proves both assertions.
+\end{proof}
+
+\begin{corollary}\label{cor:P}
+In the equality case of \eqref{eq:detect}, $F$ is a $\bbP^q$-functor in the sense of \cite[\S4]{Ad}. If $\B$ is geometric, then $(q+1)[\Delta_\D]=0$ in $Q_\D$.
+\end{corollary}
+\begin{proof}
+For the monad multiplication $RF RF\to RF$ the components of $a$ corresponding to $h^i,h^j$ multiply to the one for $h^{i+j}$ when $i+j\le q$, by naturality and the triangle identities. Thus multiplication by the degree-two generator has the required identity subdiagonal and all other entries in the first $q$ columns zero. The adjoint identity is $R=L[-2q]$. The last assertion follows by taking classes.
+\end{proof}
+
+For a twisted K3 surface $b=22$. Indeed the Hochschild homology is that of $S$, by étale local Morita invariance and descent, or by tensoring with a twisted bundle and with its dual. Both composites act by classes of nonzero rank and hence invertibly in characteristic zero. Use Calabi--Yau duality. Thus the bound needed in Proposition~\ref{pr:split} is $24q$.
+
+\section{The modular complex and the blowup}\label{sec:blow}
+
+Keep the assumptions of \S\ref{sec:split}. Let $i\colon M\to M^2$ be the diagonal, $\beta\colon Y\to M^2$ its blowup, $D=\bbP(T_M)$ the exceptional divisor, and $\ell$ the tautological line on $D$. Denote transposition by $\tau$. We use the cohomology sheaf
+\[
+ E=\Hh^{-1}(K),\qquad d=\rk E=m-2.
+\]
+
+\begin{lemma}\label{lem:local}
+The complex $K$ fits into a triangle
+\begin{equation}\label{eq:triangle}
+ E[1]\longrightarrow K\longrightarrow i_*\OO_M
+                        \xrightarrow{\delta} E[2].
+\end{equation}
+The sheaf $E$ is reflexive and locally free off the diagonal, and $\tau^*E\simeq E^\vee$. The bundle
+\[
+                 V=(\beta^*E)_{\rm tf}(D)
+\]
+on $Y$, using ordinary pullback modulo torsion, restricts to $\ell^\perp/\ell$ on $D$. Further, $\mathrm R\beta_* V=E$. The sheaf $E$ is slope-stable for the sum of the two pullbacks of any Kähler class on $M$.
+\end{lemma}
+\begin{proof}
+In local coordinates and trivializations near a diagonal point, canceling invertible entries gives a presentation of $K$ in degrees $-2,-1,0$ of the form
+\begin{equation}\label{eq:presentation}
+               \OO\xrightarrow{s}\OO^m\xrightarrow{t}\OO.
+\end{equation}
+Both arrows vanish along the diagonal by constancy of the dimensions there. Their normal derivatives are the Kodaira--Spencer isomorphism and its symplectic transpose, as in Lemma~\ref{lem:trace}. The entries of $t$ are regular parameters for the ideal of the diagonal. The left arrow is injective as a map of sheaves, and the natural map to $i_*\OO_M$ given by trace identifies the cokernel of $t$. This proves \eqref{eq:triangle}.
+
+The kernel of $t$ is the second syzygy of the regular immersion. It has depth at least two along the diagonal. Dividing by the image of $s$ preserves this bound since the codimension is at least four. Thus $E$ is reflexive. Off the diagonal the isomorphism with the transposed dual is Serre duality, and it extends by reflexivity.
+
+On $Y$ divide both arrows of \eqref{eq:presentation} by a local equation of $D$. The resulting maps
+\[
+ \OO(D)\longrightarrow\OO^m\longrightarrow\OO(-D)
+\]
+are a subbundle inclusion and a bundle surjection. The middle cohomology is $V$. Indeed the pullbacks of the Koszul relations between the entries of $t$ generate the kernel of the divided row times the ideal of $D$. This is checked where one entry of the divided row is a unit. The original column generates the corresponding multiple of the divided column. Thus the image of $\beta^*E$ in the middle cohomology is its twist by $-D$, and the kernel is torsion. On $D$ the two divided maps are the tautological inclusion into $T_M$ and its symplectic transpose, pulled back with the indicated line factors. These identifications are intrinsic by the description with normal derivatives. This gives $V|_D=\ell^\perp/\ell$.
+
+The pushforward of $V$ equals $E$ since it contains the image of $E$ and embeds into the extension from the complement by reflexivity of $E$. For $j\ge0$ the restriction $V|_D\otimes\ell^{-j}$ has no higher cohomology on the projective fibers. Indeed use the Euler sequence for $\ell^\perp$ and quotient by $\ell$. The sequences for successive twists by $-D$ and relative Serre vanishing give the assertion on higher direct images. Stability is now \cite[Theorem 1.4]{MkS}.
+\end{proof}
+
+\begin{lemma}\label{lem:unique}
+The complex $i^!E$ has no cohomology in degrees below two. Its degree-two cohomology is the trivial line, generated by the adjoint of $\delta$. This holds also on derived fibers of $i^!E$ at points of $M$.
+\end{lemma}
+\begin{proof}
+Apply $i^!$ to \eqref{eq:triangle}. We have $i^!K=Li^*K\otimes\det(T_M)[-m]$, of fiber amplitude $[m-2,m]$, and $i^!i_*\OO_M$ has degrees $0,\ldots,m$ with bottom term $\OO_M$. The unit identifies this bottom term. As $m\ge4$, the connecting map identifies it with $\Hh^2(i^!E)$ and the lower degrees vanish. The same calculation works after derived restriction to any point.
+\end{proof}
+
+\subsection{The projective bundle determines the test}
+A holomorphic $\PGL_d$-bundle on $Y$ has a canonical class in $H^2(Y,\mu_d)$, the obstruction to lifting to $\SL_d$. We use the determinant-one twisted lift, namely the tautological rank-$d$ bundle on the gerbe of such lifts. For a fixed representative of the class it is unique up to isomorphism, since $H^1(Y,\mu_d)=0$. We also use this convention on $M^2$. Two twisted bundles giving the same projective bundle differ, after identifying their gerbes, by a line bundle. These statements follow from the two central extensions by $\mu_d$ and by $\OO^\times$.
+
+For $\bbP(V)$ this class comes from $M^2$. Indeed $\det V$ has degree zero on exceptional lines by Lemma~\ref{lem:local}, and the extra summand in $H^2(Y,\mu_d)$ is generated by $D$. In the determinant-one normalization $\mathrm R\beta_*V$ thus changes from $E$ by a twisted line on the square. More explicitly the line changing the normalization has degree zero on the exceptional lines. After local trivializations on the base it descends by the Picard group formula for a blowup, and the descents glue with the appropriate twist.
+
+Given a twisted complex $E'$ on $M^2$ with $i^!E'$ in degrees at least two and $\Hh^2(i^!E')=J$ a twisted line, set
+\begin{equation}\label{eq:canonical}
+  \Kk(E')=\fib\big(i_*J\longrightarrow E'[2]\big).
+\end{equation}
+The map is adjoint to the canonical truncation. Tensoring $E'$ by a line changes \eqref{eq:canonical} by that line. By Lemma~\ref{lem:unique}, $\Kk(E)=K$. Thus the numbers $\ex^j(K,K)$ depend only on the projective bundle on the blowup, and are unchanged by transposition. The construction with determinant-one lifts and \eqref{eq:canonical} applies over a small contractible analytic base whenever the indicated amplitude and line conditions hold on derived fibers. In fact the bottom line then commutes with base change by the constant rank criterion for a bounded complex of vector bundles.
+
+\section{Transport and analytic variation}\label{sec:transport}
+
+Let $\mathfrak M$ be a component of the space of marked manifolds of $\mathrm{K3}^{[n]}$-type. Use the component containing a chosen marked Hilbert scheme, and put $\Lambda=H^2(S^{[n]},\ZZ)$ with its Beauville--Bogomolov form. We recall precisely the inputs from \cite{MMV}.
+
+\begin{enumerate}
+\item Transport of the modular sheaf of the Hilbert scheme gives at each marked $X$ a reflexive twisted sheaf on $X^2$, well-defined up to a line, slope-stable for every diagonal Kähler class. Its projective bundle on the blowup of the diagonal is obtained by pullback modulo torsion and projectivization.
+\item The projective bundle is independent of the path. Changing markings by monodromy preserves the unordered pair given by this bundle and its transpose. For an untwisted Gieseker moduli space of stable sheaves on a K3 surface, the projective bundle of the relative first extension sheaf belongs to this pair.
+\item Locally in $\mathfrak M$ the projective bundles form a smooth family of fiberwise holomorphic projective bundles on the relative blowup. They are infinitesimally rigid on the locus of marked Hilbert schemes.
+\end{enumerate}
+
+For (i) and (ii) we use \cite[Theorem 1.11, Assumption 3.1 and \S5]{MMV}. An isomorphism of the endomorphism algebras identifies the projectivizations on the locally free locus. The corresponding twisted sheaves then differ by a line, as one sees by lifting the projective isomorphism locally and using reflexivity. The gerbe of choices of this line is trivialized across the diagonal by Hartogs extension, equivalently by extending the line of intertwiners as a reflexive sheaf of rank one. Thus the projectivizations agree on the blowup. The dual in the transport theorem can be replaced by transposition. This is true on the Hilbert scheme by Lemma~\ref{lem:local}, and transport commutes with both operations by uniqueness of the projective Hermitian--Einstein connection and the use of the diagonal Kähler class.
+
+For (iii) use \cite[Propositions 2.18, 3.4, Lemma 3.5 and the proof of Corollary 4.7]{MMV}. For a sufficiently long path the endpoint map, with initial point fixed, is a surjective submersion on the indicated open space of twistor paths. A smooth local section and the successive differentiable families of Proposition 3.4 there give (iii). Rigidity of the Hilbert bundle is recalled in \cite[\S5.4, Step 1]{MMV}. The Hilbert schemes of projective K3 surfaces are dense in $\mathfrak M$ by \cite[Theorem 1.1]{MMd}.
+
+Call either member of the pair in (ii) a modular projective bundle. We need a holomorphic family, including at a possibly nonrigid endpoint. The following argument uses only dense rigidity.
+
+\begin{lemma}\label{lem:holomorphic}
+Let $p\colon Y\to T$ be a proper holomorphic submersion of complex manifolds. Let $B$ be a smooth family of holomorphic $\PGL_d$-bundles on its fibers. Assume
+\[
+ H^0(Y_t,\ad B_t)=0\quad(t\in T),\qquad
+ H^1(Y_t,\ad B_t)=0\quad(t\text{ in a dense subset}).
+\]
+Then the smooth principal bundle on $Y$ admits a unique holomorphic structure inducing the prescribed vertical structures.
+\end{lemma}
+\begin{proof}
+Choose a smooth $(0,1)$-connection $D$ inducing the vertical operators $\bar\partial_t$. Its curvature $D^2$ vanishes on two vertical vectors. For a base vector of type $(0,1)$ the mixed curvature gives an $\ad B_t$-valued $(0,1)$-form $c$ on the fiber, independent of the lift of the vector. It is $\bar\partial_t$-closed by the Bianchi identity.
+
+Choose smooth Hermitian metrics. The operator $\bar\partial_t^*\bar\partial_t$ on sections is invertible by the first hypothesis. Its inverse depends smoothly on $t$, by elliptic regularity and inversion on Sobolev spaces in local differentiable trivializations. Hence
+\[
+        b=(\bar\partial_t^*\bar\partial_t)^{-1}\bar\partial_t^*c
+\]
+is smooth and linear in the base vector. The identity $\bar\partial_t b=c$ holds on the dense subset by the second hypothesis, thus everywhere. Taking the mixed curvature with the vertical vector first, subtract the horizontal form $b$ from $D$. The resulting mixed curvature is zero.
+
+The remaining curvature evaluated on two base vectors is now a holomorphic section on each fiber, again by the Bianchi identity. It vanishes. The integrable $(0,1)$-connection defines the holomorphic structure, by the Koszul--Malgrange theorem. Two such connections differ by a horizontal form with fiberwise holomorphic coefficients, hence agree.
+\end{proof}
+
+\begin{corollary}\label{cor:holomorphic}
+Over every sufficiently small marked deformation space there are holomorphic families of both modular projective bundles. Their determinant-one lifts have twisting class pulled back from the relative square.
+\end{corollary}
+\begin{proof}
+The Lie algebra of automorphisms of the projective bundle injects into traceless endomorphisms of the corresponding reflexive sheaf by restriction and extension across the diagonal. These vanish by stability. Apply Lemma~\ref{lem:holomorphic} using (iii). For the last assertion choose a contractible base. The coefficient of the exceptional divisor in the $\mu_d$-class is locally constant and zero on Hilbert schemes, by \S\ref{sec:blow}. Thus it is zero everywhere.
+\end{proof}
+
+\subsection{The period argument}
+
+We give the orbit assertion used here, in a form that distinguishes a fixed rational direction from an arbitrary one. Write $\Omega$ for the period domain of oriented positive two-planes in $\Lambda_\RR$, of signature $(3,20)$.
+\begin{lemma}\label{lem:orbit}
+Let $\Gamma$ be a finite index subgroup of the integral points in $\SO^+(3,20)$. If $\Pi\in\Omega$ is not rational, then the closure of $\Gamma\Pi$ contains either all of $\Omega$ or the locus of oriented positive planes through a fixed rational positive line. The latter locus is maximally totally real in $\Omega$.
+\end{lemma}
+\begin{proof}
+Use the orbit closure theorem on the space of oriented orthonormal frames, as in \cite[Theorems 2.1--2.2 and proof of Theorem 2.5]{VeE}. For completeness, the pointwise connected stabilizer is $H=\SO^+(\Pi^\perp)$, generated by real unipotents. The closure in the arithmetic quotient is given by the connected real points of the smallest rational algebraic subgroup containing $H$, in coordinates based at the frame, with projection back to the plane domain. We need only the orbit of this subgroup through $\Pi$.
+
+The Lie algebra modulo $\mathfrak h$ is
+\[
+       \big(\Pi\otimes\Pi^\perp\big)\oplus\mathfrak{so}(\Pi).
+\]
+The standard representation on $\Pi^\perp$ is absolutely irreducible. A proper intermediate connected group either preserves $\Pi$ or contains the connected orthogonal group of $u^\perp$ for a line $\RR u\subset\Pi$ which it fixes pointwise. Indeed adding both copies of the standard representation generates the full algebra by brackets, as does adding a single copy together with the rotation algebra. In the first case the derived group of the intermediate group fixes exactly $\Pi$, so rationality would make $\Pi$ rational. In the second case the fixed line is rational and the indicated orthogonal group acts transitively on the positive unit vectors in its complement of signature $(2,20)$. This proves the inclusion. At a plane through $u$ the real tangent of this locus in $\Hom_\RR(\Pi,\Pi^\perp)$ consists of maps killing $u$. Precomposition by a quarter turn gives a complementary real space, proving the last assertion.
+\end{proof}
+
+\begin{proposition}\label{pr:upper}
+Suppose $X$ is projective of Picard rank less than $21$. Let $V'$ be a determinant-one lift of a modular projective bundle on the blowup and set $E'=\mathrm R\beta_* V'$. Then $i^!E'$ satisfies the amplitude and line conditions in \eqref{eq:canonical}, and
+\[
+             \ex^{2q}\big(\Kk(E'),\Kk(E')\big)\le24q .
+\]
+\end{proposition}
+\begin{proof}
+On each small marked deformation space use Corollary~\ref{cor:holomorphic} and form $\mathrm R\beta_* V'$ on the relative square. This is perfect and commutes with restriction to the fibers by proper base change. Work locally on the gerbe with a finite band. The derived point fibers of $i^!E'$ have no cohomology below degree two and one-dimensional degree-two cohomology on the dense set of Hilbert schemes by Lemma~\ref{lem:unique}. In particular the dimension in degree two is at least one everywhere by upper semicontinuity and density in the total space. Failure of the two requirements is a closed analytic condition on the relative diagonal. Its image on the base is closed analytic by properness. Outside this first exceptional set \eqref{eq:canonical} is defined in families. Failure of the bound in the proposition is again closed analytic there, by properness and semicontinuity applied to derived endomorphisms.
+
+Both exceptional sets miss all projective Hilbert schemes. For the bound use \cite[Theorem 1.1(1)]{MM} or \cite{Ad}, followed by the adjunction calculation of Proposition~\ref{pr:split}. Passing from the transform with the universal ideal to our convention conjugates by dualities and changes a shift. The resulting composition is still the sum $U$, since $L=R[2q]$ and duality reverses the shifts. Both exceptional conditions are independent of normalization and invariant under transposition.
+
+The union of the exceptional sets is closed for the usual topology, and invariant under the monodromy group by (ii). The group has finite index in the integral orthogonal group by \cite[Theorem 9.1 and Lemma 9.2]{MkT}. If the union contained a point as in the proposition, its period plane would be nonrational. Apply Lemma~\ref{lem:orbit}. Periods of Picard rank zero are dense in the resulting locus, since none of the countably many rational orthogonality conditions contains a relatively open subset of it. Each such period has a unique marked point in $\mathfrak M$ by global Torelli \cite{MkT}.
+
+To justify the lifting to the possibly nonseparated marked space, we use the argument of \cite[\S3]{VeE} with a Kähler class. Here are the details for projective $X$. Set $W=\Pi^\perp$. There is an open patch of the null boundary of the positive cone of $W$ such that all sufficiently close positive rays are Kähler. In fact choose a unit ample class $b$ and a vector $z\in W\cap\NS(X)_\RR^\perp$ of square $-1$, possible by the Picard rank hypothesis. Positive rays close to $b+z$ project orthogonally to ample rays in $\NS(X)_\RR$. Connecting such a class to its projection in the positive cone crosses no Kähler wall, since all walls are orthogonal to algebraic classes \cite{MkT,VeE}.
+
+For a null vector $u$ in that patch choose a second null vector $u'$ with $(u,u')=1$ and a unit negative vector $w$ perpendicular to both. The unipotent subgroup of $\SO^+(W)$ with generator $u\wedge w$, up to sign, has an orbit through $u+\varepsilon u'$ of the form
+\[
+        (1+\varepsilon t^2/2)u+\varepsilon u'+\varepsilon t w .
+\]
+After normalization to square one the whole orbit lies in the Kähler cone for $\varepsilon$ sufficiently small, since the rays converge uniformly to $[u]$. We may arrange that the smallest rational algebraic subgroup containing this one-parameter group contains $\SO^+(W)$. Indeed there are countably many rational algebraic subgroups. For any one whose Lie algebra does not contain $\mathfrak{so}(W)$ the incidence $u\wedge w$ in that Lie algebra is a proper real analytic condition on the choices. The generators in any open set of choices span $\mathfrak{so}(W)$, by analyticity and simplicity applied to the full adjoint orbit. Baire's theorem gives the claim.
+
+Apply the same orbit closure theorem as in Lemma~\ref{lem:orbit}, now to this one-parameter group and the frame of $\Pi$ together with the normalized class. Its rational closure is the same as that for $\SO^+(W)$. Thus the period limits used above can be taken with convergent marked unit Kähler classes, with positive limit. At a period of Picard rank zero the limit class is Kähler in the chosen component. In a local period chart there, all sufficiently close pairs of periods and classes are realized, by openness of the Kähler condition. The marked manifold in the chart with the given Kähler class is the prescribed lift by strong Torelli. This proves convergence in $\mathfrak M$.
+
+Consequently the closed union contains the lifts of all the Picard rank zero periods in the indicated locus. In a chart about one of them it contains the entire real locus in the chart by density. The first exceptional set cannot contain an open part of this locus, by maximal total reality, analyticity and the density of Hilbert schemes. On an open part avoiding that set the same argument applies to the second exceptional set. This contradiction proves the proposition.
+\end{proof}
+
+\section{Identifying the projective bundle}\label{sec:compare}
+
+We verify that the projective bundle of Lemma~\ref{lem:local} for the universal family on $M_\sigma(v)$ belongs to the modular pair of \S\ref{sec:transport}. Here we allow the Brauer class on the K3 surface to be nontrivial.
+
+\subsection{Twisted sheaves}
+\begin{lemma}\label{lem:gies}
+The assertion holds for moduli of twisted Gieseker-stable sheaves of primitive vector of positive rank with a general polarization.
+\end{lemma}
+\begin{proof}
+We use Yoshioka's deformation \cite[Theorem 3.16, Steps 1--4]{YoT}. Put $r=\rk v$. Changing the auxiliary twisted bundle, one uses a projective bundle of relative dimension $r-1$ of class $w=D_0\bmod r$ in $H^2(S,\mu_r)$, with $D_0$ integral, and the normalized vector $(r,0,-a)$. The changes in Step 1 of that proof are equivalences preserving stability for the specified vector, so they identify relative mapping complexes. In these coordinates the determinant of a member on the determinant-one gerbe of the bundle is trivial.
+
+Choose the polarization $H$ off the slope walls, perturbing within the chamber if necessary. Work on a smooth nineteen-dimensional local base of polarized deformations. By \cite[Proposition 3.17 and Step 4 of the proof of Theorem 3.16]{YoT} the projective bundle can be chosen to extend after étale localization, using a section of the smooth parameter space there. The relative moduli space is smooth projective near the central fiber. One may shrink analytically so that the polarization stays general. The possible nonzero integral wall vectors perpendicular to $H$ have bounded negative square by \cite[Proposition 3.10]{YoT} and are perpendicular to the period plane. Locally there are only finitely many by negative definiteness on the orthogonal of a positive three-plane. Use the universal family on the gerbe of stable objects. The relative form of \eqref{eq:presentation} on the fiber square, and the divided maps on the blowup, give a family of projective bundles.
+
+There are arbitrarily close polarized periods for which $w$ is the reduction of an integral $(1,1)$-class. Indeed choose a negative real vector perpendicular to $H$ and to the central period plane. Approximate its direction by $D_0+r\lambda_j$ with $\lambda_j$ integral, by scaling and rounding. Orthogonal projection of the central plane to the perpendicular of $H$ and $D_0+r\lambda_j$ gives nearby positive planes. On these surfaces the Brauer class vanishes. By \cite[Theorem 3.16, Step 2]{YoT} the spaces are ordinary Gieseker moduli spaces, with relative extension constructions identified. Thus their projective bundles belong to the modular pair by \cite[Theorem 1.11(4)]{MMV}.
+
+Use local markings and Corollary~\ref{cor:holomorphic}. On a subsequence one of the two modular families agrees with the given family at the selected points. Their $\mu_d$-classes agree over the local base by topological local triviality. The determinant-one twisted lifts agree at these points, since $H^1(Y,\mu_d)=0$. Upper semicontinuity of the space of homomorphisms gives a nonzero map on the central fiber. Off the exceptional divisor this is a nonzero map of determinant-one twisted sheaves. It extends to their reflexive extensions on $M^2$. The two are slope-stable of the same slope by Lemma~\ref{lem:local} and \S\ref{sec:transport}. Hence the map is an isomorphism, using reflexivity to extend across codimension two. Pullback modulo torsion gives the required projective isomorphism.
+\end{proof}
+
+\subsection{Birational comparison}
+\begin{lemma}\label{lem:bir}
+Let $X,X'$ be birational projective manifolds of $\mathrm{K3}^{[n]}$-type with an identification on an open $U$ whose complements have codimension at least two. Suppose $E$ on $X^2$ satisfies Lemma~\ref{lem:local} and, on $U^2$ up to a line, agrees with the reflexive sheaf of a modular projective bundle on the blowup of $(X')^2$. Then its projective bundle on the blowup of $X^2$ is modular.
+\end{lemma}
+\begin{proof}
+Use the one-parameter deformation of the birational map in \cite[Proposition 4.5 and proof of Theorem 4.6]{HuB}, with the projectivity criterion of \cite{HuP}. There are smooth families over a disk with central fibers $X,X'$ and a meromorphic map which is an isomorphism off $0$, inducing the given identification on the common open at $0$. In that construction one deforms the transform of a very ample line bundle on $X'$. The resulting linear system defines the map near the common open, where it is an isomorphism by the inverse function theorem.
+
+Consider the blowups of the relative squares along their diagonals. On these two spaces take modular bundles by Corollary~\ref{cor:holomorphic}, choosing on the second side the prescribed member. Over the punctured disk the two unordered pairs are identified by the isomorphism, since markings in a fixed component differ by monodromy. On the first side choose the member for which agreement holds on a set with accumulation point in the punctured disk. Use determinant-one lifts on both sides.
+
+Resolve the closure of the graph between the blowups, isomorphically over the punctured disk and over the locus of isomorphism, with normal crossings central divisor. The difference of the two $\mu_d$-classes on this resolution is zero on the punctured family. In fact it is zero on one fiber there and restriction is injective by $H^1(Y,\mu_d)=0$ and the cohomological dimension of a circle. By the localization sequence the difference is the reduction of a divisor class supported on the central fiber. Indeed degree-two cohomology with this support is generated by the Thom classes of the components, since their intersections have codimension at least two.
+
+Tensor one lift by the corresponding twisted $d$th root line, with sign chosen to identify the twists. Over the punctured disk the ordinary sheaf of homomorphisms of the adjusted bundles has fiberwise sections on the chosen set. By analytic semicontinuity it has sections on every punctured fiber. Its proper direct image is thus of positive generic rank. Choose a section over a smaller disk nonzero generically.
+
+Divide the section by the power of the parameter given by its order along the main central divisor. Above $U^2$ away from the diagonal no other central divisor occurs, so the divided section is regular there and nonzero on the central open. The $d$th power of the adjusting line is trivial there, since the only vertical divisor is cut out by the parameter. We have obtained a nonzero homomorphism between determinant-one lifts on the common central open.
+
+The $\mu_d$-classes and their identification extend across the complement in $X^2$ by invariance of $H^2$ and $H^1$ under removal of a subset of complex codimension at least two. The second reflexive extension on $X^2$ is by hypothesis the determinant-one normalization of $E$. The first is modular. The map extends by reflexivity and is an isomorphism by stability as in Lemma~\ref{lem:gies}.
+\end{proof}
+
+\begin{proposition}\label{pr:compare}
+The projective bundle of Lemma~\ref{lem:local} on the blowup of $M_\sigma(v)^2$ is modular.
+\end{proposition}
+\begin{proof}
+We may arrange that $v$ has positive rank. Indeed the rational algebraic Mukai lattice contains an isotropic vector and is nondegenerate of rank at least three, so its rational isotropic vectors span it. Take a primitive isotropic class pairing nontrivially with $v$. The universal family at a generic distinguished stability condition for this class gives an equivalence from a twisted K3 surface, taking a point to an object of the class \cite[Theorem 3.6]{BM}, \cite[Lemma 7.2]{BM1}. The equivalence preserves the distinguished components since the pulled-back condition has stable points of the same phase. Use this equivalence and a shift.
+
+By \cite[Theorem 1.1(b) and \S2]{BM} there is a common open with a moduli space for a general Gieseker polarization, with both complements of codimension at least two, on which the objects are related by a fixed equivalence or anti-equivalence. This identifies the families up to a twisted line on the open. Indeed after local trivializations the degree-zero relative Hom is a line by base change, and evaluation is an isomorphism since it is so on each fiber. In the contravariant case interchange the factors. Apply Lemmas~\ref{lem:gies} and~\ref{lem:bir}.
+\end{proof}
+
+In particular if $\rk\NS(S)<20$, then $\rk\NS(M)<21$ by the Mukai isometry \cite[Theorem 3.6]{BM}. Propositions~\ref{pr:compare}, \ref{pr:upper} and~\ref{pr:split} and Corollary~\ref{cor:P} prove the splitting in this case.
+
+\section{Specialization at maximal Picard rank}\label{sec:height}
+
+Write $K_y=K|_{\{y\}\times M}$ for the derived restriction. For any family as in \S\ref{sec:split} we have
+\begin{equation}\label{eq:fiber}
+          (K\circ K)_{y,z}=\Map(K_z,K_y)[2].
+\end{equation}
+Indeed $K^\vee\simeq\tau^*K[-2]$ by Serre duality in $\D$. The sheaf $\Hh^0(K_y)$ is the simple point at $y$, and $\Hh^{-1}(K_y)$ is reflexive. This follows by restricting \eqref{eq:presentation} to a slice, since the slice is transverse to the diagonal. In particular there are no negative maps between two such complexes. The only possible ones are maps from a point to a torsion-free sheaf. Thus by Serre duality the right side of \eqref{eq:fiber} has amplitude contained in $[-2,m-2]$.
+
+Put $B=\cofib(a)$ and $W=FBR$. The splitting in Proposition~\ref{pr:split} implies
+\begin{equation}\label{eq:extra}
+       K\circ K\simeq\bigoplus_{i=0}^q K[-2i]\ \oplus\ W.
+\end{equation}
+Vanishing of $W$ implies $B=0$, since $RWF=ABA$ contains $B$ as a summand.
+
+We will use the following elementary form of the intersection bound. If a nonzero perfect complex on a smooth space has derived point fibers in $[l,h]$, then its support has codimension at most $h-l$. In fact the cohomology of its derived dual starts in degree at least $\operatorname{codim}\supp-h$, by the depth bound for each cohomology sheaf. It ends in degree at most $-l$. The same argument works for twisted complexes.
+
+\begin{proposition}\label{pr:small}
+For every $M_\sigma(v)$ as in \S1 one has $[RF]=n[\Delta_\D]$ integrally. If $m<19$, then $a$ is an isomorphism.
+\end{proposition}
+\begin{proof}
+It remains to treat $\rk\NS(S)=20$. Use the equivalence or anti-equivalence in the proof of Proposition~\ref{pr:compare}, so that on a dense open the objects themselves are the twisted sheaves of Lemma~\ref{lem:gies}. An equivalence preserves $K$, while an anti-equivalence transposes it. Thus the endomorphism test of Proposition~\ref{pr:split} is invariant. The integral assertion is invariant as well. In the contravariant case one conjugates by dualities and exchanges the adjoints, replacing $RF$ by the conjugate of $LF=RF[2q]$, an even shift.
+
+Take the smooth nineteen-dimensional polarized deformation in Lemma~\ref{lem:gies} over a pointed base $(T,0)$. We first extend the given family of objects on the whole of $M$, including the complement of the Gieseker open. Let $\mathfrak X\to T$ be the space of simple objects without negative self-extensions of the relative twisted category, rigidified by scalars \cite[Theorem 7.1]{HP}. It is a quasi-separated algebraic space locally of finite presentation. For quasi-separatedness, on two finite type charts the space of isomorphisms is an open in a space of degree-zero maps given locally by a kernel of vector bundles on the open of vanishing negative maps. Its quotient by scalars is quasi-compact over the charts.
+
+The central $M$ is an open subspace of $\mathfrak X_0$ by openness of stability. The map $\mathfrak X\to T$ is smooth along this open. Indeed the auxiliary twisted bundle $G$ of rank $r$ extends and $\det(G^\vee\otimes P_y)$ is trivial. For a small extension of Artin local bases, the determinant of the ordinary complex lifts, since the trivial line has a unique deformation up to isomorphism on a K3 surface. The map on obstructions is
+\[
+ \Ext^2(P_y,P_y)\xrightarrow{G^\vee\otimes-}
+ \Ext^2(G^\vee\otimes P_y,G^\vee\otimes P_y)
+                      \xrightarrow{\Tr} H^2(S,\OO_S)
+\]
+by functoriality and the trace formula for the determinant \cite{LO,STV}. This is $r$ times the trace isomorphism. Hence the obstruction vanishes.
+
+Apply the Hilbert stack of quasi-finite maps to $\mathfrak X$ from proper flat spaces \cite[Theorem 2]{HR}, working in its smooth target locus. At the given open immersion the stack is étale over $T$. In fact the étale-map locus is open by properness of the source. An étale map lifts uniquely over a nilpotent thickening of its target, and remains proper over the thickened base. Thus étale locally on $T$ there is a smooth proper algebraic space $\mathcal M$ with an étale map to $\mathfrak X$ extending the given one. Pull back the universal gerbe and family. We can take the fibers connected. The gerbe is torsion, since evaluation against the extending twisted bundle and its ample twists gives determinant lines of weights given by Euler pairings, some nonzero by the positive rank.
+
+After shrinking, the hypotheses of \S\ref{sec:split} hold on every fiber. To check the condition at distinct points, the relative complex near the diagonal has the three-term description \eqref{eq:presentation}. On the diagonal the dimensions are constant by simplicity, Serre duality and the Euler pairing. The derivatives in the normal directions are isomorphisms by étaleness. Thus the end maps have full rank off the diagonal in a neighborhood, and properness excludes other bad pairs near the central fiber. In particular the étale map is universally injective there and hence an open immersion.
+
+The two relative opens of simple objects, for $\mathcal M$ and for the Gieseker space, intersect in a dense open in each nearby fiber, after shrinking once more. This follows from openness over the base and irreducibility of the smooth connected fibers. The fibers of $\mathcal M$ are Kähler by openness under small deformation and are bimeromorphic to projective varieties, hence projective. The birational maps are isomorphisms in codimension one. For the application of Lemma~\ref{lem:bir} we also need the families to agree outside codimension two. This holds since the complement of the intersection has codimension at least two centrally on both sides, and fiber dimension is upper semicontinuous for these proper complements.
+
+Lemmas~\ref{lem:gies} and~\ref{lem:bir} now apply to the relative first extension sheaf on each fiber. The Picard rank is nonmaximal except on a countable set, by the Mukai isometry on the Gieseker space, birational invariance of $H^2$ and local Torelli on the polarized surface base. Propositions~\ref{pr:upper} and~\ref{pr:split} show that $a$ is an isomorphism outside this countable set.
+
+Form $a,B,W$ relatively, using the lines $R^{2i}p_*\OO_{\mathcal M}$ for $p\colon\mathcal M\to T$. Equivalently, on a sufficiently small affine neighborhood choose a lift of a frame of $R^2p_*\OO_{\mathcal M}$ to cup products and use its powers. The kernels and adjunctions commute with restriction to the fibers. The support of $B$ has proper image in $T$ contained in a countable set, hence of dimension zero locally. Restrict to a smooth curve through $0$. The complex $B$ on the relative twisted surface square is then supported over $0$ near that point. Filtering its coherent cohomology by powers of the parameter expresses its class as a sum of pushforwards from the central fiber. Derived restriction of each pushforward has class zero by the two-term resolution of the divisor. This gives the integral identity, proving Theorem~\ref{th:class}.
+
+For the second assertion work over the full base. The complex $W$ is supported over the same exceptional parameters and so in codimension at least nineteen in the relative square. Equation~\eqref{eq:extra} on each fiber and \eqref{eq:fiber} bound its amplitude by $[-2,m-2]$. For $m<19$ the intersection bound forces $W=0$. This proves the assertion.
+\end{proof}
+
+\section{Two distinct slices of the modular complex}\label{sec:slices}
+
+We prove the splitting in all dimensions by controlling maps between two slices. Here we use only the transport and holomorphic variation from \S\ref{sec:transport}, the identification in \S\ref{sec:compare} and the formal kernel identities at the start of \S\ref{sec:height}.
+
+\subsection{A local family}
+By Proposition~\ref{pr:compare} and Corollary~\ref{cor:holomorphic} we can take the modular projective bundle belonging to $K$ in a neighborhood of $M$ in its marked deformation space. Use the determinant-one lift, its derived pushforward $E'$ and the construction \eqref{eq:canonical}. At $M$ it gives $K$ up to a line. The conditions for \eqref{eq:canonical} hold in a neighborhood by the first semicontinuity argument of Proposition~\ref{pr:upper}, since they hold at $M$ by Lemma~\ref{lem:unique}. Denote the resulting complex on the relative square by $\Kk$. After shrinking, $E'$ is a sheaf flat over the base, locally free off the diagonal. Indeed this follows by the fiberwise flatness criterion at $M$, properness and the bundle description off the exceptional divisor. Thus
+\[
+       \Hh^{-1}(\Kk)=E',\qquad \Hh^0(\Kk)=i_*J.
+\]
+On a fiber $X$ we write $\Kk_y$ for a slice, for $y\in X$. Its twist can be chosen independent of $y$ since the $\mu_d$-class on $X^2$ is the sum of classes from the two factors. Changing a normalization by a line on $X^2$ does not affect the dimensions of morphisms between slices, since the restrictions of the line to all slices are isomorphic by $\Pic^0(X)=0$. The same assertion for a change of gerbe follows by identifying the gerbes on the slices. In particular these dimensions for $M$ are the dimensions for $K$.
+
+\begin{lemma}\label{lem:normal}
+In any holomorphic coordinates $z=(z_1,\ldots,z_m)$ centered at $y$ on $X$, the complex $\Kk_y[-1]$ has in a neighborhood of $y$ the form
+\begin{equation}\label{eq:normal}
+     \OO\xrightarrow{z}\CC^m\otimes\OO
+            \xrightarrow{z^{\mathsf t}J_0}\OO
+     \qquad\text{in degrees }-1,0,1 .
+\end{equation}
+Here $J_0$ is the matrix at $y$ of a holomorphic symplectic form on $X$. In particular, on the punctured coordinate ball the degree-zero sheaf is pulled back under radial projection to $\bbP^{m-1}$ from the null-correlation bundle
+\[
+                  N=\ell^\perp/\ell.
+\]
+\end{lemma}
+\begin{proof}
+Near the central diagonal take a three-term presentation of $\Kk$ with ranks $1,m,1$, as in \eqref{eq:presentation}. The row $t$ generates the diagonal ideal by the description of $\Hh^0$. The column $s$ vanishes on the diagonal since it is a syzygy of this regular sequence. The normal derivatives of both maps are invertible along the central diagonal, hence along all nearby diagonals by compactness. Off the diagonal the complex is a bundle in degree $-1$.
+
+The composition of the two linear terms gives an alternating nondegenerate pairing on the normal bundle, since $ts=0$. It is intrinsic, as these are the first normal derivatives on the cohomology bundles of the derived restriction to the diagonal. Its values are in the line of homomorphisms from the first to the last of those bundles. The top exterior power trivializes the $n$th tensor power of this line, since $\omega_X$ is trivial. There is no torsion in $\Pic(X)$, so the form is a scalar multiple of the symplectic form.
+
+On the slice choose a frame making $s=z$, possible by its invertible derivative. The Koszul relations give $t=z^{\mathsf t}J(z)$ with $J(z)$ alternating. Write $J(z)-J_0=\sum z_j J_j(z)$ with the $J_j$ alternating. Then
+\[
+       t=z^{\mathsf t}J_0(1+B),\qquad Bz=0,\qquad B(0)=0.
+\]
+Indeed take the $j$th row of $J_0 B$ to be $z^{\mathsf t}J_j(z)$. The change of frame $1+B$ fixes the column and gives the constant form in \eqref{eq:normal}.
+\end{proof}
+
+\begin{lemma}\label{lem:near}
+There exists a twistor line through $M$ with an arbitrarily close member $X$ such that, for all distinct $y,z\in X$,
+\begin{equation}\label{eq:expected}
+ \ex^p(\Kk_y,\Kk_z)=
+ \begin{cases}
+ d & p=1,3,\ldots,m-1,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+On projective Hilbert schemes this is the calculation of \cite{Ad,MM} and \eqref{eq:fiber}--\eqref{eq:extra}, since off the diagonal $K$ has rank $d$ in degree $-1$. Transposition gives the same calculation by duality. The identification with $\Kk$ up to a line follows from \S\ref{sec:blow}. These Hilbert schemes are dense. Thus the right sides are lower bounds for all distinct pairs by semicontinuity.
+
+The locus where a given dimension exceeds the indicated value is closed analytic on the relative square, including the diagonal, by proper direct image for the relative Hom. Discard the irreducible components contained in the relative diagonal and take the proper image on the base. This is a proper analytic subset. Indeed a component dominating the base would have a submersion point off the diagonal, contradicting density of the Hilbert schemes. The component argument is local over a relatively compact base chart, and only finitely many degrees occur. Thus outside a proper analytic set the assertion holds for all distinct pairs at once.
+
+In period coordinates the directions of twistor lines at $M$ are given by Kähler classes under the symplectic identification of the tangent space with $H^{1,1}(M)$. This follows by differentiating the period on the positive three-plane spanned by the period plane and the Kähler class. These directions cannot all lie in a proper complex tangent cone, since the Kähler cone is real open in a real form of the tangent space. This proves the lemma.
+\end{proof}
+
+\subsection{The connection on a slice}
+
+Fix a line as in Lemma~\ref{lem:near} and its hyperkähler metric. Identify points of its nearby fibers differentiably. For each $y$ put $E_y=\Hh^{-1}(\Kk_y)$ and consider its determinant-one normalization. The projective Hermitian--Einstein connection of the modular sheaf on $M^2$ off the diagonal is hyperholomorphic, that is, its curvature is of type $(1,1)$ for all induced complex structures. Its projective transport is the modular bundle along our line \cite{MMV}. Restricted to $\{y\}\times M$ away from $y$, it gives the projective connection of $E_y$ for all these structures. In fact the modular bundles agree off the diagonal, and the slice is complex for every induced structure. The trace-free connection lifts to a unitary connection on the determinant-one bundle on its $\mu_d$-gerbe. The lifts along the line agree with the holomorphic lifts since the complement of a point is simply connected. For $y\ne z$ we therefore have a single unitary bundle with connection on the underlying punctured manifold,
+\[
+                    G=E_y^\vee\otimes E_z
+                   \quad\text{on }M\setminus\{y,z\}.
+\]
+It is untwisted. The two $\mu_d$-classes agree on the slices by homotopy and can be identified along the line. Its connection is hyperholomorphic.
+
+\begin{lemma}\label{lem:energy}
+Every slice connection has square-integrable curvature. Near its singular point, in holomorphic normal coordinates, the metric in \eqref{eq:normal} is uniformly equivalent to the pullback of the natural metric on $N$. In a unitary identification the connection and its curvature differ from those of the cone by $O(r^{-1+\nu})$ and $O(r^{-2+\nu})$, respectively, where $r=|z|$ and $0<\nu<1$.
+\end{lemma}
+\begin{proof}
+The projective connection on the square is admissible by the construction of the transport \cite{MMV}. Fubini gives the first assertion initially for almost every slice. For these slices the energy has a common value. Indeed the traceless curvature $F_y$ is primitive of type $(1,1)$, so the energy is a fixed multiple of
+\[
+                   \int_M \Tr(F_y\wedge F_y)\,\omega^{m-2}
+\]
+for the Kähler form $\omega$. Replace $\omega^{m-2}$ by a cohomologous compactly supported form on the punctured manifold by subtracting $d(\chi_\varepsilon b)$, with $b$ a local primitive of size $O(r)$ and $\chi_\varepsilon$ a cutoff on the ball of radius $2\varepsilon$ equal to one on the ball of radius $\varepsilon$, with derivative $O(1/\varepsilon)$. The error tends to zero by square-integrability. The compactly supported class is unique since $2m-4<2m-1$. The pairing is now topological, independent of the point by the characteristic class of the projective bundle on the square off the diagonal. Equivalently use $H^4(M)\simeq H^4(M\setminus\{y\})$ and move $y$ by isotopy. Fatou's lemma applied to the smooth curvatures away from the diagonal gives the finite bound for every slice.
+
+In normal coordinates take the symplectic form at the origin normalized to the metric. With $J$ a second quaternionic complex structure, the metric on $N$ identifies its pullback with the orthogonal complement of the quaternionic line spanned by $z,Jz$. The Chern connection is orthogonal projection of the trivial connection, since $N$ is the holomorphic subquotient in \eqref{eq:normal}. This is the pullback of a Hermitian--Einstein connection of slope zero. Indeed the connection is homogeneous under $\mathrm{Sp}(n)$ and the stabilizer acts irreducibly on the fiber, so the contracted curvature is scalar. The determinant is trivial with its invariant metric. The curvature endomorphisms span $\mathfrak{sp}(n-1)$ as seen from \eqref{eq:curv} below, so the connection is irreducible and $N$ is stable.
+
+Apply \cite[Theorems 1.2 and 2.5]{JSW} to this holomorphic pullback. The normal coordinates give the Euclidean Kähler form up to $O(r^2)$, and the determinants can be identified isometrically since both are flat with their holomorphic volume trivializations, up to a holomorphic unit. The point is singular, since the reflexive sheaf of \eqref{eq:normal} needs $\binom{m}{2}-1$ generators, by the Koszul relations. Theorem 2.5 there bounds the logarithm of the relative metric. The power estimate of Theorem 1.2 applies since $N$ is simple, and we use the estimates of orders zero and one for the connection. The reference connection in that theorem is the radial pullback since the slope is zero, by the construction in \cite[\S2]{JSW}.
+\end{proof}
+
+\begin{corollary}\label{cor:simple}
+Each $\Kk_y$ is simple.
+\end{corollary}
+\begin{proof}
+Its endomorphisms inject into the endomorphisms on the punctured manifold, since local cohomology of $\RHom(\Kk_y,\Kk_y)$ at $y$ starts in degree at least $m-2>0$ by \eqref{eq:normal}. An endomorphism there extends to $E_y$ by reflexivity, then to its pullback modulo torsion twisted by the exceptional divisor. On the exceptional projective space the bundle is $N$, so the restriction is scalar. Subtract that scalar. The norm tends to zero at the puncture by Lemma~\ref{lem:energy}, since the resulting section vanishes on the exceptional divisor. Its squared norm is subharmonic by the Hermitian--Einstein equation. The maximum principle gives zero.
+\end{proof}
+
+\section{The twisted Dirac operator}\label{sec:dirac}
+
+Assume $y\ne z$. All analytic operators below are on the complement of these two points. Let $\mathbb S$ be the complex spinor bundle for the hyperkähler metric. The spin structure is unique. For each induced complex structure the parallel trivialization of a square root of the canonical bundle identifies $\mathbb S$ with $\bigoplus_p\Omega^{0,p}$. The Dirac operator twisted by the unitary connection on $G$ is
+\[
+                    D_G=\sqrt2\,(\bar\partial_G+\bar\partial_G^*).
+\]
+It is the same spin operator throughout the twistor line. We determine its domain at the two singularities.
+
+\subsection{An angular estimate in dimension four}
+For $m=4$, view $S^7$ as the unit sphere of the Euclidean space $\mathbb H^2$. Write $I,J,K'$ for its quaternionic units, $\mathcal Q=\{1,I,J,K'\}$ and $P_x$ for the real orthogonal projector to the complement of $\mathbb H x$. The cone connection on the sphere is $P\,d$ on $\operatorname{im}P$.
+
+\begin{lemma}\label{lem:angular}
+Every smooth section $f$ of $\operatorname{im}P$ on $S^7$ satisfies
+\[
+                  \|P\,df\|_2^2\ \ge\ 4\|f\|_2^2 .
+\]
+\end{lemma}
+\begin{proof}
+Use probability measure. Differentiating $(f,Qx)=0$ for each $Q\in\mathcal Q$ gives
+\[
+         |(1-P)\,df|^2=\sum_{Q\in\mathcal Q}|Q^{-1}f|^2=4|f|^2 .
+\]
+Thus we need $\|df\|_2^2\ge8\|f\|_2^2$. We use the scalar spherical harmonics, of eigenvalues $j(j+6)$, componentwise. Let $\Pi_j$ denote projection to degree $j$. Since $P$ is even we can treat the two parities separately.
+
+The average of $P$ is $\tfrac12\id$. Hence for even $f$,
+$\|\Pi_0 f\|^2\le\tfrac12\|f\|^2$ by $\Pi_0P\Pi_0=\tfrac12\Pi_0$. The next eigenvalue is $16$, giving the estimate.
+
+For any real linear map $A$ put $g(x)=Ax$. We claim
+\[
+                   \|(1-P)g\|_2^2\ge\tfrac15\|g\|_2^2 .
+\]
+Indeed the fourth moments of the unit sphere give, with $H_Q$ the symmetric part of $Q^{\mathsf t} A$ and $|\cdot|$ the Hilbert--Schmidt norm,
+\[
+ \sum_{Q\in\mathcal Q}\int (Ax,Qx)^2
+  =\frac1{8\cdot10}\sum_Q \big(2|H_Q|^2+(\Tr H_Q)^2\big).
+\]
+This identity follows by orthogonal invariance of the fourth moment tensor and contraction twice with the metric. We have
+\[
+ \sum_Q |H_Q|^2=2|A|^2+\tfrac12\Tr\left(A\sum_Q QAQ\right)
+             \ \ge\ |A|^2 .
+\]
+In fact $\sum_Q QAQ=2A-4\mathcal P A$, where $\mathcal P$ is the orthogonal projection obtained by averaging conjugation by the quaternion group. Since $\|g\|_2^2=|A|^2/8$, this proves the claim. Therefore $\Pi_1P\Pi_1\le\tfrac45\Pi_1$ and for odd $f$ we obtain $\|\Pi_1 f\|^2\le\tfrac45\|f\|^2$. The next eigenvalue is $27$, so the lower bound on the odd part is $7\cdot\tfrac45+27\cdot\tfrac15=11$.
+\end{proof}
+
+\subsection{The local graph estimate}
+\begin{lemma}\label{lem:hardy}
+For some $C>0$ and $0<\nu<1$, every smooth compactly supported spinor $u$ in a sufficiently small punctured ball about either point satisfies
+\[
+       \int (b_m-Cr^\nu)\frac{|u|^2}{r^2}
+                      \le \|D_G u\|_2^2,\qquad
+ b_m=\begin{cases}1&m=4,\\(m-1)(m-5)&m\ge6.\end{cases}
+\]
+Here $r$ is distance to the puncture. In particular $c\|u/r\|_2\le\|D_Gu\|_2$ for some $c>1/2$.
+\end{lemma}
+\begin{proof}
+We compute the zero-order term in the Lichnerowicz formula for the cone connection of Lemma~\ref{lem:energy}. At a unit vector $e$ let $(u_a)$ be a real orthonormal frame of the quaternionic perpendicular to $e$, identified with $\CC^d$. The curvature vanishes on radial and quaternionic vertical directions. On the remaining directions it is
+\begin{equation}\label{eq:curv}
+ F_{ab}=u_a u_b^\dagger-u_b u_a^\dagger+
+                (Ju_a)(Ju_b)^\dagger-(Ju_b)(Ju_a)^\dagger .
+\end{equation}
+Indeed differentiate the orthogonal projection $P=1-ee^\dagger-(Je)(Je)^\dagger$ on the sphere and use $P(dP\wedge dP)P$. The formula is the projection of the skew-Hermitian generators to the subalgebra commuting with $J$, up to a factor of two. It also shows directly that the radial pullback is unchanged along the quaternionic line.
+
+Write $c_a$ for Clifford multiplication by $u_a$, with $c_a^2=-1$. Set
+\[
+ B_1\psi=\sum_a c_a\psi\otimes u_a,\qquad
+ B_2\psi=\sum_a c_a\psi\otimes Ju_a.
+\]
+The curvature term in the spin formula at radius one is
+\[
+       \sum_{a<b}c_a c_b\otimes F_{ab}
+                        =4\,\id-B_1 B_1^*-B_2 B_2^* .
+\]
+For each sum the omitted diagonal contributes $2\,\id$ since the frame is real. Pair the real frame into $d$ pairs $e_j,ie_j$. Write
+\[
+ a_j=\tfrac12(c(e_j)+i c(ie_j)),\qquad T=\sum_{j=1}^d a_j^*a_j .
+\]
+The Clifford relations give the canonical anticommutation relations. Thus $T$ has eigenvalues among $0,\ldots,d$, and $a_j,a_j^*$ lower and raise the eigenvalue by one. We have
+\[
+ B_1=2\sum_j a_j\otimes e_j,\quad
+ B_2=-2\sum_j a_j^*\otimes Je_j,\quad
+ B_1^*B_1=4T,\quad B_2^*B_2=4(d-T).
+\]
+On the spinor eigenspace of index $j$ tensored by the fiber, $B_1B_1^*$ and $B_2B_2^*$ preserve the eigenspace and are bounded above by $4(j+1)$ and $4(d-j+1)$, respectively. It follows that the curvature term is at least $4-4(d+2)=4-4m$. The same holds on the dual by the parallel symplectic pairing on $N$.
+
+In the Euclidean cone calculation the radial part of the rough Laplacian has lower bound $(m-1)^2/r^2$ by the one-variable Hardy inequality in measure $r^{2m-1}dr$. For $m=4$ its angular part supplies another $4/r^2$ by Lemma~\ref{lem:angular}, applied in a parallel Euclidean spin frame. The two lower bounds combined with the curvature term give $b_m/r^2$.
+
+We detail the error estimate since $b_4=1$. In the coordinates of Lemma~\ref{lem:energy} use the Euclidean coordinate radius $s$. The metric differs from the Euclidean one by $O(s^2)$, and $r/s=1+O(s^2)$. Use unitary frames for the spin and smooth tensor factors, and the unitary comparison of that lemma on the singular factor. For some $\nu\in(0,1)$ the connection differs from the cone connection $\nabla_0$ by $O(s^{-1+\nu})$ and the curvature term by $O(s^{-2+\nu})$. The scalar curvature vanishes. By Cauchy's inequality the rough energy is bounded below, in Euclidean measure, by the integral of
+\[
+                 (1-C s^\nu)|\nabla_0 u|^2-C s^{\nu-2}|u|^2
+\]
+with $C$ allowed to increase. The radial Hardy estimate with weight $f=1-C s^\nu$ has coefficient $(m-1)^2 f+(m-1)s f'$ in front of $s^{-2}$. This follows by expanding the square with $\partial_s+(m-1)/s$. The angular estimate is unchanged with the radial weight. Combining proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{pr:spin}
+The minimal and maximal $L^2$ domains of $D_G$ coincide. The resulting self-adjoint operator has compact resolvent. For each $p$ the dimension of the degree-$p$ part of its kernel is independent of the induced complex structure along the line.
+\end{proposition}
+\begin{proof}
+We prove that each deficiency space is zero. Suppose $u\in L^2$ and $D_Gu=\pm i u$ distributionally. Then $u$ is smooth away from the punctures. Choose a cutoff $\chi$ supported in a ball of Lemma~\ref{lem:hardy} and equal to one for $r<R$. On a sufficiently small ball let
+\[
+       f(r)=r\exp(-A r^\nu/\nu),\qquad
+       w_\varepsilon=\min\{1,f(r)/f(\varepsilon)\},
+\]
+where $2A>C$ and $f$ is increasing there. For fixed $\varepsilon<R$, $\chi w_\varepsilon u$ belongs to the minimal domain. Indeed cutting it off on a ball of radius $\delta\ll\varepsilon$ costs at most a constant times $f(\varepsilon)^{-1}\|u\|_{L^2(r<2\delta)}$ in the derivative of the cutoff, which tends to zero. Smooth approximation away from the puncture applies.
+
+For $r<\varepsilon$ we have
+\[
+ |D_G(w_\varepsilon u)|\le
+ \frac{w_\varepsilon}{r}(1+r-A r^\nu)|u|
+   \le \frac{w_\varepsilon}{r}(1-C r^\nu)^{1/2}|u|
+\]
+for all small $\varepsilon$, since $\nu<1$. In Lemma~\ref{lem:hardy} applied to $\chi w_\varepsilon u$ the integral on this inner ball can thus be canceled from the two sides. On $r>\varepsilon$ the right hand side is bounded independently of $\varepsilon$ by a constant times $\|u\|_2^2$. Letting $\varepsilon$ tend to zero gives $u/r\in L^2$. Cutting off $u$ itself now gives convergence in graph norm near each puncture. Hence $u$ is in the minimal domain and vanishes by symmetry. This proves self-adjointness and equality of domains.
+
+By closure the local estimate $c\|u/r\|_2\le\|D_Gu\|_2$ holds for all elements of this domain supported in the small ball. With fixed cutoffs it gives a global bound on $\|u/r\|_2$ by the graph norm, continuing $r$ positively away from the punctures. In particular the $L^2$ mass near both points tends uniformly to zero on the graph unit ball. Rellich compactness on the complement gives compact resolvent.
+
+The degree projections preserve the form domain of $D_G^2$ and split its form orthogonally. This holds on compact supports by $D_G^2=2\Delta_{\bar\partial_G}$ and passes to the closure just proved. Parallel quaternionic rotations of the tangent bundle act on spinors, carrying each grading to the corresponding grading for the rotated complex structure. They preserve the form of $D_G^2$ on compact supports by the Lichnerowicz formula. Indeed the rough term is invariant by parallelism and the twisting curvature is of type $(1,1)$ for all induced complex structures, hence invariant under the rotations. The same holds on the closed form domain. They therefore identify the respective degree parts of the kernel.
+\end{proof}
+
+\subsection{A weighted complex}
+
+We compare the kernel with coherent cohomology. For fixed $0\le p\le m/2$ put $\lambda=p+\tfrac12$. Continue $r$ positively and smoothly away from the two punctures. Let $C_\lambda^j$ consist of measurable $(0,j)$-forms $u$ with values in $G$ satisfying
+\begin{equation}\label{eq:weight}
+        r^{j-\lambda}u\in L^2,\qquad
+        r^{j+1-\lambda}\bar\partial_G u\in L^2,
+\end{equation}
+with differential in distributions on the punctured manifold.
+
+\begin{lemma}\label{lem:weight}
+There is an isomorphism $\ker(D_G)^p\simeq H^p(C_\lambda^\bullet)$.
+\end{lemma}
+\begin{proof}
+A harmonic spinor lies in the weighted space by Proposition~\ref{pr:spin} and is closed and coclosed. Indeed the identity
+\[
+ \|D_Gu\|^2=2\big(\|\bar\partial_Gu\|^2+\|\bar\partial_G^*u\|^2\big)
+\]
+on compact supports extends to the graph domain. A weighted primitive of degree $p-1$ is in ordinary $L^2$, with differential in $L^2$ if that differential is harmonic. Integration by parts against minimal-domain approximations gives injectivity.
+
+Conversely take a closed $u\in C_\lambda^p$. It is in $L^2$. Subtract its orthogonal harmonic projection $h$ and solve $D_G v=u-h$ in the graph domain, possible by compact resolvent. We may take $v$ in degree $p-1$. Indeed in degree $p$ the two terms from degrees $p-1$ and $p+1$ are orthogonal by compact approximation and $\bar\partial_G^2=0$. The closed form $u-h$ is orthogonal to the second term, again by compact approximation. The degree $p-1$ piece of $v$ is coclosed, since its other image in degree $p-2$ is zero by the same orthogonality. For $p=0$ this gives $u=h$.
+
+For $p>0$ apply Lemma~\ref{lem:hardy} after a fixed cutoff $\chi$ at a puncture to $\chi w_R v$, where $w_R=\min(r^{-1/2},R)$. This is allowed by the domain statement. Using $|dw_R|\le w_R/(2r)$ gives
+\[
+      (c-\tfrac12)\|\chi w_R v/r\|_2
+          \le \|\chi w_R (u-h)\|_2+\|\,|d\chi|\,w_R v\|_2 .
+\]
+The right side stays bounded by \eqref{eq:weight} and $h/r\in L^2$ locally. Hence $r^{-3/2}v\in L^2$ and $\sqrt2\,v$ is a weighted primitive of $u-h$.
+\end{proof}
+
+\section{Comparison on the blowup and the splitting}\label{sec:weighted}
+
+Keep the hypotheses and notation of \S\ref{sec:dirac}. Let $\pi\colon\widehat X\to X$ be the blowup of the two points and write $D_0$ for the sum of the exceptional divisors. There is a bundle $\widehat G$ extending $G$ to $\widehat X$. At either point take the pullback of the singular factor modulo torsion twisted by the exceptional divisor and tensor by the ordinary pullback of the smooth factor. The construction commutes with taking the dual of the singular factor in this description. Indeed \eqref{eq:normal} and its dual give the two dual bundles on the exceptional space. In the local coordinates these are pullbacks of $N$ and $N^\vee$ on the entire blowup of the coordinate ball, using the projection to directions. In particular the metric on $G$ is uniformly comparable to a smooth metric on $\widehat G$ by Lemma~\ref{lem:energy}.
+
+\begin{lemma}\label{lem:cylinder}
+For $a=m-p-1$,
+\[
+ H^p(C_\lambda^\bullet)=H^p\big(\widehat X,\widehat G(aD_0)\big).
+\]
+\end{lemma}
+\begin{proof}
+Sheafify the local conditions \eqref{eq:weight} on the blowup, imposing integrability over relatively compact subsets, including at the exceptional locus. These sheaves are fine, since multiplication by a smooth cutoff on the blowup has bounded derivative in the metric $r^{-2}g$. We show that they resolve $\widehat G(aD_0)$.
+
+Near the exceptional divisor take a local equation $w$ and coordinates on a polydisk in the divisor. The metric $r^{-2}g$ is comparable to the product of $|dw/w|^2$ with a smooth metric in the other coordinates. This follows in the blowup chart $z=(w,wu_2,\ldots,wu_m)$. In a holomorphic frame of $\widehat G$ the two norms in \eqref{eq:weight} become the product norms of a form and its differential, both with the same density factor
+\[
+                          |w|^{2(m-\lambda)} .
+\]
+Indeed conformal change introduces $r^j$ in the norm of a $j$-form and $r^{-2m}$ in the volume. Uniform comparisons do not change the maximal distributional complex.
+
+Here is a local Dolbeault argument for this product. On the punctured disk put $t=\log|w|$, $\theta=\arg w$. In the frame $d\bar w/\bar w$ the derivative on Fourier mode $k$ is $\tfrac12(\partial_t-k)$. Conjugation by $\exp((m-\lambda)t)$ makes it $\tfrac12(\partial_t-k-m+\lambda)$ on unweighted $L^2$ of a half-line. It has a bounded right inverse uniformly in $k$, by extending the right side by zero and inverting on the whole line by Fourier transform. Indeed $k+m-\lambda$ stays at least $1/2$ from zero. Orthogonal projection off the kernel makes the inverse $T$ satisfy $T\bar\partial=1-\Pi$ on functions in the domain, with $\Pi$ the projection to the holomorphic kernel.
+
+Apply this contraction in the disk variable. It commutes with tangential derivatives and contracts the product complex to the tangential Dolbeault complex with coefficients in the Hilbert space of holomorphic functions on the punctured disk of the indicated norm. To justify the contraction on the maximal domain one may first convolve in the tangential variables on a smaller polydisk. The single-variable derivatives then exist separately in the weighted space. The homotopy identity passes to distributions by boundedness of $T$ and $\Pi$ and convergence of the form and its total differential. The tangential complex is locally exact in positive degrees by the ordinary Cauchy--Green operators in successive variables, which act also on Hilbert-valued forms. Equivalently use the same one-variable contraction on disks with the ordinary metric, using the bounded Cauchy--Green right inverse on $L^2$.
+
+Finally the integrable Laurent powers are precisely $w^k$ with $k+m-\lambda>0$, that is $k\ge-a$. This identifies the degree-zero kernel on the polydisk with the sections having pole order at most $a$. The resolution and the claim follow.
+\end{proof}
+
+\begin{lemma}\label{lem:coherent}
+For $0\le p<m/2$ there is a natural isomorphism
+\[
+ H^p\big(\widehat X,\widehat G(aD_0)\big)
+                         \simeq\Ext^p_X(\Kk_y,\Kk_z).
+\]
+\end{lemma}
+\begin{proof}
+Let $j$ denote the inclusion of the punctured manifold. Compare both
+\[
+ \mathrm R\pi_*\widehat G(aD_0),\qquad
+                      \RHom(\Kk_y,\Kk_z)
+\]
+with $\mathrm Rj_*G$ by restriction. We claim that both comparisons are isomorphisms on cohomology sheaves through degree $m-3$.
+
+For the second, at a puncture one of the two complexes shifted by $[-1]$ is locally a bundle and the other has the three terms of \eqref{eq:normal}. Thus local cohomology of the derived Hom at the point starts in degree at least $m-1$, giving the claim. For the first, work near one exceptional divisor $D$. Suppress the smooth tensor factor, which can be trivialized locally. On the blowup the bundle with the indicated pole is represented by
+\[
+ \OO((a+1)D)\longrightarrow
+              \OO(aD)^{\oplus m}\longrightarrow\OO((a-1)D)
+\]
+in degrees $-1,0,1$, using the divided maps of Lemma~\ref{lem:local}. For the dual use the transposed presentation. We have $1\le a\le m-1$. For $0\le b\le m$ the natural map $\OO_X\to\mathrm R\pi_*\OO(bD)$ is an isomorphism except possibly in degree $m-1$, by the sequences for $\OO_D(-b)$ and the blowup formula. The unit maps from the corresponding three trivial bundles on the coordinate ball are compatible with the differentials of \eqref{eq:normal}. Their cones start in degree $m-1$, so the cone on the three-term complexes starts in degree $m-2$. Moreover the composite with restriction to the punctured ball is the usual restriction of \eqref{eq:normal}, which we have already treated. This gives the claimed range. Since $p\le m/2-1\le m-3$, truncation and global sections prove the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For two distinct points, Proposition~\ref{pr:spin} and Lemmas~\ref{lem:weight}, \ref{lem:cylinder} and~\ref{lem:coherent} show that the dimensions of the extensions between the slices in degrees $0\le p<m/2$ are unchanged along the line of Lemma~\ref{lem:near}, comparing its central and nearby fibers. There are no negative extensions by the same local description as in \S\ref{sec:height}. Thus the assertion holds for $p>m/2$ by Serre duality, interchanging the points. The Euler characteristic is locally constant in the relative family of pairs by properness and perfection. This proves constancy also in the remaining degree $m/2$. Consequently \eqref{eq:expected} holds for $K_y,K_z$ on the original $M$.
+
+In \eqref{eq:extra} the first summands now account for all dimensions at every pair of distinct points, by \eqref{eq:fiber}. Thus $W$ is supported on the diagonal. At a diagonal point the degree $-2$ of \eqref{eq:fiber} is one-dimensional by Corollary~\ref{cor:simple}, and so is degree $m-2$ by Serre duality. Both are already accounted for by the indicated summands, since the derived diagonal point fiber of $K$ has degrees $-2,-1,0$ of dimensions $1,m,1$. Hence $W$ has fiber amplitude in $[-1,m-3]$. Its support has codimension at least $m$, so the intersection bound of \S\ref{sec:height} gives $W=0$. Therefore $B=0$ and Corollary~\ref{cor:P} proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:abstract}
+Let $\D$ satisfy \eqref{eq:2}. Suppose a twisted family satisfying the two conditions of \S\ref{sec:split} is given on a projective manifold $M$ of $\mathrm{K3}^{[n]}$-type, and the associated projective bundle of Lemma~\ref{lem:local} is modular. Then $F$ is a $\bbP^{n-1}$-functor and $n[\Delta_\D]=0$ in $Q_\D$. In particular two such families for relatively prime indices $n$ imply geometricity of $\D$.
+\end{corollary}
+\begin{proof}
+The proof in \S\S\ref{sec:slices}--\ref{sec:weighted} uses the presentation of the source as a twisted K3 surface only to identify the projective bundle, which is assumed here. Both \eqref{eq:extra} and \eqref{eq:fiber} hold for the abstract family. The target of $F$ is geometric by the Brauer--Severi construction \cite[Lemma 4.3]{HP}. Apply Corollary~\ref{cor:P} and \cite[Theorem 2.1]{KG}.
+\end{proof}
+
+\section{Equivariant integral relations}\label{sec:eq}
+
+We use Theorem~\ref{th:main} in the presence of a finite group $G$ acting on $\D$ and preserving a distinguished stability condition. Denote by $e$ the order of the character of the Serre trace. For a fixed nonempty stable moduli space of a $G$-invariant vector as in \S1, this is the order of the character $\chi$ in Theorem~\ref{th:eq}. In fact pullback of the symplectic form by an element multiplies it by the scalar by which the trace of degree-two endomorphisms changes, by the Kodaira--Spencer description. The left action on the conjugate line is inverse pullback and hence has that same scalar. In particular $\chi$ is independent of the choice of vector and stability condition. Write $t=[\chi]$ as an endofunctor class and put
+\[
+                         N_s(t)=1+t+\cdots+t^{s-1}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{th:eq}]
+The action on the gerbe of stable objects is induced from the action on $\D$, and the tautological family is equivariant. Thus $F$ is equivariant with target the weight $-1$ category on this gerbe. Its right adjoint has its induced equivariance. The target after taking invariants is geometric. Indeed the quotient gerbe on $[M/G]$ has torsion class. There is a line of positive weight on the original gerbe by the determinant construction, and tensoring its translates gives an equivariant line of positive weight $s$. Its trivializations give a $\mu_s$-gerbe on $[M/G]$. The desired category is a weight component of perfect complexes on this smooth proper Deligne--Mumford stack. Apply \cite[Theorem 6.6]{BLS} and the decomposition by weights.
+
+Map \eqref{eq:alpha} is equivariant, with the natural action on its coefficient lines. One may construct it on morphism classes and lift by averaging, since taking invariants of complexes over $\CC$ is exact. It is an equivalence after forgetting by Theorem~\ref{th:main}, so it induces an equivalence on invariants. The resulting endofunctor of $\C$ factors through the geometric target. Its class is $N_n(t)$. This proves the relation.
+
+For $b>a>0$ we have $N_b(t)-t^{b-a}N_a(t)=N_{b-a}(t)$. The Euclidean algorithm gives $N_1(t)=0$ from any two coprime lengths. By \cite[Theorem 2.1]{KG}, vanishing of $1$ in $Q_\C$ is equivalent to geometricity.
+\end{proof}
+
+\begin{remark}\label{rem:e}
+In addition, $N_e(t)=0$ by \cite[Theorem A]{Fin}. Indeed restricting to the symplectic subgroup $\ker\chi$ and inducing back factors through a geometric category and tensors with the regular representation of $G/\ker\chi$. In particular a single length $n$ prime to $e$ suffices using that result.
+\end{remark}
+
+\subsection{The projected lattice}
+Let $A_{\ZZ}$ be the algebraic Mukai lattice with quadratic function $Q(x)=x^2/2$, and put
+\[
+       L=A_{\ZZ}^G,\qquad
+       P=\pi(A_{\ZZ}),\qquad
+       \pi=\frac1{|G|}\sum_{g\in G} g .
+\]
+Then $L\subset P\subset L^\vee$, and $L$ has positive index two since the invariant charge spans a positive plane. For a prime $p$ put
+\[
+       B_p=\operatorname{im}(L/pL\longrightarrow P/pP).
+\]
+
+\begin{lemma}\label{lem:arith}
+For every $v\in L$ with $Q(v)>0$ primitive in $P$ one has $N_{1+Q(v)}(t)=0$ in $Q_\C$.
+\end{lemma}
+\begin{proof}
+Perturb the invariant stability condition within its fixed locus. The charge is a local coordinate there, by the equivariant local isomorphism for stability conditions. At a general invariant charge two nonzero projected integral classes have collinear charges only if they are rationally proportional. This follows by avoiding countably many proper real algebraic loci in $\Hom_\RR(L_\RR,\CC)$. Thus the class of a stable factor of a strictly semistable object of class $v$ would project to $a v$ with $0<a<1$. This contradicts primitivity in $P$. In particular $v$ is primitive in $A_{\ZZ}$ and the moduli space is nonempty by \cite[Theorem 3.6]{BM}. Apply Theorem~\ref{th:eq}.
+\end{proof}
+
+\begin{proposition}\label{pr:arith}
+Assume $B_p\ne0$ for all primes. The greatest common divisor $g$ of the lengths in Lemma~\ref{lem:arith} divides $24$, and $N_g(t)=0$. A prime $p$ divides $g$ exactly when
+\begin{equation}\label{eq:exception}
+       Q(x)=-1\bmod p \quad\text{for all }x\in L
+                         \text{ nonzero in }B_p .
+\end{equation}
+For $p=3$ this requires $\dim B_3=1$. For $p=2$ it requires $\dim B_2\le2$. If neither exceptional condition occurs, $\C$ is geometric.
+\end{proposition}
+\begin{proof}
+We first justify the simultaneous use of local congruences and primitivity. Take a finite set of primes containing those dividing $[P:L]$. Prescribe residues in $L$ modulo powers of these primes which are nonzero in each $B_p$. Choose a lift $x$ by the Chinese remainder theorem. Let $D$ be the product of the prime powers. Choose a positive vector $y\in L$ independent of $x$. The vector $x+Dk y$ is automatically primitive at primes dividing $D$. At primes away from $D$ it can fail to be primitive in $P$ only at the finitely many primes dividing the content of $x\wedge y$ in $\bigwedge^2P$. If $x$ and $y$ are both zero modulo such a prime, first replace $y$ by a primitive vector of $L$, dividing by its content there. Now at each prime outside $D$ at most one residue of $k$ must be excluded. Taking arbitrarily large $k$ in a progression solves all conditions and gives positive square. This proves the local criterion \eqref{eq:exception}, and also allows congruence tests modulo higher powers.
+
+At $p\ge5$ scale a nonzero residue by a unit whose square is different from one. This rules out \eqref{eq:exception}. At $p=3$ two independent images and their sum and difference contradict the parallelogram identity if their four values are all $-1$. Also, for a unit value modulo three, multiplying a lift by $4$ changes $Q$ by $15Q$, so $9$ does not divide $g$. At $p=2$ three independent images are impossible since the sum of the values on the seven nonzero combinations of three lifts is zero modulo two for every quadratic function. For odd $Q(x)$, multiplying the lift by $3$ changes $Q$ by $8Q(x)$, so $16$ does not divide $g$. This proves the divisibility. The relation follows by taking a finite subset realizing the same greatest common divisor and applying the Euclidean algorithm.
+\end{proof}
+
+\begin{corollary}
+Assume $\dim B_2\ge3$, $\dim B_3\ge2$ and $B_p\ne0$ at the remaining primes dividing $[P:L]$. Then $\D^{hG}$ is geometric. More generally, if all $B_p$ are nonzero and $(e,6)=1$, the same holds using \cite{Fin}.
+\end{corollary}
+\begin{proof}
+The first assertion is Proposition~\ref{pr:arith}. For the second combine $g\mid24$ with Remark~\ref{rem:e}.
+\end{proof}
+
+The use of $P$ in Lemma~\ref{lem:arith} is relevant even when $L$ is primitive in the full Mukai lattice. A class outside $L$ can project to a proper fraction of a primitive vector of $L$, forcing collinearity for every invariant charge. In that situation Lemma~\ref{lem:arith} makes no assertion for the vector in question.
+
+\section{Integral factorization over a good moduli space}\label{sec:stack}
+We need a version of the argument of \cite[\S6]{Int} for an Artin stack. The stack itself need not be proper. All good moduli spaces below are in the sense of Alper \cite{Alp}.
+
+\begin{proposition}\label{pr:stack}
+Let $\pi\colon\mathfrak X\to Y$ be a good moduli space with $\mathfrak X$ an Artin stack of finite type over $\CC$ with affine diagonal and $Y$ a proper algebraic space. Suppose there is a vector bundle on $\mathfrak X$ faithful on all geometric stabilizers. For any smooth proper $\A$ and any functor
+\[
+        T\colon\A\longrightarrow\Perf(\mathfrak X)
+\]
+the right adjoint $T^R$ exists and $[T^R T]$ belongs to $I_\A$.
+\end{proposition}
+
+\begin{proof}
+Fix a faithful bundle $W$, working on open and closed pieces for the rank. Its frame torsor is an algebraic space, being an Artin stack with trivial stabilizers. The map to $Y$ is cohomologically affine by composition, hence affine by \cite[Proposition 3.3]{Alp}. Thus over each affine of an étale cover of $Y$ we have a quotient of an affine scheme by a general linear group. In particular the direct image of a coherent sheaf is coherent and has no higher direct images, by invariant theory. This gives properness of $\Perf(\mathfrak X)$ and existence of $T^R$ by smoothness and properness of $\A$.
+
+Choose a generator $c$ of $\A$. Over such an affine chart $T(c)$ belongs to the thick subcategory generated by the bundles associated to finite dimensional representations of the general linear group. Indeed these bundles are compact generators of quasi-coherent complexes on the quotient, by exactness of invariants and decomposition into isotypic components. Perfect complexes are compact there, by duality and the same exactness. Choosing finitely many charts there is a finite direct sum $V$ of bundles obtained from $W$ by representations such that $T(c)$ belongs to $\operatorname{thick}(V)$ over each chart.
+
+Set $\mathcal R=\pi_*\mathcal End(V)$ and
+\[
+      P_x=R\pi_* (V^\vee\otimes T(x)).
+\]
+The algebra $\mathcal R$ is coherent and ordinary. The $P_x$ are locally perfect right modules. Over each chart the functor given by $V$ is fully faithful on the indicated thick subcategory by the free module calculation. Applying this to all $x,y$ and taking global sections gives
+\begin{equation}\label{eq:middle}
+ \Map_\A(x,T^R T(y))=
+ R\Gamma(Y,P_y\otimes_{\mathcal R}\mathcal R\otimes_{\mathcal R}P_x^\vee),
+ \qquad P_x^\vee=R\mathcal Hom_{\mathcal R}(P_x,\mathcal R).
+\end{equation}
+Replacing the middle term by a bounded coherent bimodule gives an endofunctor of $\A$, by the same representability argument. Its class is additive in this term.
+
+We recall the calculation on the proper algebraic space $Y$. The Grothendieck group of coherent $\mathcal R$-bimodules is generated by classes
+\[
+         [Rf_*(M\otimes_{\OO_Z} N)],\quad
+         f\colon Z\longrightarrow Y,\quad Z\text{ smooth projective},
+\]
+with coherent left and right modules $M,N$ for the ordinary pulled back algebra. The tensor product is derived. To see this, work at a generic point of an irreducible component $B$ of a support, with function field $K$. Filter by powers of its ideal and take simple bimodule factors over $K$. The right action on a simple factor $H$ goes through a simple quotient $D$ of $\mathcal R\otimes K$ since the radical acts trivially. On the Brauer--Severi variety $U$ of $D$ over its center choose $E$ with $\mathcal End(E)=D\otimes\OO_U$, with tensor over the center. Then
+\[
+ H=R\Gamma(U,(H\otimes_D E)\otimes_{\OO_U} E^\vee)
+\]
+by projection and the cohomology of the structure sheaf.
+
+Take a smooth projective modification of $B$ by Chow's lemma and resolution. Spread $U$ over a dense open of the modification and take a projective closure $Z_0$ over it. The class $[\OO_{Z_0}]$ in $G_0$ is a sum with integral coefficients of classes of direct images of structure sheaves from smooth projective varieties by resolution and induction on support. Restrict to the generic fiber and apply the projection formula with the two bundles in the last display. The resulting modules on the generic fibers of these smooth varieties extend separately to coherent modules on them, by taking a coherent extension inside the direct image from an open and then the submodule generated by it. This gives the required expressions at the generic point. Localization and induction on support prove the claim. Here one can always use a dense open scheme in $B$. The extension and localization arguments for coherent modules on noetherian algebraic spaces use the existence of coherent subsheaves extending a given one on an open \cite{StLim}, followed by taking the submodule generated over the coherent algebra.
+
+Inserting such a pushforward in \eqref{eq:middle} gives a composite through $\Perf(Z)$ by the projection formula. Its first functor is $y\mapsto f^*P_y\otimes_{f^*\mathcal R} M$. Its second sends $b$ to the object representing
+\[
+         x\longmapsto R\Gamma(Z,b\otimes N\otimes_{f^*\mathcal R}f^*P_x^\vee).
+\]
+Here $f^*\mathcal R$ in the tensor products denotes derived pullback. This proves the proposition.
+\end{proof}
+
+\begin{corollary}
+If $\A$ as in Proposition~\ref{pr:stack} embeds fully faithfully in $\Perf(\mathfrak X)$, it is geometric.
+\end{corollary}
+\begin{proof}
+Apply the proposition and \cite[Theorem 2.1]{KG}.
+\end{proof}
+
+\section{The universal functor at a wall}\label{sec:wall}
+
+Retain the action and notation of \S\ref{sec:eq}. We now choose the invariant distinguished condition $\sigma$ once and for all such that two classes with nonzero collinear charges have proportional projections to $L_\QQ$. Such conditions exist by the argument of Lemma~\ref{lem:arith}. Put $b=|G|$. Let $v$ be primitive in $L$, and suppose
+\begin{equation}\label{eq:largesquare}
+                         v^2>4b^2 .
+\end{equation}
+In particular $v$ is primitive in the algebraic Mukai lattice. We use the classical Artin stacks $\mathfrak M_j$ of $\sigma$-semistable objects of class $jv$ for $j=1,2$, with the same fixed phase. Write $\mathfrak M=\mathfrak M_1$. By \cite[Theorem 4.4.3]{HLD} these stacks are of finite type and admit proper good moduli spaces. Their diagonals are affine. Indeed negative maps vanish, the space of maps is affine over a pair of families by perfectness, and isomorphisms together with their inverses form a closed subspace in a product of two such spaces. We denote the universal family on $\mathfrak M$ by $P$.
+
+\subsection{Dimension and stabilizers}
+
+\begin{lemma}\label{lem:large}
+Each $\mathfrak M_j$ is a local complete intersection stack of pure dimension $j^2 v^2+1$ with nonempty dense stable locus. Its tangent complex at $E$ is $\Map_\D(E,E)[1]$ with the trace quotient of $\Ext^2$ removed.
+\end{lemma}
+
+\begin{proof}
+The first stack is nonempty by passing to a nearby generic stability condition, using \cite[Theorem 3.6]{BM} and \cite[Proposition 4.4.5]{HLD}. Direct sum gives nonemptiness of the second.
+
+Use the quasi-smooth derived enhancement obtained by removing the scalar obstruction. In detail, pull the reduced stack of \cite[Proposition 4.4.7]{HLD} back along the gerbe from the unrigidified derived stack to its rigidification. The classical truncation is $\mathfrak M_j$, and the tangent complex has the stated description, by the cotangent splittings there. The reduced stack is obtained by fixing the derived determinant after rigidification. The extra equation removed by this procedure is the trace, dual to the inclusion of scalars. In particular only weight zero changes for any grading of $E$. The virtual dimension is $j^2v^2+1$. On smooth charts the truncation is locally cut out by the corresponding number of equations in a smooth scheme. In particular each component has at least the virtual dimension. The stable locus is smooth of this dimension by Serre duality.
+
+Consider a Jordan--Hölder filtration with stable factors of classes $x_1,\ldots,x_s$, $s\ge2$. There are finitely many lists by the support property and the mass bound. Write
+\[
+             x_i=a_i v+z_i,\qquad \pi(z_i)=0 .
+\]
+Here $a_i>0$ by the choice of $\sigma$, and $ba_i$ is integral since $b\pi(x_i)\in L$ and $v$ is primitive in $L$. Also $\sum z_i=0$ and the kernel of $\pi$ in the algebraic part is negative definite. Hence
+\begin{equation}\label{eq:sum}
+ \sum_{i<k}(x_i,x_k)
+     =v^2\sum_{i<k} a_i a_k-\frac12\sum_i z_i^2
+     >4\binom{s}{2}.
+\end{equation}
+
+The stacks of stable factors have dimensions $x_i^2+1$. Given the preceding extension $E'$ and the next factor $E_k$, the stack of extensions has dimension
+\[
+ \ex^1(E_k,E')-\ex^0(E_k,E')=
+          \sum_{i<k}(x_i,x_k)+\dim\Hom(E',E_k)
+        \le\sum_{i<k}(x_i,x_k)+k-1
+\]
+by Serre duality and the filtration. This fiber calculation bounds the dimension by stratifying into loci of constant extension dimensions. The map forgetting the filtration is representable, since a filtration is by subobjects in the abelian category of the given phase. Thus the image has dimension at most
+\[
+               j^2v^2+s+\binom{s}{2}-\sum_{i<k}(x_i,x_k)
+                     <j^2v^2+1.
+\]
+This proves density and the asserted dimension. On each smooth chart the equations have the expected codimension and form a regular sequence. Hence the enhancement is classical, proving the remaining assertions.
+\end{proof}
+
+\begin{lemma}\label{lem:faithful}
+The stack $[\mathfrak M/G]$ satisfies the hypotheses of Proposition~\ref{pr:stack}.
+\end{lemma}
+\begin{proof}
+Choose a stable object $D$ of class $2v$ by Lemma~\ref{lem:large}. The complex
+\[
+                         W=\Map_\D(D,P)[1]
+\]
+is a vector bundle. Indeed $D$ cannot occur as a stable factor of a member of the family by the charge. Hence degree-zero maps in both directions vanish and the fiber before shifting has cohomology only in degree one.
+
+For each stable factor $E_i$ of a member, $\dim\Ext^1(D,E_i)=2a_i v^2>0$ with the notation of Lemma~\ref{lem:large}. The functor $\Ext^1(D,-)$ is therefore exact and conservative on the finite length subcategory generated by those factors. It is faithful, by applying exactness to the image of a morphism. This proves faithfulness on stabilizers. It suffices to test geometric points over $\CC$ by constructibility and characteristic zero. The direct sum of the $G$-translates with its permutation linearization is faithful on the quotient stack. A stabilizer with nonidentity image in $G$ permutes the nonzero summands nontrivially.
+
+The action descends to the good moduli space $Y$ of $\mathfrak M$. The morphism $[\mathfrak M/G]\to Y/G$ is a good moduli space, by exactness of finite pushforward and of invariants. The finite quotient of a proper algebraic space is a proper algebraic space. The diagonal remains affine by finite étale descent.
+\end{proof}
+
+\subsection{Restriction to a chamber}
+
+Consider
+\[
+     F_0\colon\D\longrightarrow\Perf(\mathfrak M),\qquad
+                      x\longmapsto\Map_\D(P,x).
+\]
+Fix a sufficiently close $v$-generic distinguished stability condition $\sigma'$ with rational charge. Write $j\colon\mathfrak M'\hookrightarrow\mathfrak M$ for the open of $\sigma'$-stable objects and $M'$ for its moduli space. The stack $\mathfrak M'$ is the scalar gerbe and $j^*F_0$ is the functor $F$ of \S1 in weight $-1$.
+
+\begin{proposition}\label{pr:restrict}
+Restriction induces equivalences
+\[
+ R\Gamma(\mathfrak M,\OO)\simeq R\Gamma(M',\OO),\qquad
+ \Map_{\mathfrak M}(F_0x,F_0y)\simeq
+                         \Map_{\mathfrak M'}(Fx,Fy)
+\]
+for all $x,y\in\D$.
+\end{proposition}
+
+\begin{proof}
+Use the $\Theta$-stratification of $\mathfrak M$ given by $\sigma'$, with open $\mathfrak M'$, as in \cite[Theorem 4.1.3 and Proposition 4.4.5]{HLD}. There are finitely many relevant types since the classes of factors in the original phase form a finite list, and the optimal weights up to common scaling are prescribed by the new slopes. At a graded point in a center write
+\[
+       E=\bigoplus_{i=1}^s E_i,\qquad w_1<\cdots<w_s,
+                         \qquad v_i=v(E_i).
+\]
+These are $\sigma'$-semistable terms of strictly increasing new phases, all semistable of the original phase at $\sigma$. In particular $\Hom(E_k,E_i)=0$ if $k>i$. Thus $H^{-1}$ of the cotangent complex, in cohomological grading, has nonnegative weights. Indeed it is the traceless part of $\Hom(E,E)$ by Lemma~\ref{lem:large} and Serre duality. This verifies condition $(\dagger)$ of \cite[Proposition 3.2.6]{HLD}.
+
+The cotangent complex has total determinant weight zero. The weight $\eta$ of the determinant of its positive-weight summand is
+\begin{align*}
+ \eta&=\sum_{i<k}(w_k-w_i)(v_i,v_k)\\
+     &=\sum_{i=1}^{s-1}(w_{i+1}-w_i)(u_i,v-u_i),
+                 \qquad u_i=v_1+\cdots+v_i .
+\end{align*}
+The first equality follows by the virtual rank of the off-diagonal mapping complexes shifted by one. With $u_i=a v+z$ as before, $a,1-a\ge1/b$. Thus
+\[
+                    (u_i,v-u_i)=a(1-a)v^2-z^2>4,
+       \qquad \eta>w_s-w_1.
+\]
+The weights of each of the perfect complexes
+\[
+                B=\OO,\qquad B=(F_0x)^\vee\otimes F_0y
+\]
+at the graded point are at most $w_s-w_1$.
+
+For clarity, use the duality formulation \cite[Proposition 3.2.6(2)]{HLD} with cut zero. Its integer $a$ is $-\eta$, the determinant weight of the nonpositive summand. The dualizing complex has weight zero. The weights of the dual of $B$ with respect to this complex are at least $1-\eta$. Hence $B$ satisfies the strict upper condition at zero, while the source $\OO$ satisfies the weak lower condition at zero. By \cite[Proposition 2.1.3]{HLD} restriction across the stratum preserves maps from $\OO$ to $B$. Successive restriction gives the assertions since the scalar gerbe does not change structure sheaf cohomology.
+\end{proof}
+
+\subsection{The equivariant map}
+
+\begin{proof}[Proof of Theorem~\ref{th:wall}]
+Write $n=1+v^2/2$. Cohomology of the structure sheaf acts on $F_0$. As in \eqref{eq:alpha}, with $R_0$ its right adjoint, the unit and cup product define
+\[
+ \bigoplus_{i=0}^{n-1}\Delta_\D\otimes H^{2i}(\mathfrak M,\OO)[-2i]
+                              \longrightarrow R_0 F_0 .
+\]
+Existence of the adjoint follows from Proposition~\ref{pr:stack} and the construction in Lemma~\ref{lem:faithful} before taking the quotient. The map is an equivalence by Proposition~\ref{pr:restrict} and Theorem~\ref{th:main} on $M'$. Indeed the two comparisons are given by restriction and hence respect unit and cup product.
+
+The displayed map on $\mathfrak M$ is $G$-equivariant. In particular no action on the nearby chamber is required. The character on $H^2(\mathfrak M,\OO)$ is the character $\chi$ of the Serre trace. To see this directly, take $u\colon x\to x[2]$. Then
+\[
+                  \Tr(F_0 u)=c\,\Tr_\D^{\rm Serre}(u)
+\]
+for a fixed nonzero $c\in H^2(\mathfrak M,\OO)$. Indeed after restriction this follows from the Hochschild trace calculation in Lemma~\ref{lem:trace}, using that $\HH_{-2}(\D)$ is a line. Equivariance of trace proves the assertion. Consequently the coefficient in degree $2i$ has character $\chi^i$ by the ring comparison in Proposition~\ref{pr:restrict}.
+
+Passing to invariants, the right side is the composite of the functor to $\Perf([\mathfrak M/G])$ with its right adjoint. Its class vanishes in $Q_\C$ by Lemma~\ref{lem:faithful} and Proposition~\ref{pr:stack}. The left side gives $N_n(t)$, as asserted.
+\end{proof}
+
+\section{The binary exception}\label{sec:binary}
+
+\begin{proposition}\label{pr:binary}
+The greatest common divisor of
+\[
+   1+Q(v),\qquad v\text{ primitive in }L,\quad v^2>4|G|^2
+\]
+is one unless $L$ has rank two and determinant congruent to three modulo eight. In the exceptional case it is two.
+\end{proposition}
+\begin{proof}
+Apply the arithmetic argument of Proposition~\ref{pr:arith} to the inclusion $L\subseteq L$, using that the vectors in the progression can be taken of arbitrarily large square. All odd prime divisors are excluded since $\rk L\ge2$. Divisibility by two requires rank two and $Q$ nonzero on all three nonzero residues. Write the Gram matrix as
+\[
+                       \begin{pmatrix}2a&c\\ c&2d\end{pmatrix}.
+\]
+This requires $a,c,d$ all odd, equivalently $4ad-c^2\equiv3\bmod8$. In this case adding twice the second basis vector to the first changes the quadratic value by two modulo four, so four does not divide the greatest common divisor.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:binary}]
+By Theorem~\ref{th:wall} and the Euclidean algorithm the category is geometric outside the exceptional case. In that case $1+t=0$. By Remark~\ref{rem:e}, $N_e(t)=0$ as well. If $e$ is odd, this gives $1=0$.
+
+When $e>1$, the full fixed lattice in the Mukai lattice equals $L$, since an invariant class pairs trivially with both period lines. If $|G|$ is a power of two its discriminant group is killed by a power of two, by the integral norm map and unimodularity. In particular its determinant cannot be three modulo eight. This proves the assertion for groups of prime power order as well.
+\end{proof}
+
+\begin{corollary}
+Suppose $e$ is even and the odd part of $|G|$ is three. Then $\C$ is geometric.
+\end{corollary}
+\begin{proof}
+In the binary case above the discriminant group has odd order, exponent dividing three and length at most two. The determinant is therefore three. Reduction gives $L\simeq A_2$. Apply \cite[Theorem 5.1]{Inv}, which realizes the action via a cubic fourfold.
+\end{proof}
+
+\section{Purely nonsymplectic cyclic actions}\label{sec:pure}
+
+\begin{proposition}\label{pr:pure}
+Suppose $G$ is cyclic and its action on the two-form line is faithful. Then $\C$ is geometric.
+\end{proposition}
+
+By Theorem~\ref{th:binary} and \cite[Theorem 5.1]{Inv} it remains to prove the following lattice assertion. Indeed the orthogonal of the invariant charge contains no algebraic root, and a positive even binary lattice of determinant three is $A_2$.
+
+\begin{lemma}\label{lem:pure}
+Let $g$ have even order $h$ on an even unimodular lattice $\Lambda$ of signature $(4,20)$. Suppose
+\begin{enumerate}
+\item the fixed lattice $L$ is positive definite of rank two with determinant $D\equiv3\bmod8$,
+\item the rational summand for $\Phi_h$ contains a positive two-plane over $\RR$, and
+\item the orthogonal of $L$ and the $\Phi_h$-summand together contains no vector of square $-2$.
+\end{enumerate}
+Here $\Phi_j$ denotes the $j$th cyclotomic polynomial. Then $D=3$.
+\end{lemma}
+
+\subsection{Bounds on the determinants}
+
+Let $m_i$ be the multiplicity of $\Phi_i$. For a set $I$ of divisors of $h$ let $M_I$ be the saturated lattice on the corresponding rational summands, with $M_i$ denoting a single summand. Put $d_I=|\det M_I|$ and $A(M)=M^\vee/M$. All the $M_I$ with $1,h\notin I$ are negative definite and rootless. For ranks $2,4,6,8$ their absolute determinants are at least $12,64,192,256$ respectively by the classical Hermite constants \cite[p.~15]{Ng}. In rank twelve the determinant exceeds $81$. In fact in any rank $s$ it is at least
+\[
+                      \frac{(2\pi)^s}{\Gamma(2+s/2)^2}.
+\]
+For this last estimate apply Blichfeldt's argument to the positive form with minimum at least four. The sum of $(1-\|x\|^2/2)_+$ over a translate of the lattice is at most one. For the $r$ contributing points the sum of squared norms is at least $2(r-1)$ by summing squared pairwise distances. Integrate over a fundamental region.
+
+For $i<j$ the resultant of $\Phi_i,\Phi_j$ has absolute value $p^{\varphi(i)}$ if $j/i$ is a power of a prime $p$, and one otherwise. This follows by evaluating the cyclotomic product formula at the primitive $i$th roots, or by the calculation below. We will use
+\begin{equation}\label{eq:gluingbound}
+ v_p(d_I)\ \le\
+ \sum_{\substack{i\in I,\ j\notin I\\
+        \max(i,j)/\min(i,j)\ \mathrm{a\ power\ of}\ p}}
+        \min(m_i,m_j)\varphi(\min(i,j)).
+\end{equation}
+Indeed, by unimodularity the quotient of $\Lambda$ by $M_I\oplus M_{I^c}$ identifies by projection with either discriminant group. Filter it using the summands in $I$ on the first side and in $I^c$ on the second. To be precise, filter $M_I^\vee$ by intersection with successive partial sums and pass to its quotient. Each graded term is a quotient of a lattice in the $i$th summand. Refine each such term by the filtration on the other side, taking intersections and passing to images. The common subquotients indexed by $i,j$ are also subquotients of the $j$th terms on that side, by the two-filtration identity. Each is killed by $\Phi_i(g)$ and $\Phi_j(g)$. Its order divides the resultant raised to $m_i$, by taking the determinant of $\Phi_j(g)$ on the lattice on the $i$th side. Here a subquotient is presented using the inverse image of the subgroup in the free lattice. Interchanging $i,j$ gives the other bound.
+
+For the resultant calculation, the reductions of the two polynomials at $p$ have a common root only if the prime-to-$p$ parts of $i,j$ agree. Write $i=u p^a$, $j=u p^{a+t}$, $t>0$. For a primitive $i$th root $z$ evaluate
+$\Phi_u(X^{p^{a+t}})/\Phi_u(X^{p^{a+t-1}})$ at $z$ by differentiation. The powers of $z$ have absolute norm one and the two derivatives of $\Phi_u$ have equal absolute norms, giving the stated value.
+
+At two the edges to $1$ may be omitted from \eqref{eq:gluingbound} since $L$ is unimodular there. We also use the annihilator
+\begin{equation}\label{eq:ann}
+                     \prod_{j\notin I,\ m_j>0}\Phi_j(g)
+                   \quad\text{on } A(M_I),
+\end{equation}
+which follows by using the projection on the other side. In particular $A(L)$ is killed by $h$. For $i=3,6,9,18$ the square class of $d_i$ is $3^{m_i}$. Indeed the rational form is the trace of a hermitian form over the cyclotomic field, by the adjointness of $g$ and $g^{-1}$. Diagonalization shows that its determinant is the absolute field discriminant to the power $m_i$ times a square in absolute value, since the diagonal entries are in the real subfield. The absolute discriminants are $3$ and $3^9$.
+
+\subsection{Reduction of the order}
+
+Assume $D>3$. For each odd prime $p$, formula \eqref{eq:gluingbound} gives
+\[
+             v_p(D)\le\sum_{p^a\mid h,\ a>0}\min(2,m_{p^a}).
+\]
+Combining this with $\sum_{i>1}m_i\varphi(i)=22$, $m_h\ge1$, gives just the following possibilities.
+\[
+\begin{array}{c|r|l}
+ h&D&\text{necessary multiplicities}\\ \hline
+ 22&11&m_{11}=1\\
+ 30&75&m_3\ge1,\ m_5\ge2\\
+ 18,36&27&m_3,m_9\ge1,\ m_3+m_9\ge3
+\end{array}
+\]
+Here are details of the short enumeration. The even orders with $\varphi(h)\le22$ are
+\[
+\begin{gathered}
+ 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,\\
+ 40,42,44,46,48,50,54,60,66.
+\end{gathered}
+\]
+They follow by multiplying the prime-power totients. With just one odd prime and exponent one in $h$, an odd determinant as above must be the prime itself, congruent to three modulo eight. The rank cost of $\Phi_p$ in addition to $\Phi_h$ leaves only $22$. For odd part $9$ or $27$ a value above three costs at least $2+2+6$ ranks in addition to $\varphi(h)$, and five cannot be the valuation for lack of a third prime power in the remaining orders. Powers of five alone do not work. For odd part $15$, one needs $3\cdot5^2$, costing at least $2+8$ ranks in addition to $\varphi(h)$. For odd part $21$, the only possibility is $3\cdot7^2$, which costs too much. For $66$ the $\Phi_{11}$-summand already costs too much.
+
+In order $22$, the remaining $M_2$ has rank two and determinant at most eleven, impossible. In order $30$, $M_5$ has rank eight or twelve. Unless $m_{10}>0$ its determinant is at most $25$, since there is no room for $\Phi_{15}$. But $m_{10}>0$ leaves $M_3$ of rank two with determinant at most three.
+
+In orders $18,36$, the exponent of $A(L)$ divides nine. Thus $L=3A_2$, with the integer before a lattice denoting scaling of the form. Indeed a reduced positive binary matrix with determinant $27$ has first diagonal entry at most six. The only other possibility up to signs is the matrix with diagonal $2,14$ and off-diagonal one, of discriminant exponent $27$.
+
+In order $36$ the remaining multiplicities are $m_3=2,m_9=m_{36}=1$. For order $18$ put
+\[
+ (m_2,m_3,m_6,m_9,m_{18})=(2r,b,c,a,d),\qquad
+                 r+b+c+3a+3d=11 .
+\]
+Here $a,b,d\ge1$ and $a+b\ge3$ is odd. Indeed the fixed lattice of $g^9$ is unimodular at three, so the $3$-part of $d_{\{3,9\}}$ is $27$. Apply the square class formula. If $r>0$, $d_2$ divides $3^{c+d}$, with $c+d\le3$, and $r\le3$. The determinant bounds and binary reduction give
+\[
+           r=1,\qquad M_2=-3A_2,\qquad b=c=2,\quad a=d=1 .
+\]
+If $r=0$, the possibilities for $(a,d)$ are $(1,1),(2,1),(1,2)$. For $(1,1)$ the two possibilities for $(b,c)$ are $(2,3),(4,1)$. In the former $M_6$ has rank six and determinant at most $2^4\cdot3$ by \eqref{eq:gluingbound} and the square class, impossible. For $(2,1)$ one has $(b,c)=(1,1)$ and for $(1,2)$ one has $(b,c)=(2,0)$.
+
+\subsection{The gluing at three}
+
+First consider $r=0$, $c=d=1$. Then $M_6=-2A_2$ by rank two and determinant at most twelve. The $3$-part of $d_{18}$ is three. Its $2$-part is elementary by \eqref{eq:ann}, since only $\Phi_9$ contributes there and $\Phi_9(g)$ on $M_{18}$ is two times a unit at two. Its length is zero or six, since two has order six modulo nine. If zero, $M_9$ would have determinant at most $27$ in rank six, or at most $81$ in rank twelve, by the remaining gluings with $L$ and $M_3$. Thus $M_{18}=2C$ with $C$ integral of signature $(2,4)$ and determinant three. It is even. In fact an integral lattice admitting a fixed-point-free isometry $u$ of order three is even since $(x,ux)=-x^2/2$.
+
+The nonzero squares on $A(C)$ are $-2/3\bmod2\ZZ$ by the signature formula for the discriminant form \cite[\S1.11]{Ni}. Scaling by two gives $-4/3$ on the $3$-part of $A(M_{18})$, the same as on $A(M_6)$. This contradicts the anti-isometry at three, where the two summands glue to a unimodular lattice.
+
+We record a rank-four calculation. Suppose $B$ is positive even of rank four and determinant $9$ or $81$, with a fixed-point-free isometry of order three. It is free over $\ZZ[\zeta_3]$ and the form is the trace of a hermitian form $H$, with diagonal values integral and off-diagonal values in the inverse different. In fact the order-three isometry supplies the module structure and the trace pairing gives this description over the integers. We have $\det B=9(\det H)^2$. Complete a shortest vector of hermitian norm $l$ to a basis. This is possible since the Eisenstein ring is Euclidean. Subtracting a multiple of it from the second gives
+\[
+           H_{22}\ge l,\qquad |H_{12}|^2\le l^2/3
+\]
+by the covering radius of the Eisenstein integers. If $\det H=1$ this gives $\operatorname{diag}(1,1)$. If $\det H=3$ we have $l\le2$. For $l=1$ we obtain $\operatorname{diag}(1,3)$. For $l=2$ we obtain $H_{22}=2$ and $|H_{12}|^2=1$, so the off-diagonal entry is a unit since a numerator in the inverse different has norm three. The resulting lattices are
+\begin{equation}\label{eq:eisen}
+                  A_2\oplus A_2,\quad A_2\oplus 3A_2,
+                                  \quad A_2\otimes A_2 .
+\end{equation}
+On the tensor product the isometry acts by rotation on the first factor. In this last case the fixed discriminant subgroup is $(A_2^\vee/A_2)\otimes A_2$, of order nine and with squares $0,4/3$ modulo $2\ZZ$. Indeed these classes are fixed, and the order of the fixed subgroup is at most the determinant of one minus the rotation on the whole lattice.
+
+In order $36$, and in order $18$ with $r=c=0$, $M_3$ is negative of rank four with determinant dividing $81$. It must have determinant $81$, and $-M_3=A_2\otimes A_2$ by absence of roots. The gluing of $L$ and $M_3$ has index $3^u$ with $u\le2$ since the subgroup on the $M_3$ side must be fixed. On the other hand
+\[
+                        3+4-2u=v_3(d_{\{1,3\}})\le3
+\]
+by \eqref{eq:gluingbound}, since only $M_9$ contributes at three. Hence the gluing identifies $A(L)[3]$ with the full fixed subgroup. The nonzero square values on $A(L)[3]$ are $2/3$, incompatible with the required opposite of $-4/3$.
+
+Finally take $r=1$. At the cut $\{2,6\}$ the determinant divides $2^4\cdot3^3$ by \eqref{eq:gluingbound}. It is at least $192$ in rank six. Its $2$-valuation is even by the square class of $M_6$ and odd determinant of $M_2$. Hence the determinant equals $2^4\cdot3^3$. All the gluing at two is between $M_6$ and $M_3$. The discriminant of $M_6$ at two is elementary by \eqref{eq:ann} and has length four. Thus $M_6=-2B$ with $B$ integral even, by the rotation $-g$. The gluing of $M_2$ and $M_6$ at three has index $3^u$ with $u\le2$, so $\det B=3^{2u}$.
+
+Write $H$ for the graph of this gluing in the two discriminant groups at three. The quotient $H^\perp/H$ is killed by three, by \eqref{eq:ann} since $\Phi_{18}(g)$ is three on $M_2$ and $M_6$. As $H^\perp$ projects surjectively to $A(M_2)$ by perfection of the second pairing and injectivity of the second projection of $H$, the first projection of $H$ contains $3A(M_2)$. This is the nonzero isotropic radical of $A(M_2)[3]$. Thus $u\ge1$. If $u=1$, the first lattice in \eqref{eq:eisen} gives anisotropic discriminant at three, impossible.
+
+If $u=2$, $H$ identifies $A(M_2)[3]$ with the fixed subgroup for the rotation on $A(M_6)$ at three. The tensor product in \eqref{eq:eisen} gives nonzero square values $-8/3$ on this subgroup, incompatible with $-2/3$ on the first side. In the remaining case $M_6=-2A_2\oplus -6A_2$. A generator in the discriminant of the first summand at three is fixed and has a representative of square $-4/3$. Its partner in $A(M_2)[3]$ has a representative of square $-2/3$, since the six nonradical elements of $A_2/3A_2$ are represented by the six roots. Their sum is a root in $M_{\{2,6\}}$, a contradiction. This proves Lemma~\ref{lem:pure} and Proposition~\ref{pr:pure}.
+
+\section{Tensor products and finite group actions}\label{sec:tensor}
+
+We give the two equivariant arguments needed to pass from Proposition~\ref{pr:pure} to arbitrary finite groups. The first works for any smooth proper category. We use $R(H)$ for the complex representation ring of a finite group $H$.
+
+\subsection{Tensoring with a second category}
+
+\begin{lemma}\label{lem:tensor}
+Let $H$ act on smooth proper categories $\A,\B$. Suppose $(\A\otimes\B)^{hH}$ is geometric for the diagonal action. Let $J\subset R(H)$ be the ideal generated by
+\[
+                 [\Map_\B(x,y)],\qquad x,y\in\B^{hH},
+\]
+using the representation on the underlying mapping complex. Then $J$ acts by zero in $Q_{\A^{hH}}$. In particular $\A^{hH}$ is geometric if $J$ contains elements whose multiplication determinants on $R(H)$ are relatively prime.
+\end{lemma}
+\begin{proof}
+Tensor by $y$ and then apply $\Map_\B(x,-)$ on the second factor, passing to invariants. This gives the indicated representation acting on $\A^{hH}$. For any $r\in R(H)$ the determinant of multiplication by $r$ is in $(r)$ by the adjugate identity, and is the product of its character values over the conjugacy classes. Now apply \cite[Theorem 2.1]{KG}.
+\end{proof}
+
+In this lemma it suffices to use an equivariant object $y$ and an equivariant functor $\B\to\Perf(\CC)$ in place of $x$, by representability. In particular evaluation of a twisted complex at a fixed point can be used if the gerbe there has an equivariant section.
+
+\subsection{Multiplication isomorphisms}
+
+Call a category connected here if its Hochschild cohomology in nonpositive degrees is $\CC$ in degree zero. For a homomorphism from a finite group to the isomorphism classes of autoequivalences of such a category, the choices of representatives and multiplication isomorphisms give an associativity discrepancy
+\[
+                         \gamma\in Z^3(H,\CC^\times).
+\]
+This follows by comparing the reductions of a product of four factors. Isomorphism spaces are discrete by the negative-degree vanishing, and all isomorphisms between two given equivalences differ by a scalar. Thus a trivialization of the discrepancy gives a coherent action. On the opposite category one uses inverses of the opposite multiplication isomorphisms and the discrepancy is inverted. The external tensor product of two systems with opposite discrepancies gives a coherent action.
+
+\begin{lemma}\label{lem:kill}
+Given two systems as above with opposite discrepancies, after pullback by a surjection of finite groups $\widetilde H\to H$ one may choose coherent structures on both with the same product as before. If the invariant category of this product for $\widetilde H$ is geometric, the original invariant category for $H$ is geometric.
+\end{lemma}
+\begin{proof}
+By transfer and the power sequence the class of $\gamma$ comes from $H^3(H,\mu_r)$ for $r=|H|$. Embed the coefficient group in a finite coinduced module and let $D$ be the quotient. By cohomological triviality of the middle term this class is the boundary of an element of $H^2(H,D)$. The corresponding extension $\widetilde H$ by $D$ kills that element under pullback since the extension pulls back to a split one. Rescale the two sets of multiplications by mutually inverse cochains. Finally taking invariants for the kernel of the surjection first gives an admissible summand for its trivial representation, preserved by $H$. The action on this summand is the original one, since the product was pulled back with its multiplications.
+\end{proof}
+
+\subsection{A geometric factor}
+
+Let $\B=\Perf(Z,\beta)$ for a connected smooth projective variety and a Brauer class. Say that an equivalence of $\B$ preserves points if it takes each simple twisted skyscraper to a simple twisted skyscraper in degree zero.
+
+\begin{proposition}\label{pr:coeff}
+Suppose $H$ acts on $\D\otimes\B$ by products with opposite discrepancies as above. On $\D$ assume the equivalences fix a common distinguished stability condition and on $\B$ assume they preserve points. If the fixed algebraic lattice of $\D$ has all pairings even, $(\D\otimes\B)^{hH}$ is geometric.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:kill} to suppose both actions coherent. The action on $\B$ induces an action on the scalar gerbe $\mathfrak Z$ of simple twisted point sheaves. Indeed the condition of being a family of such sheaves is tested on geometric fibers. By flatness of a family of sheaves in a fixed degree and the length-one description, this gerbe is the gerbe over $Z$ defined by the twist, up to the choice of sign. The functor to $\Perf(\mathfrak Z)$ given by mapping from the universal point is equivariant and identifies $\B$ with the weight $-1$ category. This can also be checked étale locally, where the functor is restriction to the universal point tensored by the shifted determinant of the tangent bundle and the inverse of the universal line.
+
+Use the construction of \S\ref{sec:wall} on $\D$. Tensor $F_0$ with the above inclusion. Its target can be taken to be $\Perf(\mathfrak M\times\mathfrak Z)$, and its right-adjoint composite before taking invariants is
+\[
+        (R_0 F_0)\otimes\id_\B .
+\]
+Indeed on external products this is the Künneth formula for mapping complexes and full faithfulness on the second factor. It extends by generation and the identification is equivariant.
+
+The quotient $[(\mathfrak M\times\mathfrak Z)/H]$ has a proper good moduli space, the finite quotient of the product of the two good moduli spaces. These statements follow on affine étale charts by invariants and then finite pushforward. A faithful bundle on the product is obtained by direct sum of pullbacks of faithful bundles on the two factors, using an Azumaya representative for the gerbe. Taking the direct sum of all translates makes the bundle equivariant and faithful on the quotient as in Lemma~\ref{lem:faithful}. Apply Proposition~\ref{pr:stack} to the induced functor on invariant categories. Thus the proof of Theorem~\ref{th:wall} gives $N_{1+Q(v)}(t)=0$ for all sufficiently large primitive $v$ in the fixed algebraic lattice, with $t$ the character from the K3 factor. The binary exception is impossible by the evenness of all pairings. Apply Proposition~\ref{pr:binary} and \cite[Theorem 2.1]{KG}.
+\end{proof}
+
+\section{Finite group actions}\label{sec:finite}
+
+\subsection{An odd order symmetry of a Kummer category}
+
+Let $\A$ be the invariant category of a Kummer pair as in \cite{KG}. We recall the properties from \cite[\S\S4, 12, 19]{KG} and \cite[\S9]{Fin}. Put
+\[
+           B=\Aut^0(\A),\qquad W=\Lie B=\HH^1(\A).
+\]
+The category is connected and $2$-Calabi--Yau. Its Hochschild cohomology is the exterior algebra on $W$. The group $B$ is an abelian fourfold. The gerbe of lifts of elements of $B$ to autoequivalences gives an equivalence
+\[
+                  \Perf(B,\alpha_B)\simeq\A^\op\otimes\A
+\]
+taking simple twisted points to the corresponding autoequivalences. Here $\alpha_B$ is the inverse gerbe class. The kernel of the conjugation action on $B$ consists of $B$ and shifts. We use additive notation for the group of points of $B$.
+
+An inversion $i$ is an involution acting by $-1$ on $B$. There is such an involution by the Kummer presentation, and all inversions are conjugate by elements of $B$. In fact their isomorphism classes form a $B$-torsor by left multiplication since shifts have infinite order. The category $\A^{h\la i\ra}$ is the category of a projective K3 surface. Its dual involution has fixed Mukai lattice $U(2)^{\oplus4}$.
+
+\begin{lemma}\label{lem:nonsym}
+Let a finite subgroup of isomorphism classes of autoequivalences of $\A$ fix pointwise a positive plane in the real numerical group, for the pairing $-\chi$. There exists an invariant stability condition on $\A$ preserved by all inversions, inducing a distinguished stability condition on the K3 category associated with each inversion.
+\end{lemma}
+\begin{proof}
+This is the proof of \cite[Proposition 9.2]{Fin}, with the requirement on the two-form removed. We give details of this point. Take a rational positive plane in the fixed space. For a chosen inversion $i$, induction to the K3 category $\T$ identifies this plane with a positive plane fixed by the dual involution $j_0$. By \cite[Lemma 9.1]{Fin} there is no perpendicular algebraic root. Choose the orientation and a rational frame and lift to a $j_0$-fixed distinguished condition by the invariant path argument there. Descend to $\A$. The result is fixed by $B$ by \cite[Lemma 15.2]{KG}. It is fixed by $i$ and induces the chosen distinguished condition up to a positive scaling. This gives the assertion for every inversion by conjugacy.
+
+For an element $a$ of the given group choose a translate commuting with $i$ on isomorphism classes, possible by conjugacy. Lift it to $f$ on $\T$ by choosing a commutation compatible with the square of $i$. This just requires a scalar square root. The lift commutes with $j_0$ and fixes the charge, by compatibility with induction. Its oriented Hodge isometry admits a lift $f_0$ fixing the chosen condition by \cite[Lemma 2.1]{Fin}. Uniqueness there makes $f_0$ commute with $j_0$. Normalize this commutation and descend to an equivalence $a_0$ fixing the condition on $\A$.
+
+Induction is injective on even Hochschild homology of $\A$ since $i$ acts trivially there. Thus $a$ and $a_0$ have identical actions on even Hochschild homology, since $f,f_0$ do and $B$ acts trivially by properness. In particular their ratio fixes the volume, so it acts trivially on $\bigwedge^2 W$ by cap product. It acts on $W$ by $1$ or $-1$. Composing $a_0$ with $i$ if necessary makes the two actions on $B$ identical. Now $a$ and $a_0$ differ by a translate and a shift. The shift is zero since $a$ has finite order and no nonzero shift has a periodic orbit on slicings.
+\end{proof}
+
+\begin{proposition}\label{pr:oddextra}
+Suppose a finite group $H$ acts on $\A$, fixing pointwise a positive numerical plane. Suppose $j$ is an autoequivalence of odd prime order $p$ commuting with $H$ on isomorphism classes, with $W^j=0$. Then $\A^{hH}$ is geometric.
+\end{proposition}
+
+\begin{proof}
+Write $g_h$ for the given action. There is an inversion $i$ commuting with $j$ on isomorphism classes. Indeed the action of $j$ on the torsor of inversions has a fixed point since $1-j$ on $B$ is an isogeny. Write
+\[
+               g_h i g_h^{-1}=c_h i,\qquad c_h\in B^j .
+\]
+The finite group $B^j$ is killed by $p$ since $1+j+\cdots+j^{p-1}$ acts by zero on $B$. Thus the cocycle $c$ has a unique half in $B^j$. Set
+\[
+                           a_h=(-c_h/2)g_h .
+\]
+These classes form a homomorphism, and commute with both $j$ and $i$. Choose representatives and multiplication isomorphisms for them.
+
+First we prove geometricity of
+\begin{equation}\label{eq:stabilized}
+                 (\A_g\otimes\A_a^\op\otimes\A_a)^{hH}.
+\end{equation}
+Subscripts indicate the systems on the factors. The discrepancy cancels in the last two. Exchange factors to write the category before invariants as $\A_a\otimes\B$, where $\B=\A^\op_a\otimes\A_g$. Under the description by twisted complexes on $B$, its system of equivalences preserves points. Indeed the image of a point $x\in B$ is $g_h x a_h^{-1}\in B$.
+
+For each $h$ choose a commutation of $a_h$ with $i$ compatible with the square identification of $i$. There are exactly two choices. The pairs of an $h$ and such a choice form a central extension $H'$ by the group of order two. Multiplication is obtained by commuting past the product, using the chosen multiplication isomorphisms for $a$. Rescaling any of these isomorphisms has no effect. In particular the scalar discrepancy cancels in the description of the commutation, proving associativity.
+
+On $\T=\A^{h\la i\ra}$ the lifted equivalences have the same scalar discrepancy pulled back from $H$. Their product with the system on $\B$ therefore gives a coherent action on $\T\otimes\B$. The central kernel acts by the dual involution on $\T$ alone. Taking its invariants first, and using equivariant duality, gives
+\[
+            (\T\otimes\B)^{hH'}\simeq(\A_a\otimes\B)^{hH}.
+\]
+For the residual action, the equivalence in equivariant duality uses induction with its canonical sign structure. A chosen commutation identifies the transform of the two summands of an induced object with the two summands for $a_h$ applied to the object. The product rule for commutations makes this compatible with the multiplication isomorphisms on the product category.
+
+By Lemma~\ref{lem:nonsym} the lifted equivalences fix a common distinguished condition. Here $a_h$ has the same numerical action as $g_h$ and the normalized lifts preserve the condition induced from $\A$. The fixed algebraic lattice is contained in the fixed lattice $U(2)^{\oplus4}$ of the central kernel. Proposition~\ref{pr:coeff} proves geometricity of \eqref{eq:stabilized}.
+
+It remains to remove the two extra factors. On $\A_a^\op\otimes\A_a$ the action is conjugation. It acts on the gerbe of lifts over $B$, with the identity a fixed lift at the origin. The equivalence with twisted complexes is equivariant for this action by the tautological family. For $s=i,j$, the isogeny $1-s$ admits an equivariant map to the gerbe of lifts, given by
+\[
+          x\longmapsto
+          \widetilde x\,(s\widetilde x s^{-1})^{-1}.
+\]
+In fact changing the lift $\widetilde x$ by a line multiplies the two factors by inverse lines. The commutations of $a_h$ with $s$ used for equivariance are independent of scalar choices because $s$ occurs through conjugation. Their product compatibilities hold for the same reason. On the kernel $B^s$ the resulting lift of the identity need not come with a trivialization on every component. We explain the choice of a bundle at this step.
+
+Let $\mathcal L_s$ on $B^s$ be the line of comparison with the fixed identity lift. It carries an $H$-linearization. The pullback trivialization of the twist along $1-s$ gives a twisted line on the source. Pushing it forward gives an equivariant twisted vector bundle whose fiber at zero is the direct sum of these lines, or of their duals according to the sign convention. In particular it has rank $|B^s|$.
+
+For $h\in H$ the trace on the fiber at zero is in fact $|(B^s)^h|$. To prove this, the scalar of $h$ on $\mathcal L_s(x)$, for $x\in(B^s)^h$, is a character of the finite group $(B^s)^h$. Indeed comparison for a product of two lifts is the product of the comparisons, by the multiplicativity of conjugation by $s$. This identification of lines is independent of the scalar in the isomorphism from the product to a chosen lift. It respects $h$ by functoriality. Write $s'$ for the other member of $\{i,j\}$. Conjugation by $s'$ preserves the character, since it commutes on isomorphism classes with $s,a_h$ and the resulting commutations of conjugation functors are canonical. But $1-s'$ is bijective on $(B^s)^h$. It is injective because $B^i$ and $B^j$ have relatively prime orders, and preserves the subgroup since all three actions commute. The character is therefore trivial. The summands not fixed by $h$ contribute zero to its trace.
+
+Apply Lemma~\ref{lem:tensor} with the equivariant evaluation at zero and these two bundles. All character values are powers of two for $s=i$ and powers of $p$ for $s=j$. Thus the two multiplication determinants are relatively prime, as required.
+\end{proof}
+
+\subsection{Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{th:complete}]
+First suppose $G$ nilpotent and argue by induction on its order. We may assume faithfulness on isomorphism classes. Indeed, for the kernel its functors can be identified with the identity, leaving a scalar two-cocycle. The kernel invariants are copies of $\D$ indexed by simple representations of the corresponding twisted group algebra. The quotient permutes these components. On each orbit one takes invariants on one component for its stabilizer, whose functors are the original ones up to isomorphism. The new multiplication isomorphisms retain any scalar ambiguity. This is the argument of \cite[\S10]{Fin}. The groups are smaller if the kernel was nontrivial. Finite direct sums of geometric categories are geometric.
+
+The case of faithful action on the two-form line is Proposition~\ref{pr:pure}, with the trivial case immediate. Otherwise the kernel of that character contains a subgroup $P$ of prime order in the center of $G$. The action of $P$ is symplectic. We use the prime order results of \cite[Theorems B--D]{Fin}. In positive trace the category $\D^{hP}$ is equivalent to a twisted projective K3 category and the induced stability condition can be taken distinguished. The residual action preserves this condition. Induction applies since
+\[
+                \D^{hG}\simeq(\D^{hP})^{h(G/P)} .
+\]
+Zero trace is excluded by coherence. In negative trace with $|P|=2$ the fixed lattice of $P$ is $U(2)^{\oplus4}$ by \cite[(2.1)]{Fin}, so Theorem~\ref{th:binary} applies directly.
+
+In the remaining negative trace case $\A=\D^{hP}$ is the invariant category of a Kummer pair and $p=|P|$ is odd. The action of $G/P$ fixes pointwise a positive numerical plane, obtained by induction of the invariant charge plane. Indeed on the $P$-invariant subspace induction scales the pairing by $p$ by the norm identity. The character generator $j$ of the dual action commutes with $G/P$ on isomorphism classes by centrality of $P$. It has no fixed vector in $\HH^1(\A)$, since that fixed space injects as the identity summand in $\HH^1(\A^{h\la j\ra})=\HH^1(\D)=0$ by equivariant duality and the induced diagonal formula \cite[(3.3)]{Fin}. Now Proposition~\ref{pr:oddextra} applies.
+
+Finally Brauer induction \cite[Theorem 19]{Sr} expresses the trivial representation integrally by induction from elementary subgroups, all nilpotent. The endofunctor given by tensoring with an induced representation factors through the corresponding subgroup invariants, by restriction, tensor product and induction. Its class belongs to $I_\C$ by the case just proved. Hence the identity belongs to $I_\C$. Apply \cite[Theorem 2.1]{KG}.
+\end{proof}
+
+\begin{thebibliography}{BLM$^+$}
+\bibitem[Ad]{Ad} N. Addington, \bibpaper{1112.0487}{New derived symmetries of some hyperkähler varieties}
+\bibitem[ADM]{ADM} N. Addington, W. Donovan and C. Meachan, \bibpaper{1507.02597}{Moduli spaces of torsion sheaves on K3 surfaces and derived equivalences}
+\bibitem[Alp]{Alp} J. Alper, \bibpaper{0804.2242}{Good moduli spaces for Artin stacks}
+\bibitem[BLS]{BLS} D. Bergh, V. A. Lunts and O. M. Schnürer, \bibpaper{1601.04465}{Geometricity for derived categories of algebraic stacks}
+\bibitem[BM]{BM} A. Bayer and E. Macrì, \bibpaper{1301.6968}{MMP for moduli of sheaves on K3s via wall-crossing}
+\bibitem[BM1]{BM1} A. Bayer and E. Macrì, \bibpaper{1203.4613}{Projectivity and birational geometry of Bridgeland moduli spaces}
+\bibitem[HuB]{HuB} D. Huybrechts, \bibpaper{alg-geom/9705025}{Compact hyperkähler manifolds, basic results}
+\bibitem[JSW]{JSW} A. Jacob, H. N. Sá Earp and T. Walpuski, \bibpaper{1610.08283}{Tangent cones of Hermitian Yang--Mills connections with isolated singularities}
+\bibitem[Fin]{Fin} \emph{Finite symplectic actions on K3 categories and integral equivariant duality}, companion manuscript, preliminary version.
+\bibitem[HLD]{HLD} D. Halpern-Leistner, \bibpaper{2010.01127}{Derived $\Theta$-stratifications and the $D$-equivalence conjecture}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[HR]{HR} J. Hall and D. Rydh, \bibpaper{1011.5484}{The Hilbert stack}
+\bibitem[HuP]{HuP} D. Huybrechts, \bibpaper{math/0106014}{Erratum to the paper on compact hyperkähler manifolds}
+\bibitem[KG]{KG} \emph{Geometricity of noncommutative abelian surfaces and equivariant K3 categories}, companion manuscript, preliminary version.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Inv]{Inv} \emph{Invariant categories of twisted K3 surfaces and isotropic Mukai classes}, companion manuscript, preliminary version.
+\bibitem[LO]{LO} M. Lieblich and M. Olsson, \bibpaper{2104.12736}{Deformation theory of perfect complexes and traces}
+\bibitem[Mk]{Mk} E. Markman, \bibpaper{math/0009109}{Generators of the cohomology ring of moduli spaces of sheaves on symplectic surfaces}
+\bibitem[MkS]{MkS} E. Markman, \bibpaper{1608.05798}{Naturality of the hyperholomorphic sheaf over the cartesian square of a manifold of $\mathrm{K3}^{[n]}$-type}
+\bibitem[MkT]{MkT} E. Markman, \href{https://arxiv.org/abs/1101.4606}{\emph{A survey of Torelli and monodromy results for holomorphic-symplectic varieties}}, Springer Proceedings in Mathematics \textbf{8} (2011), 257--322, \arxiv{1101.4606}.
+\bibitem[MM]{MM} E. Markman and S. Mehrotra, \bibpaper{1507.03108}{Integral transforms and deformations of K3 surfaces}
+\bibitem[MMd]{MMd} E. Markman and S. Mehrotra, \bibpaper{1201.0031}{Hilbert schemes of K3 surfaces are dense in moduli}
+\bibitem[MMV]{MMV} E. Markman, S. Mehrotra and M. Verbitsky, \bibpaper{1706.09348}{Rigid hyperholomorphic sheaves remain rigid along twistor deformations of the underlying hyperkähler manifold}
+\bibitem[MZ]{MZ} A. Marian and X. Zhao, \bibpaper{1711.10045}{On the group of zero-cycles of holomorphic symplectic varieties}
+\bibitem[Ng]{Ng} P. Q. Nguyen, \href{https://www.di.ens.fr/~pnguyen/Nguyen_HermiteConstant.pdf\#page=15}{\emph{Hermite's constant and lattice algorithms}}, in \emph{The LLL Algorithm}, Springer, 2010.
+\bibitem[Ni]{Ni} V. V. Nikulin, \href{https://doi.org/10.1070/IM1980v014n01ABEH001060}{\emph{Integral symmetric bilinear forms and some of their applications}}, Math. USSR-Izv. \textbf{14} (1980), 103--167.
+\bibitem[Ra]{Ra} A. C. Ramadoss, \bibpaper{0805.1760}{The Mukai pairing and integral transforms in Hochschild homology}
+\bibitem[Sr]{Sr} J.-P. Serre, \href{https://doi.org/10.1007/978-1-4684-9458-7}{\emph{Linear representations of finite groups}}, Graduate Texts in Mathematics, vol. 42, Springer, 1977.
+\bibitem[StLim]{StLim} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/07UU}{\emph{Limits of coherent modules}, Tag 07UU}.
+\bibitem[STV]{STV} T. Schürg, B. Toën and G. Vezzosi, \bibpaper{1102.1150}{Derived algebraic geometry, determinants of perfect complexes, and applications to obstruction theories for maps and complexes}
+\bibitem[VeE]{VeE} M. Verbitsky, \bibpaper{1708.05802}{Ergodic complex structures on hyperkähler manifolds, an erratum}
+\bibitem[YoT]{YoT} K. Yoshioka, \bibpaper{math/0411538}{Moduli spaces of twisted sheaves on a projective variety}
+\end{thebibliography}
+\end{document}

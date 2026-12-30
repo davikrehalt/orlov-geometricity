@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=672pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.005}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Rational dependence and extension of objects}
+\newcommand{\fp}{\mathrm{fp}}
+\newcommand{\ps}{\operatorname{PsPerf}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\Db}{\mathrm{D}^b}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\wh}{\widehat}
+\newcommand{\alg}{\mathrm{a}}
+\newcommand{\rat}{\mathrm{r}}
+\newcommand{\Sa}{S_{\alg}}
+\newcommand{\Sr}{S_{\rat}}
+\newcommand{\Ha}{H_{\alg}}
+\newcommand{\Hr}{H_{\rat}}
+\newcommand{\Sf}{\wh S_F}
+\newcommand{\Hf}{\wh H_F}
+\newcommand{\Dsg}{\mathcal D_{\sg}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\bbG}{\mathbb G}
+\title{Rational dependence and extension of objects}
+\hypersetup{pdftitle={Rational dependence and extension of objects}}
+\date{}
+\thanks{Preliminary manuscript. The proof uses the ordinary ring calculation of \cite{CT}.}
+\begin{document}
+\begin{abstract}
+Let $\C$ be smooth proper over a field $k$. We characterize the objects over $k(t)$ which extend to the projective line. In a bar presentation the matrices may be arbitrary noncommutative series over $k$, combined with the parameter by finitely many sums, products and matrix inversions. This permits unbounded pole orders. The proof identifies the obstruction group with the first negative group of a graded universal localization and shows that rational series suffice to compute maps between rational objects.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Fix a field $k$, let $F=k(t)$, and let $\C$ be a small smooth proper idempotent-complete $k$-linear stable $\infty$-category. Write $\C_T=\C\otimes_k\Perf(T)$. Choose a generator with endomorphism $E_1$-algebra $A$, so $\C=\Perf(A)$, and suppose $\C\ne0$. We use the notation of \cite[\S2]{CT}. With a minimal unital presentation on $H^*A=k1\oplus J$ and $W=(J[1])^\vee$ put
+\[
+         S=\bigoplus_j\prod_{n\ge0}(W^{\otimes n})^j,\qquad
+         \Sa=S\otimes_k F\ \subset\
+         \Sf=\bigoplus_j\prod_{n\ge0}\big((W^{\otimes n})^j\otimes_k F\big)
+\]
+with componentwise scalar extension in the last term. Define
+\[
+                      \Sa\subset\Sr\subset\Sf
+\]
+by closing $\Sa$ under the entries of inverses of finite graded matrices invertible at word length zero. All matrix operations allow shifts of the bases, and matrix maps have degree zero. Thus $\Sr$ allows a finite rational expression in $t$ with coefficients in $S$. For instance $(1-t^{-1}x)^{-1}$ belongs to $\Sr$ for $x\in S^0$ of positive length, even when the pole orders of its coefficients are unbounded.
+
+The bar operations give a derivation $\delta$ and curvature $h$ with $\delta^2=[h,-]$ and $\delta h=0$. A presentation of $Y\in\C_F$ uses a finite graded space $V$ over $F$ and a degree-one connection $D$ on $V\otimes_F\Sf$ with
+\[
+             D(xa)=D(x)a+(-1)^{|x|}x\delta a,\qquad D^2(x)=-xh .
+\]
+Its matrix records $D$ on the basis of $V$. Call the presentation rational if its matrix has entries in $\Sr$. In a minimal presentation the constant matrix vanishes.
+
+\begin{mainthm}\label{ra:A}
+For $Y\in\C_F$ the following are equivalent.
+\begin{enumerate}
+\item $Y$ extends to an object of $\C_{\bbP^1_k}$.
+\item $[Y]\in\im(K_0(\C)\to K_0(\C_F))$.
+\item $Y$ has a presentation with matrix over $\Sa$.
+\item $Y$ has a rational presentation.
+\item $Y$ has a minimal rational presentation.
+\end{enumerate}
+\end{mainthm}
+
+Thus a common denominator for all words can be recovered after changing a rational presentation and allowing extra contractible terms. The assertion concerns existence. A change of coordinates over $\Sf$ need not preserve rationality.
+
+For the group calculation put
+\[
+      H=S\la d\ra/(d^2-h,\ da-(-1)^{|a|}ad-\delta a),\qquad |d|=1 ,
+\]
+and form $\Ha,\Hr,\Hf$ by the same rule over $\Sa,\Sr,\Sf$. Use $K^\gr$ for nonconnective $K$-theory of graded finite projectives with degree-zero maps.
+
+\begin{mainthm}\label{ra:B}
+There are isomorphisms
+\[
+       \frac{K_0(\C_F)}{\im K_0(\C)}
+                \xrightarrow{\ \sim\ }K^\gr_{-1}(\Ha)
+                \xrightarrow{\ \sim\ }K^\gr_{-1}(\Hr).
+\]
+The second map is scalar extension. The kernel of $\Perf^\gr(\Ha)\to\Perf^\gr(\Hr)$ admits a bounded $t$-structure.
+\end{mainthm}
+
+For injectivity we use the theorem of Antieau, Gepner and Heller on the first negative group of a category with a bounded $t$-structure. Surjectivity uses completion on singularity categories and the generation of $\C_F$ by the regular $A_F$-module. The result gives no assertion that all objects over $F$ have rational presentations.
+\begin{mainthm}\label{ra:C}
+Every $Y\in\C_F$ has a minimal presentation whose matrix can be written using rational operations as above and a single evaluation of
+\[
+                    \rho(v)\in v\ZZ[[v]],\qquad \rho^2-\rho=v ,
+\]
+on a finite degree-zero matrix over $\Sr$ with zero constant term. The matrix to which $\rho$ is applied can be taken to be $e^2-e$ for a closed endomorphism $e$ of a minimal rational presentation of $Y\oplus Y[1]$.
+\end{mainthm}
+The coefficients of this series are integral in all characteristics. The question is whether the use of $\rho$ can always be eliminated, allowing a change of presentation.
+
+\section{Rational series}\label{ra:rational}
+
+We treat a graded algebra by keeping all shifts of its free module. All statements about flatness, kernels and universal localization below use this convention. Write $\mm$ for the positive-length ideal or the ideal it defines by taking zero constant terms in one of the series rings. A square matrix invertible at length zero has matching lists of basis degrees up to permutation.
+
+\begin{lemma}\label{ra:univ}
+The map $\Sa\to\Sr$ is the universal localization at the finite graded matrices invertible at length zero. The ring $\Sr$ is closed under removing any specified first or last letter, with the other words sent to zero. Every kernel of a map between finite graded free $\Sr$-modules is a finite graded free summand of the source. These conclusions on kernels hold on both sides.
+\end{lemma}
+\begin{proof}
+In any of the rings, finite expressions in the entries of inverses of matrices $L$ over $\Sa$ can be written as blocks of inverses of single larger matrices. Use block sums for addition and upper triangular blocks for products, with block changes of basis. Further inversions of blocks invertible at length zero are handled by a Schur complement. The enlarged matrix over $\Sa$ is again invertible there, meaning at length zero. Thus it suffices to check injectivity of the abstract universal localization in $\Sf$.
+
+Fix one such expression. After extending $k$ by a finite extension $k'$ if needed, choose $c\in k'$ avoiding all scalar poles and zeros of the determinants of the constant matrices. This scalar extension detects vanishing in the abstract localization. Indeed over the original localization tensored with $k'$ any new matrix invertible at length zero is invertible by restriction of scalars to a $k$-basis of $k'$. The inverse commutes with $k'$, hence is a matrix over the scalar extension. This supplies a retraction to the scalar extension of the original localization from the universal one over $k'(t)$ on the original expressions. Here $k'\otimes_k F=k'(t)$ and series over $k'$ are obtained by ordinary tensor since $k'/k$ is finite.
+
+Write $u=t-c$ and suppress the scalar extension. Clearing scalar denominators and normalizing the matrix at $c$, any expression above has the form
+\begin{equation}\label{ra:realize}
+                             a(1-uB)^{-1}b
+\end{equation}
+with finite matrices $a,B,b$ over $S$. Indeed $L(c)$ is invertible over $S$. Scalar factors polynomial in $u$ may be included in the block expression before linearization. For a polynomial $1-\sum_{i=1}^m u^i B_i$ use the companion matrix with first row $(B_1,\ldots,B_m)$ and identities on the subdiagonal. The upper left inverse block gives the desired inverse by elimination. The companion pencil is invertible at length zero over $F$.
+
+If \eqref{ra:realize} maps to zero, expansion at $c$ gives $aB^n b=0$ over $S$ for every $n\ge0$, by comparison at each word. The common kernel
+\[
+                               L_0=\bigcap_{n\ge0}\ker(aB^n)
+\]
+is a finite graded free summand by the last-letter proof of \cite[Lemma 3.1]{CT}, which works for any number of rows. Indeed after splitting off lifts of a basis of the constant terms of the kernel, every vector left in it can be divided into its last-letter coefficients, each again in the kernel. Iterating forces the vector to be zero. The submodule $L_0$ contains $\im b$, is invariant under $B$, and is killed by $a$. In a splitting adapted to $L_0$, both diagonal blocks of the pencil are invertible at length zero over $F$. Its inverse therefore preserves $L_0$ after universal localization. This proves the claimed injectivity.
+
+For removal of a specified last letter, write $p$ for the operator and $\epsilon$ for the constant term. The identity
+\[
+                 p(ab)=a\,p(b)+p(a)\epsilon(b)
+\]
+also holds on matrices. Apply it to $L L^{-1}$ to get the assertion for inverse entries, with the analogous formula at the other end. The last-letter proof just recalled now applies over $\Sr$ since the geometric inverse of any matrix with invertible constant term belongs to $\Sr$. With first letters it gives the left assertion.
+\end{proof}
+\section{Localization of the ordinary ring}\label{ra:loc}
+
+The derivation $\delta$ preserves $\Sr$ by differentiating the identity for a matrix inverse. In graded bases one uses the signed operator $D(ea)=(-1)^{|e|}e\delta a$ and its commutator with degree-zero matrices. The formula $[D,L^{-1}]=-L^{-1}[D,L]L^{-1}$ gives the assertion. Thus $\Hr=\Sr\oplus\Sr d$ sits inside $\Hf$ with the multiplication stated above.
+
+\begin{proposition}\label{ra:homol}
+The map $\Ha\to\Hr$ is universal for inverting the finite graded matrices invertible at the augmentation $d=W=0$. It is a homological epimorphism. The induced sequence
+\begin{equation}\label{ra:localizing}
+       \cU\longrightarrow\Perf^\gr(\Ha)\longrightarrow\Perf^\gr(\Hr)
+\end{equation}
+is exact up to idempotent completion, where $\cU$ is the kernel of reduction to $F$ by the augmentation.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{ra:univ} adjoining the inverses over $\Sa$ gives the ordinary ring $\Hr$. Indeed the commutation relation with $d$ extends to the inverses by the commutator identity, so every element has a two-term expression. Conversely a matrix over $\Hr$ invertible at the augmentation is invertible. Acting on the free right $\Sr$-module obtained by restriction, its constant term is the action of an invertible matrix over $F[d]/d^2$. Its $\Sr$-linear inverse is automatically $\Hr$-linear. This proves universality.
+
+The module $\Sr$ is flat over $S$ on both sides. The completion $\Sf$ embeds over $S$ into a product of copies of $S$ by applying all $k$-linear functionals $F\to k$ coefficientwise. The graded product of these copies is flat by coherence, as is also seen by testing on finite matrices with split kernels. Submodules are flat since the graded weak dimension of $S$ is at most one. Thus $\Sr$ has flat dimension at most one over $\Sa$, using the two-term presentation over $S[t]$ by the difference of $t$ and its action, then localizing. Since
+\[
+             \Hr=\Ha\otimes_{\Sa}\Sr=\Sr\otimes_{\Sa}\Ha
+\]
+as left and right modules respectively, the same bound holds over $\Ha$ for $\Hr$.
+
+Restriction on graded modules is fully faithful. Its image consists of the modules on which the inverted matrices act by isomorphisms on the corresponding lists of homogeneous pieces. The inverses uniquely specify the extended action. This image is closed under extensions, so restriction identifies the first extension groups between such modules. In particular $\Tor_1^{\Ha}(\Hr,\Hr)=0$, by taking graded $F$-duals against all shifts. The higher groups vanish by the flat dimension bound, proving the homological assertion.
+
+We recall the localization argument, cf.\ \cite[Theorem 0.7]{NR}. On unbounded derived categories restriction is fully faithful by the homological assertion. Its image consists precisely of complexes on which the matrices act invertibly on cohomology. This follows first for modules as above and then by truncations, since restriction preserves limits and colimits. Thus on perfect objects the kernel is thickly generated by the cones of the inverted matrices and the quotient gives the target up to retracts.
+
+Finally a bounded complex $P$ of finite graded projectives acyclic at the augmentation admits a graded lift $s$ of a contraction of its reduction. The chain map $\partial s+s\partial$ is invertible termwise after extension to $\Hr$, by the matrix criterion applied with projective complements. Since it is nullhomotopic, the complex goes to zero. The reverse inclusion follows by the augmentation of $\Hr$. This identifies the kernel as stated.
+\end{proof}
+\section{A bounded structure on the kernel}\label{ra:heart}
+
+For a graded coherent ring $R$ write
+\[
+       \cG(R)=\Db(\operatorname{mod}^{\gr}_{\fp} R),\qquad
+       \Dsg(R)=\cG(R)/\Perf^\gr(R)
+\]
+with the quotient before adding retracts. Use the ordinary bounded $t$-structure on $\cG(R)$. By \cite[Theorem A and Proposition 5.1]{CT} and localization of finite presentations,
+\begin{equation}\label{ra:G}
+        \cG(\Ha)=\cG(H)\otimes_k\Perf(F),\qquad
+                    \Dsg(\Ha)^\natural\simeq\C_F ,
+\end{equation}
+where the superscript denotes completion under retracts. Indeed for the first equivalence maps on finitely presented modules commute with the flat extension by resolutions finite in each degree. Finite presentations descend after clearing scalar denominators. The second assertion follows by tensoring the localization sequence for $H$. The same arguments apply over an open subset of the affine line.
+
+\begin{proposition}\label{ra:U}
+Inside $\cG(\Ha)$ one has
+\[
+               \cU=\{P\mid P\otimes_{\Sa}^{\mathbb L} F=0\}.
+\]
+The ordinary bounded $t$-structure restricts to $\cU$. Consequently $K^\gr_{-1}(\Ha)\to K^\gr_{-1}(\Hr)$ is injective.
+\end{proposition}
+\begin{proof}
+Put $\Lambda=F[d]/d^2$ with $|d|=1$. The condition on the right is exactly $P\otimes_{\Ha}^{\mathbb L}\Lambda=0$, since $\Ha\otimes_{\Sa} F=\Lambda$. Extension to $\Lambda$ takes values in $\cG(\Lambda)$ since restriction to $\Sa$ is perfect by regular coherence. It induces on the singularity quotients the forgetful functor
+\[
+                    \C_F\longrightarrow\Perf(F)=\Dsg(\Lambda).
+\]
+In fact over $k$ it sends a finite free connection to its constant matrix, the underlying complex of the module by \cite[\S\S2,4]{CT}. Tensor this statement with $\Perf(F)$ using \eqref{ra:G}. The forgetful functor is conservative. Thus a $P$ on the right is perfect over $\Ha$. For such a perfect object vanishing over $\Lambda$ and over $F$ agree by the nilpotent ideal $(d)$, proving the equality.
+
+For $P$ in this kernel spread it to $P_R$ for $R=k[t,1/q]$, $q\ne0$. The complex
+\[
+                 P_R\otimes_{S\otimes R}^{\mathbb L} R
+\]
+is perfect over $R$ and is generically zero. Increase $q$ so it is zero. Pick any closed point $p$ of this open line, with defining polynomial $f$. The fiber at $p$ of $P_R$ is zero, since it is perfect over $S\otimes_k k(p)$ and zero on reduction to the constant terms there. Here $k(p)/k$ is finite, so $S\otimes_k k(p)$ is the full graded power series ring over the residue field. The contraction argument of Proposition~\ref{ra:homol} applies.
+
+It follows that $f$ acts invertibly on $P_R$ and hence on every cohomology module $M$ of $P_R$. But
+\[
+                           M\otimes^{\mathbb L}_{S\otimes R} R
+\]
+is perfect over $R$, again by regular coherence. Invertibility of $f$ forces its cohomology to be torsion, by Nakayama at $p$. Its generic fiber is therefore zero. This proves stability of the displayed kernel under cohomology and hence under truncations. Now $K_{-1}(\cU)=0$ by \cite[Theorem 1.1]{AGH}. Apply \eqref{ra:localizing}.
+\end{proof}
+\section{Completion and maps}\label{ra:map}
+
+Lemma~\ref{ra:univ} gives the hereditary bound on finitely presented graded modules over $\Sr$. In particular $\Sr$ is regular coherent and $\Hr$ coherent on both sides. These coherence assertions persist after polynomial extension by the homogenization proof of \cite[Proposition 3.2]{CT}. The argument uses only split kernels and invertibility of matrices invertible at the constant term. Finite graded projectives over $\Sr$ and $\Hr$ are free by the same matrix criterion.
+
+Write $\cL$ for finite graded free connections over $\Sr$ with curvature $h$. As in \cite[Proposition 4.2]{CT} their Frobenius stable category is $\Dsg(\Hr)$. Indeed every first syzygy is free over $\Sr$, the connection cone of an identity is a graded projective over $\Hr$, and maps modulo these projectives are computed by the degree-zero cohomology of the matrix complex
+\begin{equation}\label{ra:dif}
+                   f\longmapsto D' f-(-1)^{|f|} fD .
+\end{equation}
+Shifts give the comparison in all degrees. The same descriptions hold over $\Sf$ and $\Hf$, where the stable category is $\C_F$ by smoothness. A connection over $\Sr$ whose completion is zero is already contractible. Lift a contraction at zero letters and invert its commutator with $D$ as in Proposition~\ref{ra:homol}. This conservativity persists on retracts. If a closed matrix $e$ representing a projector becomes nullhomotopic, its constant term is a boundary. Subtract a lifted boundary so $e$ has zero constant term. Then $1-e$ is invertible, so the given projector is zero in the stable category.
+
+\begin{lemma}\label{ra:Yoneda}
+For the connection of the right regular module $A_F$ as source and any rational connection $N$ as target, completion induces an equivalence on mapping complexes.
+\end{lemma}
+\begin{proof}
+Use the module description of \cite[\S2]{CT}, cf.\ \cite{Ke}. A homogeneous matrix has components
+\[
+                     f_n(a;a_1,\ldots,a_n),
+                  \qquad a\in H^*A,\quad a_j\in J ,
+\]
+with suspension on the $J$ slots. Evaluation at $f_0(1)$ is a map of complexes to the value of $N$ at zero letters, over $F$.
+
+Here is the unit calculation showing that rational matrices suffice. For a cochain $b$ with all $b_j(1;-)=0$, the component of its differential on $(1;a_1,\ldots,a_n)$ for $n>0$ is
+\[
+                           \pm b_{n-1}(a_1;a_2,\ldots,a_n).
+\]
+Indeed the only surviving term is the binary multiplication by the unit in the source. For a closed $f$, choose $b$ zero on the unit, with its entries on $J$ given by the indicated signed $f_n(1;a_1,\ldots,a_n)$. Subtract the boundary of $b$. The resulting $f'$ has $f'_n(1;-)=0$ for $n>0$, with $f'_0(1)=f_0(1)$. This correction preserves rationality when $f$ is rational, by removing one specified end letter, Lemma~\ref{ra:univ}.
+
+The closed equation for $f'$ on the same inputs determines $f'_{n-1}(a_1;a_2,\ldots,a_n)$ by the target module operation on $f_0(1);a_1,\ldots,a_n$, up to the suspension sign. Thus $f'$ is rational even if $f$ was given only over $\Sf$. The signs here only use the cochain degree and the degrees at the distinguished slot in the suspended convention. This proves surjectivity on cohomology. For injectivity a rational closed matrix becoming a boundary has $f_0(1)$ a boundary. Subtract a rational boundary supported before differentiation in arity zero to kill this value. The preceding correction then makes the matrix zero.
+\end{proof}
+
+\begin{proposition}\label{ra:eq}
+Completion induces an equivalence
+\[
+                          \Dsg(\Hr)^\natural\simeq\C_F .
+\]
+Under \eqref{ra:G} the inverse is induced by derived scalar extension from $\Ha$ to $\Hr$.
+\end{proposition}
+\begin{proof}
+This scalar extension preserves bounded finitely presented cohomology by Proposition~\ref{ra:homol} and coherence. On scalar extensions of connections over $S$ it gives the same matrices over $\Sr$. The tensor can be taken without deriving on them because $\Hr=\Ha\otimes_{\Sa}\Sr$ and the connections are free over $\Sa$. Hence its composite with completion is the equivalence in \eqref{ra:G}, first on constants and then by $F$-linearity and generation.
+
+By Lemma~\ref{ra:Yoneda} and passage to shifts, cofibers and summands, completion computes maps from every object of this image into every object of $\Dsg(\Hr)^\natural$. Given an arbitrary object there, lift the identity of its completion to a map to it from an object in the image. The lift is an equivalence by conservativity.
+\end{proof}
+\section{Extension and the quadratic series}
+
+\begin{proof}[Proof of Theorem~\ref{ra:B}]
+Use the two localization sequences for perfect complexes in $\cG(\Ha)$ and $\cG(\Hr)$, with the comparison of Proposition~\ref{ra:eq}. Their middle terms have connective $K$-theory by \cite[Proposition 5.1]{CT}. For $\Ha$ use localization of the polynomial ring, which preserves stable coherence. Thus the comparison on the boundary groups is
+\[
+\begin{array}{ccccc}
+ K_0(\cG(\Ha))&\longrightarrow&K_0(\C_F)&\longrightarrow&K^\gr_{-1}(\Ha)\longrightarrow0\\
+ \downarrow &&\Vert&&\downarrow\\
+ K_0(\cG(\Hr))&\longrightarrow&K_0(\C_F)&\longrightarrow&K^\gr_{-1}(\Hr)\longrightarrow0 .
+\end{array}
+\]
+The upper left group is generated by constants. Indeed every finite presentation over $\Ha$ descends to $H[t]$ by clearing denominators, and the $G$-theory of $H[t]$ equals that of $H$ by \cite[Proposition 5.1]{CT}. The image of the upper left arrow is exactly the image of $K_0(\C)$, since the quotient over $k$ represents every object of $\C$. The last vertical map is surjective by the diagram and injective by Proposition~\ref{ra:U}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ra:A}]
+Restriction to the generic point of $\bbP^1$ is a Verdier localization up to retracts, by tensoring the localization with $\C$ and taking the filtered union over complements of finite sets of points. Its image on $K_0$ is the constant image by the projective bundle decomposition. The classification of dense stable subcategories \cite{Th} proves (i)$\Leftrightarrow$(ii), cf.\ \cite[\S2]{Re}.
+
+By the same classification applied to \eqref{ra:G}, (ii) and the upper row in the preceding proof imply that $Y$ is represented before adding retracts. Such an object is a shift of a sufficiently high syzygy over $\Ha$, by truncating a bounded-above finite-termwise projective resolution. This syzygy is projective over $\Sa$, since finitely presented graded modules there have projective dimension at most two. It is stably free over $\Sa$. In fact $K_0^\gr(\Sa)$ is generated by constant free shifts by the same clearing of denominators and polynomial argument as above, now using regular coherence. The class of a projective is the class of its reduction at length zero extended back to $\Sa$. Stabilize with free $\Ha$-summands, which allow all the needed $\Sa$-shifts with free complements. This gives (iii), using that the shifts of a connection change only the degrees and signs. The implication (iii)$\Rightarrow$(iv) is immediate.
+
+A rational presentation gives an object of $\cG(\Hr)$ whose image in $\C_F$ is $Y$ by Proposition~\ref{ra:eq}. The diagram and its right vertical isomorphism now imply (ii). Finally every rational presentation can be made minimal over $\Sr$. If the constant differential is nonzero, take a homogeneous basis vector $v$ with nonzero constant differential and include $v,Dv$ in an $\Sr$-basis. They span a free shifted $\Hr$-module, and the inclusion splits since projectives are injective in the exact category of finite free connections. Repeat on the complement. This gives (v), which implies (iv).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ra:C}]
+The class of $Y\oplus Y[1]$ is zero. By Theorem~\ref{ra:A} take a minimal rational presentation $N$ of this sum. Lift the projection to $Y$ to a closed degree-zero matrix $e$ over $\Sr$ using Proposition~\ref{ra:eq}. Then $R=e^2-e$ is a boundary and has zero constant term by minimality.
+
+Over $\Sf$ put
+\[
+                     q=\rho(R),\qquad p=(e-q)(1-2q)^{-1}.
+\]
+The unique solution $\rho$ with zero constant term is obtained recursively over $\ZZ$. The series converges in word length, and $q$ is closed and commutes with $e$. The identity
+\[
+                         (e-q)(e-1+q)=0
+\]
+gives $p^2=p$. Moreover $p-e$ is a multiple of $R$ by a closed matrix, so $p$ represents the same projector.
+
+Let $\iota$ and $\pi$ be the inclusion and projection for the image of the constant projector $p_0$ in the graded space of $N$. The columns of $p\iota$ form a basis of the image of $p$, by the constant term criterion. For example, join them with the columns of $1-p$ on a complementary basis. In this basis the matrix of the image connection on generators is
+\[
+                        (\pi p\iota)^{-1}\pi p D_N\iota ,
+\]
+since $p$ is closed. This is minimal and uses only the one indicated series and rational operations. Its object is $Y$.
+\end{proof}
+
+\begin{corollary}\label{ra:final}
+For fixed $\C$ over any field one has $K_{-1}(\C)=0$ if and only if the generic fiber of every object of $\C_{\bbG_m}$ has a rational presentation. Over a perfect field,
+\[
+                 K^\gr_{-1}(\Hr)\simeq
+                    \bigoplus_{x\in(\bbA^1_k)^{(1)}}K_{-1}(\C_{k(x)}).
+\]
+\end{corollary}
+\begin{proof}
+By the Laurent formula and polynomial invariance \cite{Sa,PI}, $K_0(\C_{\bbG_m})$ is the direct sum of $K_0(\C)$ and $K_{-1}(\C)$, the latter by product with $[t]$. Its projection to the latter summand is the residue at zero, which factors through restriction to $F$ and kills constants \cite[\S3]{Re}. Thus the first assertion follows from Theorem~\ref{ra:A}, since every class is represented by an object. The second follows from Theorem~\ref{ra:B} by the residue calculation on the affine line of \cite{Re}.
+\end{proof}
+\begin{thebibliography}{AGH}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[CT]{CT} \emph{Negative $K$-theory and contracting homotopies}, preliminary manuscript 141.
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[NR]{NR} A. Neeman and A. Ranicki, \bibpaper{math/0410620}{Noncommutative localisation in algebraic $K$-theory I}
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[Re]{Re} \emph{Residues, extension of objects and negative $K$-theory}, preliminary manuscript 26.
+\bibitem[Sa]{Sa} V. Saunier, \bibpaper{2209.05818}{The fundamental theorem of localizing invariants}
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,580 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Finite coefficients and the additive homotopy category}
+\newcommand{\Kc}{K^{\mathrm c}}
+\newcommand{\Ks}{K^{\oplus}}
+\newcommand{\Ktop}{K^{\mathrm{top}}}
+\newcommand{\Kst}{K^{\mathrm{st}}}
+\newcommand{\ku}{\mathrm{ku}}
+\newcommand{\KU}{\mathrm{KU}}
+\newcommand{\QL}{\mathrm{QL}}
+\newcommand{\raw}{\mathcal W}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\chcat}{\operatorname{Ch}}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\Modf}{\operatorname{mod}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Flag}{\mathsf F}
+\newcommand{\Eff}{\mathcal N}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\R}{\mathsf R}
+\newcommand{\hc}{\mathrm h}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Loc}{\mathsf L}
+\newcommand{\Fell}{\mathbb F_\ell}
+\newcommand{\out}{\mathrm{out}}
+\title[Finite coefficients and the additive homotopy category]{Finite coefficients and the additive\\ homotopy category}
+\hypersetup{pdftitle={Finite coefficients and the additive homotopy category}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $\C$ be a proper linear stable category with a generator over a field $k$. We recover connective algebraic $K$-theory with coefficients of order invertible in $k$ from the ordinary additive homotopy category and the orbits of the shift on its indecomposables. In characteristic $p>0$ we recover connective $K$-theory with $p$ inverted. These invariants are functorial for additive functors commuting with suspension and admitting both adjoints. Over $\CC$ we express the homotopy groups of the Bott cofiber in degrees at least four as the homology of a complex freely generated by indecomposable strings of maps. This gives a test for finite Quillen--Lichtenbaum dimension.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+We use small idempotent-complete $k$-linear stable $\infty$-categories, where $k$ is a field. Properness means that the mapping complexes are perfect over $k$. A generator is a single object generating under finite stable operations and retracts. Write $\hc\C$ for the ordinary homotopy category, $\Kc$ for connective and $K$ for nonconnective algebraic $K$-theory. For a spectrum $M$ put $M/m=\cofib(m\colon M\to M)$.
+
+\begin{mainthm}\label{z:A}
+Let $\C,\D$ be proper with generators. Suppose there is a $k$-linear additive equivalence
+\[
+                        \hc\C\xrightarrow{\sim}\hc\D
+\]
+inducing a bijection of the sets of shift orbits of indecomposables. Then
+\begin{align}
+                  \Kc(\C)/m&\simeq\Kc(\D)/m\qquad(m>1,\ m\text{ invertible in }k),\label{z:iso}\\
+           L_{K(1)}K(\C)&\simeq L_{K(1)}K(\D)\label{z:iso1}
+\end{align}
+at every prime invertible in $k$. In characteristic $p>0$ one also has
+\[
+                      \Kc(\C)[1/p]\simeq \Kc(\D)[1/p].
+\]
+The equivalences can be taken over $K(k)$. No choice of distinguished triangles is required as input.
+\end{mainthm}
+
+In the orbit condition we require that the equivalence take each orbit onto an orbit. In fact on all nonisolated indecomposables this is automatic (\S\ref{z:orbits}). The condition on isolated objects is necessary. For a point and a disjoint union of two points, the two additive categories of finitely supported graded vector spaces on $\ZZ$ and on $\ZZ\amalg\ZZ$ are equivalent. Their $K_0$ groups have different ranks.
+
+The invariant in \eqref{z:iso} uses the connective cover before taking coefficients. In particular it gives all the usual groups with finite coefficients in strictly positive degrees. The distinction at zero is measured by $K_{-1}[\mathord m]$. In general, equivalence of triangulated categories need not imply equivalence in algebraic $K$-theory \cite{SchTri}. Our hypotheses on properness, coefficients and linearity enter at different points of the proof.
+
+\begin{mainthm}\label{z:B}
+For proper categories with generators over any field $k$, a $k$-linear additive functor
+\[
+                             F\colon\hc\C\longrightarrow\hc\D
+\]
+commuting up to isomorphism with suspension and admitting a left and a right adjoint induces maps of the spectra in Theorem~\ref{z:A}, in the homotopy category of $K(k)$-modules. These maps depend only on the isomorphism class of $F$, respect composition and direct sum, and agree with the usual maps for exact functors of stable categories.
+\end{mainthm}
+
+In particular this applies to any exact functor of the triangulated homotopy categories of two smooth proper categories, by saturation \cite[Theorem 1.3]{BV}. Smoothness gives a strong generator by a finite construction of the diagonal up to retracts from pure tensors. The hypothesis on adjoints in Theorem~\ref{z:B} allows functors with no prescribed action on triangles.
+
+Recall that $\dim_\QL\C$ over $\CC$ is the least $d\ge0$ such that $K_i(\C;\ZZ/m)\to\Ktop_i(\C;\ZZ/m)$ is an isomorphism for $i\ge d-1$ and injective for $i=d-2$ for all $m>1$, with value $\infty$ if no such integer exists \cite{AEql,Wei}. We give a second description for this problem. If $k$ is algebraically closed define a complex $\Flag_\bullet(\C)$ in degrees $i\ge0$. Its group in degree $i$ is free abelian on the nonzero indecomposable strings
+\[
+                       X_1\to X_2\to\cdots\to X_{i+1}
+                               \qquad\text{in }\hc\C
+\]
+up to isomorphism. Use the alternating sum of faces. The positive faces omit an entry. The zeroth face takes the quotients by $X_1$. Decompose the answers into indecomposables. Formula~\eqref{z:adj} computes even the zeroth face solely by linear algebra in $\hc\C$ with suspension.
+
+\begin{mainthm}\label{z:C}
+For any proper $\CC$-linear $\C$, every $m>1$ and $i\ge4$,
+\begin{equation}\label{z:formula}
+       H_i(\Flag_\bullet(\C)\otimes\ZZ/m)
+          \simeq \pi_i\big((\Kst(\C)/m)/\beta\big).
+\end{equation}
+Here $\Kst$ is semi-topological $K$-theory and $/\beta$ takes the cofiber of Bott multiplication. If $K_{<0}(\C)=0$ this holds in every degree. In particular $\dim_\QL\C<\infty$ if and only if the groups on the left vanish above a common bound for all primes $m$.
+\end{mainthm}
+
+Theorem~\ref{z:C} requires no generator. The proof uses the additive group completion description of the $S$-construction. For Theorem~\ref{z:A} we first change the exact structure on $\C$. In this exact structure a quotient map in a flag is a minimal weak cokernel, even when regarded as a map of strings. This recovers whole diagrams up to isomorphism. The kernels on automorphism groups are unipotent. Localization identifies the kernel of the change of exact structure on $K$-theory and gives a splitting.
+
+\section{Changing the exact structure}\label{z:split}
+
+Fix a nonzero proper category $\C$ with a generator $G$. Let $\PP$ be the full additive subcategory of $\hc\C$ generated under summands by all $G[i]$. One may enlarge $G$ by any finite sum. More generally it suffices that $\PP$ arise from finitely many shift orbits and detect zero objects, meaning that
+\[
+          H(X)=\Hom_{\hc\C}(-,X)|_{\PP}=0\quad\Longrightarrow\quad X=0 .
+\]
+All additive categories of objects considered here are Krull--Schmidt by properness and splitting of idempotents. No nonzero indecomposable has a nonzero shift period, again by properness.
+
+Write $\B=\Modf\PP$ for contravariant additive functors to vector spaces which have finite total dimension on representatives of the indecomposables in $\PP$. These are automatically $k$-linear if the scalar action on the values is taken from the source. The category $\B$ is abelian of finite length, and $H(X)$ belongs to it. Each representable of $\PP$ lies in $\B$ by properness. Every module in $\B$ has a presentation by a map of representables by choosing finitely many generators, then generators of the kernel. There is one simple $S_P$ per indecomposable $P$, the quotient of the representable by its radical, with division endomorphism ring $D_P=\End(P)/\Rad(P,P)$. Accordingly
+\begin{equation}\label{z:dev}
+                    K(D^b\B)\simeq\bigoplus_{[P]} K(D_P)
+\end{equation}
+by dévissage and the theorem of the heart \cite{Qu,AGH}. We use right modules over division rings.
+
+On the underlying additive $\infty$-category of $\C$ take the exact structure $\E_{\PP}$ whose exact sequences are the triangles
+\begin{equation}\label{z:triangle}
+              X\xrightarrow{f}Y\xrightarrow{g} Z
+                     \xrightarrow{\partial} X[1]
+\end{equation}
+inducing short exact sequences under $H$. Equivalently $H(f)$ is injective, or $H(g)$ is surjective, since $\PP$ is closed under shifts. Inclusions are closed under composition. They remain inclusions on pushout since the connecting map of the new triangle is the old one followed by the shifted map on the first terms. Dually projections are closed under composition and pullback. The exact category axioms now follow from the bicartesian squares of $\C$.
+
+Write $\St$ for the stable envelope of an exact category. We give a splitting for
+\begin{equation}\label{z:augmentation}
+                        \St(\E_{\PP})\longrightarrow\C .
+\end{equation}
+Fix one indecomposable in each shift orbit of $\PP$, and let $\R$ index \emph{all the remaining} indecomposables. Denote by $\rho_\R$ projection to these summands of \eqref{z:dev}. The functor $H$ on $\E_{\PP}$ is exact with target $\B$, so it gives a functor on stable envelopes with target $D^b\B$.
+
+\begin{theorem}\label{z:decomp}
+The two maps just constructed give an integral equivalence
+\begin{equation}\label{z:equiv}
+     (\epsilon,\rho_\R H)\colon K(\St(\E_{\PP}))
+       \xrightarrow{\ \sim\ } K(\C)\oplus\bigoplus_{P\in\R} K(D_P).
+\end{equation}
+The envelope is idempotent-complete. Passing to connective covers identifies the left side with the connective $K$-theory of the exact category $\E_{\PP}$.
+\end{theorem}
+
+\subsection{The kernel of the change of exact structure}
+For the underlying additive category put $\A=\St(\C^{\oplus})$, using split exact sequences. Write $jX$ for the additive Yoneda object, whose value on $U$ is the connective cover of the mapping spectrum from $U$ to $X$. The stable envelopes for the two exact structures are Verdier quotients of $\A$ by subcategories
+\[
+                  \N_{\PP}\subset\N_{\mathrm{all}}\subset\A .
+\]
+Here $\N_{\mathrm{all}}$ is the subcategory of acyclics for all triangles, with quotient $\C$.
+
+We recall the precise description \cite[Propositions 3.9 and 3.11]{SW}. For a triangle \eqref{z:triangle}, the total cofiber of $jX\to jY\to jZ$ is discrete with value
+\begin{equation}\label{z:defect}
+                  M=\coker(\Hom(-,Y)\longrightarrow\Hom(-,Z))
+\end{equation}
+on $\hc\C$, by the long exact sequence. The acyclics have the bounded $t$-structure of additive presheaves of spectra with heart the modules of this form for the chosen exact sequences. Explicitly, an object is acyclic precisely if its homotopy lies in finitely many degrees in these modules. In the case of all triangles these are all the finitely presented modules $\Modf(\hc\C)$, now with the usual finite \emph{presentation} convention. Indeed every $g$ completes to a triangle. This module category is abelian since $\hc\C$ has weak kernels. For $\E_{\PP}$ the modules are precisely those restricting to zero on $\PP$, by the surjectivity test for $g$. They form a Serre subcategory.
+
+Consequently $\N=\N_{\mathrm{all}}/\N_{\PP}$ has a bounded $t$-structure with heart $\B$. Here are details of the quotient statement. Truncations preserve the smaller subcategory and therefore descend, since the cohomology of a map with cone in the smaller category is an isomorphism modulo the Serre subcategory. Orthogonality follows by truncating the middle object of a roof, and the heart is the Serre quotient, by taking degree zero in roofs between heart objects. Restriction to $\PP$ induces an equivalence from this Serre quotient to $\B$. In fact it is exact with the indicated kernel and has a fully faithful left adjoint, extension of modules by left Kan extension. This adjoint takes a presentation over $\PP$ to the same presentation over $\hc\C$, so preserves finite presentation. The counit becomes an isomorphism after restriction.
+
+For clarity on completions, $\A$ is idempotent-complete. One can take the union over finite sets of additive generators in the split construction. For their sum $U$ the corresponding category in presheaves is generated by $jU$ and the summands from $\add(U)$, hence equals the perfect category of the connective endomorphism ring of $jU$. Indeed for a connective ring $K_0$ is that of $\pi_0$ and the classes of these summands generate it, so the assertion follows by the dense subcategory theorem \cite{Th}. Both acyclic subcategories and $\N$ are idempotent-complete by boundedness of their $t$-structures. Also $K_{-1}(\N_{\PP})=0$ by \cite[Theorem 1.1]{AGH}. Thus $\A/\N_{\PP}$ is idempotent-complete by the localization sequence and the dense subcategory theorem. We obtain an exact sequence
+\begin{equation}\label{z:sequence}
+                    \N\longrightarrow\St(\E_{\PP})\longrightarrow\C .
+\end{equation}
+
+\subsection{The map on the kernel}
+Let $\sigma\colon\B\to\B$ be precomposition by $P\mapsto P[1]$.
+\begin{lemma}\label{z:onker}
+Under the theorem of the heart $K(\N)\simeq K(D^b\B)$ the map from the first term of \eqref{z:sequence} to $K(D^b\B)$ induced by $H$ is $1+K(\sigma)$.
+\end{lemma}
+\begin{proof}
+On the heart of $\N_{\mathrm{all}}$ use the presentation \eqref{z:defect}. Applying $H$ to the total cofiber gives the three-term complex
+\[
+                    H(X)\longrightarrow H(Y)\longrightarrow H(Z)
+\]
+in degrees $-2,-1,0$. The composite is zero with the unique homotopy in the heart. Its cohomology in degree zero is $M|_{\PP}$, that in degree $-2$ is $\sigma(M|_{\PP})$, and that in degree $-1$ vanishes, by the long exact sequence of \eqref{z:triangle}.
+
+These identifications are natural in $M$. A map of modules lifts to a map between their two presentations by projectivity of the representables. Represent the resulting commutative square on $Y,Z$ in $\C$ by a square with homotopy. Taking fibers gives a morphism of triangles, and its map of total cofibers in $\A$ is the specified map of discrete modules. The descriptions on the two cohomology objects just computed are independent of this lifting. This proves naturality and passes to the Serre quotient on the heart of $\N$. Applying additivity to the canonical truncation sequence of the three-term complex gives the sum asserted, since the shift by two has sign $+1$. Use the theorem of the heart on the source and target. All these identifications are linear over $K(k)$ by the action of finite-dimensional vector spaces.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{z:decomp}]
+The map $\sigma$ sends $S_P$ to $S_{P[-1]}$ by an equivalence on the corresponding simple summands. Identify the division rings along each orbit by these equivalences. On a sum indexed by $\ZZ$, the identity plus translation becomes invertible after projecting the target away from index zero. Indeed, on homotopy groups it is injective because the alternating sum of every image sequence is zero and translation has no nonzero anti-invariants of finite support. For surjectivity fill in the missing term to make the alternating sum zero and solve the difference equation on finite sequences. Thus $\rho_\R H$ restricts to an equivalence on $K(\N)$. Localization \cite{BGT} for \eqref{z:sequence} proves \eqref{z:equiv}. The connective assertion is the Gillet--Waldhausen theorem of Saunier and Winges \cite[Theorem 1.8]{SW}.
+\end{proof}
+
+\section{Ordinary diagrams}\label{z:rows}
+
+We describe a simplicial additive category $\raw_\bullet(\hc\C,\PP)$ entirely inside $\hc\C$. In any additive category a weak cokernel of $a$ is a map $b$ with $ba=0$ such that every map annihilating $a$ factors through $b$. It is minimal if every endomorphism $u$ of its target with $ub=b$ is invertible. Two minimal weak cokernels of the same map are isomorphic under its target, by factoring each through the other.
+
+For a nonnegative integer $r$ let $\chcat_r(\hc\C)$ denote the ordinary additive category of strings of $r$ objects and $r-1$ composable arrows, with the zero category for $r=0$. Work with diagrams on pairs $(i,j)$ with $0\le i\le j\le n$, ordered componentwise. Write $X_{ij}$ for their entries. Take the full subcategory $\raw_n$ of the ordinary diagram category given by the following conditions.
+\begin{enumerate}
+\item $X_{ii}=0$ and every horizontal map $X_{ij}\to X_{il}$, $j\le l$, is injective on $H$.
+\item For $i+1<n$ the vertical map of strings
+\begin{equation}\label{z:rowsq}
+                (X_{ij})_{j=i+2}^n\longrightarrow
+                       (X_{i+1,j})_{j=i+2}^n
+\end{equation}
+is a weak cokernel in $\chcat_{n-i-1}(\hc\C)$ of the map from the constant string on $X_{i,i+1}$ to the source. Each component of \eqref{z:rowsq} is a minimal weak cokernel of the corresponding horizontal map out of $X_{i,i+1}$.
+\end{enumerate}
+These conditions are invariant under isomorphism. We will see that all restrictions along order-preserving maps preserve them. Objectwise minimality implies minimality in the string category. No connecting morphisms are specified in these diagrams.
+
+\begin{lemma}\label{z:strings}
+Every ordinary string lifts to a string in $\C$. The functor
+\[
+       \hc\operatorname{Fun}([r-1],\C)\longrightarrow\chcat_r(\hc\C)
+\]
+is full and induces a bijection on isomorphism classes. Its kernel on maps is a square-zero ideal.
+\end{lemma}
+\begin{proof}
+Choose the successive arrows freely, since the spine of a simplex presents a string. The mapping complex from $(U_i,u_i)$ to $(V_i,v_i)$ is the fiber of
+\begin{equation}\label{z:delta}
+       \bigoplus_i\Map(U_i,V_i)\longrightarrow\bigoplus_{i<r}\Map(U_i,V_{i+1}),
+          \qquad (a_i)\longmapsto(v_i a_i-a_{i+1}u_i).
+\end{equation}
+Here the vertices are numbered $1,\ldots,r$. For instance, resolve a string by the sum of the free strings on its entries, with relations the free strings at vertex $i+1$ on $U_i$, using the arrow $u_i$ and the inclusion of tails. At each vertex this is the split two-term resolution by successive differences. Formula~\eqref{z:delta} follows by mapping out. It gives fullness and the isomorphism assertion, since equivalences are tested at vertices. A map zero at all vertices vanishes on the free sum in this resolution and hence factors through the suspended relation term. A second such map kills maps out of every shifted free string, proving the last assertion.
+\end{proof}
+
+\begin{proposition}\label{z:grid}
+The image of $S_n(\E_{\PP})$ under passage to ordinary diagrams, up to isomorphism, consists of precisely the objects of $\raw_n$. Isomorphism classes in either category are in bijection with isomorphism classes of strings
+\[
+                      X_1\longrightarrow\cdots\longrightarrow X_n
+\]
+in $\hc\C$ with each arrow injective on $H$.
+\end{proposition}
+\begin{proof}
+The stable $S$-construction for our exact structure consists of the strings in $\C$ with inclusions as successive arrows, filled in by their cofibers. The space of coherent choices of the filling is contractible. The horizontal maps of the resulting diagrams are inclusions by pushout. On a row consider the map of the constant string to the remaining tail, and take its cofiber in the stable category of strings. The map from the tail to this cofiber is a weak cokernel in the ordinary string category. In detail, lift a map from the tail annihilating the constant string by Lemma~\ref{z:strings}. Its composite from the constant string is zero also in the homotopy category of coherent strings, since maps from a constant string are computed at the first vertex. The triangle of strings now gives the factorization. This explains why it matters that the source of the map being killed is constant.
+
+Objectwise consider \eqref{z:triangle} with $H(f)$ injective. The map $g$ is a weak cokernel. It is minimal. Otherwise the Fitting decomposition of an endomorphism fixing $g$ gives a nonzero summand $V$ of $Z$ on which the projection of $g$ vanishes. Its split projection factors through $\partial$, exhibiting a summand $V[-1]$ of $X$ killed by $f$. This contradicts injectivity on $H$ and detection of zero objects. Here Fitting decomposition uses finite-dimensionality of the endomorphism ring and split idempotents.
+
+Conversely lift the first row of a diagram in $\raw_n$ by Lemma~\ref{z:strings} and fill it coherently. Any chosen isomorphism at the first row extends to the second row commuting with \eqref{z:rowsq}, by uniqueness of minimal weak cokernels for strings. Repeating row by row gives an isomorphism of the entire ordinary diagrams. The statement on classes follows.
+\end{proof}
+
+In particular $\raw_\bullet$ is simplicial by restriction, and additive by the image description. Sums and summands can also be checked directly using the minimality criterion. The exact functor $H$ gives a simplicial additive functor on these ordinary diagrams with values in the usual $S_\bullet(\B)$.
+
+\subsection{Automorphisms}
+Use $\Loc$ to denote either localization of spectra at a mod $\ell$ Moore spectrum, $\ell$ invertible in $k$, or inversion of $p$ in characteristic $p>0$. We retain the same notation for modules. Thus $\Loc$ preserves colimits into the localized category.
+
+\begin{lemma}\label{z:groups}
+In each degree the map on maximal subgroupoids
+\[
+                S_n(\E_{\PP})^\simeq\longrightarrow \raw_n^\simeq
+\]
+induces an isomorphism on homology with $\Fell$ coefficients, and with $\ZZ[1/p]$ coefficients in characteristic $p>0$.
+\end{lemma}
+\begin{proof}
+Project both subgroupoids onto the groupoid of ordinary first rows. The projections are bijective on components by Proposition~\ref{z:grid}. They are surjective on fundamental groups by fullness in Lemma~\ref{z:strings} and the row-by-row extension of an isomorphism in Proposition~\ref{z:grid}.
+
+On the coherent side the kernel on fundamental groups is $1+J$ for a square-zero ideal, by Lemma~\ref{z:strings}. On the ordinary diagram side it is again $1+J$ for a nilpotent ideal. Indeed an endomorphism zero on the first row annihilates every incoming vertical map to the second row. Each component there belongs to the radical since $u b=0$ for a minimal weak cokernel $b$ implies that $1-vu$ is invertible for every $v$. Thus a power is zero through the second row. Induction kills the whole diagram. This proves nilpotence of the ideal since it is a nil ideal in a finite-dimensional algebra.
+
+The powers of $J$ filter $1+J$ with subquotients additive $k$-spaces. The higher homotopy groups on the coherent side are also additive $k$-spaces by the mapping complex of the string. For such a vector space $V$, $K(V,i)$ for $i>0$ has trivial reduced homology with the coefficients under consideration. For $i=1$ in characteristic zero use a filtered union of finitely generated free abelian groups and the exterior formula for homology, then $V/\ell=0$. In characteristic $p$ use the union of finite $p$-groups. Higher $i$ follow by the classifying space construction. Group extensions and the Postnikov filtration now prove the lemma, by the homology sequences for fibrations, with only finitely many stages needed in any fixed degree.
+\end{proof}
+
+Write $\Ks$ for additive group completion, or connective split $K$-theory. For an exact category $\E$ we use
+\begin{equation}\label{z:lmm}
+                  \Sigma \Kc(\E)\simeq |\Ks(S_\bullet\E)|.
+\end{equation}
+Indeed the realization of the cores is connected since the zeroth term is a point, hence already grouplike under sum. Group completion commutes with realization. Under the equivalence between grouplike commutative spaces and connective spectra this gives \eqref{z:lmm}, as in \cite[(3), proof of Proposition 3.6]{LMMT}. This argument respects the action of vector spaces and hence $K(k)$, since direct sum, tensoring by vector spaces and the $S$-construction commute in each variable.
+
+\begin{proposition}\label{z:ordinary}
+There is a comparison, compatible with the maps given by $H$,
+\[
+         \Loc\Kc(\E_{\PP})\xrightarrow{\sim}
+              \Loc\big(\Sigma^{-1}|\Ks(\raw_\bullet(\hc\C,\PP))|\big).
+\]
+\end{proposition}
+\begin{proof}
+Apply \eqref{z:lmm} to the map in Lemma~\ref{z:groups}. To see explicitly that group completion preserves the indicated homology isomorphisms, take iterated bar constructions for the direct sum. In each simplicial degree these involve finite products, preserving the homology isomorphisms by the Künneth theorem. Realize and stabilize. The resulting equivalence in homology is an equivalence after $\Loc$ since the spectra are connective. In the mod $\ell$ case one may apply the first nonzero homotopy group test to the cofiber smashed with a mod $\ell$ Moore spectrum. Compatibility with $H$ follows by applying $H$ to ordinary grids. The comparisons commute with tensoring by vector spaces.
+\end{proof}
+
+\section{Equivalences}\label{z:orbits}
+
+\begin{proof}[Proof of Theorem~\ref{z:A}]
+The image of $\PP$ under the equivalence is a union of finitely many orbits of indecomposables with finite sums and summands understood, and detects zero objects. Use this as the test subcategory in the target. All conditions on the ordinary diagrams, including the weak cokernel condition \emph{for strings}, are preserved. Restriction of modules identifies both versions of $\B$, their simple objects and their dévissage decompositions. The equivalence need not preserve the order within an orbit. Transport the set of omitted representatives along it.
+
+By Theorem~\ref{z:decomp}, after $\Loc$ the fiber of the map $\rho_\R H$ out of $\Kc(\E_{\PP})$ is $\Loc\Kc(\C)$. Proposition~\ref{z:ordinary} identifies this map for the two categories including the indicated action on the target. Taking fibers proves the assertion for $\Loc$. If one category is zero the result is immediate. Localization at the mod $\ell$ Moore spectrum induces an equivalence modulo $\ell^a$ for each $a\ge1$, so the result for $/m$ follows by primary decomposition. For \eqref{z:iso1} observe that a mod $\ell$ equivalence is a $K(1)$-equivalence. The map $\Kc\to K$ also becomes an equivalence since spectra bounded above are $K(1)$-acyclic, as follows for example by inverting a positive-degree periodicity map on a finite type-one spectrum \cite{LMMT}.
+\end{proof}
+
+Call an indecomposable $X$ isolated if there is no nonzero radical map from it or to it. This includes its radical endomorphisms.
+\begin{proposition}\label{z:isolated}
+Every additive equivalence of the homotopy categories as in Theorem~\ref{z:A} takes $X[1]$ to an object isomorphic to $F(X)[1]$ for a nonisolated $X$, even without a shift hypothesis.
+\end{proposition}
+\begin{proof}
+Suppose there is a nonzero radical map $f\colon X\to Y$ with $Y$ indecomposable. In any triangle \eqref{z:triangle} on $f$, the second arrow is a minimal weak cokernel by the summand criterion proved in \S\ref{z:rows}. The third arrow is a minimal weak cokernel of the second for the same reason. Indeed $g$ is nonzero, since otherwise $f$ would be a split epimorphism. Thus the target of two successive minimal weak cokernels is $X[1]$. This description is preserved by the equivalence. If there is only an incoming nonzero radical map, apply the argument in the opposite category at $X[1]$.
+\end{proof}
+
+For instance over an algebraically closed field, each orbit of isolated indecomposables spans a direct factor equivalent to $\Perf(k)$. Indeed all its maps are generated by the identities of the shifts, the generator has endomorphism algebra $k$ and the remaining indecomposables are orthogonal in both directions. There are finitely many such factors under the generator hypothesis. An additive equivalence therefore gives the conclusion of Theorem~\ref{z:A} on deleting these factors from both sides.
+
+\section{Functoriality}\label{z:funct}
+
+We need one separation lemma, also useful for calculating faces below. For an Auslander--Reiten version see \cite{Webb}.
+\begin{lemma}\label{z:separate}
+For a proper category $\C$, the functions $\dim_k\Hom(X,-)$, one per indecomposable $X$ of $\hc\C$, are linearly independent over $\QQ$.
+\end{lemma}
+\begin{proof}
+Suppose a finite relation with coefficients $a_X$ holds, taking $a_X=0$ off the support. Fix an indecomposable $Y$. Choose a map $T\to Y$ whose components comprise bases for all the radical maps $X\to Y$ and $X[1]\to Y$ from objects indexed by the support. Complete it to a triangle $U\to T\to Y\to U[1]$. The cokernel of $\Hom(X,T)\to\Hom(X,Y)$ has dimension zero except at $X=Y$ up to isomorphism, where it has dimension $\dim_k D_Y$. The same description holds with source $X[1]$. Exactness therefore gives
+\[
+ \sum_X a_X \big(\dim\Hom(X,U)-\dim\Hom(X,T)+\dim\Hom(X,Y)\big)
+                    =(\dim_k D_Y)(a_Y+a_{Y[-1]}).
+\]
+The left side vanishes for every $Y$. Finite support and the absence of nontrivial shift periods prove the assertion.
+\end{proof}
+
+Suppose $F$ is as in Theorem~\ref{z:B}, with left adjoint $L$ and right adjoint $R$.
+\begin{lemma}\label{z:cone}
+For any triangle \eqref{z:triangle} the object $FZ$ is isomorphic to a cone of $Ff$.
+\end{lemma}
+\begin{proof}
+The dimension of $\Hom(FZ,W)=\Hom(Z,RW)$ is the sum of the dimensions of the kernel and cokernel respectively of
+\[
+     \Hom(Y,RW)\to\Hom(X,RW),\qquad
+     \Hom(Y[1],RW)\to\Hom(X[1],RW).
+\]
+Adjunction and compatibility with suspension give the same formula for a cone of $Ff$. Apply Lemma~\ref{z:separate}.
+\end{proof}
+
+Fix test subcategories $\PP,\PP'$ in the source and target, requiring $L(\PP')\subseteq\PP$. They can always be so chosen, since $L$ commutes with shift by adjunction. We may enlarge either by finitely many shift orbits as needed.
+\begin{lemma}\label{z:rawfun}
+Entrywise application of $F$ induces a simplicial additive functor
+\[
+                   \raw_\bullet(\hc\C,\PP)\longrightarrow
+                              \raw_\bullet(\hc\D,\PP').
+\]
+\end{lemma}
+\begin{proof}
+The left adjoint condition preserves the injectivity tests on horizontal arrows. A weak cokernel in an ordinary string category stays a weak cokernel by the pointwise right adjoint on strings, using its defining factorization property. For minimality of a component of \eqref{z:rowsq}, its new target is isomorphic by Lemma~\ref{z:cone} to the target of a minimal weak cokernel of the new horizontal map, since that map passes the injectivity test. A weak cokernel with the same target up to isomorphism as a minimal one is minimal. Indeed factoring in both directions exhibits the minimal target as a retract of the other, and Krull--Schmidt cancellation kills the complement.
+\end{proof}
+
+\subsection{Division rings of simple modules}
+
+We record how to test vanishing of a map out of a summand of \eqref{z:dev} over an arbitrary field.
+
+\begin{lemma}\label{z:transfer}
+If $D$ is a finite-dimensional division algebra over $k$, there is a division subalgebra $B\subset D$, separable over $k$, such that
+\[
+                         \Loc K(B)\longrightarrow\Loc K(D)
+\]
+is a split epimorphism.
+\end{lemma}
+\begin{proof}
+Use $D$ itself if its center $E$ is separable over $k$. Otherwise write $p=\operatorname{char}k$ and let $E_0$ be the maximal separable subextension of $E/k$. By primary decomposition $D$ is the tensor product over $E$ of a division algebra $D'$ of degree prime to $p$ and one of $p$-power degree. Indeed decompose the Brauer class and use that period and index have the same prime factors \cite[\S4.5]{GS}. A tensor product of division algebras of coprime degrees stays division, as every finite splitting field of the product splits both primary parts and hence has degree divisible by both degrees.
+
+The class of $D'$ descends to a class of prime-to-$p$ order on $E_0$, by the Kummer sequence and invariance of the étale site under purely inseparable extension \cite{StEt}. Its division representative $B$ stays division over $E$, since its index is prime to $[E:E_0]$. In particular we can embed $B$ in $D$ through $D'$. Both $[D:B]$ and $[E:E_0]$ are powers of $p$.
+
+Restriction followed by extension back to $D$ is tensoring by $D\otimes_B D$. As a bimodule over $D$ central over $E_0$, it has a filtration with factors $D$. Indeed $E\otimes_{E_0}E$ is local Artinian with residue field $E$, and $D\otimes_E D^\op$ is a matrix algebra over $E$. The number of factors is $[D:B]$ by left dimension. By additivity this composite is an equivalence after $\Loc$.
+\end{proof}
+
+For a finite-dimensional separable division algebra $B$ let $ {}_B\C$ be the category of objects of $\C$ with a left $B$-action. It is again proper. We use
+\begin{equation}\label{z:sepal}
+                    \hc({}_B\C)\simeq{}_B(\hc\C) .
+\end{equation}
+Indeed the comparison is fully faithful out of a free object by adjunction and every object on either side is a retract of a free one by the separability splitting of multiplication. Idempotents split on both sides, proving the assertion. In particular a $k$-linear functor as in Theorem~\ref{z:B} induces one between these ordinary categories, again commuting with shift and with the pointwise adjoints. Lemma~\ref{z:cone} applies to it.
+
+\begin{lemma}\label{z:test}
+The following composite vanishes in the homotopy category of localized $K(k)$-modules,
+\[
+    \Loc K(\N)\longrightarrow\Loc\Kc(\E_\PP)
+                 \xrightarrow{F_*}\Loc\Kc(\E_{\PP'})
+                 \xrightarrow{\epsilon}\Loc\Kc(\D),
+\]
+where $F_*$ is obtained from Proposition~\ref{z:ordinary} and Lemma~\ref{z:rawfun}.
+\end{lemma}
+\begin{proof}
+Use the summands \eqref{z:dev} of $K(\N)$. If $k$ is algebraically closed, the summand for $P$ is $K(k)$, so we need only check its unit. Represent $S_P$ by a presentation \eqref{z:defect} lifting it. Its image on the right is the class $[FX]-[FY]+[FZ]$, zero by Lemma~\ref{z:cone}.
+
+In general choose $B\subset D_P$ by Lemma~\ref{z:transfer}. We may test the composite on $K(B)$ mapping by extension to $K(D_P)$. Lift the action of $B$ to $P$ by lifting $B\to\End(P)/\Rad(P,P)$ across the nilpotent ideal. This uses separability, or successively the vanishing of the second Hochschild cohomology of $B$ with arbitrary bimodule coefficients for the square-zero steps. The simple quotient of the representable on $\PP$ thus has its given left $B$-action. Choose a presentation by a map $Y\to P$ with left $B$-action. For instance, choose a map $Y_0\to P$ presenting the radical on $\PP$ and use $Y=B\otimes_k Y_0$ mapping by the action. By \eqref{z:sepal} lift this to a map in $ {}_B\C$ and take its fiber $X$. We now have \eqref{z:triangle} with $Z=P$, with all terms and maps in $ {}_B\C$.
+
+Tensor this triangle with variable finite-dimensional right $B$-modules. The total cofiber in $\A$ gives the discrete defect \eqref{z:defect} with $B$-action, which restricts to $S_P$ with the specified action. Thus on passing to $\N$ this is the test map on the simple summand by the theorem of the heart and dévissage. Its image in $\Kc(\E_\PP)$ is the alternating sum of the maps for $X,Y,Z$ by additivity. Here the three maps are induced by tensoring with the indicated objects in the underlying additive category, since the source has split exact structure.
+
+On each such map the comparison with ordinary diagrams followed by $F_*$ applies $F$ to the object and its $B$-action. Indeed a map from split $K$-theory of an additive source induced by an additive functor is the map of one-simplices in \eqref{z:lmm}, followed by passage to the realization. Equivalently this follows by applying the map on split flags to all direct sums. By \eqref{z:sepal} we may lift each resulting object with action to $ {}_B\D$. After $\epsilon$ the three maps are the usual maps $K(B)\to\Kc(\D)$ of these objects. Such maps are additive in the class in $K_0({}_B\D)$, by tensoring a triangle with right $B$-modules. Lemma~\ref{z:cone} applied with the actions shows that the alternating sum of the three classes is zero. This proves the claim over $k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{z:B}]
+For each $\Loc$, Proposition~\ref{z:ordinary} and Lemma~\ref{z:rawfun} give a map
+\[
+          F_*\colon\Loc\Kc(\E_\PP)\longrightarrow\Loc\Kc(\E_{\PP'}).
+\]
+These maps compose for compatible tests. They are invariant under isomorphism of functors and additive under direct sum, as is clear from the ordinary diagram construction. The use of a $k$-linear functor ensures compatibility with tensoring by finite-dimensional vector spaces.
+
+In \eqref{z:sequence} the first $K$-theory term is connective and the sequence splits by Theorem~\ref{z:decomp}. By Lemma~\ref{z:test}, $\epsilon F_*$ vanishes on $\Loc K(\N)$. In particular the map factors \emph{uniquely in the homotopy category} through $\epsilon$, since the latter is a split projection.
+
+For a larger source test set the map for the identity is induced by the inclusion of exact structures and gives the identity after $\epsilon$. This follows also by naturality of the change of exact structure and Proposition~\ref{z:ordinary} for genuine exact functors on stable categories. Comparing two choices by common enlargements in the target and then the source proves independence. Choosing compatible tests for any composable pair proves functoriality. Direct sums are treated with the same common choices. For a functor coming from an exact functor on stable categories, the simplicial comparison commutes with its action on the $S$-construction and the projection to the original $K$-theory, proving agreement. Passing from $\Loc$ to the stated coefficients and to height one now gives the result.
+\end{proof}
+
+The homotopy category in Theorem~\ref{z:B} matters. The proof uses vanishing of a morphism of modules. It does not supply compatible choices of nullhomotopies for a higher functor on systems of additive functors.
+
+\section{The complex of strings}\label{z:complex}
+
+In this section $\C$ need only be proper. Put
+\begin{equation}\label{z:chain}
+              \Flag_i(\C)=K_0^\oplus(S_{i+1}\C),\qquad i\ge0,
+\end{equation}
+with differential the alternating sum of the faces for $i>0$. Here $K_0^\oplus$ is the split Grothendieck group. The term for $S_0$ is zero. Equivalently take the unnormalized chain complex of the simplicial split Grothendieck groups shifted down one degree, changing the differential sign by the usual degree signs. As always one can quotient by degeneracies.
+
+The category $S_r\C$ is equivalent to $\operatorname{Fun}([r-1],\C)$ for $r\ge1$. It is proper by \eqref{z:delta}. Lemma~\ref{z:strings} identifies the basis of the term \eqref{z:chain} with the one in the introduction. In particular decomposition into indecomposables can use ordinary commuting tuples of idempotents. In degree one the differential is
+\[
+                         (X\to Y)\longmapsto
+                              [Y/X]-[Y]+[X] .
+\]
+Here $Y/X$ denotes a cofiber. There is no injectivity condition in this section.
+
+Here are explicit linear equations for the zeroth face in every degree. For two strings $U,V$ of length $r$ let $\delta^a(U,V)$ be the map of finite-dimensional spaces in \eqref{z:delta} with $U$ shifted by $a$, taking ordinary $\Hom$ in place of $\Map$. Set
+\[
+        h_r(U,V)=\dim\ker\delta^0(U,V)+\dim\coker\delta^1(U,V).
+\]
+This is the dimension of ordinary $\Hom$ in the homotopy category of coherent strings by \eqref{z:delta}. Extend it bilinearly to the split groups. For $r\ge2$ the zeroth face $B$ of a string $A$ of length $r$ is the unique class satisfying
+\begin{equation}\label{z:adj}
+                h_{r-1}(B,V)=h_r(A,(0,V))\qquad\text{for every }V .
+\end{equation}
+Indeed taking the cofiber of the constant first entry mapping into the tail is left adjoint to inserting a zero on the left. This follows by mapping the cofiber into $V$, equivalently asking for a transformation of strings with a zero at the first target vertex. Apply Lemma~\ref{z:separate} to $S_{r-1}\C$ for uniqueness. Existence follows from the stable construction. The same argument with a right adjoint shows that additive functors as in Theorem~\ref{z:B} act on this complex by applying the functor to each string.
+
+\begin{proposition}\label{z:ff}
+Suppose $k$ algebraically closed. Let $m>1$ be invertible in $k$. There is an equivalence of $H\ZZ/m$-modules
+\begin{equation}\label{z:aug}
+       H\ZZ/m\otimes_{K(k)}\Kc(\C)
+                    \simeq H(\Flag_\bullet(\C)\otimes\ZZ/m),
+\end{equation}
+where the coefficient map is induced by the rank. In characteristic $p>0$ the same assertion holds with $\ZZ[1/p]$ in place of $\ZZ/m$.
+\end{proposition}
+\begin{proof}
+For each $r$ take additive group completion of $S_r\C$. After the specified change of coefficients it is concentrated in degree zero with group the split Grothendieck group with these coefficients. To see this, restrict to the additive closure of a sum of finitely many pairwise nonisomorphic indecomposables. The functor to a product of categories of finite-dimensional vector spaces given by reduction modulo the radical is an equivalence on additive $K$-theory after $\Loc$. Indeed it is bijective on isomorphism classes and surjective on automorphisms with kernel $1+J$ for a nilpotent $k$-algebra $J$. Higher homotopy groups of the automorphism spaces are additive $k$-spaces. The homology and group completion arguments of \S\ref{z:rows} apply. The reduction takes the chosen indecomposables to the simple basis over $k$, since $k$ is algebraically closed. Thus the result follows on the finite list from the unit calculation. Take the filtered colimit over all such lists. For composite $m$ use the primary decomposition.
+
+Although reduction modulo radicals on these subcategories need not be natural for all faces, the degree-zero identification is natural. Its construction is just $\pi_0$ of a tensor of connective modules. The full subcategory of $H\ZZ/m$-modules concentrated in degree zero is an ordinary category, so no coherence data remain to be recovered in this identification. Realize and use \eqref{z:lmm}. This proves \eqref{z:aug}, and the proof for $\ZZ[1/p]$ is identical.
+\end{proof}
+
+\subsection{Bott multiplication}
+Now take $k=\CC$. There is a multiplicative comparison $K\to\Kst$ which is an equivalence modulo $m$ for all $m>1$ \cite[Theorem 3.3]{AH}, and $\Kst(\CC)\simeq\ku$, $\Ktop=\Kst[1/\beta]$ \cite{Bl}. For any module $M$ over $K(\CC)$, extending first to $\ku$ and then to $H\ZZ/m$ computes
+\[
+    H\ZZ/m\otimes_{K(\CC)}M
+        \simeq\big((\ku\otimes_{K(\CC)}M)/m\big)/\beta ,
+\]
+since $\ku/\beta=H\ZZ$. The natural map $M\to\ku\otimes_{K(\CC)}M$ is an equivalence modulo $m$, by tensoring the comparison on the unit. In particular the right side for $M=K(\C)$ is $(\Kst(\C)/m)/\beta$.
+
+\begin{proof}[Proof of Theorem~\ref{z:C}]
+Apply the preceding calculation to the triangle
+\[
+                 \Kc(\C)\longrightarrow K(\C)
+                     \longrightarrow N=\tau_{<0}K(\C).
+\]
+The spectrum $N/m$ is concentrated in degrees $\le0$, with $\pi_0=K_{-1}(\C)[m]$. Consequently $H\ZZ/m\otimes_{K(\CC)}N$ is concentrated in degrees $\le3$. This gives \eqref{z:formula} in degrees $\ge4$ by Proposition~\ref{z:ff}. It also gives the formula in degrees $\ge3$ if $K_{-1}(\C)[m]=0$, and in all degrees if $N=0$.
+
+For $d\ge0$ the comparison $K_i(\C;\ZZ/m)\to\Ktop_i(\C;\ZZ/m)$ is an isomorphism for $i\ge d-1$ and injective for $i=d-2$ if and only if
+\begin{equation}\label{z:qlb}
+                      \pi_i((\Kst(\C)/m)/\beta)=0\quad(i>d).
+\end{equation}
+Indeed the condition on comparison is equivalent to the same range for multiplication by $\beta$ from degree $i$ to degree $i+2$. In one direction use periodicity of the target and in the other take the direct limit. Now apply the cofiber sequence. The range of vanishing in \eqref{z:qlb} passes from primes to all moduli by the coefficient triangles. This proves the final assertion.
+\end{proof}
+
+\begin{corollary}\label{z:dim}
+For proper complex linear categories define
+\[
+ d_{\mathrm c}(\C)=\sup\big(\{0\}\cup
+          \{i\mid H_i(\Flag_\bullet(\C)\otimes\Fell)\ne0
+                              \text{ for some prime }\ell\}\big).
+\]
+Then
+\[
+             \max(3,\dim_\QL\C)=\max(3,d_{\mathrm c}(\C)).
+\]
+If $K_{-1}(\C)$ is torsion-free, one can replace $3$ by $2$. If $K_{<0}(\C)=0$, then $\dim_\QL\C=d_{\mathrm c}(\C)$.
+\end{corollary}
+
+\begin{example}
+Let $X$ have the finite homotopy type and group of \cite[Theorem A]{InfQL}, for instance the indicated presentation complex of Baumslag's group $G$. In the bounded category of finite-dimensional complex diagrams on a face poset for $X$, take $\PP_X$ generated as a thick subcategory by the cones between representables associated to the order relations. Theorem B of that paper and \eqref{z:formula} give
+\[
+ H_i(\Flag_\bullet(\PP_X)\otimes\Fell)
+                          \simeq H_{i+1}(G;\Fell)\qquad(i\ge2).
+\]
+All these groups are infinite dimensional although the category is proper with a generator and $K_{<0}=0$. Its failure of smoothness is essential to the scope of this example.
+\end{example}
+
+\section{Consequences for retractions}\label{z:retract}
+
+We spell out a necessary condition for even a retraction of additive homotopy categories. Let $\C$ be proper over $\CC$ with a generator. Suppose that for a smooth projective complex scheme $X$ of dimension $d$ there are $\CC$-linear additive functors
+\begin{equation}\label{z:hret}
+        \hc\C \xrightarrow{F}\hc\Perf(X)
+              \xrightarrow{G}\hc\C,\qquad GF\simeq\id
+\end{equation}
+commuting with shifts and each admitting both adjoints. The hypotheses hold for an admissible embedding of stable categories. We make no lifting hypothesis on \eqref{z:hret}.
+
+\begin{corollary}\label{z:bound}
+Under \eqref{z:hret} one has
+\[
+   d_{\mathrm c}(\C)\le d,\qquad
+   \dim_\QL(\C)\le\max(3,d).
+\]
+The second bound improves to $d$ if $K_{<0}(\C)=0$. For every prime $\ell$ the module $L_{K(1)}K(\C)$ over $\KU^\wedge_\ell$ is dualizable. Its reduction modulo $\ell$ has in each parity dimension at most that of $\KU^*(X(\CC);\Fell)$ in the corresponding parity.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{z:B}. Over $K(\CC)$, tensoring with $H\Fell$ factors through mod $\ell$ localization, hence the left side of \eqref{z:aug} for $\C$ is a retract of the same for $X$. Apply Theorem~\ref{z:C}, Corollary~\ref{z:dim} and the Quillen--Lichtenbaum theorem for $X$ \cite[Introduction]{AEql}. Alternatively the retraction acts directly on strings by \eqref{z:adj}.
+
+At height one use that $K(\CC)\to\ku$ is an equivalence modulo $\ell$ and that $L_{K(1)}\ku=\KU^\wedge_\ell$. Indeed the Bott cofiber $H\ZZ$ is $K(1)$-acyclic. On $\KU$-modules localization is derived $\ell$-completion, since $\KU/\ell$ has Bousfield class $K(1)$ and is an associative $\KU$-algebra \cite{HWq}. Thus $M/\ell$ is local, as are $M/\ell^a$ by extensions, and the completion map is an equivalence modulo $\ell$. By \cite{AH,Bl}, localization of algebraic $K$-theory for $X$ gives the completion of topological $K$-theory of $X(\CC)$. This is dualizable since the space has finite CW type. Apply the retraction and reduce modulo $\ell$.
+\end{proof}
+
+In particular the category $\PP_X$ of the preceding example has no such additive retraction through \emph{any} smooth projective scheme. For smooth proper categories, the corollary leaves both the existence of a retraction and the general height-one Künneth question open. In the latter problem the comparison involves the category $\C^\op\otimes\C$. An equivalence on additive homotopy categories of the factors alone supplies no corresponding equivalence on this tensor product.
+
+\begin{thebibliography}{AMMN}
+\bibitem[AE]{AEql} N. Addington and E. Elmanto, \href{https://arxiv.org/pdf/2312.06930}{\emph{The Lichtenbaum--Quillen dimension of complex varieties}}, Introduction, \arxiv{2312.06930}.
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[AH]{AH} B. Antieau and J. Heller, \href{https://arxiv.org/pdf/1709.01587\#page=5}{\emph{Some remarks on topological $K$-theory}}, Theorem 3.3, \arxiv{1709.01587}.
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[BV]{BV} A. Bondal and M. Van den Bergh, \bibpaper{math/0204218}{Generators and representability of functors in commutative and noncommutative geometry}
+\bibitem[Bl]{Bl} A. Blanc, \bibpaper{1211.7360}{Topological K-theory of complex noncommutative spaces}
+\bibitem[GS]{GS} P. Gille and T. Szamuely, \href{https://www.math.ens.psl.eu/~benoist/refs/Gille-Szamuely.pdf\#page=118}{\emph{Central Simple Algebras and Galois Cohomology}}, Cambridge Studies in Advanced Mathematics \textbf{101} (2006), \S4.5.
+\bibitem[HW]{HWq} J. Hahn and D. Wilson, \bibpaper{1809.04723}{Quotients of even rings}
+\bibitem[IQ]{InfQL} \emph{A smooth linear category of infinite Quillen--Lichtenbaum dimension}, companion manuscript, preliminary version.
+\bibitem[LMMT]{LMMT} M. Land, A. Mathew, L. Meier and G. Tamme, \bibpaper{2001.10425}{Purity in chromatically localized algebraic $K$-theory}
+\bibitem[Qu]{Qu} D. Quillen, \href{https://doi.org/10.1007/BFb0067053}{\emph{Higher algebraic $K$-theory I}}, Lecture Notes in Math. \textbf{341} (1973), 85--147.
+\bibitem[SW]{SW} V. Saunier and C. Winges, \bibpaper{2502.03408}{On exact categories and their stable envelopes}
+\bibitem[Sc]{SchTri} M. Schlichting, \href{https://doi.org/10.1007/s00222-002-0231-1}{\emph{A note on $K$-theory and triangulated categories}}, Invent. Math. \textbf{150} (2002), 111--116.
+\bibitem[St]{StEt} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/04DY}{\emph{Topological invariance of the small étale site}, Tag 04DY}.
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\bibitem[We]{Wei} C. Wei, \bibpaper{2604.27373}{Noncommutative Quillen--Lichtenbaum conjecture}
+\bibitem[Web]{Webb} P. Webb, \bibpaper{1709.03889}{Bilinear forms on Grothendieck groups of triangulated categories}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Lifting to the second Witt vectors}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\THH}{\mathrm{THH}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\ob}{\operatorname{ob}}
+\newcommand{\ff}{\mathbb F_p}
+\title[Lifting to the second Witt vectors]{Lifting to the second Witt vectors}
+\hypersetup{pdftitle={Lifting to the second Witt vectors}}
+\date{}
+\thanks{Preliminary manuscript. We use the results on generators in positive characteristic and on torsion in topological Hochschild homology specified in the text.}
+\begin{document}
+\begin{abstract}
+We give a criterion for a smooth proper linear stable category over a perfect field of characteristic $p$ to lift over $W_2(k)$. In topological Hochschild homology with Serre coefficients there must be no torsion summand of length one. The first variation of the diagonal gives the obstruction in third Hochschild cohomology. To prove sufficiency we lift the diagonal across a square-zero base and choose a generator on which the resulting absolute transformation vanishes.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The criterion}
+
+Fix a perfect field $k$ of characteristic $p>0$ and a nonzero smooth proper $k$-linear stable $\infty$-category $\C$. All small stable categories are idempotent-complete. A lift to $W=W_2(k)$ is a smooth proper $W$-linear category with an identification of its reduction with $\C$. Write
+\[
+                  R=\THH(k),\qquad \pi_*R=k[\sigma],\quad |\sigma|=2 ,
+                  \qquad R_2=\tau_{\le2}R .
+\]
+Let $S_\C$ be the Serre functor.
+
+\begin{mainthm}\label{wi:main}
+The following are equivalent.
+\begin{enumerate}
+\item $\C$ lifts to $W$.
+\item $\THH_*(\C;S_\C)$ has no graded direct summand isomorphic to a shift of $k[\sigma]/(\sigma)$.
+\item For every perfect bimodule $M$, each finite torsion length of $\THH_*(\C;M)$ over $k[\sigma]$ is divisible by $p$.
+\item The class $\ob(\C)\in\HH^3(\C/k)$ of \eqref{wi:ob} vanishes.
+\end{enumerate}
+\end{mainthm}
+
+In particular the existence of a lift passes to admissible subcategories, and more generally along functors with a section of the counit. The implication from (i) to (iii) and the equivalence of (ii) and (iii) are \cite[Theorem A and Proposition 7.1]{TH}. The question here is whether the first-order trivialization detected by (ii) suffices to construct an actual lift. One has to arrange for a generator to lift. For this step we use the absolute form of \cite[Theorem A]{Ge}.
+
+\subsection{The obstruction}
+Choose a generator with endomorphism $E_1$-algebra $A$. Use the notation
+\[
+       B=k\otimes_{\Sp}k,\qquad U=A^\op\otimes_{\Sp}A,\qquad
+                   V=U\otimes_B k=A^\op\otimes_k A .
+\]
+Let $\Delta$ be the diagonal as a right $V$-module. Put
+\[
+     L=\Delta\otimes_U V,\qquad L_2=L\otimes_R R_2 .
+\]
+Here $R=k\otimes_B k$ acts through $V\otimes_U V=U\otimes_B R$, with the output vertex giving the right $V$-action. Thus $L$ is perfect over $V\otimes_k R$ with reduction $\Delta$. Define $\ob(\C)$ by the triangle in right $V$-modules
+\begin{equation}\label{wi:ob}
+                  \Delta[2]\longrightarrow L_2\longrightarrow\Delta
+                          \xrightarrow{\ \ob(\C)\ }\Delta[3]
+\end{equation}
+from the augmentation ideal of $R_2$, using $\sigma$ as generator. The construction is intrinsic. Extension of the diagonal along $U\to V$ is the left adjoint to forgetting linearity on bimodules, and $R$ acts by the two scalar actions on the relative diagonals. Changing $\sigma$ rescales the class.
+
+Vanishing is equivalent to an equivalence $L_2\simeq\Delta\otimes_k R_2$ reducing to the identity. Indeed a section extends to such a map in the reverse direction and reduction detects equivalences, since $R_2$ is an extension of shifts of $k$. By \cite[Proposition 3.1]{TH} this proves (ii) $\Leftrightarrow$ (iv). We give the construction proving (iv) $\Rightarrow$ (i).
+\section{The Witt vector square}\label{wi:square}
+
+Let $E=k\otimes_W k$ and $D=\tau_{\le1}E$. Write $f_0,f_1\colon k\rightrightarrows D$ for the two structure maps. Both are sections of the augmentation $D\to k$. Relative to $f_0$ one has $D\simeq k\oplus k[1]$ as an augmented commutative $k$-algebra. Indeed $\pi_1E=(p)/(p)^2$ in $W$ has basis $p$. Map the free commutative algebra on $k[1]$ to $D$ using this basis. Truncation at one gives the assertion since weights at least two are $2$-connective.
+
+\begin{lemma}\label{wi:cart}
+The natural square exhibits $W=k\times_D k$. Moreover the map
+\[
+               R=k\otimes_B k\longrightarrow K=k\otimes_D k
+\]
+induced by $B\to E\to D$ gives an equivalence through degree two.
+\end{lemma}
+\begin{proof}
+Write $I=(p)$ in $W$. Before truncation the map on horizontal fibers of the tensor square from $W\to k$ to $k\to E$ is $I\to I\otimes_W k$. It is an isomorphism on $\pi_0$ since $I^2=0$. Replacing $E$ by $D$ truncates the lower fiber at zero, so gives an equivalence of fibers.
+
+For the last assertion use the comparison through degree two for $R\to k\otimes_E k$ in \cite[Proposition 7.1]{TH}. The further map to $K$ preserves the first two positive degrees, since for either $E$ or $D$ the bar has zero first group and the second group identifies by suspension with the first group of the augmented algebra.
+\end{proof}
+
+Write $K_2=\tau_{\le2}K$. The two maps $k\to K$ agree up to the homotopy obtained from $f_0$. Fix this convention for $k$-modules. The boundary of the augmentation triangle
+\begin{equation}\label{wi:xi}
+                       k[1]\longrightarrow D\longrightarrow k
+                                    \xrightarrow{\ \xi\ } k[2]
+\end{equation}
+is a $D$-linear map. Its adjoint $\bar\xi\colon K\to k[2]$ is an isomorphism on $\pi_2$, by tensoring \eqref{wi:xi} with $k$ over $D$ and taking the boundary. It factors through $K_2$.
+\section{A bimodule lifting the diagonal}\label{wi:diag}
+
+Put
+\[
+         A_i=A\otimes_{k,f_i}D,\qquad
+         Z=A_1^\op\otimes_D A_0=U\otimes_B D ,
+\]
+ordering the coordinates of $B$ accordingly. The right $Z$-modules are the bimodules acting from the category of right $A_1$-modules to that of right $A_0$-modules. One has $Z\otimes_D k=V$. Restrict $\Delta$ to $Z$ by this augmentation.
+
+\begin{lemma}\label{wi:kernel}
+If $\ob(\C)=0$, there is a right $Z$-module $P$, perfect over $D$, with an equivalence $P\otimes_D k\simeq\Delta$ of right $V$-modules.
+\end{lemma}
+\begin{proof}
+Write $J=\Delta\otimes_Z V$. By the tensor identities
+\[
+        V\otimes_Z V=Z\otimes_D K=U\otimes_B K,\qquad
+                         J=L\otimes_R K ,
+\]
+the hypothesis and Lemma~\ref{wi:cart} supply an equivalence
+\[
+           J\otimes_K K_2\simeq\Delta\otimes_k K_2
+\]
+of $V\otimes_k K_2$-modules reducing to the identity. Compose the quotient from $J$ with this equivalence and $\id\otimes\bar\xi$ to obtain a $V$-linear map $J\to\Delta[2]$. Its adjoint $u$ and the desired $P$ fit into a triangle of $Z$-modules
+\begin{equation}\label{wi:P}
+                    \Delta[1]\longrightarrow P\longrightarrow\Delta
+                                      \xrightarrow{\,u\,}\Delta[2].
+\end{equation}
+It remains to check the map $P\otimes_D k\to\Delta$ adjoint to the middle arrow.
+
+Forget to $D$ and write $N$ for the underlying $k$-complex of $\Delta$. Under this restriction, extension along $Z\to V$ is extension along $D\to k$ since $V=Z\otimes_D k$. The underlying $K$-module of $J$ is therefore
+\[
+                     N\otimes_D k=N\otimes_k K.
+\]
+These identifications respect the two $k$-actions. In particular the adjoint of the underlying $D$-map $u$ is computed by a $K_2$-linear self-equivalence of $N\otimes_k K_2$ reducing to the identity, followed by $\id\otimes\bar\xi$. Under the free-module adjunction the self-equivalence is given by the identity in the constant term and a map $N\to N[2]$ in the other term. Its action on the augmentation ideal is the identity, since that ideal has square zero. Consequently, as a map of $D$-modules,
+\[
+                   u=\id_N\otimes_k\xi+v
+\]
+where $v$ is the restriction of some $k$-linear map $N\to N[2]$.
+
+To finish, choose a decomposition of $N$ as a finite sum of suspensions $k[i]$. In this expression $v$ goes from index $i$ to $i-2$. Filter by increasing index. The map is triangular and on each graded summand the triangle \eqref{wi:P} is a suspension of \eqref{wi:xi}. Thus $P$ is perfect over $D$, and its adjoint map after reduction is an equivalence on each graded summand. This proves the claim for the underlying complexes, hence for the right $V$-modules.
+\end{proof}
+\section{A generator and its algebra}\label{wi:generator}
+
+\begin{proof}[Proof of Theorem~\ref{wi:main}, conclusion]
+Use Lemma~\ref{wi:kernel}. For $x\in\C=\Perf(A)$ write $x_i$ for its extension along $f_i$. The assignment
+\[
+                   Y(x)=x_1\otimes_{A_1}P
+\]
+is an exact functor to right $A_0$-modules with a natural identification $Y(x)\otimes_D k\simeq x$. It has perfect values. Indeed $Y(x)$ is perfect over $D$ by finite construction, and $A_0$ is smooth over $D$. Tensoring a finite construction of its diagonal with $Y(x)$ proves perfection over $A_0$.
+
+Restrict along $A\to A_0$ using $f_0$, denoting restriction by $r$. Tensoring \eqref{wi:xi} with $Y(x)$ over $D$ gives the natural triangle
+\[
+                    x[1]\longrightarrow rY(x)\longrightarrow x
+                             \xrightarrow{\,a_x\,}x[2]
+\]
+in $\C$. In particular $a$ is an absolute natural transformation. We need no compatibility with scalar multiplication on the input.
+
+By \cite[Theorem A]{Ge} there is a generator $h$ of $\C$ with $a_h=0$. A section of $rY(h)\to h$ extends by adjunction to an $A_0$-linear map $h_0\to Y(h)$ reducing to the identity. This is an equivalence because reduction is conservative over $D$ by \eqref{wi:xi}. Put $H=\End_\C(h)$. Applying the bimodule and using this equivalence gives a map of $E_1$-algebras over $D$
+\[
+      H\otimes_{k,f_1}D=\End_{A_1}(h_1)
+          \longrightarrow\End_{A_0}(Y(h))
+          \simeq\End_{A_0}(h_0)=H\otimes_{k,f_0}D .
+\]
+Base change for endomorphisms holds since these modules are perfect. On reduction the map is the equivalence induced by the diagonal, so it is an equivalence over $D$.
+
+Finally Lemma~\ref{wi:cart} and \cite[Lemma 5.1]{Ge} glue the two copies of $H$ to an algebra over $W$ perfect over its base. Smoothness follows by applying the compactness observation after that lemma to its diagonal. Its perfect category is the required lift.
+\end{proof}
+\section{Consequences}
+
+\begin{corollary}\label{wi:split}
+Let $\D$ be smooth proper over $k$ and suppose there is a $k$-linear functor $\D\to\C$ with a section of its counit. If $\D$ lifts to $W$, so does $\C$. This applies to an admissible inclusion $\C\to\D$ by taking its left adjoint.
+\end{corollary}
+\begin{proof}
+Write $b$ for the least finite torsion length with Serre coefficients, or $\infty$ if there is none. By \cite[Theorem B]{TH} one has $b(\D)\le b(\C)$. Use Theorem~\ref{wi:main}.
+\end{proof}
+
+\begin{corollary}\label{wi:cy}
+Suppose $S_\C\simeq[d]$ and $0\le d\le p$. If $\HH_i(\C/k)$ vanishes outside $[-d,d]$, then $\C$ lifts to $W$ if and only if its Hodge-to-de Rham spectral sequence degenerates. The implication from degeneration to lifting holds for $S_\C\simeq[d]$ without the bound or support assumption.
+\end{corollary}
+\begin{proof}
+By \cite[Proposition 3.4]{Ma} degeneration is equivalent to freeness of $\THH_*(\C)$ over $k[\sigma]$. The Serre coefficient changes only the shift, so Theorem~\ref{wi:main} gives the lift. The reverse implication with the stated range is \cite[Theorem 1.2]{Ma}. Alternatively a torsion summand of length $r\ge p$ would give two classes after reduction modulo $\sigma$ separated by $2r+1>2d$.
+\end{proof}
+
+For example $\HH^3(\C/k)=0$ suffices for a lift in every characteristic $p>0$. Outside the Calabi--Yau case, degeneration alone cannot give a lift. The directed algebra in \cite[\S4]{DA} has a full exceptional collection and has $b=1$ by the calculation there. Thus its ordinary topological Hochschild homology is free but its category has no lift.
+\begin{thebibliography}{TH}
+\bibitem[DA]{DA} \emph{Directed algebras and split counits in positive characteristic}, companion manuscript, preliminary version.
+\bibitem[Ge]{Ge} \emph{Generators in positive characteristic}, companion manuscript, preliminary version.
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[TH]{TH} \emph{Torsion in topological Hochschild homology with coefficients}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

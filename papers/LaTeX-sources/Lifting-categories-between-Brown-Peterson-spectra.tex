@@ -1,0 +1,366 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Lifting categories between truncated Brown--Peterson spectra}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\BP}{\mathrm{BP}}
+\newcommand{\THH}{\mathrm{THH}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\LMod}{\operatorname{LMod}}
+\newcommand{\RMod}{\operatorname{RMod}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\cc}{\operatorname{Fun}^{\mathrm L}}
+\newcommand{\allfun}{\operatorname{Fun}}
+\newcommand{\ct}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\ff}{\mathbb F_p}
+\newcommand{\br}[1]{\BP\langle #1\rangle}
+\newcommand{\opn}{\mathscr O}
+\newcommand{\eps}{\varepsilon}
+\title[Lifting categories between truncated Brown--Peterson spectra]{Lifting categories between truncated\\ Brown--Peterson spectra}
+\hypersetup{pdftitle={Lifting categories between truncated Brown-Peterson spectra}}
+\date{}
+\thanks{Preliminary manuscript. The argument is independent of the other manuscripts.}
+\begin{document}
+\begin{abstract}
+For each prime $p$ and each $n\ge0$ we construct a smooth proper left $\BP\langle n-1\rangle$-linear stable category whose reduction to $\mathbb F_p$ admits no left $\BP\langle n\rangle$-linear lift. The category has a finite exceptional collection. The obstruction is the absolute Hochschild operation dual to the $p^n$th power of the Bökstedt generator. We detect it on a finite diagram of perfect modules and adjoin a single exceptional object with that diagram as projection. For $n=1$ we give an application to a tower of projective bundles over the integers.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Fix a prime $p$ and put $k=H\ff$. As usual we use $k$ also for the ordinary prime field. Following Devalapurkar \cite{De}, choose $p$-complete $E_3$ forms $B_j$ of $\br{j}$ for $j\ge0$ and put $B_{-1}=k$. In particular $B_0=H\ZZ_p$. We use the augmentations to $k$.
+
+For an augmented $E_3$ ring $B$ let $\V_B=\LMod_B$, an $E_2$-monoidal presentable stable category, and write $\V=\Mod_k$. A left $B$-linear category means a left $\V_B$-module in presentable stable categories. Its reduction is
+\[
+                    \V\otimes_{\V_B}\X .
+\]
+Here $\V$ has its right action through extension of scalars. A lift is a category with an equivalence of this reduction to the prescribed category over $k$. This is the linearity convention of \cite[footnote 2]{De}.
+
+\begin{mainthm}\label{bp:main}
+For each $n\ge0$ there is a smooth proper left $B_{n-1}$-linear category $\X$ whose reduction has no left $B_n$-linear lift. The reduction can be chosen with a full finite exceptional collection of compact objects. The nonexistence holds for every choice of the upper form $B_n$.
+\end{mainthm}
+
+In particular this gives an affirmative answer to \cite[Remark 7]{De}. Working with the common reduction avoids any need to choose a map between the two truncated Brown--Peterson spectra. The obstruction applies to all lifts of the reduction, without a requirement to lift its exceptional collection.
+
+Here is the argument. Write $d=2p^n$. The nonzero absolute operation
+\[
+                    t\colon \id_{\V}\longrightarrow\id_{\V}[d]
+\]
+dual to $\sigma^{p^n}\in\pi_d\THH(k)$ has two properties.
+\begin{enumerate}
+\item It refines to a transformation of right $\V_{B_n}$-module functors.
+\item Its restriction along $\V_{B_{n-1}}\to\V$ is nonzero as a transformation of ordinary exact functors.
+\end{enumerate}
+The two properties use the same Milnor generator. The first produces an absolute transformation on every reduction from $B_n$. By the second one can choose a finite diagram over $B_{n-1}$ on whose reduction $t$ is nonzero. A one-object extension forces the operation on this diagram to vanish in any lift from $B_n$. The term \emph{absolute} always refers to forgetting to functors of stable categories, or equivalently to linearity over the sphere. The operation on a finite diagram includes all its coherences.
+\section{A class at two successive heights}\label{bp:operation}
+
+For an augmented connective associative ring spectrum $A\to k$, use the notation
+\[
+                       Q(A)=k\otimes_A k .
+\]
+For the three rings below we use the evident module structure on each copy of $k$. Tensor products without subscript are over $\Sp$.
+
+\subsection{Three endomorphism spectra}
+
+For the augmentation $B\to k$ write $r_B\colon\V_B\to\V$ for extension of scalars. There is a sequence of forgetful and restriction maps
+\begin{equation}\label{bp:three}
+  \End_{\cc_{\V_{B_n}}(\V,\V)}(\id)
+     \longrightarrow \End_{\cc(\V,\V)}(\id)
+     \longrightarrow \End_{\cc(\V_{B_{n-1}},\V)}(r_{B_{n-1}}).
+\end{equation}
+The first category uses right module functors. The other two use all colimit-preserving functors. Each term is the $k$-linear dual of $Q(A)$ for the corresponding ring in the sequence
+\begin{equation}\label{bp:rings}
+       A_- = k\otimes B_{n-1}^\op
+          \longrightarrow A_0=k\otimes k
+          \longrightarrow A_+=k\otimes_{B_n} k
+\end{equation}
+read in reverse order. In particular $Q(A_0)=\THH(k)$. We specify how to read these assertions with a braided monoidal base.
+
+The last category of \eqref{bp:three} is that of $(k,B_{n-1})$-bimodules by the module functor theorem \cite[Theorem 4.8.4.1]{HA}. The distinguished object is $k$ with right action through the augmentation. The middle term uses $(k,k)$-bimodules. Thus the second arrow is restriction along the first map in \eqref{bp:rings}.
+
+For the first category of \eqref{bp:three}, regard $\V$ as the category of left modules over the algebra $k$ in $\V_{B_n}$, with its right action. Indeed the free-module monad on $\V_{B_n}$ is $k\otimes_{B_n}-$, and the right action is tensoring with the scalar extension. The same module functor theorem identifies the first category with $k$-bimodules internal to $\V_{B_n}$. The forgetful functor to ordinary bimodules takes the identity to $k$. The ring $A_+$ denotes the opposite endomorphism ring of the free internal bimodule on the unit. Its underlying spectrum is $k\otimes_{B_n}k$ by the free-forgetful adjunction. The free bimodule is a compact generator, since mapping out of it takes the underlying spectrum. The ring map $A_0\to A_+$ on free bimodules is the canonical map to the relative tensor product. To see this, the left adjoint of forgetting sends the free ordinary bimodule on the sphere to the free internal bimodule on the unit. Applying the unit of this adjunction on the two free factors is precisely the balancing map. This also identifies restriction on endomorphisms of $k$. The braided structure permits the usual bimodule notation. Only the underlying map of spectra and its multiplicativity are used below. Finally
+\[
+                \Map_{\LMod_A}(k,k)=\Map_k(k\otimes_A k,k)
+\]
+by adjunction for the augmentation.
+
+\subsection{The bar class}
+
+\begin{lemma}\label{bp:bar}
+The composite
+\[
+                   \pi_d Q(A_-)\longrightarrow\pi_d Q(A_0)
+                             \longrightarrow\pi_d Q(A_+)
+\]
+is nonzero.
+\end{lemma}
+\begin{proof}
+We recall the subalgebra calculation for truncated Brown--Peterson spectra \cite[Proposition 2.3(3)]{ACH}. For $j\ge0$ the mod $p$ homology of $B_j$ embeds into the dual Steenrod algebra $\mathcal A_*=\pi_*(k\otimes k)$ with image
+\[
+ \begin{cases}
+   \ff[\bar\xi_1,\bar\xi_2,\ldots]\otimes
+        \Lambda(\bar\tau_{j+1},\bar\tau_{j+2},\ldots) & p\text{ odd},\\
+   \ff[\bar\xi_1^2,\ldots,\bar\xi_{j+1}^2,
+                       \bar\xi_{j+2},\bar\xi_{j+3},\ldots] & p=2 .
+ \end{cases}
+\]
+We use conjugate Milnor generators, placing the coefficients on the left. Completion at $p$ does not change this calculation. Exchanging left and right conventions applies the antipode and gives the same argument. The algebra $\mathcal A_*$ is free over each of the indicated subalgebras. Thus the map to $\pi_* A_+$ is quotient by the positive-degree part of the subalgebra for $B_n$. Indeed apply the free case of the Künneth spectral sequence to
+\[
+              k\otimes_{k\otimes B_n}(k\otimes k)
+                          \simeq k\otimes_{B_n} k .
+\]
+The quotient is exterior on $\bar\tau_0,\ldots,\bar\tau_n$ at odd $p$, and on $\bar\xi_1,\ldots,\bar\xi_{n+1}$ at $2$. All generators have odd degrees.
+
+Take the class
+\[
+            z=\begin{cases}
+                \bar\tau_n & p\text{ odd},\\
+                \bar\xi_{n+1} & p=2
+              \end{cases}
+                \qquad\text{of degree }d-1 .
+\]
+It comes from $\pi_* A_-$, by the calculation for $j=n-1$, or by $A_-=A_0$ if $n=0$. The opposite multiplication in $A_-$ does not affect its image. In $\pi_* A_+$ it is an indecomposable generator. Interchanging the two factors of $A_0$ at the quotient map, if using the opposite bimodule convention, changes its indecomposable part only by a sign.
+
+For clarity, the suspension of a positive-degree class in $\pi_*A$ gives a natural class one degree higher in $Q(A)$. Write $J=\fib(A\to k)$. Use the maps $J\to k\otimes_A J$ and the triangle
+\[
+                 k\otimes_A J\longrightarrow k\longrightarrow Q(A).
+\]
+In the degrees in question the boundary identifies the desired group with that of $k\otimes_A J$. In bar filtration one this suspension has class the corresponding indecomposable in $\Tor_1^{\pi_* A}(k,k)$. This follows also by applying the edge map for $k\otimes_A J$, which quotients $\pi_* J$ by products with the augmentation ideal.
+
+For $A_+$ the Künneth spectral sequence computing $\pi_* Q(A_+)$ has only even total degrees on its second page. In the tensor product of the resolutions for the exterior generators, one use of a generator contributes its odd degree plus one. The spectral sequence converges by connectivity and all differentials vanish. In particular the suspension of $z$ survives and is nonzero. Naturality of suspension applied to a preimage in $\pi_* A_-$ proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{bp:t}
+A generator $t$ of $\pi_{-d}\End_{\cc(\V,\V)}(\id)$ is the image of a transformation of right $\V_{B_n}$-module functors and restricts nontrivially along $r_{B_{n-1}}$.
+\end{proposition}
+\begin{proof}
+By Bökstedt's theorem \cite[Theorem IV.4.4]{NS}, $\pi_*\THH(k)=\ff[\sigma]$ with $|\sigma|=2$, so the middle group in Lemma~\ref{bp:bar} is one-dimensional. Dualize and use \eqref{bp:three}.
+\end{proof}
+\section{Finite detection}\label{bp:finite}
+
+\begin{lemma}\label{bp:detect}
+Let $G,G'\colon\A\to\Perf(k)$ be exact functors on a small stable category. A nonzero class of natural transformations $G\to G'$ is nonzero after restriction along a diagram $x\colon I\to\A$ from some finite poset $I$.
+\end{lemma}
+\begin{proof}
+We include the reduction to posets. There is a small poset $J$ with a map to $\A$ inducing fully faithful restriction on functors to $\V$. First use the last vertex map from the ordinary category of all simplices $D$ of $\A$, which is a localization by \cite[Theorem 11.9.11.4]{Ker}. Replace $D$ by the category $D'$ of pairs $(a,i)$ with $a\in D$ and $i\in\mathbb N$. Apart from identities the only arrows are those of $D$ going from a strictly lower index to a higher one. Restriction along the projection is fully faithful. In the left Kan extension at $a$ the string $((a,j),1_a)$ is final, since the maps into it from any $((b,i),b\to a)$ form a tail of $\mathbb N$. The counit therefore recovers the value at $a$.
+
+Finally take the poset $J$ of strings of nonidentity arrows of $D'$, including single vertices, ordered by passage to faces. Face inclusions are unique since indices strictly increase. Restrict along the last vertex $J\to D'$. To compute left Kan extension at $a\in D'$, the indexing objects are strings with an arrow from the last vertex to $a$. Appending that arrow if nonidentity gives a left adjoint to the inclusion of the strings ending at $a$ with structure map $1_a$. This subcategory is final with initial object $(a)$, so again the counit is invertible.
+
+Now $J$ is the filtered union of its finite full subposets $I$. Mapping complexes between the two diagrams on $J$ are the inverse limit of those on $I$. For each $I$ the mapping complex is perfect over $k$, since its end is computed on the finite set of strict chains with values perfect over $k$. Hence the limit is the linear dual of a filtered colimit of dual complexes. On homotopy groups it injects into the product of the groups at the finite stages. Full faithfulness of restriction to $J$ proves the assertion.
+\end{proof}
+
+For $I$ a finite poset let $\Y_I=\allfun(I,\V)$ and write $t_I$ for the transformation of its identity obtained by applying $t$ pointwise as a coherent transformation of diagrams.
+
+\begin{corollary}\label{bp:y}
+There exists a finite poset $I$ with a greatest element, together with a diagram
+\[
+            X\colon I\longrightarrow(\V_{B_{n-1}})^\omega ,
+\]
+such that its reduction $Y=r_{B_{n-1}}X$ satisfies
+\[
+                        (t_I)_Y\ne0\quad\text{in }\Ext^d_{\Y_I}(Y,Y).
+\]
+\end{corollary}
+\begin{proof}
+The nonzero restriction in Proposition~\ref{bp:t} remains nonzero on compact objects by the universal property of Ind-completion. Apply Lemma~\ref{bp:detect} to the reduction functor there and its shift. We may adjoin a greatest element and give it value zero since restriction to the original poset recovers the nonzero class. For a finite poset, diagrams with compact values are compact, by the same finite end calculation.
+\end{proof}
+\section{Restriction to a diagram category}\label{bp:restriction}
+
+\begin{lemma}\label{bp:contract}
+If $I$ is a finite poset with a greatest element, the pointwise map
+\[
+         \End_{\cc(\V,\V)}(\id)\longrightarrow
+                  \End_{\cc(\Y_I,\Y_I)}(\id)
+\]
+is an equivalence of spectra.
+\end{lemma}
+\begin{proof}
+Evaluation at a vertex followed by its free diagram construction provides a retraction on transformations, by restricting to a free diagram at that vertex and evaluating there. We compute the target. The free diagrams on $k$ at the vertices are compact generators. The spectral category on these generators has a copy of $k$ on each comparison, with the order reversed for covariant diagrams. We can replace $I$ by its opposite in the bimodule calculation.
+
+By the kernel description, the endomorphisms in question are those of the diagonal bimodule. A bimodule here is a diagram on $I^\op\times I$ of ordinary spectral $(k,k)$-bimodules. Indeed the category on the generators is the tensor product over the sphere of the free spectral category on the poset with the one-object category of $k$. The diagonal is the constant diagram of value $k$ on the intervals $(a,b)$ with $a\le b$, extended by zero. The intervals form a cosieve, so extension by zero is fully faithful by left Kan extension. The nerve of the interval poset is contractible. For a greatest element $u$ use the maps
+\[
+                         (a,b)\longrightarrow(a,u)\longleftarrow(u,u)
+\]
+natural in the interval. For the opposite order use the least element. Endomorphisms of this constant diagram are therefore just the endomorphisms of $k$ over $k\otimes k$. Evaluation on the interval $(a,a)$ is the equivalence, and taking the pointwise transformation is its inverse.
+\end{proof}
+
+For a fully faithful colimit-preserving functor $i\colon\Y_I\to\Z$ with a right adjoint $r$, write $\alpha_I$ for the restriction to $\Y_I$ of an absolute transformation $\alpha\colon\id_\Z\to\id_\Z[d]$. This restriction is defined by $\alpha i=i\alpha_I$ using full faithfulness. Naturality along the counit $ir\to\id$ gives
+\begin{equation}\label{bp:natural}
+                          r\alpha=\alpha_I r .
+\end{equation}
+Indeed apply $r$ to the naturality square, whose horizontal maps become equivalences. This is an equality of classes of coherent transformations. With a left adjoint $l$ one likewise has $l\alpha=\alpha_I l$.
+
+\begin{proposition}\label{bp:nonzero}
+Suppose $\Z=\V\otimes_{\V_{B_n}}\W$ is a reduction and $i\colon\Y_I\to\Z$ is fully faithful and $k$-linear, with a colimit-preserving right adjoint. Then there is an absolute transformation $\alpha$ of degree $d$ on $\Z$ whose restriction is a nonzero multiple of $t_I$.
+\end{proposition}
+\begin{proof}
+Choose the right module refinement $\widetilde t$ in Proposition~\ref{bp:t} and take
+\[
+                      \alpha=\widetilde t\otimes_{\V_{B_n}}\id_\W .
+\]
+For each $w\in\W$ denote the image of $(k,w)$ in the reduction by $\bar w$. Precomposition with the functor $V\mapsto V\otimes_k\bar w$ takes $\alpha$ to $V\mapsto t_V\otimes_k\bar w$, as a natural transformation on $\V$. This follows by tensoring the module transformation with the left module functor $\V_{B_n}\to\W$ determined by $w$.
+
+Some $w$ has $r\bar w\ne0$. Otherwise $r$ would vanish, since $r$ is colimit-preserving and linear over $k$ and pure tensors generate the relative tensor product under colimits. The generation follows also from the two-sided bar for the tensor product. The adjoint $r$ is linear by duality on perfect $k$-modules and colimit preservation.
+
+Equation \eqref{bp:natural} now shows that $\alpha_I\ne0$. In fact the restriction of $r\alpha$ along the indicated functor is $t\otimes_k r\bar w$. At a vertex with nonzero value $W$ this gives the transformation $t\otimes_k W$ on $\V$. A shift of $k$ is a retract of $W$, so this transformation has a shift of $t$ as a retract. It cannot vanish. By Lemma~\ref{bp:contract} and one-dimensionality in degree $d$, this proves the assertion.
+\end{proof}
+\section{Adjoining the exceptional object}\label{bp:glue}
+
+\begin{proof}[Proof of Theorem~\ref{bp:main}]
+Take $I,X,Y$ from Corollary~\ref{bp:y}, and abbreviate $B=B_{n-1}$. In $\allfun(I,\V_B)$ let $F$ be the left $\V_B$-linear functor out of $\V_B$ given by $a\mapsto a\otimes_B X$, using the monoidal product of $\V_B$ at each vertex. Let $\X$ be the left $\V_B$-linear category of triples
+\[
+                (a,U,\phi\colon U\to Fa),\qquad
+                  a\in\V_B,\quad U\in\allfun(I,\V_B).
+\]
+This is presentable and stable, with colimits taken componentwise. Its mapping spectrum from $(a,U,\phi)$ to $(a',U',\phi')$ is the fiber of
+\[
+       \Map(a,a')\oplus\Map(U,U')\longrightarrow\Map(U,Fa'),
+                \qquad (s,f)\longmapsto\phi'f-(Fs)\phi .
+\]
+There are fully faithful inclusions $i(U)=(0,U,0)$ and $j(a)=(a,Fa,\id)$. The projection triangle is
+\[
+                 i(\fib\phi)\longrightarrow(a,U,\phi)\longrightarrow j(a).
+\]
+In particular $i$ has left adjoint $(a,U,\phi)\mapsto U$ and right adjoint $(a,U,\phi)\mapsto\fib\phi$, both preserving colimits. One has $\Map(iU,ja)=0$ and $\Map(ja,iU)=\Map(Fa,U)$.
+
+We check smoothness, properness and reduction explicitly. The object $j(B)$ and the $i$-images of the free diagrams on $B$ form compact generators by these formulas and compactness of $X$. Order $j(B)$ first and the free diagrams by a reverse linear extension of the poset. The internal maps are zero backwards, are the unit on the diagonal and are perfect $B$-modules forwards. For the first row this follows by the finite end formula on $I$, since each value of $X$ is perfect and perfect modules are dualizable in $\V_B$. This proves properness. The diagonal bimodule of the finite enriched category of generators is perfect. Indeed the normalized two-sided bar relative to the vertex units uses strict chains of vertices. Its terms are exterior representables tensored with the finite products of the forward mapping objects, and its length is bounded by the number of vertices. This proves smoothness. The same finite presentation on generators commutes with extension of scalars. In detail, the category is generated under colimits by the indicated representables with the given internal maps, so extending scalars extends the internal category of generators. Those maps and their compositions reduce to the ones given by the same triple construction with $X$ replaced by $Y$, since finite ends and duals commute with extension.
+
+Write $\Z$ for the resulting reduction. Denote the inclusion of $\Y_I$ again by $i$ and its left adjoint by $l$. The object $e=j(k)$ is exceptional and
+\[
+                                l(e)=Y.
+\]
+If $\Z$ were a reduction from $B_n$, Proposition~\ref{bp:nonzero} would supply $\alpha$ with $\alpha_I=c t_I$ for $c\ne0$. Since $d>0$, one has $\alpha_e=0$ by exceptionality. Naturality for $l$ from \eqref{bp:natural} gives
+\[
+                     0=l(\alpha_e)=(\alpha_I)_Y=c(t_I)_Y ,
+\]
+contrary to Corollary~\ref{bp:y}. This proves the theorem.
+\end{proof}
+
+\begin{remark}
+The example has relative Hochschild homology concentrated in degree zero by additivity for the exceptional collection. Its Hodge-to-de Rham spectral sequence therefore degenerates. The obstruction above uses the action on a diagram of perfect objects and is compatible with this degeneration.
+\end{remark}
+\section{A smooth projective family over the integers}\label{bp:scheme}
+
+\begin{theorem}\label{bp:integral}
+For each prime $p$ there exists a tower of projective bundles $Z\to\Spec\ZZ$ such that $\operatorname{QCoh}(Z_{\ff})$ admits no left $B_j$-linear lift for any finite $j\ge1$. The perfect category of the special fiber has a full exceptional collection of line bundles.
+\end{theorem}
+\begin{proof}
+Use $n=1$ in the preceding argument. One can use $H\ZZ$ for the lower ring, since $H\ZZ\to H\ZZ_p$ is an equivalence on mod $p$ homology. The same $t$ of degree $2p$ admits a refinement at every height $j\ge1$. Indeed the image of the class $z$ of Lemma~\ref{bp:bar} is still an exterior generator in $\pi_*(k\otimes_{B_j}k)$. Thus the finite integral diagram from Corollary~\ref{bp:y} gives a category over $\ZZ$ with the same obstruction at all these heights.
+
+We recall the projective bundle construction of Orlov \cite[\S5.2]{Or}, in the relative form needed here. A category over $\ZZ$ on finitely many ordered exceptional generators with perfect forward maps and zero backward maps embeds in the perfect category of a tower of projective bundles over $\ZZ$, with the same assertion after reduction. To verify this, proceed by prepending one exceptional generator at a time, starting at $\Spec\ZZ$. Given an embedding of the later terms in $\Perf(S)$, let $P$ be the image of the left projection of the new generator to those terms. The projection exists because its module of forward maps is pointwise perfect, hence perfect by the finite bar resolution on the later vertices. Thus the forward maps to any later object $U$ must be $\Map_S(P,U)$.
+
+For a perfect complex $K$ on $S$ there is a projection $q\colon S\times(\bbP^1)^a\to S$, a bundle $W$ of rank at least two, and a shift $b$ such that
+\[
+                          Rq_*W=K[b].
+\]
+In fact represent a shift of $K$ by a bounded complex of vector bundles in cohomological degrees $0,\ldots,m$, using a relatively ample bundle over the affine base. When $m>0$, pull back to a new projective line factor with projection $q_1$. Denote the top term by $V$. Adjoin $q_1^*V\otimes\OO(-1)^{\oplus 2}$ to the penultimate term, mapping onto $q_1^*V$ by the two coordinates. The preceding differential has zero component in this new summand. The resulting complex pushes forward to the original one since the extra term is acyclic along the line. The last differential is surjective, so replace the last two terms by its kernel in degree $m-1$. Iterate. Extra summands $\OO(-1)$ on one further projective line allow the rank bound.
+
+Apply this construction with $K=P^\vee$. Take the projective bundle over the new base with direct image of $\OO(1)$ equal to $W$ and denote its composite with $q$ by $\pi$. Prepend $\OO(-1)[b]$ to the pullbacks of the later objects. This is exceptional, receives zero maps from these pullbacks, and has forward maps
+\[
+       \Map(\OO(-1)[b],\pi^*U)
+               =R\Gamma(S,P^\vee\otimes U)=\Map_S(P,U).
+\]
+The equality is natural in $U$, so identifies the gluing bimodule with all its actions. This proves the induction. The construction commutes with reduction by projective bundle cohomology and the split-local surjections in the vector bundle construction. The whole tower has a full exceptional collection of line bundles by the projective bundle formula.
+
+Apply the embedding to the category on compact objects constructed above. On the special fiber it is admissible by smoothness and properness. In particular the diagram category $\Y_I$ inside it embeds in $\operatorname{QCoh}(Z_{\ff})$ with both adjoints preserving colimits. Its left adjoint still takes $e$ to $Y$. A lift of the ambient category would now give the same contradiction by Proposition~\ref{bp:nonzero} and the unit of that left adjunction.
+\end{proof}
+\begin{thebibliography}{ACH}
+\bibitem[ACH]{ACH} G. Angelini-Knoll, D. L. Culver and E. Höning, \bibpaper{2106.06785}{Topological Hochschild homology of truncated Brown--Peterson spectra I}
+\bibitem[De]{De} S. K. Devalapurkar, \bibpaper{2303.00739}{Lifting to truncated Brown--Peterson spectra and Hodge-de Rham degeneration in characteristic $p>0$}
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher algebra}}, \S4.8.4.
+\bibitem[Ker]{Ker} J. Lurie, \href{https://kerodon.net/tag/01N8}{\emph{Kerodon}, \S11.9.11, The category of simplices}, Theorem 11.9.11.4.
+\bibitem[NS]{NS} T. Nikolaus and P. Scholze, \bibpaper{1707.01799}{On topological cyclic homology}
+\bibitem[Or]{Or} D. Orlov, \href{https://arxiv.org/pdf/1402.7364\#page=40}{Adv. Math. \textbf{302} (2016), 59--105, \S5.2}, \arxiv{1402.7364}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{The first negative group in dimension one}
+\newcommand{\Dtr}{\operatorname{Dtr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dlog}{\operatorname{dlog}}
+\newcommand{\Ser}{\operatorname{tr}^{S}}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bK}{\mathsf K}
+\newcommand{\Rr}{\mathcal R}
+\title[The first negative group in dimension one]{A rank bound for the first negative group\\ in Calabi--Yau dimension one}
+\hypersetup{pdftitle={A rank bound for the first negative group in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. We use the results on moving objects and cones in \cite{FI,TF,CM,NT} and the localization calculation in \cite{RE}.}
+\begin{document}
+\begin{abstract}
+Suppose a nonzero indecomposable smooth proper category in characteristic zero has Serre functor the shift by one and contains no spherical object. Over an algebraically closed field we prove that its first negative group is infinite cyclic. The change in the Grothendieck group under any field extension is a copy of the change in the multiplicative group. The proof starts with a family of cones depending on two parameters. The family descends to one variable. A pencil of maps recovers the minimal endpoint, which controls the degree of that variable. We propagate the resulting formula along the graph of nonzero morphisms.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic zero. Let $\C$ be an indecomposable nonzero smooth proper $k$-linear stable $\infty$-category with a fixed Serre identification $S\simeq[1]$. All categories are small and idempotent-complete. A spherical object here has one-dimensional self-extension spaces in degrees zero and one and no others. Assume throughout, except where indicated, that $\C$ contains no spherical object.
+
+Write $K_i$ for nonconnective algebraic $K$-theory. Put $\C_X=\C\otimes_k\Perf(X)$, with $\C_F$ denoting extension to a field $F$.
+
+\begin{mainthm}\label{rb:fields}
+There exists $\gamma\in K_{-1}(\C)$ with nonzero Dennis trace such that
+\[
+                            K_{-1}(\C_F)=\ZZ\gamma_F\simeq\ZZ\qquad(F/k\text{ any field extension}).
+\]
+For every field extension $F/k$ there is a natural isomorphism
+\begin{equation}\label{rb:iso}
+  F^\times/k^\times \xrightarrow{\ \sim\ }
+     K_0(\C_F)/K_0(\C),\qquad
+                         a\longmapsto [a]\gamma .
+\end{equation}
+In particular the first negative trace is injective.
+\end{mainthm}
+
+It is unknown here whether a category satisfying these hypotheses exists. By \cite{SO} the case with a spherical object gives an elliptic curve, so in general $K_{-1}$ is either zero or infinite cyclic. The argument for both theorems is independent of that classification and of the periodic results of \cite{RS,FO}.
+
+\begin{mainthm}\label{rb:schemes}
+For any smooth separated scheme $X$ of finite type over any field extension $F/k$, exterior products give an isomorphism
+\[
+                   K_0(X)\xrightarrow{\ \cdot\gamma\ }
+                               K_{-1}(\C_X)
+\]
+and a surjection
+\[
+   \big(K_0(X)\otimes_\ZZ K_0(\C)\big)
+              \oplus K_1(X) \longrightarrow K_0(\C_X),
+               \qquad (v,a)\longmapsto \boxtimes(v)+a\gamma .
+\]
+These assertions hold also with any closed support on $X$.
+\end{mainthm}
+
+The starting point is \cite{NT}. There is a curve of objects of minimum size with logarithmic trace form. For two independent points of this curve, a cone construction gives an indecomposable family over the square. The argument of \cite{CM} supplies a rational first integral. We descend the cone to this one variable using Tsen's theorem. Localization shows that the variation of either endpoint is a unit times a single negative class. A pencil of maps forces the rational function on a minimal endpoint to have degree one when the parameter separates isomorphism classes. This last assertion gives integral control of the generator.
+
+The extension from a minimum to all objects uses two facts. For a nonzero noninvertible map between indecomposable objects, every summand of the cone has nonzero total maps with both endpoints. Moreover the size of the cone is strictly less than the sum of the sizes of the endpoints, in a suitable order, when the endpoints are mouths of distinct components up to shift. These facts make an induction on distance possible even for decomposable cones.
+\section{Variation over fields}\label{rb:setup}
+
+For $F/k$ put $A(F)=K_0(\C_F)$, and write $A(k)$ also for its image in $A(F)$. For a subgroup $L\subset K_{-1}(\C)$ define
+\begin{equation}\label{rb:el}
+       A_L(F)= A(k)+
+           \im\big(F^\times\otimes_\ZZ L\longrightarrow A(F)\big).
+\end{equation}
+All occurrences of $[a]$ for $a\in F^\times$ refer to the class of the unit in $K_1(F)$. We place it on the left. We record three elementary observations.
+
+\begin{lemma}\label{rb:des}
+\begin{enumerate}
+\item Scalar extension on $K_i(\C)$ from $k$ is injective for every $i$.
+\item For $F'/F$ finite the transfer takes $A_L(F')$ into $A_L(F)$.
+\item If $F=k(U)$ for a smooth integral curve and a class is in $A_L(F)$, its boundary at every point of the smooth completion belongs to $L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion spread a vanishing to a finitely generated subalgebra by continuity of $K$-theory \cite{BGT}, then specialize at a $k$-point. The second follows from the projection formula and the norm on $K_1$ of fields. For the third use the boundary convention of \cite[Section 2]{RE},
+\[
+                     \partial_p([a]\beta)=\ord_p(a)\beta
+                               \qquad(\beta\in K_{-1}(\C)).
+\]
+\end{proof}
+
+We recall the rational function field calculation of \cite[Section 3]{RE}. Every $w\in A(k(t))$ is uniquely of the form
+\begin{equation}\label{rb:line}
+                   w=w_0+\sum_{b\in k}[t-b]\gamma_b
+\end{equation}
+with $w_0\in A(k)$ and finitely many nonzero $\gamma_b\in K_{-1}(\C)$. Indeed take the boundaries at the finite points, subtract the displayed terms, and use localization and polynomial invariance. None of these observations needs a Serre dimension assumption.
+
+For an object $X$ over the generic point of a smooth variety, let $\omega_X$ be the Serre trace of its Kodaira--Spencer class. This is a rational one-form over $k$. By \cite[Section 2]{FI} it is the pairing of the one-form part of the Hochschild character with the opposite volume. It is additive in the class and commutes with field extension. Write $\omega_w$ for the corresponding one-form on a class. We use
+\begin{equation}\label{rb:log}
+           \omega_{[a]\beta}=c(\beta)\,\frac{da}{a},\qquad
+                c(\beta)=\big\langle \Dtr(\beta),\eta^\op\big\rangle
+\end{equation}
+with a consistent overall sign. This follows by the exterior product formula for the trace and the trace of a unit. Equivalently \eqref{rb:log} follows by pullback from the calculation on $\GG_m$ in \cite[Section 6]{RE}. These formulas apply over all extensions by continuity.
+
+\begin{lemma}\label{rb:detect}
+If $c(\gamma)\ne0$, the map \eqref{rb:iso} is injective for every $F/k$.
+\end{lemma}
+\begin{proof}
+If $[a]\gamma$ comes from $A(k)$ then $da=0$ by \eqref{rb:log}. In characteristic zero the kernel of the universal derivation on $F$ is the relative algebraic closure of $k$, which here is $k$.
+\end{proof}
+\section{Parameters separating isomorphism classes}\label{rb:parameters}
+
+We will use \cite[Theorems A and B]{FI} in the following form. Over an algebraically closed extension of $k$ every indecomposable is either constant or the pullback of an object at the generic point of a smooth integral curve with nonzero trace form. Indeed apply the bounded parametrization to its dimension of total maps from a generator. In a nonconstant stratum one uses the transverse curve from the proof of the cited theorem. Its Kodaira--Spencer class is nonzero, so the trace form is nonzero by the formula of \cite[Theorem A]{FI}. An object is called constant if it comes from $k$.
+
+For any infinite field, two objects isomorphic over an extension are isomorphic over the field itself. To recall the argument, isomorphisms form an open in the finite-dimensional space of degree-zero maps. One can test invertibility on maps from a generator. The nonempty open has a rational point.
+
+\begin{lemma}\label{rb:tsen}
+Let $K$ be a function field of one variable over $k$. A geometric indecomposable over $\bar K$ whose isomorphism class is invariant under $\operatorname{Gal}(\bar K/K)$ is defined over $K$.
+\end{lemma}
+\begin{proof}
+Descend to a finite extension and restrict scalars to $K$. The resulting object becomes a sum of $n$ copies of the given object over $\bar K$, where $n$ is the extension degree. Its finite-dimensional degree-zero endomorphism algebra modulo the radical is therefore a form of the matrix algebra of size $n$. Here the radical commutes with separable extension, since the radical is nilpotent and the semisimple quotient is separable. By Tsen's theorem \cite{Ts} the matrix algebra is split. Lift a rank-one idempotent across the radical and take its image. After extension the idempotent gives one copy, by decomposition into indecomposables.
+\end{proof}
+
+For a family on an integral curve we say the parameter \emph{separates classes} if two geometric generic points in any common algebraically closed field with isomorphic members coincide. A point is generic here when the map from the field has dense image.
+
+\begin{proposition}\label{rb:param}
+\begin{enumerate}
+\item Every curve of geometrically indecomposable objects with nonzero generic trace form is generically the pullback along a finite extension of curve fields of one whose parameter separates classes.
+\item For every $F/k$, a geometrically indecomposable object over $F$ is constant or the pullback along an inclusion $k(U)\subset F$ of an object on a curve as in \textup{(i)} with parameter separating classes.
+\item Every object over $F$ is a finite sum of restrictions of scalars of geometrically indecomposable objects over finite extensions of $F$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Start with a family $B$ over an affine smooth curve $V$ as in \textup{(i)}, shrinking as necessary. The equivalence relation on geometric points given by isomorphism is constructible, by stratifying for Hom base change and using the inverse equations. It has finite fibers. Otherwise an infinite fiber over an algebraically closed extension would contain an open of a curve and the family would become generically constant over that extension, contradicting nonzero variation.
+
+Here is an explicit quotient at the generic point. Embed $V$ into affine space with coordinates $b_1,\ldots,b_l$. For a geometric generic $v$ form the polynomial
+\[
+          \prod_{v'\sim v}
+                     \left(T_0+\sum_{j=1}^l b_j(v')T_j\right).
+\]
+The points in this finite set are algebraic over $k(v)$ by constructibility, and all are generic since a constant member has zero variation. Galois invariance gives coefficients in $k(v)=k(V)$. The construction commutes with embeddings into algebraically closed extensions. By unique factorization equality of the coefficients on generic points is equivalent to isomorphism of the members. These coefficients generate a field $K$ of transcendence degree one, since the fibers are finite. It follows that the geometric generic isomorphism class is invariant over $K$. By Lemma~\ref{rb:tsen} take a representative over $K$. Its pullback to $k(V)$ is isomorphic to the original family there by the open isomorphism argument. The descended parameter separates classes, and its trace form pulls back to the original one. This proves \textup{(i)}.
+
+For \textup{(ii)} match the given object over $\bar F$ by the first paragraph of this section and use \textup{(i)}. In the nonconstant case its generic parameter is Galois invariant, since the object is defined over $F$ and the parameter separates classes. It therefore lies in $F$. Descend the isomorphism as above.
+
+For \textup{(iii)} decompose the object after extension to $\bar F$. Each orbit of geometric summands, counted first without multiplicities, has a representative defined over the fixed field of its stabilizer. Indeed in the nonconstant case apply \textup{(i)} and the same parameter argument to this stabilizer. The field is finite over $F$, since the orbit is finite and the stabilizer contains an open subgroup by finite presentation. The restriction of scalars of this representative realizes exactly the orbit after extension. Now repeat according to multiplicity and descend the isomorphism. In particular no division by the field degree is required.
+\end{proof}
+\section{A class in one variable}\label{rb:law}
+
+\begin{proposition}\label{rb:two}
+Let $X,Z$ be objects over the function fields of two smooth integral curves $U,V$ over $k$. Suppose both trace forms are nonzero and the form of $Z$ has a pole on the smooth completion. Put $K=k(U\times V)$. Suppose that over $K$ there is a geometrically indecomposable $Y$ with
+\[
+            [Y]=\epsilon [X]+\epsilon'[Z],\qquad
+                           \epsilon,\epsilon'\in\{1,-1\}.
+\]
+Then for some $\delta\in K_{-1}(\C)$ with $c(\delta)\ne0$, there are nonconstant rational functions $q$ on $U$ and $r$ on $V$ such that
+\begin{align}
+           \epsilon[X]&\equiv [q]\delta\pmod{A(k)},\label{rb:left}\\
+           \epsilon'[Z]&\equiv [r]\delta\pmod{A(k)}.\label{rb:right}
+\end{align}
+These equalities are in the respective groups over the two curve fields. In addition $Y$ itself is a pullback from $k(t)$ via $t=q(u)r(z)$ for $u,z$ the parameters on $U,V$.
+\end{proposition}
+
+\begin{proof}
+Write $\alpha=\epsilon\omega_X$ and $\alpha'=\epsilon'\omega_Z$. We use the first integral argument of \cite[Theorem 4.1]{CM} for two possibly different curves. Take the rational vector fields $v,w$ dual to $\alpha,\alpha'$ on the respective curves and put $D=v-w$ on $K$. The trace form of $Y$ is the sum of the pullbacks of $\alpha,\alpha'$. By Proposition~\ref{rb:param}(ii) match $Y$ over $K$ with an object on a curve whose parameter separates classes. Its parameter is generic since the sum of the forms is nonzero. The image of the function field of that curve is contained in $K$ and killed by $D$, as its nonzero trace form pairs to zero with $D$.
+
+It follows that $K^D$ has transcendence degree one. The matching curve gives the lower bound, and $D\ne0$ gives the upper bound. The field $K^D$ is relatively algebraically closed in $K$ and is the function field of a smooth projective curve $T$. Indeed the relative algebraic closure of $k(a)$ in $K$ is finite over $k(a)$ for any transcendental $a\in K^D$.
+
+The commuting fields $v,w$ induce the same nonzero vector field $h$ on $T$. The induced rational map $p\colon\overline U\times\overline V\dashrightarrow T$ is dominant in each variable. The differential dual to $h$ pulls back to $\alpha+\alpha'$ with pullbacks understood. In particular $h$ is regular. To see this, $p$ is regular away from finitely many points by properness and regularity in codimension one. Evaluate the derivative in the first direction $v$ along a general complete second curve in the regular locus. This gives a regular section agreeing generically with the pullback of $h$. The second curve maps surjectively to $T$, ruling out any pole of $h$.
+
+The differential dual to $h$ has a pole, by restriction to that same second curve. Hence $T$ has genus zero. The pole of $\alpha'$ has order one by the logarithmic bound of \cite[Theorem C]{RE}. A double zero of $h$ is impossible, since pullback of a double pole in characteristic zero has order at least two. Choose the coordinate $t$ on $T$ with the two simple zeros at $0,\infty$. The dual differential is a nonzero multiple of $dt/t$. Therefore
+\[
+                             p^*t=q(u)r(z)
+\]
+for nonconstant rational functions on the two curves. Indeed restrict to each variable with the other fixed at a general point. The ratio of $p^*t$ to the product of the resulting functions has zero differential, hence is constant, which can be absorbed in $q$.
+
+The field of the matching curve was contained in $K^D=k(t)$. Thus $Y$ is the pullback of an object over $k(t)$. Denote its class by $W$.
+
+Write $W$ as in \eqref{rb:line}. We claim $\gamma_b=0$ for every $b\ne0$. Specialize $z$ to a general closed point of $V$. This is legitimate for the equality of classes by continuity on the surface and restriction to a dense open of the fiber. In $A(k(U))$ we obtain
+\[
+          \epsilon[X]+\epsilon'[Z_z]
+                       =W_0+\sum_b[q(u)r(z)-b]\gamma_b .
+\]
+The boundary of $[X]$ vanishes off a fixed finite set. For $b\ne0$ the nonempty fiber $q(u)=b/r(z)$ avoids this set for general $z$, and is disjoint from the fibers for the other terms. The fiber is reduced by separability for general $z$. Taking the boundary at any of its points gives $\gamma_b=0$ integrally. Thus $W=W_0+[t]\delta$ with $\delta=\gamma_0$. Specializing in each variable gives \eqref{rb:left} and \eqref{rb:right}. Equation~\eqref{rb:log} and nonzero variation give $c(\delta)\ne0$.
+\end{proof}
+
+\section{The graph of dimension functions}\label{rb:graph}
+
+We recall the necessary structure of objects from \cite{TF,CM}. An Auslander--Reiten component is a ray, with vertices $x=x_1,x_2,\ldots$ numbered from its mouth. Distinct shifts of a component are disjoint. Every mouth lies on a curve of mouths as in \cite[Theorem 7.1]{TF}. Its trace form is nonzero and the numbers below are unchanged along the curve. Write
+\[
+            H(a,x)=\sum_j\dim\Ext^j(a,x),\qquad
+            b(a,x)=H(a,x)-2\,{\bf1}_{a\simeq x[i]\text{ for some }i}
+\]
+for mouths $a,x$. The second number is the total dimension with one variable moved generically on its curve. We have
+\begin{equation}\label{rb:ray}
+ H(a_l,x_n)=ln\, b(a,x)+
+               2\min(l,n)\,{\bf1}_{a\simeq x[i]\text{ for some }i}.
+\end{equation}
+The function $b$ is symmetric and is unchanged by shifts in either variable. In particular $b(x,x)>0$ for every mouth under our nonspherical hypothesis. This holds over algebraically closed extensions as well, since a spherical object could be spread and specialized to one over $k$.
+
+For any object extend $b$ additively in both variables, with $x_n$ contributing $n$ times $x$. The \emph{tuple} $\beta(x)$ of a mouth is the function $a\mapsto b(a,x)$ on mouths. For any object $T$ use the same convention for $\beta(T)$. Choose a generator $G$. Then $b(G,x)>0$ for every mouth, since it is the size of a generic member of its curve tested by $G$. There are only finitely many tuples of mouths at bounded $b(G,-)$ by \cite[Lemma 3.1]{CM}.
+
+\begin{lemma}\label{rb:ext}
+The set of tuples of mouths and the values of $b$ on pairs of tuples are unchanged by algebraically closed extension.
+\end{lemma}
+\begin{proof}
+Over $k$, $b$ descends to pairs of tuples by symmetry. At each bound for $b(G,-)$ choose finitely many mouths over $k$ distinguishing the tuples. On mouths these tests and the bound are constructible in finite type families. Indeed the dimensions of cohomology of a perfect complex are constructible, and isomorphisms are tested by the inverse equations after stratifying for base change. For the correction in \eqref{rb:ray}, the shifts to compare are bounded by the degrees of maps from $G$ locally on a finite type base. Recognition of a mouth is constructible by testing indecomposability and the middle term of the almost split triangle as in \cite[Theorem 7.1]{TF}.
+
+It follows by spreading and specialization that every mouth over an algebraically closed extension matches a tuple over $k$ on this finite list. For two such mouths, using a bound containing both, $b$ must have the value prescribed by their two labels. Any failure would persist at a closed point of a common finite type parameter space over $k$. One can include any further fixed test over $k$ in this argument, so the labels are compatible for different bounds. Taking the second mouth arbitrary over the extension verifies the assertion for the full tuples.
+\end{proof}
+
+Use the tuples of mouths as vertices of a graph, joining distinct vertices $B,C$ if $b(B,C)>0$. The graph is connected. Otherwise the objects in one union of components and those in its complement give an orthogonal decomposition by \eqref{rb:ray} and decomposition into indecomposables. In detail, in the two subcategories take sums of vertices of rays whose mouths have the specified tuples. They are closed under shifts, and a cone between objects of either subcategory is orthogonal to the other, hence belongs to the same subcategory. This would decompose $\C$.
+
+Order tuples, including tuples of sums, lexicographically, first by $b(G,-)$ and then by $b(a,-)$ for a fixed well-ordering of the mouths over $k$. Denote the resulting order by $<$, and write $B_0$ for the minimum tuple of a mouth. The order respects addition. Every nonempty set of mouth tuples has a minimum by finiteness at each bound. We will use strict inequalities only between tuples or their finite sums.
+
+\begin{lemma}\label{rb:strict}
+Let $f\colon x\to z$ be a nonzero map between mouths in distinct components up to shifts over any algebraically closed extension. Put $T=\cofib(f)$. Then
+\begin{enumerate}
+\item $\beta(T)<\beta(x)+\beta(z)$.
+\item Every nonzero summand $A$ of $T$ has $H(A,x)>0$ and $H(A,z)>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For each test $a$ the difference $b(a,x)+b(a,z)-b(a,T)$ is twice the total rank on maps from a generic member of the curve of $a$, by \cite[Proposition 2.1]{CM}. These ranks cannot all vanish by \cite[Theorem A]{CM}. Indeed the only nonzero maps with that property between mouths are the almost vanishing maps, which have target the shift of the source by one. The strict inequality follows, using Lemma~\ref{rb:ext} to identify the tuples.
+
+If $H(A,z)=0$, the projection $T\to A$ factors through the connecting map $T\to x[1]$. Hence $A$ splits off $x[1]$, and indecomposability would force the connecting map to be a split epimorphism. This gives $f=0$. If $H(A,x)=0$ the inclusion of $A$ in $T$ lifts to $z$ and the same argument forces $z\to T$ to be a split monomorphism.
+\end{proof}
+
+Every summand in the second assertion thus has mouth tuple either equal or adjacent to each endpoint tuple. Another consequence used below concerns a third mouth $v$. If $H(v,x)=0$ and $H(v,z)>0$, then $H(v,T)>0$ by exactness. At least one summand of $T$ therefore has mouth tuple equal or adjacent to that of $v$.
+\section{The degree of a minimal parameter}\label{rb:minimal}
+
+A mouth of tuple $B_0$ will be called minimal. The following uniqueness statement concerns maps between two fixed objects.
+
+\begin{lemma}\label{rb:pencil}
+Work over an algebraically closed extension $E/k$. Let $A,B$ be nonisomorphic objects over $E$. If the cofibers of $f_0,f_1\colon A\to B$ are minimal, then the two cofibers are isomorphic.
+\end{lemma}
+\begin{proof}
+Consider the family $T_s$ of cofibers of $(1-s)f_0+sf_1$ over $\bbA^1_E$. Every fiber is nonzero since $A,B$ cannot become isomorphic. The geometric generic member has tuple at most $B_0$. In detail, for any mouth $a$ take an independent generic member $a'$ of its curve. For both $T_0$ and the generic member the value of $H(a',-)$ equals $b(a,-)$, by \eqref{rb:ray} and independence. Upper semicontinuity of total cohomology on the parameter line after this extension gives the inequality for that coordinate. This also gives it for $G$ by additivity of $b$. Thus the geometric generic member is a minimal mouth, by positivity of the tuple order and minimality.
+
+The class of the family is the difference of the classes of the two fixed objects. Its trace form over $E$ vanishes. The geometric generic member is therefore constant over $E$ by the parametrization at the start of Section~\ref{rb:parameters} applied over $E$. Indeed a generic point of a nonconstant curve with nonzero trace form would have nonzero pullback form in characteristic zero. Call the constant object $T$.
+
+By semicontinuity with test $T$,
+\[
+           H(T,T_i)\ge H(T,T)= b(T,T)+2,\qquad i=0,1.
+\]
+Since the three mouths have the same tuple, \eqref{rb:ray} forces $T_i$ to be a shift of $T$. Finally $\dim\Ext^j(G,T_i)\ge\dim\Ext^j(G,T)$ for every $j$. A nonzero finitely supported sequence cannot dominate a distinct translate of itself. Both shifts are zero.
+\end{proof}
+
+\begin{corollary}\label{rb:degree}
+In Proposition~\ref{rb:two} suppose $Y$ is the cofiber of a map
+$X\to Z[j]$, the geometric generic member of $Z$ is minimal, and its parameter separates classes. Then $r$ has degree one.
+\end{corollary}
+\begin{proof}
+Take an independent generic $u$ and two points $z_0,z_1$ above a common geometric generic value of $r$, all in an algebraically closed extension. Both pairs are generic in the product. The two cofibers are isomorphic since $Y$ is pulled back via $q(u)r(z)$. Denote the common object by $B$. Rotating the two triangles gives maps
+\[
+                             B\longrightarrow X_u[1]
+\]
+whose cofibers are $Z_{z_i}[j+1]$. The endpoints are nonisomorphic, since the trace form of $B$ has a nonzero contribution from the $z$ variable and $X_u[1]$ is constant in that direction. Lemma~\ref{rb:pencil} yields $Z_{z_0}\simeq Z_{z_1}$. Therefore $z_0=z_1$. Separability proves the assertion.
+\end{proof}
+\section{Propagation}\label{rb:prop}
+
+Choose a curve $U_0$ with family $R$ of mouths of tuple $B_0$ as in \cite[Theorem 7.1]{TF}. Its trace form has a pole by the proof of \cite[Theorem A]{NT}. To specify the dependence precisely, $B_0$ may be chosen to be the minimum there. Put first in the well-order the finite set of tie-breaking tests used in \cite[Theorem B]{CM}. The proof of \cite{NT} applies to the resulting curve since every nonzero nonisomorphism between its members up to shift has indecomposable cone, and in the absence of spherical objects each member has a negative self-extension.
+
+Replace the curve by its parameter separating classes as in Proposition~\ref{rb:param}(i), retaining the notation $U_0,R$. The new trace form has a pole since its pullback does. The geometric generic member is still minimal. At independent generic points of $U_0$ there is a nonzero map between the two members up to shift, since $b(B_0,B_0)>0$. The members are distinct even up to shift by their nonzero variations in independent directions. A map may be chosen over the function field of the square, since extension spaces commute with field extension. Lemma~\ref{rb:strict} shows that the cone is geometrically indecomposable. Indeed two nonzero summands would have total tuple at least $2B_0$. Proposition~\ref{rb:two} supplies $\gamma$ with $c(\gamma)\ne0$ and
+\begin{equation}\label{rb:base}
+                 [R]\equiv [r]\gamma\pmod{A(k)}
+\end{equation}
+over $k(U_0)$ for a nonconstant rational function $r$, absorbing a sign by inversion. By Corollary~\ref{rb:degree}, $r$ has degree one, so gives a coordinate on the smooth completion of $U_0$. In particular at its zero $p$ we have
+\begin{equation}\label{rb:primitive}
+                                 \partial_p[R]=\gamma .
+\end{equation}
+Fix $L=\ZZ\gamma$.
+
+Call a tuple $B$ \emph{controlled by $L$} in this section if for every extension $F/k$ and every object $X$ over $F$ which is geometrically a mouth of tuple $B$, one has $[X]\in A_L(F)$. For this condition it suffices to consider objects at the generic point of smooth integral curves with nonzero trace form. Indeed Proposition~\ref{rb:param}(ii) represents any such object over $F$ by a constant or a pullback from such a curve. In the second case the geometric generic member of the curve is a mouth of the same tuple, by Lemma~\ref{rb:ext}. 
+
+\begin{lemma}\label{rb:allclasses}
+Suppose that for an object $T$ over $F$ all its geometric summands have mouth tuples controlled by $L$. Then $[T]\in A_L(F)$.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{rb:param}(iii) and Lemma~\ref{rb:des}(ii) it suffices to treat geometrically indecomposable $T$. Let $x$ be the mouth of its geometric component, and let $n$ be its position on the ray. The isomorphism class of $x$ is invariant over $F$ by uniqueness. Thus $x$ descends to $F$ by the separating parameter argument of Proposition~\ref{rb:param}, including the constant case.
+
+The successively numbered vertices of this ray have representatives over $F$ with classes $i[x]$ at position $i$. Indeed start with $x$ and the zero object at position zero. Given the vertices at positions $i-1,i$, form the almost split triangle at the $i$th by the extension dual to the residue functional. This functional is defined over $F$ as the normalized trace of left multiplication on the degree-zero endomorphism algebra. Geometrically the middle term is the sum of the preceding and the following vertex. The preceding vertex splits off over $F$, since being a summand is tested by invertibility of a composite, an open condition on pairs of maps over an infinite field. The complement realizes the next vertex, with the required class by additivity. In particular $T$ is isomorphic over $F$ to the representative at position $n$, so $[T]=n[x]\in A_L(F)$.
+\end{proof}
+
+\begin{proposition}\label{rb:every}
+All tuples are controlled by $L$.
+\end{proposition}
+\begin{proof}
+First consider the tuples at distance at most one from $B_0$, including $B_0$ itself. If some fail the assertion, take the smallest such $B$, and a witnessing curve of mouths $X$ with nonzero trace form. Work over the product of this curve with $U_0$. At independent generic points the two members $x$ of $X$ and $z$ of $R$ are in distinct components up to shift. Indeed if they were in the same component up to shift they would be shifts of one another since both are mouths, contradicting their trace forms. There is a nonzero map $x\to z[j]$ for some $j$, also when $B=B_0$ by $b(B_0,B_0)>0$.
+
+Take its cone $T$. At least one geometric summand has mouth tuple failing the assertion. Otherwise Lemma~\ref{rb:allclasses}, the equality of classes in the triangle and \eqref{rb:base} would give $[X]\in A_L$ over the product field. Specializing the $U_0$ parameter at a general closed point gives this over the original curve field, a contradiction. Here and below such specialization follows by spreading the equality and the finitely many units over an open in the product.
+
+Every summand of $T$ has mouth tuple at distance at most one from $B_0$ by Lemma~\ref{rb:strict}(ii). The summand failing the assertion thus contributes at least $B$. A further summand would contribute at least $B_0$, which contradicts
+\[
+                              \beta(T)<B+B_0 .
+\]
+So $T$ is geometrically indecomposable. Apply Proposition~\ref{rb:two} to $X,R,T$. Write $r'$ for the resulting rational function on $U_0$ and $\delta$ for the resulting negative class. Corollary~\ref{rb:degree} gives $\deg r'=1$. Equation~\eqref{rb:primitive} now gives
+\[
+                    \pm\gamma=\ord_p(r')\delta .
+\]
+The order is nonzero and hence $\pm1$. Thus $\delta=\pm\gamma$. Hence $[X]\in A_L$ over its curve field, again a contradiction.
+
+For the general step take the least distance $d\ge2$ of any failure and a smallest failing tuple $B$ at that distance. Choose a smallest tuple $C$ at distance $d-1$ adjacent to $B$. Let $D$ be a neighbor of $C$ at distance $d-2$. Work over the function field of a witnessing curve for $B$ and choose a mouth $z$ over $k$ of tuple $C$. With $x$ the generic member of the witnessing curve, choose a nonzero map $x\to z[j]$ and let $T$ be its cone. All geometric summands of $T$ have mouth tuples at distance $d-1$ or $d$, by adjacency or equality with the endpoints. At least one fails the assertion, since otherwise the class of $x$ belongs to $A_L$ by Lemma~\ref{rb:allclasses}. It contributes at least $B$.
+
+Test now by a mouth of tuple $D$. It is orthogonal to $x$ by distance and has nonzero total maps to $z[j]$. Thus at least one summand of $T$ has mouth tuple at distance $d-1$, by the last observation of Section~\ref{rb:graph}. It contributes at least $C$ by the choice of $C$, since its tuple is adjacent to $B$. These two contributions are distinct, so
+\[
+                          B+C\le\beta(T)<B+C .
+\]
+This contradiction proves the proposition by connectedness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rb:fields}]
+Proposition~\ref{rb:every} and Lemma~\ref{rb:allclasses} give
+\[
+                          A(F)=A_L(F)\qquad(F/k\text{ arbitrary}).
+\]
+This proves surjectivity in \eqref{rb:iso}. Lemma~\ref{rb:detect} gives injectivity. Now apply the displayed equality to $F(t)$. For any $\beta\in K_{-1}(\C_F)$ the boundary of $[t]\beta$ at $t=0$ equals $\beta$. Every such boundary is an integer multiple of $\gamma_F$ by the valuation formula over $F$. Since $c(\gamma)\ne0$ we obtain
+\begin{equation}\label{rb:neg}
+              K_{-1}(\C_F)=\ZZ\gamma_F\simeq\ZZ
+\end{equation}
+for every $F$, including $k$. This proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{rb:lower}
+For every extension $F/k$ one has $K_{-i}(\C_F)=0$ for $i\ge2$.
+\end{corollary}
+\begin{proof}
+The boundary from $K_{-1}(\C_{F(t)})$ onto $K_{-2}(\C_F)$ is zero by \eqref{rb:neg}, since its generator is constant. Surjectivity follows by multiplication with $[t]$. Iterate the argument in lower degrees.
+\end{proof}
+\section{Smooth schemes}\label{rb:schemesec}
+
+\begin{proof}[Proof of Theorem~\ref{rb:schemes}]
+Choose a generating set $(e_i)_{i\in I}$ of $K_0(\C)$. For closed $Z\subset X$ let $\bK_Z(X)$ be the $K$-theory spectrum of perfect complexes with support in $Z$ and $\bK_Z(X;\C)$ the corresponding spectrum after tensoring the category with $\C$. Consider the map of spectra
+\begin{equation}\label{rb:cof}
+ \bigoplus_{i\in I}\bK_Z(X)\ \oplus\ \Sigma^{-1}\bK_Z(X)
+        \longrightarrow \bK_Z(X;\C)
+\end{equation}
+given by products with the $e_i$ and $\gamma$. Choose representatives by maps from the sphere and its desuspension. The sign convention for the last term is the one in \eqref{rb:iso}.
+
+Let $D_Z(X)$ be its cofiber. We claim
+\[
+                       \pi_j D_Z(X)=0\qquad(j\le0).
+\]
+For a field with full support, \eqref{rb:cof} is surjective in degree zero by Theorem~\ref{rb:fields}. It is an isomorphism in negative degrees by the same theorem and Corollary~\ref{rb:lower}. This proves the claim over fields.
+
+For general $X$ use induction on closed subsets of $Z$. The cofibers have localization sequences for nested supports since the maps are exterior products. On a smooth stratum closed in the remaining open, purity identifies the supported calculation with the one on the stratum. This uses the purity equivalence of \cite[Section 2]{RE} induced by pushforward, so is compatible with all the products. Remove a smaller closed subset of $Z$ to make the remaining reduced support a disjoint union of smooth integral strata. Any class in the stated degrees restricts to zero at their generic points. It is zero after further shrinking by continuity, and thus lifts from smaller support. This proves the claim. The cofiber sequence now gives the surjection on $\pi_0$ and the isomorphism on $\pi_{-1}$, since ordinary negative $K$-theory with support vanishes here.
+
+To see the last vanishing directly, one can use the same induction on supports with ordinary purity and vanishing of the negative groups of fields. This applies to any smooth separated $X$ in the theorem.
+\end{proof}
+
+\begin{corollary}\label{rb:curve}
+For a smooth projective integral curve $V$ over $k$, every class of an object on $V$ is constant on some dense open of $V$. All fibers at closed points have the same class in $K_0(\C)$.
+\end{corollary}
+\begin{proof}
+At the generic point write the class as $w+[a]\gamma$ with $w\in A(k)$. All boundaries vanish, so $a$ has zero divisor. Thus $a\in k^\times$. The difference from a constant class is supported on finitely many points, where purity identifies it with pushforwards of classes over $k$. The restriction of each such class to its own point is zero by the two-term resolution of that point.
+\end{proof}
+
+The argument does not decide whether a category without a spherical object exists. Any such category would have a nonzero first negative group and therefore could not occur as a semiorthogonal component of perfect complexes on a smooth projective scheme.
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[Ts]{Ts} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/03RF}{\emph{The Brauer group of the function field of a curve}}, Tag 03RF.
+\bibitem[RE]{RE} \emph{Residues, extension of objects and negative $K$-theory}, preliminary manuscript 26.
+\bibitem[SO]{SO} \emph{Spherical objects in Calabi--Yau dimension one}, preliminary manuscript 52.
+\bibitem[FI]{FI} \emph{Families of indecomposable objects in Calabi--Yau dimension one}, preliminary manuscript 53.
+\bibitem[TF]{TF} \emph{Formal families in Calabi--Yau dimension one}, preliminary manuscript 54.
+\bibitem[CM]{CM} \emph{Cones at a minimum in Calabi--Yau dimension one}, preliminary manuscript 55.
+\bibitem[NT]{NT} \emph{The first negative trace and geometricity in Calabi--Yau dimension one}, preliminary manuscript 56.
+\bibitem[RS]{RS} \emph{Rescaling and the first negative trace}, preliminary manuscript 57.
+\bibitem[FO]{FO} \emph{Finiteness up to rescaling and the higher negative groups in Calabi--Yau dimension one}, preliminary manuscript 58.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Two layers of field motives}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\laF}{\ell}
+\newcommand{\pt}{\mathbf1}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\ev}{\operatorname{ev}}
+\title{Two layers of field motives}
+\hypersetup{pdftitle={Two layers of field motives}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $k$ be an uncountable algebraically closed field of characteristic zero. A smooth proper rational motive is a retract of an extension of two coproducts of unshifted field motives if and only if it is a retract of a finite sum of motives of curves. The fields may have arbitrary transcendence degree. We give an equivalent test by pairs of correspondences on ordinary $K_0$. The proof splits off the contributions of Jacobians and detects the remaining projector by the variation of classes in families.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The two-step test}
+
+Let $k$ be as in the abstract. Use small idempotent-complete $k$-linear stable $\infty$-categories and rational coefficients throughout, including on $K$-groups. Write $U$ for the $\bbA^1$-invariant finitary localizing motive, $U(X)=U(\Perf(X))$ and $\pt=U(k)$. For smooth proper $\A,\B$ we write
+\[
+     \A\xrightarrow{f}\B
+       \qquad\text{for}\qquad
+     f\in K_0(\A^\op\otimes_k\B)=\Hom(U(\A),U(\B)).
+\]
+These are degree-zero maps, composed by convolution. The comparison uses \cite[Theorem 2.4]{Ta} and \cite[Theorem A]{PI}. Write $f_*$ for the action on $K_0=\Hom(\pt,-)$ over $k$. A curve will mean a smooth projective connected curve over $k$.
+
+\begin{mainthm}\label{tl:thm}
+For a smooth proper $\A$ the following are equivalent.
+\begin{enumerate}
+\item $U(\A)$ is a retract of $L$ in a triangle
+\[
+                   \bigoplus_i U(F_i)\longrightarrow L
+                                     \longrightarrow\bigoplus_j U(E_j)
+\]
+for fields $F_i,E_j$ over $k$.
+\item $U(\A)$ is a retract of a finite sum of motives of curves and points.
+\item $K_{-1}(\A)=0$ and for every pair of correspondences between smooth proper categories
+\[
+                \A\xrightarrow{f}\B\xrightarrow{g}\D,
+       \qquad
+              \dim_\QQ\im f_*<|k|,\quad g_*=0
+                   \quad\Longrightarrow\quad gf=0 .
+\]
+\end{enumerate}
+In (iii) it suffices to take $\B$ equal to $\A$ or the perfect category of a curve, $\D$ equal to $\A$ or $\Perf(k)$, and $\dim_\QQ\im f_*\le\aleph_0$.
+\end{mainthm}
+
+Thus the first two possible positive lengths in the field filtration recover dimension zero and dimension one. For length one see \cite[Proposition 5.1]{PM}. Theorem~\ref{tl:thm} assumes no previous factorization of the diagonal. Condition (ii) is a statement about rational correspondences. The criterion for an admissible embedding uses integral correspondences as in \cite{Int}.
+
+The proof has two parts. A nonconstant action from one curve to another through a summand $N$ splits a nonzero piece of a Jacobian off $N$. After all such pieces are removed, maps to curves have at most countable-dimensional image on $K_0$. The two-step test then forces families of classes on the dual summand to be constant. The argument is related to Vial's use of the first motives of curves in the representability criterion for Chow motives \cite[Theorem 3.4]{Vi}.
+
+\begin{remark}\label{tl:tor}
+One can replace the negative group in (iii) by a condition solely on $K_0$. For every $u\in K_0(\A^\op\otimes\Perf(\GG_m))$ require $(\ev_t-\ev_1)u=0$ for all $t\in k^\times$, with $\ev_t$ restriction to $t$. By \cite[Theorem B and proof]{RN}, failure of rational vanishing gives a rationally nonconstant family on the torus, after descent to a countable subfield. The reverse implication also follows from the fundamental theorem on the torus. This adds just the pair of arrows through the punctured line to the test.
+\end{remark}
+\section{Correspondences between curves}
+
+We work also with retracts of smooth proper motives. They have duals since $U(\B)^\vee=U(\B^\op)$, and we write $K_0(N)=\Hom(\pt,N)$ for such a retract $N$. Correspondences act on Hochschild homology by additivity on kernels. It is finite dimensional in total since the categories are smooth proper. We use it only on smooth proper motives and their retracts.
+
+For curves $C,D$ identify correspondences from $C$ to $D$ with
+\[
+                    \bigoplus_{j=0}^2\CH^j(C\times D)
+              \qquad\text{by}\qquad
+                    P\longmapsto \ch(P)\,p_C^*\td(C),
+\]
+using perfect duality on $C$. Grothendieck--Riemann--Roch identifies composition with composition of cycles and the action on $K_0(C)$ with the action on $\CH^*(C)$ via the Chern character. Choose $c\in C(k)$ and put
+\[
+         \pi_C=\Delta_C-c\times C-C\times c,\qquad
+         h_1(C)=\im(\pi_C).
+\]
+This projector selects $\Pic^0(C)(k)\otimes_\ZZ\QQ$ on $K_0(C)$. Write $J_C=\Pic^0(C)$.
+
+\begin{lemma}\label{tl:block}
+Suppose $u\colon U(C)\to N$ and $v\colon N\to U(D)$ satisfy
+\[
+                   (vu)_*\big([\OO_x]-[\OO_y]\big)\ne0
+                  \quad\text{for some }x,y\in C(k).
+\]
+Then $N$ has a retract which is a summand of $h_1(C)$ with nonzero Hochschild homology.
+\end{lemma}
+\begin{proof}
+In the block $\pi_D\Hom(U(C),U(D))\pi_C$ the codimension-zero term is zero. In codimension one this block is $\Hom(J_C,J_D)\otimes_\ZZ\QQ$ by the description of divisorial correspondences \cite[Corollary 6.3]{JV}. Indeed the projectors remove the pullbacks from either curve, leaving the line bundles normalized on the two axes. This identification respects composition, by the action on degree-zero divisors. The remaining codimension-two terms form a square-zero ideal between these blocks, since the composite would have codimension three. They act by zero on $\CH^1(C)$.
+
+Consequently $\pi_Dvu\pi_C$ induces a nonzero homomorphism $b\colon J_C\to J_D$ up to isogeny. Complete reducibility \cite[Proposition 12.1]{AV} gives a nonzero idempotent $q$ of $J_C$ and a map $a\colon J_D\to J_C$ with $qabq=q$. Use the same letters for their codimension-one correspondences. On $\im q$ the composite
+\[
+                    q a\pi_D v u q=q+n,\qquad n^2=0
+\]
+is invertible with inverse $q-n$. Hence $u q$ exhibits this object as a retract of $N$.
+
+Finally $q$ acts nontrivially on first cohomology. For instance descend the two curves and correspondences to a finitely generated subfield, embed it in $\CC$ and use the faithful action of homomorphisms of Jacobians on rational first homology. The action on the two Hodge summands is the action on $\HH_1$ and $\HH_{-1}$ by the formula for integral transforms \cite{Ra}, with the Todd factor already included. Nonvanishing descends and persists by scalar extension.
+\end{proof}
+
+The correction $q-n$ accounts for codimension two. Complete reducibility was used only for abelian varieties up to isogeny.
+\section{The remaining summand}
+
+Call a summand $N$ of $U(\A)$ \emph{reduced} in this section if it has no point summand and no summand of the kind in Lemma~\ref{tl:block}. There exists a splitting
+\begin{equation}\label{tl:split}
+                  U(\A)=P\oplus N
+\end{equation}
+with $P$ a retract of a finite sum of motives of curves and points and $N$ reduced. Split off one such piece whenever possible. Each splitting strictly decreases the total dimension of Hochschild homology of the remainder.
+
+Assume $K_{-1}(\A)=0$. The same holds for $\A^\op$ by invariance under opposites. For either $\B=\A$ or $\A^\op$ we will use the following consequence of \cite[Theorem B]{RN}. There are countably many smooth projective connected $Y_i$ and correspondences $b_i\colon U(Y_i)\to U(\B)$ such that
+\begin{equation}\label{tl:count}
+             K_0(\B)=\operatorname{span}_\QQ
+               \{(b_i)_*[\OO_y]\mid i\ge1,\ y\in Y_i(k)\}.
+\end{equation}
+Indeed descend to a countable field and apply the universal domain result. Evaluation of a family at $y$ agrees with composition with $[\OO_y]$ by perfect duality. The countability here concerns the list of families, with unrestricted sets of points.
+
+\begin{lemma}\label{tl:countlemma}
+For $N$ as in \eqref{tl:split} and any curve $D$, each $v\colon N\to U(D)$ has at most countable-dimensional image on $K_0$.
+\end{lemma}
+\begin{proof}
+Project the families \eqref{tl:count} for $\A$ to $N$. In each family any two points can be joined by a chain of smooth projective curves mapping to $Y_i$, by taking curve sections and normalizing. If the two classes had different images under $v$, on one curve $C$ of the chain we would obtain the hypothesis of Lemma~\ref{tl:block}. Indeed precompose the projected family with pushforward from $C$. This contradicts the choice of $N$. Each family therefore contributes at most one vector to the image.
+\end{proof}
+
+\begin{lemma}\label{tl:dual}
+Assume the restricted pair test of Theorem~\ref{tl:thm}\textup{(iii)} for curve intermediates and target $\Perf(k)$. Then $K_0(N^\vee)$ has at most countable dimension.
+\end{lemma}
+\begin{proof}
+For a curve $D$ and $v\colon N\to U(D)$, apply the test with
+\[
+         f\colon U(\A)\twoheadrightarrow N\xrightarrow{v}U(D),
+            \qquad g=\ev_x-\ev_y\colon U(D)\longrightarrow\pt .
+\]
+The first map has countable-dimensional image by Lemma~\ref{tl:countlemma}, and $g_*=0$ since both evaluations give rank. Hence $\ev_x v=\ev_y v$.
+
+Now project the families \eqref{tl:count} for $\A^\op$ to $N^\vee$. For a curve $i\colon D\to Y_j$ in a chain as above, write $u\colon U(D)\to N^\vee$ for the resulting correspondence after precomposing with $i_*$. Dualize it using the self-duality of $U(D)$ with pairing $(V,W)\mapsto R\Gamma(D,V\otimes W)$. The class $[\OO_x]$ transposes to $\ev_x$. Applying the equality just proved to $v=u^\vee$ gives $u_*[\OO_x]=u_*[\OO_y]$. Thus each projected family is constant on classes and \eqref{tl:count} gives the bound.
+\end{proof}
+\section{Proof of Theorem A}
+
+Assume (ii). The support triangle of a curve $D$ has the form
+\[
+                   \bigoplus_{x\in D(k)}\pt\longrightarrow
+                         U(D)\longrightarrow U(k(D))
+\]
+by \cite[Proposition 3.1]{FM}. Taking sums and retracts gives (i).
+
+Assume (i). Applying homotopy $K$-theory gives a retract of an extension of connective spectra. Thus $K_{-1}(\A)=0$ by \cite[Theorem A]{PI}. The pair assertion is the two-layer case of \cite[Theorem B]{PM}. To recall the argument, apply the involution induced by taking opposites to the retraction and triangle. Send $f\in K_0(\B\otimes\A^\op)$ along the section to $\pi_0\KH(U(\B)\otimes L')$, where $L'$ is the image of $L$ under this involution. On the quotient layer the class lies in the span of a fixed list of fewer than $|k|$ classes from $K_0(\B)$ with scalar coefficients, by \cite[Lemma 2.1]{PM}. Lift the scalar coefficients through the filtration, using $K_{-1}(F_i)=0$. Subtracting the resulting expression leaves a class on the first layer. On that layer $g$ acts by zero, again by the same lemma applied to the empty list. It also kills the subtracted terms, since they use classes over $k$. Projection back gives $gf=0$. This proof works for arbitrary extension fields by continuity in the image lemma.
+
+Conversely assume the restricted version of (iii) and choose \eqref{tl:split}. Let $e$ denote the projector onto $N$. We distinguish taking the dual from applying the covariant involution on motives induced by taking opposite categories. Denote the latter by $\sigma$. In particular $\sigma(U(\A^\op))=U(\A)$, $\sigma(\pt)=\pt$, and $\sigma$ identifies the corresponding $K_0$-spaces.
+
+The projector $e'=\sigma(e^\vee)$ on $U(\A)$ has at most countable-dimensional image on $K_0$ by Lemma~\ref{tl:dual}. Its image $N'=\sigma(N^\vee)$ has no point summand, since both operations preserve the point. For any map $h\colon N'\to\pt$ one has $h_*=0$. Otherwise some $\pt\to N'$ would give a nonzero scalar after composition with $h$, splitting off a point. Let $g$ be $h$ composed with projection onto $N'$. Apply (iii) to $f=e'$ and this $g$. Since $ge'=g$, we have $g=0$, hence $h=0$. It follows that
+\[
+                K_0(N)=\Hom(\pt,N)\simeq\Hom(N^\vee,\pt)
+                           \simeq\Hom(N',\pt)=0.
+\]
+Finally take $f=g=e$ in (iii). This gives $e=e^2=0$ and proves (ii).
+\hfill$\square$
+
+Only two idempotents on $U(\A)$ occur in the last paragraph. In particular the test with intermediate $\A$ can be restricted to idempotent first arrows.
+\section{Sharpness}
+
+Write $\laF$ for the least number of layers up to retract, allowing arbitrary extension fields. By the relative ghost lemma \cite[Lemma 2.1]{FM} this also measures the vanishing of composites of ghosts for the chosen set of fields. For the unbounded collection use the finitely generated fields, or fix a universe of tests. The following value is the same in either convention.
+
+\begin{corollary}\label{tl:surface}
+If $X$ is a smooth projective surface with $H^0(X,\Omega_X^2)\ne0$, then
+\[
+                              \laF(\Perf(X))=3.
+\]
+In particular the same number is required for a K3 surface and for a product of two positive-genus curves.
+\end{corollary}
+\begin{proof}
+The support filtration gives the upper bound. If two layers sufficed, Theorem~\ref{tl:thm} would make Hochschild homology a summand of that of finitely many curves and points. Their $\HH_2$ vanishes, whereas $\HH_2(X)=H^0(X,\Omega_X^2)$ by Hochschild--Kostant--Rosenberg.
+\end{proof}
+
+For a more explicit obstruction, take a smooth projective surface $X$ with $\Pic^0(X)=0$. Suppose some two points $x,y$ have distinct classes in $K_0(X)$. Take a smooth connected curve $i\colon D\hookrightarrow X$ containing them. Then the two arrows
+\[
+       U(X)\xrightarrow{i^*}U(D)
+                       \xrightarrow{\ev_x-\ev_y}\pt
+\]
+violate (iii). Indeed the first has finite-dimensional image on $K_0$ since rank and determinant determine a class on $D$ and $\Pic(X)\otimes_\ZZ\QQ$ is finite dimensional. The second kills $K_0$. The composite is the difference of the evaluations on $X$, which transposes to $[\OO_x]-[\OO_y]\ne0$. This calculation concerns the ordinary $K_0$ test in (iii). Neither arrow is required to be a ghost for every field.
+\section{Descent of the curve factorization}
+
+\begin{corollary}\label{tl:descent}
+Let $k_0$ be any field of characteristic zero, $k/k_0$ any uncountable algebraically closed extension, and $\A_0$ a smooth proper category over $k_0$. Its diagonal factors rationally through smooth projective $k_0$-schemes of dimension at most one if and only if $\A_0\otimes_{k_0}k$ satisfies the two-step test of Theorem~\ref{tl:thm}.
+\end{corollary}
+\begin{proof}
+A factorization extends by scalars. In the other direction apply Theorem~\ref{tl:thm} over $k$. Spread the resulting schemes, kernels and equality of classes to a finitely generated $k_0$-subalgebra of $k$. Indeed smoothness and projectivity spread after shrinking. For the kernels use continuity of perfect complexes, of tensoring with the constant category, and of $K_0$. Convolution commutes with base change by smooth proper duality, so the equality holds after a further enlargement of the subalgebra.
+
+A closed point gives a rational factorization over a finite extension $l/k_0$. Forget linearity down to $k_0$ and compose on the two sides with extension and restriction of scalars for $\A_0$. The composite is $[l:k_0]$ times the identity. The intervening schemes are smooth projective over $k_0$ since $l/k_0$ is finite separable. Divide by the degree.
+\end{proof}
+
+This descent uses the finite list of curves obtained from Theorem~\ref{tl:thm}. Scalar extension of a field motive itself can produce the motive of a tensor product of fields.
+\begin{thebibliography}{PM}
+\bibitem[AV]{AV} J. S. Milne, \href{https://www.jmilne.org/math/xnotes/AVs.pdf}{\emph{Abelian varieties}}, \S12.
+\bibitem[FM]{FM} \emph{Field motives and the integral diagonal}, preliminary manuscript 134.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[JV]{JV} J. S. Milne, \href{https://www.jmilne.org/math/xnotes/JVs.pdf}{\emph{Jacobian varieties}}, \S6.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[PM]{PM} \emph{Maps through fields and the action on $K$-theory}, preliminary manuscript 135.
+\bibitem[Ra]{Ra} A. C. Ramadoss, \bibpaper{0805.1760}{The Mukai pairing and integral transforms in Hochschild homology}
+\bibitem[RN]{RN} \emph{Residues, extension of objects and negative $K$-theory}, preliminary manuscript 26.
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\bibitem[Vi]{Vi} C. Vial, \bibpaper{1111.3662}{Pure motives with representable Chow groups}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A periodic spherical object at a logarithmic point}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tor}{\operatorname{tor}}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\wh}{\widehat}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\LA}{\Lambda}
+\newcommand{\HHm}{\operatorname{HH}}
+\title[A periodic spherical object]{A periodic spherical object\\ at a logarithmic point}
+\hypersetup{pdftitle={A periodic spherical object at a logarithmic point}}
+\date{}
+\thanks{Preliminary manuscript. We use the existence result conditional on a logarithmic chart in \cite{Co}.}
+\begin{document}
+\begin{abstract}
+A simple object with a single additional odd self-extension admits a deformation over a polynomial algebra in even nonzero degree, provided the ambient category is smooth proper and the odd degree differs from one. At a logarithmic point this deformation gives a periodic spherical object supported at the point. Its negative class in the double is the gluing boundary of the unit, up to sign. For any other indecomposable meeting the generic fiber we estimate the dimension of maps to the periodic object by counting lines in an interval of the order on the generic lattices.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+We work over $k=\CC$, with small idempotent-complete $k$-linear stable $\infty$-categories and cohomological degrees. Fix a logarithmic chart as in \cite{GR}. Thus $R=k[t]$, $L=k[t,t^{-1}]$ and $A$ is a smooth $E_1$-algebra over $k$, linear and perfect over $R$, with a specified $L$-linear equivalence
+\[
+                   \Perf(A_L)\simeq\Perf(L)
+\]
+and an absolute Calabi--Yau class in Hochschild homology of degree one restricting to $\dt/t$. We do not assume that such a chart is known to exist.
+
+Write $\C$ for the double with gluing by inversion, $\C_+$ for the compactification with ordinary second chart, and $\B=\Perf(A_D)$ for the completed category at $0$, where $D=k[[t]]$. Denote the gluing boundary of $[\OO_{\Spec L}]$ in $K_{-1}(\C)$ by $\beta$. By \cite[Theorem B]{GR} it has infinite order and nonzero Hochschild trace.
+
+Fix an indecomposable $x\in\B$ meeting the generic fiber with $\Ext^\bullet(x,x)$ torsion-free over $D$, as provided by \cite[Theorem A]{Co}. There are two one-dimensional generic terms of $x$, at an odd distance $d\ge1$. Let $q\in\{-d,d\}$, $q\ne1$. Use the coefficients
+\[
+                S=k[z],\qquad K=k[z,z^{-1}],\qquad |z|=1-q .
+\]
+A subscript $K$ denotes extension of scalars. The dimension of a graded module over the graded field $K$ means its rank, equivalently its dimension over $k$ in one period $|1-q|$.
+
+\begin{mainthm}\label{so:main}
+There is a family $P_\lambda\in\C_K$ for $\lambda\in\GG_m$, supported at zero, with
+\[
+  \Map(P_\lambda,P_\mu)\simeq
+  \begin{cases}
+      K\oplus K[-1]&\lambda=\mu,\\
+      0&\lambda\ne\mu .
+  \end{cases}
+\]
+It is an orbit under rescaling $z$. The corresponding extension by zero to $(\C_+)_K$ deforms from the object $b_{\sgn(q)}$ of \cite[Theorem C]{Co} over $S$. In $\C$ the index of $P_\lambda$ is $\pm\beta$.
+\end{mainthm}
+
+Here the index is the boundary for inverting $z$ followed by forgetting $z$ on the supported category. For a negative cohomological degree this agrees up to sign with the suspension calculation of \cite[\S5]{FA}. We use the polynomial algebra with the indicated degree on both sides of zero. The grade-rescaling assertion rules out an integer grading independently of the index. The objects of Theorem~\ref{so:main} have zero generic fiber, so this conclusion is compatible with the lifting theorem of \cite{Pe}.
+
+The Serre functor of $\C$ is $[1]$. Thus the objects of Theorem~\ref{so:main} are spherical in the sense of perfect pairings and the displayed mapping complex. In Section~\ref{so:cuts} we give a numerical constraint on where their maps from $\B$ can be nonzero.
+\section{A deformation in one nonzero degree}
+
+Let $\D$ be smooth proper over $k$ and $b\in\D$ satisfy
+\[
+               \Ext^\bullet(b,b)=k1\oplus k e,\qquad |e|=q
+\]
+with $q$ odd and $q\ne1$. Continue to write $S=k[z]$ with $|z|=1-q$. The sign of this even degree is unrestricted.
+
+\begin{proposition}\label{so:twist}
+There is $B\in\D_S$ reducing to $b$ with first-order class $e$. For $\lambda\in k^\times$ set $B_\lambda$ equal to the pullback by $z\mapsto\lambda z$. The complex of maps over $S$ from $B_\lambda$ to $B_\mu$ is represented on generators $1,e$ by
+\[
+                        d(1)=(\mu-\lambda)ze,\qquad d(e)=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+We give the algebraization argument, since it matters here that $z$ can have positive cohomological degree. Choose a generator algebra and take a filtered free resolution of the module representing $b$. Denote its algebra of endomorphisms by $E$. This computes the endomorphisms of $b$ since the resolution is filtered free. We use the associative multiplication on complexes for the calculation, as in \cite[\S4.1]{HA}.
+
+Over $S/(z^n)$ perturb the differential by
+\[
+                  \sum_{1\le j<n}z^j e_j,\qquad |e_j|=1+j(q-1),
+\]
+starting with a representative $e_1$ of $e$. The equation at order $j$ requires a primitive for $-\sum_{a+b=j} e_a e_b$, with $a,b>0$. It is a cycle by the earlier equations. For $j\ge2$ the obstruction group is
+$\Ext^{2+j(q-1)}(b,b)=0$, as the degree is neither $0$ nor $q$. The perturbations thus form a compatible tower of modules.
+
+Here are details for passing to $S$. Over $k$ split the underlying complex of the resolution as a finite-dimensional cohomology space $V$ and contractible pairs. Over each $S/(z^n)$ retain the first vectors of the pairs and take their new differentials as the second vectors. With the fixed lifts of the basis of $V$ these give a graded basis by nilpotence of $z$. Quotienting by the contractible pairs computes the underlying coefficient module on the terms $V\otimes S/(z^n)$ with a compatible differential zero modulo $z$. These complexes are filtered free. Indeed a term $z^j v'$ of the differential of a basis vector $v$ has
+\[
+                     |v'|=|v|+1-j|z|,\qquad j\ge1 ,
+\]
+strictly less than $|v|$ for $|z|\ge2$ and strictly greater for $|z|\le-2$.
+
+Each matrix entry has at most one possible power of $z$ by degree, so we obtain a perfect $S$-module $V_S$ with the prescribed reductions. The algebra of coefficient endomorphisms of $V_S$ is the limit of those of the reductions, since its underlying complex is finite free as a graded module and the comparison is eventually an isomorphism in each degree. The module actions on the reductions therefore give an action on $V_S$, by taking maps from the fixed generator algebra into this limit. Smoothness of $\D$ gives perfection over the extended generator algebra by tensoring with a finite construction of its diagonal. This defines $B$.
+
+The relative mapping complexes of perfect objects are perfect over $S$ by properness, and commute with reduction. We recall the elementary minimal calculation for such a complex. One may work modulo $z^n$ on the basis of its cohomology at zero, with differential zero modulo $z$. Indeed take a filtered free resolution over $S$, split off the contractible pairs at zero and lift the pairs as above. This gives compatible reductions. A perfect module over $S$ is the limit of its reductions since this holds for $S$ and is preserved under finite constructions and summands. The resulting finite terms with polynomial differential therefore compute the original complex.
+
+In the present case the two basis vectors are $1,e$. The first-order differential on the identity is the difference of the two perturbations, by the differential on maps. From $1$ to $e$ only the first power of $z$ is possible. From $e$ to $1$ a positive power would require $j(1-q)=1+q$, impossible. There are no terms from either vector to itself. This proves the proposition.
+\end{proof}
+
+The same proof of algebraization works over an additional ordinary polynomial or Laurent parameter for the rescalings above. In particular these are algebraic families. We will also use the following elementary observation. A perfect complex on an affine chart, tensored with $S$, is complete for reduction modulo $z^n$ whenever its original cohomology is bounded. This follows degree by degree, and the conclusion persists for perfect modules built from a bounded algebra of the chart.
+\section{The support and the boundary}
+
+\begin{proof}[Proof of Theorem~\ref{so:main}]
+Use $b=b_{\sgn(q)}$ and let $e$ be the second generator of its self-extensions. In the construction of \cite[Theorem C]{Co} the two generic lines extend over the ordinary chart $\Spec k[t^{-1}]$. On this chart $e$ is an isomorphism from one line to the other, in its given degree. Indeed the off-diagonal sheaf chosen for $e$ was given degree zero on the projective line, and $e$ is its nowhere vanishing section.
+
+Apply Proposition~\ref{so:twist} on $\C_+$. On the ordinary chart the underlying coefficient complex of $B_\lambda$ has two free terms on the original lines and differential $\lambda ze$, in suitable frames. To see this directly, the reduction is free in the two cohomological degrees, so choose the lifts of these two generators in the calculation modulo $z^n$. Splitting the contractible part is possible over the ordinary polynomial ring since the reduction has projective cohomology and one may use free resolutions. Equivalently, after a choice of splitting at zero, successive lifts over the square-zero ideals $(z^j)/(z^{j+1})$ are calculated in the endomorphism complex of these two lines. Beyond first order there is no degree available for a perturbation, since $1+j(q-1)$ for $j\ge2$ is neither $0$ nor $\pm q$. Completeness as above proves the assertion over $S$.
+
+After inversion of $z$ this restriction vanishes. The remaining object on the first chart extends by zero to $\C_K$ and also back to $(\C_+)_K$. The complexes of maps between all these objects are computed on the first chart by descent, as the intersection contributes zero. Inverting $z$ in the formula of Proposition~\ref{so:twist} gives the asserted complex for $P_\lambda,P_\mu$. The construction is compatible with rescaling.
+
+For the index, take the lift $B_\lambda$ on the first chart and the zero lift on the second. On the overlap their comparison after inverting $z$ lifts to the map to zero. Its cone, up to shift, is the two-line complex with differential $\lambda ze$ computed above. Forgetting $z$ gives a single shifted copy of $L$ since multiplication by $z$ is injective with cokernel the augmentation module.
+
+The index is the gluing boundary of this latter class up to sign by the two-boundary calculation \cite[\S5]{Pe}. For completeness, consider the three gluing squares for the supported, polynomial and Laurent coefficient categories, in that order. They are cartesian after applying $K$-theory by \cite[Lemma 2.2]{GR}, since its localization sequences may be tensored with any coefficient category. A pair of polynomial lifts of the two Laurent entries represents their difference on the overlap with its given trivialization after inversion. This is a point in the fiber of polynomial to Laurent $K$-theory there. For a lifted map the point is represented, up to sign, by its cone with the induced trivialization, by additivity. Its gluing boundary agrees up to sign with the vertical boundary of the original glued point by taking fibers in the two orders. Forgetting $z$ commutes with the gluing maps. The supported perfect coefficient modules are generated by $S/(z)$ by the telescope for localization and hence are perfect over $k$. This argument uses neither sign of the degree of $z$. We obtain $\pm\beta$ as claimed.
+\end{proof}
+
+In particular, taking $q=-d$ always gives a representative of period $1+d$. One can extend scalars to period two. More explicitly, send $z$ to a power of a degree-two invertible variable $w$, namely $w^{(1-q)/2}$. The complexes of maps in Theorem~\ref{so:main} are obtained by extension of scalars, and the absolute multiplier of the index is $|1-q|/2$. Indeed take the polynomial variable to be $w$ or $w^{-1}$ so that the power is positive. The supported cofiber in the proof then has that many successive augmentation quotients, all shifted by even degrees relative to each other.
+\section{The interval of generic lines}\label{so:cuts}
+
+Write $F=k((t))$. The completed restriction of $P_\lambda$ will be denoted by the same letter. It is nonzero. Indeed the finite graded cohomology over $R\otimes K$ is supported at $t=0$, so completion preserves it, and the restriction to the first chart is nonzero. In the following formulas extend the other input to $K$ as well.
+
+Take an indecomposable $y\in\B$ meeting the generic fiber, distinct from every shift of $x$, with $H(y,x)=\Ext^\bullet_\B(y,x)$ torsion-free. We recall the order needed for the direct sum $x\oplus y$. On its generic lines choose homogeneous lattices as in \cite[\S2]{Ord}. These are preserved by all graded maps, and the image of the maps contains all matrix entries divisible by $t$. The order of the four lines can be chosen so that the entries from an earlier line to a later line are arbitrary, and those from a later line to an earlier one are divisible by $t$. The two diagonal entries within each object agree modulo $t$. This is the self-dual lattice calculation of \cite[\S3]{RL}. All four positions are distinct, since two shared diagonal coordinates would give isomorphisms after shifts as in the proof of \cite[Theorem A]{Ord}.
+
+Write $i,j$ for the source and target lines of $e$ in $x$, and denote their generic degrees by $a_i,a_j$, so $a_j-a_i=q$. On the completed chart $e$ generates the corresponding entry over $D$, since it comes from a nowhere vanishing section of that line bundle. Use the interval $(i,j)$ in the cyclic order obtained by reading the four positions in order and returning to the first. Let $r$ be the number of lines of $y$ in this interval. Write $b_1,b_2$ for their two generic degrees, counting both lines of $y$ irrespective of the interval.
+
+\begin{proposition}\label{so:bound}
+The dimension in one period of the maps from $y$ to $P_\lambda$ is at most $r$ and congruent to $r$ modulo two. Equality holds unless
+\[
+                 r=2,\qquad
+                 |b_1-b_2|=|1+n(q-1)|\quad\text{for some }n\ge2 .
+\]
+For $y=x$ and its shifts the maps vanish. They also vanish for any $y$ with zero generic fiber and $H(y,x)$ torsion-free.
+\end{proposition}
+
+\begin{proof}
+Take the complex of maps from $y$ into the completed polynomial deformation. It is perfect over $D\otimes S$, by perfection of the inputs and properness over the coefficient ring. Modulo $z$ its cohomology $H(y,x)$ is finite free over $D$. As in Proposition~\ref{so:twist}, on these terms the first-order differential is $\lambda z$ times postcomposition with $e$. To justify the calculation over $D$, one may use the same lifts of bases and contractible pairs modulo successive powers of $z$ since the cohomology at zero is free and $D$ is a principal ideal domain. The complexes are complete in the graded sense by boundedness at zero and $|z|\ne0$.
+
+For $y=x$ multiplication by $e$ on $H(x,x)$ has equal image and kernel, by direct multiplication in \cite[(4.1)]{Co}. If $y$ has zero generic fiber, $H(y,x)=0$ by hypothesis. Otherwise in the situation of the proposition fix one line $h$ of $y$. Write $\nu(a,b)=0$ if $a$ precedes $b$ and $1$ otherwise for distinct positions. On the two entries of maps from $h$ to $i,j$, postcomposition with $e$ takes
+\[
+             t^{\nu(h,i)} D\ \longrightarrow\ t^{\nu(h,j)} D
+                \qquad\text{by a unit times }t^{\nu(i,j)} .
+\]
+It is injective, with cokernel of length
+\[
+                \nu(h,i)+\nu(i,j)-\nu(h,j)
+                    =\begin{cases}
+                         1& h\in(i,j),\\
+                         0& h\notin(i,j).
+                      \end{cases}
+\]
+Thus after inverting $z$ the page following the first differential has $r$ generators over $K$, with degrees $a_j-b_h$ modulo $|1-q|$.
+
+More precisely, use the filtration by powers of $z$ on the Laurent complex, with differential of filtration at least one. In any fixed total degree only finitely many terms occur since $H(y,x)$ has a bounded list of degrees. The filtration therefore computes the cohomology, and translation of the filtration by multiplication by $z$ identifies all copies of a generator. At step $n$ the differential from one coefficient degree to another changes it by $1-n|z|=1+n(q-1)$, where $|z|$ denotes the signed cohomological degree. This number is odd. Only two different lines can be involved. Every cancellation removes two generators in one period. This proves all the assertions.
+\end{proof}
+
+\begin{corollary}
+For every $q$ as above some $y$ distinct up to shift from $x$ with torsion-free $H(y,x)$ has a line in $(i,j)$ and gives nonzero maps to $P_\lambda$. If $d>1$, both complementary intervals are met by such objects.
+\end{corollary}
+\begin{proof}
+The objects with torsion-free $H(y,x)$ generate by \cite[Theorem B]{Co} and duality over $D$. Their extensions of scalars generate after adjoining periodic coefficients. Use nonvanishing of $P_\lambda$, decompose the test object into indecomposables, and apply the proposition. For $d>1$ both choices of $q$ are available and reverse the arrow.
+\end{proof}
+
+Thus the two-line object of \cite{Co} requires further objects even among those whose maps to it have no torsion. The argument leaves open whether all these configurations can occur in a smooth chart.
+\begin{thebibliography}{Ord}
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[GR]{GR} \emph{Generic rank over the affine line and negative $K$-theory}, preliminary manuscript 39.
+\bibitem[RL]{RL} \emph{Row lattices and logarithmic volume}, preliminary manuscript 40.
+\bibitem[Ord]{Ord} \emph{An order on local objects in Calabi--Yau dimension one}, preliminary manuscript 41.
+\bibitem[Pe]{Pe} \emph{Integer gradings at a logarithmic point}, preliminary manuscript 42.
+\bibitem[Co]{Co} \emph{Torsion and cones at a logarithmic point}, preliminary manuscript 47.
+\end{thebibliography}
+\end{document}

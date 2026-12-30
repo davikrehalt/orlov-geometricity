@@ -1,0 +1,479 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A pencil in dimension one}
+\newcommand{\V}{\mathcal V}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\bbG}{\mathbb G}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Dlt}{\Delta}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\coev}{\operatorname{coev}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\HOm}{\mathcal H\!om}
+\newcommand{\ExT}{\mathcal E\!xt}
+\newcommand{\RRHom}{\mathcal M\!ap}
+\newcommand{\swap}{\operatorname{sw}}
+\newcommand{\TrS}{\operatorname{tr}^{S}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\CCat}{\operatorname{Cat}}
+\title[A pencil in dimension one]{A pencil of spherical twists in dimension one}
+\hypersetup{pdftitle={A pencil of spherical twists in dimension one}}
+\date{}
+\thanks{Preliminary manuscript. The relation with negative $K$-theory uses results of the companion manuscript \cite{RN}.}
+\begin{document}
+\begin{abstract}
+Suppose an indecomposable smooth proper complex category with Serre functor $[1]$ contains a spherical object with zero Hochschild character. We propose a description of the resulting pencil of maps from the identity to the spherical twist. Exactly two parameters fail to be spherical evaluations. The complement gives a localization onto the punctured affine line. Its kernel is an orthogonal sum of two proper categories, and the boundary of the rank-one class has infinite order in each summand. The calculation uses a quartic obtained by exchanging the outputs of two copies of the evaluation kernel.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a nonzero indecomposable smooth proper $\CC$-linear stable $\infty$-category with Serre functor $[1]$. We fix the Serre identification. Categories are small and idempotent-complete, functors linear and exact. Write
+\[
+         \E=\Fun_\CC(\C,\C)\simeq\C^\op\otimes\C,\qquad
+         \Dlt=\id_\C,\qquad \HH_i=\pi_i\HH .
+\]
+Use cohomological indexing for mapping complexes and $\Hom$ for degree-zero maps. Assume that $x\in\C$ satisfies
+\begin{equation}\label{pc:ass}
+       \Map(x,x)\simeq\CC\oplus\CC[-1],\qquad
+                  \ch(x)=0\ \text{in }\HH_0(\C).
+\end{equation}
+The first condition says $x$ is spherical. For any spherical $y$ use the evaluation triangle
+\[
+        R_y=y^\op\boxtimes y\xrightarrow{e_y}\Dlt
+                     \xrightarrow{p_y}T_y,\qquad
+        R_y(a)=\Map(y,a)\otimes y .
+\]
+The twist $T_y$ is an equivalence by \cite[Proposition 2.10]{ST}. Set
+\[
+       T=T_x,\qquad V=\Hom_\E(\Dlt,T),\qquad P=\bbP(V)
+\]
+where $P$ parametrizes lines. We recall below why $\dim V=2$. For $s\in P$ represented by $p$ put $K_s=\fib(p)$ with its map to $\Dlt$. Call $s$ ordinary if this arrow is equivalent to $e_y$ for a spherical object $y$.
+
+\begin{mainthm}\label{pc:main}
+Under \eqref{pc:ass} the ordinary locus $U$ is the complement of two distinct points of $P$. There is a family $X$ over $U$ realizing the evaluations, unique up to a common shift and tensoring by a line. Distinct fibers are mutually orthogonal in all degrees. In a coordinate $z$ identifying $U$ with $\Gm$, the trace of the Kodaira--Spencer map is
+\[
+                     \omega=\TrS_X(\KS_X)=c\,dz/z,\qquad c\ne0.
+\]
+\end{mainthm}
+
+The problem of existence in \eqref{pc:ass} remains open here. The pencil occurs in \cite[\S5]{EC}, where a rational open with nonzero infinitesimal trace suffices to obstruct geometricity. Our aim is to determine that open and its relation to the category. We use no stability condition.
+
+\begin{mainthm}\label{pc:local}
+The functor
+\[
+             F\colon\C\longrightarrow\Perf(U),\qquad
+                         a\longmapsto\Map(X,a)
+\]
+is a Verdier localization up to idempotent completion. For the two omitted points $0,\infty$, let $\Kk_i$ be the thick subcategory generated by all $K_i(a)$, $a\in\C$. Then
+\[
+                  \Kk_0\oplus\Kk_\infty\longrightarrow
+                      \C\xrightarrow{F}\Perf(U)
+\]
+is an exact sequence. The image of $F$ consists precisely of the perfect complexes of virtual rank zero. In the boundary map
+\[
+          K_0(U)\longrightarrow K_{-1}(\Kk_0)\oplus K_{-1}(\Kk_\infty)
+\]
+each component of the image of $[\OO_U]$ has infinite order. The images of these two classes in $K_{-1}(\C)$ are opposite and have nonzero Dennis traces.
+\end{mainthm}
+
+In particular the failure of extension of the single family $X$ at the two points also occurs on the side of the quotient functor. We distinguish the boundary for that functor from the two ordinary field residues of $[X]$.
+
+\subsection{The calculation}
+Let $\Sigma$ exchange the two output factors of $\C\otimes\C$. On $P$ use the universal fiber $K$ and form the relative degree-zero maps
+\[
+          \cL=\HOm(K\boxtimes K,\Sigma\circ(K\boxtimes K)).
+\]
+Both kernels have the same parameter. We show that $\cL$ is the cotangent line of $P$. Applying the exchange twice gives a section $\delta$ of $T_P^{\otimes2}$. Its nonvanishing is equivalent to the spherical evaluation condition. At an ordinary point a normalization by the infinitesimal trace gives $\delta\omega^2=1$ up to a fixed nonzero scalar. Consequently $\omega$ has no zeros. Its poles are at most simple by the logarithmic character formula. A meromorphic differential on a projective line then gives the two parameters of Theorem~\ref{pc:main}.
+\section{The pencil}\label{pc:opening}
+
+Write $W=\HH^1(\C)$ and use $[2]$ as the Serre functor of $\E$. From \cite[Theorem 1.1 and Corollary 2.7]{BGW} we have
+\[
+ \HH^i(\C)=0\ (i<0\ \text{or}\ i>2),\quad
+ \HH^0(\C)=\CC,\quad \HH^2(\C)=\CC .
+\]
+Indeed the degree-zero center has no nontrivial idempotents. Write $\nu\in\HH_1(\C)$ for the volume giving the Serre identification. Cap product with it identifies $\HH^i$ with $\HH_{1-i}$. In particular $\HH_{-1}$ is a line. We use two trace formulas. For $w\in W$ the Hochschild trace of $w_y$ on an object $y$ is $w\cap\ch(y)$. The trace of $a\in\Ext^1(y,y)$ paired with the volume in the opposite category equals $\TrS_y(a)$. These follow by inserting the indicated endomorphism in the trace coend and using evaluation, as in \cite[\S2]{EC}.
+
+\begin{lemma}\label{pc:two}
+One has
+\[
+  \Ext^i_\E(\Dlt,T)=
+   \begin{cases}V&i=0,\\ W&i=1,\\0&\text{otherwise},\end{cases}
+    \qquad \dim V=2.
+\]
+The map on degree-one groups by postcomposition with $p_x$ is an isomorphism. For any spherical $y$ with $T_y\simeq T$ one has $\ch(y)=0$.
+\end{lemma}
+\begin{proof}
+Under $\Map_\E(R_y,\Dlt)=\Map(y,y)$ the map induced by $e_y$ is evaluation. In degree one it is zero exactly when $\ch(y)=0$, by the two trace formulas, the perfect pairing on $W$ from Serre duality on $\E$, and $\dim\Ext^1(y,y)=1$. Thus in the triangle obtained by maps from $\Dlt$ the arrow
+$\Ext^1(\Dlt,R_x)\to W$ vanishes, being the dual of evaluation. The analogous arrow in degree two is an isomorphism by evaluation of the identity. This proves the calculation since $\Map_\E(\Dlt,R_x)=\Map(x,x)^\vee[-2]$. A nonzero character for $y$ would give $\dim\Hom(\Dlt,T_y)=1$ by the same sequence.
+\end{proof}
+
+\begin{lemma}\label{pc:family}
+The ordinary locus is nonempty and open. It carries the family of Theorem~\ref{pc:main}. Any two distinct parameters in that locus have orthogonal fibers.
+\end{lemma}
+\begin{proof}
+We give the details concerning shifts and the parameter. At a spherical $y$ the moduli space of simple objects rigidified by scalars is smooth of dimension one locally, with a scalar gerbe of lifts. This uses the object moduli theorem \cite[\S7]{HP}, the absence of negative extensions and of second extensions. After shrinking an étale chart the objects are all spherical. The locus of zero character contains a neighborhood when $\ch(y)=0$. For instance functoriality of the character gives a class in Hochschild homology with coefficients in the family. Its degree-zero component on the base is horizontal by the negative cyclic lift, hence constant. More explicitly the Connes operator on Hochschild homology on a smooth affine chart is the de Rham differential on the base since it is zero on $\C$ by degeneration \cite{Ma}. The component in $\HH_0(\C)\otimes\Omega^1$ of its value is the differential of the character function.
+
+The twists are locally constant up to isomorphism on this chart. Indeed the map $p_y$ deforms together with $T_y$, so the first-order class in $\Ext^1(T_y,T_y)$ vanishes on precomposition by $p_y$. The resulting map to $\Ext^1(\Dlt,T_y)$ is an isomorphism by Lemma~\ref{pc:two} and naturality of the action of $W$. The differential to the rigidified space of equivalences is therefore zero everywhere. This gives constancy in characteristic zero on a connected smooth chart, using \cite[\S8]{HP}. Locally identifying the twists with $T$, the $p_y$ give a map to $P$ independent of this identification, since the only automorphisms of $T$ are scalars.
+
+This map is étale. Indeed the first-order variation of $R_y$ under a nonzero tangent to $y$ has nonzero component in
+$\Hom(y,y)\otimes\Ext^1(y,y)$ by the exterior product formula. A stationary point of the pencil to first order would make the fiber stationary as well. Thus the map has nonzero derivative between smooth curves. This proves openness around every ordinary point and gives local lifts there.
+
+An isomorphism $R_y\simeq R_{y'}$ implies $y'\simeq y[j]$ for some $j$. Evaluate at a generator, and use uniqueness of the decomposition into indecomposables by finite dimensionality of the endomorphism algebras and idempotent completeness. Such a shift is unique by properness. It is locally constant in families on overlaps. Indeed the relative map complex between the two families has constant total fiber dimension two, hence its graded dimensions are locally constant by semicontinuity. After correcting the shift the two families differ by a line bundle, by the relative Hom line and evaluation.
+
+The shifts thus give an étale $\ZZ$-torsor, which is trivial on a smooth connected curve. One can first trivialize it at the generic point since a continuous homomorphism from a profinite group to $\ZZ$ is zero. On each connected étale chart the resulting integer extends as a constant, with compatibility checked at generic points of the overlaps. The remaining scalar gerbe is neutral by the vanishing of the Brauer group of a smooth complex curve \cite{Br}. This gives $X$ with the stated uniqueness. The evaluation kernels with their arrows identify with the universal fiber and its arrow on $U$. The identifications of the twists differ by the line of the parameter, canceled by the tautological twist in the universal arrow.
+
+Finally, let $y,y'$ represent distinct ordinary points. Then $T_y(y')\simeq y'$ since $T_{y'}(y')\simeq y'$ in dimension one. The arrow $y'\to T_y(y')$ is either zero or an equivalence by simplicity. In the former case its fiber contains $y'$ as a summand, forcing $y'$ to be a shift of $y$. This would give the same parameter. Therefore $\Map(y,y')=0$, and the reverse vanishing follows by duality.
+\end{proof}
+\section{The universal fiber}\label{pc:split}
+
+Write $\U\subset V\otimes\OO_P$ for the tautological line, $\cQ$ for the quotient line and $B=\cQ\otimes\U^\vee=T_P$. Over $P$ use
+\begin{equation}\label{pc:univ}
+                 K\xrightarrow{e}\Dlt\xrightarrow{\mathfrak p}
+                       T\otimes\U^\vee\xrightarrow{\partial}K[1].
+\end{equation}
+Composition and exterior products use a common parameter unless indicated otherwise. For kernels over $P$, $\HOm$ denotes the degree-zero cohomology sheaf of the relative mapping complex. It need not commute with passage to a fiber.
+
+\begin{lemma}\label{pc:facts}
+For all $s$, $\Ext^{<0}_\E(K_s,K_s)=0$. The action of $V$ on the two sides of $K$ induces isomorphisms
+\[
+            K\otimes\cQ\xrightarrow{\ \sim\ }TK,\qquad
+            K\otimes\cQ\xrightarrow{\ \sim\ }KT.
+\]
+In particular $K_sK_t=0$ for distinct $s,t$. Both maps $K_s^2\to K_s$ given by $e$ have sections, with fiber $K_s[-1]$ up to a constant line.
+\end{lemma}
+
+\begin{proof}
+The negative vanishing follows from the triangle by Lemma~\ref{pc:two}. In detail, $\Map(T,\Dlt)$ has degrees at least one by duality, so $\Map(K_s,\Dlt)$ has no negative degrees. The same holds for $\Map(K_s,T)$ since $\Hom(T,T)\to\Hom(\Dlt,T)$ maps the identity to a nonzero vector. Apply the triangle once more.
+
+At an ordinary point $s=[p_y]$ both $p_y R_y$ and $R_y p_y$ vanish. For the first, $p_y$ evaluated at $y$ is zero by the split evaluation onto $y$. For the second, the transformation on $\Map(y,-)$ is zero by the same evaluation and Yoneda. Sections corresponding to other ordinary points act invertibly on both sides by orthogonality. Since the space of sections has dimension two, every section independent of $p_y$ acts invertibly there.
+
+For arbitrary $s$ take an ordinary point $t=[q]\ne s$. The preceding assertion gives $K_tK_s=K_sK_t=0$, now using the action of a representative of $s$ on $K_t$. Thus $q$ acts invertibly on $K_s$ on either side. The actions of $\mathfrak p$ on $K$ vanish. Indeed they vanish on the dense ordinary locus and the relative degree-zero map sheaves are torsion-free by the negative vanishing and the local isomorphisms just proved. For a perfect complex on a smooth curve with no negative fiber cohomology, the last assertion follows by local representation in nonnegative degrees. This proves the two isomorphisms, interpreted locally by taking representatives of the quotient line. It proves the assertion for every pair of distinct points as well. Apply the triangle to $K_s$ on either side to obtain the last assertion.
+\end{proof}
+
+\begin{lemma}\label{pc:lines}
+The connecting map $\partial$ gives
+\begin{equation}\label{pc:extline}
+           B\xrightarrow{\ \sim\ }\ExT^1(\Dlt,K),\qquad
+           v=(p\mapsto q\bmod p)\longmapsto a_v=\partial q
+\end{equation}
+in a local trivialization of $\U$ by $p$. This is injective into the fiber extension group at every point. There is an isomorphism
+\begin{equation}\label{pc:right}
+                              K^R\simeq K[1]\otimes B^\vee .
+\end{equation}
+In the trivialization by $v$, write $\alpha_v\colon K^R\to K[1]$ for this isomorphism. If $e^R\colon\Dlt\to K^R$ is the right mate of $e$, then
+\begin{equation}\label{pc:comp}
+                            \alpha_v e^R=a_v .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply maps from $\Dlt$ to \eqref{pc:univ}. The map out of $W\otimes\OO$ in the resulting sequence is generically an isomorphism by Lemma~\ref{pc:two}, hence injective as a sheaf map. Thus the degree-one sheaf is the cokernel of $\OO\to V\otimes\U^\vee$. On individual fibers this cokernel still injects by the long exact sequence. In degrees at most zero the fiber groups vanish.
+
+Conjugation by $T$ fixes every line in $V$ represented by an ordinary point, since $T$ fixes its spherical object up to isomorphism. It therefore acts by a scalar. In fact the scalar is one. At an ordinary $y$ where a specified $q$ acts invertibly, naturality with respect to $q_y$ gives $T(q_y)=q_{Ty}$ by cancellation. This applies to every nonzero $q$ by choice of $y$.
+
+Trivialize $\U$ as in the statement. Taking right mates in the triangle gives $K^R\simeq T^{-1}K[1]$ with $e^R$ identified with $T^{-1}\partial$. Use $T^{-1}(qK[1])$ for $\alpha_v$. This is an isomorphism for $v\ne0$ by Lemma~\ref{pc:facts}. Naturality for $\partial$ gives
+\[
+ T^{-1}\big((qK[1])\partial\big)=\partial\,(T^{-1}qT)=\partial q .
+\]
+Globally the first identification has the factor $\U$ from taking the mate of the universal arrow. The second uses $\cQ^\vee$, giving \eqref{pc:right}. These formulas give the indicated maps of cohomology sheaves independently of the local choices.
+\end{proof}
+\section{Exchanging two factors}\label{pc:quartic}
+
+Use $K^{\boxtimes2}=K\boxtimes K$ to distinguish the exterior square from the compositional square. Define
+\[
+       \cL=\HOm\big(K^{\boxtimes2},\Sigma\circ K^{\boxtimes2}\big).
+\]
+
+\begin{proposition}\label{pc:cross}
+There is an identification $\cL\simeq B^\vee$. For $f$ in this line the composite $(\Sigma f)f$ is scalar, giving a section
+\[
+                                \delta\in H^0(P,B^{\otimes2}).
+\]
+Its nonvanishing locus is exactly $U$.
+\end{proposition}
+\begin{proof}
+Put $D=K^R K$. Right adjunction and cyclic contraction give equivalences of relative complexes
+\begin{align}
+ \RRHom(K^{\boxtimes2},\Sigma\circ K^{\boxtimes2})
+ &\simeq\RRHom(\Dlt^{\boxtimes2},\Sigma\circ(D\boxtimes D))\notag\\
+ &\simeq\RRHom(\Dlt,D^2)[-1].\label{pc:contraction}
+\end{align}
+Indeed on a smooth proper category with Serre functor $[d]$ the trace of an endofunctor $L$ is $\Map(\Dlt,L)[d]$, by the inverse Serre description of the coevaluation. The trace of $\Sigma\circ(D_1\boxtimes D_2)$ is the trace of $D_1D_2$. This follows by evaluating two pairs of rank-one kernels and hence by duality for all kernels. The change from $d=2$ to $d=1$ gives the shift in \eqref{pc:contraction}.
+
+By \eqref{pc:right} the last complex is
+$\RRHom(\Dlt,K^4)[1]\otimes B^{-2}$. Contract three copies by $e$ to the last copy. This induces an isomorphism on degree zero. Indeed for each step $K^j\to K^{j-1}$ the fiber at a point is $K^{j-1}[-1]$ up to a line. By Lemma~\ref{pc:facts} the step splits on each fiber, and maps from $\Dlt$ to positive powers of $K$ have no fiber cohomology in degrees at most zero. More precisely, on a local affine chart the zero map $\mathfrak p K$ has a nullhomotopy, so the splitting works there as well. We obtain
+\begin{equation}\label{pc:crossline}
+             \cL\simeq\ExT^1(\Dlt,K)\otimes B^{-2}=B^\vee .
+\end{equation}
+The resulting line injects into the space of maps on every fiber, by \eqref{pc:extline}.
+
+The degree-zero endomorphism sheaf of $K^{\boxtimes2}$ is $\OO_P$. In fact it is torsion-free by the absence of negative fiber groups. It has generic rank one by Lemma~\ref{pc:family}. The identity is nonzero at every point since $K_s\ne0$ by Lemma~\ref{pc:lines}, so it generates the sheaf. This proves the assertion on scalars.
+
+If $K_s=R_y$ at an ordinary point, exchange the two output copies of $y$. This gives an isomorphism $\theta_y\colon R_y^{\boxtimes2}\to\Sigma\circ R_y^{\boxtimes2}$ with $(\Sigma\theta_y)\theta_y=1$. The space of maps here is one-dimensional by K\"unneth. Thus \eqref{pc:crossline} and its fiber injectivity show that $\delta(s)\ne0$.
+
+Conversely suppose $\delta(s)\ne0$ and put $L=K_s$. We have
+\begin{equation}\label{pc:swapiso}
+                        L\boxtimes L\simeq\Sigma\circ(L\boxtimes L).
+\end{equation}
+Every indecomposable summand of $L$ is an exterior product $a^\op\boxtimes b$ of indecomposables. To see this evaluate the second input at an object $g$ and apply $\Map(h,-)$ to the second output, choosing $\Map(h,Lg)\ne0$. On the left we get a sum of shifts of $L$. On the right we get a single exterior product, since one remaining variable lies in each copy of $L$. Decompose its two factors. Products of indecomposables remain indecomposable. Indeed the finite graded endomorphism algebra of an indecomposable has graded semisimple quotient $\CC$ in degree zero, since its degree-zero part is local and shifts cannot be periodic. Equivalently every product of homogeneous nonunits of total degree zero lies in the degree-zero radical, as a product giving an isomorphism would split each factor between indecomposables. The tensor product therefore has nilpotent radical ideal with quotient $\CC$. This proves the assertion.
+
+For any output $b$ of such a summand, $p_b=0$ and $Tb\simeq b$. Here $p_b$ means evaluation of the section representing $s$ on $b$. Indeed $b$ is a summand up to shift of some $L(g)$, so both facts follow from Lemma~\ref{pc:facts}. Hence
+\[
+                    L(b)\simeq b\oplus b[-1]
+\]
+and $e(b)$ is split surjective. The map on a summand $a^\op\boxtimes c\to\Dlt$ is specified by a map $c\to a$. A section of $e(b)$ writes $1_b$ as a sum of composites through shifts of $c\to a$. Since $\End^0(b)$ is local, at least one composite is invertible. For that summand, both intermediate shifted objects are isomorphic to $b$, and its arrow is evaluation up to isomorphism. Thus $R_b$ occurs. Evaluating $R_b$ on $b$ already accounts for $b\oplus b[-1]$ by the identity and its Serre dual. It follows that $b$ is spherical and all other summands vanish at $b$.
+
+In particular the different outputs up to shift are orthogonal spherical objects. There is only one summand for each output. Indeed $L^R\simeq L[1]$ by Lemma~\ref{pc:lines}, and taking right adjoints exchanges the two factors of a pure kernel with a shift. Thus every input also occurs as an output. Any further summand would be nonzero on its own input. Finally if two distinct outputs occurred, evaluation of \eqref{pc:swapiso} on this ordered pair would identify a nonzero sum of shifts of their product with a sum of shifts of the reversed product, contrary to orthogonality. Thus $L=R_b$ with its evaluation, proving the converse.
+\end{proof}
+\section{The trace differential}\label{pc:log}
+
+Let $s\in U$, put $y=X_s$, and use the given evaluation to identify $K_s=R_y$. Denote by $\epsilon\in\Ext^1(y,y)$ the element of Serre trace one. Define $a_y^0\colon\Dlt\to R_y[1]$ by coevaluation. Its value at $b$ is
+\[
+              b\longrightarrow\Map(b,y)^\vee\otimes y
+                            \simeq\Map(y,b)[1]\otimes y .
+\]
+It is the right mate of $e_y$ under the usual identification $R_y^R=R_y[1]$.
+
+\begin{lemma}\label{pc:normal}
+At $s$ the contraction of $\delta$ with $\omega^{\otimes2}$ is a fixed nonzero constant, independent of $s$.
+\end{lemma}
+
+\begin{proof}
+Choose a nonzero tangent $v=(p\mapsto q\bmod p)$. Write
+$a_v=\lambda a_y^0$. The class of the deformation of $K_s$ in direction $v$ is, up to the boundary sign,
+\[
+                          K_s\xrightarrow{e}\Dlt\xrightarrow{a_v}K_s[1].
+\]
+Indeed the family is the fiber of $p+\varepsilon q$ over the dual numbers. The off-diagonal term $q$ of this two-step diagram induces the displayed composite on its fiber. Under K\"unneth the component of $a_y^0e_y$ in $\Hom(y,y)\otimes\Ext^1(y,y)$ is $1\otimes\epsilon$ up to sign. To see this, the composite is the tensor dual to the Serre pairing on $\Map(y,y)$, whose dual bases are $1,\epsilon$ and $\epsilon,1$ with the graded signs. The same component of the deformation of $X^\op\boxtimes X$ is $1\otimes\KS_X(v)$. Consequently $\lambda=\pm\omega(v)$. In particular it is nonzero.
+
+We check the normalization in \eqref{pc:crossline}. First perform the contractions using the usual $R_y^R=R_y[1]$ in both occurrences of the adjoint. Then $\theta_y$ maps to $\pm a_y^0$ after the contractions by $e$. Here is an explicit way to check the scalar. Before taking degree zero the mapping complex for the exchange of two pure kernels is the tensor of four copies of $\Map(y,y)$, using reversal in the two input slots. The exchange is the tensor of the four identities under this identification. The two adjunctions and the cyclic trace arrange these four maps around the cycle
+\[
+       \Map_\E(\Dlt,R_y^4[1])\simeq
+                \Map(y,y)^{\otimes3}\otimes\Map_\E(\Dlt,R_y[1])
+                \simeq\Map(y,y)^{\otimes4}.
+\]
+Indeed the three middle pairings come from composition of rank-one functors. The last identification is coevaluation, taking $a_y^0$ to $1_y$. Each change from an input to an output uses the pairing and its inverse on the same edge, which cancel by the triangle identity. Contracting by $e$ composes adjacent maps, giving the identity in the last factor. This calculation involves no closed loop evaluating the dimension of $\Map(y,y)$.
+
+In \eqref{pc:crossline} with the trivialization $v$ we instead use $\alpha_v$ for each of the two adjunction identifications. By \eqref{pc:comp} each contributes $\lambda$, since the space of degree-zero identifications before imposing invertibility is one-dimensional and $e^R$ maps to $\lambda a_y^0$. We obtain $\pm\lambda^2 a_y^0$ in $\Ext^1(\Dlt,R_y)$. The inverse of \eqref{pc:extline} divides its coefficient by $\lambda$. Thus $\theta_y$ corresponds to $\pm\lambda v^\vee$, where $v^\vee(v)=1$. Its exchange square is the identity. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pc:main}]
+The one-form $\omega$ has at most logarithmic poles on $P$ by \cite[Theorem C and Lemma 6.4]{RN}. In fact it is the coefficient of the one-form part of the Hochschild character of $X$ along the line $\HH_{-1}(\C)$, paired with the volume. Equivalently it is the image under $F$ on Hochschild homology of the volume of $\C$, up to the duality sign. This follows by writing $F$ as the dual family, applying evaluation to the character and contracting with a tangent vector. Dualization reverses the first extension with the fixed sign. One can also use the logarithmic extension result of \cite[Theorem D]{Tr}.
+
+By Lemma~\ref{pc:normal} the rational sections $\delta$ and $\omega^{\otimes2}$ are inverse up to a nonzero constant. Since $\delta$ is regular, $\omega$ has no zeros. Its poles are exactly the omitted points by Proposition~\ref{pc:cross}, each simple. The degree of $\Omega^1_P$ is $-2$. Thus there are exactly two poles, and each is a double zero of $\delta$. In coordinates putting them at zero and infinity the form is a nonzero multiple of $dz/z$.
+\end{proof}
+
+\begin{corollary}\label{pc:residue}
+The family $X$ does not extend at either end, even after a finite extension of the corresponding complete local field. Its two residue classes in $K_{-1}(\C)$ have nonzero opposite Dennis traces. In particular $\C$ cannot be a semiorthogonal component of perfect complexes on a smooth projective variety.
+\end{corollary}
+\begin{proof}
+Take the residues of the character by \cite[Theorem C]{RN}. Their traces paired with the volume are $c,-c$. Ramification multiplies a logarithmic residue by its positive ramification index. An extending family has regular trace. The last assertion follows by regularity of smooth varieties and retraction on $K$-theory.
+\end{proof}
+\section{Localization}\label{pc:localproof}
+
+Use representatives $p,q$ of the two omitted points $\infty,0$. In the affine chart containing $0$ the universal map in a trivialization is $q-zp$. On the punctured line both $p$ and $q$ act invertibly after applying $F$. For instance precomposition with either section on $X$ gives this assertion by naturality and Lemma~\ref{pc:facts}, or by orthogonality to the two omitted kernels and Serre duality. The operator $p^{-1}q$ acts by $z$, since $q-zp$ acts by zero on $X$.
+
+\begin{lemma}\label{pc:pairing}
+For $a,b\in\C$, the complex
+\[
+              \cN(a,b)=\Map_\C(a,K b)[1]\in\Perf(P)
+\]
+restricts on $U$ to $F(a)^\vee\otimes F(b)$, naturally in both arguments. Over this open the map
+\[
+                 \Map_\C(a,b)\otimes\OO_U\longrightarrow\cN(a,b)|_U
+\]
+given by the connecting map applied to $p$ equals the map induced by $F$ up to multiplication by an invertible function independent of $a,b$.
+\end{lemma}
+\begin{proof}
+On $U$ substitute $K b=\Map(X,b)\otimes X$ and apply the relative Serre pairing. In that identification the transformation from $\Dlt$ giving the map induced by $F$ is the coevaluation $a_X^0$ of Section~\ref{pc:log}. In the trivialization $q-zp$, the connecting map applied to $p$ corresponds up to sign to the tangent $\partial_z$. Its ratio to coevaluation is a unit by Lemma~\ref{pc:normal}. This comparison holds for the transformations themselves, since on $U$ the degree-one map sheaf from $\Dlt$ to $K$ is a line with fiberwise base change and $U$ is affine.
+\end{proof}
+
+\begin{proposition}\label{pc:quot}
+The functor $F$ induces a fully faithful functor from the Verdier quotient by $\thick(\Kk_0,\Kk_\infty)$, with image generating $\Perf(U)$ up to summands.
+\end{proposition}
+\begin{proof}
+Let $r=(Tp)q=(Tq)p\colon\Dlt\to T^2$. We use the commutation of $T$ with the sections proved in Lemma~\ref{pc:lines}. The two subcategories $\Kk_i$ are preserved by $T$ and its inverse by Lemma~\ref{pc:facts}. In the category of ind-objects put
+\[
+                 b_{\loc}=\operatorname*{colim}_{l\ge0}T^{2l}b
+\]
+with transitions $r$. On this telescope $r$ acts invertibly, hence so do $p$ and $q$ by their commutation. It is right orthogonal to $\Kk_0,\Kk_\infty$, since on each generator of either the corresponding section is zero. This can be checked in all degrees by naturality and invertibility on the target. The cofiber of $b\to b_{\loc}$ is in the localizing subcategory generated by the two subcategories, using the factorization of each transition. Thus maps in the quotient from $a$ to $b$ are computed by
+\[
+                    \operatorname*{colim}_{l\ge0}\Map(a,T^{2l}b)
+\]
+by compactness and localization at compact objects. Indeed the quotient of the ind-category by these objects is the ind-category of the idempotent-completed small quotient, by their universal properties.
+
+We check the comparison on these mapping complexes. Write $R=\CC[z,z^{-1}]$ and $D_l=\Map(a,T^{2l}b)$, $D'_l=\Map(a,T^{2l+1}b)$. On $U$ the universal triangle gives
+\[
+  D_l\otimes R\xrightarrow{q-zp}D'_l\otimes R
+          \longrightarrow R\Gamma\big(U,\cN(a,T^{2l}b)\big).
+\]
+The arrow into the last term, precomposed with $p$ on constant coefficients, is the map of Lemma~\ref{pc:pairing}. All three terms are functorial in the second object, and the transitions on the last term are equivalences. After taking the colimit, $p$ identifies the first two coefficient complexes. Denote their common value before tensoring with $R$ by $D$. The first map becomes $u-z$ for the automorphism $u=p^{-1}q$ of $D$. The inclusion of constants
+\[
+                        D\longrightarrow\cofib(u-z)
+\]
+is an equivalence of complexes over $\CC$. Indeed in each degree on cohomology the Laurent polynomial map is injective by the highest coefficient. In the quotient every monomial $z^j d$ reduces uniquely to $u^j d$, including negative $j$. The long exact sequence proves the assertion. Lemma~\ref{pc:pairing} now identifies the comparison map with an equivalence, proving full faithfulness.
+
+For a generator $g$ of $\C$, $F(g)$ is nonzero at every point of $U$. Over the principal ideal domain $R$ a bounded perfect complex of positive total generic dimension has a free summand up to shift, by elementary divisors. Thus the image generates up to summands.
+\end{proof}
+
+The subcategories $\Kk_0$ and $\Kk_\infty$ are orthogonal in both directions by adjunction, Lemma~\ref{pc:lines} and $K_0 K_\infty=K_\infty K_0=0$, with subscripts on kernels denoting parameters here. Their sum is therefore already thick. Each has a single generator $K_i(g)$ and inherits properness and the Serre pairing with shift one.
+
+For $a\in\C$ the virtual rank of $F(a)$ is $\chi(X_s,a)=0$ by the Euler character formula and Lemma~\ref{pc:two}. Since $K_0(U)=\ZZ$ by rank, the dense image of the quotient is exactly the full subcategory of rank-zero objects by Thomason's theorem \cite{Th}. This proves the assertions of Theorem~\ref{pc:local} about the quotient and its image.
+\section{The two support classes}\label{pc:supports}
+
+Consider the categories
+\[
+        \B_0=(\C/\Kk_\infty)^\natural,\qquad
+        \B_\infty=(\C/\Kk_0)^\natural,
+\]
+where $(-)^\natural$ is idempotent completion. Each has a functor $F_i$ to $\Perf(U)$ and an exact sequence
+\[
+                     \Kk_i\longrightarrow\B_i
+                                     \xrightarrow{F_i}\Perf(U).
+\]
+This follows from the orthogonality and the transitivity of the quotient. We need information on the Hochschild images of these functors. We write $P_i$ for the affine line in $P$ containing $i$ and omitting the other point.
+
+\begin{lemma}\label{pc:poles}
+For every $f$ in the image of
+\[
+                     \HH_0(\B_i)\longrightarrow \HH_0(U)=R
+\]
+the one-form $f\omega$ is regular on $P_i$. In particular $f$ vanishes at $i$.
+\end{lemma}
+\begin{proof}
+Use the functor $\cN$ of Lemma~\ref{pc:pairing} restricted to $P_i$. On the second variable it kills the kernel at the omitted point by Lemma~\ref{pc:facts}, as can be checked on fibers. It therefore induces an exact functor
+\[
+                \C^\op\otimes\B_i\longrightarrow\Perf(P_i).
+\]
+Over $U$ this functor identifies with exterior product of the dual of $F$ and $F_i$ followed by tensor product. The identification descends from $\C^\op\otimes\C$ by the universal property of the quotient.
+
+Apply the induced map on Hochschild homology to the product of the opposite volume and a lift of $f$. The result is in $\HH_1(P_i)=\Gamma(P_i,\Omega^1)$. Its restriction to $U$ is $\pm f\omega$. Indeed perfect duality acts on one-forms by a fixed sign, and the volume gives $\omega$ by the trace calculation in Section~\ref{pc:log}. Since $\omega$ has a simple pole at $i$, the assertion follows.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{pc:local}]
+Use the localization sequences of nonconnective $K$-theory and Hochschild homology, with the natural Dennis trace between them \cite{BGT,HSS}. The boundary of the unit class for $\B_i\to\Perf(U)$ maps to the boundary of $1\in R$, nonzero by Lemma~\ref{pc:poles}. By naturality this class in $K_{-1}(\Kk_i)$ is the corresponding component for the original quotient of $\C$.
+
+Their images in $K_{-1}(\C)$ sum to zero by exactness. On Hochschild homology, if either image vanished, the boundary of $1$ supported on that side alone would be the boundary of some $f\in R$ for the original quotient. Projection to the two sides would give
+\[
+     f-1\in\operatorname{im}\HH_0(\B_i),\qquad
+     f\in\operatorname{im}\HH_0(\B_{i'}),\qquad \{i,i'\}=\{0,\infty\}
+\]
+in $R$. Thus $f$ would extend to $P$ with values one and zero at the two points by Lemma~\ref{pc:poles}. This contradicts constancy on $P$. Hence the two images have nonzero opposite traces, which also gives the infinite order assertion.
+\end{proof}
+
+\begin{remark}
+The two uses of residues have different sources. In Corollary~\ref{pc:residue} one takes the boundary of a family in $K_0(\C_U)$. In Theorem~\ref{pc:local} one takes the boundary of a line bundle in $K_0(U)$ for a categorical localization. The second argument only uses the expression for $\omega$ and the extension of the pairing $\cN$ over each affine chart.
+\end{remark}
+\begin{thebibliography}{BGW}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[BGW]{BGW} C. Brav, Y. Gao and Z. Wang, \bibpaper{2612.28036}{Calabi--Yau dimension and Hochschild traces}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[ST]{ST} P. Seidel and R. Thomas, \bibpaper{math/0001043}{Braid group actions on derived categories of coherent sheaves}
+\bibitem[SP]{Br} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/03RH}{\emph{Higher vanishing for the multiplicative group}}, Tag 03RH.
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\bibitem[Tr]{Tr} \emph{Traces in smooth proper categories}, preliminary manuscript 10.
+\bibitem[RN]{RN} \emph{Residues, extension of objects and negative $K$-theory}, preliminary manuscript 26.
+\bibitem[EC]{EC} \emph{Elliptic curves and Calabi--Yau categories of dimension one}, preliminary manuscript 28.
+\end{thebibliography}
+\end{document}

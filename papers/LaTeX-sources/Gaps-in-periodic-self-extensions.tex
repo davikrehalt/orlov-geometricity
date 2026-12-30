@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Gaps in periodic self-extensions}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GA}{\Gamma}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\indx}{\operatorname{ind}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title[Gaps in periodic self-extensions]{Gaps in periodic self-extensions in dimension one}
+\hypersetup{pdftitle={Gaps in periodic self-extensions in dimension one}}
+\date{}
+\thanks{Preliminary manuscript. We use the stationary distribution of \cite{AM} and the pairing of \cite{DE}.}
+\begin{document}
+\begin{abstract}
+Assume a smooth proper indecomposable category with Serre functor the shift by one has no spherical object. In the stationary distribution used to attain the periodic minimum, we prove almost sure indecomposability. If the resulting graded endomorphisms are periodic we obtain a spherical object with periodic coefficients. Otherwise the minimizing periodic objects may be chosen to have scalar endomorphisms and an arbitrarily long gap in negative self-extensions. The proof compares cocycles before and after closing an interval. The connecting map at one end controls the support of primitives.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be an algebraically closed field of characteristic zero. Let $\C$ be a nonzero indecomposable smooth proper $k$-linear stable $\infty$-category, small and idempotent-complete, with Serre functor identified with $[1]$. Assume $\C$ contains no spherical object. Use \cite[Theorem A]{RB} to write $K_{-1}(\C)=\ZZ\gamma$. For a positive even integer $m$ put
+\[
+          B_m=k[u,u^{-1}],\quad |u|=-m,\qquad
+          \C_m=\C\otimes_k\Perf(B_m).
+\]
+Degrees are cohomological. We write $\per_m$ for extension to $\C_m$ and $d(P)\gamma$ for the index of $P$ obtained by forgetting the periodicity and applying the suspension formula \cite{BGT,FA,IN}. Fix compact tests $T_0,\ldots,T_s$ including a generator $T_0=G$, and positive real coefficients $c_a$. Set
+\[
+        \mu_m(P)=\sum_{a=0}^s c_a\sum_{j\bmod m}
+               \dim\Ext^j(\per_m T_a,P),\qquad
+        \lambda=\inf_{m,\,d(P)\ne0}\frac{\mu_m(P)}m .
+\]
+We call $P$ a minimizer if $d(P)=1$ and $\mu_m(P)=m\lambda$.
+
+\begin{mainthm}\label{ga:main}
+At least one of the following holds.
+\begin{enumerate}
+\item There is a minimizer $P\in\C_m$ for which
+\[
+          \dim\Ext^j(P,P)={\bf1}_{j\equiv0\bmod m}
+                          +{\bf1}_{j\equiv1\bmod m}
+                         \quad(j\in\ZZ).
+\]
+In particular extension to period two gives a spherical object of index $(m/2)\gamma$ in $\C_2$.
+\item For every $b\ge1$ there are arbitrarily large even periods $m$ admitting a minimizer $P\in\C_m$ such that
+\[
+          \dim\Ext^j(P,P)={\bf1}_{j=0}+{\bf1}_{j=1}
+                          \qquad(-b\le j\le b+1).
+\]
+\end{enumerate}
+\end{mainthm}
+For a spherical object in period two we require scalar endomorphisms in degree zero and the dual line in degree one, with the pairing supplied by Serre duality. Neither assertion by itself supplies an object of $\C$ with vanishing negative self-extensions.
+
+Write $\Lf_K$ for those $M\in\Ind(\C_K)$ with $\dim_K\Ext^a(G_K,M)<\infty$ for each $a$. The essential intermediate assertion concerns the distribution on such objects constructed in \cite[Sections 2--4]{AM}. Its field of definition $k$ is taken countable, as one may by \cite[Section 2]{AM}. Individual samples can have larger algebraically closed coefficient fields $K$.
+
+\begin{mainthm}\label{ga:law}
+Almost surely $M$ is indecomposable of class $\gamma_K$ in $K_0(\Lf_K)=K_{-1}(\C_K)$. Its graded endomorphism algebra is $K$ or $K[v,v^{-1}]$ with $v$ of nonzero even degree.
+\end{mainthm}
+\section{The index of a summand}\label{ga:returns}
+
+We describe the recurrence assertion needed below. Fix a countable algebraically closed field of definition, still called $k$. Write $\C=\Perf(A)$ with left modules and free generator $G$. Use the retraction
+\[
+          A\xrightarrow i B\xrightarrow r A,\qquad ri\simeq\id ,
+        \qquad B=(k\langle x_1,\ldots,x_n\rangle,\partial),
+                    \quad \partial x_i=p_i(x_{<i})
+\]
+of \cite{IN}, in cohomological grading. An action on a graded space with zero differential is an ordinary graded representation of $\GA=k\langle x_1,\ldots,x_n\rangle/(p_i)$. The samples are such representations $X$ over $K$, finite-dimensional in each degree with chosen bases, recorded by the dimensions and the polynomial relations among their matrix entries over $k$. We have $M=i^*X$ and $X\simeq r^*M$ almost surely. Translation of the origin by two is measure preserving. Put
+\[
+                e_j(X)=\sum_{a=0}^s c_a\dim\Ext^j((T_a)_K,M).
+\]
+We have $\EE(e_0+e_1)\le 2\lambda$ by \cite[Section 3]{AM}. The calculations of $e_j$ involve matrices in intervals about $j$ of uniformly bounded radius.
+
+Fix an interval $I$ centered at zero large enough for the exchange of tails in \cite[Lemma 4.1]{IN} and the calculation of the $e_j$ across a cut as in \cite[Section 5]{AM}. All larger intervals may be used. Recall three facts proved in \cite{AM,DE}.
+\begin{enumerate}
+\item Almost surely each finite interval can be made equal to one of countably many patterns over $k$ by replacing the action by an equivalent one and changing bases. The solvability conditions use a larger interval and are finite constructible tests. The change has bounded support depending only on the interval and the presentation. Distant changes can be made simultaneously.
+\item For each such condition of positive probability the prescribed pattern on $I$ already occurs after such a change on an even translate of a periodic approximant of index $\gamma$. Hence any graded representation matching that pattern has class $\gamma_K$ after restriction by $i$. In particular $M$ itself has this class almost surely.
+\item Almost surely $M$ is a finite sum of indecomposables as in \cite[Theorem A]{DE}. Their degree-zero endomorphisms are scalar, and every nonzero indecomposable summand has nonzero Hochschild character in $\Lf_K$, so has nonzero class in $K_0(\Lf_K)$. The space of maps of degree zero between two shifts of these summands has dimension one if they are isomorphic and zero otherwise.
+\end{enumerate}
+
+Choose an even step $h$ sufficiently large for the simultaneous changes of \textup{(i)} at distinct multiples of $h$. Denote translation by $h$ by $S$. Fix any measurable subset $F$ of one of the pattern sets in \textup{(ii)}. For almost all samples in $F$ there are arbitrarily large positive and negative returns to $F$, and on every interval between two such visits at $a<b$, counted in degrees, one has
+\begin{equation}\label{ga:return}
+                           \sum_{j=a}^{b-1}e_j(X)=(b-a)\lambda .
+\end{equation}
+Indeed in the countable covering used in \cite[Section 5]{AM}, take $F$ first. Every first return has nonnegative excess since one can make the two changes and repeat the intervening segment to get a periodic object of class $\gamma_K$. The sum of the integrals of these excesses over the disjoint return towers is at most zero by the expectation bound. Thus almost every first return from $F$ has zero excess, and we may use countably many translates and add. This works simultaneously for any prescribed countable list of sets, intervals and steps.
+
+\begin{proof}[Proof of Theorem~\ref{ga:law}]
+Enlarge $I$ at the outset by the margin in \cite[Proposition 3.3]{IN}, so the inner interval still suffices for the exchange and cost calculations. If $M$ is decomposable, the nonzero integral coefficients of the indecomposable classes add up to one. There must be a decomposition into two terms $U,V$ with coefficients $d_1<0$ and $d_2=1-d_1>0$. Choose graded actions representing $r^*U,r^*V$. Each of $U,V$ has zero Kodaira--Spencer class for every $k$-derivation of $K$ by \cite[Corollary 3.2]{DE} and additivity on direct sums. Thus on $I$ each action can separately be changed to a pattern over $k$ by the proof of \cite[Theorem B]{DE}. In using this assertion, the family of possible patterns is countable even if the splitting was chosen over a larger field.
+
+We give the details allowing recurrence to be used for the splitting. For a fixed pair of such $k$-patterns consider the event that $X$ is equivalent as a $B$-module to $X_1\oplus X_2$ with the specified patterns on $I$ and $X_\nu\simeq r^*i^*X_\nu$ for $\nu=1,2$, permitting an algebraically closed extension. This event is measurable. Indeed the two dimensions at each position are bounded by the dimension of $X$ there. Use the comparison equations of \cite[Lemma 3.1]{IN} with an invertible comparison on graded spaces. For the two extra equivalences use the same equations with a word representative of $ir$. A solution on every finite interval, imposing only internal equations, suffices. Choose compatible dimension sequences first by the finite branching of the choices, retaining at each stage data of dimensions admitting solutions on arbitrarily large intervals. With these dimensions the full polynomial equations, including variables for inverses, generate a proper ideal since every finite subsystem is soluble. Pass to a field and then its algebraic closure. Each finite test is constructible. This proves measurability.
+
+The classes of the two terms are determined by their patterns by exchange of tails. For patterns occurring over different coefficient fields one compares them over a common extension, using \cite[Theorem A]{RB}. Intersect each event with a pattern set of \textup{(ii)} for the whole object. If decomposability occurs on a set of positive measure, some such intersection with the indicated opposite signs has positive measure. Take a recurrent sample there with \eqref{ga:return}. All the countably many decompositions at its visits may be considered over one algebraically closed extension of the coefficient field.
+
+Under this extension the finite decomposition of $M$ and its scalar endomorphism properties persist. To see this, use the product complexes of \cite[Lemma 4.1]{DE}. Ranks of restrictions of cocycles modulo boundaries to any fixed finite interval are unchanged, by stabilization of finite linear systems. Cohomology is detected by these restrictions, so in finite dimensions the natural base change is an isomorphism. In particular there are only finitely many isomorphism types of ordered splittings into two summands, by the semisimple degree-zero endomorphism algebra. The same finiteness applies to the splittings under consideration after $i^*$, translating back to the original origin.
+
+Since $X_\nu\simeq r^*i^*X_\nu$, the ordered $B$-summands also take only finitely many isomorphism types after translating back. Choose two visits arbitrarily far apart giving the same ordered types. Fix the representatives at the first. At the second, global equivalences to the prescribed representatives allow correction to the prescribed patterns on a slightly smaller interval by \cite[Proposition 3.3]{IN}. Make the changes away from the first cut.
+
+Close the segment separately in the two summands. The costs of the resulting periodic objects add to the left side of \eqref{ga:return}, by invariance under equivalences and the common patterns at the cuts. Their indices are $d_1\gamma,d_2\gamma$. The sharp estimate of \cite{SI,AM} gives
+\[
+        (b-a)\lambda\ \ge\ (b-a)\lambda(|d_1|+|d_2|),
+\]
+which is impossible. This proves indecomposability. The description of the graded endomorphisms follows from \cite[Theorem A]{DE}.
+\end{proof}
+\section{Local solutions of the endomorphism equations}\label{ga:local}
+
+We give the details needed to make the cut compatible with cohomology. Write $E=\Map(M,M)$ and use the complex $D=D(X)$ of \cite[Lemma 4.1]{DE}. It is a product indexed by the integers with finite-dimensional entries, a differential of finite bandwidth $w\ge1$ and a finite support subcomplex $D_c$. We use the index of the product separately from the cohomological degree. We have
+\begin{equation}\label{ga:double}
+   D\simeq E\oplus E[-1],\qquad D_c\simeq J\oplus J[-1],\qquad
+                     J^\vee\simeq E[1].
+\end{equation}
+Here $J$ is the coend through compacts in \cite[Section 2]{DE}. The differential in any finite list of degrees is given locally in the action matrices with a uniform radius. For a cocycle $z$ of $D$ let $z^+$ be its restriction to indices at least zero, set equal to zero elsewhere. The connecting map
+\begin{equation}\label{ga:delta}
+          H^j(D)\longrightarrow H^{j+1}(D_c),\qquad
+                      [z]\longmapsto [d(z^+)]
+\end{equation}
+is an isomorphism at almost every sample by \cite[Proposition 3.1 and Section 5]{DE}. It remains so for equivalent actions and with any other cut, since changing the cut adds a finite support coboundary. We use both the vanishing of finite support classes in $D$ and the injectivity in \eqref{ga:delta}.
+
+For clarity, $D(X)$ is obtained by extending the perfect diagonal of $A$ along $i$ on both sides and taking the sum with its shift by one. Represent this sum by a finite cell bimodule $F$ over $B$, using the cone of the complementary projector. Then
+\[
+             D(X,Y)=\Map_{B^e}\big(F,\Map_K(X,Y)\big),\qquad
+             D(X)=D(X,X)
+\]
+using the finite cell complex. On periodic data of even period $m$, the subcomplex of periodic cochains computes
+\begin{equation}\label{ga:period}
+             \Map_{\C_m}(P,P)\oplus\Map_{\C_m}(P,P)[-1]
+\end{equation}
+over the coefficient field, where $P$ is the periodic object after restriction along $i$. Indeed the periodic cochains replace the inner mapping complex by maps linear over the Laurent coefficients. Apply the same diagonal formula over those coefficients. This observation uses the periodic cochains before taking cohomology.
+
+Call a cochain of degree $j$ a local solution on $[-R,R]$ if its differential vanishes at all indices there. We may use full cochains, since the condition involves finitely many inputs. For any fixed $a$ there is $R>a$ such that every local solution there agrees on $[-a,a]$ with a global cocycle. Indeed the images of the solution spaces on $[-a,a]$ decrease and stabilize by finite dimensionality. Their intersection is the image of the space of global cocycles, since a linear system with finite rows has a solution if every finite subsystem does.
+
+\begin{lemma}\label{ga:uniform}
+For a fixed action $X$, a finite list of cohomological degrees and a fixed $a$, the radius $R$ can be chosen so that for every action $X'$ equivalent to $X$, each local solution for $D(X')$ on $[-R,R]$ agrees on $[-a,a]$ with a global cocycle of $D(X')$.
+\end{lemma}
+\begin{proof}
+The complexes $D(X),D(X')$ have cochain equivalences in both directions and inverse homotopies of bandwidth bounded in terms of $F,B$ and the specified degrees alone. Here are details of this bound. For the actions $\rho,\sigma$ of $X,X'$ take the invertible graded comparison $f$ and the operators $h_i$ of \cite[Lemma 3.1]{IN}. Put
+\[
+               Z=X\oplus X'\oplus X'[-1],\qquad
+                         d(x,y,z)=(0,0,y-fx).
+\]
+On the first two coordinates $x_i$ acts by $\rho_i,\sigma_i$, and on the third the output is
+\[
+                          h_i x+(-1)^{|x_i|}\sigma_i z.
+\]
+The comparison equations say precisely that the differential of this operator is the action of $p_i$. For a product the lower left entry is
+$h(ab)=h(a)\rho(b)+(-1)^{|a|}\sigma(a)h(b)$. Thus there are two projection maps of $B$-modules from $Z$, each split over complexes of vector spaces with a contractible kernel. The splittings and contractions only use $f,f^{-1}$ and identities with shifts by at most one.
+
+Apply either variable of $D(-,-)$ to the projections. Before applying maps from $F$, the resulting maps are cochain equivalences with inverses and homotopies of bounded bandwidth by the explicit splittings. After applying maps from $F$, their cones have finite filtrations split on graded spaces, with contractible successive pieces and differentials of bounded bandwidth. A contraction is again of bounded bandwidth. Indeed if $h$ is the sum of the contractions of the pieces, $dh+hd$ is the identity plus a strictly triangular operator, whose inverse is a finite sum of powers and commutes with $d$. Composing $h$ with that inverse gives a contraction. The blocks of the contraction of a cone give the desired inverse and homotopies. Compose along the projections in the two variables to get the stated bound.
+
+Let $u\colon D(X')\to D(X)$ and $v$ in the reverse direction be these comparisons, with $1-vu=dH+Hd$. For a local solution $z$ on a sufficiently large interval, $uz$ agrees with a global cocycle $y$ on the interval needed to calculate $vy$ on $[-a,a]$, by stabilization for $D(X)$. Then $vy+dHz$ is a global cocycle agreeing with $z$ on $[-a,a]$. The uniform bandwidth bounds allow the original interval to be chosen independently of $X'$.
+\end{proof}
+
+All the local extension assertions for a given action are measurable. For instance equality of the image of solutions at radius $R$ with the global image is the intersection of the equalities with the images at integer radii $R'\ge R$. The ranks involved use only finite linear tests. In applying Lemma~\ref{ga:uniform} one may choose a radius measurably by taking the first sufficient stabilization radius for $D(X)$ with the enlarged inner interval in the proof, then adding the fixed bandwidth margins.
+\section{Cohomology after closing an interval}\label{ga:cut}
+
+\begin{lemma}\label{ga:glue}
+Suppose $X$ satisfies \eqref{ga:delta} and $H^*(D)$ is finite-dimensional in each degree. Fix finitely many degrees $j$. There are measurable integer bounds $r(X),R_0(X)$ with the following property. Let $L>4R$ be even, with the same value of $r$ at $X$ and its translate by $L$, and $R$ at least $R_0$ for both. Replace $X$ by an equivalent action, still denoted $X$, having equal matrix data in radius $R$ about the two cuts $0,L$. Repeat the interval $[0,L)$ to form a periodic action. For its complex of periodic cochains $D_{\rm per}$ we have
+\begin{equation}\label{ga:upper}
+       \dim H^j(D_{\rm per})\le
+                     \dim H^j(D)+\dim H^j(D_c)
+\end{equation}
+in the indicated degrees. 
+\end{lemma}
+\begin{proof}
+Increase $w$ so it bounds the bandwidths in all degrees used. By Lemma~\ref{ga:uniform} choose $r>4w$ so that a degree $j-1$ solution in radius $r$ agrees in radius $2w$ with a global cocycle. Next choose $s>r+4w$ so a degree $j$ solution in radius $s$ agrees with a global cocycle in radius $r+2w$. Choose $R$ sufficiently larger than $s$ for all evaluations of these equations and restrictions at either cut to agree, including the matrices needed for coefficients. Increase it also for the relations of $\GA$. These choices give $r(X)$ and $R_0(X)$ by the measurable prescription of Section~\ref{ga:local}. Use the hypothesis that $r$ is the same at both cuts. Thus the extension of degree $j-1$ solutions to the inner strip holds for the original complex at each of them, also after any equivalence of actions.
+
+Restrict periodic cocycles of degree $j$ to the strip of radius $r+2w$ at zero, modulo restrictions of boundaries in $D$. This descends to periodic cohomology by locality. The bound for radius $s$ shows the image has dimension at most $\dim H^j(D)$. For a basis of the kernel, choose representatives zero on this strip by subtracting periodic boundaries. Indeed the part of a primitive needed on the strip can be copied into one period without overlap. Extend each such representative by zero from $[0,L)$ into the original complex. It gives a finite support cocycle there by the bandwidth bound.
+
+We claim these finite support classes are independent in $H^j(D_c)$. Suppose a linear combination $z$ of the extensions has $z=db$ for a finite support cochain $b$. Then $b$ is a local solution of degree $j-1$ in radius $r$ about each cut. Near zero let $y$ be a global cocycle agreeing with $b$ in radius $2w$. Since $db$ is supported to the right of that cut, the interface term $d(y^+)$ is equal to $-d(b^-)$, where the superscripts retain the parts at and above the cut, or strictly below it, respectively. Indeed the equality holds on the strip of width $w$ on either side by agreement, and both expressions vanish elsewhere. As $b^-$ has finite support, \eqref{ga:delta} gives $[y]=0$. The same argument at $L$, interchanging the two sides, applies to the global cocycle agreeing with $b$ there.
+
+Thus by subtracting boundaries from $b$ we may arrange that $b$ vanishes in radius $2w$ at each cut. Only the parts of the two primitives in radius $3w$ are needed for this, so the changes have finite support and can be made independently. Restrict the resulting primitive to $[0,L)$ and repeat periodically. It is a periodic primitive, proving the claim and hence \eqref{ga:upper}.
+\end{proof}
+\section{Periodic and nonperiodic samples}\label{ga:finish}
+
+\begin{proof}[Proof of Theorem~\ref{ga:main}]
+All statements on periodic objects obtained over an algebraically closed extension descend to the initial field of definition up to rescaling by \cite[Theorem B]{FO}, since the objects have index one and are indecomposable by their cost. Their self-extension dimensions, index and cost are invariant under rescaling. Conversely these dimensions and optimality persist on extending the field by \cite[Section 2]{AM}.
+
+Take a sample satisfying the conclusions of Theorem~\ref{ga:law} and the recurrence assertions of Section~\ref{ga:returns}. We specify all additional countable conditions below. First suppose $M$ admits a positive period. Let $m$ be its smallest positive period, necessarily even. The graded endomorphism algebra is the Laurent algebra in an invertible map of degree $-m$. Use this map as the action of $u$. An automorphism with this shift suffices, since one first acts by the free algebra on the shifted generator and then inverts it. This gives $P\in(\C_K)_m$ by smoothness and finite rank over the graded field. Its index is the class of $M$. The sequence $e_j(X)$ is periodic of period $m$. Taking arbitrarily long returns in \eqref{ga:return} proves its average is $\lambda$.
+
+The complex of endomorphisms of $P$ is the fiber of
+\[
+                   1-\operatorname{Ad}(u)\colon E\longrightarrow E .
+\]
+Indeed the Laurent diagonal is resolved by the difference of the actions of the two Laurent generators, and the target shift disappears on dividing by one of them. Equivalently use the fiber formula for maps commuting with a specified periodicity. Conjugation is the identity on the cohomology Laurent algebra. Hence the dimensions are exactly those in \textup{(i)}. Extension to period two sums the dimensions over the residues of each parity by adjunction. The change of index is \cite[Section 2]{SI}.
+
+It remains to treat the case with no periodic sample among the full measure conditions. By Theorem~\ref{ga:law} the endomorphism algebra in cohomology is then $K$ almost surely. By \eqref{ga:double} we have
+\begin{equation}\label{ga:dims}
+    \dim H^j(D)={\bf1}_{j=0}+{\bf1}_{j=1},\qquad
+    \dim H^j(D_c)={\bf1}_{j=1}+{\bf1}_{j=2}.
+\end{equation}
+Fix $b$ and apply Lemma~\ref{ga:glue} for $-b\le j\le b+2$. Take a set of positive probability on which the integer bounds $r,R_0$ are fixed. Enlarge $R\ge R_0$ as necessary for the cost and exchange calculations. Intersect with a positive probability set on which the same pattern in radius $R$ can be achieved by correction, retaining positive probability. All conditions used are measurable by Sections~\ref{ga:returns} and~\ref{ga:local}. Take a sufficiently large even step $h$ for this radius and use recurrence on the intersection. These prescriptions require just countably many choices of returns.
+
+Choose a return at $L>4R$ as large as desired. The two action changes are simultaneous and induce equivalences also after translating the origin. The construction of \cite[Section 5]{AM} gives a minimizer $P$ of period $L$ by \eqref{ga:return}. Put $h_j=\dim\Ext^j(P,P)$. Combining \eqref{ga:period}, \eqref{ga:upper} and \eqref{ga:dims} gives
+\[
+                  h_j+h_{j-1}\le
+                    {\bf1}_{j=0}+2{\bf1}_{j=1}+{\bf1}_{j=2}
+                         \quad(-b\le j\le b+2).
+\]
+Since $h_0\ge1$ and $h_1=h_0$ by Serre duality, these inequalities give exactly \textup{(ii)}.
+\end{proof}
+
+\begin{corollary}\label{ga:orbit}
+In both cases, with $P$ as in the theorem, every rescaling $P_t$ for $t\ne1$ satisfies
+\[
+                        \Hom(P,P_t)=\Ext^1(P,P_t)=0 .
+\]
+In \textup{(ii)} all the groups $\Ext^j(P,P_t)$ vanish for $-b\le j\le b+1$.
+\end{corollary}
+\begin{proof}
+The stabilizer of $P$ is trivial, since its order divides the index coefficient \cite[Section 2]{SI}. The object is a mouth by \cite[Section 4]{RS} and primitivity. Its degree-zero endomorphisms are scalar. By \cite[Sections 5--6]{RS}, the specialization image of the relative degree-zero maps is the radical, hence zero at $1$. Thus the generic dimension is zero. The jump formula on the periodic rays gives the assertion at every $t\ne1$ in degrees zero and one. More explicitly, a jump in a degree $j$ can occur only when $P_t$ is a shift of $P$ by $-j$ or $1-j$ modulo the period. This follows by applying the mesh equality to the jets of $P_t$ and comparing with the generic dimension, as in \cite[Section 6]{RS}.
+
+We check that $P_t$ cannot be any shift of $P$ for $t\ne1$. Suppose $P_t\simeq P[a]$. After forgetting periodicity this gives an invertible homogeneous map $v$ of degree $a$ with $vu=t^{\pm1}uv$. The index forces $a$ even. Put $g=\gcd(m,a)$, $n=m/g$ and $l=a/g$, writing $m$ for the period in either case. Iteration shows $t^n=1$ by the trivial stabilizer. Thus $v^n u^l$ commutes with $u$ and gives a scalar in degree zero. For precision, a commuting class lifts to a periodic endomorphism by the fiber formula in the proof of Theorem~\ref{ga:main}. This scalar is nonzero. Commuting it with $v$ gives $t^l=1$, whence $t=1$. The vanishing in the other degrees follows from semicontinuity and the same jump formula.
+\end{proof}
+
+The gap in Theorem~\ref{ga:main}\textup{(ii)} is independent of any prescribed finite set of tests once the cost is fixed. The proof gives no upper bound for the return time in terms of the length of that gap. In particular it leaves open whether \textup{(i)} always holds under the stated hypotheses.
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[RS]{RS} \emph{Rescaling and the first negative trace}, preliminary manuscript 57.
+\bibitem[FO]{FO} \emph{Finiteness up to rescaling and the higher negative groups in Calabi--Yau dimension one}, preliminary manuscript 58.
+\bibitem[RB]{RB} \emph{A rank bound for the first negative group in Calabi--Yau dimension one}, preliminary manuscript 60.
+\bibitem[IN]{IN} \emph{A finite interval for negative $K$-theory}, preliminary manuscript 46.
+\bibitem[SI]{SI} \emph{The size of a periodic index in Calabi--Yau dimension one}, preliminary manuscript 61.
+\bibitem[DE]{DE} \emph{Duality at the ends in Calabi--Yau dimension one}, preliminary manuscript 62.
+\bibitem[AM]{AM} \emph{Attainment of the periodic minimum in Calabi--Yau dimension one}, preliminary manuscript 63.
+\end{thebibliography}
+\end{document}

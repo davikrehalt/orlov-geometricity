@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Split gluings and the Serre functor}
+\newcommand{\R}{\mathcal R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Y}{\mathsf h}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\Mapz}{\operatorname{Hom}^0}
+\newcommand{\tr}{\operatorname{tr}}
+\title[Split gluings and the Serre functor]{Split gluings and the Serre functor}
+\hypersetup{pdftitle={Split gluings and the Serre functor}}
+\date{}
+\thanks{Preliminary manuscript. The proofs are independent of the other manuscripts.}
+\begin{document}
+\begin{abstract}
+Suppose an exceptional object returns up to shift under a positive power of the Serre functor. On deleting the object, its projection to each connected component of the complement is indecomposable whenever nonzero. At most three components occur. We obtain a numerical restriction of Dynkin type on the lengths of the corresponding representable functors. The proof uses the projection triangles, together with a grading which separates two summands of the gluing object. We apply the result to incidence algebras over arbitrary fields.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a smooth proper $k$-linear stable $\infty$-category over a field. All categories are small and idempotent-complete, and all functors are exact and linear. Write $\Map$ for the mapping complex and $\Mapz$ for its zeroth homotopy group. Fix an exceptional object $p$ and write
+\[
+       \C=\la p,\R\ra,\qquad
+       \Map_{\C}(\R,p)=0,\qquad
+       \Map_{\C}(p,y)=\Map_{\R}(b,y)\quad(y\in\R).
+\]
+Thus $b$ is the left projection of $p$ to $\R$. Write $S,T$ for the Serre functors of $\C,\R$ respectively. Connected means nonzero and admitting no nontrivial orthogonal decomposition. We say a category has finite type if it has finitely many isomorphism classes of indecomposable objects up to shift. The categories in question have finite generators by compactness of the diagonal, so have finitely many connected components.
+
+\begin{mainthm}\label{sg:main}
+Suppose $S^m p\simeq p[d]$ for integers $m>0,d$. The projection of $b$ to each connected component of $\R$ is either zero or indecomposable. At most three projections are nonzero. Among the components with nonzero projection at most one fails to have finite type. If there are three, all three have finite type.
+\end{mainthm}
+
+In particular, if $\C$ and $\R$ are connected then $b$ is indecomposable. For a fractionally Calabi--Yau category the theorem applies to every exceptional object. Only the return of the one object $p$ is required, in any characteristic. The question belongs to the study of periodic semiorthogonal decompositions and higher spherical objects \cite[\S\S5.3--5.5]{DKS}.
+
+For $z\in\R$ let $\Y_z$ denote the additive functor $\Mapz(-,z)$, with subfunctors taken on all objects of $\R$. Allow length $+\infty$ and put $1/(\infty+1)=0$.
+
+\begin{mainthm}\label{sg:chains}
+Suppose $S^m p\simeq p[d]$ and $b=\bigoplus_{j=1}^s b_j$ with each $b_j\ne0$. Put $L_j=\len(\Y_{b_j})$. Then
+\[
+               \sum_{j=1}^s\frac1{L_j+1}>s-2 .
+\]
+For $s=2$ one has $\min(L_1,L_2)\le m-1$. For $s=3$ the list in increasing order is one of
+\[
+                  (1,1,a)\quad(1\le a<\infty),\qquad
+                  (1,2,2),\quad(1,2,3),\quad(1,2,4).
+\]
+\end{mainthm}
+
+The lengths here measure maps from indecomposables, counting shifts separately. To prove the inequality we map the duals of the graded pieces of
+\[
+        k\langle z_1,\ldots,z_s\rangle/
+                  \big(\textstyle\sum z_j,\ z_j^{L_j+1}\ (L_j<\infty)\big)
+\]
+injectively into the homotopy groups of projections of $S^n p$. For finite lengths this is the familiar algebra at the central vertex of a star, with the degree of a return path divided by two, cf.\ \cite[\S3]{MOV}. An elementary dimension count suffices for our application.
+
+The inequality forces all but at most one of the summands into components of finite type. It remains to see that two summands cannot lie in the same such component. Giving them different weights in the gluing, we show that the Serre iterates of $p$ would then have weights unbounded in both directions. A single return rules this out.
+\section{Chains of maps and the projection triangles}\label{sg:proj}
+
+Write $r,\ell$ for the right and left adjoints of the inclusion $\R\to\C$. For $n\ge0$ put
+\[
+  X_n=S^n p,\qquad x_n=rX_n,\qquad y_n=\ell X_n,\qquad
+  V_n=\Map_{\C}(X_n,p)^\vee .
+\]
+We have $x_0=0$, $y_0=b$ and $V_0=k$. The projection triangle and its image under $\ell$ are
+\begin{equation}\label{sg:pt}
+ x_n\longrightarrow X_n\longrightarrow p\otimes V_n,\qquad
+ x_n\longrightarrow y_n\xrightarrow{a_n} b\otimes V_n
+                             \xrightarrow{\partial_n} x_n[1].
+\end{equation}
+Serre duality gives $x_{n+1}=T y_n$ and $\Map_{\C}(p,X_{n+1})=V_n$. In particular
+\begin{align}
+ T x_{n-1}&\longrightarrow x_n\xrightarrow{T a_{n-1}} T b\otimes V_{n-1},\label{sg:rec1}\\
+ \Map_{\R}(b,x_n)&\xrightarrow{\lambda_n}V_{n-1}\longrightarrow V_n
+             \xrightarrow{\delta_n}\Map_{\R}(b,x_n)[1] \label{sg:rec2}
+\end{align}
+are exact triangles for $n\ge1$. Here $\delta_n$ is adjoint to $\partial_n$, and
+\begin{equation}\label{sg:trace}
+ \lambda_n=(\tr_b\otimes\id)\circ\Map_{\R}(b,T a_{n-1}).
+\end{equation}
+Indeed $\lambda_n$ is restriction along $p\to b$ on maps to $X_n$. Its dual is postcomposition by $p\to b$ on maps from $X_{n-1}$. Under left projection this last map takes a functional on $V_{n-1}$ to its contraction with $a_{n-1}$. This gives \eqref{sg:trace} with the Serre trace $\Map_{\R}(b,Tb)\to k$.
+
+\subsection{Factoring maps}
+For a map $h$ to an object $z$ write $[h]\subset\Y_z$ for the image of the induced map of functors. Thus $[h]\subset [f]$ precisely when $h$ factors through $f$. All factorizations of maps include a choice of homotopy.
+
+\begin{lemma}\label{sg:ladder}
+If $\len(\Y_z)\ge m$ there are maps
+\[
+      h_0=\id_z,\ h_1,\ldots,h_{m-1},\ h_m=0
+          \qquad\text{with}\qquad [h_{i-1}]\supsetneq[h_i].
+\]
+The same conclusion holds if there are $m$ pairwise nonisomorphic indecomposables mapping nontrivially to $z$ in degree zero.
+\end{lemma}
+\begin{proof}
+Take a chain of subfunctors of length $m$, starting with $\Y_z$ and ending in zero. From the bottom up take a map in each difference and add the maps already chosen by forming a single map from a direct sum. One can take the identity at the top. For the second assertion take the sum $u$ of the $m$ indecomposables. The right module $\Mapz(u,z)$ over $\Mapz(u,u)$ has length at least $m$. Indeed the $m$ primitive idempotents have distinct simple tops, and evaluation at each idempotent is nonzero on the module. A composition series lifts to a chain of images as above by choosing generators for its terms, represented by maps from finite sums of $u$ to $z$.
+\end{proof}
+
+\begin{lemma}\label{sg:pair}
+Suppose $h\colon u\to z$ and $h'\colon u'\to z$ satisfy $[h]\supsetneq[h']$. There is a map $c\colon z\to T u$ with
+\[
+                       c h'=0,\qquad \tr_z((T h)c)=1.
+\]
+\end{lemma}
+\begin{proof}
+Choose a functional on $\Mapz(u,z)$ vanishing on $[h'](u)$ and taking value one at $h$. Its Serre dual $c$ has the first property by naturality of the pairing.
+\end{proof}
+
+\section{An estimate for the projections}\label{sg:words}
+
+Let $A$ be the algebra in the introduction with generators of degree one and put $W_n=(A_n)^\vee$. Explicitly $W_n$ consists of arrays indexed by words of length $n$ on $1,\ldots,s$. Summation in any one place, fixing all other letters, gives zero. An entry with more than $L_j$ consecutive copies of $j$ vanishes. These are exactly the equations given by the two-sided relations of $A$. Write $W_n(j,r)$ for the subspace supported on words starting with at most $r$ copies of $j$. We have $W_0=k$ and, writing $w_j$ for the array after fixing first letter $j$,
+\begin{equation}\label{sg:wordsrec}
+   W_n=\left\{(w_1,\ldots,w_s)\in
+          \bigoplus_{j=1}^s W_{n-1}(j,L_j-1)\ \middle|\ \sum_j w_j=0\right\}
+            \qquad(n\ge1).
+\end{equation}
+
+\begin{proposition}\label{sg:bound}
+For every $n\ge0$ there is an injection $W_n\hookrightarrow\pi_n V_n$. For $n>0$ its composite with the boundary into $\pi_{n-1}\Map(b,x_n)$ is injective.
+\end{proposition}
+\begin{proof}
+Fix a bound $N\ge1$ on $n$. Truncate the lengths at $N$, which leaves the spaces in question unchanged. For each $j$ choose a chain as in Lemma~\ref{sg:ladder},
+\[
+   h_{j,r}\colon u_{j,r}\longrightarrow b_j\qquad(0\le r\le L_j),
+           \qquad h_{j,0}=\id,\quad h_{j,L_j}=0 .
+\]
+Take maps $c_{j,r}\colon b_j\to T u_{j,r}$ from Lemma~\ref{sg:pair} for the consecutive pairs $h_{j,r},h_{j,r+1}$.
+
+We construct the injections $\gamma_n$ by induction, requiring the following extra property. For $w\in W_n(j,r)$ the map
+\[
+   u_{j,r}[n]\xrightarrow{h_{j,r}\otimes\gamma_n(w)} b_j\otimes V_n
+                    \longrightarrow b\otimes V_n
+\]
+lifts along $a_n\colon y_n\to b\otimes V_n$. At $n=0$ use the identity of $k$.
+
+For each $j$ take a basis of $W_{n-1}(j,L_j-1)$ adapted to the increasing filtration by $W_{n-1}(j,r)$. For a basis vector $v$ entering at $r$ choose the lift $g\colon u_{j,r}[n-1]\to y_{n-1}$ given by induction. Set
+\[
+  \beta_j(v)\colon b_j[n-1]\xrightarrow{c_{j,r}[n-1]}T u_{j,r}[n-1]
+                        \xrightarrow{Tg}x_n
+\]
+and extend the class linearly in $v$. Two properties follow.
+\begin{enumerate}
+\item After composing with $T a_{n-1}$, projecting to $T b_j\otimes V_{n-1}$ and taking the trace on $b_j$, the result is $\gamma_{n-1}(v)$.
+\item If $v\in W_{n-1}(j,r)$ then $\beta_j(v)$ kills $h_{j,r+1}[n-1]$. Indeed this holds at the first filtration step of each basis vector, and each later $h$ factors through the earlier one.
+\end{enumerate}
+
+For $w\in W_n$ use the maps $\beta_j(w_j)$ as the components of $\beta(w)\colon b[n-1]\to x_n$. Property \textup{(i)} and \eqref{sg:trace} give
+\[
+              (\lambda_n)_*\beta(w)=\sum_j\gamma_{n-1}(w_j)=0.
+\]
+Moreover $\beta$ is injective by the separate traces in \textup{(i)}. Lift $\beta$ linearly along $\delta_n$ of \eqref{sg:rec2} to obtain $\gamma_n\colon W_n\to\pi_n V_n$.
+
+It remains to verify the extra property. If $w\in W_n(j,r)$ with $r>0$, then $w_j\in W_{n-1}(j,r-1)$. By \textup{(ii)} the composite $\beta_j(w_j)h_{j,r}[n-1]$ vanishes. For $r=0$ one has $w_j=0$. In either case the obstruction to the desired lift, obtained by applying $\partial_n$ in \eqref{sg:pt}, vanishes since $\partial_n$ is adjoint to $\delta_n$. This proves the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sg:chains}]
+As $x_m=0$, Proposition~\ref{sg:bound} gives $A_m=0$. Thus $A$ is finite-dimensional, say of dimension $D$. For $s=2$ elimination of one variable leaves a truncated polynomial algebra with first relation in degree $\min(L_1,L_2)+1$, with no relation if both lengths are infinite. This gives the bound in terms of $m$.
+
+Consider the map $A^s\to A$ sending $(a_j)$ to $\sum a_j z_j$. Its image is the augmentation ideal. Its kernel is generated as a left module by $(1,\ldots,1)$ and the vectors $z_j^{L_j}e_j$ for finite $L_j$. Indeed lift a relation to the free algebra, express it in the two-sided ideal of the defining relations and strip the last letter. Terms having nonempty right multiplier give zero on passage to $A^s$. The remaining terms yield the asserted generators.
+
+Right multiplication by $z_j$ for finite $L_j$ is nilpotent of index at most $L_j+1$. Its $L_j$th power therefore has rank at most $D/(L_j+1)$. Counting dimensions gives
+\[
+          (s-1)D+1\le D+\sum_{j=1}^s\frac{D}{L_j+1}.
+\]
+This proves the strict inequality. Since $L_j\ge1$ it implies $s\le3$, and ordering the three lengths gives the list.
+\end{proof}
+\section{Finite length and connected components}\label{sg:components}
+
+We use a local observation about finite length. Say that $z$ has finite support if $\Mapz(y,z)\ne0$ for only finitely many isomorphism classes of indecomposable $y$. In this paragraph objects and shifts are counted separately. We use that every object is a finite sum of indecomposables with local degree-zero endomorphism rings, by splitting primitive idempotents in finite-dimensional algebras.
+
+\begin{lemma}\label{sg:support}
+In a connected smooth proper category, a nonzero object of finite support forces the category to have finite type.
+\end{lemma}
+\begin{proof}
+The full subcategory of objects of finite support is thick, by exactness, and stable under $T^{\pm1}$. We show that if $z$ is indecomposable of finite support, every indecomposable $u$ with $\Mapz(u,z)\ne0$ also has finite support.
+
+For any indecomposable $w$ take a nonzero functional on $\Mapz(w,w)$ vanishing on its radical. Let $q_w\colon w\to T w$ be the Serre-dual map. Then
+\[
+                      E_w=\fib(q_w)\longrightarrow w
+\]
+is not a retraction, and every nonisomorphism $v\to w$ from an indecomposable factors through it. Indeed all composites $w\to v\to w$ lie in the radical. If $w$ has finite support then so does $E_w$.
+
+Suppose $u$ has infinite support and there is a nonzero map $u\to z$. Factor it through $E_z$ and take an indecomposable summand through which the composite is nonzero. Repeat at this summand. At each stage $u$ is distinct from the new summand by the support condition. We obtain arbitrarily long nonzero composites of radical maps between indecomposables in the support of $z$. This contradicts nilpotence of the radical of the degree-zero endomorphism algebra of the sum of representatives of that finite set.
+
+Thus there are no maps from indecomposables of infinite support to ones of finite support, in any degree. Serre duality gives the reverse vanishing. Splitting objects into indecomposables gives an orthogonal decomposition, so all objects have finite support by connectedness. Every nonzero object maps to some shift of a fixed finite generator. Its finite support gives the desired finiteness up to shift.
+\end{proof}
+
+\begin{corollary}\label{sg:ft}
+In the situation of Theorem~\ref{sg:chains}, all but at most one of the $b_j$ have finite support. Each connected component met by one of these finite-support summands has finite type.
+\end{corollary}
+\begin{proof}
+Two infinite lengths contradict the strict inequality. Apply Lemmas~\ref{sg:ladder} and \ref{sg:support} to the nonzero component projections of the finite-length objects.
+\end{proof}
+\section{Separating two summands}\label{sg:weight}
+
+For $b=b_0\oplus b_1$ give $b_0,b_1$ weights $0,1$ respectively. The recursion \eqref{sg:pt}--\eqref{sg:trace} then has a grading with $V_0=k$ of weight zero. Here a grading is just a finite direct sum indexed by $\ZZ$. Write $x_{n,i},V_{n,i}$ for the summands of weight $i$. To construct them, take fibers and cofibers weight by weight. In \eqref{sg:rec2} the part of weight $i$ is
+\begin{equation}\label{sg:index}
+  \Map(b_0,x_{n,i})\oplus\Map(b_1,x_{n,i+1})
+                 \longrightarrow V_{n-1,i}\longrightarrow V_{n,i}.
+\end{equation}
+Indeed $y_{n-1}$ is the fiber of $\partial_{n-1}$, which has weight zero by induction, and $T$ acts termwise. The trace in \eqref{sg:trace} kills the two off-diagonal entries, so the first map preserves weights. The connecting map gives $\partial_n$ of weight zero by adjunction. Forgetting the weights recovers the given recursion. In particular \eqref{sg:rec1} filters $x_{n,i}$ with terms
+\begin{equation}\label{sg:filter}
+      T^r b_0\otimes V_{n-r,i},\qquad T^r b_1\otimes V_{n-r,i-1}
+                                \qquad(1\le r\le n).
+\end{equation}
+
+\begin{lemma}\label{sg:propagate}
+Suppose $q>0$ is least such that $H=\Map(b_0,T^q b_1)\ne0$. Then
+\[
+      V_{n,i}=0\quad(n<iq),\qquad
+      V_{iq,i}\simeq H^{\otimes i}[i]\quad(i\ge0).
+\]
+If the roles of $b_0,b_1$ in the hypothesis are interchanged, the conclusion holds with the weight index $i$ replaced by $-i$.
+\end{lemma}
+\begin{proof}
+Induct on $n$. For $i>0$ and $n\le iq$ the middle term in \eqref{sg:index} vanishes. Every term of the filtration of the left member vanishes by induction except possibly
+\[
+                     \Map(b_0,T^r b_1)\otimes V_{n-r,i-1}.
+\]
+This term requires $r\ge q$ and $n-r\ge(i-1)q$. Thus it occurs only at equality with $r=q$. This proves both formulas, including the suspension. The same induction with $i$ replaced by $-i$ uses the second mapping complex in \eqref{sg:index}. Its possible surviving term is $\Map(b_1,T^r b_0)\otimes V_{n-r,-i+1}$.
+\end{proof}
+
+\begin{corollary}\label{sg:oneway}
+If $S^m p\simeq p[d]$, at least one of the following two families vanishes identically.
+\[
+   \Map(b_0,T^r b_1)=0\ \text{for every }r>0,\qquad
+   \Map(b_1,T^r b_0)=0\ \text{for every }r>0.
+\]
+\end{corollary}
+\begin{proof}
+Since $x_m=0$ and $V_m=k[d]$, the latter occupies one weight $w$. The recursion starts over with all weights translated by $w$ and all objects shifted by $d$. In particular the weights occurring for $n\ge0$ are bounded below if $w\ge0$ and bounded above if $w\le0$. Every tensor power of a nonzero complex over a field is nonzero. Apply Lemma~\ref{sg:propagate}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sg:main}]
+Write $b$ as a sum of indecomposables. Theorem~\ref{sg:chains} and Corollary~\ref{sg:ft} give the numerical assertions. Suppose that two summands $u,v$ belong to the same connected component $\D$. Then $\D$ has finite type. Apply Corollary~\ref{sg:oneway} to the split with one part $u$ and the other part containing $v$. One of the two directions between $u$ and $v$ vanishes for every positive exponent. Since $T$ permutes a finite set of indecomposables modulo shifts in $\D$, the vanishing holds for all integers. Serre duality gives it in the other direction as well.
+
+To conclude, let $\B$ be the thick subcategory generated by all $T^j u$. It is stable under $T^{\pm1}$ and contains the objects $E_w$ of Lemma~\ref{sg:support} for each indecomposable $w\in\B$. All such $w$ have finite support by finite type and properness. The same factorization argument shows that every indecomposable mapping nontrivially to $w$ lies in $\B$. Serre duality then makes $\B$ an orthogonal summand. Connectedness gives $\B=\D$, contradicting orthogonality to $v$.
+\end{proof}
+\section{Incidence categories}\label{sg:poset}
+
+Let $P$ be a connected finite poset with at least two elements. The incidence category $\C(P)$ is generated by objects $p_x$ with maps from $p_x$ to $p_y$ given by $k$ in degree zero for $x\le y$ and zero otherwise, with the usual composition. Linear extensions give full exceptional collections, hence smoothness and properness. Write $|P|$ for the order complex. For a vertex $v$ put
+\[
+       L=P_{<v},\qquad U=P_{>v},\qquad I=P\setminus(L\cup U\cup\{v\}).
+\]
+Consider the following two graphs. Edges are undirected unless explicitly oriented.
+\begin{enumerate}
+\item $G_v$ is the comparability graph on $P\setminus\{v\}$ with every edge from $L$ to $U$ deleted.
+\item $H_v$ is the graph on $L\cup U$ with all comparabilities within each part and a mixed edge $x\in L$, $y\in U$ whenever $x<z<y$ for some $z\in I$.
+\end{enumerate}
+There is a well-defined map on components from $H_v$ to $G_v$, replacing a mixed edge by a path through a witness $z$. The components of $G_v$ are also the components of the Hasse diagram with $v$ removed. Indeed each retained comparison refines to a path of covering relations avoiding $v$.
+
+\begin{theorem}\label{sg:vertex}
+If $S^m p_v\simeq p_v[d]$, the map
+\[
+                         \pi_0 H_v\longrightarrow\pi_0 G_v
+\]
+is bijective. There are at most three components. At most one component of $G_v$ can contain an induced cycle of length at least four, and if there are three components none can contain such a cycle.
+\end{theorem}
+
+\begin{proof}
+Set $p=p_v$. The complement $\R$ has generators
+\[
+        q_x=\fib(p_x\to p_v)\quad(x\in L),\qquad
+        q_y=p_y\quad(y\in I\cup U).
+\]
+Indeed they have no maps to $p_v$ and together with it generate. The mapping complexes between the $q$'s are concentrated in degree zero. Apart from identities they are one-dimensional precisely on the edges of $G_v$, oriented in increasing order. For instance if $x\in L$ and $y\in I\cup U$ use
+\[
+    \Map(q_x,p_y)=\cofib\big(\Map(p_v,p_y)\longrightarrow\Map(p_x,p_y)\big).
+\]
+For $x,x'\in L$ use $\Map(q_x,q_{x'})=\Map(q_x,p_{x'})=\Map(p_x,p_{x'})$. In particular the connected components of $\R$ correspond to those of $G_v$.
+
+The module $\Map(b,q_x)=\Map(p_v,q_x)$ takes the values $k[-1]$ on $L$, $k$ on $U$ and zero on $I$. It splits over the components of $H_v$. Here is a verification accounting also for chains through vertices where the module vanishes. In the oriented graph $G_v$ take the vertices reachable from $L\cup U$, allowing paths of length zero. The module is left Kan extended from these vertices, since there are no arrows from this set to its complement and the module is zero there. Within this set it is right Kan extended from the vertices from which $L\cup U$ can be reached, by the dual argument. These last vertices lie on directed paths between support vertices. The full category on them is a disjoint union indexed by $\pi_0 H_v$. Indeed any increasing path between support vertices gives an edge or a path in $H_v$, and paths meeting in an intermediate vertex can be concatenated there. This proves the splitting by additivity of the two extensions. The argument takes place in linear functors on the full category of the generators. By Yoneda the resulting idempotents split $b$ in $\R$.
+
+Every component of $G_v$ meets $L\cup U$ by connectedness of $P$. Thus Theorem~\ref{sg:main} gives bijectivity and the asserted number of components. For the last assertion it remains to check that an induced cycle of length at least four forces infinite type. This is Lemma~\ref{sg:chord} below.
+\end{proof}
+
+\begin{lemma}\label{sg:chord}
+Suppose a full collection of generators in an incidence complement as above contains the vertices of an induced cycle of length at least four in $G_v$. The component containing them has infinite type.
+\end{lemma}
+\begin{proof}
+Use just the generators on the cycle. Their endomorphism algebra is concentrated in degree zero, with an arrow on each edge and every product of two arrows zero by absence of chords. Thus we may work with bounded complexes of finite sums of these projectives. Traverse the cycle once, increasing a running cohomological degree by one along an arrow and decreasing it by one against an arrow. Let $a$ be the net increase.
+
+If $a=0$, place $r$ copies of each projective at its assigned degree. For the differential take the arrows with identity matrices, except for one carrying a single unipotent Jordan block of size $r$. If $a\ne0$, traverse the cycle $r$ times as an open walk, with one copy at each position including both endpoints. Use the arrows along consecutive positions, directed from lower to higher degree. Repeated occurrences of the same vertex have distinct degrees in this case. All the differentials square to zero.
+
+For clarity, reduce endomorphisms of the complex modulo the arrow ideal. Homotopies reduce to zero since the differential has arrow entries. Commutation with the differential requires the reduced matrices to intertwine the edge maps, since the ideal has square zero. In the open case this forces a single scalar. In the closed case the matrices reduce to a common element of the centralizer of the Jordan block, isomorphic to $k[t]/(t^r)$. In both cases every such choice acts and the kernel of reduction is square-zero. The degree-zero endomorphism ring is therefore local. The complexes are indecomposable and distinct up to shift as $r$ varies, by the total dimension after reduction modulo the arrows.
+\end{proof}
+
+\begin{corollary}\label{sg:homology}
+Under the hypothesis of Theorem~\ref{sg:vertex}, some component of the Hasse diagram with $v$ removed surjects on the fundamental group of $|P|$. If there are three components, $|P|$ is simply connected. In particular
+\[
+       H_1(|P\setminus\{v\}|,\ZZ)\longrightarrow H_1(|P|,\ZZ)
+\]
+is surjective.
+\end{corollary}
+\begin{proof}
+Choose one vertex in $L\cup U$ for each component of $G_v$ and use its edge to $v$ as base path. For any pair $x,y$ in $L\cup U$ in that component there is a path in $G_v$ homotopic in $|P|$ to the path $x,v,y$ relative to the endpoints. Indeed connect them in $H_v$. Edges within either part give triangles with $v$. For a mixed edge use the triangles on $x<v<y$ and $x<z<y$.
+
+Represent any loop based at $v$ by an edge loop. Replace each edge straddling $v$ by the two edges through $v$. For each excursion away from $v$ the preceding argument moves both endpoints to the chosen vertex of its component using paths in $G_v$. Thus the component groups of $G_v$, with these base paths, generate the fundamental group of $|P|$. Edges of $G_v$ refine up to homotopy to Hasse paths avoiding $v$. For a component without induced cycles of length at least four the image is trivial, since all cycles break into triangles, filled in $|P|$. Apply Theorem~\ref{sg:vertex}.
+\end{proof}
+
+These conclusions hold at every vertex if some power of $S$, up to shift, is induced by an algebra automorphism. Indeed it permutes the indecomposable projectives, so a further power gives the required returns. This includes twisted fractional Calabi--Yau incidence algebras. Their first Betti number detects scaling symmetries. An integer cocycle assigns weights to comparable pairs, additive along chains. Rescaling by these weights is inner precisely for a coboundary, since a conjugating unit fixing the vertex idempotents is diagonal. Here one may work over an algebraically closed field and consider the full one-parameter group. Thus the corollary restricts possible examples in \cite[Question 1.10]{CDIM}.
+
+\begin{example}
+Replace every vertex of an alternating four-cycle by a two-element chain, keeping all comparisons between distinct chains. The order complex retracts up to homotopy onto the original circle, and so does every one-vertex deletion. Indeed the projection to the four-cycle admits a section choosing the least surviving element of each chain, and the composite is pointwise below the identity. The Hasse diagram consists of a four-cycle with one leaf at each vertex. Deleting a vertex on that cycle leaves a forest. Corollary~\ref{sg:homology} excludes twisted fractional periodicity over every field.
+\end{example}
+\begin{thebibliography}{CDIM}
+\bibitem[CDIM]{CDIM} A. Chan, E. Darpö, O. Iyama and R. Marczinzik, \bibpaper{2012.11927}{Periodic trivial extension algebras and fractionally Calabi--Yau algebras}
+\bibitem[DKS]{DKS} T. Dyckerhoff, M. Kapranov and V. Schechtman, \bibpaper{2306.13350}{$N$-spherical functors and categorification of Euler's continuants}
+\bibitem[MOV]{MOV} A. Malkin, V. Ostrik and M. Vybornov, \bibpaper{math/0403222}{Quiver varieties and Lusztig's algebra}
+\end{thebibliography}
+\end{document}

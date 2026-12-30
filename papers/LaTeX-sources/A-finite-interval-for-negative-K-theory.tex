@@ -1,0 +1,366 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A finite interval for negative $K$-theory}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\RRp}{\mathcal R}
+\newcommand{\catQ}{\mathcal Q}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Ksp}{K_0^\oplus}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Indx}{\operatorname{ind}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dlt}{\partial}
+\newcommand{\GA}{\Gamma}
+\newcommand{\RX}{\mathsf R}
+\newcommand{\CX}{\mathsf C}
+\newcommand{\IX}{\mathsf I}
+\newcommand{\ES}{\mathsf E}
+\newcommand{\cut}{\operatorname{cut}}
+\title[A finite interval for negative $K$-theory]{A finite interval for negative $K$-theory}
+\hypersetup{pdftitle={A finite interval for negative K-theory}}
+\date{}
+\thanks{Preliminary manuscript. We recall the suspension and approximation arguments of \cite{FA}. The presentation input is due to To\"en and Vaqui\'e \cite{TV,Ef}.}
+\begin{document}
+\begin{abstract}
+We express the first negative group of a smooth proper category by a completion problem for ordinary graded representations of a finitely presented algebra. Fix an associative algebra of a generator and write it as a retract of a finite cell algebra. One finite interval suffices for every class. A class is zero precisely when the matrices on that interval extend to a finite-dimensional graded representation. The interval is explicit, whereas the support of a completion is not bounded in advance. We also obtain an irreducibility condition on a smallest periodic counterexample and a vanishing criterion in terms of the differentials of the cells.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field. We use homological degrees throughout. Let $\C$ be a smooth proper $k$-linear stable $\infty$-category, small and idempotent-complete. Choose a generator and an $E_1$-algebra $A$ such that $\C$ is the category of perfect \emph{left} $A$-modules. Choose a retraction of $E_1$-algebras
+\[
+               A\xrightarrow{i} B\xrightarrow{r} A,\qquad r i\simeq\id .
+\]
+By the finiteness theorem of To\"en--Vaqui\'e we can take
+\begin{equation}\label{in:cell}
+    B=(k\langle x_1,\ldots,x_N\rangle,\partial),\qquad
+            \partial x_j=p_j(x_1,\ldots,x_{j-1}),\qquad |x_j|=d_j .
+\end{equation}
+Thus $B$ is free as a graded associative algebra, $\partial$ is a derivation of degree $-1$ and $\partial^2=0$. See \cite[Definitions 2.1--2.2 and Theorem 2.4]{Ef}. Introduce the ordinary graded algebra
+\begin{equation}\label{in:ordinary}
+             \GA=k\langle x_1,\ldots,x_N\rangle/(p_1,\ldots,p_N).
+\end{equation}
+The use of the \emph{relations} $p_j=0$ keeps the matrices assigned to generators with nonzero differential. Passing to the homology algebra would lose this information.
+
+Let $\VV$ denote complexes with each homotopy group finite-dimensional. An object $M$ of $\C\otimes_k\VV$ is an $A$-module with this finiteness property. Its class belongs to
+\[
+                         K_0(\C\otimes_k\VV)\simeq K_{-1}(\C)
+\]
+by \cite[\S2]{FA}. Restrict $M$ by $r$ and choose an action of $B$ on its graded homology with zero differential, representing this restricted module. Such an action amounts to a graded $\GA$-module $X$ with finite-dimensional pieces. We recall the existence and comparison of the choices in Section~\ref{in:actions}.
+
+For a finite interval $I\subset\ZZ$ write $X|_I$ for the spaces $X_a$, $a\in I$, and the matrices
+\[
+                          x_j\colon X_a\longrightarrow X_{a+d_j}
+                        \qquad(a,a+d_j\in I).
+\]
+Agreement means isomorphism by changes of basis at the vertices. Put
+\[
+ d=\max(\{1\}\cup\{|d_j|\}),\qquad
+ l=\max(\{1\}\cup\{\text{word lengths occurring in the }p_j\}),
+\]
+and let $I=[-ld,ld]\cap\ZZ$.
+\begin{mainthm}\label{in:main}
+The class of $M$ is zero if and only if there exists a graded $\GA$-module $Y$ of finite total dimension with
+\[
+                                  X|_I\simeq Y|_I .
+\]
+The same test works on any larger finite interval. There is no condition that the action on $Y$ come from $A$.
+\end{mainthm}
+
+In the forward direction every finite interval can be prescribed. For the reverse implication, agreement at a single cut permits exchange of the two tails. The two directions use the two maps of the retraction separately.
+
+\begin{mainthm}\label{in:group}
+Let $D_I$ be the split Grothendieck group of finite-dimensional representations of the finite quiver of the displayed matrices, modulo the subgroup generated by $Y|_I$ for all finite-dimensional graded $\GA$-modules $Y$. The rule $[M]\mapsto[X|_I]$ gives an injection
+\[
+                                K_{-1}(\C)\hookrightarrow D_I .
+\]
+Its image is generated by the restrictions above coming from two-periodic $A$-modules, for which the matrices may be taken two-periodic.
+\end{mainthm}
+
+For any positive even $m$ put $k_m=k[u,u^{-1}]$ with $|u|=m$. An $m$-periodic module below is an $A\otimes_k k_m$-module perfect over $k_m$. Its class in $K_{-1}(\C)$ means the one obtained by forgetting $u$.
+
+\begin{mainthm}\label{in:min}
+If $K_{-1}(\C)\ne0$, fix $m$ as above and take an $m$-periodic module of least dimension in one period among those with nonzero class. For every presentation \eqref{in:cell} and every periodic choice of the matrices, the resulting $\ZZ/m$-graded representation of $\GA$ is simple in the graded sense. Words in these matrices act nontrivially in arbitrarily large positive and negative total degrees.
+\end{mainthm}
+
+We give sufficient conditions for vanishing of all negative groups over arbitrary field extensions in Section~\ref{in:examples}. We do not know whether the completion in Theorem~\ref{in:main} always exists.
+\section{The two tails}\label{in:susp}
+
+Let $\VV_+$ and $\VV_-$ denote complexes in $\VV$ with homotopy bounded below and above respectively. We give the ingredients of the suspension argument, including the approximation implication that is needed.
+
+\begin{lemma}\label{in:app}
+There are equivalences
+\[
+   \C\otimes_k\VV\simeq\Fun_k(\C^\op,\VV)
+                \simeq\{M\in\Mod_A\mid M\text{ belongs to }\VV\text{ over }k\},
+   \qquad K(\C\otimes_k\VV)\simeq\Sigma K(\C).
+\]
+In the first equivalence one can also use $\VV_\pm$. The objects bounded on either side over $k$ have zero class. If $[M]=0$, then for any finite interval $J$ there is a perfect $A$-module $T$ with a map $T\to M$ inducing an isomorphism on homotopy in $J$.
+\end{lemma}
+\begin{proof}
+The first assertion is dualizability and the free-module description of exact linear functors out of $\C^\op$. For the suspension, use the square
+\[
+ \begin{matrix}
+       \Perf(k)&\longrightarrow&\VV_+\\
+       \downarrow&&\downarrow\\
+       \VV_-&\longrightarrow&\VV .
+ \end{matrix}
+\]
+The two horizontal quotients agree. Complexes split into their tails, and maps from the positive to the negative half factor through a bounded complex. Factoring the arrow to a cofiber this way refines every denominator into a positive object to one with perfect cofiber and positive source. This proves the assertion on maps by localization, in all degrees. Each half has zero motive by summing all shifts $[2j]$ or $[-2j]$ for $j\ge0$. Indeed the resulting functor is the sum of the identity and its own double shift in the indicated direction. These arguments persist on tensoring the localization sequences with $\C$, giving the equivalence and the vanishing assertions \cite{BGT,HSS}.
+
+Take the full subcategory of $M$ admitting the claimed approximation on every finite interval. It is stable. For an arrow $M\to N$, choose a perfect approximation $T\to M$ on a slightly larger interval. One can choose the approximation $T'\to N$ so the composite $T\to N$ lifts to $T'$. In detail, a perfect module $T$ is built from finitely many shifts of $A$ by finite constructions and retracts. An isomorphism on a sufficiently large interval of homotopy therefore induces an isomorphism on degree-zero maps from $T$, by the exact sequences. Take the cofiber of the lifted arrow to approximate the cofiber of $M\to N$. Shifts are immediate.
+
+This stable subcategory contains the pure tensors $T\otimes V$, since $T$ is perfect over $k$ by properness and a finite sum of the homogeneous terms of $V$ suffices on any fixed interval. Hence it is dense, and Thomason's theorem \cite{Th} gives the assertion for every object of class zero.
+\end{proof}
+
+\begin{lemma}\label{in:tails}
+Suppose $X,X'$ are graded $\GA$-modules finite-dimensional in each degree. If their spaces and generator maps agree in all sufficiently high degrees, then $\res_i X$ and $\res_i X'$ have the same class in $K_{-1}(\C)$. The same holds for agreement in sufficiently low degrees.
+\end{lemma}
+\begin{proof}
+For the first assertion pass to the quotient $\catQ=\VV/\VV_-$, with idempotent completion. After tensoring with $\C$ this passage induces an equivalence on $K$ by the vanishing used in Lemma~\ref{in:app}.
+
+Here is an explicit description of the quotient on split graded spaces $V,W$ with zero differential. The degree $j$ part of its complex of maps is
+\begin{equation}\label{in:tailsmaps}
+         \operatorname*{colim}_{a\to+\infty}
+                  \prod_{b\ge a}\Hom_k(V_b,W_{b+j})
+\end{equation}
+with zero differential and the usual composition on tails. To check the description with composition, project the complexes of graded maps to \eqref{in:tailsmaps} and take the stable idempotent-complete envelope of this enriched category. On the source the split spaces already give $\VV$ since every complex over $k$ splits. The projection gives an exact functor after passage to the envelopes, killing $\VV_-$. It computes the quotient maps in every degree, since the inclusions of sufficiently high tails refine every denominator with cofiber bounded above. Indeed any map to such a cofiber vanishes on the high tail. This proves the description on these objects and is sufficient also after taking summands.
+
+In \eqref{in:tailsmaps} the two $B$-actions are isomorphic by the prescribed identification. The generator actions intertwine literally in the complexes of tail maps, giving the comparison on the entire free graded algebra with its differential. Restrict by $i$. Dualizability identifies $\C\otimes\catQ$ with $\Fun_k(\C^\op,\catQ)$, so the resulting two objects there are isomorphic. This proves equality of classes. Use the opposite tails for the other assertion.
+\end{proof}
+\section{Actions and their comparison}\label{in:actions}
+
+For the algebra \eqref{in:cell}, a coherent action on a complex may be represented by choices of operators for $x_j$ whose differential is the value of $p_j$. Indeed the cell adjoining $x_j$ gives a nullhomotopy of $p_j$ in the endomorphism algebra. A representative is a primitive in the complex of endomorphisms. This is the free cell description of maps out of \eqref{in:cell}, or follows by the equivalence of associative algebras of complexes with $E_1$-algebras after localization \cite[\S4.1]{HA}. We can first transport the action to the graded homology of the underlying complex, with zero differential. Then these actions are exactly the assignments of matrices satisfying $p_j=0$, as used in the introduction. The same applies in $k_m$-modules. Indeed graded modules over the graded field $k_m$ are free, and a complex with periodicity splits over it into homology and contractible pairs.
+
+The following comparison is useful because a linear map inducing an isomorphism on an interval need not commute there with the operators as chosen.
+\begin{lemma}\label{in:mor}
+Let $X,Y$ be graded $\GA$-modules with corresponding actions $\rho,\sigma$, considered as $B$-modules. A graded linear map $f\colon X\to Y$ of degree zero is induced by a morphism of $B$-modules if and only if there exist operators
+\[
+             h_j\colon X\to Y,\qquad |h_j|=d_j+1
+\]
+satisfying
+\begin{equation}\label{in:der}
+  \sigma(x_j)f-f\rho(x_j)=h(p_j),\qquad
+  h(ab)=h(a)\rho(b)+(-1)^{|a|}\sigma(a)h(b),\qquad h(x_j)=h_j .
+\end{equation}
+Here $h$ is defined on the free graded algebra, with $h(1)=0$.
+\end{lemma}
+\begin{proof}
+Let $\Omega_B$ be the kernel of multiplication $B\otimes B\to B$, with the outer actions. It is graded free as a bimodule on
+$\delta x_j=x_j\otimes1-1\otimes x_j$. This follows by cutting a word at each position and taking consecutive differences. The derivation $\delta$ has degree zero and $\partial(\delta x_j)=\delta p_j$, so $\Omega_B$ is filtered free in cell order. We have a cofiber sequence of left modules
+\[
+           \Omega_B\otimes_B X\longrightarrow B\otimes_k X
+                               \longrightarrow X .
+\]
+Ordinary tensors here compute the derived tensors by filtered freeness. Apply maps into $Y$. The obstruction to lifting $f$ is the restriction of its free extension to the left term, taking $\delta x_j$ to $\sigma(x_j)f-f\rho(x_j)$ in operator notation. A primitive is given on the generators by the $h_j$ with exactly \eqref{in:der}, since a degree-one map of left modules brings the displayed sign and $X,Y$ have zero differential.
+\end{proof}
+
+\begin{lemma}\label{in:correct}
+Fix an action $\rho$ on a graded vector space and arbitrary operators $b_j$ of degrees $d_j+1$. There is a unique new action $\rho'$ defined recursively by
+\[
+                  \rho'(x_j)=\rho(x_j)+b(p_j)
+\]
+where $b$ uses the product rule of \eqref{in:der} with $\sigma=\rho'$ and $b(x_j)=b_j$. It is equivalent to the old action by a morphism inducing the identity on the graded space.
+\end{lemma}
+\begin{proof}
+The right side only uses previously defined operators. On words in the earlier generators we have
+\[
+                       \rho'(a)-\rho(a)=b(\partial a).
+\]
+Indeed this holds on those generators by construction and on products by the two product rules, since the two actions kill the differentials of earlier generators. Applying it to $p_j$ shows $\rho'(p_j)=\rho(p_j)=0$ by $\partial^2=0$, completing the induction. Apply Lemma~\ref{in:mor} with $f=1$.
+\end{proof}
+
+\begin{proposition}\label{in:improve}
+For every finite interval $I'$ there is a larger finite interval $J$, depending only on $I'$ and \eqref{in:cell}, with the following property. Suppose $T\to X$ is a morphism of $B$-modules on graded spaces with zero differential, inducing an isomorphism in degrees in $J$. The action on $T$ can be replaced by an equivalent one agreeing with $X$ on $I'$.
+\end{proposition}
+\begin{proof}
+Use $f,h$ from Lemma~\ref{in:mor} and write $\rho,\sigma$ for the actions on $T,X$. Enlarge $I'$ by $(N+1)l(d+1)$ on each side to obtain $J$. Prescribe $b_j=f^{-1}h_j$ in all degrees in which the input and the output of $h_j$ lie in $J$, using the inverse on the output. Give $b_j$ value zero elsewhere. Use Lemma~\ref{in:correct} to obtain $\rho'$.
+
+After step $j$, the equation $f\rho'(x_j)=\sigma(x_j)f$ holds on inputs in $J$ at distance at least $jl(d+1)$ from its ends. Indeed every term of $b(p_j)$ applies at most $l$ operators, each changing degree by at most $d+1$. To the left of the unique $b$-operator one may therefore move $f$ past the newly chosen earlier operators by induction, then replace $f b_a$ by $h_a$. This gives $f b(p_j)=h(p_j)$ on those inputs. The desired equation follows from \eqref{in:der}. The interval $I'$ lies in the final range.
+\end{proof}
+\section{Completion on a finite interval}
+
+\begin{lemma}\label{in:local}
+For any graded $\GA$-module $X$ finite-dimensional in each degree put
+\[
+                          \lambda(X)=[\res_i X]\in K_{-1}(\C).
+\]
+If $X|_I\simeq Y|_I$ for two such modules, then $\lambda(X)=\lambda(Y)$.
+\end{lemma}
+\begin{proof}
+Identify the data in the interval. Use $X$ in degrees below zero and $Y$ in degrees at least zero. Take their given operators, using the common matrices for arrows across the cut. Every word in a relation $p_j$ moves by at most $ld$ from its input, and the span between its smallest and largest intermediate degrees is at most $ld$. It follows that every path crossing the cut lies entirely in $I$. A relation based below zero is therefore evaluated exactly as in $X$, including paths returning across the cut, and one based at or above zero exactly as in $Y$. The resulting matrices define a graded $\GA$-module. By Lemma~\ref{in:tails} its class equals both $\lambda(X)$ and $\lambda(Y)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{in:main}]
+The equivalence $ri\simeq\id$ gives $[M]=\lambda(X)$. If the required completion exists, its class is zero by boundedness, so Lemma~\ref{in:local} proves the reverse implication.
+
+Suppose $[M]=0$ and prescribe any finite interval $I'$. For $J$ as in Proposition~\ref{in:improve}, choose the approximation $T\to M$ on $J$ by Lemma~\ref{in:app}. Restrict by $r$, choose matrices on the homology of $T$, and use the given choice $X$ for the target. The resulting morphism of $B$-modules still induces an isomorphism on the same interval. Proposition~\ref{in:improve} adjusts the source matrices to agree on $I'$. Properness gives finite total dimension on the source. This proves the forward implication.
+\end{proof}
+\section{The group and smallest representatives}
+
+Let $Q_I$ have vertices $a\in I$ and an arrow $a\to a+d_j$ for each $j$ and $a$ such that both vertices occur. Write $\RX_I$ for the category of its finite-dimensional representations, without imposing relations. Thus
+\[
+             D_I=\Ksp(\RX_I)\big/
+                   \langle [Y|_I]\mid \dim_k Y<\infty,\ 
+                                      Y\text{ a graded }\GA\text{-module}\rangle .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{in:group}]
+The rule is additive on direct sums with the sum choices. If $M,M'$ have equal classes, then $M\oplus M'[1]$ and $M'\oplus M'[1]$ have zero class. Choose the same matrices for the second summand in both. Theorem~\ref{in:main} makes both interval classes zero in $D_I$. Subtraction proves independence of representative and choices. Since every class is represented by an object, this gives the homomorphism.
+
+Suppose $[X|_I]=0$ in $D_I$. Combining positive and negative terms of the subgroup separately, we obtain finite-dimensional graded $\GA$-modules $Y,Z$ with
+\[
+                        X|_I\oplus Y|_I\simeq Z|_I.
+\]
+Indeed the split monoid of $\RX_I$ is cancellative by Krull--Schmidt, since idempotents split and all endomorphism algebras are finite-dimensional. Now apply Lemma~\ref{in:local} to $X\oplus Y$ and $Z$. Both $Y$ and $Z$ have zero class by boundedness, so $\lambda(X)=0$. This proves injectivity.
+
+For periodic representatives use \cite[\S5]{FA}, or the proof of \cite[Lemma 3.1]{Pa} with $2$ replaced by $m$. In brief, in the localization sequence inverting $u$ in $k[u]$, the supported category maps to $\Perf(k)$ by forgetting coefficients, with a section given by the augmentation module. The section followed by inclusion acts by zero on $K$ even after tensoring with $\C$, by the resolution $k[u][m]\to k[u]$ and evenness. The boundary therefore lifts every class after the section. Forgetting the periodicity gives the required representative by the comparison with the two tails of Lemma~\ref{in:app}. The matrices can be chosen over $k_m$ by Section~\ref{in:actions}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{in:min}]
+Fold the matrices using multiplication by $u$ to identify degrees differing by $m$. A nonzero proper graded invariant subspace in the folded representation gives a short exact sequence of periodic $\GA$-modules, both outer terms nonzero and smaller in one period. This gives a cofiber sequence of $B$-modules over $k_m$. Restricting by $i$ gives one of $A$-modules over $k_m$, whose middle term is the chosen representative. At least one outer term has nonzero class, contradicting minimality.
+
+If degrees of nonzero words have a common lower bound, the graded submodule of $X$ generated by all $X_a$ for $a\ge0$ is bounded below. It agrees with $X$ on the high tail, contradicting Lemma~\ref{in:tails} and the vanishing on bounded below objects. Reversing the degrees gives the other assertion.
+\end{proof}
+
+\begin{remark}
+For each fixed support interval of a possible completion and each fixed dimension vector, existence with prescribed data is a finite system of polynomial equations over $k$. One may use bases matching the prescribed ones on $I$. There is no uniform bound here for the additional dimensions or for the extent of the support. Thus Theorem~\ref{in:main} is a criterion and gives no termination guarantee for a search.
+\end{remark}
+\section{Vanishing criteria}\label{in:examples}
+
+Call a generator an input if it occurs in at least one $p_j$. The other generators have no constraints on their matrices in a $\GA$-module.
+
+\begin{proposition}\label{in:input}
+Let $X$ be the representation in Theorem~\ref{in:main}. If the degrees of words in the inputs acting nontrivially on $X$ are bounded on one side, then $[M]=0$.
+\end{proposition}
+\begin{proof}
+Take the graded subspace generated from the terms of $X$ in $I$ by the inputs. It is bounded on one side. Use the given operators there for the inputs. For all other generators keep just the entries with both endpoints in $I$, setting the remaining ones to zero. The relations are still satisfied and the result has the same restriction to $I$. Apply Lemmas~\ref{in:local} and \ref{in:app}.
+\end{proof}
+
+\begin{corollary}\label{in:closed}
+Each of the following conditions implies $K_{-q}(\C_L)=0$ for all $q>0$ and all field extensions $L/k$.
+\begin{enumerate}
+\item Every input is a cycle in $B$.
+\item The degrees of inputs are all nonnegative or all nonpositive.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In the first case the operators of the inputs on $X$ are the actions of their homology classes through $H_*(A)$. The same holds for any word in them. This algebra is finite-dimensional in total by properness. In the second case the bound is immediate. Apply Proposition~\ref{in:input}, which also works after extending the field. For higher negative groups use the injection
+\[
+                  K_j(\C_L)\longrightarrow K_{j+1}(\C_{L(t)})
+\]
+given by multiplication by $[t]$. A left inverse up to sign is the localization boundary for $L[t]_{(t)}$ followed by forgetting supports to $L$ in the parameter. This follows by the external product formula and the cofiber of multiplication by $t$.
+\end{proof}
+
+\begin{proposition}\label{in:weights}
+Assign nonnegative integer weights $w_j$ to the generators so that each $p_j$ is homogeneous in weight. Its weight need not equal $w_j$. Suppose all inputs of weight zero are cycles, or that their degrees are all nonnegative or all nonpositive. Then the conclusion of Corollary~\ref{in:closed} holds, using polynomial invariance \cite[Theorem A]{PI}.
+\end{proposition}
+\begin{proof}
+It suffices to test a periodic representative. Over $k[s]$ use $s^{w_j}\rho(x_j)$ as the matrices. Homogeneity makes this an action, even when the scaling does not commute with $\partial$ on $B$. After restriction by $i$ the module is perfect over $k_m[s]$ on underlying coefficients, hence perfect over $A\otimes k_m[s]$ by smoothness. Indeed, tensor the module with a finite construction of the absolute diagonal of $A$.
+
+Apply the periodic index over $k[s]$, namely the boundary for inverting $u$ followed by forgetting $u$ on the supported category. This gives a class in $K_{-1}(\C_{k[s]})$ compatible with evaluation at $s=0,1$. At either point the construction agrees with forgetting periodicity by the localization comparison of Lemma~\ref{in:app} and \cite[\S5]{FA}. Polynomial invariance identifies the two evaluations. At $s=0$ the only nonzero inputs have weight zero. In the cycle case their action is unchanged from the original one through $H_*(A)$. Thus in either case the degrees of nonzero input words are bounded on one side. The proof of Proposition~\ref{in:input} computes $\lambda$ for any graded $\GA$-module, so applies to this specialization without requiring it to be the restriction by $r$ of a given action. This proves vanishing. Extend the field and use the same injection as in Corollary~\ref{in:closed}.
+\end{proof}
+
+For example the last proposition applies if every $p_j$ is homogeneous in word length, allowing different lengths for different $j$. The unconditional two-stage case in Corollary~\ref{in:closed}(i) allows arbitrary relations among the first generators. In general a smallest periodic counterexample must survive the simultaneous removal of the matrices of all generators that are not inputs, by giving just those generators weight one. The existence of such an example is open here.
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[Ef]{Ef} A. Efimov, \href{https://arxiv.org/abs/1308.0135}{\emph{Definitions 2.1--2.3 and Theorem 2.4}}, \arxiv{1308.0135}.
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\bibitem[TV]{TV} B. To\"en and M. Vaqui\'e, \href{https://arxiv.org/abs/math/0503269}{\emph{Moduli of objects}}, \arxiv{math/0503269}.
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[Pa]{Pa} \emph{The pairing in degrees one and minus one}, preliminary manuscript 45.
+\end{thebibliography}
+\end{document}

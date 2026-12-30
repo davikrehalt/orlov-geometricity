@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Hochschild homology from the positive part}
+\newcommand{\Md}{\operatorname{Mod}}
+\newcommand{\bim}{\mathrm{e}}
+\newcommand{\Hc}{\operatorname{HH}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\skeleton}{\operatorname{sk}}
+\title{Hochschild homology from the positive part}
+\hypersetup{pdftitle={Hochschild homology from the positive part}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $G$ generate a smooth proper category over a field and take the augmented positive part $E$ of its endomorphisms. If $\End_E(k)$ is discrete, the map from $\HH_{-j}(E)$ to $\HH_{-j}(\C)$ is an isomorphism for $j\ge2$ and a surjection for $j=1$. The top degree of self-extensions then bounds the absolute Hochschild degrees of every admissible subcategory. This puts a restriction on the use of such generators after adjoining exceptional objects. If the dual is also commutative, we obtain geometricity over any field. This includes a generator with no self-extensions above one and at most one first self-extension.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Statements}
+
+Work over a field $k$ in cohomological degrees. For an $E_1$-algebra $A$ set $\HH_j(A)=H^{-j}\HH(A)$. A positive part is an augmented $E_1$-algebra $E$ with $H^{<0}E=0$, $H^0E=k$ and a unital map $E\to A$ inducing an isomorphism in every strictly positive degree. The space of such choices is nonempty and connected by \cite[Proposition 2.1]{PT}.
+
+\begin{mainthm}\label{ph:main}
+Let $G\ne0$ generate an idempotent-complete $k$-linear stable $\infty$-category $\C$, let $A=\End_\C(G)$ and choose a positive part $E\to A$. Suppose $B=\End_E(k)$ is discrete. Then
+\[
+           \HH_{-j}(E)\longrightarrow \HH_{-j}(\C)
+             \quad\text{is}\quad
+            \begin{cases}
+              \text{an isomorphism} & j\ge2,\\
+              \text{surjective} & j=1.
+            \end{cases}
+\]
+If $\C$ is smooth proper and $h=\max\{i:\Ext^i(G,G)\ne0\}$, then
+\[
+                          \HH_j(\D)=0\qquad (|j|>h)
+\]
+for every admissible subcategory $\D\subset\C$.
+\end{mainthm}
+
+For instance a category with $\HH_{-3}\ne0$ cannot be made to satisfy the product test of \cite{SC} by adjoining any finite collection of exceptional objects. Moreover even within the degree bound, $\HH_{-j}(E)$ has to be finite dimensional for $j\ge2$. This rules out, among others, exterior algebras on two or more degree-one generators as positive parts.
+
+If $B$ is discrete and commutative, then $h\le1$ and $\dim_k\Ext^1(G,G)\le1$ by Theorem~\ref{ph:comm}. In this case Theorem~\ref{ph:geo} proves geometricity. The new step is a criterion for length using a bound on subobjects and compactness of a filtered colimit.
+
+The following relative statement implies Theorem~\ref{ph:main}. We use $M\le a$ to mean $H^iM=0$ for $i>a$ on the underlying complex.
+\begin{mainthm}\label{ph:rel}
+Let $E$ be augmented with $H^{<0}E=0$ and $H^0E=k$. For a unital map $E\to A$ suppose
+\[
+             k\otimes_E k\le b,\qquad N=\cofib(E\to A)\le c,
+                                  \qquad b+c\le1 .
+\]
+Then
+\[
+                    \cofib\big(\HH(E)\to\HH(A)\big)\le b+c.
+\]
+If $E\le h$ then $\HH(E)\le h+b$. For any $A$-bimodule $M\le s$ one has $\HH(A;M)\le s+b$.
+\end{mainthm}
+
+All tensor products are derived. In particular when $B$ is discrete we may use $b=0$ since its underlying complex is the linear dual of $k\otimes_E k$. For a positive part one may use $c=0$.
+\section{The relative filtration}
+
+Write $E^\bim=E^\op\otimes E$. Use $\HH(E;-)$ for the trace on $E$-bimodules.
+
+\begin{lemma}\label{ph:bounds}
+Under the bound on $k\otimes_E k$ in Theorem~\ref{ph:rel}, if $X\le u$ is a right module and $Y\le v$ a left module, then
+\[
+                        X\otimes_E Y\le u+v+b .
+\]
+For any $E$-bimodule $P\le w$ we have $\HH(E;P)\le w+b$.
+\end{lemma}
+\begin{proof}
+By \cite[Lemma 3.1]{PT} the right modules bounded above by $u$ are generated under extensions and colimits by $k[-u]$. The corresponding result holds on the left and for $E^\bim$, which is again augmented and has the same lower bound and degree-zero cohomology. All the operations in question preserve extensions and colimits in each variable, as does the upper bound. The first result follows on the two generators and the second follows since
+\[
+                         \HH(E;k)\simeq k\otimes_E k
+\]
+by the two-sided bar construction with both actions via the augmentation.
+\end{proof}
+
+\begin{proposition}\label{ph:fil}
+For a unital map $E\to A$ write $N=\cofib(E\to A)$ as an $E$-bimodule. There is an exhaustive filtration of $\HH(A)$ starting at $\HH(E)$ with, for $p\ge1$, two successive pieces
+\[
+           \HH(E;N^{\otimes_E p})[p-1],
+                     \qquad \HH(E;N^{\otimes_E p})[p]
+\]
+in that order. The map of the initial term into the colimit is the ordinary map on Hochschild homology.
+\end{proposition}
+\begin{proof}
+The relative simplicial resolution of the diagonal has terms
+\[
+               A\otimes_E A^{\otimes_E p}\otimes_E A,\qquad p\ge0,
+\]
+and augmentation by multiplication. Its realization is $A$ by the extra degeneracy after forgetting an outer action. Tensor with an $A$-bimodule $M$ over $A^\bim$. By associativity the resulting simplicial object has terms
+\[
+                        \HH(E;M\otimes_E A^{\otimes_E p})
+\]
+and realization $\HH(A;M)$. Degeneracies insert the unit $E\to A$ into the $p$ positions after $M$. Passing to the quotient by the latching object therefore replaces these $p$ copies of $A$ by $N$. Indeed the quotient is the total cofiber of the cube using $E\to A$ in those positions. The skeletal layers are
+\begin{equation}\label{ph:skeleton}
+                        \HH(E;M\otimes_E N^{\otimes_E p})[p].
+\end{equation}
+
+Take $M=A$. Subdivide each layer by the triangle $E\to A\to N$ in the coefficient position. Formally one takes the pullback of the skeletal term along the map from the first piece to its layer. In order, the resulting pieces for skeleton $p$ are
+\[
+                 \HH(E;N^{\otimes_E p})[p],
+                    \qquad \HH(E;N^{\otimes_E (p+1)})[p] .
+\]
+The very first piece is $\HH(E)$. The composite
+\[
+             \HH(E)\longrightarrow\HH(E;A)\longrightarrow\HH(A)
+\]
+uses the unit on coefficients followed by the map from the relative bar augmentation. This is the natural map, as is also seen by applying $E\to A$ on each slot of the ordinary bar construction. Pairing the second piece at skeleton $p-1$ with the first at skeleton $p$ gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ph:rel}]
+For $p\ge1$, Lemma~\ref{ph:bounds} gives
+\[
+       N^{\otimes_E p}\le pc+(p-1)b,\qquad
+       \HH(E;N^{\otimes_E p})\le p(c+b).
+\]
+The two pieces of Proposition~\ref{ph:fil} are thus bounded above by
+$1+p(c+b-1)$ and $p(c+b-1)$, respectively. Both are at most $c+b$. Taking the filtered colimit proves the desired cofiber bound. This argument needs no convergence of a spectral sequence. The second assertion follows directly from Lemma~\ref{ph:bounds}. For the last use \eqref{ph:skeleton}, whose bound is $s+b+p(c+b-1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ph:main}]
+Apply Theorem~\ref{ph:rel} with $b=c=0$ and use $\HH(A)=\HH(\C)$ by the generating property. The long exact sequence gives the comparison and $\HH(\C)\le h$. For smooth proper $\C$, Hochschild homology is perfect and dual to $\HH(\C^\op)$ by symmetric monoidality and the duality between $\C$ and $\C^\op$. Reversal of the cyclic bar construction identifies the latter complex with $\HH(\C)$. This gives the other bound. An admissible inclusion splits on Hochschild homology.
+\end{proof}
+\section{Commutative duals}
+
+The comparison of Theorem~\ref{ph:main} is strongest in degrees strictly below $-1$. It distinguishes the following two possibilities for an ordinary commutative dual.
+
+\begin{theorem}\label{ph:comm}
+Let $\C$ be smooth proper and $G\ne0$ a generator. For a positive part $E$ of $\End(G)$, the following are equivalent.
+\begin{enumerate}
+\item $\End_E(k)$ is discrete and commutative.
+\item $\Ext^{>1}(G,G)=0$ and $\dim_k\Ext^1(G,G)\le1$.
+\end{enumerate}
+In that case the dual is $k$ or $k[[x]]$.
+\end{theorem}
+
+\begin{lemma}\label{ph:exterior}
+Let $D$ be the exterior algebra on $r$ generators of cohomological degree one, with zero differential, including the square-zero relations in characteristic two. Then $\End_D(k)$ is discrete and is a power series ring on $r$ variables. For $r\ge1$, $\HH_{-r}(D)$ is infinite dimensional.
+\end{lemma}
+\begin{proof}
+First take $r=1$, with generator $v$. The reduced bar of the augmentation consists of one copy of $k$ in degree zero in each length and the differential is zero. Its dual has multiplication given by concatenation of series. In the normalized Hochschild complex the chains
+\[
+                        v[\underbrace{v|\cdots|v}_{a}]
+                                        \qquad(a\ge0)
+\]
+have cohomological degree one. They are cycles since $v^2=0$. The differential on $1[v|\cdots|v]$ vanishes as well. Only the two outer products survive and their signs cancel since $v$ has odd degree. This proves linear independence in homology.
+
+For general $r$ use the graded tensor product of $r$ copies of this algebra. The augmentation bar coalgebra is the tensor product up to equivalence by the tensor formula for relative tensor products. Its dual gives the complete power series ring. The Hochschild assertion follows from the tensor formula for Hochschild homology.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ph:comm}]
+Suppose (i) holds and put $B=\End_E(k)$. We explain its completeness. With $I=\fib(E\to k)$, the length filtration on $k\otimes_E k$ has pieces $I^{\otimes j}[j]$ in cohomological degrees at least zero. Thus its degree-zero cohomology is the union of its finite dimensional length stages, each injecting into the next. Dualizing gives a complete filtration on $B$. The symbol of weight $j$ in the bar coalgebra injects into $(H^1E)^{\otimes j}$ by deconcatenation. Equivalently this is the edge injection into $H^0(I^{\otimes j}[j])$. Hence $\gr B$ is generated by its degree-one part. Lifting a basis and approximating successively gives a surjection
+\[
+                     k[[x_1,\ldots,x_r]]\longrightarrow B,
+                               \qquad r=\dim H^1E.
+\]
+Here weight one survives since the first bar stage splits over the length-zero summand. The filtration on $B$ is the maximal ideal filtration by the same successive approximation.
+
+In particular $B$ is a noetherian local ring. Its residue field has finite projective dimension by \cite[Proposition 5.1]{PT}. It is therefore regular by \cite[Tag 00OC]{Stacks}. Since it has embedding dimension $r$, the displayed map is an isomorphism. Any nonzero kernel would lower the dimension.
+
+We recall the double centralizer in this case. Since $E$ is proper, the coinduced right module $E^\vee$ is in the thick subcategory of $k$ and corresponds to the residue module under the equivalence of \cite[(4.1)]{PT}. Hence
+\[
+                 E\simeq\End_E(E^\vee)\simeq\End_B(k).
+\]
+The first equivalence uses duality on the left regular module. Apply the same calculation to $D$ of Lemma~\ref{ph:exterior}. Its dual is the same augmented algebra $B$, so $E\simeq D$ as algebras. If $r\ge2$, then $\HH_{-r}(\C)$ is infinite dimensional by Theorem~\ref{ph:main} and that lemma, contrary to smooth properness. This proves (ii). Conversely in (ii) the bar filtration is concentrated in cohomological degree zero on every piece. The dual is freely generated as a complete associative algebra on at most one generator, proving (i).
+\end{proof}
+
+\begin{corollary}
+If $H^*E$ is exterior on $r\ge2$ degree-one generators for a generator of a smooth proper category, the complete dual $B$ is discrete, with associated graded a polynomial ring, and is noncommutative.
+\end{corollary}
+\begin{proof}
+Filter $E$ by the multiplicative filtration $\tau^{\le j}E$ and give the augmentation bar its induced filtration. Taking associated graded gives the bar of the ordinary graded algebra $H^*E$, as in \cite[\S5]{SC}. By Lemma~\ref{ph:exterior} its dual is concentrated in degree zero, with polynomial associated graded by weight. The finite stages are discrete and the dual transitions surjective, so completeness gives the assertion on $B$. Theorem~\ref{ph:comm} excludes commutativity.
+\end{proof}
+\section{A length criterion and geometricity}
+
+Write $d_G(X)=\sum_i\dim_k\Ext^i(G,X)$. We first give a length criterion that does not use a positive part.
+
+\begin{proposition}\label{ph:length}
+Let $\mathcal H$ be the heart of a $t$-structure on a smooth proper idempotent-complete category $\C$ with generator $G$. An object $X\in\mathcal H$ has finite length if and only if
+\[
+              \sup_{Y\subset X,\ Y\in\mathcal H} d_G(Y)<\infty .
+\]
+\end{proposition}
+\begin{proof}
+For finite length the sum of $d_G$ over the composition factors gives a bound by the long exact sequence. For the converse, consider an increasing sequence of subobjects $Y_i$ of $X$ and form $L=\operatorname{colim}_i Y_i$ in $\Ind(\C)$. By compactness of $G$, the total dimension of maps from $G$ to $L$ is bounded by the same constant. Indeed a finite independent set of homogeneous vectors in the colimit lifts to an independent set at a common stage. Thus $L$ is compact by smoothness, since an $\End(G)$-module perfect over the field is perfect over $\End(G)$.
+
+The identity of $L$ factors through some $Y_i$. For every $j\ge i$ this gives a section $s_j$ of the structure map $p_j\colon Y_j\to L$. The composite $Y_j\to L\to X$ is a monomorphism in the heart. Composing it with $s_jp_j$ leaves it unchanged, so $s_jp_j=\id$. This proves stabilization without needing any assertion about an extension of the $t$-structure to infinite colimits.
+
+For a decreasing sequence of subobjects, the quotients form an increasing sequence of subobjects of $X$ in the opposite heart. Their $d_G$ are bounded by the hypothesis and the triangle inequality. If $S$ is the Serre functor then the corresponding size in the opposite category is $d_{S^{-1}G}$. This is at most a fixed multiple of $d_G$ by a finite construction of $S^{-1}G$ from $G$. Apply the increasing case in $\C^\op$. Thus both chain conditions hold.
+\end{proof}
+
+\begin{theorem}\label{ph:geo}
+Let $\C$ be smooth proper over any field. If it has a generator with
+\[
+              \Ext^{>1}(G,G)=0,\qquad \dim_k\Ext^1(G,G)\le1,
+\]
+then $\C$ is geometric. In fact it admits a bounded $t$-structure with a length heart and a generator with no positive self-extensions. The same geometricity conclusion holds for every admissible subcategory.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{ph:comm} and \cite[Theorem A]{PT}, there is a bounded $t$-structure with an exact faithful functor on the heart to finitely presented modules over $B=k$ or $B=k[[x]]$. For an object $Y$ of the heart write $M_Y$ for its image. Then
+\[
+                   d_G(Y)=\sum_i\dim_k\operatorname{Tor}_i^B(M_Y,k).
+\]
+Fix $X$ in the heart. Over a field the required bound on subobjects is immediate. In the second case write $M_X$ as a direct sum of a free module of rank $r$ and a torsion module of length $a$. A submodule $M_Y$ has rank at most $r$ and torsion of length at most $a$. By the structure theorem over a discrete valuation ring, $d_G(Y)\le r+2a$. Proposition~\ref{ph:length} now shows that the heart is a length category. Apply \cite[Theorem 5.3 and Lemma 5.4]{Int}. Geometricity passes to admissible subcategories by composition.
+\end{proof}
+
+Combining Theorems~\ref{ph:comm} and \ref{ph:geo}, discreteness and commutativity of the Koszul dual of a positive part suffice for geometricity. No condition on negative self-extensions is needed.
+\begin{thebibliography}{Stacks}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[PT]{PT} \emph{Truncations from the positive part}, preliminary manuscript 127.
+\bibitem[SC]{SC} \emph{Second extensions and coherence}, preliminary manuscript 128.
+\bibitem[Stacks]{Stacks} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/00OC}{The Stacks Project, Tag 00OC}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Generic vanishing for a generator}
+\newcommand{\Md}{\operatorname{Mod}}
+\newcommand{\Sc}{\mathbb S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Ht}{\operatorname{ht}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\dual}{\mathsf D}
+\newcommand{\HHom}{\operatorname{RHom}}
+\newcommand{\rL}{\overline\Phi}
+\newcommand{\wPhi}{\widehat\Phi}
+\newcommand{\sG}{\mathcal G}
+\title{Generic vanishing for a generator}
+\hypersetup{pdftitle={Generic vanishing for a generator}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $G$ generate a smooth proper linear category over a field. Suppose $G$ deforms over a smooth pointed scheme so that the locus of nonvanishing of $\Ext^i(G,G_t)$ has codimension at least $i$ near the base point, for every $i>0$. Then the category has a bounded $t$-structure with a length heart. In particular it admits a silting object and is geometric. We prove a version for functors to perfect modules over complete right noetherian algebras. The proof uses the object representing the completed functor and stabilization of descending chains by compactness of an inverse limit.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a small idempotent-complete smooth proper $k$-linear stable $\infty$-category over a field. Fix a generator $G$ and use cohomological indexing. A family of objects of $\C$ parametrized by a $k$-scheme $T$ is an object $\sG\in\C_T=\C\otimes_k\Perf(T)$. Its fiber at $t\in T$ is the pullback $\sG_t\in\C_{\kappa(t)}$. Write $G_T=G\boxtimes\OO_T$ for the constant family with value $G$. A silting object here means a generator $P$ with $\Ext^{>0}(P,P)=0$.
+
+\begin{mainthm}\label{gv:main}
+Let $(T,o)$ be a smooth pointed $k$-scheme, with $o$ rational, and let $\sG\in\C_T$ satisfy $\sG_o\simeq G$. Suppose that on a neighborhood of $o$ one has
+\begin{equation}\label{gv:codim}
+        \codim_T\{t\mid \Ext^i_{\C_{\kappa(t)}}(G_{\kappa(t)},\sG_t)\ne0\}
+                                   \ \ge i\qquad (i>0).
+\end{equation}
+Then
+\[
+                \C^{\le0}=\{X\mid\Ext^{>0}(G,X)=0\}
+\]
+is the aisle of a bounded $t$-structure with a length heart. Consequently $\C$ admits a silting object and is admissible in $\Perf(X)$ for a smooth projective $X/k$.
+\end{mainthm}
+
+The proof works over a complete regular local $k$-algebra with residue $k$, using the height of primes in \eqref{gv:codim}. In particular, if $G$ has no self-extensions above one, it suffices to deform $G$ over $k[[t]]$ so that $\Ext^1(G_{k((t))},\sG_{k((t))})=0$. In this last condition only the second argument deforms. The codimension criterion is inspired by the use of duality for generic vanishing in \cite{PP}. No positivity or numerical stability hypothesis on $\C$ enters the argument.
+
+We give the more general algebraic statement. Let $R$ be an ordinary right noetherian $k$-algebra complete and separated for a two-sided ideal $\fm$. Assume that $R_n=R/\fm^n$ is finite dimensional over $k$ for all $n\ge1$, that $R_1$ is semisimple and that $R_1$ is perfect as a left $R$-module. Put $\Sc=\Sc_\C$ for the Serre functor.
+
+\begin{mainthm}\label{gv:general}
+Let $\Phi\colon\C\to\Perf(R)$ be an exact $k$-linear functor to perfect right modules with
+\[
+           \Phi(X)\otimes_R R_1\simeq\Map_\C(G,X)
+\]
+naturally as complexes over $k$. If
+\begin{equation}\label{gv:dual}
+                              H^{<0}\Phi(\Sc G)=0 ,
+\end{equation}
+then the conclusions of Theorem~\ref{gv:main} hold. Moreover $\Phi$ detects both halves of the $t$-structure by ordinary cohomological bounds.
+\end{mainthm}
+
+The geometricity assertion in both statements uses the length theorem of \cite[Theorem 5.3]{Int}. The proof below constructs the $t$-structure directly and proves both chain conditions. Applications include a right noetherian Koszul dual of the positive self-extensions and a test involving a cyclic module of first extensions.
+\section{The completed functor}
+
+All limits, colimits and tensor products of complexes are derived. We need the following property of completion on arbitrary modules.
+
+\begin{lemma}\label{gv:completion}
+For $M\in\Md_R$ put $\widehat M=\lim_n(M\otimes_R R_n)$. The unit induces
+\[
+                M\otimes_R R_1\xrightarrow{\sim}\widehat M\otimes_R R_1.
+\]
+If $M\otimes_R R_1$ is in degrees at most zero then $\widehat M$ is in degrees at most zero. For perfect $M$ the unit $M\to\widehat M$ is an equivalence.
+\end{lemma}
+\begin{proof}
+As a left module $R_1$ is perfect, so tensoring with it commutes with limits of right modules after forgetting the remaining action. In the category of left $R$-modules consider the tower
+\[
+                 K_n=\fib(R_n\otimes_R R_1\to R_1).
+\]
+Its limit is zero by completeness of $R$. The $K_n$ have a common finite cohomological range and finite dimensional cohomology by a finite projective resolution of the left residue module. In particular each cohomology tower has stable images at every fixed level. These images vanish since the inverse limits of the cohomology groups vanish.
+
+For each $n$ there is therefore a later transition to $K_n$ zero on all cohomology. A composite of more than the width of the common range of such maps is zero as a map of left modules. Indeed a map zero on cohomology takes the truncation in degrees at most $j$ into the truncation in degrees at most $j-1$, by orthogonality for the ordinary $t$-structure. Iteration proves the assertion. Hence even after tensoring the tower on the left with arbitrary $M$ its limit vanishes, as every cohomology tower is pro-zero. This proves the residue comparison.
+
+The kernel of $R_{n+1}\to R_n$ is a sum of summands of copies of $R_1$ as a left module. Thus under the degree bound all $M\otimes_R R_n$ lie in degrees at most zero with surjective transition maps on degree zero. Their inverse limit has the same bound. The last claim follows by finite constructions from the case $M=R$.
+\end{proof}
+
+Extend $\Phi$ by colimits to $\rL\colon\Ind(\C)\to\Md_R$ and put
+\[
+         \Phi_n(X)=\rL(X)\otimes_R R_n,\qquad
+         \wPhi(X)=\lim_n\Phi_n(X).
+\]
+On $\C$ this recovers $\Phi$. On $\Ind(\C)$, $\Phi_1$ still has underlying complex $\Map_\C(G,-)$ by compactness. We write $\Map$ also for mapping complexes in $\Ind(\C)$.
+
+\begin{lemma}\label{gv:represent}
+There exists $P\in\Ind(\C)$ with $\Map(P,X)\simeq\wPhi(X)$ on underlying complexes. Under \eqref{gv:dual} one has $\Map(G,P)$ in degrees at most zero.
+\end{lemma}
+\begin{proof}
+On compact objects $\Phi_n$ takes values perfect over $k$. By smoothness and properness the resulting functor to $\Perf(k)$ is corepresented by $P_n\in\C$. Indeed in the description by a generator, a module perfect over the field is perfect by tensoring a finite construction of the diagonal with the module. Compactness extends the representation to $\Ind(\C)$. The transition maps give $P_n\to P_{n+1}$ and we take $P=\operatorname{colim}_n P_n$.
+
+By Serre duality, with $\dual$ the linear dual over $k$,
+\[
+                   \Map(G,P)\simeq\operatorname{colim}_n
+                                             \dual\Phi_n(\Sc G).
+\]
+The complexes before dualizing have finite dimensional cohomology at each level. Their limit is $\Phi(\Sc G)$. For each $j<0$ the degree-$j$ cohomology tower therefore has zero limit and is pro-zero by stabilization of images. Dualizing gives the desired bound.
+\end{proof}
+
+\begin{proposition}\label{gv:trunc}
+The aisle generated by $P$ in $\Ind(\C)$ gives a $t$-structure with
+\[
+ \begin{split}
+        X\in\Ind(\C)^{\le0}
+         &\iff H^{>0}\Map(G,X)=0
+          \iff H^{>0}\wPhi(X)=0,\\
+        X\in\Ind(\C)^{\ge0}
+         &\iff H^{<0}\wPhi(X)=0 .
+ \end{split}
+\]
+It restricts to a bounded $t$-structure on $\C$.
+\end{proposition}
+\begin{proof}
+Use the $t$-structure with aisle generated by $P$ under colimits and extensions \cite[Proposition 1.4.4.11]{HA}. Lemma~\ref{gv:represent} gives the assertion on the right half by orthogonality. Compactness of $G$ and the bound on $\Map(G,P)$ show that the whole aisle satisfies the bound on $\Map(G,-)$. By Lemma~\ref{gv:completion} the latter implies the upper bound on $\wPhi$. Thus $\wPhi$ is $t$-exact. It is conservative since reduction to $R_1$ recovers $\Map(G,-)$ by Lemma~\ref{gv:completion}. Hence it detects both halves.
+
+For $X\in\C$ the two images of a truncation triangle under $\wPhi$ on the outside are ordinary truncations of $\Phi(X)$. They have bounded finitely generated cohomology by right noetherianity. Their reductions to $R_1$ have finite total dimension over $k$. Indeed for a finitely generated right module the groups $\Tor_j^R(-,R_1)$ are finite dimensional by resolving the module by finite free terms, and vanish in high degrees by perfectness on the left. Thus maps from $G$ to each truncation are perfect over $k$, which implies compactness by smoothness. Boundedness on $\C$ follows from the bounds on $\Phi(X)$.
+\end{proof}
+\section{Descending chains}
+
+Let $\cH$ be the heart on $\C$ just constructed. The induced functor from $\cH$ to finitely generated right $R$-modules is exact and faithful. It follows at once that every object is noetherian. The descending chain condition requires a different argument.
+
+\begin{lemma}\label{gv:chain}
+Let $Y_1\leftarrow Y_2\leftarrow\cdots$ be a chain of monomorphisms in any heart on a smooth proper $\C$. If $L=\lim_iY_i$ in $\Ind(\C)$ is compact, the chain stabilizes.
+\end{lemma}
+\begin{proof}
+For every $Z\in\C$ the natural map
+\begin{equation}\label{gv:dualmap}
+                 \operatorname{colim}_i\Hom(Y_i,Z)
+                              \longrightarrow\Hom(L,Z)
+\end{equation}
+on degree-zero maps is an isomorphism. By Serre duality this compares the colimit of the duals of $\Hom(\Sc^{-1}Z,Y_i)$ with the dual of their limit. The limit is $\Hom(\Sc^{-1}Z,L)$ by finite dimensionality at each level and the inverse limit exact sequence. It is itself finite dimensional by compactness of $L$. To see the dual comparison, replace each level by its eventual image. This does not change the dual colimit, and the resulting surjective tower with finite dimensional limit is eventually constant.
+
+Write $p_i\colon L\to Y_i$ for the projections. By \eqref{gv:dualmap} with $Z=L$ there is $r\colon Y_i\to L$ with $rp_i=\id_L$ for some $i$. With $Z=Y_i$, the endomorphism $1-p_i r$ restricts to zero on $L$, so for some $j\ge i$ it kills the transition $u\colon Y_j\to Y_i$. Then
+\[
+                          u\,p_j r u=p_i r u=u.
+\]
+Since $u$ is a monomorphism in the heart, $p_j r u=\id_{Y_j}$. As $r u p_j=\id_L$, $p_j$ is an equivalence. This works for every later $j$ as well.
+\end{proof}
+
+\begin{lemma}\label{gv:closed}
+A tower of finitely generated right $R$-modules has derived limit concentrated in degree zero. For a tower of inclusions the limit is finitely generated.
+\end{lemma}
+\begin{proof}
+Each module has a finite presentation. Finite free modules, with their $\fm$-adic topologies, are inverse limits of finite dimensional vector spaces. Every matrix is continuous. Its image is closed, by duality with discrete vector spaces, so a finitely presented module with its quotient topology is again an inverse limit of finite dimensional spaces. The topology is the $\fm$-adic one. In particular all maps in the tower are continuous.
+
+Products of these spaces have the same property. The map $1-\mathrm{shift}$ on the product of the tower has closed image by the same duality. Its image projects onto every finite initial segment by backward substitution, hence is dense and therefore surjective. This proves vanishing of the first derived limit. For inclusions the ordinary limit is the intersection inside the first term, finitely generated by right noetherianity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gv:general}]
+Consider a descending chain in $\cH$ with terms $Y_i$. Put $M_i=\Phi(Y_i)$, so the $M_i$ form a descending chain of submodules. Since the left residue module is perfect,
+\[
+     \Map(G,\lim_iY_i)
+          \simeq\lim_i(M_i\otimes_R R_1)
+          \simeq(\lim_i M_i)\otimes_R R_1 .
+\]
+Lemma~\ref{gv:closed} makes the last complex perfect over $k$ by the finite Tor argument of Proposition~\ref{gv:trunc}. Smoothness gives compactness of $\lim_iY_i$ and Lemma~\ref{gv:chain} gives stabilization. Together with the ascending chain condition this proves finite length. The existence of a silting object and geometricity follow from \cite[Lemma 5.4 and Theorem 5.3]{Int}.
+\end{proof}
+
+One can bound the dimensions of maps from $G$ to the limit without a common dimension bound for the individual terms. This is useful already for ideals in a power series ring in two variables, whose minimal numbers of generators are unbounded.
+\section{A family over a regular base}
+
+\begin{lemma}\label{gv:codlemma}
+Let $R$ be a regular local ring of finite dimension and let $D\in\Perf(R)$. Then $D^\vee=\HHom_R(D,R)$ has no negative cohomology if and only if at every prime $\mathfrak p$
+\[
+                H^i(D\otimes_R\kappa(\mathfrak p))=0
+                          \qquad(i>\Ht\mathfrak p).
+\]
+\end{lemma}
+\begin{proof}
+In one direction localize $D^\vee$ at $\mathfrak p$ and reduce to the residue field. This can lower the bottom degree by at most $\Ht\mathfrak p$, the global dimension of the regular local ring there. Dualize over the field.
+
+In the other direction the top nonzero cohomology degree of a perfect complex over a local ring equals that of its residue reduction, by a minimal free complex or Nakayama's lemma. Thus $H^iD$ is supported in codimension at least $i$. Over a regular local ring this gives
+$\Ext^j_R(H^iD,R)=0$ for $j<i$. Indeed for $i>0$ its annihilator contains a regular sequence of length $i$ by the Cohen--Macaulay property, and one applies change of rings along this sequence. Dualize the finite cohomology filtration of $D$ to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gv:main}]
+Pass to the local ring at $o$, and then to its completion $R$. Apply Lemma~\ref{gv:codlemma} before completion to the perfect complex of maps from $G$ to the family. The conclusion persists by flatness. Write $\sG$ also for the resulting family in $\C_R$ and define
+\[
+             \Phi(X)=\Map_{\C_R}(\sG,X_R)\in\Perf(R)
+\]
+using the relative mapping complex. The stated perfectness and compatibility with change of scalars follow on constant objects by properness and then on all objects by finite constructions. Reduction gives $\Map_\C(G,X)$. By relative Serre duality
+\[
+             \Phi(\Sc G)\simeq
+                     \HHom_R\big(\Map_{\C_R}(G_R,\sG),R\big).
+\]
+This formula follows from Serre duality over $k$ on constant objects, again extending by finite constructions. The right hand side satisfies \eqref{gv:dual} by the lemma. Theorem~\ref{gv:general} applies. The argument starting over a complete regular local ring is identical.
+\end{proof}
+
+\begin{corollary}\label{gv:curve}
+Suppose $\Ext^{>1}(G,G)=0$. If there is a deformation over $k[[t]]$ with
+\[
+                      \Ext^1(G_{k((t))},\sG_{k((t))})=0 ,
+\]
+then $\C$ has a silting object and is geometric.
+\end{corollary}
+\begin{proof}
+The bound above one holds on the entire spectrum by the closed fiber bound for a perfect complex. The only further condition concerns degree one at the generic point.
+\end{proof}
+
+Theorem~\ref{gv:main} has a converse as an existence assertion. A silting generator gives the condition with $T=\Spec k$. In particular if $\C$ admits no silting object, then every family specializing to any generator violates at least one of the codimension bounds.
+\section{Criteria from graded endomorphisms}
+
+Let $A=\End_\C(G)$. We use $E$ augmented with $H^{<0}E=0$ and $H^0E=k$. A positive part of $A$ is such an $E$ with a map to $A$ inducing isomorphisms in all strictly positive degrees. The space of such choices is nonempty and connected \cite[Proposition 2.1]{PT}.
+
+\begin{theorem}\label{gv:positive}
+Suppose $E$ is proper, with a unital map $E\to A$, and suppose that
+\[
+                  H^{>0}(k\otimes_E A)=0,\qquad
+                  B=\End_E(k)\text{ is discrete and right noetherian}.
+\]
+Here $k$ is the right augmentation module. Then the conclusions of Theorem~\ref{gv:main} hold. In particular for a positive part it suffices that $B$ be discrete and right noetherian.
+\end{theorem}
+\begin{proof}
+By \cite[Proposition 5.1]{PT}, $B$ is local and the residue is perfect on the left. Recall that $B$ is complete for the filtration dual to bar length. The pieces of length $j$ of $k\otimes_E k$ are $(\fib(E\to k)[1])^{\otimes j}$, finite with lower bound zero. Thus on degree zero each finite stage injects into the next, with new piece a subspace of $(H^1E)^{\otimes j}$. This injection on symbols is iterated deconcatenation, so $\gr B$ is generated in degree one. By successive approximation the filtration agrees with the powers of the augmentation ideal. Indeed series of length at least $a$ in finitely many lifted degree-one generators can be grouped by their last $a$ letters. The finite quotients of $B$ are therefore finite dimensional over $k$.
+
+Use the functor
+\[
+                 \Phi(X)=\HHom_E(k,\Map_\C(G,X)).
+\]
+It takes values in $\Perf(B)$ and reduces to $\Map_\C(G,X)$ by \cite[(4.1)]{PT}. Serre duality gives
+\[
+                  \Phi(\Sc G)\simeq\HHom_E(k,\dual A)
+                                \simeq\dual(k\otimes_E A)
+\]
+on underlying complexes. Apply Theorem~\ref{gv:general}. For the last assertion use \cite[Lemma 3.3]{PT}, since the cofiber of $E\to A$ has no positive cohomology.
+\end{proof}
+
+\begin{corollary}\label{gv:cyclic}
+Assume $\Ext^{>1}(G,G)=0$. If $\Ext^1(G,G)$ is a cyclic right or left module over $\Ext^0(G,G)$, then $\C$ has a silting object and is geometric.
+\end{corollary}
+\begin{proof}
+Suppose $\alpha H^0A=H^1 A$ for some $\alpha\in H^1 A$. There is a unital map $E=k\oplus k[-1]\to A$ from the square-zero algebra taking its degree-one class to $\alpha$. For a direct construction, start from the free algebra on that class and attach cells killing all classes in degrees at least two, repeating as in \cite[Proposition 2.1]{PT}. The maps extend to $A$ and to the square-zero algebra since their cohomology above one vanishes. The resulting map to the square-zero algebra is an equivalence.
+
+The length filtration of $k\otimes_E A$ has a copy of $A$ in each length. All have upper bound one. From each length to the preceding one the first boundary on $H^0 A$ is left multiplication by $\alpha$ up to sign. Thus every top-degree class is killed. Explicitly, a class at a finite stage in degree one can be reduced to the preceding stage by the boundary from the next piece, using surjectivity on its symbol. Descending the finite lengths proves vanishing in the colimit. Now $B=k[[x]]$ by the augmentation bar, so Theorem~\ref{gv:positive} applies. For a cyclic left module pass to $\C^\op$ and then take the opposite heart.
+\end{proof}
+
+\begin{corollary}\label{gv:exterior}
+Suppose the positive part has cohomology the exterior algebra on finitely many degree-one generators. Then $\C$ has a silting object and is geometric. No formality assumption is needed.
+\end{corollary}
+\begin{proof}
+The filtration $\tau^{\le j}E$ gives a complete filtration on $B$ with discrete polynomial associated graded by \cite[Corollary 3.3 and its proof]{PH}. Thus $B$ is discrete and right noetherian. Indeed for any right ideal, lift homogeneous generators of its graded ideal. Successively canceling the leading term and summing the coefficients of each of these finitely many lifts expresses every element as an actual linear combination over the complete algebra. Apply Theorem~\ref{gv:positive}.
+\end{proof}
+\begin{thebibliography}{Int}
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[PP]{PP} G. Pareschi and M. Popa, \bibpaper{math/0608127}{GV-sheaves, Fourier--Mukai transform, and generic vanishing}
+\bibitem[PT]{PT} \emph{Truncations from the positive part}, preliminary manuscript 127.
+\bibitem[PH]{PH} \emph{Hochschild homology from the positive part}, preliminary manuscript 129.
+\end{thebibliography}
+\end{document}

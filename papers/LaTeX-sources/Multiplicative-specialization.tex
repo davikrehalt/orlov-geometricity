@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=675pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.0}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Multiplicative specialization}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sig}{\sigma}
+\newcommand{\ol}{\overline}
+\newcommand{\KM}{\mathsf{KM}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Lg}{\mathcal L}
+\newcommand{\sr}{\mathrm{res}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Co}{\mathcal C}
+\newcommand{\un}{\mathbf{1}}
+\title[Multiplicative specialization]{Multiplicative specialization\\ for smooth proper categories}
+\hypersetup{pdftitle={Multiplicative specialization for smooth proper categories}}
+\date{}
+\thanks{Preliminary manuscript. We use purity with varying coefficients from \cite{Pu}.}
+\begin{document}
+\begin{abstract}
+Over an equicharacteristic discrete valuation ring, specialization with a parameter preserves products on the algebraic $K$-groups of smooth proper linear categories. The proof takes two successive residues of an exterior product over a regular local surface. The specialization and residue together define a multiplicative specialization to the punctured tangent line, with a change of variables formula for arbitrary ramification. Generic integral retractions by kernel classes specialize without extension hypotheses. This applies to geometricity when the intermediate scheme has potential good reduction.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $R$ be an equicharacteristic discrete valuation ring with fraction field $K$, residue field $k$, and uniformizer $t$. For a smooth proper $R$-linear category $\A$ write $\A_K,\A_k$ for its two fibers. We use small idempotent-complete linear stable $\infty$-categories and exact functors, and nonconnective algebraic $K$-theory. Choose the sign of localization for which multiplication by $t$ has boundary the class of its cofiber. By \cite[Theorem A]{Pu} we have maps for every $i\in\ZZ$
+\[
+       \partial\colon K_i(\A_K)\longrightarrow K_{i-1}(\A_k),
+   \qquad
+       \spc_t\colon K_i(\A_K)\longrightarrow K_i(\A_k),
+   \qquad
+       \spc_t(a)=\partial([-t]a).
+\]
+Here $[u]$ denotes the $K_1$-class of a unit. The minus sign is inside the unit.
+
+\begin{mainthm}\label{ms:mult}
+For smooth proper $R$-linear categories $\A,\B$ and classes $a\in K_i(\A_K)$, $b\in K_j(\B_K)$, the following identities hold with coefficients in $\A_k\otimes_k\B_k$.
+\begin{align}
+             \spc_t(ab)&=\spc_t(a)\spc_t(b),\label{ms:product}\\
+       \partial(ab)&=\partial a\,\spc_t(b)+(-1)^i\spc_t(a)\,\partial b
+                              +[-1]\,\partial a\,\partial b.\label{ms:der}
+\end{align}
+The maps are natural for relative functors and $\spc_t$ takes the restriction of a relative class to its closed fiber.
+\end{mainthm}
+
+The product on the left is the exterior product over $K$. The result also applies to products followed by any pairing defined over $R$, in particular to composition of kernels. The classes $a$ and $b$ need not extend.
+
+\begin{mainthm}\label{ms:change}
+Let $R\to R'$ be a local inclusion of equicharacteristic discrete valuation rings. Write $t=c u^e$ for a uniformizer $u$ of $R'$ and a unit $c$. Suppressing extension of the residue field on the right, we have
+\[
+      \partial' a'=e\,\partial a,\qquad
+      \spc_u(a')=\spc_t(a)+[\ol c]\,\partial a .
+\]
+Here $a'$ is the field extension of $a$. Both identities are integral.
+\end{mainthm}
+
+The first identity follows by a length calculation. Multiplying the second by $e$ gives an immediate consequence of the first, which would leave an ambiguity on torsion. We use the same surface as for Theorem~\ref{ms:mult}, with a ramified graph in place of its diagonal.
+\section{Residue conventions}
+
+Write products in their given order, moving graded factors past one another by the symmetry of the coefficient categories and the usual sign. The boundary is linear for lifted factors on the right. For a lifted factor $v$ of degree $r$ we have
+\begin{equation}\label{ms:lin}
+            \partial(av_K)=\partial(a)v_k,\qquad
+            \partial(v_Ka)=(-1)^r v_k\partial(a).
+\end{equation}
+Indeed the first equality is the map of localization sequences given by exterior product, using the projection formula with closed pushforward. The second follows by symmetry. Also $\partial([t])=1$, and hence $\partial([-t])=1$. This proves the assertion for relative classes. Naturality follows from the same localization sequences, since pushforward from the closed point is tensoring restriction of scalars by the coefficient category.
+
+We will use
+\[
+                    [w][-w]=0,\qquad [w]^2=[w][-1]
+\]
+for $w$ in the multiplicative group of a field, by the Steinberg relations \cite{We}. Since $2[-1]=0$, the sign on any term containing this scalar is immaterial.
+
+\begin{lemma}\label{ms:rec}
+Let $B$ be a two-dimensional regular local ring containing a field, with fraction field $L$. Give it a smooth proper coefficient category $\F$. Suppose $q\in K_r(\F_L)$ extends off a finite union of prime divisors $D$ each regular at the closed point. Then
+\[
+                            \sum_D \partial_{0,D}\partial_D(q)=0
+\]
+in $K_{r-2}$ of the closed fiber. Here the first residue is taken over the local ring of the divisor's generic point in the surface, and the second over the divisor at the closed point.
+\end{lemma}
+\begin{proof}
+Take the filtration of \cite[Theorem B]{Pu} by dimension of support. The first differential squares to zero. Its first components are the indicated boundaries by localization at height one. For a regular divisor the following component is the boundary on the divisor itself, by proper pushforward from the divisor into the filtered category and compatibility of purity with composition of pushforwards. All other first residues vanish since $q$ extends there. This proves the formula with the same sign on every branch.
+\end{proof}
+
+For a flat local extension carrying a uniformizer to a uniformizer times a unit, the boundary commutes with extension of scalars. This follows by flat base change on the closed pushforward. In particular we can pass to the completion without changing either residue or specialization at the chosen parameter. By the Cohen structure theorem \cite{Stacks} the completed ring is $k[[t]]$ after choosing a coefficient field. No choices of lifts of objects of $\A_k$ enter the construction.
+\section{The surface calculation}
+
+\begin{proof}[Proof of Theorem~\ref{ms:mult}]
+Take $R=k[[t]]$ as above. Put $B=k[[x,y]]$ and take the coefficient category
+\[
+                      \F=\A_x\otimes_B\B_y
+\]
+where the two categories are pulled back by $t\mapsto x$ and $t\mapsto y$. It is smooth proper over $B$. Denote the pullbacks of $a,b$ to the fraction field by $a(x),b(y)$. Use first the class
+\[
+                          q=[x-y][-x]\,a(x)b(y).
+\]
+Its possible residues occur on the diagonal and the two axes. On $x=y$ the first residue is $[-t]ab$, giving second residue $\spc_t(ab)$. Along $x=0$ the first residue is
+\[
+                           -[-y]\,\spc_t(a)b(y)
+\]
+by \eqref{ms:lin} and flat base change. This gives second residue $-\spc_t(a)\spc_t(b)$. Indeed moving $\spc_t(a)$ past the degree-one symbol and then past the boundary contributes the sign $(-1)^i$ twice. On $y=0$ the first residue has the factor $[x][-x]=0$. Lemma~\ref{ms:rec} gives \eqref{ms:product}.
+
+Next use $q'=[x-y]a(x)b(y)$. The diagonal contributes $\partial(ab)$. On the two axes the first residues are
+\[
+           -[-y]\,\partial a\, b(y),\qquad
+                 (-1)^{i+1}[x]a(x)\,\partial b
+\]
+respectively. The first gives $-\partial a\,\spc_t(b)$ after taking the second residue. In the other use
+\[
+                     \partial([t]a)=\spc_t(a)+[-1]\partial a,
+\]
+which follows by expanding $[-t]$ and using \eqref{ms:lin}. Summing proves \eqref{ms:der}.
+\end{proof}
+
+\begin{corollary}\label{ms:tan}
+Let $z$ be the coordinate on the punctured tangent line given by the linear term of $t$. The map
+\[
+    \sig_t(a)=\spc_t(a)+[z]\partial a
+             \quad\in K_i(\A_k\otimes_k\Perf(k[z,z^{-1}]))
+\]
+preserves exterior products.
+\end{corollary}
+\begin{proof}
+Multiply the expressions, putting the variable $[z]$ first. The quadratic term uses $[z]^2=[z][-1]$, valid also on the Laurent ring by injectivity into the rational function field. Indeed localization on the affine line has zero pushforward from each closed point after extension of scalars to its residue field and transfer, by the resolution at a rational point. Thus \eqref{ms:der} gives the resulting coefficient of $[z]$. The constant term is \eqref{ms:product}.
+\end{proof}
+\section{Change of parameter}
+
+\begin{proof}[Proof of Theorem~\ref{ms:change}]
+By flatness, extension of the closed pushforward for $R$ is computed using $R'/(u^e)$. Filtering by powers of $u$ gives $e$ copies of the closed pushforward for $R'$ after residue extension. The filtration is a filtration of bimodules, so it remains valid with the given coefficients. Additivity and localization prove the formula for $\partial'$.
+
+For the second formula pass to the completions. Choose a coefficient field $k\to R$ and use the composite $k\to R\to R'$ in forming
+\[
+                      B=R'[[x]],\qquad R\longrightarrow B,
+                                    \quad t\longmapsto x.
+\]
+Here we use the same letters for the completions. This construction does not require a compatible choice of coefficient field of $R'$. Let $f=c u^e\in R'$ denote the original image of $t$. Use the pullback $\A_x$ and apply Lemma~\ref{ms:rec} to
+\[
+                       [f-x][-u]\,a(x).
+\]
+The three regular divisors are $x=f$, $u=0$ and $x=0$.
+\begin{enumerate}
+\item At $x=f$ we get $[-u]a'$ and then $\spc_u(a')$.
+\item At $u=0$ we get $-[-x]a(x)$ over the extended residue field, hence $-\spc_t(a)$ after the second residue and residue extension.
+\item At $x=0$ we get $[f][-u]\partial a$ with the indicated base change. The coefficient $\partial a$ extends along this axis via $k\to R'$. Since $[u][-u]=0$ we have $[f][-u]=[c][-u]$, whose residue is $-[\ol c]$.
+\end{enumerate}
+Adding gives the second formula. The use of flat base change on the $x$-axis and at the generic point of $x=0$ is justified because the maps from $k[[t]]$ to the corresponding discrete valuation rings preserve a parameter. On the graph the map is the given completed extension.
+\end{proof}
+
+Equivalently the expression in Corollary~\ref{ms:tan} transforms by the substitution
+\[
+                          z\longmapsto\ol c\,w^e
+\]
+for the leading terms of $t$ and $u$. For $e=1$ this identifies the two expressions as the same class on the punctured tangent line. Evaluation of that class at a nonzero tangent vector gives the specialization using the parameter taking value one on the vector.
+\section{Kernels with good reduction}
+
+Use the graded additive category whose objects are smooth proper $R$-linear categories and whose maps in degree $i$ are
+\[
+                K_i\Fun_K(\A_K,\B_K).
+\]
+Composition uses the exterior product and composition of kernels. Define the graded category over $k$ similarly.
+
+\begin{corollary}\label{ms:functor}
+The assignment $\A\mapsto\A_k$, with $\spc_t$ on maps, is a symmetric monoidal additive functor of graded categories. In particular every integral retraction or isomorphism by generic kernel classes specializes.
+\end{corollary}
+\begin{proof}
+The kernel categories are accounted for by $\A^\op\otimes_R\B$, smooth proper over $R$, and composition is defined over $R$. Apply Theorem~\ref{ms:mult}. Identity kernels and structural symmetry maps extend, so they have the prescribed images. The assertion concerns graded groups and composition. It needs no coherent lifts of the classes to relative functors.
+\end{proof}
+
+\begin{corollary}\label{ms:geometric}
+Suppose the generic identity of $\A$ is a sum of composites through generic fibers of smooth proper $R$-linear categories having geometric special fibers. Then $\A_k$ is geometric. In particular, if $\A_K$ is admissible in $\Perf(X)$ and $X$ has smooth projective reduction, the special category is geometric.
+
+If the hypothesis holds after passage to a discrete valuation extension with finite residue extension $k'/k$, the special category becomes geometric over $k'$. In particular potential good reduction suffices over an algebraically closed residue field.
+\end{corollary}
+\begin{proof}
+Apply Corollary~\ref{ms:functor} in degree zero, and apply \cite[Theorem 2.1]{Int} to the resulting integral factorization. After a change of valuation ring the new special category is $(\A_k)_{k'}$. In the last assertion take a finite extension of the fraction field giving good reduction, and a valuation above the original one.
+\end{proof}
+
+\begin{corollary}
+Suppose $\A_K\simeq\B_K$ by a $K$-linear equivalence. Then the special fibers have isomorphic integral $K_0$-motives. They are simultaneously geometric or nongeometric. For every small idempotent-complete $k$-linear stable category $\T$ the spectra $K(\A_k\otimes_k\T)$ and $K(\B_k\otimes_k\T)$ are equivalent.
+\end{corollary}
+\begin{proof}
+Specialize the classes of the equivalence and its inverse. Use \cite[Theorem A]{Int} for geometricity. The inverse classes act by inverse maps on the spectra by exterior product and evaluation, since addition of classes induces addition of maps by additivity.
+\end{proof}
+
+\begin{remark}
+The restriction to good reduction is a condition on the intermediates. For a generic composite through a scheme with singular reduction the relative category of kernels used in Theorem~\ref{ms:mult} may fail to be smooth proper. In that case \cite{Gen} gives a different test involving first negative groups. The arguments here do not identify these two tests.
+\end{remark}
+\begin{thebibliography}{Stacks}
+\bibitem[Gen]{Gen} \emph{Geometricity from the generic fiber}, companion manuscript, preliminary version.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Pu]{Pu} \emph{Purity for smooth proper coefficients}, companion manuscript, preliminary version.
+\bibitem[Stacks]{Stacks} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/0323}{\emph{The Cohen structure theorem}, Tag 0323}.
+\bibitem[We]{We} C. Weibel, \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf}{\emph{The $K$-book}}, Graduate Studies in Mathematics \textbf{145}, AMS, 2013.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,638 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Universal families and the integral diagonal}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\At}{\operatorname{At}}
+\newcommand{\Td}{\operatorname{td}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cEnd}{\mathcal E\!nd}
+\newcommand{\sph}{\mathfrak S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\title[Universal families and the integral diagonal]{Universal families in Calabi--Yau categories\\ and the integral diagonal}
+\hypersetup{pdftitle={Universal families in Calabi--Yau categories and the integral diagonal}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We propose a proof of the projective space functor property for a complete family of simple objects in an indecomposable smooth proper two-dimensional Calabi--Yau category. The parameter space has dimension $2n$ and irregularity zero. The proof uses the $(2n-2)$nd symmetric power of the category. After distinguishing one letter, an endomorphism of degree $-2$ on an integral of tensor powers gives the required upper bound on a direct summand. In particular the integral obstruction to geometricity is killed by $n$. For categories admitting a numerical stability condition we deduce geometricity outside one binary congruence class of numerical lattices, using the companion results on moduli.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\C$ be an indecomposable smooth proper $\CC$-linear stable $\infty$-category with Serre functor $[2]$. We work throughout with small idempotent-complete categories, exact linear functors and cohomological shifts. We denote the mapping complex by $\Map$ and the two adjoints by superscripts $L,R$.
+
+Consider a twisted family $P$ in $\C$ over a connected smooth projective complex variety $M$, with
+\[
+             \dim M=m=2n\ge4,\qquad H^1(M,\OO_M)=0 .
+\]
+Assume
+\begin{align}
+ &\Ext^i(P_y,P_z)=0\quad(i\notin[0,2]),\qquad
+ \Hom(P_y,P_z)=
+ \begin{cases}\CC\id& y=z,\\0&y\ne z,\end{cases}\label{cb:family}\\
+ &T_yM\xrightarrow{\ \sim\ }\Ext^1(P_y,P_y)
+                   \quad\text{by Kodaira--Spencer.}\label{cb:KS}
+\end{align}
+Write $\gamma$ for the inverse twist of the family and put
+\[
+ \B=\Perf(M,\gamma),\qquad
+ F\colon\C\longrightarrow\B,\qquad F(x)|_y=\Map(P_y,x).
+\]
+The following assertion is independent of the choice of normalization of $P$.
+
+\begin{mainthm}\label{ap:main}
+The space $H^2(M,\OO_M)$ is a line. For any generator $h$ the map
+\[
+          \bigoplus_{i=0}^{n-1}\id_\C[-2i]
+                       \longrightarrow F^R F
+\]
+given by the unit followed by the powers $h^i$ is an equivalence. The functor $F$ is a $\bbP^{n-1}$-functor with shift $[-2]$.
+
+Moreover $\HH^{<0}(\C)=0$, $\HH^0(\C)=\CC$, $\HH^1(\C)=0$ and
+$H^*(M,\OO_M)=\CC[h]/(h^{n+1})$.
+\end{mainthm}
+
+For example take a projective twisted K3 surface and the moduli space for a primitive Mukai vector of positive square in a generic chamber of the distinguished stability component. The moduli theorem of Bayer--Macrì \cite[Theorem 3.6]{BM} gives the required family. For Hilbert schemes the functor theorem is due to Addington and Markman--Mehrotra \cite{Ad,MM}. See also \cite{ADM}. The proof here makes no assumption on the deformation type of $M$ or the geometricity of $\C$. In particular it is independent of the argument by transport in \cite{UF}.
+
+Let $o_\C$ be the image of the identity in $K_0\Fun_\CC(\C,\C)$ modulo the subgroup of sums of classes of composites through $\Perf(X)$ for smooth projective $X$. Recall that $\C$ is called geometric if it is a semiorthogonal component of such a category. By the integral diagonal criterion of \cite[Theorem 2.1]{Int} this is equivalent to $o_\C=0$.
+
+\begin{mainthm}\label{ap:geo}
+Under the assumptions of Theorem~\ref{ap:main}, $n o_\C=0$. In particular the existence of such families with relatively prime half-dimensions implies geometricity.
+\end{mainthm}
+
+For the next assertion assume only that $\C$ is indecomposable smooth proper with Serre functor $[2]$. Use the numerical lattice $N=K_0(\C)/\operatorname{rad}\chi$ with form $-\chi$.
+
+\begin{mainthm}\label{ap:num}
+Suppose $\HH^1(\C)=0$ and $\C$ admits a locally finite numerical stability condition with the support property. Then $\C$ is geometric unless $N$ is positive definite of rank two and $\det N\equiv 3\bmod 8$. In this last case $2o_\C=0$.
+\end{mainthm}
+
+Theorem~\ref{ap:num} uses the proposed results of \cite{KG,Boun,Num} on existence of stable objects and their moduli. The proof of Theorem~\ref{ap:main} is independent of all the companion manuscripts. The application to the integral diagonal in Theorem~\ref{ap:geo} uses \cite{Int} only for the last implication.
+
+\subsection*{The proof}
+Put $d=m-2$. The lower bound is the splitting of the displayed map by duality. The problem is the possible presence of an additional summand. We study the integral of the $d$th tensor power of the family with its symmetry linearization. Its endomorphism algebra has a distinguished line in degree $-2$. Cup product by $h$ and a central operator of degree two give a contracting homotopy for a generator of that line. This calculation, also used for the categorical Hilbert cube in \cite{Cb}, originates in the symmetric square calculation of Li Bassi \cite[\S3]{sqLB}.
+
+After distinguishing one letter the integral becomes a composite $GF$ with $G$ taking values in the $(d-1)$st symmetric power of the opposite category. We use the opposite family in one of the two constructions. Write $R=F^R$ and $H_l=\bigoplus_{i=0}^{l-1}\CC[-2i]$, with $H_0=0$. The identities to be compared are
+\[
+         G^R G\simeq H_{n-2}\id_\B\oplus FR[2],\qquad
+         GF\simeq V\oplus V[-2].
+\]
+The main step, Proposition~\ref{ap:rank}, gives a realization of $G^R V$ as a retract of a sum of $n-1$ shifts of $F$. But the lower bound already supplies $2n-2$ shifts of $F$ in $G^RGF$. Counting indecomposable summands proves the result. The entire comparison takes place before passing to $K_0$.
+
+\section{The diagonal and the unit}\label{cb:diag}
+
+Choose a Serre identification. The trace of the product on first extensions, pulled back by \eqref{cb:KS}, is a holomorphic nondegenerate alternating form on $M$. It is holomorphic because the product, the trace and the map of first jets are maps in families. In particular the canonical bundle is trivial.
+
+The Euler characteristic of any two members of the family is $-d$, by connectedness and \eqref{cb:family}--\eqref{cb:KS}. Choose a lift of the object at $y_0$. On the scalar gerbe of the family trivialize $\det\Map(P_{y_0},P)$, a line of weight $-d$, and use the resulting $\mu_d$-gerbe. We work with weights on the finite gerbe throughout.
+
+Integration against $P$ is denoted by the same letter. Put $R=F^R$, $A=RF$, $K=FR$, and fix a nonzero $h\in H^2(M,\OO_M)$ once the dimension of this space is established below. For the opposite category the opposite family is formed using perfect duality on the parameter. It has inverse twist and satisfies the same assumptions. We trivialize the canonical bundle of $M$. Under the kernel descriptions of functors by smooth proper duality we have
+\begin{equation}\label{cb:adj}
+ P^R=F[m],\qquad R=P[2],\qquad F^L=R[d],
+ \qquad K_{y,z}=\Map(P_z,P_y)[2].
+\end{equation}
+Indeed the first adjunction is integration on $M$ with the dualizing complex. The others follow by Serre duality. The input variable of a kernel is written first. Products of functors denote composition. We specify ordinary products of kernels by tensor or symmetric power notation.
+
+We use ordinary rational cohomology on the finite gerbe, identified by pullback with that of $M$. Thus the weight of a bundle does not enter in the definition of its rational Chern classes. In particular $\det K$ is trivial as a weight-zero line. Its restrictions to the two slices at $y_0$ are trivial by normalization and duality, and $\Pic^0(M)=0$.
+
+\begin{lemma}\label{cb:generation}
+One has $c_m(-K)=[\Delta_M]$.
+\end{lemma}
+\begin{proof}
+We give the diagonal calculation of Markman \cite{Mk}. On the product of the gerbes write $K$ by vector bundles $D_1\to D_2\to D_3$ in degrees $-2,-1,0$. Such a presentation follows from the resolution property and the fiber amplitude. For the resolution property one can use a twisted bundle of positive rank \cite{dJ}, tensor by its dual to descend, and use ample twists. Truncating a longer resolution at the fiber bounds removes locally split exact tails.
+
+On the inverse image of the diagonal the end kernel and end cokernel are the same line $L$ of identifications, by the identity and the trace. More precisely, on trivializing the two objects of the gerbe this is the scalar line with the ratio of their weights. Its $d$th power is trivial. The middle cohomology is $T_M\otimes L$. Blow up along the inverse image of the diagonal. Write $\beta$ for the blowup, $D$ for the exceptional divisor and $j$ for its inclusion. Allow a simple pole along the kernel line in $\beta^*D_1$ and replace $\beta^*D_3$ by the kernel of the map to the cokernel line on $D$. The induced complex is fiberwise exact at both ends. In a normal direction the new first arrow on the kernel line is the difference of the two Kodaira--Spencer classes, the obstruction to extending the identity. The last arrow is its symplectic transpose by Serre duality. Both have the required rank by \eqref{cb:KS}.
+
+The middle cohomology $V$ is a bundle of rank $m-2$. The two modification terms are $j_*L(D)$ and $j_*L$, with the signs from enlarging the first and shrinking the last bundle. Since $\ch L=1$, their characters equal those for the trivial line by Riemann--Roch for the inclusion. Equivalently one uses the ordinary formula for a regular divisor on a smooth stack with rational cohomology. Consequently
+\[
+                 c(-\beta^*K)=c(V)(1-D^2).
+\]
+On an exceptional projective fiber the class of $V$ equals $m[\OO]-[\OO(1)]-[\OO(-1)]$. Thus $c_{m-2}(V)$ restricts to the $(m-2)$nd power of the hyperplane class there. Pushing forward $-D^2 c_{m-2}(V)$ gives the asserted diagonal. All pushforwards here are along representable morphisms over the gerbe, so the identity descends without a degree factor.
+\end{proof}
+
+\begin{lemma}\label{ap:volume}
+The map $\HH_i(F)$ is zero for $i>2$ and has rank at most one for $i=2$.
+\end{lemma}
+\begin{proof}
+The cohomology sheaves of relative endomorphisms of $P$ are $\OO_M,T_M,\OO_M$ in degrees $0,1,2$ by \eqref{cb:family}--\eqref{cb:KS}, the identity and the trace. Thus $P$ has no negative self-extensions and only scalar endomorphisms. The same holds for $F$ by adjunction.
+
+By smooth proper duality $\HH_i(\C)$ consists of the cap products $a\cap\omega_\C$ of classes $a\in\HH^{2-i}(\C)$ with a Calabi--Yau volume $\omega_\C$. The image of this product under $F$ depends linearly on the class of $Fa$ in $\Ext^{2-i}(F,F)$. Indeed insertion on the input of a kernel before applying its action on traces is the action with the precomposed endomorphism inserted. This follows directly by composing in the trace coend, or by writing the trace of the kernel endomorphism in $\HH_\bullet(\C^\op)\otimes\HH_\bullet(\B)$ and contracting with the input \cite{HSS}. The asserted bounds follow.
+\end{proof}
+
+\begin{lemma}\label{ap:hol}
+One has $H^*(M,\OO_M)=\CC[h]/(h^{n+1})$, with $|h|=2$. For any $y$ and any nonzero $a\colon P_y\to P_y[2]$, the ordinary trace of $F(a)$ in $H^2(M,\OO_M)$ is nonzero.
+\end{lemma}
+\begin{proof}
+For $j\ge2$ the coefficients of $\ch K$ in $H^{j,0}(M)$ in the second variable span a space of dimension at most one if $j=2$, and vanish if $j>2$. To see this, untwist in both variables by exterior tensoring with bundles of positive rank and descending. The resulting transform on $\Perf(M)$ factors through $F$ by $K=FR$. Project the transform on Hochschild homology in degree $j$ onto $H^{j,0}$ in Hochschild--Kostant--Rosenberg coordinates. Its rank is exactly the dimension of the indicated span, by the character formula \cite{Ra}. Indeed the input Todd class and untwisting class act invertibly in the input, and only the rank of the output untwisting bundle enters the projection. Apply Lemma~\ref{ap:volume}. In degree one the output projection is zero by irregularity zero.
+
+The diagonal of Lemma~\ref{cb:generation} is a polynomial in the character components. Its coefficients in holomorphic forms on the second factor must span all holomorphic forms, since it acts as the identity. They are products and sums of the coefficients just described. Thus the algebra of holomorphic forms is generated by the symplectic form. Its $n$th power is nonzero. Conjugation gives the asserted description of $H^*(\OO_M)$.
+
+In bidegrees $(0,m),(m,0)$ on the factors, the only positive component of $\ch K$ that can contribute to the diagonal polynomial is the component of $\ch_2 K$ in $H^{0,2}\otimes H^{2,0}$. It is therefore nonzero, and so is its conjugate. The latter is a nonzero multiple of the symplectic form on the first factor times $h$ on the second. Choose a pair of tangent vectors at $y$ with nonzero symplectic pairing. The product of the two Kodaira--Spencer classes for $K_y$, followed by ordinary trace, gives the value of this component on the pair up to a nonzero normalization. Indeed the first-variable Atiyah class restricted to the slice is the map of first jets, and the trace of half its exterior square is this two-form component of the Chern character. Equivalently one can calculate after untwisting on the second factor and dividing the trace by the rank. Étale locally at the input the gerbe is trivial. The family is $F(P_y)[2]$, so the two first extensions are the images under $F$ of the two Kodaira--Spencer classes of $P_y$, shifted by two. Their product before applying $F$ spans $\Ext^2(P_y,P_y)$. This proves nonvanishing.
+\end{proof}
+
+\begin{proposition}\label{cb:unit}
+
+There is a splitting
+\[
+                     A\simeq H_n\id_\C\oplus T
+\]
+in which the inclusion of $H_n\id_\C$ has columns $R(h^i)F\circ\eta$ in shifted notation, where $\eta$ is the unit.
+\end{proposition}
+\begin{proof}
+Let $p\colon A\to\id_\C[-d]$ be the shifted counit for $F^L\dashv F$. As rows use $p\circ R(h^{n-1-j})F$ with target $\id_\C[-2j]$. The diagonal entries of the matrix of products are all
+\[
+                       p\circ R(h^{n-1})F\circ\eta
+                              \ \in\HH^0(\C).
+\]
+This finite-dimensional commutative algebra is local since every idempotent gives an orthogonal decomposition. Its action on $P_y$ is the residue character, by simplicity. To compute the character of the displayed element choose $a\colon P_y\to P_y[2]$ of Serre trace one. By duality of the two adjunctions under the Serre traces the result is
+\[
+      \Tr_{\B}^{\rm Serre}\big(h^{n-1}F(a)\big)
+                  =\int_M\omega\, h^{n-1}\Tr(F(a))\ne0
+\]
+by Lemma~\ref{ap:hol}, with $\omega$ the chosen volume form on $M$. Indeed the unit at $P_y$ corresponds to the identity of $F(P_y)$ by the right adjunction. Its dual functional on the Serre pairing is given by the left counit. Thus the common diagonal entry is a unit.
+
+Every off-diagonal entry has nonzero Hochschild degree. In the finite-dimensional graded-commutative algebra $\HH^\bullet(\C)$ the ideal generated by all such homogeneous elements is nilpotent. Each is nilpotent by boundedness, and there are finitely many homogeneous generators which commute up to sign. Hence the matrix is invertible. Composing the rows with its inverse gives a retraction.
+\end{proof}
+
+\begin{corollary}\label{ap:hh}
+One has
+\begin{equation}\label{cb:HH}
+        \HH^{<0}(\C)=0,\qquad \HH^0(\C)=\CC,\qquad \HH^1(\C)=0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+The action $\HH^\bullet(\C)\to\Ext^\bullet(P,P)$ by postcomposition is injective. Indeed $aP=0$ implies $aA=0$ by \eqref{cb:adj}, whence $a=0$ by the splitting and naturality. The relative endomorphism sheaves used in Lemma~\ref{ap:volume} give the vanishing and dimension in degrees $\le0$. For degree one use $H^1(\OO_M)=H^0(T_M)=0$, since $T_M\simeq\Omega^1_M$.
+\end{proof}
+
+\section{The action in degree two}\label{cb:center}
+
+The kernel of integration is $P$. We will use the fact that its degree-two endomorphisms come from the parameter. We compare the two maps
+\begin{equation}\label{cb:maps}
+       \HH^2(\C)\xrightarrow{\ a\mapsto aP\ }
+       \Ext^2(P,P)
+       \xleftarrow{\ \xi\mapsto P\xi\ }\HH^2(\B).
+\end{equation}
+We use the ordinary Hochschild--Kostant--Rosenberg splitting
+\[
+ \HH^2(\B)=H^2(\OO_M)\oplus H^1(T_M)\oplus H^0(\textstyle\bigwedge^2 T_M).
+\]
+It works unchanged with the finite band. Indeed the identity kernel is supported on the inverse image of the diagonal with its ratio of characters. Its endomorphism complex on the diagonal is the ordinary one. In the calculation by the infinitesimal neighborhoods of the diagonal the line of identifications extends canonically to the neighborhoods, since its structure group is finite étale. This gives the same diagonal calculation with the same operations by first derivatives.
+
+\begin{lemma}\label{cb:mapsiso}
+The left map in \eqref{cb:maps} is injective and the right map is an isomorphism.
+\end{lemma}
+\begin{proof}
+If $aP=0$ then $aA=0$ by \eqref{cb:adj}, whence $a=0$ by Proposition~\ref{cb:unit} and naturality.
+
+For the right map use the sheaf of relative endomorphisms of the family $P$. Its cohomology sheaves are $\OO_M,T_M,\OO_M$ in degrees $0,1,2$ by the identity, Kodaira--Spencer and the trace. The map from endomorphisms of the diagonal to endomorphisms of $P$ is a map on the local-to-global spectral sequences, with maps of sheaves
+\[
+       \OO_M\to\OO_M,\quad T_M\to T_M,\quad
+                       \textstyle\bigwedge^2 T_M\to\OO_M .
+\]
+One construction is to restrict the diagonal to an open of the input, compose with $P$ in the output variable and sheafify. This composition has proper support over the input since all the diagonal terms are supported on the graph of that open. The resulting maps of sheaves at a point are the maps on extensions of the skyscraper induced by integration. This can also be seen on a Koszul resolution of the diagonal, whose restriction in the input variable is the point resolution. The first two maps are isomorphisms. The third map is evaluation by the symplectic pairing from the trace of the Yoneda product. This pairing is holomorphic and nondegenerate by \eqref{cb:KS} and Serre duality. It is a multiple of the symplectic form and hence induces an isomorphism on global sections of the indicated bundles.
+
+The three terms in total degree two therefore map isomorphically on the second page. No differential can affect them, since $H^0(T_M)=H^1(\OO_M)=H^3(\OO_M)=0$ for possible incoming maps or outgoing maps from the first two terms. The bivector term is permanent because every global bivector is the leading term of a global Hochschild class on the source side, and its image spans the target term. Indeed the source has the Hochschild--Kostant--Rosenberg splitting. This proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{cb:kslift}
+For every $a\in\HH^2(\C)$ one has
+\begin{equation}\label{cb:comm}
+                               aA=Aa .
+\end{equation}
+There exists $z\in\HH^2(\C)$ whose value on every $P_y$ has Serre trace one.
+\end{proposition}
+\begin{proof}
+Choose $\xi$ with $aP=P\xi$ by Lemma~\ref{cb:mapsiso}. Taking adjoint mates gives $Fa=\xi F$, since $P^R=F[m]$ and the degree is even. Thus $aA=Aa$. For the second assertion $\ch(P_{y_0})\in\HH_0(\C)$ is nonzero since the self-Euler characteristic is $-d$ and the Euler pairing is evaluation on characters. Under cap product with the volume it corresponds to a nonzero element of $\HH^2(\C)$. The pairing on $\HH^2(\C)$ given by multiplication to $\HH^4(\C)$ is perfect by Serre duality on the diagonal, whose ambient category has Serre functor $[4]$. Thus there is $z$ with $z\cap\ch(P_{y_0})\ne0$. This is the Hochschild trace of $z_{P_{y_0}}$ by insertion. Hence $z_{P_{y_0}}$ has nonzero Serre trace, since the space of second extensions of this object is one-dimensional. It defines a constant in $H^0(\OO_M)$ by the relative trace. Rescale it to one.
+\end{proof}
+
+
+\section{The adjunction kernels of symmetric powers}\label{cb:powers}
+
+Put $\cS_j=\Sym^j\C$ and $\B_j=\Perf(M,\gamma^j)$. We use the finite band of \S\ref{cb:diag}. Let $G_j\colon\B_j\to\cS_j$ integrate against $P_y^{\boxtimes j}$ with its symmetry. It is formed by the small diagonal and $j$ copies of $P$, with the permutation linearization. Write $\tau$ for exchange of the two factors of $M^2$.
+
+The categories $\cS_j$ are smooth proper with Serre functor $[2j]$ and scalar degree-zero center. For smoothness and properness use induction and restriction of the diagonal, and averaging over the group. The Serre trace on the product is permutation invariant since it has even degree on each factor, so it restricts to the equivariant category by averaging, cf.\ \cite[Lemma 6.5]{BO}. For the center, Hochschild homology of the equivariant category is the sum over conjugacy classes of the centralizer invariants in the trace of the corresponding permutation. In fact the diagonal on restriction is the sum of the permutation kernels, and evaluating it takes invariants for simultaneous conjugation. The contraction on each cycle is the trace of the identity of $\C$ by the triangle identities of duality. Thus a permutation with $a$ cycles has trace in degrees at most $2a$ by \eqref{cb:HH}. Only the identity contributes in degree $2j$ and its top line is invariant. Apply Calabi--Yau duality. In particular $\cS_j$ is indecomposable.
+
+\begin{theorem}\label{cb:powersplit}
+For $j\ge n$ there is a decomposition
+\begin{equation}\label{cb:mainpower}
+ G_j^R G_j\simeq H_{j-n+1}\id_{\B_j}\oplus
+       \begin{cases}
+          \tau^*\Sym^{d-j}K[2],& n\le j\le d,\\
+          0,&j>d .
+       \end{cases}
+\end{equation}
+Here the right-hand term is a kernel and the symmetric power is taken for the ordinary tensor product of perfect complexes. The unit gives the first column. We use $\Sym^0 K=\OO_{M^2}$.
+\end{theorem}
+
+\begin{proof}
+Put $q=j-n$. By adjunction and taking invariants,
+\[
+                G_j^R G_j=\Sym^j K[-2q].
+\]
+In fact the family of maps between two exterior powers is the invariant part of the tensor power of the original mapping complex. The right adjoint contributes the shift by $m$. The weight on the input of the second term of \eqref{cb:mainpower} is correct because $j+(d-j)=d$.
+
+Take $z\in\HH^2(\C)$ acting on $P_y$ with Serre trace one for every $y$, by Lemma~\ref{cb:kslift}. On $\cS_j$ use the class $Z$ of degree two given by the sum of $z$ in the individual slots. The sum is equivariant. Explicitly the transformation on the product is invariant in cohomology and therefore lifts to an equivariant transformation by exactness of invariants. Evaluating this transformation on equivariant objects defines $Z$.
+
+We split $H_{q+1}$ by the unit and $Z,\ldots,Z^q$ as in Proposition~\ref{cb:unit}. The left adjoint is $G_j^R[2q]$, and there are no negative endomorphisms of the identity on $\B_j$. Thus it suffices to test the diagonal scalar. Take a twisted skyscraper $k_y$ and a generator $w$ of its top endomorphisms in degree $m$. The scalar is nonzero if
+\begin{equation}\label{cb:pf}
+                  \Tr^{\rm Serre}_{\cS_j}
+                      \big(Z^q G_j(w)\big)\ne0 .
+\end{equation}
+Write $w$ as the product of a symplectic basis of $T_yM$ in pairs. A tangent vector maps to the sum of its Kodaira--Spencer images in the $j$ slots, by the derivative of an external product. The top trace is the product of the top traces on the factors up to a fixed nonzero scalar. In the expansion each symplectic pair must be sent to one slot and different pairs to different slots, since unpaired products have zero trace. Each remaining slot receives a single copy of $z$. All nonzero terms have the same sign, since the pairs are even blocks. This proves \eqref{cb:pf}.
+
+We determine the remaining summand. Use $t$ for the shift $[1]$ in the polynomial of dimensions of a fiber. At $(y,y)$ the polynomial for $\Sym^j K$ is
+\[
+          P_j(t)=[s^j]\frac{(1+st)^m}{(1-s)(1-st^2)}.
+\]
+The polynomial of the diagonal kernel is $(1+t)^m$. Directly,
+\begin{equation}\label{cb:poly}
+   P_j(t)=(1+t)^m\sum_{i=0}^q t^{2i}
+                 +t^{2q+2}P_{d-j}(t),
+               \qquad P_a=0\quad(a<0).
+\end{equation}
+Indeed multiply by $1-t^2$ and use the binomial sum
+$\sum_{l\le j}\binom ml t^l(1-t^{2(j-l+1)})$. The unrestricted sum gives the first term after multiplication. In the omitted tail replace $l$ by $m-l$ to obtain the correction.
+
+Off the diagonal $K=E[1]$ for a rank-$d$ bundle $E$. Since $\det E$ is trivial and $\tau^*E=E^\vee$ there by Serre duality, one has
+\[
+         \Sym^j K[-2q]
+          =\textstyle\bigwedge^j E[j-2q]
+          \simeq \tau^*\Sym^{d-j}K[2]
+\]
+for $j\le d$, and zero for $j>d$. When $j>d$ the remainder vanishes on all fibers by \eqref{cb:poly}. When $j\le d$ both the remaining summand and the proposed kernel have fiber amplitude in
+\[
+                    [-2(d-j)-2,-2]
+\]
+by the same formula. The width $2(d-j)$ is at most $m-4$. Hence restriction from the square to the complement of the diagonal induces an isomorphism on degree-zero maps in both directions and on endomorphisms. Indeed local cohomology of their internal Hom along the regular diagonal begins in degree at least $m-2(d-j)$. The isomorphism and its inverse therefore extend uniquely. This proves \eqref{cb:mainpower}.
+\end{proof}
+
+For $j=d$ the full statement reduces to
+\begin{equation}\label{cb:top}
+          G_d^R G_d=H_{n-1}\id\oplus\OO_{M^2}[2].
+\end{equation}
+For $j=n$ the other extreme is
+\begin{equation}\label{cb:middle}
+             G_n^R G_n=\id\oplus\tau^*\Sym^{n-2}K[2].
+\end{equation}
+At $n=2$ these coincide and recover the kernel calculation of \cite[Lemma 3.2]{sqLB}.
+
+We record the case one step below the top, including the small value $d=2$.
+\begin{corollary}\label{ap:adjtop}
+One has
+\[
+             G_{d-1}^R G_{d-1}=H_{n-2}\id\oplus\tau^*K[2].
+\]
+\end{corollary}
+\begin{proof}
+Only $n=2$ needs a further observation. Then $G_1^R G_1=K[2]$, and $K$ agrees with its transpose on the complement by rank two and trivial determinant of $E$. The fiber width is two and the codimension is four, so the same local cohomology argument extends the isomorphism.
+\end{proof}
+
+
+\section{Two shifts of one object}\label{cb:split}
+
+Use $Q=G_d\OO_M$, $u=G_d(h)$ and put $L=\CC[h]/(h^{n+1})$ with $|h|=2$. We use the same class $Z$ on $\cS_d$ as in the proof of Theorem~\ref{cb:powersplit}. Its evaluation on $Q$ is denoted by the same letter. Put $B=\Ext^\bullet(Q,Q)$. This is a graded algebra, with $Z$ central.
+
+\begin{lemma}\label{cb:bimod}
+Via multiplication on the two sides by $u=G_d(h)$ one has a graded $L$-bimodule isomorphism
+\[
+                 B=H_{n-1}L\oplus (L\otimes L)[2] .
+\]
+Let $b_0$ correspond to $1\otimes1$ in the second term, of degree $-2$. Then
+\begin{equation}\label{cb:ub}
+          Z b_0=a\,u b_0+c\, b_0 u+e\,1_Q,\qquad ac\ne0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{cb:top} to $\OO_M$ and use adjunction. The isomorphism of kernels identifies precomposition and postcomposition with the corresponding two actions of $h$. The first assertion follows, with $1_Q$ corresponding to the unit column. In particular the three elements on the right of \eqref{cb:ub} are a basis in degree zero.
+
+Consider the component on $\OO_{M^2}[2]$ of the operator $G_d^R ZG_d$ on \eqref{cb:top}, using the splitting for both source and target. It is a class in $H^2(\OO_{M^2})$. Its two coefficients at the pullbacks of $h$ are precisely $a,c$, up to their order, by applying the map of kernels to $\OO_M$ and using the stated bimodule structure.
+
+On the complement of the diagonal this component is the trace of the degree-two action on the bundle $E$. In fact $Z$ acts on its top exterior power by the sum of the operators in its $d$ slots. This is the trace by the infinitesimal determinant identity, also for a degree-two operator by the same alternating contraction of tensor factors. The degree-two operator on the relative mapping complex is composition with $z_{P_y}$ on the target, or equivalently with $z_{P_w}$ on the source for a pair $(y,w)$, by naturality of $z$. This equality holds for the families on the product.
+
+Fixing the target gives the trace of $F(z_{P_y})$ in the other variable, up to the sign of a shift. It is nonzero by Lemma~\ref{ap:hol}. Fixing the source gives the same calculation with the opposite family and the opposite degree-two endomorphism, whose Serre trace is nonzero. On a slice the restriction of $H^2(\OO_M)$ to the complement of one point is injective by codimension. The two coefficients are therefore nonzero.
+\end{proof}
+
+\begin{proposition}\label{cb:double}
+There is an object $Q_0$ of $\cS_d$ with $Q\simeq Q_0\oplus Q_0[-2]$. Under this splitting there is a degree $-2$ map $\beta$ given by the identity from the second summand to the first shifted by $-2$, zero on the first, with
+\[
+     \beta u\beta=\beta,\qquad Z\beta=a(u\beta+\beta u-1_Q),
+                            \quad a\in\CC^* .
+\]
+\end{proposition}
+\begin{proof}
+We have $b_0^2=0$ and $Z^{2n}=0$ by the lower and upper bounds $-2$ and $4n-2$ on $B$. Suppose that $e=0$. Using centrality and multiplying \eqref{cb:ub} successively by $Z$, we obtain
+\[
+      0=Z^{2n} b_0=\binom{2n}{n}(ac)^n u^n b_0 u^n .
+\]
+The last vector is nonzero by the free bimodule summand and $ac\ne0$. Consequently $e\ne0$.
+
+Multiplication of \eqref{cb:ub} by $b_0$ on each side separately gives
+\[
+                  a\, b_0 u b_0=c\, b_0 u b_0=-e\,b_0.
+\]
+Thus $a=c$. Put $\beta=-(a/e)b_0$ and $w=u-Z/(2a)$. We have
+\[
+            \beta^2=0,\qquad
+            \beta w+w\beta=1,\qquad \beta u\beta=\beta .
+\]
+The complementary idempotents $\beta w$ and $w\beta$ split in $\cS_d$. The degree $-2$ arrow $\beta$ identifies the second summand with the first shifted by $-2$, with inverse given by the corresponding component of $w$. By $\beta u\beta=\beta$ the same component of $u$ is the inverse. This proves the assertion.
+\end{proof}
+
+\begin{corollary}
+With the notation of Proposition~\ref{cb:double}, $Q_0$ has no odd or negative self-extensions and is simple. Its even extension dimensions have generating function
+\[
+       \sum_{i\ge0}\dim\Ext^{2i}(Q_0,Q_0)\,t^i
+              =\frac{(1-t^n)(1-t^{n+1})}{(1-t)(1-t^2)}.
+\]
+\end{corollary}
+\begin{proof}
+Divide the polynomial of Lemma~\ref{cb:bimod} by $(1+t)(1+t^{-1})$ using the two summands. The constant coefficient of the result is one and there are no negative powers. Odd vanishing follows before division.
+\end{proof}
+
+\section{Distinguishing one letter}\label{ap:letter}
+
+We now keep the symmetric powers of $\C$ and use the universal functor of the opposite family. In this section write
+\[
+ \D=\C^\op,\qquad \B'=\B_{d-1}=\Perf(M,\gamma^{-1}),\qquad
+ F\colon\D\longrightarrow\B',\qquad F(x^\op)|_y=\Map_\C(x,P_y).
+\]
+Write $R=F^R$, $A=RF$, $K=FR$ for this choice of $F$. Denote the original kernel of \eqref{cb:adj} by $K_+$. Thus $K=\tau^* K_+$ and
+\begin{equation}\label{ap:new}
+    K_{y,z}=\Map_\C(P_y,P_z)[2],\quad
+    G=G_{d-1}\colon\B'\longrightarrow\cS_{d-1},\quad
+    \cL=G^R G\simeq H_{n-2}\id_{\B'}\oplus K[2].
+\end{equation}
+The last equality is Corollary~\ref{ap:adjtop}. The opposite family has the same determinant normalization up to duality. In particular Proposition~\ref{cb:unit} and \eqref{cb:comm} apply to $A$.
+
+Restrict from $\sph_d$ to the subgroup fixing the first letter. The resulting objects belong to
+\[
+        \C\otimes\cS_{d-1}\simeq\Fun_\CC(\D,\cS_{d-1}).
+\]
+Under this identification restriction of $Q$ is $GF$. Indeed contraction of its first factor with $x^\op$ gives $\Map_\C(x,P_y)$, which is integrated with the remaining $d-1$ letters. Denote the restrictions of $Q_0,\beta,u,Z$ by $V,b,U,Z'$ respectively. Thus
+\begin{align}
+             GF&=V\oplus V[-2],&
+             b&=\begin{pmatrix}0&1\\0&0\end{pmatrix}
+                                      \quad\text{of degree }-2,\label{ap:B}\\
+             U&=G h F,&
+             Z'&=\zeta GF+GF z_{\D} .\label{ap:Z}
+\end{align}
+Here $\zeta$ is the sum of the degree-two operators on the last $d-1$ letters. The action in the first letter is precomposition with a class $z_{\D}\in\HH^2(\D)$, the opposite of the class on $\C$ with the sign from duality included. Indeed on the functor represented by an object in the first slot this is the action by precomposition on maps into that object, by naturality. We will need only
+\begin{equation}\label{ap:AZ}
+                             z_{\D} A=A z_{\D}.
+\end{equation}
+
+\subsection*{The adjunction map}
+
+Identify
+\begin{equation}\label{ap:mate}
+            \Map(GF,GF)\simeq\Map(F,\cL F)
+                                \simeq\Map(K,\cL).
+\end{equation}
+The first adjunction uses $G\dashv G^R$, the second $F\dashv R$ on the input. Let $\eta\colon\id_{\B'}\to\cL$ and $\epsilon\colon K\to\id_{\B'}$ be the unit and counit, respectively. The mate of the identity is $\eta\epsilon$. Let $\kappa\colon K\to\cL$ of degree $-2$ be the mate of $b$.
+
+\begin{lemma}\label{ap:incl}
+The ordinary arrow $\kappa\colon K[2]\to\cL$ gives the inclusion of the second summand of \eqref{ap:new} up to an isomorphism of that summand.
+\end{lemma}
+\begin{proof}
+The component to $H_{n-2}\id_{\B'}$ vanishes since
+\[
+                  \Map(K,\id_{\B'})=\Map(F,F)
+\]
+has no negative cohomology. To compute the other component, use the kernel description of \eqref{ap:mate}. With $D_{y,z}=\Map_\C(P_z,P_y)$ the map of complexes induced by restriction from $\sph_d$ is global sections on $M^2$ of
+\begin{equation}\label{ap:inc}
+     \Sym^d D[m]\longrightarrow
+                 (D\otimes\Sym^{d-1}D)[m]=K^\vee\otimes\cL .
+\end{equation}
+It is the inclusion of the invariants in the invariants for the smaller group. Indeed the source is computed by applying adjunction to $G_d\OO_M$. On forgetting one letter the pairing in that slot is the ordinary evaluation, and the other slots retain the permutation invariants. The shift $m$ is from the dual of integration. Serre duality in $\C$ gives $K_{y,z}^\vee=D_{y,z}$ as required. This also identifies the resulting map with \eqref{ap:mate} by composing the two adjunctions.
+
+On the complement of the diagonal write $D=W[-1]$ with $W$ a rank-$d$ bundle. There $\beta$ is a nonzero constant generator of the determinant line in degree $-2$ by \eqref{cb:top} and Lemma~\ref{cb:bimod}. Formula \eqref{ap:inc} is the exterior inclusion
+\[
+                    \det W\longrightarrow
+                               W\otimes\textstyle\bigwedge^{d-1} W .
+\]
+Thus $\kappa$ is an isomorphism on this open, since contraction against a volume identifies $W^\vee$ with $\bigwedge^{d-1}W$. Its component from $K[2]$ to $K[2]$ is an isomorphism everywhere. The inverse on the open extends uniquely by local cohomology, as the fiber width of $K$ is two and $m\ge4$. Both composites are identities by the same uniqueness.
+\end{proof}
+
+\subsection*{The degree-two operator}
+
+Put $X=\cL F$ and define operators on $X$ by
+\begin{equation}\label{ap:operators}
+      B=G^R b,\qquad W=a^{-1}G^R Z'-G^R U-h X .
+\end{equation}
+Here $h X$ denotes $h$ acting on the output in $\B'$, whereas $G^R U=\cL h F$. These two actions occur in different positions.
+
+\begin{lemma}\label{ap:twoeq}
+In shifted notation one has
+\begin{equation}\label{ap:W}
+             BWB=-B,\qquad
+             W\circ(\kappa F)=-(\eta F)\circ(\epsilon F).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first identity use $b^2=0$, $bUb=b$, and commutation of $Z'$ with $b$. The operator $h X$ commutes with $B$ by naturality.
+
+For the second apply \eqref{ap:mate} to the relation
+\[
+                    Z'b=a(Ub+bU-1_{GF}).
+\]
+Here are the four nonconstant terms and their mates, with all operators of even degree.
+\[
+\begin{array}{c|c}
+\text{operator on }GF &\text{map }K\longrightarrow\cL\\ \hline
+ (\zeta GF)b &(G^R\zeta G)\kappa\\
+ b(GF z_{\D}) &\kappa(F z_{\D}R)\\
+ Ub &(\cL h)\kappa\\
+ bU &\kappa(h K)=(h\cL)\kappa .
+\end{array}
+\]
+Indeed the map corresponding to $s$ first takes $F$ to $\cL F$ by $G^R s$ after $\eta F$, and then takes $K$ to $\cL$ by adjoining $R$ and composing with $\cL\epsilon$. Naturality of $\eta,\epsilon$ gives the table. In the second line we moved the input operation through $b$ by naturality. Thus
+\[
+ (G^R\zeta G)\kappa+\kappa(F z_{\D} R)
+            =a\big((\cL h)\kappa+(h\cL)\kappa-\eta\epsilon\big).
+\]
+Compose on the right by $F$. By \eqref{ap:AZ} the second term becomes
+\[
+             (\kappa F)(F z_{\D} A)
+            =(\kappa F)(FA z_{\D})
+            =(\cL F z_{\D})(\kappa F).
+\]
+The left side is now $(G^R Z')(\kappa F)$. Rearrangement gives the second identity in \eqref{ap:W}.
+\end{proof}
+
+\begin{proposition}\label{ap:rank}
+The functor $G^R V$ is a retract of a sum of $n-1$ shifts of $F$.
+\end{proposition}
+\begin{proof}
+On $X=G^R V\oplus G^R V[-2]$ the matrix for $B$ is \eqref{ap:B}. The first identity of \eqref{ap:W} therefore says that the component of $W\colon X\to X[2]$ from the first summand to the shifted second summand is minus the identity of $G^R V$.
+
+On the other hand use $X=H_{n-2}F\oplus KF[2]$. On the second summand, identified by $\kappa F$ using Lemma~\ref{ap:incl}, the second identity of \eqref{ap:W} gives the factorization
+\[
+         KF[2]\xrightarrow{\ \epsilon F[2]\ } F[2]
+                                 \xrightarrow{\ -\eta F[2]\ } X[2].
+\]
+On the first summand factor through $H_{n-2}F$ itself. Hence $W$ factors through $H_{n-2}F\oplus F[2]$. Composing with the first inclusion and second projection of the preceding paragraph proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ap:main}]
+By Proposition~\ref{cb:unit} we have $A=H_n\id_\D\oplus T$. Thus
+\[
+                 X=H_{n-2}F\oplus (H_n F)[2]\oplus FT[2].
+\]
+By Proposition~\ref{ap:rank} and \eqref{ap:B}, $X$ is a retract of a sum of $2n-2$ shifts of $F$. The first two terms of the display already give $2n-2$ such shifts. In a proper idempotent-complete linear category every object has a finite decomposition into indecomposables, unique in multiplicities, by primitive idempotents of the finite-dimensional endomorphism algebra. The category of functors $\D\to\B'$ has these properties by smooth proper duality. Counting summands gives $FT=0$. Then $AT=0$, and $A$ contains the identity as a summand. Consequently $T=0$.
+
+This calculation was for the universal functor of the opposite family. Applying it with the two categories interchanged proves the assertion for the original one. The adjoint identity $R=F^L[-d]$ and multiplication by the second column give the projective space functor conditions \cite[\S4]{Ad}. Indeed the columns from $h^i$ and $h^j$ multiply under the monad to the column from $h^{i+j}$ when $i+j<n$, by the unit identities and naturality of $h$. The remaining assertions follow from Corollary~\ref{ap:hh} and Lemma~\ref{ap:hol}.
+\end{proof}
+
+
+\section{The integral diagonal}\label{ap:integral}
+
+Return to the original notation. The category $\B$ is geometric by the existence of a twisted bundle of positive rank and the Brauer--Severi decomposition \cite{dJ,HP}. In particular the composite $RF$ represents zero in the group defining $o_\C$. In $K_0$ all the shifts in Theorem~\ref{ap:main} are even, whence
+\[
+                              n o_\C=0 .
+\]
+A finite collection of such families whose half-dimensions have greatest common divisor one gives $o_\C=0$. The integral diagonal criterion \cite[Theorem 2.1]{Int} proves Theorem~\ref{ap:geo}.
+
+\begin{corollary}\label{ap:field}
+Let $k$ be a characteristic-zero field equipped with an embedding into $\CC$. Let $\C$ be smooth proper over $k$, and let a smooth projective $M/k$ and a twisted family $P$ in $\C$ satisfy the hypotheses of Theorem~\ref{ap:main} after extension along this embedding. Then the universal functor is a $\bbP^{n-1}$-functor over $k$ and $n o_\C=0$ over $k$. In particular geometricity over $k$ follows if such data are defined over $k$ for a finite collection of relatively prime half-dimensions.
+\end{corollary}
+\begin{proof}
+The line $H^2(\OO_M)$ is defined over $k$. Take any nonzero $k$-generator. The unit and its products with that generator give the map over $k$. Its cone is zero after faithful scalar extension, hence zero. Indeed the adjoints and the map commute with base change by smooth proper duality, and scalar extension is conservative, as is seen on the endomorphism complex of the cone. The adjoint and multiplication conditions follow as before. The integral argument uses the twisted category and the criterion over $k$ itself. In particular it involves no multiplication by a degree of descent.
+\end{proof}
+
+\begin{lemma}\label{ap:binary}
+Let $N$ be an even lattice of signature $(2,r-2)$, $r\ge2$. Set $q(x)=(x,x)/2$. The greatest common divisor of $1+q(v)$ over primitive $v$ of positive square is one unless $r=2$ and $\det N\equiv3\bmod 8$. In that case it is two.
+\end{lemma}
+\begin{proof}
+We include the arithmetic of \cite[\S13]{UF}. For any prime power $p^s$ and any residue $x$ modulo $p^s$ nonzero modulo $p$, we can find a primitive lift of positive square. Choose a lift $x_0$ and a primitive positive vector $y$ independent of it. The vectors $x_0+p^s t y$ can have a prime divisor in their content only among the prime divisors of the content of $x_0\wedge y$, by wedging with $y$. At $p$ divisibility is excluded. At each other such prime exclude at most one residue of $t$. Choose $t$ arbitrarily large in a remaining progression.
+
+If an odd prime divides the greatest common divisor, $q=-1$ on every nonzero residue. For two independent residues, their sum and difference give a contradiction by the parallelogram identity. In characteristic two the condition is that $q$ be one on all nonzero residues. This is impossible in dimension at least three, since on a three-dimensional subspace the sum of a quadratic function on the seven nonzero vectors is zero modulo two. In rank two write the matrix as
+\[
+                    \begin{pmatrix}2a&c\\ c&2e\end{pmatrix}.
+\]
+The condition means that $a,c,e$ are odd, equivalently that $4ae-c^2\equiv3\bmod8$. Adding twice the second basis vector to the first changes $q$ by two modulo four. Thus four does not divide the greatest common divisor.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ap:num}]
+The Euler pairing is even on the diagonal by the alternating Serre form on middle extensions. By \cite{Num} the numerical group has signature $(2,\rk N-2)$. For each primitive $v$ of positive square take a generic stability condition for $v$. By the existence assertion of \cite[\S\S11--12]{Num} there is a stable object of class $v$. By the moduli results of \cite{Boun,KG} the space of stable objects of this class and fixed phase is projective irreducible symplectic of dimension $2+v^2$. The scalar gerbe gives a twisted family satisfying \eqref{cb:family} and \eqref{cb:KS} by stability and deformation theory. Therefore
+\[
+                        (1+q(v))o_\C=0 .
+\]
+Apply Lemma~\ref{ap:binary} and the integral criterion.
+\end{proof}
+
+\begin{example}
+On the lattice with matrix $\operatorname{diag}(8,8)$ the primitive vectors $(1,0)$ and $(1,1)$ give $5$ and $9$. No class of square two or four is required. On the lattice with matrix
+$\bigl(\begin{smallmatrix}6&1\\1&6\end{smallmatrix}\bigr)$
+the same two vectors give $4$ and $8$, and $(1,-1)$ gives $6$. The determinant is $35$, and the argument gives exactly the bound $2o_\C=0$. These are computations with lattices without any assertion of existence of categories.
+\end{example}
+
+The last congruence is a limitation of the primitive-vector argument. In the exceptional case a doubled positive vector would have odd $1+q(v)$, but its multiple decompositions give strictly semistable objects whenever there is a stable object of half the class. The smooth complete parameter space required in Theorem~\ref{ap:main} does not follow from the existence of some stable objects of the doubled class.
+
+\begin{thebibliography}{AMMN}
+\bibitem[ADM]{ADM} N. Addington, W. Donovan and C. Meachan, \bibpaper{1507.02597}{Moduli spaces of torsion sheaves on K3 surfaces and derived equivalences}
+\bibitem[Ad]{Ad} N. Addington, \bibpaper{1112.0487}{New derived symmetries of some hyperkähler varieties}
+\bibitem[BM]{BM} A. Bayer and E. Macrì, \bibpaper{1301.6968}{MMP for moduli of sheaves on K3s via wall-crossing}
+\bibitem[BO]{BO} T. Beckmann and G. Oberdieck, \bibpaper{2006.13899}{Equivariant categories of symplectic surfaces and fixed loci of Bridgeland moduli spaces}
+\bibitem[BoP]{Boun} \emph{Boundedness and projectivity of moduli in two-dimensional Calabi--Yau categories}, companion manuscript, preliminary version.
+\bibitem[Cb]{Cb} \emph{A class of square four and the categorical Hilbert cube}, companion manuscript, preliminary version.
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[KG]{KG} \emph{Geometricity of noncommutative abelian surfaces and equivariant K3 categories}, companion manuscript, preliminary version.
+\bibitem[LB]{sqLB} L. Li Bassi, \bibpaper{2612.00526}{The categorical Hilbert square and the two double EPW sextics of a Gushel--Mukai fourfold}
+\bibitem[MM]{MM} E. Markman and S. Mehrotra, \bibpaper{1507.03108}{Integral transforms and deformations of K3 surfaces}
+\bibitem[Mk]{Mk} E. Markman, \bibpaper{math/0009109}{Generators of the cohomology ring of moduli spaces of sheaves on symplectic surfaces}
+\bibitem[Num]{Num} \emph{Numerical lattices of two-dimensional Calabi--Yau categories}, companion manuscript, preliminary version.
+\bibitem[Ra]{Ra} A. C. Ramadoss, \bibpaper{0805.1760}{The Mukai pairing and integral transforms in Hochschild homology}
+\bibitem[UF]{UF} \emph{Universal functors on K3 moduli spaces and the integral diagonal}, companion manuscript, preliminary version.
+\bibitem[dJ]{dJ} A. J. de Jong, \href{https://www.math.columbia.edu/~dejong/papers/2-gabber.pdf}{\emph{A result of Gabber}}, preprint.
+\end{thebibliography}
+\end{document}

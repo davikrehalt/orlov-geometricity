@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Compactness of the induced residue module}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Md}{\operatorname{Mod}}
+\newcommand{\LMd}{\operatorname{LMod}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\im}{\operatorname{im}}
+\title{Compactness of the induced residue module}
+\hypersetup{pdftitle={Compactness of the induced residue module}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $E\to A$ be a map from a proper augmented positive algebra to a smooth proper algebra over a field. If the induced residue module $P$ has no positive cohomology, then $P$ is perfect precisely when $H^0P$ is finite dimensional. In this case it is a silting generator and the category is geometric. No finiteness assumption on the Koszul dual is needed. We prove the result by working with left modules and showing that every object in the heart is a filtered union of compact subobjects. We deduce that a generator with only scalar endomorphisms in degree zero and discrete Koszul dual of its positive part is exceptional.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Statement}
+
+Work over a field $k$. Let $A$ be an $E_1$-algebra with $\Perf(A)$ smooth proper. We use right modules in $\Perf(A)$ and cohomological indexing. Let $S$ be a finite dimensional semisimple algebra. By a positive algebra over $S$ we mean an $E_1$-algebra $E$ with maps $S\to E\to S$ splitting the augmentation, such that
+\[
+                           H^{<0}E=0,\qquad H^0E=S
+\]
+via these maps. Assume $E$ proper, that is, perfect over $k$. For a unital map $E\to A$ set
+\[
+                             P=S\otimes_E A .
+\]
+All tensor products are derived.
+
+\begin{mainthm}\label{ic:main}
+Assume $H^{>0}P=0$. Then the following conditions are equivalent.
+\begin{enumerate}
+\item $\dim_k H^0P<\infty$.
+\item $P$ is a perfect right $A$-module.
+\item $P$ is a silting generator of $\Perf(A)$.
+\end{enumerate}
+Under these conditions $\Perf(A)$ is geometric over $k$. The $t$-structure on left modules generated by the free module restricts to a bounded $t$-structure with a length heart on perfect left modules.
+\end{mainthm}
+
+A silting generator is a generator with no positive self-extensions. Geometricity means the existence of an admissible embedding into $\Perf(X)$ for a smooth projective scheme $X/k$. We use \cite[Theorem 5.3]{Int} for this consequence.
+
+For the application write $A=\End_\C(G)$ for a generator of a smooth proper idempotent-complete linear stable $\infty$-category. By a positive part of $A$ over $k$ we mean a positive algebra $E$ over $k$ with a unital map $E\to A$ inducing isomorphisms in strictly positive cohomological degrees. The space of such choices is nonempty and connected \cite[Proposition 2.1]{PT}.
+
+\begin{mainthm}\label{ic:brick}
+Suppose $\Hom(G,G)=k$ in degree zero. If the Koszul dual $\End_E(k)$ of the positive part is discrete, then $G$ is exceptional and $\C\simeq\Perf(k)$.
+\end{mainthm}
+
+The hypothesis on the dual in Theorem~\ref{ic:brick} admits a variant involving a gap in negative self-extensions. A version of Theorem~\ref{ic:main} for arbitrary $H^0A$ is given in Corollary~\ref{ic:free}. The compactness argument is independent of coherence. It includes the test by universal extensions in \cite{UA} when the induced module is constructed from a square-zero positive algebra.
+\section{Compact subobjects in a heart}
+
+Let $\D$ be an idempotent-complete smooth proper stable $k$-linear category with generator $L$. In $\Ind(\D)$ take the $t$-structure whose aisle is generated by $L$ under extensions and colimits \cite[Proposition 1.4.4.11]{HA}. Thus
+\[
+                  X\in\Ind(\D)^{\ge0}
+                      \quad\Longleftrightarrow\quad
+                          \Ext^{<0}(L,X)=0 .
+\]
+The $t$-structure is compatible with filtered colimits by compactness of $L$. In particular its heart $\cH$ has exact filtered colimits computed in $\Ind(\D)$. Each compact object has finite $t$-amplitude. Indeed $L$ is in the aisle and has a lower bound by properness, and all compact objects are in $\thick(L)$.
+
+\begin{proposition}\label{ic:abstract}
+Suppose $\Psi\colon\Ind(\D)\to\Md_k$ is a conservative $t$-exact functor preserving colimits. Assume that
+\begin{enumerate}
+\item $H^0\Psi(L)$ is finite dimensional,
+\item every $X\in\cH$ with $\Psi(X)$ finite dimensional is compact in $\Ind(\D)$.
+\end{enumerate}
+Then every object of $\cH$ is a filtered union of subobjects with finite dimensional image. The $t$-structure restricts to $\D$, its heart there has finite length, and $\Psi$ takes $\D$ to $\Perf(k)$.
+\end{proposition}
+\begin{proof}
+Call a heart object finite if its image is finite dimensional. The finite objects form a Serre subcategory. The object $T=H_t^0L$ is finite by (i), and
+\[
+                    \Hom(T,X)=\Hom(L,X)\ne0
+                                     \quad (0\ne X\in\cH).
+\]
+Indeed the equality follows by truncation. Vanishing on the right would place $X$ in degrees at least one.
+
+Let $U\subset X$ be the union of all finite subobjects. They form a filtered system under sums. If $X/U\ne0$, a nonzero map from $T$ gives a nonzero finite subobject $V\subset X/U$. Pulling back gives an extension of $V$ by $U$ inside $X$. Write $U=\colim_iU_i$ with $U_i$ finite. The class in $\Hom(V,U[1])$ comes from some $\Hom(V,U_i[1])$ by (ii). The corresponding extension by $U_i$ is finite and maps into $X$ with image surjecting onto $V$. This contradicts the definition of $U$.
+
+For $Y\in\D$ lying in degrees at most $b$, the map $Y[b]\to H_t^bY$ factors through a finite subobject by compactness. On degree-zero cohomology this map is the identity. Thus $H_t^bY$ is finite and compact. Descending induction through the finite amplitude proves the same for all cohomology objects. This gives restriction and perfectness of the images. In the restricted heart the conservative exact functor to finite dimensional vector spaces gives finite length.
+\end{proof}
+
+In this argument $T$ is required only to admit a nonzero map to each nonzero heart object. The lifting of an extension from a finite subobject of its kernel is the step that turns this property into the asserted union.
+\section{Induction from a positive algebra}
+
+Write $I=\fib(E\to S)$. We record two consequences of positivity. The relative bar resolution of a right module $W$ with action through $S$ has layers
+\begin{equation}\label{ic:bar}
+             W\otimes_S (I[1])^{\otimes_S n}\otimes_S E,
+                                       \qquad n\ge0 .
+\end{equation}
+Indeed in the simplicial resolution the degeneracies insert the unit, so taking the quotient by the latching object removes the summand $S$ in each interior position. The suspension by $n$ is the skeletal suspension. Since $S$ is semisimple and $I[1]$ is in degrees at least zero, all tensor powers displayed before the last factor have the same lower bound when $W$ is in degree zero.
+
+\begin{lemma}\label{ic:pos}
+The following assertions hold.
+\begin{enumerate}
+\item If a right $E$-module $Y$ has no positive cohomology, then
+$\Ext_E^{>0}(S,Y)=0$ and $\Hom_E(S,Y)\to H^0Y$ is onto.
+\item The right regular module $E$ belongs to $\thick(S)$ in right $E$-modules. More generally a module perfect over $k$ is a finite extension of summands of finite sums of shifts of $S$. If its upper cohomological bound is $a$, one can take shifts $S[-j]$ with $j\le a$.
+\end{enumerate}
+Both assertions hold on the left as well.
+\end{lemma}
+
+\begin{proof}
+For (i), mapping \eqref{ic:bar} with $W=S$ to $Y$ gives successive fibers in degrees at most zero. Thus at finite stages the mapping complexes have the same bound and restriction is surjective on degree zero. Passage to the inverse limit preserves the bound and allows every degree-zero map at the first stage to lift. For (ii), at the top degree $j$ lift the identity on $H^jY$ to $H^jY[-j]\to Y$ by (i) and semisimplicity. Its cofiber has just the lower cohomology groups. Iteration proves the assertions, using properness for $E$ itself.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ic:main}]
+Take $\D=\Perf(A^\op)$, so that $\Ind(\D)=\LMd_A$, and $L=A$ the free left module. Consider
+\[
+                \Psi\colon\LMd_A\to\Md_k,\qquad
+                            Y\longmapsto S\otimes_E Y.
+\]
+This functor preserves colimits. Since $E\in\thick(S)$ on the right, the underlying complex of $Y$ belongs to $\thick(\Psi(Y))$ over $k$. Thus $\Psi$ is conservative. If $\Psi(Y)$ is perfect over $k$ then $Y$ is compact by smoothness. Indeed tensoring a finite construction of the diagonal of $A$ by $Y$ expresses $Y$ as a perfect left module.
+
+The functor is $t$-exact. On the aisle this follows from $\Psi(A)=P$ and $H^{>0}P=0$. The right half consists of modules $Y$ with no negative underlying cohomology. Applying $-\otimes_EY$ to \eqref{ic:bar} with $W=S$ gives layers in degrees at least zero, so the same is true of their filtered colimit.
+
+If $H^0P$ is finite dimensional, Proposition~\ref{ic:abstract} applies. In particular $P=\Psi(A)$ is perfect over $k$, hence compact as a right $A$-module by smoothness. Conversely compactness implies (i) by properness. The module $P$ generates when compact since $E\in\thick(S)$, by applying $-\otimes_E A$. Moreover
+\[
+                       \Ext_A^{>0}(P,P)=\Ext_E^{>0}(S,P)=0
+\]
+by Lemma~\ref{ic:pos}. This proves the equivalences. The restricted heart on the left has finite length by the proposition. Passing to the opposite category and applying \cite[Theorem 5.3]{Int} gives geometricity on the right.
+\end{proof}
+
+\begin{corollary}\label{ic:free}
+Put $R=H^0A$. Assume $S\otimes_E S$ is discrete. If multiplication induces isomorphisms
+\[
+           H^jE\otimes_S R\xrightarrow{\ \sim\ }H^jA
+                                       \qquad(j>0),
+\]
+then $P$ is a silting generator and $\Perf(A)$ is geometric. In particular this holds for $H^0A=S$ and a positive part over $S$ with discrete dual.
+\end{corollary}
+\begin{proof}
+As left $E$-modules choose $E\otimes_S R\to A$ lifting the identity in degree zero, possible by semisimplicity of $S$. Its cofiber $N$ has cohomology in degrees at most $-1$ by the displayed condition. By the left version of Lemma~\ref{ic:pos}, $S\otimes_E N$ has the same bound. Thus
+\[
+                              R\longrightarrow P\longrightarrow S\otimes_E N
+\]
+shows $P$ has no positive cohomology and $R\to H^0P$ is surjective. Apply Theorem~\ref{ic:main}. For the last assertion, the right dual $\End_E(S)$ is $\operatorname{RHom}_S(S\otimes_E S,S)$ on underlying complexes by adjunction. Duality into the semisimple regular module detects the degree bound.
+\end{proof}
+
+\begin{corollary}
+If $H^1E=0$, the condition $H^{>0}(S\otimes_E A)=0$ alone implies that $P$ is a silting generator.
+\end{corollary}
+\begin{proof}
+The layers of \eqref{ic:bar} tensored with $A$ now have lower bound $n+\inf A$. They are perfect over $k$, so only finitely many stages contribute to degree zero.
+\end{proof}
+\section{A local endomorphism algebra}
+
+\begin{lemma}\label{ic:local}
+Let $B$ be connective in the sense $H^{>0}B=0$, with $\Perf(B)$ smooth proper. If $H^0B$ is local, then $B$ is a division algebra in degree zero.
+\end{lemma}
+\begin{proof}
+Let $\Delta$ be the residue division algebra, a perfect right $B$-module by smoothness. Write
+\[
+          l=\inf\{i:H^i(\Delta\otimes_B\Delta)\ne0\},
+                       \qquad m=\inf\{i:H^i B\ne0\}.
+\]
+Both are finite and nonpositive. Indeed the tensor product is perfect over the field, has no positive cohomology and its degree-zero cohomology is $\Delta$.
+
+For any nonzero finite left $H^0B$-module $W$, the complex $\Delta\otimes_B W$ has lowest degree $l$. A composition series gives the bound from below. A simple subobject gives nonvanishing in that degree, since the quotient has the same lower bound. Apply this to the ordinary cohomology filtration of the left regular $B$-module. The bottom piece $H^mB[-m]$ gives lowest degree $m+l$ after tensoring, and the quotient has lower bound $m+l+1$. Hence
+\[
+                      0=\inf(\Delta\otimes_B B)=m+l .
+\]
+Thus $m=l=0$. Now $B$ is ordinary, and for $J=\rad B$ we have $J/J^2=\operatorname{Tor}_1^B(\Delta,\Delta)=0$. Nilpotence gives $J=0$.
+\end{proof}
+
+\begin{proposition}\label{ic:single}
+Assume $A\ne0$, $R=H^0A$ local, $H^{>0}P=0$ and $R\to H^0P$ onto. Then $A$ is a division algebra in degree zero.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{ic:main} makes $P$ a silting generator. Write $u\colon A\to P$ for the canonical map, and $\Lambda=\Hom_A(P,P)$. Both maps
+\[
+           R\longrightarrow H^0P\longleftarrow\Lambda,
+                        \qquad r\mapsto ur,\quad h\mapsto hu
+\]
+are onto, the second by adjunction and Lemma~\ref{ic:pos}. The kernel $K$ on the left is two-sided since each $ur$ equals some $hu$. Thus the rule $h\mapsto r\bmod K$ for $hu=ur$ is a surjective algebra map $\Lambda\to R/K$.
+
+Its kernel contains no nonzero idempotent. Indeed if $p$ is such an idempotent, the corresponding summand $P'$ has $H^0P'=0$ by surjectivity from $R$. Then $\Hom_A(P,P')=\Hom_E(S,P')=0$ by the degree bound, so $P'=0$. It follows that the kernel lies in the radical of $\Lambda$. For a finite dimensional algebra any ideal with nonzero image in the semisimple quotient contains a nonzero idempotent, by lifting through the nilpotent radical. Consequently $\Lambda$ is local.
+
+Apply Lemma~\ref{ic:local} to $B=\End_A(P)$. The original free module $A$ corresponds to an indecomposable object over a division algebra, hence a shift of its free module of rank one. Taking endomorphisms gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ic:brick}]
+Apply the proof of Corollary~\ref{ic:free} with $S=R=k$. Proposition~\ref{ic:single} gives $A=k$.
+\end{proof}
+
+\begin{corollary}
+Let $\Hom(G,G)=k$ and suppose $G$ is not exceptional. For a positive part $E$ suppose $H^j(k\otimes_E k)=0$ for $j>b$ with $b\ge0$. Then
+\[
+                       \Ext^{-i}(G,G)\ne0
+                         \qquad\text{for some }1\le i\le b.
+\]
+\end{corollary}
+\begin{proof}
+Otherwise $N=\cofib(E\to A)$ lies in degrees at most $-b-1$. By Lemma~\ref{ic:pos} the complex $k\otimes_E N$ lies in degrees at most $-1$. Now $k\to P\to k\otimes_E N$ gives the hypotheses of Proposition~\ref{ic:single}, a contradiction.
+\end{proof}
+
+Thus if $G$ has only scalar endomorphisms in degree zero and no negative self-extensions, it is exceptional. Indeed in that case $E\to A$ is an equivalence, and the augmentation module is perfect by smoothness. Its tensor product with the left augmentation module is therefore bounded.
+\section{A generator in three degrees}
+
+We give a case where the degree-zero finiteness condition is automatic but the positive obstruction can be computed in every degree. This applies to the generators in \cite{Sq}.
+
+\begin{proposition}
+Let $g\ge2$ and suppose the only nonzero cohomology of $A$ is
+\[
+               H^{1-g}A=U,\qquad H^0A=k,\qquad H^gA=V .
+\]
+For a positive part $E$ the induced module $P=k\otimes_E A$ has finite dimensional $H^0P$. Its strictly positive cohomology is
+\[
+            H^{(n-1)(g-1)}P\simeq V^{\otimes n}\otimes_k U
+                       \quad(n\ge2)
+\]
+with zero in other positive degrees.
+\end{proposition}
+\begin{proof}
+The left $E$-module $N=\cofib(E\to A)$ has only the cohomology $U$ in degree $1-g$, hence $N\simeq U[g-1]$ with action via the augmentation by Lemma~\ref{ic:pos}. The triangle
+\[
+                 k\longrightarrow P\longrightarrow
+                            (k\otimes_E k)\otimes_k U[g-1]
+\]
+identifies positive cohomology with that of the last term. In the bar construction of $k\otimes_E k$ the layer at length $n$ is concentrated in degree $n(g-1)$ with value $V^{\otimes n}$. The lower layers are in strictly smaller degrees. Thus the connecting homomorphism out of each new layer vanishes, giving the stated calculation and finiteness in degree zero.
+\end{proof}
+
+In particular the augmentation of $A$ in \cite{Sq} can satisfy $k\otimes_A k\simeq k$ while $k\otimes_E A$ is unbounded above. The two residue calculations concern different algebra maps.
+\begin{thebibliography}{Int}
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[PT]{PT} \emph{Truncations from the positive part}, preliminary manuscript 127.
+\bibitem[Sq]{Sq} \emph{A generator with square-zero radical}, preliminary manuscript 122.
+\bibitem[UA]{UA} \emph{Universal extensions and projective first extensions}, preliminary manuscript 132.
+\end{thebibliography}
+\end{document}

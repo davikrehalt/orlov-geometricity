@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Nested intervals at a logarithmic point}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\tor}{\operatorname{tor}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\colim}{\operatorname*{colim}}
+\title[Nested intervals at a logarithmic point]{Nested intervals at a logarithmic point}
+\hypersetup{pdftitle={Nested intervals at a logarithmic point}}
+\date{}
+\thanks{Preliminary manuscript. The existence of the logarithmic chart is open here.}
+\begin{document}
+\begin{abstract}
+Suppose a smooth category of Calabi--Yau dimension one has a logarithmic point with split generic fiber. Given finitely many indecomposables with torsion-free maps between them, one can insert another at any interval bounded by the two consecutive lines of one object. We prove this by minimizing a torsion length divided by a dimension and using even torsion endomorphisms. If the Euler form on a compactification is zero, one obtains an infinite sequence of nested pairs with all maps torsion-free. The associated telescope has generic rank one and infinite torsion of bounded exponent.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k=\CC$, $R=k[t]$, $L=k[t,t^{-1}]$, $D=k[[t]]$ and $F=k((t))$. Let $A$ be an $E_1$-algebra over $R$, perfect over $R$ and smooth over $k$, with a given equivalence $\Perf(A_L)\simeq\Perf(L)$ over $L$. Assume that a class in $\HH_1(A/k)$ identifies the inverse dualizing bimodule with $A[-1]$ and restricts to $\dt/t$. Write
+\[
+    \B=\Perf(A_D),\quad H(x,y)=\Ext^\bullet_\B(x,y),\quad
+    l(x,y)=\length_D(\tor_D H(x,y)).
+\]
+We use small idempotent-complete linear stable $\infty$-categories, cohomological degrees, and derived operations. Denote by $\C_+$ the smooth proper category obtained by gluing $\Perf(A)$ to $\Perf(k[t^{-1}])$ along $\Perf(L)$ as in \cite{GR}.
+
+Consider the indecomposable objects $x$ of $\B$ with nonzero generic fiber, up to shift and isomorphism. Each has two one-dimensional generic terms, in degrees of opposite parity. We use the order of \cite[\S2]{Ord} on the individual lines. More explicitly, fix lattices from a generator as there. The generic images of maps between distinct objects are all matrices with entries in $D$ from earlier to later lines and in $tD$ in the reverse direction. The same holds between different lines of a single object, while the diagonal entries agree modulo $t$. Indeed for any finite sum the flag calculation of \cite[\S3]{RL} applies. Two positions from different objects in a shared diagonal block would give an isomorphism up to shift, by lifting simultaneous matrix units and using locality. Each comparison uses only two lines and is therefore consistent over the finite sums. Read the order cyclically for intervals.
+
+\begin{mainthm}\label{ne:ins}
+Let $P$ be a finite sum of distinct objects as above with $l(P,P)=0$. Suppose two lines $i,j$ of the same summand $x$ occur consecutively in this cyclic order. There exists a new indecomposable $y$ up to shift, with
+\[
+                l(P\oplus y,P\oplus y)=0 ,
+\]
+having at least one line in $(i,j)$. Moreover $y$ does not belong to $\thick(P)$.
+\end{mainthm}
+
+Taking for $P$ the single object of \cite[Theorem A]{Co} gives the assertion in both complementary intervals. In particular the argument covers the degree-one arrow, for which we will need an ordinary formal parameter.
+
+\begin{mainthm}\label{ne:infty}
+Suppose the Euler form on $\C_+$ vanishes. There are indecomposables $x_n$ with nonzero generic fiber, pairwise distinct up to shift, such that
+\[
+ l(x_m,x_n)=0\quad(m,n\ge1),\qquad
+ x_{n+1}\notin\thick(x_1,\ldots,x_n).
+\]
+Label their lines $a_n,b_n$. One can arrange that for every $n$ the cyclic order is
+\[
+                  a_1,a_2,\ldots,a_n,b_n,\ldots,b_2,b_1.
+\]
+There is an increasing subsequence of the $a_n$ in the linear order. After shifting to put these lines in degree zero, form the telescope $M$ of the matrix units along this subsequence. It has generic fiber $F$. For every generator $g$ the torsion in $H(g,M)$ is killed by a fixed power of $t$ and has infinite dimension over $k$.
+\end{mainthm}
+
+The Euler hypothesis holds in particular if $\HH_0(\C_+)=0$, by the trace pairing. This group is the torsion in $\HH_0(A/k)$ in the indecomposable case by \cite{Cy}. We do not assert that the hypothesis always holds.
+\section{Tests on either interval}\label{ne:degree}
+
+Fix an indecomposable $x$ as above with $l(x,x)=0$. Write $q$ for the generic degree at $j$ minus that at $i$, where $i,j$ are its two lines. Let
+\[
+     K=\begin{cases}
+       k[z,z^{-1}],\quad |z|=1-q,&q\ne1,\\
+       k((s)),&q=1.
+       \end{cases}
+\]
+This is a graded field with even grading. For a perfect $K$-module we count the ranks of cohomology in the two parities, counting only once in a period when $q\ne1$.
+
+\begin{proposition}\label{ne:test}
+There is a nonzero contravariant exact functor
+\[
+                         U\colon \B^\op\to\Perf(K)
+\]
+vanishing on $x$. If $l(y,x)=0$, it also vanishes on $y$ with zero generic fiber. For indecomposable $y$ meeting the generic fiber and distinct from $x$ up to shift, still assuming $l(y,x)=0$, its two ranks are bounded by one each. Their sum $r(y)$ is bounded above by the number of lines of $y$ in $(i,j)$ and is congruent to this number modulo two.
+\end{proposition}
+
+\begin{proof}
+For $q\ne1$ use maps to the object of \cite[Theorem A]{So} on the completed chart. Its cohomology is supported at zero over $D\otimes K$, and the assertion is \cite[Proposition 4.1]{So}. The two possible generators in that proof have opposite parity.
+
+Let $q=1$. By \cite[Theorem C]{Co}, extend $x$ to $b\in\C_+$ with
+\[
+                H^\bullet\Map(b,b)=k1\oplus k e,\qquad |e|=1.
+\]
+Here $e$ generates the off-diagonal entry from $i$ to $j$ on the completed chart and gives an isomorphism of the two lines in its degree on the ordinary chart. Choose a deformation $B$ over $k[[s]]$ with first derivative $e$. To recall the argument, one perturbs a module differential on a filtered free resolution over a generator algebra by $\sum_{m\ge1}s^m e_m$. Use associative multiplication for the calculation on complexes \cite[\S4.1]{HA}. At each step the obstruction to square zero lies in $\Ext^2(b,b)=0$, by taking the coefficient of the square. This gives compatible modules modulo $s^m$. Their underlying complexes are perfect with common finite free terms after splitting off the contractible pairs of the reduction. Lift the first vectors of these pairs and use their images by the new differential as second vectors. The inverse limit has perfect underlying complex, so is perfect over the extended generator algebra by smoothness, as in \cite[\S5]{Ord}.
+
+Put $B_K=B\otimes K$. It is nonzero. Indeed its relative endomorphism complex before inverting $s$ is perfect over $k[[s]]$ with reduction in degrees $0,1$, one-dimensional in each. The identity lifts and is nonzero on reduction, so the differential on minimal terms vanishes.
+
+For an indecomposable $y$ with $l(y,x)=0$ extend it to $\tilde y$ on $\C_+$, with its two free lines on the ordinary chart or zero there if its generic fiber is zero. This is the patching of \cite[Lemma 3.1]{Ord}. For $y=x$ use $b$. Consider on the projective line the cohomology sheaves of the complex of module maps from $\tilde y$ to $b$, with maps of degree one given by postcomposition with $e$. These form a bounded complex of vector bundles. Freeness at zero follows from the assumed vanishing of torsion. On the ordinary chart this complex is exact. At zero for $y=x$ it is exact as well, since left multiplication by $e$ on the ring of \cite[(4.1)]{Co} has equal image and kernel.
+
+For $y$ distinct up to shift with nonzero generic fiber, a line $h$ of $y$ contributes to the completed complex the map
+\[
+    t^{\nu(h,i)}D\xrightarrow{\ \cdot t^{\nu(i,j)}\ }t^{\nu(h,j)}D
+\]
+up to a unit, where $\nu(a,b)$ is $0$ for $a<b$ and $1$ for $b<a$. Its cokernel is $k$ for $h\in(i,j)$ and zero otherwise. The two possible cokernels lie in degrees of opposite parity. For $y$ with zero generic fiber all these sheaves vanish.
+
+For $n$ sufficiently large, twist by $\OO(n)$ and take global sections. By Serre vanishing applied also to kernels and images, this computes the cohomology of the complex just described. Thus on
+\[
+                   \Ext^\bullet_{\C_+}(\tilde y(-n),b)
+\]
+the cohomology of postcomposition with $e$ has precisely the dimensions just computed. This operation is the first differential on the reduction of the perfect complex of maps from $\tilde y(-n)$ to $B$, by the perturbation formula. After inverting $s$, the dimensions can only decrease by cancelling pairs of opposite parity. Indeed on minimal free terms the differential is divisible by $s$, and after division by $s$ its reduction is that first differential. Division preserves the equation of square zero and does not change cohomology over $K$. Now use semicontinuity or elementary divisors.
+
+For $y=x$ we obtain vanishing over $K$ for all sufficiently large $n$. Consequently the sheaf of maps from $b_K$ to $B_K$ vanishes, by Serre vanishing and generation by sections in large twists. Since $b$ is a generator on the ordinary chart, $B_K$ is supported at zero. Its restriction to the completed chart over $D\otimes K$ is nonzero. Maps to it are unchanged by completion for objects coming from the first chart, since the cohomology groups are annihilated by a power of $t$, and
+\[
+               (R/t^m)\otimes K=(D/t^m)\otimes K .
+\]
+On this chart twisting by $\OO(-n)$ is trivial. Hence maps to this restriction give the claimed functor and the bounds above. In both cases finiteness over $K$ follows from support and properness over $D\otimes K$, and nonvanishing can be tested on the free module.
+\end{proof}
+\section{Minimization with a second rank}
+
+\begin{proof}[Proof of Theorem~\ref{ne:ins}]
+Use $U$ of Proposition~\ref{ne:test}. It kills every summand of $P$ since $(i,j)$ is empty among their lines. Write $r(y)$ for the total rank on any $y$. There is an indecomposable with $l(P,y)=0$ and $r(y)>0$, since the objects with $l(P,y)=0$ generate by \cite[Theorem B]{Co}. We have used $l(a,b)=l(b,a)$ by the duality of \cite[Lemma 2.1]{RL}. Every such indecomposable meets the generic fiber and has $r(y)=1$ or $2$ by Proposition~\ref{ne:test}.
+
+For a fixed generator $g$ minimize
+\[
+                  l(g,y)/r(y)
+\]
+among these indecomposables. The minimum exists and is attained on only finitely many classes up to shift. Indeed $r$ is bounded and a bound for $l(g,y)$ gives finiteness by \cite[\S3]{Co}. Let $S$ be their sum, and among the minimizers choose $y$ minimizing $l(S,y)/r(y)$. We claim $l(y,y)=0$.
+
+Otherwise choose a nonzero homogeneous torsion endomorphism $f$ of \emph{even} degree $a$. This is possible since the torsion in degree $b$ is dual to the torsion in degree $1-b$. It is nilpotent. For $a\ne0$ this follows by boundedness. In degree zero the torsion ideal is a finite length ideal in the radical of the local endomorphism ring of $y$. Its powers stabilize and then vanish by Nakayama's lemma.
+
+On the cohomology of $U(y)$ the induced homogeneous map preserves parity. In either parity there is at most one generator over the graded field $K$. Thus a nonzero entry there would be invertible, contrary to nilpotence. It follows that for $c=\cofib(y\xrightarrow{f} y[a])$,
+\[
+                r(c)=2r(y),\qquad
+                l(P,c)=0,\qquad l(g,c)\le2l(g,y).
+\]
+For the last two assertions we used \cite[Lemma 2.1]{Co}, namely
+\[
+         l(w,c)\le 2l(w,y)-\length_D\operatorname{im} H(w,f).
+\]
+This follows by taking the torsion in the kernel and cokernel sequence, since the image is torsion.
+
+Decompose $c$ into indecomposables. Each summand with positive $r$ satisfies the first lower bound for the ratio, so equality holds on all these summands. They therefore satisfy the second lower bound as well. The other summands have nonnegative lengths. Summing gives $l(S,c)\ge2l(S,y)$. But $H(S,f)$ is nonzero by the projection onto $y$ up to shift. This contradiction proves the claim.
+
+Finally $r(y)>0$ forces a line in the interval. It also excludes $y$ from $\thick(P)$ by exactness.
+\end{proof}
+\section{Nesting and the telescope}
+
+\begin{lemma}\label{ne:no}
+If the Euler form on $\C_+$ vanishes, two indecomposables $x,y$ with nonzero generic fibers and $l(x,y)=0$, distinct up to shift, cannot have alternating lines in the cyclic order.
+\end{lemma}
+\begin{proof}
+Extend both to $\C_+$ with free lines on the ordinary chart as above. Choose the frames by the fixed generic lattices at the completed point, using patching. In the sheaf of maps each pair of lines $a$ of $x$ and $b$ of $y$ contributes $\OO(-\nu(a,b))$ in degree $d_b-d_a$, where $d_h$ is the generic degree at $h$. Indeed there is no torsion and the generic matrix coordinates give exactly these lattices at zero, with unrestricted entries at infinity. Thus the Euler form is
+\[
+                  \sum_{a<b} (-1)^{d_b-d_a}
+\]
+with $a,b$ in the indicated objects. For each object the signs of its two lines are opposite. If the lines alternate, the displayed sum is $1$ or $-1$, which is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ne:infty}]
+Take $x_1$ from \cite[Theorem A]{Co}. Apply Theorem~\ref{ne:ins} to an interval between its lines. Both lines of the new object must be in this interval by Lemma~\ref{ne:no}. Use the interval between these two new lines contained in the previous interval, and proceed by induction with the whole sum of the objects already found. This gives the stated order and thick subcategories.
+
+In the linear order, the sequence of first lines is increasing after dropping at most a finite initial segment, since it passes the cut at most once. Use this tail and rename the indices. Shift so each $a_n$ has degree zero. Take maps
+\[
+                    x_1\to x_2\to x_3\to\cdots
+\]
+with generic matrices the single unit from $a_n$ to $a_{n+1}$ in the lattice frames. Put $M=\colim_n x_n$ in $\Ind(\B)$. The maps on the generic cohomology are the identity on one line and zero on the other, so its generic fiber is $F$.
+
+Take for $g$ first the free module. The torsion-free quotients of $H(g,x_n)$ are sublattices in the spaces of generic maps, containing all entries divisible by $t$ and preserving the fixed lattices. Projection to $a_n$ therefore gives, in the colimit, a lattice between $t W_g^\vee$ and $W_g^\vee$, where $W_g$ is the chosen lattice of $g$. More explicitly the projected lattices increase, and an element projecting to zero dies at the next step. Exactness of filtered colimits gives this lattice as the torsion-free quotient of $H(g,M)$.
+
+For $n>1$, multiplication by $t$ on $x_n$ is a sum of maps factoring through shifts of $x_1$. Indeed each of the two diagonal entries $t$ factors through one chosen line of $x_1$, using opposite primitive entries of valuations zero and one. Their sum is the desired map by $l(x_n,x_n)=0$. If $t^N$ kills the torsion in $H(g,x_1)$, then $t^{N+1}$ kills the torsion in every $H(g,x_n)$ and hence in $H(g,M)$.
+
+If this torsion had finite dimension over $k$, $M$ would be perfect over $D$. It would then be perfect over $A_D$. To recall the argument, glue its underlying module on the completed chart to the module corresponding to the free line on $\Spec L$, along the generic identification. Patching as in \cite[Lemma 3.1]{Ord} applies since the underlying complexes are perfect. Over $R$ the result is perfect over $A$ by smoothness over $k$, using a finite construction of the diagonal. Base change recovers $M$. This contradicts the two-line assertion of \cite[Theorem A]{Ord} applied to its indecomposable summands.
+
+For any other generator the factorization of $t$ gives the same bounded exponent. The torsion-free quotient is again a finite lattice by the same projection argument, or by using that the new generator is built from the free module. If the total graded maps from the new generator were finite over $D$, the same would hold for the free module by finite constructions and summands. This proves the theorem.
+\end{proof}
+
+In fact, for any fixed generator, the dimensions of the images of the torsion of $H(g,x_n)$ in $H(g,M)$ tend to infinity. Their union is the torsion in the colimit. Thus one cannot deduce perfection of the telescope from the bound on the exponent alone.
+\begin{thebibliography}{Ord}
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[GR]{GR} \emph{Generic rank over the affine line and negative $K$-theory}, preliminary manuscript 39.
+\bibitem[RL]{RL} \emph{Row lattices and logarithmic volume}, preliminary manuscript 40.
+\bibitem[Ord]{Ord} \emph{An order on local objects in Calabi--Yau dimension one}, preliminary manuscript 41.
+\bibitem[Cy]{Cy} \emph{Cyclic homology at a logarithmic point}, preliminary manuscript 43.
+\bibitem[Co]{Co} \emph{Torsion and cones at a logarithmic point}, preliminary manuscript 47.
+\bibitem[So]{So} \emph{A periodic spherical object at a logarithmic point}, preliminary manuscript 48.
+\end{thebibliography}
+\end{document}

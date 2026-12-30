@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Attainment of the periodic minimum}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\Dtr}{\operatorname{Dtr}}
+\newcommand{\GA}{\Gamma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\indx}{\operatorname{ind}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\cost}{\operatorname{cost}}
+\title[Attainment of the periodic minimum]{Attainment of the periodic minimum\\ in Calabi--Yau dimension one}
+\hypersetup{pdftitle={Attainment of the periodic minimum in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. We use the integral index theorem \cite{RB}, the sharp estimate of \cite{SI}, the finite presentation of \cite{IN} and the duality argument of \cite{DE}.}
+\begin{document}
+\begin{abstract}
+In the hypothetical nonspherical case of Calabi--Yau dimension one, minimize the total dimension of maps from a generator to an object of nonzero periodic index, divided by its period. We prove that the infimum over all periods is attained, and that an object attaining it has primitive index. The same conclusion holds for positive real combinations of finitely many tests. We take a stationary limit, prove rigidity on finite intervals and use a return to equal matrix data to obtain a finite period.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a nonzero indecomposable smooth proper $k$-linear stable $\infty$-category, small and idempotent-complete, with Serre functor $[1]$. The field $k$ is algebraically closed of characteristic zero. Assume $\C$ has no spherical object, an open possibility in the present argument. We use \cite[Theorem A]{RB} to write $K_{-1}(\C)=\ZZ\gamma$ with $\gamma$ a generator. Use the notation
+\[
+       B_m=k[u,u^{-1}],\quad |u|=-m,\quad
+       \C_m=\C\otimes_k\Perf(B_m),\quad \per_m X=X\otimes_k B_m ,
+\]
+in cohomological degrees, for positive even $m$. Write $\indx_m(P)=d(P)\gamma$ for the index in \cite{FA,RS}.
+
+Choose compact tests $T_0=G,T_1,\ldots,T_s$ in $\C$ with $G$ a generator and positive real coefficients $c_0,\ldots,c_s$. Set
+\[
+       \mu_m(P)=\sum_{j=0}^s c_j
+             \sum_{a\bmod m}\dim\Ext^a(\per_m T_j,P),\qquad
+       \lambda=\inf_{m,\,d(P)\ne0}\frac{\mu_m(P)}m .
+\]
+\begin{mainthm}\label{rt:main}
+There is an even $m>0$ and an indecomposable $P$ of index $\gamma$ with $\mu_m(P)=m\lambda$. In particular for the single test $G$ with coefficient one the optimal constant of \cite[Theorem A]{SI} is rational.
+\end{mainthm}
+
+An object attaining the infimum with nonzero index is necessarily indecomposable of index $\pm\gamma$. Moreover for any two such objects $P,Q$ of the same period and same index every odd map $P\to Q[j]$ acts trivially on maps from every shift of every specified test. We prove these assertions below. The statement for a fixed list does not give one finite period working for all tests at once.
+
+We outline the argument. A small perturbation of the quantity minimized gives long periods in which the ranks of odd maps on any fixed test have density zero. By Serre duality a stationary limit satisfies the hypothesis of \cite[Theorem A]{DE}. One needs to check this on compact objects over extensions of the ground field. This is where the curves of \cite{TF} enter. We then close an interval between two occurrences of the same finite matrix data. The resulting object has index $\gamma$. A first return calculation gives equality in the size estimate for at least one such interval.
+\section{Choice of periods}\label{rt:choice}
+
+Write $H^a_m(T,P)=\Ext^a(\per_m T,P)$ and $H_m(T,P)=\sum_{a\bmod m}\dim H^a_m(T,P)$. For every compact $T$ there is a number $C_T$ independent of $m$ such that
+\[
+                        H_m(T,P)\le C_T H_m(G,P).
+\]
+Use a finite construction of $T$ from shifts of $G$, taking sums of the bounds in cofiber sequences. In particular $\lambda>0$ by \cite[Theorem A]{SI}. For the present choice of weights that theorem gives
+\begin{equation}\label{rt:lower}
+                      \mu_m(P)\ge m\lambda\,|d(P)|.
+\end{equation}
+For rational weights this follows by taking a direct sum with multiplicities and dividing by the common denominator. For positive real weights, approximate them within a relative error $\eps$. Both $\mu_m$ for every $P$ and the infimum defining $\lambda$ change by at most this relative error.
+
+Any object attaining the infimum with nonzero index has $|d|=1$. It is indecomposable since at least one summand has nonzero index and every nonzero summand has positive cost. For two objects $P,Q$ of the same positive index coefficient and an odd $j$, put $\Delta(P)=\mu_m(P)-m\lambda d(P)$ and likewise for $Q$. Apply \eqref{rt:lower} to the fiber of $f\colon P\to Q[j]$. The cohomology sequences give
+\begin{equation}\label{rt:ranks}
+          2\sum_{b=0}^s c_b\sum_{a\bmod m}
+                   \rk H_m^a(T_b,f)\ \le\ \Delta(P)+\Delta(Q).
+\end{equation}
+Here and below the rank means the dimension of the image. This proves the assertion on odd maps in the introduction, using a shift for negative index.
+
+We may assume $k$ countable. Indeed choose a countable algebraically closed field of definition for $\C,G$, the finite list of tests and the Serre identification. To see the descent, use the endomorphisms of $G$ on a finite graded vector space with the $E_1$ operations and coherences. There are at most countably many coefficients to retain, including the equivalences exhibiting the perfect diagonal as a retract of a finite cell bimodule and its dual as the indicated shift. Equivalently one can descend the finite presentation in Section~\ref{rt:law} with its retraction and the perfect bimodule data. Properness descends by faithful flatness. An orthogonal decomposition or a spherical object over the smaller field would persist over the larger one. Indeed smoothness and properness also persist under arbitrary extension, and a spherical object or a decomposition after further algebraically closed extension specializes back by finite presentation. For a decomposition, decompose the generator and use the vanishing of the two complexes of cross maps and nonvanishing of both summands.
+
+The generator of $K_{-1}$ persists by \cite[Theorem A]{FO}. In each period all indecomposable objects of nonzero index over the larger field are rescalings of objects defined over the smaller one, by \cite[Theorem B]{FO} and \cite[Theorem A]{RS}. Rescaling preserves the dimensions of all the tests defined over the smaller field and the index. Thus the infimum is unchanged, since to compute it one can discard all but a summand of nonzero index. The same reasoning applies to any algebraically closed extension $K/k$ below.
+
+Enumerate the compact objects up to equivalence by $A_1,A_2,\ldots$. There are only countably many by finite generation and properness over a countable field. Add to $\mu$ positive multiples $w_{ni} H_m(A_i,-)$ for $1\le i\le n$, small enough that the resulting cost $\mu^{(n)}$ satisfies
+\[
+                    \mu\le\mu^{(n)}\le(1+1/n)\mu .
+\]
+Write $\lambda_n$ for its infimum after division by the period. Choose $\eps_n$ positive and smaller than $\lambda$, $1/n$ and every $w_{ni}/n$. Choose an even $m_n\ge n$ with the smallest nonzero-index cost for $\mu^{(n)}$ less than $m_n(\lambda_n+\eps_n)$. At any fixed period the minimum exists, by the positive coefficients and integrality of the dimensions. Arbitrarily large periods suffice by restriction of scalars to multiples, preserving the index and cost divided by the period \cite[Section 2]{SI}. Choose such a smallest object $P_n$. It is indecomposable and by \eqref{rt:lower} we can shift it so $d(P_n)=1$. Thus
+\begin{equation}\label{rt:min}
+                         \frac{\mu_{m_n}(P_n)}{m_n}\longrightarrow\lambda .
+\end{equation}
+
+For a fixed $i$ and an odd $j$, call a residue $a$ exceptional if some $P_n\to P_n[j]$ acts nontrivially on $H_{m_n}^a(A_i,P_n)$. A single map has maximum rank simultaneously on all residues, by the open rank conditions on a vector space. By \eqref{rt:ranks} for the perturbed cost, the exceptional residues number at most $m_n/n$ for $n\ge i$.
+\section{A distribution on actions}\label{rt:law}
+
+Use $\C=\Perf(A)$ with left modules and $G=A$. We use \cite[Sections 1--3]{IN} with degrees reversed. Fix a retraction
+\[
+                  A\xrightarrow{i}B\xrightarrow{r}A,\qquad ri\simeq\id ,
+\]
+where $B$ is free as a graded algebra on finitely many generators $x_1,\ldots,x_e$ with $\partial x_j=p_j(x_{<j})$. Put $\GA=k\langle x_1,\ldots,x_e\rangle/(p_1,\ldots,p_e)$. Denote by $\Lf_K$ the objects of $\Ind(\C_K)$ for which the dimensions on $G$ are finite in each degree. Recall the suspension isomorphism for localizing invariants \cite{BGT} in this case
+\[
+               K_0(\Lf_K)\simeq K_{-1}(\C_K)
+\]
+under which forgetting periodicity gives the index \cite[Sections 2 and 5]{FA}. For $P_n$ take the periodic $\GA$-matrices $X_n$ of $r^*P_n$ on its cohomology with a periodic choice of bases. Thus $i^*X_n$ is the underlying object of $P_n$ after forgetting the periodicity. More generally every graded representation $X$ of $\GA_K$ finite in each degree gives $M=i^*X\in\Lf_K$. If the matrices repeat with even period $m$, they define an object over $B_m$ after restriction by $i$, perfect since its underlying graded $B_m$-module has finite rank and $A$ is smooth.
+
+Translate $X_n$ by an even residue chosen uniformly modulo $m_n$. We pass to a limit as follows. Record all dimensions in $\mathbb N\cup\{\infty\}$ with the one point compactification topology. Pad matrices by zeros and record the truth values of all polynomial equalities over $k$ in their entries. These coordinates give a compact metrizable product with a countable basis of sets both closed and open. By diagonal extraction, probabilities on this basis and its finite unions converge along a subsequence. The resulting finitely additive probabilities extend to a probability measure since a disjoint clopen cover of a clopen set has a finite subcover. Write $\prob$ for the measure, $\EE$ for expectation, and $\sigma$ for translation of the origin by two. Then $\sigma$ is invertible and measure preserving.
+
+In each degree the expected dimension is at most $2\mu_{m_n}(P_n)/(c_0 m_n)$. By the bound on the probabilities of dimensions exceeding any given integer and \eqref{rt:min}, almost surely all dimensions in the limit are finite. The equalities recorded as true form a prime ideal almost surely, since failures of the axioms would be witnessed on finitely many entries. Use as $K$ the algebraic closure of the fraction field of the resulting domain. The images of the entries realize the record. With the dimensions fixed on finite intervals, the padding and all relations of $\GA$ hold, by the same finite test argument.
+
+Here is the precise transfer we shall use. A constructible condition over $k$ on an interval with specified dimensions is a clopen test, by the polynomial records. Quantifiers over finitely many field elements are allowed by constructibility of images over algebraically closed fields. Taking the countable union over dimensions, conditions of this kind with probability tending to zero have probability zero in the limit. In particular every such condition holding with positive probability occurs in arbitrarily late approximants.
+
+Almost surely the resulting $X$ satisfies
+\begin{equation}\label{rt:lift}
+                           X\simeq r^*i^*X .
+\end{equation}
+Indeed fix a representative of $ir\colon B\to B$ by words on the finite cells. This is possible by the free cell description of maps out of $B$. Precomposition gives the action on the right on the same graded space. In each approximant the equivalence induces the identity on the underlying cohomology, by the retraction. The comparison equations of \cite[Lemma 3.1]{IN} with this prescribed identity are linear in the unknown homotopies. Every finite subsystem is solvable in the limit almost surely. They are countably many and each row involves finitely many variables. Simultaneous solvability follows by extending the prescribed linear functional on the span of the rows to the free space on the variables.
+
+\subsection*{Finite calculations}
+For a compact $T$ over $k$, the spaces $\Ext^a(T_K,M)$ are computed on bounded intervals about $a$, for a bound depending only on $T$. Indeed extend $T$ along $i$ and take a finite cell presentation with a summand projector. The matrices in the three degrees used for cohomology and the projector involve finitely many words. This also computes the action of morphisms between compacts. Serre duality gives
+\begin{equation}\label{rt:serre}
+               \Hom(M,T_K[1])=\Hom(T_K,M)^\vee
+\end{equation}
+as in \cite[Section 2]{DE}. Thus products $T_K\to M\to T'_K$ are computed on a finite interval. Pair the product with a basis of maps $T'_K\to T_K[1]$ and use the action of these maps and \eqref{rt:serre}. All these calculations give constructible tests, by choosing bases on rank strata. They work for finite type families of compact objects after stratification. On an affine base the same finite cells and projectors work over the base ring, and the complexes of maps between compact families are perfect.
+
+For $M$ obtained by forgetting the periodicity of $P$, maps from $T$ agree with maps from $\per_m T$ to $P$ by adjunction. Use \eqref{rt:serre} and the periodic Serre pairing for the reverse maps. The product into the ordinary space of maps between compacts is the projection of the periodic product onto the original degree. Indeed pairing with the periodization of any reverse test map gives exactly the same functional by adjunction and the definition of the two identifications. For fixed compacts in fixed degrees the projection is an isomorphism for sufficiently large $m$ by properness. This last bound is uniform on each finite type family with bounded perfect complexes of maps.
+
+Put
+\[
+            e_a(X)=\sum_{j=0}^s c_j\dim\Ext^a((T_j)_K,i^*X).
+\]
+These functions are invariant under equivalence of the actions. The expectation of $e_0+e_1$ in the approximants is $2\mu_{m_n}(P_n)/m_n$. Summing first over finite sets of dimension and rank records and then taking their increasing union gives
+\begin{equation}\label{rt:fatou}
+                             \EE(e_0+e_1)\le 2\lambda .
+\end{equation}
+\section{Maps through compact objects}\label{rt:van}
+
+\begin{lemma}\label{rt:nocompact}
+Almost surely $M=i^*X$ has no nonzero compact direct summand, including over its coefficient field $K$.
+\end{lemma}
+\begin{proof}
+Every compact over $K$ occurs in a finite type family over $k$ by finite presentation, including the summand projector. There are countably many such affine families up to equivalence. Fix one with members $T_v$. Existence of a geometric point $v$ with $T_v\ne0$ and maps
+\[
+                       T_v\longrightarrow M\longrightarrow T_v
+\]
+composing to the identity is a finite constructible condition for fixed interval dimensions, by Section~\ref{rt:law}. The interval is uniform over the family by the finite cell construction. For sufficiently large $m_n$, a positive test in an approximant would split $\per_{m_n}T_v$ off a shift of $P_n$ by the product comparison, since the self-map degrees are bounded uniformly. The test can be witnessed over $k$ by constructibility. This contradicts indecomposability and the nonzero index. Take the countable union of the null events.
+\end{proof}
+
+\begin{lemma}\label{rt:curve}
+Let $M\in\Lf_K$ have no nonzero compact summand. For any indecomposable $T\in\C_K$ there is a smooth integral affine curve or a point $U$ over $k$, a compact family $T_U$ on it and $v\in U(K)$ with $(T_U)_v\simeq T$, such that for each $a$ the dimension of
+\[
+                       \Ext^a((T_U)_z,M)
+\]
+at $v$ is its generic value on $U_K$.
+\end{lemma}
+\begin{proof}
+A constant $T$ uses a point. Otherwise let $x$ be the mouth of its Auslander--Reiten component, and $T=x_l$ its $l$th vertex. We use the homogeneous tubes of \cite[Theorem A]{TF}. The mouth is nonconstant, since the almost split triangles and the summands defining the ray persist under algebraically closed extensions. By \cite[Section 3]{RB} choose a smooth curve $U$ over $k$ and a family $Y$ of generic mouths with nonzero generic Kodaira--Spencer class, such that $x=Y_v$ for a $K$-point $v$ generic over $k$. We may shrink $U$ over $k$.
+
+Write $Y^{(q)}$ for the family of jets of length $q$ with the parameter forgotten, obtained using the $q$th thickening of the diagonal. At every geometric point generic over $k$ the jets are the successive vertices. We recall why the generic assertion needs no further condition on the chosen curve. Assuming the $q$th jet is the $q$th vertex there, its generic variation is a multiple of the class dual to the residue by \cite[Theorem A]{FI}. Its trace is $q$ times that of $Y$ by the filtration of the jet. For a local parameter $z$ put $R_q=K[z]/z^q$ and $R_0=0$. The triangle from
+\[
+              0\to R_q\to R_{q-1}\oplus R_{q+1}\to R_q\to0
+\]
+with the usual projection and multiplication by $z$ has connecting map equal up to sign to $1/q$ times this variation. Indeed the sequence has class $z^{q-1}$ while translation of $z^q$ gives $qz^{q-1}$ up to sign, as in \cite[Section 7]{TF}. Thus it gives the almost split triangle, proving the assertion inductively from $q=1$.
+
+In the almost split triangles for $x_q$ the connecting maps induce zero on maps from $M$ in all degrees. Otherwise by \eqref{rt:serre} a map to a shift of $x_q$ could be tested by a reverse map so their composite on that shift has nonzero residue. It would split off the shift of $x_q$. Duality gives the same vanishing on maps into $M$. The mesh equalities therefore imply
+\begin{equation}\label{rt:linear}
+                \dim\Ext^a(x_q,M)=q\dim\Ext^a(x,M)
+                         \quad(q\ge1).
+\end{equation}
+Use the relative complex of maps from $Y$ to the constant $M$ at the completed local ring of $U_K$ at $v$. Its cohomology is finite over that ring in each degree by finite cells and degreewise finiteness, and derived reduction computes the corresponding maps after base change. Reduction modulo the $q$th power of the parameter has degree-$a$ dimension equal to $q$ times the generic rank plus a bounded term from torsion in degrees $a,a+1$. By the Frobenius pairing of the truncated ring this dimension equals the left side of \eqref{rt:linear}. Hence the dimension for $x$ is the generic rank. For $T=x_l$ take $T_U=Y^{(l)}$. Apply \eqref{rt:linear} also at a geometric generic point of $U_K$ to get the assertion there. Absence of a compact summand persists under this extension, since existence of a splitting in each finite type family is a finite constructible test over the algebraically closed field $K$.
+\end{proof}
+
+\begin{proposition}\label{rt:ideal}
+Almost surely all composites $M\to A'\to M[j]$ with $A'\in\C_K$ and $j\in\ZZ$ vanish.
+\end{proposition}
+\begin{proof}
+Consider all strings
+\begin{equation}\label{rt:cycle}
+               D\xrightarrow{a}M\xrightarrow{b}A'
+                    \xrightarrow{c}M[j]\xrightarrow{d}D[1].
+\end{equation}
+We show their Serre traces at $D$ vanish. First take $A',D$ from $k$. The trace uses just the two products $ba,dc$ between compact objects and their pairing. Its identical vanishing is a finite constructible test on each choice of dimensions.
+
+In an approximant interpret the string periodically, writing $P$ for the randomly shifted object. If $j$ is odd, $cb$ is an odd map on $P$. Outside the exceptional residues of Section~\ref{rt:choice} for the test $D$, it kills $a$. If $j$ is even, rotate the trace and use instead
+\[
+                          a[1]d\colon P[j]\to P[1].
+\]
+This odd map kills $c$ except at the exceptional residues for the test $A'$ and degree $1-j$, translated by the fixed $j$. The probability of an exceptional residue in either case is at most $2/n$ once both tests are among the first $n$. For large periods the product comparison in Section~\ref{rt:law} identifies the two trace calculations, up to the irrelevant cyclic sign. This proves the assertion in the limit simultaneously for all tests from $k$ and all $j$ by countability.
+
+Now work at a sample satisfying these assertions and Lemma~\ref{rt:nocompact}. By additivity it suffices to use indecomposable $A',D$ over $K$. Apply Lemma~\ref{rt:curve} to each. For the finitely many degrees in \eqref{rt:cycle} the mapping spaces to $M$ on the two parameter varieties are vector bundles compatible with taking fibers near the chosen points. Indeed their dimensions are generic there, so the adjacent differential ranks in the finite calculation are maximal, using a finite cell representative with the projector split on cohomology. Equivalently one can add a shifted copy of a compact family to realize it by finite cells and take the projector on the resulting bundles. Duality supplies the reverse spaces. The trace in \eqref{rt:cycle} is a regular multilinear form on this product of open neighborhoods. This follows from composition and the relative Serre pairing, or by taking local sections for the four arrows and composing. The pairs of $k$-points are dense after extension to $K$, and the trace vanishes there. Thus it vanishes at the chosen pair.
+
+By \eqref{rt:serre}, every $cb$ now acts by zero on maps from each compact $D$. This detects zero for targets in $\Lf_K$ by \cite[Lemma 2.2]{FA}. Indeed maps to a degreewise finite target are dual to the colimit of the corresponding reverse maps to a shift of the compact stages of the source, by the pairing in \cite[Section 2]{DE}.
+\end{proof}
+\section{Closing intervals}\label{rt:return}
+
+\begin{proof}[Proof of Theorem~\ref{rt:main}]
+Proposition~\ref{rt:ideal} and \eqref{rt:lift} allow us to apply \cite[Theorems A and B]{DE}. Choose a symmetric finite interval $I$ around zero large enough for the exchange of tails \cite[Lemma 4.1]{IN} and for computing the costs across a cut. More precisely, if $w$ bounds the radii of the finite calculations for $e_a$ about $a$ and the spans of paths in the relations $p_j$, take $I$ to contain $[-2w-2,2w+2]$ as well.
+
+There are countably many measurable sets $F_b$ covering almost all samples. On each, by changing the action by an equivalence and changing bases we can arrange one prescribed pattern over $k$ on $I$. Use the sets of solvability of the finite comparison equations on the larger interval of \cite[Section 6]{DE}, indexed by the possible outer data over $k$. The change is confined to $[-R,R]$ for a fixed $R$ independent of the sample. Disjoint changes with sufficiently separated supports can be made simultaneously, by the finite recursion in that proof.
+
+Discard the sets of measure zero. Each remaining prescribed pattern is also obtained, after such a change, on some even translate of an approximant, by finite transfer. It follows that \emph{every} representation of $\GA_K$ with this pattern on $I$ has class $\gamma_K$ after restriction along $i$. Indeed the corrected approximant has this class, and agreement on $I$ suffices by exchange of tails. This argument does not require a new representation to satisfy \eqref{rt:lift}.
+
+Fix an even integer $h$ large enough that the changes at distinct multiples of $h$ do not interfere, with $h>4R+4w+4$, enlarging $R$ to contain $I$. Put $S=\sigma^{h/2}$ and
+\[
+              g(X)=\sum_{a=0}^{h-1}e_a(X)-h\lambda .
+\]
+This function is integrable and $\EE g\le0$ by stationarity and \eqref{rt:fatou}. For any $X\in F_b$ and $S^r X\in F_b$ with $r>0$, we claim
+\begin{equation}\label{rt:positive}
+                          \sum_{q=0}^{r-1}g(S^q X)\ge0 .
+\end{equation}
+Represent both records in the same coefficient field by translation of $X$. Make the two changes at $0$ and $L=hr$. Repeat the corrected interval $[0,L)$ with period $L$, using the operators at inputs in this interval and identifying outputs modulo $L$. The two corrected patterns agree on $I$ around the cuts. Consequently all relations hold, including the paths crossing a cut. Also every calculation of $e_a$ for $0\le a<L$ is unchanged from the corrected object, since any part used across a cut is in the common pattern. The corrections preserved the original dimensions on each compact test in each degree.
+
+The periodic representation thus obtained gives $Q\in(\C_K)_L$ with index $\gamma_K$ by the pattern at zero. By \eqref{rt:lower} over $K$ we obtain
+\[
+                        \sum_{a=0}^{L-1} e_a(X)
+                            =\mu_L(Q)\ \ge\ L\lambda ,
+\]
+which is \eqref{rt:positive}.
+
+Replace $F_b$ in order by
+\[
+           E_b=F_b\ \setminus\ \bigcup_{c<b}\bigcup_{q\in\ZZ}S^q F_c .
+\]
+Their unions of translates are disjoint and cover almost all samples. Almost every point of $E_b$ has a first positive return time $r_b$ to $E_b$ and returns in both directions. Indeed points of a measurable set with no positive return have pairwise disjoint positive translates. Apply this also in reverse and to all translates. The sets
+\[
+            S^q\{X\in E_b:r_b(X)>q\},\qquad q\ge0 ,
+\]
+therefore partition the union of translates of $E_b$ up to null sets, by the most recent visit. Integrating gives
+\[
+         0\ge\EE g
+            =\sum_b\int_{E_b}\sum_{q=0}^{r_b(X)-1}
+                              g(S^qX)\,d\prob(X)\ge0 .
+\]
+Absolute integrability follows from the same partition applied to $|g|$. Thus equality holds for almost every return from a set of positive measure. The corresponding $Q$ attains the infimum and is indecomposable. Its rescaling orbit has a representative over $k$ with the same index and cost by Section~\ref{rt:choice}. This proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{rt:exact}
+For every fixed positive even $m$, the infimum of $\mu_m(P)/d(P)$ over $d(P)>0$ is attained. For all sufficiently divisible positive $d$, the minimum cost at index $d\gamma$ in period $m$ is exactly $dm\lambda$.
+\end{corollary}
+\begin{proof}
+Take the minimizing period $L$ of Theorem~\ref{rt:main}. Restrict to a common multiple $N$ of $m,L$ and extend to period $m$. The cost is $N\lambda$ and the index coefficient is $N/m$ by \cite[Section 2]{SI}. Take direct sums and apply \eqref{rt:lower}.
+\end{proof}
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[FI]{FI} \emph{Families of indecomposable objects in Calabi--Yau dimension one}, preliminary manuscript 53.
+\bibitem[TF]{TF} \emph{Formal families in Calabi--Yau dimension one}, preliminary manuscript 54.
+\bibitem[RS]{RS} \emph{Rescaling and the first negative trace}, preliminary manuscript 57.
+\bibitem[FO]{FO} \emph{Finiteness up to rescaling and the higher negative groups in Calabi--Yau dimension one}, preliminary manuscript 58.
+\bibitem[RB]{RB} \emph{A rank bound for the first negative group in Calabi--Yau dimension one}, preliminary manuscript 60.
+\bibitem[IN]{IN} \emph{A finite interval for negative $K$-theory}, preliminary manuscript 46.
+\bibitem[SI]{SI} \emph{The size of a periodic index in Calabi--Yau dimension one}, preliminary manuscript 61.
+\bibitem[DE]{DE} \emph{Duality at the ends in Calabi--Yau dimension one}, preliminary manuscript 62.
+\end{thebibliography}
+\end{document}

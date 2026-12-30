@@ -1,0 +1,618 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Truncations over function fields}
+\newcommand{\kh}{\mathrm{KH}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\sz}{\mathsf d}
+\newcommand{\sG}{\sz_G}
+\newcommand{\rg}{\mathrm R\Gamma}
+\newcommand{\RHom}{\mathrm R\operatorname{Hom}}
+\newcommand{\md}{\mathrm m}
+\newcommand{\HHt}{\mathcal H}
+\newcommand{\HN}{\mathrm{HN}}
+\newcommand{\GL}{\mathcal G}
+\newcommand{\Qq}{\mathscr Q}
+\newcommand{\cS}{\mathscr S}
+\newcommand{\ee}{\epsilon}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\filt}{\operatorname{Fil}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\gr}{\mathrm{gr}}
+\title[Truncations over function fields]{Truncations over function fields,\\ negative $K$-theory and mass}
+\hypersetup{pdftitle={Truncations over function fields, negative K-theory and mass}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $\C$ be smooth proper over a field and $G$ a generator. We show that a uniform linear bound on the total dimension of morphisms from $G$ under truncation implies integral vanishing of negative $K$-theory after every field extension. The result applies to any stability condition with a mass--Hom bound. For such a condition we construct base change to arbitrary extension fields, without a numerical or finite rank hypothesis on the charge. We give formulas for the phase distribution of the generic fiber by taking sections of large twists. Convexity on the line and interpolation by complete intersections imply upper semicontinuity of mass and openness of semistability.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let $\C$ be a small idempotent-complete smooth proper $k$-linear stable $\infty$-category over a field. Write $\C_X=\C\otimes_k\Perf(X)$ and use the coefficient ring as subscript for an affine base. For a classical generator $G$ write
+\[
+               \sG(E)=\sum_{j\in\ZZ}\dim_k\Hom(G,E[j]).
+\]
+Such a generator exists by smoothness and properness. We use cohomological indexing for $t$-structures and nonconnective algebraic $K$-theory.
+
+\begin{mainthm}\label{mc:A}
+Suppose that $\C$ admits a bounded $t$-structure and that for some $c$ one has
+\begin{equation}\label{mc:linear}
+                    \sG(\tau^{\le 0}E)\le c\,\sG(E)
+                              \quad(E\in\C).
+\end{equation}
+For every extension $L/k$ the induced $t$-structure on $\Ind(\C_L)$ restricts to a bounded $t$-structure on $\C_L$, with the same estimate for $G_L$ and the same constant. In particular
+\[
+                          K_{-q}(\C_L)=0\qquad(q>0).
+\]
+\end{mainthm}
+
+The last assertion uses vanishing in degree $-1$ of Antieau--Gepner--Heller \cite[Theorem 1.1]{AGH}. To shift the degree we pass to a rational function field, and split off a summand by the boundary at the origin. No comparison with homotopy $K$-theory is needed for Theorem~\ref{mc:A}. In \S\ref{mc:reg} we use polynomial invariance to prove the stronger statement with arbitrary regular bases.
+
+\begin{mainthm}\label{mc:B}
+Under the hypotheses of Theorem~\ref{mc:A}, let $X$ be a finite dimensional noetherian regular separated $k$-scheme. Then $K(\C_X)$ and its variants with arbitrary closed support are connective. For any open $U\subset X$ every object of $\C_U$ extends to an object of $\C_X$.
+\end{mainthm}
+
+We recall the mass--Hom bound of Halpern-Leistner and Robotis \cite[Definition 2.7, Conjecture 1]{HLR}. A locally finite Bridgeland stability condition $\sigma=(Z,\PP)$ has this bound if for every $A\in\C$ there is a constant $c_A$ with
+\begin{equation}\label{mc:MH}
+             \dim_k\Hom(A,E)\le c_A\,m_\sigma(E)
+                                  \qquad(E\in\C).
+\end{equation}
+Here $m_\sigma$ is the sum of absolute charges of Harder--Narasimhan factors. We allow the charge to be defined on all of $K_0(\C)$.
+
+\begin{mainthm}\label{mc:C}
+If $\sigma$ satisfies \eqref{mc:MH}, then the hypotheses of Theorem~\ref{mc:A} hold for every phase cut, uniformly. There is a compatible system of locally finite stability conditions $\sigma_L$ on $\C_L$ for all field extensions $L/k$, with the following properties.
+\begin{enumerate}
+\item All phase cuts are induced by extension of the $t$-structures. Extension of scalars preserves the charge and the Harder--Narasimhan filtration. For a finite extension the charge is given by restriction of scalars divided by the degree.
+\item If $a\sG\le m_\sigma\le b\sG$ with $a>0$, then
+\[
+             a\sz_{G_L}\le m_{\sigma_L}\le b\sz_{G_L}.
+\]
+Such constants exist. If $Z$ is numerical, the charges over all $L$ are numerical and satisfy the support property for the full numerical group.
+\item For every family $E\in\C_X$ on a scheme of finite type over $k$, the charge is locally constant on $X$ and the mass is upper semicontinuous. The Harder--Narasimhan type given by phases and charges is constructible. Membership in any fixed interval of phases is open, including a single phase.
+\end{enumerate}
+\end{mainthm}
+
+For the last assertion, points are evaluated over their residue fields or any extensions of those fields. We include the zero object in each interval. The assertion about semistability of a specified phase holds with or without the zero object, since the zero locus is open and closed within such a locus by local constancy of charge. The Harder--Narasimhan filtration of a nonzero object is understood with distinct phases.
+
+Base change and moduli of stability conditions are studied in \cite{BLM,HLR,LLL}. In particular see \cite[Theorems 2.22 and 2.35, Corollary 2.26]{HLR} for base change with auxiliary noetherian $t$-structures and the relation of boundedness to proper moduli, and \cite[Theorem 2.8]{LLL} for numerical stability conditions on projective schemes. We use the dimension estimate directly and impose neither noetherianity nor a rational approximation hypothesis. We make no claim here of existence of a stability condition, of \eqref{mc:MH} in general or of properness of moduli.
+
+\subsection{A formula on the projective line}
+For $s\in\RR$ define the nonnegative function
+\[
+ b_s(E)=\sum_{s<\phi<s+1}
+             \sin(\pi(\phi-s))\,|Z(E_\phi)|,
+\]
+where $E_\phi$ are the Harder--Narasimhan factors. On a family $Y$ on $\bbP^1$ put $Y_n=\rg(Y(n))$. The proof of Theorem~\ref{mc:C} gives
+\begin{equation}\label{mc:limits}
+ b_s(Y_\eta)=\lim_{n\to\infty}\frac{b_s(Y_n)}n,\qquad
+ m(Y_\eta)=\lim_{n\to\infty}\frac{m(Y_n)}n .
+\end{equation}
+Both sequences in the numerators are convex on all of $\ZZ$. For a rational point $p$ the value on $Y_p$ bounds each first difference above. In higher dimensions we interpolate a positive fraction of the points of a complete intersection. A choice of twists in the Koszul complex makes all its terms contribute at the same phase in the limit.
+
+The base change argument with a single cut is in \S\ref{mc:base}. We give the $K$-theoretic conclusions in \S\ref{mc:reg}. The treatment of stability conditions from \S\ref{mc:mass} on is independent of Theorem~\ref{mc:B}.
+
+\section{A single truncation}\label{mc:base}
+
+We record some conventions on extension of scalars. For a $k$-algebra $R$ which is an ordinary commutative ring, $\Ind(\C_R)$ is the category of $R$-modules in $\Ind(\C)$. This follows by using the free modules on the compact generators and computing their mapping complexes by adjunction. The given $t$-structure extends by filtered colimits to $\Ind(\C)$. Indeed one takes filtered colimits of truncation triangles, using compactness to check orthogonality, and obtains both halves as the filtered colimit closures of the small halves. Truncations on the large category commute with filtered colimits.
+
+On $R$-modules we take the $t$-structure detected by the forgetful functor. To recall the construction, tensor with any vector space is $t$-exact, so the connective truncation receives an $R$-action by its universal property, and one takes the cofiber for the other truncation. The space of maps between the two halves in the required order is contractible by the free module resolution and orthogonality on underlying objects. Truncations still commute with filtered colimits. Flat extension between coefficient rings is $t$-exact since the underlying tensor functor commutes with truncation by a filtered presentation of the flat module by finite free modules. In particular these constructions are transitive over fields once truncations preserve compacts. For the latter assertion the large $t$-structure is again the filtered colimit extension of its restriction by applying the truncations to a presentation by compact objects.
+
+\begin{lemma}\label{mc:test}
+For any $R$ as above an object $V$ of $\Ind(\C_R)$ is compact if and only if $\Map(G_R,V)$ is perfect over $R$. On $\C$, changing the generator changes $\sG$ by bounded factors in both directions.
+\end{lemma}
+\begin{proof}
+Properness gives necessity by testing on the free generators, followed by finite stable operations and retracts. By smoothness the diagonal is a summand of a finite construction from $G^\op\boxtimes G$ by finite sums, cones and shifts. Indeed this exterior product generates the compact bimodules. Evaluate the construction on $V$ after extension of coefficients, so its input terms are shifts of
+\[
+                             \Map(G_R,V)\otimes_R G_R .
+\]
+This proves sufficiency. For the second assertion use a finite construction of either generator from the other and the triangle inequality on total dimension.
+\end{proof}
+
+\subsection{The generic rank estimate}
+Let $L=k(t)$. For $Y\in\C_{\bbP^1}$ put $X=Y_\eta$ and $Y_n=\rg(Y(n))\in\C$, with the evident action on this system by homogeneous polynomials in two variables. If $W$ is any one of the truncation functors, the vector spaces
+\[
+                      V_n=\bigoplus_j\Hom(G,W(Y_n)[j])
+\]
+form a graded $k[x_0,x_1]$-module, with $V_n$ in polynomial degree $n$. Use $W=\id$ as well. We keep track also of the individual cohomological degrees, separately from the polynomial grading. Let $S$ consist of the nonzero homogeneous polynomials.
+
+\begin{lemma}\label{mc:rank}
+Writing $V=\bigoplus_n V_n$, one has
+\begin{align}
+           (S^{-1}V)_0&=\bigoplus_j\Hom(G_L,W(X)[j]),\label{mc:generic}\\
+ \dim_L (S^{-1}V)_0&\le\liminf_{n\to\infty}\frac{\dim_k V_n}n .\label{mc:liminf}
+\end{align}
+The equality \eqref{mc:generic} also holds with $t$-cohomology in place of $W$. For $W=\id$ the limit exists and is $\sz_{G_L}(X)$.
+\end{lemma}
+\begin{proof}
+The underlying ind-object of $X$ is the filtered colimit of the $Y_n$ indexed by denominators of degree $n\ge0$, using multiplication by their quotients as transition maps. In fact one first removes the divisor of a section by taking the colimit over its powers, then takes the union over all denominators. This may be checked by mapping out of $G$, when it is the ordinary computation for a perfect complex on the projective line. Equivalently one can first invert $x_0$ and then the nonzero polynomials in $t=x_1/x_0$. Truncations commute with this colimit and the maps for fractions, proving \eqref{mc:generic} by compactness.
+
+Any $r$ independent vectors in $(S^{-1}V)_0$ can be represented with the same denominator of some degree $e$. Their numerators generate a free graded submodule on $r$ generators of degree $e$, since any homogeneous relation would persist after localization with at least one nonzero coefficient. Thus $\dim V_n\ge r(n-e+1)$ for $n\ge e$. This proves \eqref{mc:liminf}, with no finite generation hypothesis on $V$.
+
+For $W=\id$, take the perfect complex on $\bbP^1$ obtained by mapping from the constant $G$ to $Y$ relatively. For large $n$, Serre vanishing computes the cohomology of its twisted sections by sections of its twisted cohomology sheaves. Their Hilbert polynomials on the line give
+\begin{equation}\label{mc:size}
+                       \sG(Y_n)=n\,\sz_{G_L}(X)+O(1),
+\end{equation}
+as required.
+\end{proof}
+
+Every object $X$ over $L$ is a summand of one of the form $Y_\eta$. Indeed over every open of the line we have localization of perfect categories, also after tensoring with $\C$, and the category over $L$ is the filtered colimit over these opens. The Verdier quotient before idempotent completion embeds fully faithfully with dense image. In particular $X\oplus X[1]$ is of the form $Y_\eta$, by taking the cone of the complementary idempotent in the quotient. These assertions use only ordinary localization for perfect complexes \cite{TT}. We use continuity throughout for limits of affine schemes, where it follows from finite operations and descent of idempotents, and for opens tending to a generic point by restricting to an affine open.
+
+\begin{proof}[Proof of the base change assertion of Theorem~\ref{mc:A}]
+For a finite extension $L/k$, restriction of scalars preserves and detects compactness by Lemma~\ref{mc:test}. It commutes with truncations and multiplies total dimension by $[L:k]$, so \eqref{mc:linear} is retained with the same constant. Separability is unnecessary. In particular the bounded $t$-structure over each closed point of the projective line is available. The argument of Lemma~\ref{mc:support} and Corollary~\ref{mc:line} below, using only this finite extension case, now gives a lift of every $X$ over $k(t)$ to a $Y$ over the line.
+
+For $L=k(t)$ apply Lemma~\ref{mc:rank} to $W=\tau^{\le0}$. Equations \eqref{mc:linear} and \eqref{mc:size} give
+\[
+  \sz_{G_L}(\tau^{\le0} X)
+       \le\liminf_n\frac{\sG(\tau^{\le0}Y_n)}n\le c\,\sz_{G_L}(X).
+\]
+Use Lemma~\ref{mc:test} and the truncation triangle for compactness of both truncations. Even without the lift of $X$ itself, compactness follows by applying this argument to $X\oplus X[1]$ and taking a summand.
+
+Each finitely generated extension is finite over a purely transcendental one. Induction and transitivity give the assertion for such extensions. For arbitrary extensions descend any compact object to a finitely generated extension and use flat base change for truncations. Total dimension over the coefficient field is unchanged by further scalar extension.
+
+Boundedness follows in all cases since the objects of $\C$ are bounded, their free extensions stay bounded, and these generate up to finite stable operations and retracts.
+\end{proof}
+
+\section{Supports and negative groups}\label{mc:reg}
+
+\begin{lemma}\label{mc:support}
+Let $R$ be a regular noetherian local $k$-algebra of finite dimension with residue field $L$. Suppose $\C_L$ has a bounded $t$-structure. Then
+\[
+        \D=\C\otimes_k\Perf_{\{\mathfrak m\}}(R)
+\]
+has a bounded $t$-structure. Restriction $i_*\colon\C_L\to\D$ is $t$-exact and fully faithful on hearts, and the image of the heart generates the target heart by extensions.
+\end{lemma}
+\begin{proof}
+The coefficient category with support is generated by $L$ by the finite length filtration on coherent modules with closed support and regularity. In particular $i_*$ has generating image. For a heart object $P$ of $\C_L$ the object $i^*i_*P$ has a finite filtration with degree-zero quotient $P$ and other pieces
+\[
+                  P\otimes_L\textstyle\bigwedge^j_L(\mathfrak m/\mathfrak m^2)[j],
+                         \qquad j>0,
+\]
+where the shift acts on the whole piece. Use the Postnikov filtration of the bimodule $L\otimes_R L$. Its homotopy is given by the Koszul computation, and the two $L$-actions on each homotopy group agree since they agree on scalars lifted to $R$. This does not require a section of $R\to L$. Consequently between images of heart objects all negative extensions vanish and morphisms in degree zero are precisely the morphisms of the original heart.
+
+Before closing under summands every object is filtered by shifted images of heart objects. Sort the shifts decreasingly starting with the subobject. For adjacent factors $i_*P[d]$, $i_*Q[e]$ with $d<e$ the attaching map vanishes if $d+1<e$. For $d+1=e$ it is the image of a morphism $Q\to P$ of heart objects. Replace the two terms by the shifted images of its kernel and cokernel in that order, with shifts $e,d$, by the truncation of its cone in $\C_L$. This reduces the inversion count. Cutting sorted filtrations gives the truncation triangles since orthogonality holds on their factors, and gives the asserted description of the heart. The resulting bounded $t$-structure implies idempotent completeness, so we obtain the whole of $\D$.
+\end{proof}
+
+\begin{corollary}\label{mc:line}
+If $\C$ has any bounded $t$-structure, every object of $\C_{k(t)}$ extends to the projective line. The same holds for objects on a nonempty open of any regular projective integral curve over $k$.
+\end{corollary}
+\begin{proof}
+The argument for finite extensions in \S\ref{mc:base} preserves the bounded $t$-structure without \eqref{mc:linear}. The category with support in a finite set of closed points is the sum of the local categories in Lemma~\ref{mc:support} by excision. Its $K_{-1}$ vanishes by \cite[Theorem 1.1]{AGH}. Thus restriction is surjective on $K_0$. By Thomason's theorem \cite[Theorem 2.1]{Th} the dense full stable image of the Verdier quotient contains every object. For the generic point take a filtered colimit.
+\end{proof}
+
+\begin{proof}[Negative groups in Theorem~\ref{mc:A}]
+We have $K_{-1}(\C_L)=0$ for every $L$ by \cite{AGH}. For every integer $j$ the map
+\[
+       K_{j-1}(\C_L)\longrightarrow K_j(\C_{L(t)}),\qquad
+                           z\longmapsto [t]z
+\]
+is split injective. Use the localization boundary for $L[t]_{(t)}$ and then restriction from the category with closed support to $\C_L$, forgetting the action of $t$. The latter functor takes compact objects to compact objects since a perfect complex with closed support has finite total dimension over $L$. The boundary of $[t]$ is the class of the residue field, with the boundary convention given by the cofiber of multiplication by $t$. Compatibility with the right action of $K(\C_L)$ gives the assertion in all degrees. Iterating this split injection into degree $-1$ proves the result.
+\end{proof}
+
+\subsection{Regular bases}
+Here we use the integral polynomial invariance theorem of \cite[Theorems A and B]{PolInt}. In the notation of Lemma~\ref{mc:support} it gives
+\[
+                      K(\D)\xrightarrow{\sim}\kh(\D).
+\]
+Indeed it gives invariance under adjoining any number of polynomial variables for the regular affine and the complementary open. On regular noetherian affines use homotopy invariance of the base \cite{Qu} and \cite{PolInt}, applied to the smooth proper category over that base. Use Zariski descent for the open and take the fiber for closed support. Here $\kh$ denotes homotopy $K$-theory formed using the algebraic simplices. Likewise $K(\C_L)\to\kh(\C_L)$ is an equivalence. By the theorem of the heart and dévissage for $\kh$ \cite[Theorems 0.1 and 0.2]{EfKH}, Lemma~\ref{mc:support} gives
+\begin{equation}\label{mc:pur}
+                          i_*\colon K(\C_L)\xrightarrow{\sim} K(\D).
+\end{equation}
+Indeed the comparison on the two bounded derived hearts is induced by the exact functor on hearts, by naturality of their realizations. In particular this argument permits inseparable residue fields.
+
+\begin{proof}[Proof of Theorem~\ref{mc:B}]
+Filter the category with support in a closed subset $Z$ by support in dimension at most $j$, for $-1\le j\le\dim X$. Before tensoring with $\C$, the successive Verdier quotients up to summands are
+\[
+     \bigoplus_{\substack{x\in Z\\ \dim\overline{\{x\}}=j}}
+                 \Perf_{\{x\}}(\OO_{X,x}) .
+\]
+This is localization for perfect complexes \cite{TT}. To recall the description, take finite unions of the closures in question and then remove closed subsets of smaller dimension. Near their generic points the components are disjoint. Restriction and the filtered colimit give the displayed local terms. Perfect complexes and their maps there spread to neighborhoods, and the support condition spreads after shrinking since the complexes have bounded coherent cohomology. Excision identifies the categories with a fixed closed support on any neighborhood. These arguments also give the formula by using bounded coherent complexes on the regular scheme.
+
+Tensoring with $\C$ preserves the localization sequences. Each local term after tensoring has connective $K$-theory by \eqref{mc:pur} and Theorem~\ref{mc:A}. Localization, filtered colimits and induction prove connectivity. Take $Z=X$ for the assertion on $X$ itself. For $Z=X\setminus U$ use surjectivity on $K_0$ and density as in Corollary~\ref{mc:line}.
+\end{proof}
+
+\begin{remark}
+The same regular-base conclusion holds whenever $\C_L$ admits some bounded $t$-structure for every $L/k$. Compatibility between the $t$-structures is unnecessary for \eqref{mc:pur} and for the argument by split injections. Theorem~\ref{mc:A} gives a specified $t$-structure and a fixed dimension estimate after every extension.
+\end{remark}
+
+\section{Dimension and mass}\label{mc:mass}
+
+We now fix a locally finite stability condition on $\C$ \cite{Brid}. Write $\tau_{>s}$ for projection to phases strictly above $s$, that is, the connective truncation with respect to the heart $\PP((s,s+1])$. When $s$ varies these projections are nested. We omit the zero category in arguments involving a nonzero generator.
+
+\begin{lemma}\label{mc:bound}
+There is a $b$ such that $m_\sigma\le b\sG$. Condition \eqref{mc:MH} is equivalent to the existence of $a>0$ with $a\sG\le m_\sigma$.
+\end{lemma}
+\begin{proof}
+Mass is additive on direct sums and subadditive on triangles by \cite[Proposition 3.3]{Ik}. For the upper estimate evaluate the finite construction of the diagonal in Lemma~\ref{mc:test}. Its initial terms on $E$ have mass $\sG(E)m_\sigma(G)$.
+
+Suppose \eqref{mc:MH} holds. Shift any semistable $T$ to phase in $(0,1]$. Only a fixed finite set of $j$ can contribute to $\Hom(G,T[j])$, by phase orthogonality using the least phase of $G$ and the largest phase of its Serre translate. Apply \eqref{mc:MH} to those shifts of $G$, then use shift invariance and the Harder--Narasimhan filtration of a general object. This gives the lower estimate. Conversely for a fixed $A$ use a finite construction of $A$ from $G$ as in Lemma~\ref{mc:test}.
+\end{proof}
+
+For a finite partition $\mathcal I$ of $\RR$ by successive cuts into intervals open on the left and closed on the right, let $\tau_I$ be the corresponding interval projections for $I\in\mathcal I$. This includes unbounded intervals. By the lemma, under \eqref{mc:MH} one has
+\begin{equation}\label{mc:sum}
+                 \sum_{I\in\mathcal I}\sG(\tau_I E)
+                           \le (b/a)\sG(E).
+\end{equation}
+Indeed the masses on the pieces sum to $m_\sigma(E)$.
+
+\begin{proposition}\label{mc:cuts}
+Under \eqref{mc:MH} the phase cuts induce a slicing on $\C_L$ over every field $L/k$, with the bound \eqref{mc:sum} for $G_L$ and the same constants. These slicings are compatible under extension. Over a finite extension restriction preserves the slicing.
+\end{proposition}
+\begin{proof}
+Every separate cut induces a bounded $t$-structure by Theorem~\ref{mc:A}. The relations among the cuts, including nesting, hold in the ind-category and are preserved on modules. Write $\tau_I$ also for the resulting interval projections. They are formed by successive truncations. Inequality \eqref{mc:sum} passes to $k(t)$ by applying Lemma~\ref{mc:rank} simultaneously to the finitely many functors $\tau_I$. Its proof applies to these composites since they are additive and commute with filtered colimits. Use \eqref{mc:size} and Corollary~\ref{mc:line}. As before, finite extensions use restriction and the general case follows by transitivity and continuity.
+
+For a compact $X$ over $L$ the interval projections are supported in a bounded range of phases. This follows by finite constructions from constant objects and the phase bounds on these objects. At most $(b/a)\sz_{G_L}(X)$ pieces can be nonzero in any finite partition, since the size is a positive integer on nonzero objects. Choose a partition attaining the maximal number of nonzero pieces. On further subdivision each such piece $T$ has exactly one nonzero part and that part is $T$. Thus $T$ has a single cut value $\phi$, with $T$ in phases $>s$ for all $s<\phi$ and in phases $\le s$ for all $s>\phi$. It lies in phases $\le\phi$ also. In fact
+\[
+           \tau_{>\phi}T=\colim_{\ee\downarrow0}\tau_{>\phi+\ee}T .
+\]
+This holds on $\C$ by the finite filtration, hence on $\Ind(\C)$ by filtered colimits, and therefore on $L$-modules by forgetting. The right side here is zero.
+
+These single values define the slicing. Orthogonality and compatibility with shift follow from those of the cuts. The filtration from the partition, in descending order of phases, is the required Harder--Narasimhan filtration. Pieces at a common phase are extension closed by the description in terms of cuts. Extension of scalars commutes with all projections and detects the zero object. Restriction along finite extensions preserves compactness and cuts, proving the last assertions.
+\end{proof}
+
+We have yet to verify the phase of the charge, local finiteness and the two separate constants in the inequalities on mass.
+
+
+\section{The charge on a family}\label{mc:charge}
+
+We give a construction that applies even when a homomorphism is not given by Euler pairings. Let $z\colon K_0(\C)\to V$ be a homomorphism to a normed real vector space such that
+\begin{equation}\label{mc:value}
+                          \|z(E)\|\le B\,\sG(E).
+\end{equation}
+A charge $Z$ as in Lemma~\ref{mc:bound} satisfies this whether or not \eqref{mc:MH} holds.
+
+\begin{proposition}\label{mc:extendZ}
+Suppose $\C$ has a bounded $t$-structure. There are unique homomorphisms $z_L$ on $K_0(\C_L)$, extending $z$, compatible with field extensions, giving locally constant values on finite type families and satisfying
+\begin{equation}\label{mc:norm}
+             z_F(\res_{L/F}E)=[L:F]\,z_L(E)
+                       \qquad(k\subset F\subset L,\ [L:F]<\infty).
+\end{equation}
+They satisfy \eqref{mc:value} with $G_L$ and the same $B$.
+\end{proposition}
+\begin{proof}
+For finite extensions use the required formula. This is compatible with extension in towers since extension followed by restriction is a direct sum of copies. It gives $z_{\bar k}$ by continuity for an algebraic closure $\bar k$, with the same bound and invariant under the automorphisms over $k$. The bounded $t$-structure extends to $\C_{\bar k}$ by finite extensions and filtered colimits, with no need of the bound \eqref{mc:linear}.
+
+Over $\bar k$ consider a family $P$ on a smooth connected projective curve $D$. Evaluation of $z_{\bar k}$ on $P_x$ gives a homomorphism on zero-cycles factoring through $\Pic(D)$, by applying $z_{\bar k}$ after the functor
+\[
+                    T\longmapsto \rg(P\otimes T).
+\]
+Indeed linearly equivalent effective divisors give equal structure sheaf classes. The values on points are uniformly bounded by \eqref{mc:value} because the complex obtained by mapping from the constant generator to $P$ is perfect on $D$. A homomorphism with this bound vanishes on the degree-zero part. Fix a divisor $A$ of degree at least the genus. For any points $x,y$ and positive integer $n$, the class of $A+n(x-y)$ has an effective representative by Riemann--Roch. This bounds $n\|z_{\bar k}(P_x)-z_{\bar k}(P_y)\|$ independently of $n$.
+
+Over a nonempty open of such a curve extend the family by Corollary~\ref{mc:line}. Normalization and chains of curves then give constancy on closed points of any connected scheme of finite type over $\bar k$. We recall the geometric fact being used. On an integral quasi-projective variety over an algebraically closed field two closed points lie on an integral curve when the dimension is positive. One can cut successively by general hyperplanes of a sufficiently high embedding through the two points, using Bertini irreducibility away from the base points, or use a very ample system on their blowup and project back. Affine opens and the intersections of components suffice for the connected assertion.
+
+On an integral scheme of finite type over $k$, the geometric irreducible components are permuted transitively by the absolute Galois group, as can be seen over the generic point by first passing to finite Galois extensions. Purely inseparable extension is a universal homeomorphism. Thus the normalized values on all closed points agree by the preceding paragraph and invariance of $z_{\bar k}$. In identifying these values we use that for a closed point the normalized restriction formula agrees with scalar extension to $\bar k$ along each embedding.
+
+For a finitely generated extension $L/k$, spread an object over an integral affine scheme with function field $L$ and use this common value. Two spreads agree after pulling back to an open in a common integral refinement, by continuity. Triangles spread by the same argument, so this gives a homomorphism. In a tower, pull back a spread by a dominant morphism after shrinking the source. A closed point maps to a closed point, proving compatibility. For arbitrary extensions use filtered colimits. On every integral finite type family the value at every point equals the value at its generic point, by applying the construction to the closure of that point. Intersections of components thus give local constancy. The bound passes by choosing a closed point where the relative mapping complex has the same cohomology dimensions as at the generic point.
+
+For \eqref{mc:norm} with $F$ finitely generated, spread the finite extension as a finite free algebra of the same rank on an affine open and spread the object, shrinking further as necessary. Restriction to the base preserves compactness and commutes with specialization. Over a geometric closed point a composition series of the fiber algebra filters the restricted family by its fibers at geometric points with their lengths. The total length is the degree, giving \eqref{mc:norm}. A finite extension of an arbitrary field over $k$, including an object on it, descends to such a finite extension of finitely generated fields by descending a basis, its multiplication table and the finite object data. The descended algebra is a field since it embeds in the given field. This proves the formula in general. Uniqueness follows from the same spreads.
+
+We will also use the local constancy for families over an arbitrary extension of $k$. A finite type family there descends to a finite type scheme and family over $k$ by finite presentation, and the assertion then follows by pullback. One may work on affines, where the last descent amounts to finite operations and splitting idempotents.
+\end{proof}
+
+If $z$ is numerical, its extension can more simply be obtained by the same linear combination of Euler pairings with constant objects. Indeed the numerical group of a smooth proper category has finite rank by the trace formula in characteristic zero and \cite[Theorem 6.1]{TabN} in positive characteristic, passing to the perfect closure for the rank bound if necessary. Extension preserves the original Euler matrices. Finitely many columns therefore detect the numerical group over $\QQ$. Each such pairing satisfies \eqref{mc:norm} and has locally constant values in families, so this description follows by uniqueness.
+
+
+\section{Convexity and a summability argument}\label{mc:convex}
+
+We work first over the ground field with its given stability condition. For the heart $\PP((s,s+1])$ let $H_s^i$ denote cohomology, and let $h=\Im(e^{-\pi\sqrt{-1}s}Z)$ on this heart. It is additive, nonnegative, and may vanish on nonzero objects. Then
+\begin{equation}\label{mc:projected}
+                 h(H_s^i(E))=b_{s-i}(E),\qquad
+                 m(E)=\frac{\pi}{2}\int_\RR b_s(E)\,ds .
+\end{equation}
+The first equality follows by shifting phases into the heart, the second by integrating each sine on a unit interval. In particular $b_s$ is subadditive on triangles by the long exact sequence in the heart.
+
+For $Y$ on $\bbP^1$ use $Y_n$ as in \S\ref{mc:base}. Fix $s$ and put
+\[
+       M_i(n)=H_s^i(Y_n),\quad a_i(n)=h(M_i(n)),\qquad
+       e_i(n)=h\big(\ker(M_i(n)\to M_i(n+1)^2)\big),
+\]
+using the two coordinates for the map.
+
+\begin{lemma}\label{mc:euler}
+For every $n\in\ZZ$,
+\begin{equation}\label{mc:second}
+         a_i(n+1)-2a_i(n)+a_i(n-1)=e_i(n-1)+e_{i+1}(n-1).
+\end{equation}
+Consequently $\sum_{n\ge0} e_i(n)<\infty$ and $a_i(n)/n$ has a finite limit as $n\to+\infty$.
+\end{lemma}
+\begin{proof}
+Apply the heart cohomology functors to the triangle
+\[
+                  Y_{n-1}\longrightarrow Y_n^2\longrightarrow Y_{n+1}.
+\]
+The kernel of the first arrow on $M_i$ and the cokernel of the second have values $e_i(n-1)$ and $e_{i+1}(n-1)$ respectively. This proves \eqref{mc:second}. The successive differences are increasing and bounded above since $a_i(n)\le m(Y_n)=O(n)$ by Lemma~\ref{mc:bound} and \eqref{mc:size}. Take their limit and sum \eqref{mc:second}.
+\end{proof}
+
+\begin{proposition}\label{mc:small}
+If $H_s^i(Y_\eta)=0$ in the induced $t$-structure on $\Ind(\C_{k(t)})$, then $a_i(n)=o(n)$.
+\end{proposition}
+\begin{proof}
+Fix $r\ge 1$. By compactness of $M_i(r)$ and the filtered colimit in the proof of Lemma~\ref{mc:rank}, there is a nonzero homogeneous polynomial $f$ of some degree $d$ killing the map out of this stage, in the sense that
+\[
+                        f\colon M_i(r)\longrightarrow M_i(r+d)
+                             \quad\text{is zero}.
+\]
+Here, for example, regard the stage $M_i(r)$ as the numerator at denominator $x_0^r$. For $n\ge r$ let $U_n$ be the sum of the images of $M_i(r)$ under multiplication by monomials of degree $n-r$. Then $fU_n=0$. In the triangle for multiplication by $f$ on $Y(n)$ the cone after sections is the complex of sections of $Y(n+d)$ restricted to the zero divisor of $f$. Its isomorphism class is independent of $n$ since any invertible sheaf on this finite scheme is trivial. Thus
+\begin{equation}\label{mc:uniform}
+                      h(U_n)\le h(\ker(f\mid M_i(n)))\le C_f
+\end{equation}
+by the long exact sequence.
+
+The new generators in degree $j>r$ have total value
+\[
+        h\big(\coker(M_i(j-1)^2\to M_i(j))\big)=e_{i+1}(j-2).
+\]
+More precisely, filter $M_i(n)$ by the sums of images of all monomials out of $M_i(j)$ for $j=r,\ldots,n$. Each sum contains its predecessor. After dividing by the preceding sum, the maps from $M_i(j)$ factor through the displayed cokernel. There are $n-j+1$ monomials of degree $n-j$. Consequently
+\[
+       a_i(n)\le C_f+\sum_{j=r+1}^n (n-j+1)e_{i+1}(j-2).
+\]
+Divide by $n$, take the upper limit, and let $r$ tend to infinity. The tails tend to zero by Lemma~\ref{mc:euler}.
+\end{proof}
+
+In particular no finite generation of a graded object in a polynomial category over the heart is asserted. The sum of the values of its successive cokernels suffices.
+
+
+\section{The generic fiber of a pencil}\label{mc:genericmass}
+
+Use the charge $Z_L$ of Proposition~\ref{mc:extendZ} and assume \eqref{mc:MH}. We prove base change of stability first for $L=k(t)$. For $E\in\C$ write
+\[
+                      \mu_E=\sum_\phi |Z(E_\phi)|\,\delta_\phi .
+\]
+Thus $b_s$ integrates the function $\psi_s$ equal to $\sin(\pi(u-s))$ for $s<u<s+1$ and zero elsewhere. For a fixed $Y$ the measures $\mu_{Y_n}$ have support in one compact interval. For example, build $Y$ from $G$ tensored with $\OO$ and $\OO(-1)$ using the projective bundle decomposition, and apply twisted sections. The initial terms are sums of shifts of $G$ in a fixed range, up to the fixed shifts of the construction. Bounds on phases pass to extensions and summands.
+
+\begin{lemma}\label{mc:atom}
+Let $0\ne X\in\C_L$ have a single phase $\phi$ for the slicing of Proposition~\ref{mc:cuts}. Then $Z_L(X)\in\RR_{>0}e^{\pi\sqrt{-1}\phi}$. For any $Y$ with generic fiber $X$ one has weak convergence of measures
+\[
+                      \frac1n\mu_{Y_n}\longrightarrow
+                                      |Z_L(X)|\,\delta_\phi .
+\]
+\end{lemma}
+\begin{proof}
+Use Corollary~\ref{mc:line} to choose $Y$. The measures on the left have uniformly bounded mass by \eqref{mc:size} and Lemma~\ref{mc:bound}. Take a subsequential weak limit. For every $s$ for which $[s,s+1]$ avoids $\phi$, $H_s^0(X)$ is zero, so the limit integrates $\psi_s$ to zero by Proposition~\ref{mc:small}. Nonnegativity and these open intervals imply that it is supported at $\phi$. It has mass at least $a\sz_{G_L}(X)>0$ by \eqref{mc:size}. Finally
+\[
+                    Z(Y_n)=Z(Y_0)+nZ_L(X)
+\]
+by taking the section vanishing at a rational point and using Proposition~\ref{mc:extendZ}. Integrating $u\mapsto e^{\pi\sqrt{-1}u}$ in the limit gives the result, including uniqueness of the limit.
+\end{proof}
+
+We give the passage from one phase to many in detail, since a loss in the leading coefficient would affect both the dimension bounds and the specialization argument.
+
+\begin{proposition}\label{mc:asymp}
+For arbitrary $X=Y_\eta$ the measures $\mu_{Y_n}/n$ converge weakly to $\mu_X$ for the induced slicing and charge. In particular \eqref{mc:limits} holds.
+\end{proposition}
+\begin{proof}
+For fixed $s$ and $i$ consider the limit of $h(H_s^i(Y_n))/n$. It depends only on the generic fiber. Indeed an isomorphism of generic fibers extends to a map $Y\to Y'(d)$ for a sufficiently large twist $d$, by clearing denominators in the relative mapping complex. The cone has support on a finite set of points and its twisted sections have bounded size. To see this, restrict to a neighborhood of the support on which the twisting line is trivial. Excision identifies sections with those on that neighborhood. The long exact sequence then bounds in both directions the difference of the two $h$-values by a constant. Shifting the index by $d$ does not change the limit, by Lemma~\ref{mc:euler}.
+
+We may therefore choose a lift together with the finite $t$-cohomology filtration of $X$ for the cut $s$. In detail, choose lifts of all $H_s^j(X)[-j]$ by Corollary~\ref{mc:line}. Form the successive extension triangles, clearing denominators on the attaching maps by twists. The previous stage of the filtration can be twisted as a whole, which has no effect on the limits.
+
+For a lifted piece $P$ of $H_s^j(X)[-j]$ all the limits except possibly the $j$th vanish by Proposition~\ref{mc:small}. The $j$th one is
+\[
+ \lim_{n\to\infty}\frac{h(H_s^j(P_n))}{n}
+       =(-1)^j\Im(e^{-\pi\sqrt{-1}s}Z_L(P_\eta))
+       =\Im(e^{-\pi\sqrt{-1}s}Z_L(H_s^j(X))).
+\]
+Use the alternating sum of the values, the formula for $Z(P_n)$ and the uniform range of phases. In the ordered filtration these limits add in each degree. In fact when attaching the $j$th piece to the previous terms in degrees $<j$, every connecting map from cohomology of the piece in degree $l$ to the previous cohomology in degree $l+1$ has image of value $o(n)$. If $l\ne j$ this follows from its source, and if $l=j$ from its target by induction. This proves the assertion by exactness and additivity of $h$ on the heart.
+
+In degree zero this gives the first formula of \eqref{mc:limits}, using Lemma~\ref{mc:atom} to identify the charge on each phase. The second follows by \eqref{mc:projected} and bounded convergence. For weak convergence any subsequential limit gives the same integrals of every $\psi_s$ as $\mu_X$. These tests separate compactly supported measures. For example the Fourier transform of their difference times the transform of the reflected $\psi_0$ vanishes, and the latter transform is nonzero near zero. The transform of a compactly supported measure is entire. This proves uniqueness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mc:C}\textup{(i),(ii)}]
+The assertion on cuts has been proved in Proposition~\ref{mc:cuts}. Over $k(t)$ Lemma~\ref{mc:atom} verifies the phase of every charge, and Proposition~\ref{mc:asymp} and \eqref{mc:size} give the same constants $a,b$. Over a finite extension use restriction for the slicing and \eqref{mc:norm} for the charge. Restriction multiplies both size and mass by the degree. This works over any intermediate field. Passing through towers as in Theorem~\ref{mc:A} gives the assertions for arbitrary extensions. In the final filtered colimit step, take an object defined at a finitely generated stage, and extend its finite filtration by the compatibility of all phase cuts and charges.
+
+Local finiteness follows from $a>0$. For an interval of length less than one, projection of the charge to the direction of its middle bounds mass below up to a fixed positive factor. Thus every nonzero strict subquotient in that interval contributes at least a fixed positive amount to an additive real functional. Each object has finite length there. For a numerical charge, numericality after extension follows from \S\ref{mc:charge}. Fix a basis of Euler tests for the full numerical group over $L$. The absolute value of each test is bounded by a constant times $\sz_{G_L}$ since $G_L$ generates, using Serre duality for tests in the other variable. Hence for semistable $T$ the norm of the numerical class is bounded by a constant times $|Z_L(T)|$, giving the support property.
+\end{proof}
+
+Two further formulas will be useful. For $n\to+\infty$, one has
+\begin{equation}\label{mc:sign}
+         \lim_n b_s(Y_{-n}[1])/n=b_s(Y_\eta),
+          \qquad \lim_n m(Y_{-n}[1])/n=m(Y_\eta).
+\end{equation}
+Indeed the two pure powers of the coordinates give a triangle $Y_{-n}\to Y_0^2\to Y_n$. Rotation and subadditivity bound the difference of the values on $Y_{-n}[1]$ and $Y_n$ by a constant. Also for a rational point $p$,
+\begin{equation}\label{mc:excess}
+          b_s(Y_p)\ge b_s(Y_\eta),\qquad m(Y_p)\ge m(Y_\eta).
+\end{equation}
+This follows from $Y_n\to Y_{n+1}\to Y_p$ by subadditivity and the limits. Both functions are convex on the integer twists by Lemma~\ref{mc:euler} and integration.
+
+
+\section{Specialization and finite sets of charges}\label{mc:family}
+
+In this section use either $b_s$ with a fixed $s$, or mass $m$, and denote the chosen function by $b'$. The letter $s$ in $b_s$ is a real number, unrelated to a scheme point.
+
+\begin{lemma}\label{mc:finiteset}
+For a family $E\in\C_X$ over a scheme of finite type over $k$, only finitely many Harder--Narasimhan types of phases and charges occur, even after field extension.
+\end{lemma}
+\begin{proof}
+The sizes of the fibers are uniformly bounded since the relative mapping complex from $G$ is perfect. The phases lie in a fixed interval by a finite construction from $G$ on each of finitely many affines. In detail this construction there uses $G$ with free coefficients, with finitely many cones, shifts and retracts, and the phase bounds on the constants are unchanged by field extension. By Theorem~\ref{mc:C}(ii), the sum of the sizes of the factors is uniformly bounded. For their individual mapping complexes from $G$ there is a common amplitude bound by the argument with the Serre functor in Lemma~\ref{mc:bound}, since the Serre kernel extends to a Serre kernel by base change.
+
+Recall that the objects, over all extensions, with fixed bounds on size and amplitude of the mapping complex from $G$ occur in finitely many families over affine schemes of finite type. This boundedness is also used in \cite[proof of Theorem 2.35]{HLR}. Here is a direct argument. Evaluate the finite construction in Lemma~\ref{mc:test}. The initial terms are drawn from a finite list of sums of shifts of $G$ since complexes over a field split. Parameterize the cones in turn. For two families the relative mapping complex is perfect, by testing on pure objects and using properness. Stratify into finitely many locally closed affines on which its cohomology is locally free and commutes with passage to fibers. This follows by taking constant ranks in a bounded complex of vector bundles on reduced strata. The degree-zero morphisms are then parameterized by the total space of a vector bundle. On affine charts the universal degree-zero class is represented by a morphism, so take its cofiber. Likewise to parameterize a retract, impose the equation $e^2=e$ on the parameter space of endomorphisms. On affine charts it is an identity in the homotopy category and splits there by idempotent completeness. This constructs finitely many families containing all possibilities on field-valued points.
+
+Proposition~\ref{mc:extendZ} gives finitely many charges on the resulting families. The charge of each factor determines its phase up to even integral translation, with only finitely many possibilities in the fixed interval. The bound on the sum of sizes bounds the number of factors. This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{mc:spec}
+For points $u,v$ of $X$ with $v\in\overline{\{u\}}$ one has
+\[
+                           b'(E_v)\ge b'(E_u).
+\]
+\end{proposition}
+\begin{proof}
+First consider a family on an integral curve over an algebraically closed field, and compare its generic fiber with a closed point. Pass to the normalization and extend to a smooth projective curve $D$ by Corollary~\ref{mc:line}. Choose a finite map $f\colon D\to\bbP^1$ of degree $d$ with its only pole at the chosen point $p$, by Riemann--Roch. The generic fiber of the pushforward has value $d\,b'(E_\eta)$ by finite restriction of scalars. The fiber at infinity is filtered by $d$ copies of $E_p$ since the map is flat and the fiber has length $d$ at $p$. The formation of this pushforward and the fiber formula follow on pure objects from the usual ones, and hence on all objects. Subadditivity and \eqref{mc:excess} give the desired inequality.
+
+For the general case replace $X$ by the reduced closure of $u$. After extension to a sufficiently large algebraically closed field take closed lifts of $v$ and $u$ on a common irreducible component. Indeed choose a component through a geometric point over $v$. It dominates $X$ by flatness of field extension, and after enlarging the algebraically closed field it has a rational point over $u$. Join the two points by an integral curve as in \S\ref{mc:charge}, using an affine neighborhood of $v$ in $X$. If the lifts agree there is nothing to prove. The generic point of this curve maps to $u$ since its image contains $u$ after specialization. Apply the curve assertion, using preservation of the filtration and charge by field extension.
+\end{proof}
+
+We will prove that $b'$ takes its generic value on a dense open in every integral family. Specialization alone would not give this assertion. It is important here that the family may be parameterized by a scheme of dimension greater than one.
+
+
+\section{Interpolation by complete intersections}\label{mc:inter}
+
+We work for the moment over an algebraically closed field. Put $V=(\bbP^1)^d$ with $d>0$. For a vector $n$ of positive integers write $\OO(n)=\boxtimes_r\OO(n_r)$ and $p(n)=\prod_r n_r$.
+
+\begin{lemma}\label{mc:impose}
+In every dense subset of the closed points of $V$ we may choose
+\[
+                    q(n)=\prod_r(n_r+1)-d
+\]
+distinct points lying in a reduced complete intersection $D$ of $d$ members of $|\OO(n)|$. The intersection has length $d!\,p(n)$.
+\end{lemma}
+\begin{proof}
+A general tuple of $d$ sections cuts out such a reduced intersection by very ampleness and Bertini smoothness. The length is given by the top self-intersection. For this tuple the subspace of sections vanishing on $D$ has dimension $d$. Indeed, in the Koszul resolution of the ideal twisted by $\OO(n)$, the terms before $\OO^d$ are sums of $\OO(-j n)$ with $j>0$. These have cohomology only possibly in degree $d$ by Künneth, and there are only $d-1$ steps before $\OO^d$.
+
+Thus some $q(n)$ points of $D$ impose independent conditions. Ordered tuples of distinct points imposing this many independent conditions form an open set of $V^{q(n)}$, and there the kernels of evaluation give a rank $d$ bundle of sections. The condition that a basis cuts out a reduced finite intersection is open, by properness and the rank test on the differentials at common zeros, and is independent of the basis. The tuple just constructed shows this open is nonempty. A Cartesian power of a dense subset of closed points is dense, as is seen by fixing one coordinate at a time. This proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{mc:box}
+Let $Y\in\C_V$. There is a dense open over which $b'(Y_x)=b'(Y_\eta)$.
+\end{proposition}
+\begin{proof}
+Write $c=b'(Y_\eta)$. By Lemma~\ref{mc:finiteset} and Proposition~\ref{mc:spec} it suffices to exclude a dense subset of closed points where $b'(Y_x)\ge c+\ee$ for some $\ee>0$. Indeed a point with a larger value specializes to closed points of at least that value on every open in which it lies.
+
+Suppose given such a subset. Choose $D$ as in Lemma~\ref{mc:impose}. Fix real numbers $r-1<\alpha_r<r$ for $1\le r\le d$ and let $N_r=\lfloor\alpha_r n_r\rfloor$. Tensor the Koszul complex of $D$ with $Y(N)$ and take sections. The value of $b'$ on the result is the sum over the points of $D$, since $D$ is reduced and the twist does not affect the fibers. Thus
+\begin{equation}\label{mc:interp}
+ d!\,p(n)c+q(n)\ee\ \le\
+  \sum_{j=0}^d\binom dj
+                   b'\big(\rg(Y(N-jn))[j]\big).
+\end{equation}
+The upper bound uses subadditivity on the successive pieces of the complex. Although $D$ varies with the interpolation points, the right side depends only on $Y$ and $n$.
+
+Divide by $p(n)$ and take successive limits, first in $n_1$, then in $n_2$, and so on. For a fixed $j$ the first $j$ twists have negative leading coefficient and the others positive. By \eqref{mc:limits} and \eqref{mc:sign},
+\[
+  \lim_{n_d\to\infty}\cdots\lim_{n_1\to\infty}
+       \frac{b'(\rg(Y(N-jn))[j])}{p(n)}
+                          = c\prod_{r=1}^d|\alpha_r-j|.
+\]
+Indeed at each step take sections on all remaining factors first and apply the line formula to the current factor. Restriction to its generic point commutes with those other sections by flat base change. A negative twist uses one of the $j$ shifts in \eqref{mc:sign}. After the last step the shifts have all been used, giving the same function $b'$ on the generic fiber in every term.
+
+The coefficient of $c$ on the right of \eqref{mc:interp} after division and passage to the limits is
+\[
+   \sum_{j=0}^d \binom dj\prod_r|\alpha_r-j|
+     =\sum_{j=0}^d(-1)^j\binom dj\prod_r(\alpha_r-j)=d!
+\]
+by finite differences. On the left $q(n)/p(n)$ tends to one. This contradicts $\ee>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mc:C}\textup{(iii)}]
+The charge was treated in Proposition~\ref{mc:extendZ}. Over an algebraically closed field let $X$ be integral of dimension $d>0$. After shrinking, a separating transcendence basis gives a finite étale map $f\colon X\to U$ of degree $l$ to a dense open of $V$. Indeed one can shrink the target after passing to an affine presentation of the finite field extension. Let $Q=f_*E$. On $U$ its generic value is $l\,b'(E_\eta)$ by finite restriction of scalars. On closed fibers it is the sum of the values on the $l$ preimages.
+
+The object $Q\oplus Q[1]$ extends to $V$ by density of localization. Apply Proposition~\ref{mc:box} to this extension. On $U$ the two summands separately have values at least their respective generic values by Proposition~\ref{mc:spec}. Since $b'$ is additive on direct sums, $Q$ has constant generic value on a dense open. On closed points above that open equality must hold separately for each preimage by the same proposition. It holds there on all points by specialization to closed points. This proves the dense open assertion, also immediate in dimension zero.
+
+Noetherian induction gives constructibility of $b'$, and Proposition~\ref{mc:spec} now gives upper semicontinuity. This descends to any field, by extending to an algebraic closure and using the surjective closed projection and compatibility with field extensions. Constructibility follows there as well from the finite set of values and upper semicontinuity.
+
+The finitely many phase measures in Lemma~\ref{mc:finiteset} are distinguished by finitely many tests $b_s$, by the separation argument in Proposition~\ref{mc:asymp}. The measure determines the phases and charges, proving constructibility of the type. If a fiber at a point has phases in an interval, a generization cannot have a phase outside the closed interval, by Proposition~\ref{mc:spec} using a sine test vanishing on the original support and positive on that phase. An excluded endpoint cannot appear either, since the original finite support is a positive distance from that endpoint. This argument applies also to a single phase, and to the empty support by the mass test. The interval locus is constructible and stable under generization, hence open.
+\end{proof}
+
+\begin{corollary}
+For any real $s$ and any family on $\bbP^1$ over an algebraically closed field one has
+\[
+      \sum_{p\in\bbP^1(k)}\big(b_s(Y_p)-b_s(Y_\eta)\big)
+                       \le b_{s-1}(Y_0^\prime)+b_s(Y_0^\prime),
+                   \qquad Y_0^\prime=\rg(Y).
+\]
+Here the prime distinguishes sections from a fiber. The analogous upper bound for mass is $2m(Y_0^\prime)$.
+\end{corollary}
+\begin{proof}
+Take a section vanishing at a finite set of $l$ distinct points, and use the triangle for its multiplication from twist zero to twist $l$. The value on the fibers is at most $b_s(Y_l)+b_s(Y_0^\prime[1])$ in the notation for sections. Each of the first $l$ differences in $b_s$ on sections is at most $b_s(Y_\eta)$ by convexity and \eqref{mc:limits}. Use $b_s(Y_0^\prime[1])=b_{s-1}(Y_0^\prime)$ and take the supremum. For mass use shift invariance.
+\end{proof}
+
+\begin{thebibliography}{AMMN}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[BLM$^+$]{BLM} A. Bayer, M. Lahoz, E. Macrì, H. Nuer, A. Perry and P. Stellari, \bibpaper{1902.08184}{Stability conditions in families}
+\bibitem[Br]{Brid} T. Bridgeland, \bibpaper{math/0212237}{Stability conditions on triangulated categories}
+\bibitem[Ef]{EfKH} A. I. Efimov, \href{https://arxiv.org/pdf/2603.08653\#page=3}{\emph{Theorem of the heart for Weibel's homotopy $K$-theory}}, Theorem 0.1 and Corollary 0.4, \arxiv{2603.08653}.
+\bibitem[HLR]{HLR} D. Halpern-Leistner and A.-A. Robotis, \bibpaper{2501.00710}{The space of augmented stability conditions}
+\bibitem[Ik]{Ik} A. Ikeda, \bibpaper{1612.00995}{Mass growth of objects and categorical entropy}
+\bibitem[LLL$^+$]{LLL} C. Li, Z. Liu, Z. Liu, E. Macrì, A. Perry, P. Stellari and X. Zhao, \bibpaper{2607.28411}{Stability conditions and moduli spaces on projective families}
+\bibitem[PI]{PolInt} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[Qu]{Qu} D. Quillen, \href{https://doi.org/10.1007/BFb0067053}{\emph{Higher algebraic $K$-theory I}}, Lecture Notes in Math. \textbf{341} (1973), 85--147.
+\bibitem[TT]{TT} R. W. Thomason and T. Trobaugh, \href{https://www.preschema.com/teaching/2020-ss/kdescent/refs/Thomason-Trobaugh\%20-\%20Higher\%20algebraic\%20K-theory\%20of\%20schemes.pdf}{\emph{Higher algebraic $K$-theory of schemes and of derived categories}}, The Grothendieck Festschrift III, Progr. Math. \textbf{88} (1990), 247--435.
+\bibitem[Ta]{TabN} G. Tabuada, \bibpaper{1707.04248}{Noncommutative motives in positive characteristic and their applications}
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\end{thebibliography}
+\end{document}

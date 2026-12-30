@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Branches of the moduli of objects}
+\newcommand{\bbG}{\mathbb G}
+\newcommand{\mb}{\mathfrak M}
+\newcommand{\bk}{\bar k}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Zt}{\ZZ[t,t^{-1}]}
+\newcommand{\KS}{K^\oplus}
+\newcommand{\Kc}{K^{\mathrm{cn}}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\im}{\operatorname{im}}
+\title{Branches of the moduli of objects}
+\hypersetup{pdftitle={Branches of the moduli of objects}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We study the integral pairing between the first and first negative $K$-groups of a smooth proper linear category and its opposite. A nonzero value forces each vertex of a representing pair of triangles to lie on a component of the moduli of objects with at least two geometric branches there. If the pairing has rank at least $r$, the closure of the zero object has at least $(N+1)^r$ branches at the $N$-fold sum of a fixed object for every $N$. The proof extends determinant trivializations across the normalization of a component.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a smooth proper $k$-linear category over a field. We use small idempotent-complete stable $\infty$-categories and nonconnective algebraic $K$-theory. Write
+\begin{equation}\label{br:pair}
+ h\colon K_1(\C)\longrightarrow \Hom_{\ZZ}(K_{-1}(\C^\op),\ZZ),
+ \qquad h(\alpha)(\beta)=\ev_*(\alpha\boxtimes\beta)
+\end{equation}
+for the map given by evaluation and $K_0(k)=\ZZ$. Its vanishing is necessary for geometricity since an admissible subcategory of perfect complexes on a smooth projective scheme has vanishing negative groups, as does its opposite. We know no nonzero example under the stated hypotheses.
+
+Let $\mb$ be the classical moduli stack of objects of $\C_{\bk}$ over an algebraic closure. We allow negative self-extensions and retain the higher stack. For a reduced irreducible component $Z$ of $\mb$ write $b_Z(x)$ for the number of geometric points of the normalization over the given object $x$ of $Z$. These numbers can be computed on a smooth chart. Write $Z_0$ for the reduced closure of the zero object. It is an irreducible component since the zero object is open.
+
+Two cofiber sequences
+\begin{equation}\label{br:two}
+      a\xrightarrow{f} b\longrightarrow c\longrightarrow a[1],
+ \qquad a\xrightarrow{g} b\longrightarrow c\longrightarrow a[1]
+\end{equation}
+give a class $\alpha(f,g)\in K_1(\C)$ by comparing additivity paths. We include the identifications of the objects in the data. Every value of $h$ occurs this way \cite[\S\S2--4]{Pa}. Our use of this description is recalled below.
+
+\begin{mainthm}\label{br:single}
+Suppose $h(\alpha(f,g))\ne0$. For $x$ any of $a,b,c$ and $w$ any object over $\bk$, there is an irreducible component $Z$ with
+\[
+                         b_Z(x_{\bk}\oplus w)\ge 2 .
+\]
+For $x=c$ this holds for \emph{every} component containing the family
+$\cofib(\lambda f+\mu g)\oplus w$ over $\bbA^2$, and similarly after rotation. In particular each of $a,b,c$ satisfies
+\[
+         \dim_k\Ext^1(x,x)\ge 2,\qquad \Ext^2(x,x)\ne0 .
+\]
+\end{mainthm}
+
+Having several distinct components through a point does not suffice. The two branches in the theorem belong to the same component. In particular, even a singular germ with several smooth components is excluded if these are the germs of distinct global components.
+
+\begin{mainthm}\label{br:zero}
+If $\rk_{\ZZ}\im h\ge r$ for a positive integer $r$, there is an object $x$ defined over $k$ with $[x]=0$ in $K_0(\C)$ such that for every $N\ge1$ and every $w$ in $Z_0$,
+\[
+                         b_{Z_0}(x_{\bk}^{\oplus N}\oplus w)
+                                    \ge (N+1)^r .
+\]
+One may take $x$ to be the sum of the objects $c\oplus b[1]\oplus a[2]$ of $r$ pairs giving independent functionals.
+\end{mainthm}
+
+Consequently it suffices for vanishing of \eqref{br:pair} that at every object $x$ of this form for a single pair the branch numbers $b_{Z_0}(x_{\bk}^{\oplus N})$ be sublinear along some unbounded sequence. We also give a bound at a fixed object without taking sums. These conditions concern the pairing. They do not settle vanishing of the first negative group.
+\section{Comparison of determinants}
+
+Put $T=\Spec k[t,t^{-1}]$. For $\beta\in K_{-1}(\C^\op)$ choose
+\[
+         Y\in\C^\op\otimes\Perf(T),\qquad [Y]=\beta\boxtimes[t].
+\]
+Such an object exists by using shifts for negative terms. Tensor products are derived. For a family $E$ of objects on a scheme $S$ put
+\[
+                   L(E)=\det\ev(E,Y)\qquad\text{on }S\times T .
+\]
+The complex being evaluated is perfect by properness. The construction is compatible with every base change. We also write $L$ for the resulting line on the moduli stack times $T$, with the field extended as appropriate.
+
+By a trivialization relative to $1$ we mean an isomorphism
+\begin{equation}\label{br:frame}
+             \pr_S^* L(E)|_{t=1}\xrightarrow{\ \sim\ } L(E)
+\end{equation}
+which is the identity at $1$, where restriction on the left precedes pullback. Over a field these form a torsor under $\ZZ$, acting by $t^j$. Over a connected reduced scheme any two such trivializations still differ by a single $t^j$. Indeed on each reduced affine open a unit in the Laurent ring is fiberwise a monomial. The opens where the different coefficients are nonzero are disjoint and cover, and evaluation at $1$ fixes the coefficient.
+
+\begin{lemma}\label{br:det}
+Fix $a,b$ and trivializations relative to $1$ for their lines. On the affine space of maps $a\to b$ a family of cofibers has the induced trivialization from
+\[
+                  L(\cofib(f))\simeq L(b)\otimes L(a)^{-1}.
+\]
+For \eqref{br:two} the induced trivializations at the two points, transported to $L(c)$, differ by $t^{\pm h(\alpha(f,g))(\beta)}$. The sign is uniform for a fixed loop convention. Rotating both triangles preserves the exponent up to sign. Automorphisms of an object act trivially on its trivializations relative to $1$.
+\end{lemma}
+
+\begin{proof}
+We recall the determinant argument of \cite[\S4]{Pa}. The ratio before normalization at $1$ is the determinant of the comparison loop after evaluation with $Y$, using compatibility of determinants with the additivity path \cite{MTW}. The map on $K$-groups is external product with $[Y]$ followed by evaluation. Thus in $K_1(T)$ the loop has class
+\[
+                    \pm h(\alpha(f,g))(\beta)\,[t].
+\]
+Equivalently one can take the order of the determinant at $0$. The ratio after normalization is as asserted. Additivity for the rotated sequence identifies its determinant isomorphism with the rearranged original isomorphism, up to the signs of the graded lines. This also follows by applying additivity to the filtration $a\to b\to0$. The signs disappear on normalization.
+
+For an automorphism $v$ of an object over a field, the determinant after evaluation is constant in $t$. Indeed the automorphism satisfies a polynomial with nonzero constant term, by finite dimensionality of the endomorphism algebra. On the cohomology of the generic fiber its eigenvalues are algebraic over the field. The determinant is a Laurent unit algebraic over the field, hence constant. The same argument applies after scalar extension.
+\end{proof}
+
+For the affine space in the statement take any linear lift of the degree-zero classes to cycles in the mapping complex. The resulting family over the affine space is defined by the universal linear combination. A different lift gives an equivalent family.
+
+\begin{lemma}\label{br:gen}
+Every element of $\im h$ is $h(\alpha(f,g))$ for a single pair \eqref{br:two}.
+\end{lemma}
+
+\begin{proof}
+Here are details for simultaneous evaluation on all $\beta$. Denote by $\KS$ group completion under direct sum. The realization of $\KS(S_\bullet\C)$ is the suspension of connective $K$-theory \cite[proof of Proposition 3.6]{LMMT}. In total degree two its realization spectral sequence has only bidegrees $(1,1)$ and $(2,0)$. The first contributes the image of split $K_1$. There is no higher differential at the second by connectivity and $S_0=0$. Thus modulo split $K_1$ one uses cycles of cofiber sequences in $\pi_0\KS(S_\bullet\C)$.
+
+Take a difference of two sums and combine each sum into one sequence. Add to each the split sequence with the ends of the other. These are degenerate classes. The ends now agree and the middle terms have equal split class by the cycle condition. Adding the same split sequence with one zero end to both makes the middle terms equivalent. The loop comparing additivity maps to the given cycle. This is the argument of \cite[Lemma 2.1]{Pa}.
+
+Split $K_1$ is generated by automorphisms, by group completion under sum, and its image vanishes by the last part of Lemma~\ref{br:det} and the same product formula. Thus the one pair works for all $\beta$.
+\end{proof}
+\section{Normalization}
+
+We work over an algebraically closed field. We use the moduli theorem of To\"en--Vaqui\'e \cite[Corollaries 3.15 and 3.17]{TV}, in the formulation of \cite[Theorem 7.4]{HP}. The stack $\mb$ is higher locally algebraic and locally of finite presentation. The tangent complex of its derived enhancement at $x$ is $\Map(x,x)[1]$. All normalizations below are classical.
+
+We recall the chart conventions. Restrict to a quasi-compact open containing the image of the finite type parameter scheme under consideration. Quasi-compactness of the diagonal here can also be seen directly. Between two families over an affine chart the complex of maps is perfect. Locally write it by a bounded complex of vector bundles. Degree-zero cycles give a finite type scheme covering the space of maps on field points. Invertibility is open by testing the cone on a generator. Consequently the space of equivalences over a quasi-compact chart is quasi-compact. These facts allow finite type smooth charts for the stack and their pairwise relations. The underlying spaces are locally noetherian and smooth maps are open.
+
+For a reduced irreducible component $Z$ take the pullback to smooth charts with its reduced structure. The pieces agree on relations since smooth pullback preserves reducedness. Normalize each such chart. Normalization is finite here and commutes with smooth base change \cite[\S37.19]{SP}. The normalized charts therefore give a representable finite surjection
+\[
+                             p\colon Z^\nu\longrightarrow Z .
+\]
+More explicitly the finite algebras on the charts descend since their two pullbacks to a smooth chart of the relations are canonically the same normalization. The identifications satisfy the cocycle condition by the same description. This also describes the construction for higher stacks, since the descent data for these ordinary algebras have discrete morphism sets. In particular the geometric fiber over a specified object is computed on any such chart above it. Its cardinality is $b_Z(x)$. The construction commutes with restriction to an open. Every nonempty open of $Z^\nu$ has image containing a dense open of $Z$, since this holds on the charts and their maps to $Z$ are open. In particular $Z^\nu$ is irreducible, using the dense open on which normalization is an isomorphism.
+
+\begin{lemma}\label{br:scheme}
+Let $U$ be a normal integral scheme of finite type over the field. A line on $U\times T$ has a trivialization relative to $1$.
+\end{lemma}
+
+\begin{proof}
+Trivialize the line over $k(U)[t,t^{-1}]$ and view the generator as a rational section. Every prime divisor of its divisor is vertical, hence $D\times T$ for a prime divisor $D$ of $U$. Indeed its image must have codimension one by the fiber dimension bound, and over the generic point of that image it contains the entire fiber. The resulting Weil divisor on $U$ is Cartier. To see this, restrict the line and section at $1$ and compute at every codimension-one point of $U$ over the corresponding discrete valuation ring. The order there is exactly the coefficient of $D\times T$. Dividing by the pullback of the restricted section gives a rational isomorphism with divisor zero. It extends on the normal scheme $U\times T$ and is the identity at $1$.
+\end{proof}
+
+\begin{lemma}\label{br:stack}
+Every line on $Z^\nu\times T$ admits a trivialization relative to $1$, unique up to a single power of $t$.
+\end{lemma}
+
+\begin{proof}
+Use a finite smooth cover by normal integral charts $U_i$. Trivialize on each by Lemma~\ref{br:scheme}. On the relations $U_i\times_{Z^\nu}U_j$ their ratios are locally constant powers of $t$, as one sees on reduced charts. Let $A_{ij}\subset\ZZ$ denote the set of exponents. It is finite by quasi-compactness and nonempty by irreducibility. The cocycle law gives
+\[
+                 A_{ij}+A_{jl}\subset A_{il},\qquad
+                 A_{ji}=-A_{ij}.
+\]
+For the inclusion, the loci realizing the two exponents have nonempty open images in the integral chart $U_j$, by smoothness of the projections. They meet there after a field extension, so the equivalences can be composed. This proves the inclusion for every pair of exponents. Thus $A_{ii}=\{0\}$ and every $A_{ij}$ is a singleton. Adjust the trivializations by powers of $t$ using one fixed chart as base. They now agree on all relations and descend. Uniqueness follows from connectedness.
+\end{proof}
+
+\begin{lemma}\label{br:count}
+Let $S$ be an integral scheme of finite type and $E\colon S\to Z$ a family. Fix a trivialization relative to $1$ on $S$ for each of finitely many lines $L_1,\ldots,L_s$ pulled back from $Z\times T$. Let $s_i$ be points of $S$ with identifications $E(s_i)\simeq x$. The number of distinct tuples of trivializations induced at $x$ is at most $b_Z(x)$.
+\end{lemma}
+
+\begin{proof}
+Fix trivializations over $Z^\nu$ by Lemma~\ref{br:stack}. A reduced irreducible component of the finite pullback $S\times_Z Z^\nu$ surjects onto $S$, by taking the closure of a point over the generic point. On it the pulled back trivializations differ from those of $S$ by a fixed tuple of powers of $t$. Lift every $s_i$ to this one component. Via the specified identifications the resulting tuples at $x$ are obtained from points of $p^{-1}(x)$ by the same translation. This proves the assertion.
+\end{proof}
+\section{A bound at one object}
+
+\begin{proof}[Proof of Theorem~\ref{br:single}]
+Choose $\beta$ on which the functional is nonzero. Extend scalars to $\bk$. The determinant exponent is unchanged by field extension. Use the family $\cofib(\lambda f+\mu g)\oplus w$ and the trivialization given by additivity, choosing any fixed trivialization for $w$. The parameter scheme is reduced and irreducible, so the map factors through each reduced component containing its image. Lemma~\ref{br:det} gives two different values over $c_{\bk}\oplus w$, at $(1,0)$ and $(0,1)$. Lemma~\ref{br:count} now gives the first assertion at $c$. Rotation and shift give the other two.
+
+We explain the deformation bounds to include the case of negative self-extensions. If $\Ext^2(x,x)=0$, the obstruction space vanishes, hence a smooth chart at the point is smooth over the field. Suppose $\dim\Ext^1(x,x)\le1$. Let $U$ be a smooth scheme chart at $u$ over $x$, and use a smooth chart $R$ of $U\times_\mb U$ at a lift of the identity, with projections $s,t$. There is an exact sequence of tangent spaces
+\[
+       T_{R/U,s}\xrightarrow{dt} T_uU
+                           \longrightarrow \Ext^1(x,x)\longrightarrow 0 .
+\]
+Indeed a first order deformation is trivial precisely when it admits an equivalence to the constant deformation reducing to the given identification. This equivalence lifts to $R$ by smoothness, and smoothness of $U\to\mb$ gives surjectivity.
+
+Choose functions $q$ on $U$ vanishing at $u$ whose differentials restrict to a basis of the dual of $\im(dt|_{T_{R/U,s}})$. Set $U'=V(q)$. Then $(s,q\circ t)$ is smooth near the chosen point by the relative Jacobian criterion for the smooth map $s$. Thus $t^{-1}(U')$ is smooth over both $U$ via $s$ and $U'$ via $t$. The embedding dimension of $U'$ at $u$ is at most one. Its completed local ring is a quotient of a power series ring in at most one variable and has just one minimal prime. The same holds for $U$ as regards the number of minimal primes, since the two smooth maps add power series variables on completion. A finite type germ with only one formal branch has just one geometric branch \cite[\S15.110]{SP}. In either case we contradict the first assertion with $w=0$.
+\end{proof}
+
+Here is a version measuring the range of the pairing with one of the three objects fixed. Work over the algebraic closure, or use only the objects and pairs over the ground field while counting branches after base change. Put
+\[
+                    e(x)=\sum_{Z\ni x_{\bk}}\big(b_Z(x_{\bk})-1\big).
+\]
+The sum is finite by local noetherianity. Let $H_x$ be the set of functionals $h(\alpha(f,g))$ with cofiber $x$.
+
+\begin{proposition}\label{br:fixed}
+One has
+\[
+ \rk_{\ZZ}\la H_x\ra\le e(x),\qquad
+ \#H_x\le 1+\sum_{Z\ni x_{\bk}} b_Z(x_{\bk})\big(b_Z(x_{\bk})-1\big).
+\]
+The same estimates hold with source or target fixed.
+\end{proposition}
+
+\begin{proof}
+Choose a finite list of tests $\beta_j$ and take a common quasi-compact open about $x_{\bk}$ and the images of finitely many given pencils. For each $Z$ trivialize the determinant lines on the normalization. Their tuples on the fiber over $x_{\bk}$ give $b_Z(x_{\bk})$ vectors, in coordinates given by any reference trivializations at the point. By the proof of Lemma~\ref{br:count}, each evaluated functional in the list is the difference of two vectors for a single component. These differences have the stated cardinality and rank bounds, taking the union over components. Any finite list of distinct functionals remains distinct on a suitable finite list of tests. Likewise any finite independent list can be detected with full rank by finitely many tests. Rotation gives the last assertion.
+\end{proof}
+\section{The closure of zero}
+
+\begin{lemma}\label{br:in}
+For any arrow $h\colon a\to b$ with cofiber $z$, one has
+\[
+                      z\oplus b[1]\oplus a[2]\in Z_0 .
+\]
+The component $Z_0$ is closed under finite sums.
+\end{lemma}
+
+\begin{proof}
+First $z\oplus z[1]$ is a specialization of zero by taking the cofiber of $t\,\id_z$ at $t=0$ on the affine line. Next specialize $z\oplus\cofib(th)[1]$ at zero. This gives the desired object. The direct sum assertion follows by applying the sum morphism to $Z_0\times Z_0$, in which the pair of zero objects is dense.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{br:zero}]
+Take $\alpha_1,\ldots,\alpha_r$ with independent functionals and choose $\beta_1,\ldots,\beta_r$ so that the matrix
+\[
+                 M=(h(\alpha_i)(\beta_j))_{i,j}
+\]
+has nonzero determinant. By Lemma~\ref{br:gen} take pairs $f_i,g_i$ on $a_i,b_i,c_i$ giving these functionals. Set
+\[
+                x=\bigoplus_{i=1}^r \big(c_i\oplus b_i[1]\oplus a_i[2]\big).
+\]
+Its class is zero by the cofiber sequences. Over the affine space of $rN$ pairs of scalars take the family
+\[
+        w\ \oplus\
+        \bigoplus_{\substack{1\le i\le r\\1\le l\le N}}
+      \big( \cofib(\lambda_{il} f_i+\mu_{il} g_i)
+                                      \oplus b_i[1]\oplus a_i[2]\big).
+\]
+By Lemma~\ref{br:in} it lies in $Z_0$. Use the $r$ determinant lines with their trivializations given by the displayed sums and Lemma~\ref{br:det}. For each $i$ choose $g_i$ at $m_i$ of the $N$ entries and $f_i$ at the others. Each of these points gives the specified object $x_{\bk}^{\oplus N}\oplus w$. Relative to the all-$f$ point the exponents form the row vector
+\[
+                    \pm(m_1,\ldots,m_r)M,\qquad 0\le m_i\le N.
+\]
+The $(N+1)^r$ tuples are distinct. Apply Lemma~\ref{br:count}.
+\end{proof}
+
+In fact in this proof the normalization of $Z_0$ carries a distinguished choice of each trivialization. It is the one extending the canonical identification at the zero object. Thus the bound only involves the component with dense open the point $\Spec\bk$.
+
+\begin{corollary}
+Suppose for every object $x$ defined over $k$ in the closure of zero after base change, there are arbitrarily large $N$ for which
+\[
+                  b_{Z_0}(x_{\bk}^{\oplus N})=O_x(N^q)
+\]
+with a fixed nonnegative integer $q$. Then $\rk_{\ZZ}\im h\le q$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{br:zero} to $q+1$ independent functionals.
+\end{proof}
+\begin{thebibliography}{LMMT}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[LMMT]{LMMT} M. Land, A. Mathew, L. Meier and G. Tamme, \bibpaper{2001.10425}{Purity in chromatically localized algebraic $K$-theory}
+\bibitem[MTW]{MTW} F. Muro, A. Tonks and M. Witte, \bibpaper{1006.5399}{On determinant functors and $K$-theory}
+\bibitem[SP]{SP} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/081J}{Normalization revisited} and \href{https://stacks.math.columbia.edu/tag/0C27}{Branches of the completion}.
+\bibitem[TV]{TV} B. To\"en and M. Vaqui\'e, \bibpaper{math/0503269}{Moduli of objects}
+\bibitem[Pa]{Pa} \emph{The pairing in degrees one and minus one}, preliminary manuscript 45.
+\end{thebibliography}
+\end{document}

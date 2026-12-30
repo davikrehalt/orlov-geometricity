@@ -1,0 +1,754 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Hodge kernels and homological Jacobians}
+\newcommand{\HP}{\mathrm{HP}}
+\newcommand{\TP}{\mathrm{TP}}
+\newcommand{\TC}{\mathrm{TC}^{-}}
+\newcommand{\THH}{\mathrm{THH}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\et}{\text{\normalfont ét}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\mS}{\mathfrak S}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\Ff}{\mathbb F}
+\newcommand{\barQ}{\overline{\QQ}}
+\newcommand{\Ab}{\mathsf{Ab}}
+\newcommand{\gal}{\operatorname{Gal}}
+\newcommand{\h}{\mathsf h}
+\newcommand{\mot}{\mathsf{M}}
+\newcommand{\V}{\mathsf V}
+\newcommand{\zin}{J_{\rm in}}
+\newcommand{\zout}{J_{\rm out}}
+\newcommand{\hcurv}{\mathsf H_{\rm curv}}
+\newcommand{\Hd}{H^1_{\dR}}
+\title[Hodge kernels and homological Jacobians]{Hodge kernels and homological Jacobians\\ for smooth proper categories}
+\hypersetup{pdftitle={Hodge kernels and homological Jacobians for smooth proper categories}}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $A$ be an abelian variety in characteristic zero and $\C$ a smooth proper linear stable category. We prove that the kernel of any rational correspondence from $H^1_{\dR}(A)$ to the odd periodic cyclic homology of $\C$ is the pullback of $H^1_{\dR}$ of an abelian quotient. The dual assertion holds for images. Thus the inclusion of abelian varieties up to isogeny, taken contravariantly, in the category of homological motives of smooth proper categories admits both adjoints. For subquotients of tensor powers of first cohomology determined by diagrams of correspondences we obtain vanishing of the sum of Hodge weights, counted with multiplicity. For products of elliptic curves and for abelian varieties over $\QQ$ with open symplectic similitude image, we obtain algebraic projectors on all tensor powers. The proof uses the restricted Lie algebra of the universal vector extension and a local argument excluding a kernel equal to the space of invariant one-forms. Such a kernel would force a lift of Frobenius whose determinant on it violates rationality.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $k$ have characteristic zero. All categories will be small idempotent-complete smooth proper $k$-linear stable $\infty$-categories. A correspondence from $\C$ to $\D$ is a class in
+\[
+                  K_0\Fun_k(\C,\D)\otimes_{\ZZ}\QQ.
+\]
+Write $\mot(k)$ for the idempotent completion of the category of these correspondences modulo the kernel of periodic cyclic homology $\HP$. This is a rigid $\QQ$-linear category, with a faithful realization in super vector spaces over $k$. We use homological indices and take the odd realization in degree $-1$.
+
+For an abelian variety $A$ of dimension $g$ let $\h^1(A)$ be the summand of $\Perf(A)$ cut out by the projector
+\begin{equation}\label{j:e}
+           e_A=\prod_{\substack{0\le j\le 2g\\ j\ne 1}}
+                      \frac{[2]^*-2^j}{2-2^j}.
+\end{equation}
+By Hochschild--Kostant--Rosenberg its realization $\V(A)$ is $\Hd(A/k)$, with filtration
+\begin{equation}\label{j:fil}
+        0\longrightarrow F^1\V(A)=H^0(A,\Omega^1)
+          \longrightarrow \V(A)\longrightarrow H^1(A,\OO)\longrightarrow 0.
+\end{equation}
+We use the same symbol for a correspondence and its realization when taking kernels and images.
+
+\begin{mainthm}\label{j:A}
+Let $A/k$ be an abelian variety and $M\in\mot(k)$. For any
+\[
+                f\colon \h^1(A)\to M,\qquad g'\colon M\to\h^1(A)
+\]
+each of $\ker f$ and $\operatorname{im}g'$ in $\V(A)$ is of the form $a^*\V(B)$ for a quotient $a\colon A\to B$ over $k$.
+\end{mainthm}
+
+In particular, over $\CC$ these are rational Hodge substructures under de Rham comparison. No rational structure on $\HP(M)$ is assumed. Already for an elliptic curve the assertion means that a correspondence out of its first cohomology is either zero or injective. For arbitrary $A$, the two maps on $H^0(A,\Omega^1)$ and $H^1(A,\OO)$ with values in $\HH_1(M)$ and $\HH_{-1}(M)$ have the same rank.
+
+\begin{mainthm}\label{j:B}
+Let $\Ab(k)_\QQ$ denote the category of abelian varieties up to isogeny. The fully faithful functor
+\[
+                   \h^1\colon\Ab(k)_\QQ^{\op}\longrightarrow\mot(k)
+\]
+has a right adjoint $\zin$ and a left adjoint $\zout$. The realization of the counit $\h^1(\zin M)\to M$ is injective with image the sum of all images from curves in odd periodic homology. The realization of the unit $M\to\h^1(\zout M)$ is surjective with kernel on the odd part the intersection of the kernels of all maps to curves.
+\end{mainthm}
+
+Marcolli and Tabuada \cite[Theorem 1.3]{MTjac} constructed a Jacobian via numerical motives. They identify its first cohomology with the sum of the curve images assuming a form of the standard conjecture on homological and numerical equivalence. The two adjunctions in Theorem~\ref{j:B} take place before passage to numerical equivalence. The numerical Jacobian is recovered from the image of the composite
+\begin{equation}\label{j:comp}
+                 \h^1(\zin M)\longrightarrow M\longrightarrow \h^1(\zout M).
+\end{equation}
+The assertions leave open whether \eqref{j:comp} is always invertible.
+
+\subsection{Outline}
+By \cite[Theorem A]{SR} all correspondences are strict for the Hodge filtration. Over a number field we show that the reduction of $\ker f$ is stable under restricted powers in the Lie algebra of the universal vector extension of $A^\vee$ at almost all places. The same holds for its annihilator. Bost's theorem \cite[Theorem 2.3]{Bost} then leaves a possible summand of the form $F^1\V(B)$ for an abelian isogeny factor $B$. It is essential to exclude this summand. The restricted power alone kills the whole space of invariant one-forms.
+
+We show that a kernel equal to $F^1\V(B)$ forces an unramified direct summand of rank $\dim B$ in the Tate module at a good unramified place. Thus the reduction is ordinary and the local lift is canonical. Frobenius lifts to an endomorphism, so its action on the kernel has rational characteristic polynomial by \cite[Theorem C]{SR}. Its determinant simultaneously has the complex absolute value of weight $\dim B$ and the valuation of weight $2\dim B$, an impossibility for $\dim B>0$. The last step uses a correspondence over a local field which need not have been specified over the number field.
+
+For the passage to general $k$ we use parallel transport on the first cohomology of an abelian scheme. The required connection on the other vertex need only be functorial for the specified arrows.
+
+Sections~\ref{j:determined} and \ref{j:determinants} give the diagram version of the result and the determinant theorem. In particular the rank equality between conjugate extreme pieces holds also for correspondences out of $\h^2(A)$, with no hypothesis on the target. Theorem~\ref{j:proj} treats all tensor powers for products of elliptic curves and for abelian varieties over $\QQ$ with open image on one Tate module.
+
+\section{Duality and reduction}
+
+We record the conventions on $\h^1$. On a smooth projective scheme the rational Chern character identifies rational $K_0$ with the sum of the rational Chow groups. Given two such schemes one can prescribe any rational algebraic correspondence on de Rham cohomology by a rational kernel. Indeed the cohomological transform for a kernel is pullback, multiplication by the Chern character and the Todd factor, and pushforward \cite{Ra,HSSS}. The Todd factor is invertible and algebraic. Here we use the unmodified identification with differential forms, so the source Todd class enters the formula. Equivalently one can apply Riemann--Roch first to the product and use the duality pairing.
+
+The functor $\h^1$ is fully faithful. Over $\CC$ algebraic correspondences on first cohomology give rational Hodge maps. Only the codimension equal to the dimension of the source can contribute. Conversely a rational Hodge map is induced by a rational homomorphism of the abelian varieties in reverse order, by the complex torus description and algebraicity of analytic homomorphisms. This also proves faithfulness. Over an arbitrary field of characteristic zero one spreads the data to a finitely generated field, embeds this field in $\CC$ and uses invariance of homomorphisms under extension of algebraically closed fields. For the latter fact a homomorphism spreads over a connected parameter space, where it is constant by rigidity. Uniqueness and Galois descent give the rational homomorphism over the field of definition.
+
+The class of the Poincaré bundle gives a perfect tensor in $\V(A)\otimes\V(A^\vee)$. Its inverse pairing is also algebraic. For instance one can compute it using the top exterior powers of the same pairing on a product, or use a polarization and the pairing obtained by integration against the $(\dim A-1)$-st power of its class. These constructions give
+\[
+                       \h^1(A)^\vee\simeq\h^1(A^\vee)
+\]
+in $\mot(k)$. Under these pairings $F^1$ on either side annihilates $F^1$ on the other, and the pairing of $F^1\V(A)$ with $H^1(A^\vee,\OO)$ is the natural one up to the sign convention for the Poincaré class. Products have the direct sum pairing. In particular the annihilator of $\ker f$ is the image of the transpose correspondence. It suffices to prove the kernel statement, provided that the reductions of both kernels and images can be used.
+
+We will also use that each $\h^1(A)$ is a summand of the odd part of a smooth projective curve. Take a smooth ample complete intersection curve $X$ in $A$ if $\dim A>1$, and $X=A$ if $\dim A=1$. The pullback on first cohomology is injective, and the homomorphism from the Jacobian of $X$ to $A$ is surjective. A splitting up to isogeny gives a retraction. The odd part of $\Perf(X)$ agrees with $\h^1(\Pic^0(X))$ up to the usual principal polarization. One may use a degree-one rational zero-cycle and the Abel map after base change, clearing a multiple to define it over $k$. If $\dim A=0$ the assertion is empty.
+
+\subsection{Integral data}
+Assume for now that $k$ is a number field. Choose a representative for each arrow, using finite sums of categories and splitting idempotents only after realization. In computing the kernel of $f$ one can include $M$ in its ambient category, and for the image of $g'$ one can precompose with the projection from that category. Thus the other vertex can be treated as a single smooth proper category $\D$.
+
+Spread out $A,X,\D$ and the chosen finite list of arrows over the integers of $k$ outside finitely many places, as in \cite[\S4]{SR}. We can assume the following properties at all remaining places.
+\begin{enumerate}
+\item All Hochschild groups are free locally, and the ranks of the given matrices on each Hochschild group and on periodic homology are constant. All rational denominators in the arrows and in \eqref{j:e} are units.
+\item Periodic homology commutes with base change and its filtration has free graded pieces given by Hochschild homology. For $A,X$ the first de Rham cohomology and \eqref{j:fil} are identified integrally with the corresponding filtered summands. Pullback from $A$ to $X$ is injective on first cohomology also after reduction.
+\end{enumerate}
+Indeed the relative Hochschild complexes are perfect. In a fixed range of homological degrees the periodic filtration has only finitely many contributing pieces, including in adjacent degrees. One first localizes to make the Hochschild groups free. Degeneration at the generic point implies degeneration over the base by induction on the successive differentials, whose targets remain torsion-free. This gives the assertions about the filtration and base change. One can clear the finitely many small factorials in the map to forms on the smooth schemes, or spread the isomorphisms in degree one. In the former argument the map from chains to forms of degree $i$ is normalized by $1/i!$ up to the maximum relative dimension, and higher forms vanish. Constancy of the ranks follows by inverting finitely many further primes.
+
+Fix such a place with residue field $l$ of odd characteristic $p$, of order $q=p^s$, unramified over $\QQ$. Write
+\[
+             W=W(l),\qquad K=W[1/p],\qquad
+             \mS=W[[z]],\qquad \mathfrak m=(p,z).
+\]
+We use the same letters for the objects over $W$. Let $\varphi$ be the Witt Frobenius extended by $\varphi(z)=z^p$.
+
+\section{An integral Frobenius on first cohomology}\label{j:secphi}
+
+We recall the two maps from negative to periodic topological cyclic homology relative to $\sph[z]$, where $z$ maps to $p$ in $W$. All topological invariants here are $p$-completed. For a vertex $\B$ set
+\[
+   M_*(\B)=\pi_*\TC(\B/\sph[z]),\qquad
+   V(\B)=\pi_{-1}\TP(\B/\sph[z]).
+\]
+By \cite[Lemma 3.1 and Proposition 3.2]{SR}, using \cite[\S11]{BMS} and \cite[\S2]{MatBK}, $M_*(\B)$ is finite graded free over
+\[
+     R=\mS[u,v]/(uv-E),\qquad |u|=2,\quad |v|=-2,
+\]
+where $E$ is a normalized generator of $(z-p)$. Its reduction modulo $(u,v)$ is $\HH_*(\B/W)$. Under the canonical map $\mathrm{can}$, $V(\B)$ identifies with the degree $-1$ of $M_*(\B)[1/v]$. The cyclotomic Frobenius $\Phi$ induces an isomorphism
+\begin{equation}\label{j:frobc}
+ \varphi^*\big(M_*(\B)[1/u]\big)_{-1}\ \xrightarrow{\ \sim\ }\ V(\B).
+\end{equation}
+In fact on the periodic coefficient ring $\mS[w^{\pm1}]$ the two maps are
+\[
+ \begin{array}{c|ccc}
+     & \mS & u & v\\ \hline
+ \mathrm{can}&\id&Ew&w^{-1}\\
+ \Phi&\varphi&w&\varphi(E)w^{-1}.
+ \end{array}
+\]
+Reduction of $V(\B)$ modulo $E$ is naturally $\HP_{-1}(\B/W)$. This last identification follows from the map to relative Hochschild homology with circle action and freeness, as in \cite[Proposition 3.2]{SR}. The generator $w^{-1}$ maps to a unit times the periodicity parameter. All of these maps are natural and additive on kernels.
+
+\subsection{The summand in degree one}
+Denote the $e_A$-summands of $M_*(\Perf(A))$ and $V(\Perf(A))$ by $M_{*,A}$ and $V_A$. For a curve $X$ we use $M_{*,X}$ for the part in odd degrees, and $V_X=V(\Perf(X))$.
+
+\begin{lemma}\label{j:poly}
+Formula \eqref{j:e} gives a projector on $M_*(\Perf(A))$. The module $M_{*,A}$ is free over $R$ on $g$ generators $a_i$ of degree $-1$ and $g$ generators $b_i$ of degree $1$. In particular
+\[
+                   \mathrm{can}\colon M_{-1,A}\xrightarrow{\ \sim\ } V_A
+\]
+is an isomorphism. The corresponding assertions hold on the odd part of a curve with $g$ its genus.
+\end{lemma}
+\begin{proof}
+The polynomial $\prod_{j=0}^{2g}([2]^*-2^j)$ vanishes on the parity realization in characteristic zero. It therefore vanishes on $M_*(\Perf(A))[1/v]$ by the generic orbit comparison in \cite[proof of Proposition 4.2]{SR}, applied to $[2]^*$. Indeed the geometric generic matrix on each parity is conjugate to its value at $z=p$ after passing to a common extension. The matrix entries belong to $\mS$, which is a domain, and $v$ acts injectively on $M_*$. This proves the polynomial identity on $M_*$. The factors are pairwise comaximal after the exclusions of the preceding section.
+
+The reduction of $M_{*,A}$ modulo $(u,v)$ has just the two indicated free groups by \eqref{j:fil}. Lift bases homogeneously. The lifts give a graded basis, by graded Nakayama and projectivity. Explicitly a finite graded module vanishing modulo $(p,z,u,v)$ is zero, since every proper homogeneous ideal of $R$ is contained in this ideal. Apply this to the cokernel and then to the split kernel of the map from the free module. The degree $-1$ basis is $a_i,vb_i$ both before and after inverting $v$. For the curve one uses the same proof starting with the odd Hochschild groups.
+\end{proof}
+
+Via the lemma there is an integral semilinear endomorphism
+\begin{equation}\label{j:F}
+                        F=\Phi\,\mathrm{can}^{-1}\colon V_A\to V_A.
+\end{equation}
+We also use this notation for its linearization $\varphi^*V_A\to V_A$. Its matrix, up to a change of basis of the target, is
+\begin{equation}\label{j:diag}
+                   \operatorname{diag}(1_g,\varphi(E)1_g).
+\end{equation}
+Indeed the basis on inverting $u$ in degree $-1$ is $a_i,u^{-1}b_i$, and $vb_i=Eu^{-1}b_i$. In $V_A/EV_A$ the span of the $vb_i$ is exactly $F^1\V(A_W)$ in \eqref{j:fil}. To see this, use the specialization of negative homotopy fixed points to negative cyclic homology. The $b_i$ lift a basis of $\HH_1$, and multiplication by the image of $v$ identifies their classes with the first filtration step in degree $-1$. There is no second step on this summand.
+
+\begin{lemma}\label{j:pres}
+Let $N\subset V_A$ be the kernel or image obtained by applying $V$ to $f$ or $g'$, respectively, using the prescribed representatives and $e_A$. Then $N$ is a free direct summand as an $\mS$-module. Its formation commutes with reduction modulo $E$ and modulo $\mathfrak m$, and
+\[
+                            F(\varphi^*N)\subset N .
+\]
+\end{lemma}
+\begin{proof}
+By the generic orbit comparison the rank of the matrix over $\operatorname{Frac}(\mS)$ is its rank at $z=p$ in characteristic zero. This also applies to the projected arrows, since conjugacy respects compositions and linear combinations. Reduction modulo $\mathfrak m$ gives the periodic matrix over $l$, which has the same rank. An invertible minor and the vanishing of all larger minors prove the assertions on modules.
+
+Over the fraction field, $\mathrm{can}$ on degree $-1$ is an isomorphism at every vertex since $uv=E$ becomes invertible. The resulting semilinear maps on the periodic groups commute with the arrows. Their coefficients in the arrows are rational, hence fixed by $\varphi$. This proves the asserted inclusion over the fraction field, and integrality on $V_A$ and saturation of $N$ prove it over $\mS$.
+\end{proof}
+
+This argument avoids any height bound on the other vertex. The maps $\Phi\,\mathrm{can}^{-1}$ on that vertex can have poles.
+
+\section{Restricted powers}\label{j:restr}
+
+\begin{lemma}\label{j:pwr}
+Under $V_A/\mathfrak mV_A=\Hd(A_l/l)$, the reduction of $F$ is absolute Frobenius pullback. It is the composite
+\[
+ \Hd(A_l/l)\longrightarrow H^1(A_l,\OO)
+                 \xrightarrow{\ x\mapsto x^p\ }\Hd(A_l/l)
+\]
+where the second arrow is taken on Čech cocycles.
+\end{lemma}
+\begin{proof}
+By pullback along $X\to A$ it suffices to check the assertion on a smooth proper curve. The canonical and Frobenius maps commute with this pullback. We explain the reduction on the curve to fix the identification of the two characteristic $p$ realizations.
+
+Write $T(Y)=\THH(Y)$ for absolute topological Hochschild homology for $Y/l$. Specialization from $W$ to $l$ and $z$ to zero gives the absolute invariants over $l$. For the assertion about the map it suffices to use the natural maps to these invariants. They commute with $\mathrm{can}$ and $\Phi$, and the comparison to $\HP$ by the augmentation is compatible with reduction. On the absolute invariants one has a commutative square
+\[
+ \begin{array}{ccc}
+      T(Y)^{hS^1}&\xrightarrow{\ \Phi\ }& T(Y)^{tS^1}\\
+      \downarrow &&\downarrow\\
+      T(Y)&\xrightarrow{\ \phi_p\ }&T(Y)^{tC_p}\simeq\HP(Y/l).
+ \end{array}
+\]
+The vertical maps are evaluation and restriction. The composite on the right is reduction to periodic cyclic homology by \cite[Propositions 2.12--2.13]{Ma}. More explicitly, both targets of reduction of $\TP(Y)$ are obtained by scalar extension from $\TP(l)$ to its cofiber modulo $p$, with the identification induced from the unit. This fixes the reduction map on $\pi_0$ of the unit.
+
+For a smooth affine curve $U/l$ one has
+\[
+  \pi_0 T(U)=\OO(U),\qquad
+  \HP_0(U/l)=\ker\big(d\colon\OO(U)\to\Omega^1(U)\big).
+\]
+The second formula follows from the two-term mixed complex of forms. Under these identifications the bottom arrow is $x\mapsto x^p$. Indeed it is so for a finite field by \cite[Example 2.14]{Ma}, and evaluation at closed points detects equality of functions on $U$. The comparison is compatible with finite extensions of the perfect ground field. One can see this directly by using the common reduction modulo $p$ of $\TP$ for each finite field, or by evaluating the polynomial variable over finite extensions.
+
+Use a cover of $X_l$ by two smooth affines with affine intersection. The spectra $T$ are connective on the three affines, so $\pi_{-1}T(X_l)=H^1(X_l,\OO)$ by the boundary from the intersection. The map to $\HH_{-1}$ is the natural identification. On $\HP$ the same boundary takes a closed function on the intersection to its Čech class in $\Hd$. These calculations use Zariski descent, and the Tate and fixed point constructions preserve the finite limit here. Thus the bottom arrow in degree $-1$ sends an additive cocycle to its $p$-th power viewed in de Rham cohomology.
+
+Finally the forgetful map from $M_{-1,X}$ to $\pi_{-1}T(X_l)$ is, after the canonical identification with $V_X$ and reduction, the projection to $H^1(\OO)$. This follows by further mapping to $\HH_{-1}$, which sets $v=0$. It is also the edge map of the filtered negative cyclic group. This proves the claim.
+\end{proof}
+
+Let $E(B)$ denote the universal vector extension of an abelian variety $B$. We will use the canonical identification
+\begin{equation}\label{j:univ}
+                 \Lie E(A^\vee)=\V(A).
+\end{equation}
+Here the vector subgroup has Lie algebra $F^1\V(A)$. The identification extends over places of good reduction. In characteristic $p$ the restricted power on this Lie algebra is the operation of Lemma~\ref{j:pwr}, as used in \cite[\S\S2.3, 5.2]{Tang}. To recall the description, $E(A^\vee)$ classifies rigidified algebraically trivial line bundles with integrable connection. Tangent vectors are given by additive transition functions and compatible one-forms. Multiplication by $p$ raises transition functions to the $p$-th power and gives the canonical connection with zero local connection forms in the induced frames. Thus Verschiebung, after factoring out relative Frobenius on the parameter, forgets the connection and pulls back the line bundle by relative Frobenius on $A$ with its canonical connection. Its differential on the Frobenius twist is the linearization of the restricted power, giving the stated formula.
+
+\begin{proposition}\label{j:alg}
+Over a number field, each $L=\ker f$ and $L=\operatorname{im}g'$ in $\V(A)$ is the Lie algebra of a connected algebraic subgroup of $E(A^\vee)$.
+\end{proposition}
+\begin{proof}
+At every place retained in \S2, Lemmas~\ref{j:pres} and \ref{j:pwr} show that the reduction of $L$ in \eqref{j:univ} is stable under the restricted power. Here we use commutation of formation of $N$ with both specializations, so that the reduction is that of the original subspace of $\V(A)$ over the number field. The group is commutative. The assertion now follows from Bost's algebraization theorem \cite[Theorem 2.3]{Bost}, taking the identity component.
+\end{proof}
+
+\section{The local splitting}\label{j:loc}
+
+Return to the notation at a good unramified place. Put $K_\infty=\bigcup_n K(p^{1/p^n})$ for a compatible system of roots in a fixed algebraic closure of $K$, and $C_p=\widehat{\overline K}$. Write $G_L$ for the absolute Galois group of a field $L$. We use the following consequence of the comparison theorems of Bhatt--Morrow--Scholze.
+    
+\begin{lemma}\label{j:compEt}
+There is a $G_{K_\infty}$-equivariant identification
+\[
+      \big(V_A\otimes_{\mS} W(C_p^\flat)\big)^{F=1}
+                         \ \simeq\ H^1_{\et}(A_{\overline K},\ZZ_p).
+\]
+Here $\mS$ maps by the usual inclusion on $W$ and by $z\mapsto[p^\flat]$ for the chosen roots. The action on the left is on the coefficient ring, and $F$ is extended by Witt Frobenius.
+\end{lemma}
+\begin{proof}
+We detail the extraction of first cohomology, in particular which Frobenius occurs. Our ring $\mS$ on the periodic side is the ring denoted $\mathfrak S^{(-1)}$ in \cite[\S11.2]{BMS}. The inclusion in $A_{\inf}=W(\OO_{C_p}^\flat)$ is the one just specified. Use the filtration on relative $\TP$ obtained by descent of the even Postnikov filtration on quasiregular semiperfectoid rings \cite[Propositions 11.10--11.11 and Corollary 11.12]{BMS}. Write $D$ for the global sections of its zeroth graded piece on the formal completion of $A$. This same piece for $\TC$ maps isomorphically to it by $\mathrm{can}$. Its Frobenius is induced by $\Phi$ on this piece via that identification. The other graded pieces for $\TP$ are $D[2i]$, with the trivializations from the periodic coefficient. The comparisons give
+\begin{align}
+ D\otimes_{\mS,\ z\mapsto 0}^{\mathbf L} W
+       &\simeq R\Gamma_{\rm crys}(A_l/W),\label{j:redcrys}\\
+ D\otimes_{\mS}^{\mathbf L} A_{\inf}
+       &\simeq R\Gamma_{A_{\inf}}(A_{\OO_{C_p}}).\label{j:reda}
+\end{align}
+These formulas are Frobenius compatible. In \eqref{j:reda} the comparison is natural for the automorphisms fixing the roots of $p$, by its construction by base extension from the completed $K_\infty$. We use $p$-completed invariants, so one can pass from affine opens to their completions, then take a finite affine descent calculation on the proper scheme. The complex $D$ is perfect by derived completeness and \eqref{j:redcrys} modulo $p$, or by the proper case of \cite[Theorem 11.2]{BMS} and Frobenius base change. Thus completed scalar extension agrees with ordinary derived scalar extension here.
+
+For clarity, $H^j(D)$ is free of rank $\binom{2g}{j}$ and $[2]^*$ acts by $2^j$. Indeed the ranks modulo the maximal ideal are given by \eqref{j:redcrys} and de Rham cohomology of the abelian variety in characteristic $p$. Over a field extension of the fraction field the same ranks follow from \eqref{j:reda} and étale comparison \cite[Theorem 1.8(iv)]{BMSI}. A minimal finite free complex over the local ring then has all differentials zero, since it already gives the ranks of its terms on the generic fiber. The action of $[2]^*$ follows from the same étale comparison and freeness.
+
+The graded pieces contributing to $\pi_{-1}\TP$ thus have groups $H^{2i+1}(D)$, and $[2]^*$ on them has distinct eigenvalues for the retained primes. The filtration is complete and exhaustive, with only finitely many contributions in each degree. One can see convergence by the descent construction of \cite[\S\S7, 11]{BMS}. The lower truncations omitted as $i\to-\infty$ are bounded above by $2i-1$ also after taking sections, and completeness follows by taking limits of the upper Postnikov tails. The uniform bound on the cohomology of the displayed graded pieces then gives stabilization in each degree. The same argument for $\TC$ in filtration degrees $i<0$ uses that the map to $\TP$ is an isomorphism on those pieces, by multiplication by powers of $v$ on the local even groups. In particular every degree $-1$ class on the negative side belongs to filtration zero.
+
+In the periodic spectral sequence all differentials vanish by the distinct eigenvalues of $[2]^*$ on source and target. More explicitly, a differential from filtration $i$ to $i+r$ decreases total homological degree by one, so the index in $H^j(D)$ changes by $2r+1$. It follows that the projection to grade zero gives an isomorphism $V_A\simeq H^1(D)$. Both maps from $\TC$ are filtered by construction. Passing to grade zero on the unique preimage under $\mathrm{can}$ from Lemma~\ref{j:poly} proves that the Frobenius on this $H^1$ agrees with \eqref{j:F}. This uses the periodic coefficient convention, without a Tate twist.
+
+Finally \eqref{j:reda} and \cite[Theorem 1.8(iv)]{BMSI} identify the module after extension to $W(C_p^\flat)$ with $H^1_{\et}(A_{\overline K},\ZZ_p)\otimes_{\ZZ_p}W(C_p^\flat)$ with Frobenius on the second factor. The Frobenius invariants of $W(C_p^\flat)$ are $\ZZ_p$. This proves the formula.
+\end{proof}
+
+\begin{proposition}\label{j:unram}
+Suppose $\ker f=F^1\V(A)$ in characteristic zero. Then the Tate module $T_p(A_{\overline K})$ has an unramified $G_K$-direct summand of rank $g$.
+\end{proposition}
+\begin{proof}
+The kernel $N\subset V_A$ of Lemma~\ref{j:pres} has rank $g$. Its reduction modulo $E$ is exactly the span of the $vb_i$, by saturation and equality in characteristic zero. Thus
+\[
+       F(\varphi^*N)\subset\varphi(E)V_A\cap N=\varphi(E)N
+\]
+by the calculation before Lemma~\ref{j:pres}. In a basis extending a basis of $N$, the Frobenius has matrix
+\[
+                    \begin{pmatrix}\varphi(E)P&B\\0&R'\end{pmatrix}.
+\]
+Taking determinants in \eqref{j:diag} gives $P,R'\in{\rm GL}_g(\mS)$. An invariant complement is the graph of the unique solution of
+\[
+                 X=\big(\varphi(E)P\varphi(X)+B\big)(R')^{-1}.
+\]
+Iteration converges in the $\mathfrak m$-adic topology since $\varphi(E)\in\mathfrak m$ and $\varphi(\mathfrak m)\subset\mathfrak m$.
+
+On this complement the invertible matrix $R'(z)$ is equivalent under Frobenius change of basis to $R'(0)$. Solve
+\[
+                Y(z)=R'(z)\varphi(Y(z))R'(0)^{-1},\qquad Y(0)=1
+\]
+by $z$-adic iteration, using $\varphi(z)=z^p$. Over $W(\bar l)$ there is a basis fixed by $R'(0)\varphi$. Modulo $p$ this is Lang's theorem, and the successive lifts in such a basis amount to solving $x-x^p=c$ over $\bar l$. Thus the complement contributes a rank $g$ direct summand to Lemma~\ref{j:compEt} with Galois action through $\gal(\bar l/l)$.
+
+The field $K_\infty$ is totally ramified over $K$. This unramified representation is therefore the restriction of an unramified $G_K$-representation. Both it and $H^1_{\et}(A_{\overline K},\ZZ_p)$ are lattices in crystalline representations, the latter by good reduction. By Kisin's full faithfulness theorem \cite[Corollary 7.10]{BSpr}, the inclusion and retraction are defined over $G_K$. Duality gives the assertion for the Tate module.
+\end{proof}
+
+\section{Exclusion of the space of forms}\label{j:exclude}
+
+\begin{lemma}\label{j:froblift}
+Suppose $T_p(A_{\overline K})$ has an unramified subrepresentation of rank $g$. Then $A_l$ is ordinary and the $q$-power Frobenius of $A_l$ lifts to an endomorphism $\pi$ of $A$ over $W$. Moreover
+\begin{equation}\label{j:val}
+                v_p\!\left(\det(\pi^*|H^0(A_K,\Omega^1))\right)=sg
+\end{equation}
+for $v_p(p)=1$.
+\end{lemma}
+\begin{proof}
+Let $I\subset G_K$ denote inertia. The subgroup $T_p(A_{\overline K})^I$ is saturated. At every level the reduction homomorphism
+\[
+                   A[p^n](K^{\rm nr})\longrightarrow A_l[p^n](\bar l)
+\]
+is injective. Indeed the formal group over an unramified integer ring has no $p$-torsion for $p>2$. In formal coordinates the linear term of multiplication by $p$ is $pX$. Terms of total degree between $2$ and $p-1$ are divisible by $p$ since in the residue field multiplication by $p$ factors through relative Frobenius. At a nonzero point with minimum coordinate valuation $r\ge1$, the linear term in a coordinate of that valuation strictly dominates all higher terms.
+
+Consequently the reduction of the inertia invariants modulo $p$ injects into $A_l[p](\bar l)$. The $p$-rank is at most $g$, and hence equals $g$. The invariant lattice maps isomorphically to the Tate module of the special fiber, by the same argument modulo $p$ and Nakayama. In particular reduction of the invariant points is bijective at every level.
+
+The unique lifts of the étale points give a splitting of the connected--étale sequence of $A[p^\infty]$ over $W$. Indeed at finite level the inverse reduction maps give compatible sections over the strict henselization by properness, and these descend by equivariance. Their composite with the étale quotient is the identity by reduction. The connected factor is of multiplicative type since its Cartier dual has étale special fiber. Thus the two factors are uniquely determined by their reductions, and the splitting reduces to the canonical splitting over the perfect residue field.
+
+The $q$-power Frobenius preserves both factors in the special fiber, so lifts to their product over $W$. On the multiplicative factor the lift is multiplication by $q$ followed by an automorphism. This can be checked after passage to the strict henselization, where the factor is a power of $\mu_{p^\infty}$, with the possible automorphism coming from descent of the trivialization. By the Serre--Tate theorem \cite[\S1]{KatzST} the endomorphism lifts to $A$ over every $W/p^n$, compatibly. Formal existence for maps of projective schemes gives $\pi$. Its differential on the Lie algebra of $A$ is that on the multiplicative factor. This follows already on each thickening by taking tangent vectors in the $p$-divisible group. Hence the pullback on invariant forms is $q$ times a lattice automorphism, proving \eqref{j:val}.
+\end{proof}
+
+\begin{proposition}\label{j:nopure}
+If $\ker f=F^1\V(A)$, then $A=0$.
+\end{proposition}
+\begin{proof}
+Take one of the retained places. By Proposition~\ref{j:unram} and Lemma~\ref{j:froblift}, $\pi$ exists. Work over $K$ and augment our diagram by the pullback by $\pi$ on $\Perf(A_K)$. The kernel of $f$ is stable under $\pi^*$ by its description as $F^1$. Therefore the characteristic polynomial on the kernel has coefficients in $\QQ$. Indeed \cite[Theorem C]{SR} identifies the entire parity diagram with one over $\barQ$ whose geometric orbit is invariant under every conjugation. Forming the stable kernel of the indicated arrow on the $e_A$-summand commutes with changes of basis and field automorphisms. In particular its determinant $d$ is a nonzero rational number.
+
+Every complex absolute value of every eigenvalue of $\pi^*$ on first cohomology is $q^{1/2}$. To see this, compare with the action on first étale cohomology at a prime different from $p$ by smooth proper base change and the Weil theorem for $A_l$. The characteristic polynomial on de Rham cohomology in characteristic zero is the same by descent of the variety and endomorphism to a finitely generated field, embedding in $\CC$ and comparison with singular cohomology. Thus $|d|=q^{g/2}$, so $d^2=q^g$ in $\QQ$. Taking $p$-adic valuations contradicts \eqref{j:val} unless $g=0$.
+\end{proof}
+
+Only the last use of the parity diagram requires $\pi$ in characteristic zero. The characteristic polynomial on an arbitrary Frobenius-stable subspace of the special fiber in crystalline cohomology need not be rational.
+
+\section{The kernel theorem}
+
+\begin{lemma}\label{j:aff}
+Let $B$ be an abelian variety in characteristic zero and $H\subset E(B)$ a connected algebraic subgroup with image $B_0\subset B$. Then $H$ contains the image of $E(B_0)$.
+\end{lemma}
+\begin{proof}
+Put $U=\ker(H\to B_0)$, a vector subgroup. The universal property supplies a map $E(B_0)\to H$ over $B_0$ inducing the classifying linear map to $U$ on the vector part. Its composite into $E(B)$ is the functorial map. Indeed two such lifts differ by a homomorphism from $E(B_0)$ to a vector group, necessarily zero. For this last assertion the connecting homomorphism from the dual of the vector part of $E(B_0)$ to $\Ext^1(B_0,\GG_a)$ is the defining isomorphism of the universal extension.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{j:A} over number fields]
+Write $L=\ker f$. By Proposition~\ref{j:alg}, both $L$ and $L^\perp\subset\V(A^\vee)$ are Lie algebras of algebraic subgroups, using the transpose arrow for the second assertion. All subsequent decompositions of abelian varieties are up to isogeny. Choose a complement to the projection of the first subgroup to $A^\vee$. Dually write $A=A_0\times A_1$ with $A_0^\vee$ this projection. By Lemma~\ref{j:aff},
+\[
+                       L=\V(A_0)\oplus L_1,\qquad
+                       L_1\subset F^1\V(A_1).
+\]
+The annihilator lies in $\V(A_1^\vee)$ and contains all of $F^1\V(A_1^\vee)$. The projection of its subgroup to $A$ therefore lies in $A_1$, and we write $A_1=A_2\times A_3$ with $A_2$ equal to this projection. Applying the same lemma and using the entire vector part already in the annihilator gives
+\[
+           L^\perp=\V(A_2^\vee)\oplus F^1\V(A_3^\vee),\qquad
+           L=\V(A_0)\oplus F^1\V(A_3).
+\]
+Indeed the image in the quotient by the vector part is exactly the Lie algebra of $A_2$, and the vector parts on the two sides are mutual annihilators.
+
+Precompose $f$ with the inclusion of $\h^1(A_3)$ in $\h^1(A)$. Proposition~\ref{j:nopure} gives $A_3=0$. Thus $L$ comes from the quotient $A_0$. One may take an actual quotient with connected kernel, since an isogeny induces an isomorphism on first cohomology. Applying the result to the transpose and taking the annihilator proves the image statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{j:A} in characteristic zero]
+Spread to a smooth connected variety $S$ over $\barQ$ with an abelian scheme and relative arrows, after choosing a geometric component and shrinking. We may work over $\CC$ with a geometric generic point of the original finitely generated field of definition. The kernels form a vector subbundle $L$ of relative $\Hd$. Both its rank and the rank of $L\cap F^1$ are constant, by \cite[Theorems A and 6.3]{SR}, or by shrinking once more. Choose a point $s\in S(\barQ)$.
+
+The subbundle $L$ is preserved by the ordinary Gauss--Manin connection. We recall the justification for this compatibility. The connection on relative periodic homology used in \cite[proof of Theorem 6.3]{SR} is natural for relative functors. On an affine base $\Spec R$ it is the boundary, divided by the periodicity parameter, for the first two steps of the filtration by base differentials on the absolute Hochschild complex. On a smooth projective family this is the usual Gauss--Manin construction. Indeed on smooth affine charts the mixed complex is the de Rham algebra with its de Rham operator. Quotienting by products of two base one-forms gives the base differential extension used to define the connection, and finite affine descent gives the same identification on cohomology. Thus the periodic map out of $\V(A)$ is horizontal. Its kernel is preserved, whether or not the target connection has been shown flat.
+
+By the number field case $L_s$ is a rational Hodge substructure under comparison. Parallel transport along any path from $s$ gives a rational subspace at the endpoint whose complexification is the fiber of $L$. Moreover
+\[
+                          2\rk(L\cap F^1)=\rk L
+\]
+holds at $s$ and hence everywhere. A rational subspace of a weight-one Hodge structure with this equality is a Hodge substructure, since the intersection with $F^1$ and its complex conjugate are disjoint and exhaust it together. Consequently the given kernel over $\CC$ is the pullback from an abelian quotient. This follows also by taking the connected subtorus given by its annihilator on first homology and using projectivity of the ambient torus.
+
+This quotient descends. Over an algebraically closed extension, all abelian subvarieties are images of rational endomorphisms and descend by rigidity. The connected kernel of the quotient is uniquely specified by $L$. Indeed its Lie algebra is the annihilator of $L\cap F^1$ in $\Lie A$, and connected algebraic subgroups of an abelian variety in characteristic zero are determined by their Lie algebras, by taking their intersection. It is therefore invariant under the Galois group of the original field. Descent and formation of the quotient prove the assertion for kernels over $k$. Duality again gives the assertion for images.
+\end{proof}
+
+\begin{corollary}\label{j:ranks}
+For $f$ as in Theorem~\ref{j:A}, there exists a quotient $a\colon A\to B$ such that
+\begin{align*}
+    \ker\big(H^0(A,\Omega^1)\to\HH_1(M)\big)&=a^*H^0(B,\Omega^1),\\
+    \ker\big(H^1(A,\OO)\to\HH_{-1}(M)\big)&=a^*H^1(B,\OO).
+\end{align*}
+In particular the two ranks agree. The analogous assertion holds for images.
+\end{corollary}
+\begin{proof}
+Take associated gradeds of Theorem~\ref{j:A}, using strictness \cite[Theorem A]{SR}.
+\end{proof}
+
+\section{The two adjunctions}
+
+\begin{proof}[Proof of Theorem~\ref{j:B}]
+Let $\hcurv(M)$ be the sum of the images of all $\h^1(A)\to M$ in $\HP_{-1}(M)$. It agrees with the sum obtained using smooth projective curves by \S2. Finite dimensionality gives one arrow realizing it, using a finite product of the abelian varieties. By Theorem~\ref{j:A} the kernel is a direct summand of its source, cut out by an idempotent in the isogeny category. Restriction to a complementary summand therefore gives
+\[
+             i\colon\h^1(B)\to M
+\]
+which is injective on realization with image $\hcurv(M)$.
+
+Let $f\colon\h^1(A)\to M$ be any arrow. The kernel of
+\[
+           (f,-i)\colon\h^1(A\times B)\to M
+\]
+is the graph of a linear map $\V(A)\to\V(B)$. By Theorem~\ref{j:A} it is the image of $\h^1(D)$ for an abelian quotient $D$ of $A\times B$. Its first projection induces an isomorphism on $\V$, hence comes from an isogeny. Thus the linear map in the graph is induced by a morphism $\h^1(A)\to\h^1(B)$. This gives the required factorization, unique by faithfulness and injectivity of $i$. The universal property defines the right adjoint. Duality gives the left adjoint, with $\zout M$ isogenous to $(\zin(M^\vee))^\vee$, and proves the assertion on its kernel.
+\end{proof}
+
+\begin{proposition}\label{j:numer}
+The image in the isogeny category of \eqref{j:comp} agrees, as an object of the subcategory of first cohomologies, with the corresponding summand of the numerical motive of $M$.
+\end{proposition}
+\begin{proof}
+The trace pairing between morphisms in opposite directions among first cohomologies is nondegenerate. Indeed this category is semisimple by Poincaré reducibility and the trace of the identity of every simple object is minus twice the dimension of the corresponding abelian variety, hence nonzero. On a nonzero entry between isomorphic simples one can pair with the inverse in the opposite entry.
+
+Write $P=\h^1(\zin M)$ and $Q=\h^1(\zout M)$, and $c\colon P\to Q$ for \eqref{j:comp}. For $T$ another first cohomology, all pairings between maps out of $T$ to $M$ and back are
+\[
+       \Hom(T,P)\times\Hom(Q,T)\longrightarrow\QQ,\qquad
+                 (u,v)\longmapsto\Tr(vcu).
+\]
+The left radical consists exactly of the $u$ with $cu=0$. After passage to numerical equivalence the resulting functor of $T$ is therefore represented by $\operatorname{im}c$. This is the defining first-cohomology summand of the numerical construction in \cite[\S4]{MTjac}.
+\end{proof}
+
+The graph argument matters here. A faithful realization with an injective arrow onto $\hcurv(M)$ alone would not identify the maps to $M$ from other first cohomologies with maps to its source.
+
+\subsection{The abelian part of an action}
+
+For $P\in\C\otimes\Perf(B)$ on an abelian variety $B$, write the ordinary degree-one Künneth coefficients of its Hochschild character on $B$ as maps
+\begin{equation}\label{j:components}
+ \begin{split}
+      \tau_P&\colon\Lie B\longrightarrow \HH_{-1}(\C),\\
+      \delta_P&\colon H^1(B,\OO)^\vee\longrightarrow \HH_1(\C).
+ \end{split}
+\end{equation}
+Here $\Lie B=H^0(B,\Omega^1)^\vee$. The first map takes a tangent at the identity to the trace of the induced first-order deformation of $P_0$. For example the transform $\Perf(B)\to\C$ defined by $P$ takes the deformation of the point object to this deformation. The trace on $B$ is contraction of the top point class by the corresponding translation vector field \cite{CRV}. Applying the transform gives precisely the indicated coefficient by Riemann--Roch, since the Todd class is one. We use the sign of the trace identification in this description.
+
+\begin{corollary}\label{j:action}
+For any $P$ as above, $\ker\tau_P$ is the Lie algebra of an abelian subvariety of $B$ and $\rk\tau_P=\rk\delta_P$.
+\end{corollary}
+\begin{proof}
+Apply the projector $e_B$ to the parameter factor of the morphism $\mathbf1\to\C\otimes\Perf(B)$ represented by $P$. By duality this gives $\h^1(B^\vee)\to\C$. Its two associated graded maps are \eqref{j:components}, up to the duality signs. Apply Corollary~\ref{j:ranks}. If the quotient there is $B^\vee\to D$, the desired subvariety is the image of $D^\vee$ in $B$.
+\end{proof}
+
+\begin{corollary}\label{j:inf}
+Suppose $S_\C\simeq[d]$ and $P$ is a family in $\Fun_k(\C,\C)$ over $B$ with $P_0=\id$. Suppose the tangent map
+\[
+                       \Lie B\longrightarrow\HH^1(\C)
+\]
+is injective. Then $\h^1(B^\vee)$ maps into $\Fun_k(\C,\C)$ by a correspondence injective on periodic homology. In particular
+\[
+                  \dim\zin\big(\Fun_k(\C,\C)\big)\ge \dim B .
+\]
+The operators of degree $+1$ on $\HH_*(\C)$ obtained by contraction with $H^1(B,\OO)^\vee$ are linearly independent for a basis of this space.
+\end{corollary}
+\begin{proof}
+Under the trace identification of $\HH_*(\Fun_k(\C,\C))$ with graded endomorphisms of $\HH_*(\C)$, the trace of a first-order class at the identity is cap product by that class. This is the trace insertion formula, obtained by moving the class onto the identity in the evaluation and coevaluation composite, cf.\ \cite[\S9]{Int}. Cap product with a volume in $\HH_d(\C)$ detects the class by Serre duality. Thus $\tau_P$ is injective. Corollary~\ref{j:action} gives injectivity of $\delta_P$, and the two graded maps together give the asserted injection.
+\end{proof}
+
+For geometric $\C$ one can use Hodge conjugation to test the second family of operators already on $\HH_{-d}(\C)$, as in \cite[Lemma 10.2]{Int}. Corollary~\ref{j:inf} gives injectivity on the whole graded space for an arbitrary smooth proper $\C$ under the given hypotheses. Concentration of the test on the extreme degree is a further question.
+
+\section{Subspaces determined by diagrams}\label{j:determined}
+
+There is a stronger form of Theorem~\ref{j:A} for which one need not give a presentation of the subspace by a single arrow. We use finite tensor diagrams as in \cite[\S2]{SR}. Such a diagram $\mathcal D$ specifies finitely many categories and rational correspondences between tensor products of these categories. Its periodic realization $x$ is a list of tensors on super vector spaces, up to one common parity-preserving change of basis at each vertex. We can include summands by specifying the projectors on the ambient spaces. In particular we may include $\V(A)$ via \eqref{j:e}. Its tensor powers and duals are then specified tensor constructions. In taking orbits one forgets the filtration.
+
+For fixed dimensions let $G$ be the product of the even and odd general linear groups. By \cite[Theorem C]{SR} the geometric orbit $O$ of $x$ is defined over $\QQ$ as a locally closed subset of the tensor space. Indeed it has a point over $\barQ$ and is invariant under every Galois conjugation. We equip it with its reduced scheme structure.
+
+\begin{definition}
+A subspace $L$ in a tensor construction on $x$ is \emph{determined over $\QQ$ by the diagram} if it is the value at $x$ of a $G$-equivariant morphism defined over $\QQ$ from $O$ to the corresponding Grassmannian. We use the same definition for flags and subquotients.
+\end{definition}
+
+Over $\barQ$ an equivariant morphism as in the definition is specified by a subspace at one point invariant under its stabilizer, by descent along the orbit map. Descent to $\QQ$ requires that the resulting rule commute with conjugation. For instance kernels, intersections, images and inverse images of subspaces so obtained satisfy the definition, as the relevant ranks are constant on the orbit. If we enlarge the diagram the property persists by the equivariant forgetful map of orbits.
+
+\begin{mainthm}\label{j:det}
+If $L\subset\V(A)$ is determined over $\QQ$ by a finite tensor diagram, then $L=a^*\V(B)$ for an abelian quotient $a\colon A\to B$ over $k$.
+\end{mainthm}
+
+\begin{proof}
+We give the changes to the proof of Theorem~\ref{j:A}. First suppose that $k$ is a number field. Use integral bases in the diagram outside finitely many places. The orbit and the morphism of the definition spread over a localization of $\ZZ$, including the equivariance identity. We can take an open in the schematic closure of the orbit. The given periodic realization over the number field has reductions in this open after further exclusions.
+
+At a remaining place use the integral periodic diagram over $\mS$ obtained from $\TP$ in \S\ref{j:secphi}, using degrees $0,-1$. Its generic point belongs to $O$ by \cite[Proposition 4.2 and its proof]{SR}. Therefore the whole diagram maps into the closure, by integrality of $\mS$. Its closed point belongs to the required open. Indeed reduction modulo $E$ gives the periodic diagram over $W$, up to the periodicity convention. A change of periodicity by a unit is absorbed after adjoining a square root of the unit and rescaling each odd space. Since $\mS$ is local, the map factors through the open. Apply the given Grassmannian morphism to obtain a direct summand $N\subset V_A$ reducing to the indicated $L$ over $W$, hence also to its reduction over $l$. A common scalar on $\V(A)$ does not change this subspace.
+
+Over the fraction field $\Phi\,\mathrm{can}^{-1}$ identifies the $\varphi$-pullback of the tensor diagram with itself, with one qualification. The two maps take the periodicity generator to generators differing by a scalar, as shown in \S\ref{j:secphi}. After adjoining its square root we can rescale the odd spaces to obtain an isomorphism of tensor diagrams. Equivariance and rationality of the Grassmannian morphism give $F(\varphi^*N)\subset N$ integrally by saturation, since the rescaling is again scalar on $\V(A)$. This proves the replacement for Lemma~\ref{j:pres}.
+
+Thus Proposition~\ref{j:alg} applies to $L$. Adjoining the algebraic pairing with $\V(A^\vee)$ makes its annihilator determined over $\QQ$, so the proposition applies to it as well. In the proof of \S7 we may adjoin all the isogeny factors and the homomorphisms used in the proof. Intersection with a factor and projection onto it preserve the defining condition. If the resulting subspace is $F^1\V(A_3)$, the argument of \S\S\ref{j:loc}--\ref{j:exclude} applies unchanged. In the last step adjoin $\pi^*$ to the diagram over the local field. Its determinant on the subspace is rational by \cite[Theorem C]{SR}, since the subspace is obtained by the same rational equivariant morphism on the original orbit. This proves the assertion over number fields.
+
+For a general field use the spread in \S7. After shrinking, the periodic diagram factors through $O$ and the subspace spreads by the same morphism. Parallel transport is an isomorphism of the entire periodic tensor diagram by \cite[proof of Theorem 6.3]{SR}. It therefore preserves the subspace rule. The argument with the rational structure at an algebraic point proves the result.
+\end{proof}
+
+\begin{corollary}\label{j:graph2}
+A linear map $\V(A)\to\V(B)$ whose graph is determined over $\QQ$ by a finite tensor diagram comes from a unique rational homomorphism $B\to A$.
+\end{corollary}
+\begin{proof}
+Adjoin the product and the two projections, and apply Theorem~\ref{j:det} to the graph in $\V(A\times B)$. As in the proof of Theorem~\ref{j:B}, projection of the graph to the first factor gives an isogeny on abelian varieties.
+\end{proof}
+
+\section{Determinants on tensor powers}\label{j:determinants}
+
+Include in $\mathcal D$ an abelian variety $A$, the projector \eqref{j:e} and a polarization pairing on $\V(A)$. This last tensor is algebraic by \S2. Work geometrically and put
+\[
+    H_x=\operatorname{im}\!\left(\operatorname{Stab}_G(x)
+                    \longrightarrow\operatorname{Sp}(\V(A))\right).
+\]
+The alternating form here is on the ordinary vector space underlying the odd part. Write $H_x^\circ$ for the identity component. We use the integer grading in which $\gr^j\HP=\HH_j$, reindexing the Hodge filtration on each parity as in \cite[\S1]{SR}. Thus the two weights on $\V(A)$ are $1,-1$.
+
+\begin{mainthm}\label{j:sum}
+The group $H_x^\circ$ is reductive. Let $T$ be any subquotient of a finite direct sum of tensor products of $\V(A)$ and $\V(A)^\vee$, specified by a flag determined over $\QQ$ by $\mathcal D$. Then $H_x^\circ$ acts trivially on $\det T$. In particular
+\begin{equation}\label{j:zero}
+                        \sum_{j\in\ZZ} j\dim_k\gr^j T=0 .
+\end{equation}
+\end{mainthm}
+
+\begin{proof}
+Let $U_x$ be the unipotent radical of $H_x^\circ$. The subspace $\V(A)^{U_x}$ is determined over $\QQ$ by the diagram. Indeed it is invariant under the stabilizer, and this prescription on the orbit is equivariant and commutes with conjugation, since formation of the unipotent radical does so. This argument may be made at one $\barQ$-point of $O$ and descended as in \S\ref{j:determined}. Theorem~\ref{j:det} implies that this subspace is nondegenerate for the given polarization. In fact the restriction to the first cohomology of any quotient is nondegenerate, by the polarization of its weight-one Hodge structure after embedding a field of definition into $\CC$.
+
+If the orthogonal complement were nonzero, it would have a nonzero invariant vector for $U_x$, since every nonzero representation of a unipotent group has one. This contradicts nondegeneracy. Thus $U_x$ acts trivially on the faithful space $\V(A)$ and is trivial.
+
+Write $Z_x$ for the connected center of $H_x^\circ$. The determinant character $\chi$ of $T$ restricts to a character of $Z_x$. On the rational cocharacter space of $Z_x$ put the form
+\[
+     (u,v)=\sum_{\lambda}m_\lambda
+                      \langle\lambda,u\rangle\langle\lambda,v\rangle ,
+\]
+where $\lambda$ runs over its weights on $\V(A)$ with multiplicities $m_\lambda$. This is positive definite by faithfulness. Let $u_\chi$ be the unique rational cocharacter such that $(u_\chi,v)=\langle\chi,v\rangle$ for all $v$. Consider
+\[
+             P_x=\bigoplus_{\langle\lambda,u_\chi\rangle>0}
+                                    \V(A)_\lambda.
+\]
+This construction again gives a subspace determined over $\QQ$ by the diagram. Conjugation by the stabilizer preserves $Z_x$, the multiplicity form and the character, including for elements outside the identity component. Transport along the orbit and conjugation of coefficients preserve the rational pairings and hence the selected weight spaces.
+
+Since $H_x$ preserves the polarization, $P_x$ is totally isotropic. By Theorem~\ref{j:det} it is nondegenerate, hence zero. The weights occur in opposite pairs, so $u_\chi=0$. This proves triviality of $\chi$ on $Z_x$, and therefore on $H_x^\circ$ by reductivity.
+
+Finally use the tensor splitting of \cite[Theorem A]{SR}. The grading cocharacter in this splitting belongs to the stabilizer of the diagram, and its projection lands in $H_x^\circ$. It splits also the induced filtrations on the given subquotient, since the flag is stable under the cocharacter. Its exponent on the determinant is the left side of \eqref{j:zero}. This proves the assertion.
+\end{proof}
+
+For several abelian varieties take their product with product polarization. The statement also applies to tensor constructions on their higher cohomology. Indeed the isomorphism $\bigwedge^a\V(A)\simeq H^a_{\dR}(A)$ is supplied by the cup product, realized by diagonal pullback on perfect complexes and the analogues of \eqref{j:e} in each degree. These maps can be included in the diagram. In this description $\bigwedge$ is the ordinary exterior power on the underlying vector space.
+
+\begin{corollary}\label{j:two}
+Let $M\in\mot(k)$ and let $\h^2(A)$ denote the second cohomology summand of an abelian variety. For any rational correspondence $\h^2(A)\to M$,
+\[
+   \rk\big(H^0(A,\Omega^2)\to\HH_2(M)\big)
+       = \rk\big(H^2(A,\OO)\to\HH_{-2}(M)\big).
+\]
+The dual assertion holds for correspondences into $\h^2(A)$. More generally it holds on every subquotient as in Theorem~\ref{j:sum} having weights in $\{-a,0,a\}$, with $a>0$.
+\end{corollary}
+\begin{proof}
+The image is a quotient of the source by its kernel in the first assertion and a subspace of the target in the second. The relevant flags are determined over $\QQ$ by the diagram. By strictness the ranks are the dimensions of the corresponding graded pieces of the image. Use \eqref{j:zero}.
+\end{proof}
+
+Formula \eqref{j:zero} does not by itself imply full symmetry in higher degrees. Already for weights $-3,-1,1,3$ it gives one equality on four multiplicities.
+
+\section{Elliptic curves}\label{j:ell}
+
+We now determine the entire projection of the group for products of elliptic curves. This gives a case in which all weights and all tensor powers can be treated. Only the first-cohomology summands of the diagram will be compared with étale and crystalline realizations.
+
+\begin{lemma}\label{j:normalized}
+At a retained place of a number field, the tensor group on the periodic diagram at $z=0$ contains an element acting simultaneously on each indicated first cohomology by
+\[
+                             q^{-1/2}F^s ,
+\]
+where $F^s$ on that space is the $q$-power crystalline Frobenius of the special fiber. We work over an algebraic closure of $K$ and use a common choice of square root.
+\end{lemma}
+\begin{proof}
+At $z=0$ the $\varphi$-semilinear map $\Phi\,\mathrm{can}^{-1}$ on periodic groups is invertible. On the first cohomology pieces it is \eqref{j:F}, so \eqref{j:redcrys} identifies its $s$-fold iterate with crystalline Frobenius for the residue field. It takes the periodicity class $w^{-1}$ to $\varphi(E)(0)w^{-1}$. Thus the $s$-fold iterate is linear and multiplies the degree $-2$ class by $c=\prod_{a=1}^s\sigma^a(E(0))$, with $\sigma$ the Witt Frobenius. In degrees $0,-1$ rescale its odd part by $c^{-1/2}$ to get an automorphism of the diagram. Indeed this compensates for the product of two odd inputs being identified with degree zero using $w$. One has $c=q$. To see the normalization intrinsically, adjoin a good elliptic curve and its polarization to the diagram. The rescaled map must have determinant one on this symplectic plane, and the determinant before rescaling is $q$ by \eqref{j:redcrys} and \cite{KMfro}.
+
+The diagram at $z=0$ is in the original orbit. In the notation of \S\ref{j:determined} the map from $\Spec\mS$ factors through the open in the closure of $O$, so this is true on every characteristic zero specialization of that map.
+\end{proof}
+
+\begin{proposition}\label{j:prod}
+Let $B_1,\ldots,B_r$ be pairwise geometrically nonisogenous elliptic curves over a number field. Include their first cohomologies, polarizations and all geometric endomorphisms in a finite tensor diagram, extending the field of definition if necessary. Let $H$ be the simultaneous projection of the stabilizer on these first cohomologies. Then geometrically
+\[
+ H=\prod_{i\ {\rm non\text{-}CM}}\mathrm{SL}(\V(B_i))
+                   \ \times\prod_{i\ {\rm CM}} T_i,
+\]
+where $T_i$ is the norm-one torus of the imaginary quadratic endomorphism field of $B_i$.
+\end{proposition}
+\begin{proof}
+We can include the product and the direct sum identification by rational arrows, since a lower bound after enlarging the diagram remains a lower bound for the original group. The indicated product is an upper bound. By Theorem~\ref{j:sum} the identity component is reductive, and its projection to each factor contains a cocharacter with weights $1,-1$.
+
+\emph{One non-CM factor.} The only possible proper connected reductive projection in $\mathrm{SL}_2$ containing this cocharacter is a torus. Suppose it is a torus for $B=B_i$. The unordered pair of its eigenlines is determined over $\QQ$ by the diagram, in the sense of the corresponding map to the variety of unordered distinct lines. Indeed conjugation by the full stabilizer preserves the connected projection, so the argument by descent from the orbit applies. On the characteristic zero periodic space one of the two lines is $F^1\V(B)$, by the grading cocharacter.
+
+Take a good place of degree one with ordinary reduction, outside finitely many further exclusions for the unordered pair. There are infinitely many such places. For example take rational primes $p>3$ splitting completely in a Galois field containing the given number field and the $3$-torsion of $B$. By Chebotarev \cite{Cheb} there are infinitely many. The Frobenius trace is $2$ modulo $3$, so is nonzero and prime to $p$ for $p$ large by the Hasse bound. This is the usual criterion for ordinarity.
+
+The orbit argument in Theorem~\ref{j:det} gives a pair of complementary lines in $V_B$ over $\mS$. In fact the labels already separate over $W$ at $z=p$ because one line is $F^1$ and both remain distinct on reduction. The double cover ordering the pair is étale, so the labels extend over the complete local ring $\mS$. The linearized $F$ permutes the lines, in the sense that it maps each pulled back line into one of the two lines. This follows over the fraction field from transport of the unordered pair, then over the ring by saturation.
+
+The permutation cannot interchange them. Modulo $\mathfrak m$, $F$ kills the line reducing from $F^1$. Interchange would make its square zero, whereas Frobenius on $H^1(B_l,\OO)$ is bijective by ordinarity and Lemma~\ref{j:pwr}. Both lines are therefore preserved. The argument of Proposition~\ref{j:unram} applies with $N$ the line reducing to $F^1$ modulo $E$. It yields a rank-one unramified summand. Lemma~\ref{j:froblift} gives a lift of Frobenius, which would be an integer endomorphism since $B$ has no complex multiplication. Its degree would be $p$, impossible for an integer endomorphism.
+
+\emph{Several non-CM factors.} A connected subgroup of a product of copies of $\mathrm{SL}_2$ surjecting on each and reductive is the full product unless two simple Lie algebra projections are related by an isomorphism. Indeed decompose its derived Lie algebra into simple ideals. Exactly one ideal maps nontrivially to each factor, and this projection is an isomorphism. In the exceptional case, after identifying two spaces, the projection on the pair in the adjoint groups is diagonal, since all automorphisms of $\mathfrak{sl}_2$ are inner. Its normalizer in $\mathrm{PGL}_2^2$ is still the diagonal. Thus on these two factors the squared traces of every element of $H$ agree.
+
+By Lemma~\ref{j:normalized} the squares of the ordinary Frobenius traces would then agree at all retained places. Here the crystalline trace is the usual elliptic Frobenius trace. This contradicts the open image theorem for a pair of geometrically nonisogenous non-CM elliptic curves \cite[Theorem 1.1]{Lom}. Indeed the joint image on the two $\ell$-adic Tate modules contains an open subgroup of $\mathrm{SL}_2(\ZZ_\ell)^2$. On this subgroup the difference of squared traces does not vanish identically. A finite congruence quotient and Chebotarev give places outside any prescribed finite set with unequal squares.
+
+\emph{Complex multiplication.} On the CM factors the connected projection is a subtorus of the product of the indicated norm-one tori. It is defined over $\QQ$ in the following intrinsic sense. The endomorphism field of each factor acts by the named rational arrows, and its units act by scalar multiplication on the rank-one module over that field after extending coefficients. Thus the identification of its norm-one torus is preserved by transport on the orbit and by conjugation. The projected subtorus is consequently rational. Its projection to each factor is nonzero by the grading cocharacter. The imaginary quadratic fields are distinct, since elliptic curves with the same such field are geometrically isogenous. The rational character spaces of the tori are pairwise distinct one-dimensional quadratic Galois representations. The subtorus must therefore be the whole product. The derived group already surjects on the product of the non-CM factors and acts trivially on the torus factors. This proves the result.
+\end{proof}
+
+\section{Full symplectic monodromy}\label{j:sp}
+
+Let $A/\QQ$ be a polarized abelian variety of dimension $g>0$. Suppose that for some prime $\ell$ the image on $T_\ell A$ is open in the group of symplectic similitudes, with the $\ell$-adic topology. This hypothesis in particular implies $\End_{\barQ}(A)\otimes\QQ=\QQ$. Indeed each endomorphism is defined over a finite extension and hence commutes with an open subgroup, whose centralizer on the rational Tate module consists of scalars.
+
+\begin{proposition}\label{j:big}
+For any finite tensor diagram over a number field containing $\V(A)$ and its polarization, the projection of the geometric stabilizer on $\V(A)$ is the full symplectic group.
+\end{proposition}
+
+\begin{proof}
+Enlarge the field to a finite Galois extension $k/\QQ$. Adjoin all conjugates of the diagram, identifying their distinguished vertex $\Perf(A)$, the projector and the polarization. Keep separate copies of the auxiliary vertices. This can only decrease the projected group. Write $H$ for the resulting group on $\V(A)$ over $\barQ$. It is reductive in the sense of Theorem~\ref{j:sum}. The subspace
+\[
+                         Z=\End_{H^\circ}(\V(A))
+\]
+is now defined over $\QQ$ in the actual de Rham space of $A/\QQ$, since conjugation merely permutes the copies of the diagram. In addition the rule assigning the commutant of the connected projection is equivariant and rational on the orbit, for the same reason as in the proof of Theorem~\ref{j:sum}.
+
+Put $b=2[k:\QQ]!\,|\pi_0 H|$. For every retained rational prime $p\ne\ell$ use a place of $k$ above it. Write $F_p$ for the linear Frobenius on first crystalline cohomology of $A_{\Ff_p}$ over $\ZZ_p$. By Lemma~\ref{j:normalized}, in the diagram at $z=0$ the element
+\begin{equation}\label{j:norm}
+                           p^{-b/2} F_p^b
+\end{equation}
+belongs to the connected projection. Indeed the residue degree $s$ divides $[k:\QQ]!$ and raising the normalized $q$-power Frobenius to the power $b/s$ kills the component group. We keep track of the change of basis between the two diagrams only through the integral subspace $Z$ below.
+
+\emph{Rank and regularity.} The characteristic polynomials of \eqref{j:norm} are Zariski dense in the space of characteristic polynomials of $\operatorname{Sp}_{2g}$. Also $F_p^b$ has distinct eigenvalues for a set of rational primes of density one. We give the details. By Katz--Messing \cite{KMfro}, the polynomials can be computed from the $\ell$-adic representation using
+\[
+                    u\longmapsto \nu(u)^{-b/2}u^b
+\]
+on the similitude group with multiplier $\nu$. Use the Frobenius convention with multiplier $p$, or invert all eigenvalues before normalization. Chebotarev gives density of the conjugacy classes in the compact image in the sense of every finite quotient. The image is Zariski dense by openness, and on the diagonal symplectic torus the power map is surjective geometrically. This proves the first assertion, also over $\barQ$ since the coefficients of the polynomials are rational. For the second, the discriminant after taking $b$-th powers is a nonzero regular function. Its zero locus in the compact open subgroup has measure zero, as is seen in analytic coordinates by induction and one-variable zeros. Approximate that locus from above by the congruence conditions modulo $\ell^m$ and apply Chebotarev in each finite quotient. This proves the density assertion.
+
+Characteristic polynomials on a connected reductive group are already obtained on a maximal torus, by semisimple parts. The space of symplectic characteristic polynomials has dimension $g$, since a general spectrum determines the torus parameter up to a finite group. Thus $\rk H^\circ=g$.
+
+\emph{The commutant.} Let $T\in Z(\QQ)$. At the places under consideration the orbit argument of Theorem~\ref{j:det} gives a direct summand
+\[
+           \mathcal Z\subset\End_{\mS}(V_A)
+\]
+specializing modulo $E$ to the lattice in the commutant. We omit finitely many primes so that the latter lattice is the base change of the chosen integral spread of $Z$, and $T$ is integral there. At $z=0$ its characteristic zero fiber commutes with \eqref{j:norm}. When $F_p^b$ has distinct eigenvalues the commutant of $F_p^b$ equals that of $F_p$. Thus $\mathcal Z|_{z=0}$ commutes with the linear extension of $F_p$ integrally by torsion-freeness.
+
+The two specializations at $z=0$ and at $z=p$ have the same reduction modulo $\mathfrak m$. In this comparison the first-cohomology module is obtained by scalar extension from $\ZZ_p[[z]]$, since $A$ comes from $\QQ$. Indeed the base change map on relative periodic groups is an isomorphism on reduction modulo $\mathfrak m$ by the Hochschild comparison and hence an isomorphism by freeness. It respects both maps from the negative groups. The reduction of the linear $F_p$ on the original $\Ff_p$-space is therefore the restricted power of Lemma~\ref{j:pwr}. The reduction of $T$ commutes with that power for a set of rational primes of density one. This is the step using the field of definition $\QQ$ of $A$ and $T$. Over a residue extension commuting with the linear power of residue degree $s$ by itself would not give commutation with the semilinear restricted power.
+
+Apply the density-one form of Bost's theorem \cite[Proposition 2.3.4]{Tang} to the graph of $T$ in $\Lie E(A^\vee\times A^\vee)$. The density condition there follows by partial summation from natural density one for rational primes. The graph is algebraic. Moreover $T$ preserves $F^1$ since it commutes with the grading cocharacter, which lands in $H^\circ$. Thus the projection of the graph subgroup to $A^\vee\times A^\vee$ has dimension $g$ and projects isogenously onto the first factor. By Lemma~\ref{j:aff}, its universal vector extension already accounts for the graph, by dimension. Consequently $T$ comes from a rational endomorphism of $A$, and is scalar. As $Z$ was defined over $\QQ$, this proves $Z=\barQ$ geometrically.
+
+\emph{The group.} By complete reducibility the connected projection acts irreducibly on the standard space. Conjugate a maximal torus to the standard symplectic torus, possible by the rank assertion. The weights are the $2g$ distinct characters $\pm e_i$. Draw an edge between weights if a root space of $\Lie H^\circ$ carries one to the other nontrivially. This graph is connected by irreducibility. The root spaces in the ambient algebra are one-dimensional, and both signs of each root of the subgroup occur. Along a simple path the difference between the current weight and the initial weight is always an ambient root, since any two distinct weights have difference a root in type $C_g$. Taking successive brackets therefore shows that the root space for the difference of the two endpoints belongs to $\Lie H^\circ$, by the root string formula. All roots occur, proving the assertion.
+\end{proof}
+
+\section{Algebraicity of the projectors}\label{j:projectors}
+
+\begin{mainthm}\label{j:proj}
+Let $k$ have characteristic zero. Let $P$ be a direct summand in $\mot(k)$ of a finite direct sum of tensor powers of $\h^1(B)$, including the zeroth power. Suppose either
+\begin{enumerate}
+\item $B$ is geometrically isogenous to a product of elliptic curves, or
+\item $B$ is the scalar extension of a polarized abelian variety over $\QQ$ satisfying the open image hypothesis of \S\ref{j:sp}.
+\end{enumerate}
+Every subspace of the realization of $P$ determined over $\QQ$ by a finite tensor diagram is cut out by an idempotent in $\End_{\mot(k)}(P)$. In particular this holds for the kernels and images in $P$ of rational correspondences involving arbitrary smooth proper categories.
+\end{mainthm}
+
+\begin{proof}
+We can include a presentation of $P$ by the specified tensor constructions and a projector in the diagram. We first work over a number field and allow a finite extension. In case (i) include all the factors, the isogeny, the geometric endomorphisms and the pairings of Proposition~\ref{j:prod}. In case (ii) include the polarization. By Propositions~\ref{j:prod} and \ref{j:big} the projected stabilizer $H$ on the generating spaces is the product of the indicated classical groups or the full symplectic group, respectively.
+
+The algebra of endomorphisms of the ambient tensor construction commuting with $H$ is spanned geometrically by rational correspondences. For a symplectic factor this is the first fundamental theorem of invariant theory \cite{LZsp}. After identification with the dual, invariant tensors are spanned by products of the pairing tensors in all orders. This includes $\mathrm{SL}_2=\operatorname{Sp}_2$. For a norm-one torus, split the two-dimensional representation into the two lines of opposite weight, using the endomorphism field after scalar extension. The invariant tensors have equally many occurrences of the two lines and are generated by the projected pairing tensors and permutations. Take exterior products of these descriptions on independent factors. The resulting operations are all spanned by rational algebraic correspondences, since duality, permutation, endomorphisms and the pairings have this property. For $P$ itself compose on both sides with the specified projector.
+
+Let $L$ be the given subspace. Reductivity gives an $H$-equivariant projector onto $L$. We explain the rationality of a choice, since a geometric linear combination of rational correspondences would not suffice. Work on a $\barQ$-representative of the orbit. We may include in the diagram the finite list of generating operations used in the preceding paragraph. Include also an arrow for every rational correspondence used in a spanning list for the commutant, obtained by taking the indicated products and compositions. This does not decrease $H$ by the same two propositions. The condition on a linear combination of this list to map $P$ into $L$ and be the identity on $L$ is an affine linear system. Its nonempty solution space in the space of coefficients is stable under conjugation. Indeed the orbit and the subspace rule are rational, and transport preserves all listed arrows. Averaging one algebraic solution over a finite Galois extension gives rational coefficients. By faithfulness the resulting arrow is idempotent in $\mot(k)$ over the finite extension of number fields used above.
+
+For a general field spread to a smooth connected base over $\barQ$ as in Theorem~\ref{j:det}, including a splitting isogeny in case (i). In case (ii) keep $B$ constant. Along a path in the complex base the subspace is carried by the usual parallel transport on the tensor powers. At every algebraic point it is the image of an algebraic projector by the number field case. Thus it is rational under Betti comparison at one point, and hence everywhere. Here we use the usual parity comparison with the Tate normalizations of the rational Chern character. Equivalently, in parity $e\in\{0,1\}$ use rational Hodge structures $H^{e+2i}(i)$ of weight $e$. Tensor constraints between two odd terms incorporate the Tate shift to return to even parity. These rational structures are flat.
+
+The subspace is a Hodge substructure at every algebraic point. These points are analytically dense, by étale coordinates over $\barQ$. Hence it is a Hodge substructure everywhere. In fact in each parity the Hodge circle acts continuously in a local flat frame, and preservation of a fixed subspace is closed. Take a rational Hodge projector by polarizability. In case (i) all its components are algebraic by the Hodge theorem for products of elliptic curves \cite[Theorem 1]{KahnE}, applied to the tensor powers inside the cohomology of products. The necessary Tate adjustments are exactly those in the cohomological correspondence formula. In case (ii) the original algebraic projector at one algebraic point already works throughout, by constancy of the generating abelian variety and parallel transport. In this argument a projector on a summand can always be extended to the ambient sum using the given splitting, and then compressed back to the summand.
+
+Finally the projector so obtained descends to an algebraic closure of the field of definition by invariance of the image of rational correspondences \cite[Theorem 6.1]{SR}. After finite extension we have a map into the specified subspace restricting to the identity there. Average its conjugates by restriction of scalars divided by the degree. These two linear properties persist, so the average is an idempotent over the ground field. This gives the asserted descent in all cases.
+\end{proof}
+
+\begin{corollary}
+Under the hypotheses of Theorem~\ref{j:proj}, the subspace in question over $\CC$ is a rational Hodge substructure in the Tate normalizations of its parity. In particular the ranks in degrees $j$ and $-j$ of a rational correspondence from $P$ to any $M\in\mot(k)$ agree for every $j$, and the same holds for correspondences into $P$.
+\end{corollary}
+\begin{proof}
+An algebraic projector acts by a rational Hodge map, so its image has symmetric Hodge numbers. Apply strictness to the kernel or the image and, if needed, spread to a finitely generated subfield and embed in $\CC$.
+\end{proof}
+
+For example this applies to the full cohomology of products of elliptic curves. It also applies to Kummer surfaces of the abelian surfaces in the theorem. Indeed blow up the sixteen two-torsion points after finite extension and use the quotient morphism to the Kummer surface. Pullback followed by pushforward is twice the identity on cohomology. The extra summands in the blowup are Tate and the arrows are algebraic. For a statement about ranks it suffices to make the finite extension. For a projector one descends by the averaging argument in the proof.
+
+\begin{thebibliography}{AMMN}
+\bibitem[BMS]{BMS} B. Bhatt, M. Morrow and P. Scholze, \bibpaper{1802.03261}{Topological Hochschild homology and integral $p$-adic Hodge theory}
+\bibitem[BMS1]{BMSI} B. Bhatt, M. Morrow and P. Scholze, \bibpaper{1602.03148}{Integral $p$-adic Hodge theory}
+\bibitem[BS]{BSpr} B. Bhatt and P. Scholze, \bibpaper{2106.14735}{Prismatic $F$-crystals and crystalline Galois representations}
+\bibitem[Bo]{Bost} J.-B. Bost, \href{https://www.numdam.org/item/PMIHES_2001__93__161_0/}{\emph{Algebraic leaves of algebraic foliations over number fields}}, Publ. Math. IHÉS \textbf{93} (2001), 161--221.
+\bibitem[CRV]{CRV} D. Calaque, C. A. Rossi and M. Van den Bergh, \bibpaper{0904.4890}{Căldăraru's conjecture and Tsygan's formality}
+\bibitem[HSSS]{HSSS} M. Hoyois, P. Safronov, S. Scherotzke and N. Sibilla, \bibpaper{1804.00879}{The categorified Grothendieck--Riemann--Roch theorem}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[KM]{KMfro} N. M. Katz and W. Messing, \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0023/PPN356556735_0023.pdf\#page=80}{\emph{Some consequences of the Riemann hypothesis for varieties over finite fields}}, Invent. Math. \textbf{23} (1974), 73--77.
+\bibitem[Ka]{KatzST} N. M. Katz, \href{https://web.math.princeton.edu/~nmk/old/serretatelocmod.pdf}{\emph{Serre--Tate local moduli}}, in \emph{Surfaces algébriques}, Lecture Notes in Math. \textbf{868}, Springer, 1981, 138--202.
+\bibitem[Kah]{KahnE} B. Kahn, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/ff-crelle.pdf}{\emph{The fullness conjectures for products of elliptic curves}}, with an appendix by C. Demarche, J. Reine Angew. Math. \textbf{819} (2025), 301--318.
+\bibitem[LZ]{LZsp} G. I. Lehrer and R. B. Zhang, \href{https://doi.org/10.4171/JEMS/558}{\emph{The Brauer category and invariant theory}}, J. Eur. Math. Soc. \textbf{17} (2015), 2311--2351.
+\bibitem[Lom]{Lom} D. Lombardo, \bibpaper{1501.04600}{An explicit open image theorem for products of elliptic curves}
+\bibitem[MT]{MTjac} M. Marcolli and G. Tabuada, \bibpaper{1212.1118}{Jacobians of noncommutative motives}
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[Mat]{MatBK} K. Matsumoto, \bibpaper{2309.13654}{Crystalline representations and $p$-adic Hodge theory for non-commutative algebraic varieties}
+\bibitem[Ra]{Ra} A. C. Ramadoss, \bibpaper{0805.1760}{The Mukai pairing and integral transforms in Hochschild homology}
+\bibitem[SR]{SR} \emph{Strictness and rational relations for smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Su]{Cheb} A. Sutherland, \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf\#page=6}{\emph{Global class field theory and the Chebotarev density theorem}}, MIT 18.785 (2021), Lecture 28.
+\bibitem[Tg]{Tang} Y. Tang, \bibpaper{1510.01357}{Cycles in the de Rham cohomology of abelian varieties over number fields}
+\end{thebibliography}
+\end{document}

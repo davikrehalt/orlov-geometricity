@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Diagonal dimension one over a field}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\dual}{\mathsf D}
+\newcommand{\utau}{\tau_H}
+\newcommand{\gal}{\operatorname{Aut}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\deldim}{\operatorname{Ddim}}
+\title{Diagonal dimension one over a field}
+\hypersetup{pdftitle={Diagonal dimension one over a field}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We descend the acyclic quiver description of categories of diagonal dimension at most one to arbitrary fields. The resulting algebras are tensor algebras of tensor-nilpotent graded bimodules over separable semisimple algebras. In particular the diagonal dimension bound can be tested over an algebraic closure and implies geometricity over the original field.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field, $\Omega$ an algebraic closure and $\C$ a nonzero smooth proper idempotent-complete $k$-linear stable $\infty$-category. Write $\deldim$ for the diagonal dimension of Elagin and Lunts \cite{EL}. A bound of one means that the diagonal is a summand of a cone between finite sums of exterior products.
+
+\begin{mainthm}\label{hf:main}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\deldim_k\C\le1$.
+\item $\deldim_\Omega\C_\Omega\le1$.
+\item There are a finite-dimensional separable semisimple $k$-algebra $S$ and a finite-dimensional graded $S$-bimodule $W$ with $W^{\otimes_S n}=0$ for some $n>0$ such that
+\[
+                            \C\simeq\Perf(T_S W).
+\]
+The tensor algebra is taken in complexes with zero differential.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}\label{hf:geo}
+Under these conditions $\C$ has a semiorthogonal decomposition with terms $\Perf(D_i)$, where $D_i$ are finite-dimensional division algebras with centers separable over $k$. In particular $\C$ is admissible in the perfect complexes on a smooth projective $k$-scheme.
+\end{mainthm}
+
+Over $\Omega$ we use the classification of \cite{Finite}. For descent it is necessary to control the choice of generators. We first find an invariant set of vertices of a graded acyclic quiver inside $\C_\Omega$. Then we restrict scalars from fields of definition. The splitting of extensions inside each orbit handles inseparability.
+\section{The component in infinite type}
+
+Work over $\Omega$ and let $\A$ be a connected factor of $\C_\Omega$ satisfying the bound in Theorem~\ref{hf:main}(ii). Use $\tau=\bS[-1]$, where $\bS$ is the Serre functor. Denote by $\Gamma$ the graph of indecomposables modulo $\tau$ and shifts, joined by irreducible arrows in either direction. Here and below finiteness of type counts indecomposables up to shift.
+
+\begin{lemma}\label{hf:unique}
+If $\A$ has infinite type, $\Gamma$ has precisely one finite connected component. All its translation orbits up to shift are free.
+\end{lemma}
+\begin{proof}
+Take one finite component by \cite[Theorem~A]{Finite}. A periodic orbit in it would force finite type, by the same theorem and its proof. On an acyclic slice $\Sigma$ of this component, let $P$ be the sum of representatives and $H$ the graded path algebra of its internal arrows. By \cite[\S\S3--7]{Finite} this is the full algebra of graded maps on the slice and $P$ generates $\A$. Use
+\[
+                         M_Y=H^*\Map(P,Y).
+\]
+Remember also the ordinary hereditary algebra underlying $H$. The total maps of $\A$ surject onto the ungraded module maps of the $M_Y$. Distinct indecomposables up to shift give distinct ungraded indecomposables, by \cite[Lemma~4.1]{Finite}. In particular the ordinary hereditary algebra has infinite type.
+
+We recall the behavior of the triangle ending at a vertex $Y$ outside $\Sigma$, always up to shift. Applying $M$ gives a short exact sequence
+\begin{equation}\label{hf:as}
+                0\longrightarrow M_{\tau Y}\longrightarrow M_{B_Y}
+                                \longrightarrow M_Y\longrightarrow0 .
+\end{equation}
+Indeed every map from the slice to $Y$ is radical, hence killed by the connecting map. The sequence is nonsplit even ungraded. A section would lift by fullness on total maps, and the composite with the right almost split map would be radical on $Y$ with image the identity. Every finite graded module is realized, by taking a cofiber on a graded projective presentation of length one. Hence the last arrow of \eqref{hf:as} is right almost split on graded modules. Use fullness in degree zero and the factorization in $\A$.
+
+For clarity the same sequence is almost split on ungraded modules. For $V=M_Y$ indecomposable nonprojective, $\utau V=\dual\Ext^1_H(V,H)$ has the natural grading from a graded projective resolution, with $\dual$ the vector space dual. The residue functional on $\End_H(V)$ is homogeneous of degree zero, since homogeneous maps of nonzero degree are nilpotent. Thus under Serre duality
+\[
+               \Ext^1_H(V,\utau V)=\dual\End_H(V)
+\]
+it gives a graded extension. This extension is right almost split even ungraded, as its pullback along any non-retraction pairs to zero with every map in the opposite direction. It remains right almost split on graded modules by projecting lifts to degree zero. The two graded right almost split maps are minimal, since the kernels are indecomposable and neither sequence splits. By mutual factorization they are isomorphic. This proves the assertion.
+
+If a vertex belongs to a different component, all its translates remain outside the slice. Its module therefore has both positive and negative translates that stay modules indefinitely, by \eqref{hf:as}. Thus it is regular. Moreover the modules of that component, allowing all translates, exhaust the neighboring vertices in the ordinary Auslander--Reiten quiver. This follows for predecessors by \eqref{hf:as}, and for successors by the sequence ending at the inverse translate. Consequently a second finite component would give a regular component with finitely many translation orbits. In Euclidean type the regular components are tubes \cite[\S3.6]{CB}. In wild type they have shape $\ZZ A_\infty$ by Ringel's theorem \cite{Ri}, recalled in \cite[\S11.4]{GLS}. Both have infinitely many translation orbits.
+\end{proof}
+\section{Invariant slices}
+
+Put $G=\gal(\Omega/k)$. This group acts by semilinear equivalences on $\C_\Omega$, preserving the translation and the shift. Every object has finite orbit on isomorphism classes. Indeed any object descends to some finite extension inside $\Omega$. One can express it as a retract of a finite construction on scalar extensions of objects over $k$. The construction, the projector and the idempotent equation on components of maps all descend along the filtered union of the finite extensions. Split the projector there. In particular the finite orbit assertion also holds for actual objects before taking the quotient by shifts.
+
+\begin{proposition}\label{hf:slices}
+There is a finite $G$-invariant set $\cP$ of isomorphism classes in $\C_\Omega$ giving the projectives of a presentation by a graded acyclic quiver. Distinct members of one $G$-orbit are completely orthogonal.
+\end{proposition}
+\begin{proof}
+It suffices to work in a single connected factor with its stabilizer. Indeed there are finitely many factors, permuted by $G$, and choices may then be transported. We continue to call the stabilizer $G$.
+
+In infinite type use the unique finite component of Lemma~\ref{hf:unique} and work up to shifts. In finite type the category is the perfect category of an ordinary Dynkin quiver by \cite[\S2]{Finite}. In this case work with actual vertices, keeping shifts distinct. Its Auslander--Reiten quiver is the repetition quiver of the Dynkin quiver \cite[Theorem~2.4]{MY}. Use its projective slice. In either case take initial slice vertices $X_i$. The translation orbits are free and the irreducible families are the translates of
+\[
+                          X_i\to X_j,\qquad \tau X_j\to X_i
+\]
+for the internal arrows. The relevant collection of orbits is $G$-invariant.
+
+A choice of representatives $\tau^{q_i}X_i$ has all displacements zero or minus one precisely when
+\begin{equation}\label{hf:height}
+                     q_i\le q_j\le q_i+1
+                       \qquad\text{for every internal $i\to j$}.
+\end{equation}
+Every $G$-translate of the initial choice satisfies this condition. Take the componentwise maximum of the finitely many translates. It still satisfies \eqref{hf:height}, and is invariant since the action permutes coordinates and adds constants. Its internal orientation is acyclic. Indeed total displacement along a cycle is independent of the choice, and a nonempty cycle initially has negative displacement.
+
+We check that this choice still gives the projectives of a path algebra. In infinite type this follows from the proof of \cite[Theorem~A]{Finite}, which applies to any such slice. In finite type one may subtract a common integer from the $q_i$, so all $q_i\le0$. Reach the desired choice by repeatedly replacing a source $X$ of the current slice by $\tau^{-1}X$. Indeed among the vertices still to be lowered there is a current source. If a vertex must be lowered, the initial vertices of all its current incoming arrows must also be lowered, by \eqref{hf:height} expressed in current coordinates. A source may be lowered one step, and this reverses its incident arrows.
+
+The replacement triangle is
+\[
+               X\longrightarrow B=\bigoplus_{X\to Z} Z
+                             \longrightarrow\tau^{-1}X .
+\]
+It preserves generation. For any other vertex $Y$ of the current slice the maps from $Y$ to the new vertex are those from $Y$ to $B$, since there are no paths to the source. Maps from the new vertex to $Y$ vanish since maps $B\to Y$ identify with maps $X\to Y$ by the first arrow of each path. The new vertex is exceptional by translation. These identifications give the reflected path algebra, also in the isolated case. This proves the assertion in finite type.
+
+In infinite type it remains to choose actual shifts. If a group element fixes a vertex up to shift it fixes any chosen representative up to isomorphism. A nonzero shift would yield infinitely many distinct translates by properness. Choose an actual representative in each orbit of vertices and transport it. Shifting the generators just changes the degrees of the arrows.
+
+Finally the group permutes the internal quiver. If a path of positive length joined one vertex to another in its group orbit, its translates under powers of one group element could be concatenated to give an oriented cycle. Thus distinct members of one orbit are orthogonal.
+\end{proof}
+\section{Restriction of scalars}
+
+\begin{proof}[Proof of Theorems~\ref{hf:main} and \ref{hf:geo}]
+Condition (i) implies (ii) by extension of scalars. Suppose (ii) holds and order the $G$-orbits of Proposition~\ref{hf:slices} so that arrows between them point forward. Such an order exists. A cycle on the orbits could be lifted to a path between vertices of the same orbit by translating successive arrows, contradicting acyclicity and the last assertion of the proposition.
+
+For each orbit $O$ choose a representative $X$ defined over a finite extension $L/k$, and put
+\[
+                         F_O=\operatorname{Res}_{L/k} X_L .
+\]
+Restriction exists on perfect objects since $L$ is finite over $k$. We claim that
+\begin{equation}\label{hf:restriction}
+                   (F_O)_\Omega \simeq
+                      \bigoplus_{Y\in O}Y^{\oplus m_Y},
+                              \qquad m_Y>0 .
+\end{equation}
+Indeed $\Omega\otimes_k L$ is a product of local Artin algebras indexed by the embeddings of $L$ in $\Omega$. Filter their regular modules with successive quotients their residue fields and tensor with $X_L$ over $L$. The resulting filtration of the restriction after extension of scalars has layers the corresponding conjugates. Each orbit member occurs, since embeddings extend to automorphisms of the algebraic closure. All the extensions split by exceptionality and orthogonality. In particular \eqref{hf:restriction} holds without separability of $L$.
+
+Consequently $F_O$ has endomorphisms concentrated in degree zero with ordinary algebra $S_O$ simple separable over $k$. Indeed over $\Omega$ it is a product of matrix algebras with simple factors permuted transitively. The subcategory it generates is admissible and equivalent to perfect modules over this algebra, with the appropriate side convention. Admissibility follows by properness of $\C$ and semisimplicity of $S_O$, using the two representable adjoints. The ordered subcategories are semiorthogonal by scalar extension, and generate since the right orthogonal becomes zero over $\Omega$. Scalar extension detects zero objects by their identity maps. This proves the decomposition of Theorem~\ref{hf:geo} after passage to division algebras. Geometricity follows from \cite[Theorems~5.3 and 4.15]{Orl}.
+
+Put $F=\bigoplus F_O$, $S=\prod S_O$ and let $R$ be the graded algebra of maps of $F$. We use path order and the corresponding module convention. The diagonal blocks give $S$, and their complement $J$ of strictly forward maps is a nilpotent ideal. Set $W=J/J^2$ and choose a graded $S$-bimodule section into $J$. This is possible since $S$ is separable semisimple. Multiplication gives
+\[
+                              T_S W\longrightarrow R .
+\]
+It is surjective by nilpotence, and $W$ is tensor-nilpotent by the order of the blocks. The map is an isomorphism over $\Omega$. In fact \eqref{hf:restriction} replaces each vertex of a graded path algebra by copies, and its endomorphism block by a matrix algebra. The quotient by products of forward maps gives precisely the rectangular matrices on the arrows. Tensoring over each intermediate matrix algebra composes the rectangular matrix factors, leaving one rectangular matrix space per path. Thus dimensions agree, independently of the section. Faithful scalar extension proves the isomorphism over $k$.
+
+The actual $E_1$-algebra of maps of $F$ is an algebra over $S$, using its diagonal blocks which are concentrated in degree zero. The chosen lifts of $W$ in cohomology lift in complexes of $S$-bimodules by semisimplicity. Freeness gives an $E_1$-map from $T_S W$ inducing the preceding isomorphism. This gives (iii).
+
+Finally for $R=T_S W$ the diagonal has the resolution
+\[
+       R\otimes_S W\otimes_S R\longrightarrow R\otimes_S R
+                                \longrightarrow R
+\]
+by the difference of the two products and multiplication. Exactness follows word by word from the consecutive differences on the cuts. Both initial terms are summands of finite sums of exterior products by projectivity of the finite graded $S$-bimodules $W,S$. The cone of a map between summands is a summand of the cone obtained by extending it by zero on complements. Thus (iii) gives (i).
+\end{proof}
+\begin{thebibliography}{GLS}
+\bibitem[CB]{CB} W. Crawley-Boevey, \href{https://www.math.uni-bielefeld.de/~wcrawley/25RA/Representations_of_Algebras_final_version_2025-07.pdf}{\emph{Representations of Algebras}}, Bielefeld, 2025.
+\bibitem[EL]{EL} A. Elagin and V. A. Lunts, \bibpaper{1901.09461}{Three notions of dimension for triangulated categories}
+\bibitem[GLS]{GLS} C. Geiss, B. Leclerc and J. Schr\"oer, \bibpaper{1410.1403}{Quivers with relations for symmetrizable Cartan matrices I. Foundations}
+\bibitem[MY]{MY} Jun-ichi Miyachi and Amnon Yekutieli, \bibpaper{math/9904006}{Derived Picard groups of finite-dimensional hereditary algebras}
+\bibitem[Fi]{Finite} \emph{A finite orbit component and the diagonal}, companion manuscript, preliminary version.
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\bibitem[Ri]{Ri} C. M. Ringel, \emph{Finite dimensional hereditary algebras of wild representation type}, Math. Z. \textbf{161} (1978), 235--255.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Cycles of a free power series algebra}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\ps}{\operatorname{PsPerf}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\ZL}{\ZZ[z,z^{-1}]}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coh}{\mathrm{coh}}
+\newcommand{\internal}{\operatorname{\underline{Hom}}}
+\newcommand{\st}{\langle}
+\newcommand{\en}{\rangle}
+\title{Cycles of a free power series algebra}
+\hypersetup{pdftitle={Cycles of a free power series algebra}}
+\date{}
+\thanks{Preliminary manuscript. Sections 2, 3 and 5 use \cite{CT}, and the Laurent calculation uses \cite{PI} through that manuscript.}
+\begin{document}
+\begin{abstract}
+We give a quotient of a graded power series algebra whose relations are all positive-length cycles for a derivation. The algebra of cycles is graded regular coherent, also after adjoining central variables. Two localizations remove the formal differential in the computation of the negative groups of a smooth proper category. The same ordinary quotient gives all its mapping groups as graded Tor between modules with one-step periodic free resolutions up to internal shift.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Statements}
+
+Let $k$ be a field. Let $W$ be a finite graded vector space. Use the graded free power series algebra
+\[
+             S^j=\prod_{n\ge0}(W^{\otimes n})^j,\qquad
+             S=\bigoplus_{j\in\ZZ}S^j
+\]
+with augmentation ideal $\mm$. Take a continuous derivation $\delta$ of degree one increasing word length and satisfying
+\begin{equation}\label{cy:acyc}
+                   \delta^2=0,\qquad H^*(S,\delta)=k.
+\end{equation}
+The sign rule for $\delta$ uses the displayed grading. Put
+\begin{equation}\label{cy:b}
+        Z=\ker\delta,\qquad Z_+=Z\cap\mm,\qquad
+        I=S Z_+ S,\qquad B=S/I .
+\end{equation}
+We take the algebraic ideal, with finite sums of products. In particular the relations include $\delta(a)$ for every homogeneous series $a$. Write $B_+$ for the augmentation ideal of $B$.
+
+In an ordinary graded module we use $V\st a\en^j=V^{j-a}$ for internal shift. Write $K^\gr$ for nonconnective $K$-theory of graded finite projectives with degree-zero maps. The following algebra intervenes in \cite{CT},
+\[
+          H=S\la d\ra/(d^2,\ da-(-1)^{|a|}ad-\delta a),
+                                  \qquad |d|=1 .
+\]
+
+\begin{mainthm}\label{cy:A}
+The map $H\to B$ sending $d$ to zero induces isomorphisms
+\[
+             K^\gr_i(H\otimes_k R)\xrightarrow{\sim} K^\gr_i(B\otimes_k R)
+                         \qquad(i\le0)
+\]
+for every polynomial or Laurent polynomial ring $R$ over $k$, allowing both sorts of variables. Moreover there is an exact sequence of graded right $B$-modules
+\[
+       0\longrightarrow B_+\st1\en\longrightarrow W\otimes_k B
+                                            \longrightarrow B_+\longrightarrow0 .
+\]
+\end{mainthm}
+\begin{mainthm}\label{cy:B}
+For any small smooth proper idempotent-complete $k$-linear stable $\infty$-category $\C$ one can choose $(S,\delta)$ as in \eqref{cy:acyc} such that
+\begin{equation}\label{cy:negative}
+        K^\gr_{-1}(B)=0,\qquad K^\gr_{-i-1}(B)\simeq K_{-i}(\C)
+                                                 \qquad(i\ge1).
+\end{equation}
+The algebra $B$ is $K^\gr$-regular. Setting $R=k[s^{\pm1},t^{\pm1}]$, we have
+\[
+                   K_0^\gr(B\otimes_k R)=\ZL\oplus K_{-1}(\C).
+\]
+The first term records the shifts of the free module.
+
+For the same choice, to $X,Y\in\C$ one can assign a graded left $B$-module $U_X$ and a graded right $B$-module $V_Y$, each with a resolution
+\[
+           \cdots\longrightarrow F\st 2\en\longrightarrow F\st1\en
+                            \longrightarrow F\longrightarrow0
+\]
+by shifts of one finite graded free module with maps given by the same matrix. For $i\ge1$,
+\begin{equation}\label{cy:map}
+             \Tor_i^B(V_Y,U_X)^{q+i}\simeq
+                                H^q\Map_\C(X,Y)\qquad(q\in\ZZ).
+\end{equation}
+\end{mainthm}
+
+The superscript on Tor is internal degree. The construction in Theorem~\ref{cy:B} adjoins one orthogonal exceptional object. Corollary~\ref{cy:two} gives both calculations using the presentation of \cite{Sq} with generators in just two degrees and relations of length at least three.
+
+The map to $B$ in Theorem~\ref{cy:A} takes a matrix $a+bd$ over $H$ to $a\bmod I$. Thus the test for the first negative group asks whether every finite graded projective over the indicated two-variable Laurent ring of $B$ is stably graded free. The results do not settle that test.
+\section{The cycle algebra}\label{cy:cycles}
+
+\begin{lemma}\label{cy:reg}
+The kernel of a degree-zero map of finite graded free $Z$-modules is a finite graded free summand. The same holds on the left. In particular $Z$ is graded right and left regular coherent. This regular coherence persists after adjoining finitely many central polynomial or Laurent variables in degree zero.
+\end{lemma}
+\begin{proof}
+Write the map as a matrix. Over $S$ the kernel is a free summand by the last-letter argument of \cite[Lemma 3.1]{CT}. Projection onto some subset of the coordinates of the source identifies this kernel with the entire free module on those coordinates. Indeed choose pivots after reduction to the constant term and use the geometric series criterion.
+
+On a free module with basis $e_i$ put $D(e_i a)=(-1)^{|e_i|}e_i\delta(a)$. The matrix commutes with these operators since its entries belong to $Z$. So do the projection onto the pivot coordinates and its inverse on the kernel. Thus each lift of a pivot basis vector has coefficients in $Z$. Restricting the projection to cycles proves the assertion. The left case is identical using the other side.
+
+For the last assertion use the proof of \cite[Proposition 3.2]{CT}. In detail, homogenize a polynomial matrix in one additional variable. The kernel in each polynomial degree is a direct summand over $Z$. Reduction modulo $Z_+$ therefore embeds the direct sum of the reduced kernels into a finite free module over a polynomial ring over $k$. Lift finitely many homogeneous generators of this submodule. In each polynomial degree they generate by the geometric series criterion over $Z$, since the inverse of a closed invertible matrix is closed. Dehomogenize and localize. Finally, finitely presented modules over $Z$ have projective dimension at most one by the first assertion, and each polynomial or Laurent variable raises this bound by at most one by the usual two-term presentation over the smaller ring.
+\end{proof}
+
+\begin{lemma}\label{cy:flat}
+The module $S$ is flat on both sides over $Z$, and
+\[
+                   I=Z_+S=S Z_+,\qquad I=S\otimes_Z Z_+=Z_+\otimes_Z S
+\]
+by multiplication.
+\end{lemma}
+\begin{proof}
+Over $Z$, submodules of flat modules are flat, since all graded modules have flat dimension at most one. In particular $Z_+$ is flat. By \eqref{cy:acyc} the map $\delta$ identifies $S/Z$ with $Z_+$ up to a shift, with the sign twist on the left. Thus $S$ is flat. Since
+$\delta(a)b=\delta(ab)-(-1)^{|a|}a\delta(b)$ and $Z_+=\im\delta$, the left and right ideals agree. Flatness gives the injectivity of both multiplication maps.
+\end{proof}
+
+\begin{proof}[Proof of the module sequence in Theorem~\ref{cy:A}]
+Writing a series by its first letter identifies $W\otimes S$ with $\mm$ as a right module. The kernel after passing to $W\otimes B\to B_+$ is $I/\mm I$. By Lemma~\ref{cy:flat} we have $I/\mm I=Z_+/Z_+^2$ as graded spaces. Now
+\[
+                 B_+\st1\en\longrightarrow I/\mm I,\qquad
+                           a\bmod I\longmapsto\delta(a)\bmod\mm I
+\]
+is an isomorphism. Indeed $\delta(I)=Z_+^2$ and $\ker(\delta|_{\mm})=Z_+\subset I$. Right linearity follows by applying the derivation rule to $ab$ for $a\in\mm$.
+\end{proof}
+\section{Two quotients}\label{cy:corn}
+
+Consider $T=dH$ as a graded right $H$-module. Let $\mathcal P$ be the perfect category of the ordinary linear category with objects all internal shifts of the two modules $H,T$ and their ordinary degree-zero maps. Thus we take perfect complexes on this list of objects, using its ordinary maps even when a module on the list is not projective over $H$. Denote by $\mathcal P_H,\mathcal P_T$ the thick closures of the two lists separately.
+
+With all internal degrees included, the diagonal endomorphism rings are $H$ and $Z$. Indeed
+\[
+              \internal_H(H,T)=dH,\qquad
+              \internal_H(T,H)=S ,
+\]
+where $a\in S$ represents the map taking $d$ to $ad$. The right annihilator of $d$ is $dH$ by the normal form $H=S\oplus dS$. The elements killed on the right by $d$ are $Sd$. Finally $ad\in dH$ precisely when $\delta a=0$. These calculations give the identifications, with $Z$ acting on $T$ by left multiplication. Hence $\mathcal P_H=\Perf^\gr(H)$ and $\mathcal P_T=\Perf^\gr(Z)$.
+
+We use the following formula for the category obtained by killing the shifts of one of the two objects $P$. For the other object $Q$ the internal mapping complex is the cofiber of
+\begin{equation}\label{cy:q}
+        \internal(P,Q)\otimes_{\internal(P,P)}^{\mathbb L}
+                           \internal(Q,P)\longrightarrow\internal(Q,Q).
+\end{equation}
+All internal degrees are kept and the tensor is over the ordinary graded ring. Indeed in the Ind-completion the counit for the subcategory generated by the shifts of $P$ is the evaluation from the induced graded module of maps out of $P$. Its cofiber gives the localization because applying maps from all shifts of $P$ kills the cofiber. Apply maps from $Q$, using compactness, then return to the compact objects. The surviving shifts of $Q$ generate up to retracts.
+
+\begin{lemma}\label{cy:killT}
+Killing $\mathcal P_T$ gives $\Perf^\gr(B)$ after idempotent completion. On $\mathcal P_H$ the quotient functor is scalar extension $H\to B$.
+\end{lemma}
+\begin{proof}
+In \eqref{cy:q} the composition is
+\[
+                         S\otimes_Z dH\longrightarrow H,
+                                     \qquad a\otimes db\longmapsto adb .
+\]
+It is underived by Lemma~\ref{cy:flat}. To see injectivity, write $dH=dS$. Compose with projection onto $S$ in $H=S\oplus Sd$. This gives $a\otimes db\mapsto a\delta b$. On the second factor the kernel is $dZ$, the image $Z_+$, as left $Z$-modules. Tensoring with $S$ preserves this sequence and $S\otimes_Z Z_+\to S$ is injective. On $S\otimes_Z dZ$ the original composition identifies the tensor with $Sd$. This proves injectivity, and the image is $I\oplus Sd$. The cofiber has only degree-zero homology in the resolution direction, with its algebra structure the ordinary quotient $B$.
+\end{proof}
+
+\begin{lemma}\label{cy:killH}
+After killing $\mathcal P_H$ the surviving internal shifts of $T$ are exceptional. Any finite subset can be ordered in a semiorthogonal sequence. For every commutative $k$-algebra $R$ the resulting quotient $\cQ$, completed under summands, satisfies
+\[
+                     K(\cQ\otimes\Perf(R))\simeq\bigoplus_{\ZZ}K(R),
+\]
+with the maps from the right given by these objects.
+\end{lemma}
+\begin{proof}
+Resolve $dH$ by the free modules $H\st j\en$, $j=1,2,\ldots$, with maps given by left multiplication by $d$. This is exact by $H=S\oplus dS$. On $\internal_H(T,H)=S$ the left action of $d$ is $\delta$, since $dad=(\delta a)d$. Thus \eqref{cy:q}, including its target, gives the complex
+\[
+                   \cdots\longrightarrow S\st2\en
+                        \xrightarrow{\delta}S\st1\en
+                        \xrightarrow{\delta} Z ,
+\]
+with $Z$ in homological degree zero. By \eqref{cy:acyc}, in homological degree $i\ge0$ the result is $k$ in internal degree $i$ and zero otherwise. It follows that the mapping complex from $T\st a\en$ to $T\st b\en$ vanishes unless $a\ge b$, and for $a=b$ it is $k$. Use the decreasing order on finite subsets. Additivity and passage to the filtered union give the result.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{cy:A}]
+Tensor both localization sequences with $\Perf(R)$. The map
+\[
+    K^\gr(Z_R)\longrightarrow K(\mathcal P\otimes\Perf(R))
+                          \longrightarrow K(\cQ\otimes\Perf(R))
+\]
+has a section in the sense that the constants $\bigoplus_\ZZ K(R)\to K^\gr(Z_R)$ give a right inverse. The composite is an isomorphism on $\pi_i$ for $i\le0$ when $R$ is as in the theorem. Indeed Lemma~\ref{cy:reg} and \cite[Proposition 5.1]{CT} give connectivity and polynomial invariance over $Z$. The Laurent decomposition and reduction to the constant terms identify $K_0^\gr(Z_R)$ with the free group on the shifts of $Z_R$.
+
+The second localization thus identifies $K_i^\gr(H_R)$ with the kernel of projection to the quotient for all $i$. In degrees $i\le0$ the first localization identifies the group modulo the image of $K_i^\gr(Z_R)$ with $K_i^\gr(B_R)$ since $K_{i-1}^\gr(Z_R)=0$. The kernel in the first description maps isomorphically onto the quotient in the second. By Lemma~\ref{cy:killT} the induced map is the one in the theorem.
+\end{proof}
+\section{Periodic resolutions}\label{cy:tor}
+
+Consider a finite graded free right $S$-module $N$ with a connection. Thus $D_N$ has degree one, $D_N^2=0$ and
+\[
+                  D_N(xa)=D_N(x)a+(-1)^{|x|}x\delta a.
+\]
+For a finite graded free left connection $P$ we use $D_P(ax)=\delta(a)x+(-1)^{|a|}aD_P(x)$. Use bars for reduction modulo $I$. On $\bar N$ the operator is right linear. On $\bar P$ the operator $x\mapsto(-1)^{|x|}D_{\bar P}(x)$ is left linear in the ordinary graded convention. Put
+\[
+             V_N=\bar N/\im D_{\bar N},\qquad
+             U_P=\bar P/\im D_{\bar P}.
+\]
+Acyclicity below means exactness of the complex of graded spaces with the indicated differential. It does not require a contraction by a matrix over $S$.
+
+\begin{lemma}\label{cy:reduce}
+If $N$ is acyclic, so is $\bar N$, and $V_N$ has a graded free resolution with term $\bar N\st i\en$ in resolution degree $i\ge0$ and maps $D_{\bar N}$. Moreover, putting $L=\ker D_N$, there is an exact sequence of right connections
+\begin{equation}\label{cy:resolve}
+          0\longrightarrow L\otimes_Z S\xrightarrow{\mu}N
+                               \longrightarrow V_N\longrightarrow0 .
+\end{equation}
+Here $L$ is flat over $Z$, $\mu$ is multiplication, the first term has the differential induced by $\delta$, and $V_N$ has zero differential. The corresponding statements hold on the left.
+\end{lemma}
+\begin{proof}
+The inclusion $NI\to N$ is $N\otimes_Z Z_+\to N$ by freeness and Lemma~\ref{cy:flat}. Its differential acts on $N$ alone. Hence $NI$ is acyclic by flatness of $Z_+$, and the claim on the resolution follows. The module $L$ is a submodule of a flat graded $Z$-module, hence flat.
+
+For $x\in L$, $D_N\mu(x\otimes a)=(-1)^{|x|}x\delta(a)$. The kernel of this composite is $L\otimes_Z Z$. Indeed $S/Z$ maps isomorphically to $Z_+$ by $\delta$ with the indicated degree and sign twist. After tensoring, the multiplication $L\otimes_Z Z_+\to L$ is injective by flatness. Since $\mu$ on $L\otimes_Z Z$ is injective, so is $\mu$. Finally $LS$ contains $NI$ by the connection rule and $L=\im D_N$. Its image in $\bar N$ is $\im D_{\bar N}$ by right linearity there. This proves \eqref{cy:resolve}. The left version follows in the graded opposite algebra, or by using the signed operator above on cycles of scalars.
+\end{proof}
+
+\begin{proposition}\label{cy:T}
+If $N,P$ are both acyclic, then for $i\ge1$
+\begin{equation}\label{cy:pair}
+            \Tor_i^B(V_N,U_P)^{q+i}\simeq H^q(N\otimes_S P).
+\end{equation}
+The identification is natural for maps of connections.
+\end{proposition}
+\begin{proof}
+Tensor \eqref{cy:resolve} with $P$. Exactness holds because $P$ is graded free. The first term $L\otimes_Z P$ is acyclic by flatness of $L$. Explicitly its differential is $x\otimes p\mapsto(-1)^{|x|}x\otimes D_P(p)$, which differs from tensoring the ordinary left-linear signed operator by a sign depending only on total degree. Thus
+\[
+                         N\otimes_S P\longrightarrow V_N\otimes_B\bar P
+\]
+is a quasi-isomorphism. Resolve $U_P$ by the left version of Lemma~\ref{cy:reduce}. In resolution degree $i\ge1$ and internal degree $q+i$, tensoring with $V_N$ computes the degree $q$ cohomology of the complex on the right. Again the signs of the differentials differ only by the degree sign.
+\end{proof}
+\section{The category}\label{cy:application}
+
+\begin{proof}[Proof of Theorem~\ref{cy:B}]
+Choose a generator $G$ of $\C$ and form the augmented $E_1$-algebra
+\[
+                     A=\End_\C(G)\times k \longrightarrow k .
+\]
+For $\C=0$ just take $A=k$. Thus $\D=\Perf(A)$ is $\C\oplus\Perf(k)$, with the augmentation module $e$ generating the second summand.
+
+Use the bar construction of \cite[\S2]{CT} with a minimal unital augmented presentation on cohomology, cf.\ \cite{Ke}. In its notation $W=(J[1])^\vee$ for $J$ the augmentation ideal in $H^*A$. There is no curvature since the operations on $J$ take values in $J$. In this description an object is represented by a finite graded free right connection $M$ over $S$. Mapping complexes are matrices with differential
+\[
+               f\longmapsto D_N f-(-1)^{|f|}fD_M.
+\]
+The module $e$ is represented by $(S,\delta)$. Thus $\delta^2=0$ and $H^*(S,\delta)=H^*\End(e)=k$, as required.
+
+Let $X,Y$ be represented by $M,N$ respectively. The complexes $N$ and
+\[
+               P=M^\vee=\internal_S(M,S)
+\]
+compute $\Map_\D(e,Y)$ and $\Map_\D(X,e)$, so are acyclic. The latter has its left connection by the displayed differential. Since $M$ is graded finite free, evaluation gives
+\[
+                       N\otimes_S P\simeq\Map_\C(X,Y).
+\]
+Apply Proposition~\ref{cy:T} with $V_Y=V_N$ and $U_X=U_P$.
+
+For the group calculations, apply \cite[Theorems A and B]{CT} to $A$. The exceptional summand contributes no negative groups. Theorem~\ref{cy:A} over $k$ and over the two-variable Laurent ring therefore proves the required formulas. To check polynomial invariance in all degrees use the two localization sequences of \S\ref{cy:corn}. The $H$ term has this invariance by \cite[Theorem B]{CT}, the quotient $\cQ$ by Lemma~\ref{cy:killH} and invariance for $k$. Hence the middle category has it. The $Z$ term has it by Lemma~\ref{cy:reg} and \cite[Proposition 5.1]{CT}, giving the claim for $B$.
+\end{proof}
+
+\begin{corollary}\label{cy:two}
+For any $g\ge2$ all the conclusions of Theorem~\ref{cy:B} can be achieved with $W$ concentrated in degrees $1-g,g$ of equal dimension and $\delta(W)\subset\mm^3$.
+\end{corollary}
+\begin{proof}
+Use \cite[Theorem A]{Sq} to choose $A$ instead. This time $\D$ differs from $\C$ by finitely many exceptional objects, so the group argument is unchanged. The assertions on $W,\delta$ follow from the degrees and the vanishing of the binary product on the augmentation ideal. For the assertion on maps we recall from \cite[Proposition 2.1 and the following remark]{Sq} that the copy of $\C$ lies in the left orthogonal of the right augmentation module $e$. Put
+\[
+                  Y'=\cofib\big(\Map_\D(e,Y)\otimes e\longrightarrow Y\big).
+\]
+Since $e$ is exceptional, $\Map_\D(e,Y')=0$. Since $\Map_\D(X,e)=0$, we have $\Map_\D(X,Y')=\Map_\C(X,Y)$. Apply the proof above with $M$ representing $X$ and $N$ representing $Y'$.
+\end{proof}
+\section{Stable maps}\label{cy:stable}
+
+For the orthogonal construction $A=\End(G)\times k$ we can keep composition as well. Write $\G(B)$ for the exact category of graded modules occurring as cycles in bi-infinite exact complexes of finite graded projectives which remain exact on applying the graded dual into $B$. Use the exact sequences of graded modules. Write $\underline{\G}(B)$ for the stable category obtained by dividing its bounded derived category by the finite complexes of graded projectives.
+
+\begin{proposition}\label{cy:fully}
+In the orthogonal construction, $N\mapsto V_N$ induces a fully faithful exact functor
+\[
+                            \C\longrightarrow\underline{\G}(B).
+\]
+The image consists of objects represented by the periodic resolutions of \S\ref{cy:tor} coming from connections for which both the connection and its dual are acyclic.
+\end{proposition}
+\begin{proof}
+Consider the exact category of finite free connections satisfying the two acyclicity conditions. It is closed under extensions and shifts and contains the contractible connections. Its stable category is $\C$ by the argument of \cite[Proposition 4.2]{CT}, since these conditions cut out precisely the orthogonal summand. Extending the resolution in Lemma~\ref{cy:reduce} indefinitely in both directions gives a complex of the required kind. Exactness after duality follows by applying the left assertion to $M^\vee$, since the dual of the reduced matrix is the matrix for the reduced dual up to the signs of the grading. The operation $N\mapsto V_N$ is exact by the short exact sequences of reduced acyclic complexes and preserves projectives since $V_N=N\otimes_H B$.
+
+For clarity, $\G(B)$ is Frobenius. The indicated complexes give admissible surjections from projectives and admissible embeddings into projectives, and show that projectives are injective for these sequences. For closure under extensions use the horseshoe construction in both directions, extending maps into projectives by the dual exactness. Thus, as in \cite[Proposition 4.2]{CT}, degree-zero maps in the stable category are maps modulo projectives.
+
+For two such connections $M,N$, the maps $V_M\to V_N$ modulo projectives are
+\[
+              H^0\internal_B(\bar M,V_N)
+                     =H^0(V_N\otimes_B\overline{M^\vee}).
+\]
+Indeed the cycles are maps annihilating $\im D_{\bar M}$, and the boundaries are factorizations through the next free term of the complete resolution. This accounts for all factorizations through projectives by dual exactness. The quasi-isomorphism in the proof of Proposition~\ref{cy:T} identifies this group with $H^0\internal_S(M,N)$ with its connection differential. The comparison sends a closed matrix to the map it induces on cokernels. Applying the same argument to shifts proves full faithfulness.
+\end{proof}
+\begin{thebibliography}{BGT}
+\bibitem[CT]{CT} \emph{Negative $K$-theory and contracting homotopies}, preliminary manuscript 141.
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[Sq]{Sq} \emph{A generator with square-zero radical}, preliminary manuscript 122.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Minimal rank and geometricity}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\At}{\operatorname{At}}
+\newcommand{\Td}{\operatorname{td}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cEnd}{\mathcal E\!nd}
+\newcommand{\sph}{\mathfrak S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Dlt}{\Delta}
+\newcommand{\PPn}{\mathbb P}
+\newcommand{\SC}{\mathcal S}
+\newcommand{\Ju}{\mathfrak a}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Sp}{\mathop{\rm Sym}\nolimits}
+\newcommand{\hH}{\mathsf H}
+\newcommand{\rr}{\mathrm r}
+\newcommand{\cy}{\mathrm{CY}}
+\newcommand{\bB}{\mathbf B}
+\newcommand{\bU}{\mathbf U}
+\newcommand{\bD}{\mathbf D}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\HHH}{\mathbf H}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\eu}{\mathrm e}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\Qu}{\mathcal Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\imZ}{\operatorname{Im}Z}
+\newcommand{\reZ}{\operatorname{Re}Z}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Cok}{\operatorname{coker}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Der}{\operatorname{D}}
+\newcommand{\NE}{\overline{\operatorname{NE}}}
+\newcommand{\im}{\operatorname{im}}
+\title[Minimal rank and geometricity]{Minimal rank and geometricity in\\two-dimensional Calabi--Yau categories}
+\hypersetup{pdftitle={Minimal rank and geometricity in two-dimensional Calabi-Yau categories}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We give a direct construction of complete families of stable objects of arbitrarily large square in a smooth proper complex two-dimensional Calabi--Yau category with rational stability condition. Every member has the least possible positive imaginary charge in a fixed heart. A pencil over a rational function field and a dimension obstruction for division rings in a quotient of the heart give the construction. We prove projectivity one component at a time. When first Hochschild cohomology vanishes, two applications of the construction and the first two universal functors give a proposed proof of geometricity. No assertion about the signature or the representation of prescribed classes by the numerical lattice is needed.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+Let $\C$ be a nonzero indecomposable smooth proper $\CC$-linear stable $\infty$-category with Serre functor $[2]$. Categories of compact objects are taken idempotent-complete. We use cohomological shifts. Write
+\[
+   N=K_0(\C)/\rad\chi,\qquad (x,y)=-\chi(x,y),\qquad x^2=(x,x).
+\]
+We use the same letter for an object and its class when taking pairings. This is an even lattice. Indeed the middle Serre pairing on first extensions is alternating. Finiteness of the rank follows by factoring the Euler pairing through Hochschild homology, and pairing with a rational basis embeds $N$ into a finitely generated free abelian group.
+
+\begin{mainthm}\label{mr:geo}
+If $\HH^1(\C)=0$ and $\C$ admits a locally finite numerical stability condition with the support property or with rational charge, then $\C$ is a semiorthogonal component of $\Perf(X)$ for some smooth projective complex scheme $X$.
+\end{mainthm}
+
+We use the family theorem and integral criterion of \cite{Higher}. These are proposed results. The argument below is independent of the other preliminary manuscripts. In particular we shall need neither a period map for stability conditions nor an existence theorem for a given class. We leave the case $\HH^1\ne0$ to the distinct argument of \cite[Theorem E]{KG}.
+
+A rational charge has values in $\QQ+\ii\QQ$. After clearing denominators write $\sigma=(Z,\cP)$, $Z(N)\subset\ZZ+\ii\ZZ$. In the heart $\Hh=\cP((0,1])$ put
+\[
+           h(E)=\imZ(E),\qquad \Ss=\cP(1).
+\]
+An object is torsion-free if it has no nonzero subobject in $\Ss$. The word rank refers to $h$. No normalization giving a rank-one object is assumed.
+
+\begin{mainthm}\label{mr:exist}
+For any such integral charge the minimum $b$ of the positive ranks exists. Every torsion-free $X$ of rank $b$ has a nonzero subobject $Y$ and a simple $U\in\Ss$ satisfying
+\[
+                  U^2\ge0,\qquad (Y,U)<0 .
+\]
+Writing $y,u$ for the classes of $Y,U$, all the classes $y-ju$, $j\ge0$, are represented by stable subobjects of $X$ of rank $b$. Their squares tend to infinity. No semistable object of any of these classes in the heart is strictly semistable.
+\end{mainthm}
+
+\begin{mainthm}\label{mr:project}
+For an integral numerical charge, fix a class and a phase at which every semistable object of the class is stable. Each connected component of the space of these objects, rigidified by scalars, is smooth projective. It carries a twisted universal family. At an object $E$ the tangent space is $\Ext^1(E,E)$ and its dimension is $2+E^2$.
+\end{mainthm}
+
+Neither Theorem~\ref{mr:exist} nor Theorem~\ref{mr:project} requires $\HH^1=0$ or the splitting theorem. The first is obtained by a pencil argument related to \cite{Div,Num}. The second isolates the case of \cite{BoP} needed here. We make no claim about the number of components in Theorem~\ref{mr:project}.
+
+\subsection*{The two steps}
+In $\Hh/\Ss$ the image of $X$ is simple, with division ring $D$. We show that $D$ cannot be finite over a rational function subfield, even on one side. A pencil presenting an element of $D$ then forces a stable object of nonnegative square to pair negatively with a subobject of $X$. Successive quotients by that object give the classes in Theorem~\ref{mr:exist}.
+
+A large class so constructed gives a complete family. After rotating its phase to one, every stable object of phase one pairs strictly positively with this class. Indeed the universal functor detects nonzero objects. A second sequence of quotients then gives the parity needed for Theorem~\ref{mr:geo}.
+\section{A dimension bound for simple quotients}\label{mr:dim}
+We first work over an algebraically closed field $k$. Let $\mathcal A$ be smooth proper over $k$ with Serre functor $[d]$, $d>0$, and let $\Hh$ be the noetherian heart of a bounded $t$-structure. Suppose $q\colon\Hh\to\B$ is a Serre quotient and $\B$ is a length category. We use $q$ also for its exact extension to ind-objects.
+
+\begin{proposition}\label{mr:field}
+Let $s$ be simple in $\B$ and $D=\End(s)$. Then $D$ has infinite dimension over $k$. If $d\ge2$ and $a\in D\setminus k$, then $D$ has infinite left dimension over $k(a)$.
+\end{proposition}
+\begin{proof}
+Let $J$ be the injective envelope of $s$ in $\Ind\B$. On $\Ind\mathcal A$ consider
+\[
+                W\longmapsto \Hom_{\Ind\B}(q H^0 W,J).
+\]
+Here we extend the $t$-structure by filtered colimits, with heart $\Ind\Hh$. The functor takes coproducts to products and is cohomological, by injectivity. Write $I$ for its representing object.
+
+For clarity, representability here follows from the usual telescope proof of Brown representability. Take the coproduct of a set of representatives of compact objects, each indexed also by an element of its functor value. This gives an object $I_0$ and a universal element surjecting on all compact tests. Given $I_j$ with its element, take the cofiber of the map from the coproduct of all compact tests mapping to $I_j$ and killing the element by pullback. Exactness lifts the element to $I_{j+1}$. The compatible elements lift to the telescope by its coproduct triangle. On compact tests the induced map is now bijective, since every kernel element dies at the following step. The class of objects on which it is bijective in all degrees is closed under cofibers and coproducts, so contains everything.
+
+Orthogonality gives $I\in(\Ind\mathcal A)^{\ge0}$, and hence
+\begin{equation}\label{mr:neg}
+       \Ext^i(I,I)=\Hom(qH^{-i}I,J)=0\quad(i>0).
+\end{equation}
+For $Y\in\Hh$ the complex $\Map(Y,I)$ is concentrated in degree zero. Its value on the heart is $\Hom(qY,J)$, an exact contravariant functor with values on simples of $\B$ equal to $D$ at $s$ and zero elsewhere. If $D$ were finite dimensional, $I$ would be compact. Indeed values on all compact tests are then perfect by boundedness. For a smooth category this implies compactness by applying a finite construction of the diagonal from pure tensors and retracts. Now \eqref{mr:neg} contradicts Serre duality since $I\ne0$.
+
+The element $a$ is transcendental since $k$ is algebraically closed. Extend it to an endomorphism of $J$ by injectivity. Each nonzero polynomial in the extension acts invertibly on the essential subobject $s$, so is monic. It splits, and the image contains $s$, so it is an isomorphism. By representability we get an endomorphism $A$ of $I$ with the same polynomial invertibility. It gives $I$ an action of $L=k(t)$, with $t$ acting by $A$. Indeed a single endomorphism defines an action of the free algebra $k[t]$, and every nonzero polynomial acts by an equivalence. Write $P$ for the resulting object of $\Ind(\mathcal A_L)$.
+
+If $\dim_L({}_LD)<\infty$ via $t\mapsto a$, then $\Map_{\Ind(\mathcal A_L)}(Y_L,P)$ is perfect over $L$ for every $Y\in\Hh$, by the same composition series. These tests generate, so $P$ is compact by smoothness over $L$. For the forgetful functor to $\Ind\mathcal A$ its underlying object is $I$. The two-term resolution of $L$ over $L\otimes_k L$ by $t\otimes1-1\otimes t$ gives a cofiber sequence
+\[
+                 I\otimes_k L\xrightarrow{\ t-A\ } I\otimes_k L\longrightarrow P .
+\]
+Applying maps to $P$ and using \eqref{mr:neg} gives $\Ext^i(P,P)=0$ for $i>1$. This contradicts the Serre functor $[d]$ after field extension.
+\end{proof}
+\section{A pencil at the least positive rank}\label{mr:pencil}
+
+We return to the complex category and the integral charge of the introduction. Its heart $\Hh$ is noetherian. In an increasing chain of subobjects of $E$ the imaginary charges eventually stabilize. Each further strict step increases the real charge of the corresponding quotient of $E$ by at least one. This is impossible, since the quotients have bounded imaginary charge and phases bounded below by the smallest phase of $E$. The subcategory $\Ss$ of objects of rank zero is Serre and has finite length by the negative integral charge. The quotient
+\[
+                         q\colon\Hh\longrightarrow\B=\Hh/\Ss
+\]
+also has finite length on each object by the positive integral rank. It is nonzero, since otherwise $\Hh$ would be a length category, contradicting Proposition~\ref{mr:field} applied to $\Hh$ itself and properness.
+
+Thus $b$ exists. Removing the largest subobject in $\Ss$ gives a torsion-free object $X$ of rank $b$. Every nonzero subobject $Y\subset X$ also has rank $b$ and is stable. Indeed for a proper nonzero subobject of $Y$ the quotient has strictly negative real charge and rank zero, so the subobject has smaller phase. Conversely any semistable object of rank $b$ in the heart is stable, since its phase is strictly less than one and all nonzero factors at that phase have positive rank.
+
+\subsection*{A consequence of the pencil}
+Call a simple object $U$ of $\Ss$ isolated if $\Ext^1(U,T)=0$ for every other simple $T$ of $\Ss$ up to isomorphism. For distinct simples in $\Ss$ one has
+\begin{equation}\label{mr:edge}
+                  (U,T)=\dim\Ext^1(U,T)\ge0 .
+\end{equation}
+The equality uses Serre duality and the heart. Every simple has even square at least $-2$. There are at most countably many simple objects of square $-2$ up to isomorphism, since by \eqref{mr:edge} each numerical class contains at most one.
+
+\begin{lemma}\label{mr:unc}
+For every torsion-free $X$ of rank $b$, some $X/Y$ with $0\ne Y\subset X$ has a simple factor in $\Ss$ of positive square or a nonisolated simple factor of square zero.
+\end{lemma}
+\begin{proof}
+The object $s=qX$ is simple. Choose $a\in D=\End(s)$ outside $\CC$, using Proposition~\ref{mr:field}. The description of maps in a Serre quotient, together with torsion-freeness, gives $i\colon Y\hookrightarrow X$ with $X/Y\in\Ss$ and $f\colon Y\to X$ such that $a=q(f)q(i)^{-1}$. For every $\lambda\in\CC$ the map $f-\lambda i$ is monic, since its image in the quotient is invertible and $Y$ is torsion-free. Write
+\[
+                         Q_\lambda=X/(f-\lambda i)Y\in\Ss .
+\]
+
+Let $L=\CC(t)$ and use the heart $\Hh_L$ on $\C_L$ detected on the underlying ind-object. We recall the base change details needed here. Over the polynomial ring the analogous $t$-structure restricts to compact objects with noetherian heart by \cite[Proposition 3.14]{AGH}. Localizing at nonzero polynomials is $t$-exact by filtered colimits. Every compact object over $L$ is a retract of a restriction. Its sum with its shift is a restriction, by taking the cone of the complementary idempotent after clearing denominators. Hence truncations on the field preserve compacts and a heart object spreads by taking zeroth cohomology. Finite diagrams and exact sequences in the heart spread after shrinking the line. In fact maps spread by localization of the mapping complexes, and vanishing of the kernels and cokernels to be killed holds on an open by evaluation on a generator. For exact specialization remove also the torsion in the finitely many relative objects by shrinking. The torsion stabilizes by noetherianity, and restriction to a remaining point is the cofiber of the injective multiplication by $t-\lambda$. Each nonzero generic object stays nonzero on a dense open by perfectness on a generator.
+
+The map $f-ti$ over $L$ is monic by this specialization argument. Write $Q$ for the cokernel. It has finite length in $\Hh_L$. Indeed any finite strict filtration specializes to one of $Q_\lambda$ in $\Hh$ on an open. The terms have rank zero, and the length is bounded by $-\reZ(X/Y)$.
+
+Forget the $L$-action and apply $q$ on ind-objects. The result on $Q$ is $s$ with $t$ acting by $a$. Indeed, with $i$ used to identify the source, the presentation becomes
+\[
+            s\otimes L\xrightarrow{\ a-t\ }s\otimes L
+                   \longrightarrow (s,a).
+\]
+This is the ordinary free resolution for an endomorphism, localized in $t$ since all nonzero polynomials in $a$ are invertible. Hence there is a simple factor $P$ of $Q$ with this same nonzero image. In particular $\Hom(T_L,P)=0$ for every $T\in\Ss$. A nonzero map would surject and survive as a surjection after $q$, which kills the source. Spread the subquotient to get $P_\lambda$ in $\Ss$ on an open of the line.
+
+Suppose the assertion false. The factors of every $P_\lambda$ are then either of square $-2$ or isolated of square zero. Fix a simple $T\in\Ss$. For each of the countably many simple objects $R$ of square $-2$, and for $R=T$, the vanishing of $\Hom(R_L,P)$ gives $\Hom(R,P_\lambda)=0$ off a finite set. For each $\lambda$ outside the union of these exceptional sets there is no factor of square $-2$ in $P_\lambda$. Indeed the first such factor in a composition series from zero would split off over the preceding isolated factors by \eqref{mr:edge}. The same argument excludes $T$ if isolated. Thus $\Ext^1(T,P_\lambda)=0$ at all these points. The complexes of relative maps are perfect, so $\Ext^1(T_L,P)=0$. By finite filtrations this holds for every $T\in\Ss$.
+
+Let $W$ be $P$ with its $L$-action forgotten. Extension of scalars and restriction are adjoint, so
+\[
+             \Hom(T,W)=\Ext^1(T,W)=0\qquad(T\in\Ss).
+\]
+These vanishings in $\Ind\Hh$ hold also for $T\in\Ind\Ss$. For the second one, the splittings on all finite length subobjects exist and are unique by the two vanishings, hence agree under restriction. Consequently
+\[
+    \Hom_{\C_L}(X_L,P)=\Hom_{\Ind\Hh}(X,W)
+                \simeq\Hom_{\Ind\B}(qX,qW)=D .
+\]
+For the isomorphism, the exact ind-extension of $q$ has kernel $\Ind\Ss$, as can be tested on noetherian subobjects. Its right adjoint takes $s$ to the ind-object representing $V\mapsto\Hom(qV,s)$ on $\Hh$, a left exact functor. The counit is an isomorphism, by expressing maps to $s$ as roofs from the small quotient and taking filtered colimits. More explicitly, the category of pairs $(V,qV\to s)$ presents this ind-object. Their images have colimit $s$, since a lift of $s$ occurs and the kernel of each $qV\to s$ can be divided out by lifting it to a subobject of $V$. Thus the adjunction unit for $W$ has kernel and cokernel in $\Ind\Ss$. The two vanishings make this unit an isomorphism. This identification is $L$-linear for the action of $a$ by left multiplication. The left side is finite dimensional over $L$ by properness, contradicting Proposition~\ref{mr:field}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{mr:exist}]
+Suppose $(Y,U)\ge0$ for every $0\ne Y\subset X$ and every simple $U\in\Ss$ of nonnegative square. Choose finitely many such $U_i$ spanning the space of their classes over $\QQ$. Minimize
+\[
+                              \sum_i (Y,U_i)
+\]
+over the nonzero subobjects of $X$, and denote a minimizer by $X_1$. Every simple of $\Ss$ pairs nonnegatively with each $U_i$, including $U_i$ itself. Thus all factors of $X_1/Y$ for $0\ne Y\subset X_1$ are orthogonal to every simple of nonnegative square. In particular no positive-square factor occurs.
+
+Consider the simple objects $T$ of square $-2$ adjacent to a simple of nonnegative square, where adjacent means having strictly positive pairing. None of them occurs in these quotients. For every $0\ne Y\subset X_1$ we therefore have
+\[
+                  (Y,T)\ge0 .
+\]
+In fact $\Ext^2(Y,T)=0$ by torsion-freeness, and any nonzero map to $T$ would surject with nonzero kernel, making $T$ such a factor. Choose finitely many $T_j$ spanning the classes of these neighbors, and minimize $\sum_j(Y,T_j)$ over the nonzero subobjects of $X_1$. Denote a minimizer by $X_2$. Each factor of $X_2/Y$ pairs nonnegatively with each $T_j$ because no $T_j$ occurs. Hence all these factors are orthogonal to the selected neighbors as well. A factor of square zero is now isolated, contrary to Lemma~\ref{mr:unc} applied to $X_2$.
+
+We have proved the existence of $Y,U$. Since $\Ext^2(Y,U)=0$, the inequality $(Y,U)<0$ gives a surjection to $U$. Its kernel $Y_1$ satisfies $(Y_1,U)=(Y,U)-U^2<0$. Repetition constructs the asserted subobjects, and
+\[
+                     (y-ju)^2=y^2-2j(y,u)+j^2u^2\longrightarrow\infty .
+\]
+Stability and absence of strictly semistable representatives were proved at the start of this section.
+\end{proof}
+\section{Families and limits}\label{mr:limits}
+For Theorem~\ref{mr:project} rotate the given phase to one by multiplying the charge by a nonzero Gaussian integer and translating the slicing accordingly. This is possible whenever the space is nonempty. The heart is again noetherian. We use the constant $t$-structure as in \cite{AP,Pol}.
+
+\begin{lemma}\label{mr:base}
+Over a smooth variety $U$ there is a bounded $t$-structure with noetherian heart on $\C_U=\C\otimes\Perf(U)$. Over an affine it is detected on the underlying object of $\Ind\C$. Flat pullbacks and pushforwards for closed immersions between smooth bases are $t$-exact.
+\end{lemma}
+\begin{proof}
+On an affine take the $t$-structure detected by restriction of scalars on the large category. For polynomial rings it restricts to the asserted $t$-structure on the compacts by successive use of \cite[Proposition 3.14]{AGH}. For a smooth algebra $B$ use a surjection from a polynomial ring $R$. Restriction to $R$ preserves and detects compacts. Indeed a module with coefficients in $\C$ is compact precisely when its values on the objects of $\C$ are perfect over the base. This follows from properness and the finite construction of the diagonal used in Proposition~\ref{mr:field}. A $B$-complex is perfect over $B$ precisely when its restriction to $R$ is perfect, by finiteness and regularity. Restriction commutes with truncations and is faithful exact on hearts, which gives the assertions for $B$.
+
+Flat pullback is $t$-exact by expressing flat modules as filtered colimits of finite free ones. Thus the truncations glue, and the assertions are local on the base. A finite cover gives boundedness and noetherianity. The pushforward assertion is restriction of scalars.
+\end{proof}
+
+\begin{lemma}\label{mr:open}
+For a family $E$ over a smooth variety the locus of complex points with fiber in $\Hh$ is open, as is the locus with fiber in a specified phase. On an integral base an object of the relative heart belongs fiberwise to $\Hh$ on a dense open.
+\end{lemma}
+\begin{proof}
+First, $E_u\in\Hh$ implies $E$ is in the relative heart in a neighborhood of $u$. Induct on dimension, cutting by a smooth divisor through $u$ with local equation $f$. After shrinking, the restriction belongs to the relative heart on the divisor. Thus multiplication by $f$ is surjective on all relative cohomology objects of $E$ in degrees different from zero. It is invertible there by noetherianity, and these objects vanish near $u$ by Nakayama on a generator. Conversely a relative heart object has fibers in $\C^{\le0}$ by cutting with a regular system of parameters. It has some fiber in $\Hh$ on any nonempty open. Indeed after shrinking an affine open one may remove all parameter torsion at once by noetherianity. Restriction to a smooth principal divisor is then in the relative heart, and induction applies.
+
+To prove openness, consider a nonzero fiber $E_u\in\Hh$. Choose $0<a<1$ below its smallest phase, with $e^{\ii\pi a}$ of rational direction. Take $0<\delta<a/2$ also of rational direction in this sense. Apply the first argument for the cut $(a,a+1]$ and, on the opposite category, for the cut $(-1-\delta,-\delta]$. The opposite family uses perfect duality on the base, with phases negated and charge conjugated. Both cuts have noetherian hearts since the charges can be rotated and rescaled to be integral. The assertions on fibers in degrees $\le0$ show that nearby all phases lie in $(a,1+\delta)$.
+
+The charge of the family is locally constant by properness of mapping complexes and numericality. Projection to the bisector of the sector bounds the sum of the absolute charges of the factors by $|Z(E_u)|/\sin(\pi a/4)$. Hence integrality gives only finitely many possible phases in this interval, uniformly in $\delta$. Taking $\delta$ sufficiently small excludes phases strictly above one. The zero locus in the sense $E_u=0$ is open by evaluation on a generator. This proves the claims for the heart. For a fixed occurring phase rotate it to one. Membership in that heart and constancy of the negative real charge suffice.
+\end{proof}
+
+\begin{lemma}\label{mr:dvr}
+Suppose $V$ is smooth integral and $D\subset V$ is a prime divisor. A family on a dense open with fibers in $\Ss$ extends at the generic point of $D$ to a family on a neighborhood with fibers in $\Ss$, agreeing with the original family after shrinking the common dense open.
+\end{lemma}
+\begin{proof}
+Use the relative hearts over the local ring $R$ at $D$, its residue field and its fraction field, by localization of Lemma~\ref{mr:base}. We give the localization details. For a localization of a regular affine base the category of compacts on the target is the idempotent completion of the localization of the source. This follows on pure tensors by localizing the mapping complexes and then by generation. An object and its shift together lift, by taking the cofiber of the complementary idempotent as in Lemma~\ref{mr:unc}. Taking cohomology therefore lifts a heart object. A subobject lifts by clearing denominators and taking the image. Increasing chains lift by successive sums of lifts, giving noetherianity. The same argument applies to passage from a smooth open of the divisor to its generic point.
+
+The generic family is in the heart by Lemma~\ref{mr:open} and its proof. Lift it to the heart over $R$, and divide by the subobject killed by powers of the parameter, which stabilizes. Spread to a neighborhood of the generic point of $D$. After shrinking, multiplication by a local equation is still injective, as the support of its kernel can be tested on a generator. Hence the restriction to the divisor belongs to the relative heart. Lemma~\ref{mr:open} gives a complex fiber there in the heart and openness around that point. The charge is unchanged, so all fibers on that neighborhood have phase one.
+\end{proof}
+
+\subsection*{The space of stable objects}
+Fix the class in Theorem~\ref{mr:project}. We use the space of objects with scalar endomorphisms and vanishing negative self-extensions, rigidified by scalars. It is an algebraic space locally of finite type, with a tautological $\GG_m$-gerbe and tangent spaces $\Ext^1(E,E)$ by \cite[Theorems 7.1 and 7.5]{HP}. It is smooth. Indeed a volume giving the Serre identification lifts to a negative cyclic class. The obstructions vanish since $\HH_i(\C)=0$ for $i>2$ by \cite{BGW}. Formality \cite[Corollary 4.9 and Proposition 5.10]{Da} identifies the equation at a simple object with the Yoneda square on $\Ext^1$. This vanishes since the trace on $\Ext^2$ is an isomorphism and the Serre pairing is alternating.
+
+By Lemma~\ref{mr:open} on smooth charts the desired objects form an open locus in their numerical class, since by hypothesis all semistables of the class and phase are stable. The numerical class is locally constant on a connected chart, by testing its pairings. This space is separated. Indeed, over a pair of charts carrying families, the relative complex of maps between them has fiber degrees in $[0,2]$. Lines of degree-zero maps are cut out by linear equations in a projective bundle locally. Every nonzero map is an isomorphism by stability, so this projective space of maps up to scalar represents the pullback of the diagonal. More precisely a line of maps gives an isomorphism after a line twist, since the cone vanishes on all fibers. Conversely these isomorphisms differ only by scalars.
+
+Fix a connected component $Y$, open and closed and irreducible by smoothness. Its dimension is $m=2+E^2$. It has a nowhere vanishing volume form $\xi$ for $m>0$. Indeed the Kodaira--Spencer maps identify its tangent spaces with first extensions, and the trace of the product gives a nondegenerate alternating form in families. The construction descends from the gerbe because line twists preserve the form. Take its $m/2$-th power.
+
+\begin{lemma}\label{mr:volume}
+For a dense open subscheme $O$ of $Y$ of finite type and a smooth projective compactification $X$ of $O$, the rational form $\xi$ is regular on $X$.
+\end{lemma}
+\begin{proof}
+The generic gerbe splits after a finite field extension. Normalize $X$ in this extension. At the generic point of any prime divisor of the normalization use Lemma~\ref{mr:dvr} on its smooth locus. Every resulting limit is stable by hypothesis, so there is a map to $Y$ on a neighborhood. Its pullback of $\xi$ is regular. A pole of order at least one downstairs would remain a pole upstairs, since a divisorial order $b$ changes to $eb+e-1$ in ramification index $e$ in characteristic zero. This proves regularity in codimension one, hence everywhere.
+\end{proof}
+\section{Projectivity of a component}\label{mr:compact}
+We assume $m>0$, since a connected smooth space of dimension zero over $\CC$ is a point. Choose $O,X$ as in Lemma~\ref{mr:volume}, using a dense affine open in a finite type open subspace of $Y$ and resolution of singularities. We use an arc to mean a map from $\Spec\CC[[t]]$ and its $l$-jet to mean its restriction modulo $t^{l+1}$.
+
+\begin{lemma}\label{mr:jet}
+Each $y\in Y(\CC)$ admits a $2m$-jet on $X$ such that all arcs with this jet and generic point in $O$ lift to $Y$ with center $y$.
+\end{lemma}
+\begin{proof}
+Blow up a point above $y$ in a smooth integral étale chart. On a neighborhood of the generic point of its exceptional divisor $E$ we have maps $f$ to $Y$ and $g$ to $X$, the latter by properness. For the extension $\bar\xi$ of the volume form one has
+\[
+                   g^*\bar\xi=f^*\xi,\qquad \ord_E(f^*\xi)=m-1 .
+\]
+Hence the order $e$ of the Jacobian of $g$ there is at most $m-1$. At a general point of $E$ take a transverse arc $\alpha$ on which this order is $e$, and use the jet of $g\alpha$.
+
+Indeed, in smooth completed coordinates let $\beta$ be an arc with the same jet. If the error $g\alpha-\beta$ has order $b\ge2m+1$, correct $\alpha$ by subtracting the inverse Jacobian matrix times this error. The correction has order at least $b-e>e$, so the determinant order stays $e$. The new error has order at least $2(b-e)>b$. Iteration converges to an arc over $\beta$ with unchanged center. Its image under $f$ lifts the prescribed generic point, because $f$ and $g$ agree as maps to $Y$ over $g^{-1}(O)$ by separatedness.
+\end{proof}
+
+\begin{lemma}\label{mr:finite}
+The space $Y$ is of finite type.
+\end{lemma}
+\begin{proof}
+There is a finite type family of pointed smooth curves in $X$ realizing all $2m$-jets and meeting $O$ generically on the component through the marking. To see this use a finite cover by affine opens $B$ étale over $\bbA^m$, with coordinate map $p$. For $z\in B$ and vectors $a_i$ use the family obtained by pulling $p$ back along
+\[
+                  t\longmapsto p(z)+\sum_{i=1}^{2m+1}a_i t^i .
+\]
+The marking is $z$ over zero. Restrict to the open of parameters for which the value at $1$ avoids the closure of $p(B\setminus O)$. This is possible for each given jet by varying the last coefficient. Formal étaleness realizes the jet, and the marked component dominates the line.
+
+For such a family over a finite type base $T$, its marked arcs have their centers in $Y$ in a quasi-compact subset whenever a lift to $Y$ exists. We verify this by noetherian induction. Work over a smooth integral dense open of a component of $T$, keeping the component of the total space $C$ containing the section. Normalize $C$ in a finite extension splitting the generic gerbe. The resulting finite surjection $C'\to C$ has a family of stable objects on a dense open over $O$. Over the section there are finitely many prime divisors. Apply Lemma~\ref{mr:dvr} at their generic points to obtain maps from open neighborhoods to $Y$, since all limits are stable. After shrinking $T$ the neighborhoods cover the inverse image of the section, which is finite over $T$. We may also arrange that the complement of the dense open of agreement has finite fibers over $T$ by the dimension theorem.
+
+Each completed marked arc lifts to $C'$ after finite extension of its discrete valuation ring. The generic point of the lift maps to the dense open of agreement, since the original arc maps generically to the generic point of its component of the algebraic curve. Thus any lift to $Y$ has the center given by one of the finitely many maps just constructed, by separatedness. Their images are quasi-compact. Induction over the remaining parameters proves the claim.
+
+Lemma~\ref{mr:jet} now puts all complex points of $Y$ in a quasi-compact open. The complement is empty, since otherwise a finite type étale chart would have a complex point there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mr:project}]
+By Nagata compactification for algebraic spaces \cite{CLO}, $Y$ has a proper compactification. A boundary point could be approached by a smooth pointed curve with generic point in $Y$, using an étale chart and normalization. After a finite extension to split the generic gerbe, Lemma~\ref{mr:dvr} gives a stable limit in $Y$. This contradicts separatedness of the compactification. Thus $Y$ is proper.
+
+We include the positivity argument of \cite[Positivity Lemma 3.3]{BM1}. Choose $a\in K_0(\C)$ such that $\chi(a,-)=c\,\imZ$ for a positive integer $c$, using nondegeneracy on $N_\QQ$. For the universal family $P$ the line
+\[
+                         \det\Map_\C(a,P)
+\]
+descends from the gerbe to a line $L$ on $Y$, since $\chi(a,P_y)=0$. For a nonconstant map $f\colon C\to Y$ from a smooth projective connected curve, choose a family $E$ on $C$ inducing it. This is possible by vanishing of the Brauer group of a smooth complex curve, or one may pass to a finite covering curve. For a line $A$ on $C$ put $V(A)=R\Gamma(C,E\otimes A)$. Riemann--Roch in rank zero gives
+\[
+                     \deg f^*L=\chi(a,V(A))=c\,h(V(A)).
+\]
+
+We check that $V(A)$ belongs to the heart for all $A$ of sufficiently high degree. The family is in the relative heart by the proof of Lemma~\ref{mr:open}. On the relative heart global sections have amplitude $[0,1]$, by a two-affine cover of the curve. Each relative heart object is a quotient of a finite sum of objects $B_i\boxtimes\OO_C(-d_i)$ with $B_i\in\Hh$ for a fixed projective embedding. Indeed on each standard affine the underlying ind-object is generated by objects of the small heart. The free module adjunction and noetherianity give finitely many such generators. The maps extend after negative twists of the sources by localization of the relative mapping complexes. Together they are surjective by locality. Ordinary vanishing in degree one on a curve applied to these generators gives the assertion.
+
+Hence $\deg f^*L\ge0$. If equality holds, choose $A$ so both $V(A)$ and all $V(A(-z))$ belong to the heart. They are in $\Ss$ since their ranks are zero. In the exact sequences
+\[
+              0\longrightarrow V(A(-z))\longrightarrow V(A)
+                             \longrightarrow E_z\otimes A_z\longrightarrow0
+\]
+each $E_z$ is therefore one of the finitely many simple factors of $V(A)$, contradicting nonconstancy. Thus $L$ has strictly positive degree on every curve. By \cite[Corollary 1.2]{VP}, a nonprojective smooth proper algebraic space in characteristic zero would have a rational curve whose negative class lies in the closed cone of curves. The degrees just proved exclude this. It follows that $Y$ is projective.
+\end{proof}
+\section{Changing the phase once}\label{mr:last}
+
+Write $o_\C$ for the class of the identity in $K_0\Fun_\CC(\C,\C)$ modulo the subgroup generated by composites through perfect complexes on smooth projective schemes. We use the following conclusions of \cite[Theorems A and B, Proposition 7.1]{Higher}. Assume a twisted family $P$ on a connected smooth projective $M$ with
+\begin{align*}
+ &\dim M=2n\ge10,\quad H^1(M,\OO_M)=0,\\
+ &\Ext^i(P_y,P_z)=0\quad (i\notin[0,2]),\quad
+   \Hom(P_y,P_z)=\begin{cases}\CC\id&y=z,\\0&y\ne z,\end{cases}\\
+ &T_yM\xrightarrow{\ \sim\ }\Ext^1(P_y,P_y).
+\end{align*}
+Then the functor $x\mapsto\Map(P,x)$ detects nonzero objects, and
+\begin{equation}\label{mr:mult}
+         n o_\C=0,\qquad \chi(e,f)o_\C=0\quad(e,f\in\C),\qquad 2o_\C=0 .
+\end{equation}
+The first assertion requires only the unit summand in \cite[Lemma 3.1]{Higher}, applied on the appropriate side. For \eqref{mr:mult} the first two universal functors give the coefficients $n$ and $(n-1)\chi(e,f)$, whose integral combinations give $\chi(e,f)$. The family has Euler value $2-2n$. Finally $o_\C=0$ implies geometricity.
+
+\begin{proof}[Proof of Theorem~\ref{mr:geo}]
+We may work with an integral charge. Indeed under the support property one can deform to rational charge by \cite[Theorem 1.2]{Ba}, and we need existence for just one condition. By Theorem~\ref{mr:exist} take a stable class $v$ of least positive rank and $v^2\ge8$. Choose a component of its moduli at its phase. Theorem~\ref{mr:project} gives a smooth projective $M$ with universal family satisfying the displayed extension and tangent conditions by stability and Serre duality.
+
+We have $H^1(M,\OO_M)=0$. To see this use the diagonal calculation \cite[Lemma 2.1]{Higher}. The class $c_{2n}(-\Map(P_z,P_y))$ equals the diagonal, so the K\"unneth coefficients of the Chern character generate the cohomology of $M$. This calculation on the slice uses no irregularity assumption. The scalar gerbe reduces to the finite band $\mu_{v^2}$ by trivializing the determinant of maps from one fixed member. The character is the contraction of the family character and its opposite over $\HH_\bullet(\C)$. This group has only even degrees by $\HH^1(\C)=0$, Calabi--Yau duality and \cite{BGW}. Thus all generators are even. In particular \eqref{mr:mult} applies, with $n=1+v^2/2$.
+
+Only the case of even $n$ and all Euler pairings even remains. Rotate the phase of the family to one, again retaining integral charge. For each simple $T$ on this ray we have
+\begin{equation}\label{mr:strict}
+                              (v,T)>0 .
+\end{equation}
+Indeed this holds if $T$ belongs to the family since $v^2>0$. Otherwise the only possible extensions from the family to $T$ are in degree one. If their dimension were zero, the universal functor would kill $T$.
+
+In this new heart take a torsion-free $X$ of least positive rank. It has nonzero subobjects $Y$ for which $X/Y$ has arbitrarily large length. In fact each nonzero subobject has the same rank as $X$ and is not simple in the heart. A simple of positive rank would remain simple with the same finite-dimensional endomorphism ring in the length quotient, contradicting Proposition~\ref{mr:field}. By \eqref{mr:strict} we can therefore arrange $(Y,v)<0$.
+
+Taking successive kernels of surjections to one fixed member of the family gives stable classes $y-jv$ of least positive rank, just as in Theorem~\ref{mr:exist}. Now
+\[
+          1+\frac{(y-jv)^2}{2}
+           =1+\frac{y^2}{2}-j(y,v)+j^2(n-1).
+\]
+The parity alternates since $(y,v)$ is even and $n-1$ is odd. For $j$ sufficiently large with odd value on the left, Theorem~\ref{mr:project} and the same diagonal argument give a family to which \eqref{mr:mult} applies with this odd integer. Thus $o_\C=0$.
+\end{proof}
+\begin{thebibliography}{BGW}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[AP]{AP} D. Abramovich and A. Polishchuk, \bibpaper{math/0309435}{Sheaves of $t$-structures and valuative criteria for stable complexes}
+\bibitem[Ba]{Ba} A. Bayer, \bibpaper{1606.02169}{A short proof of the deformation property of Bridgeland stability conditions}
+\bibitem[BM1]{BM1} A. Bayer and E. Macrì, \bibpaper{1203.4613}{Projectivity and birational geometry of Bridgeland moduli spaces}
+\bibitem[BGW]{BGW} C. Brav, Y. Gao and Z. Wang, \bibpaper{2612.28036}{Calabi--Yau dimension and Hochschild traces}
+\bibitem[CLO]{CLO} B. Conrad, M. Lieblich and M. Olsson, \bibpaper{0910.5008}{Nagata compactification for algebraic spaces}
+\bibitem[Da]{Da} B. Davison, \bibpaper{2106.07692}{Purity and $2$-Calabi--Yau categories}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[Pol]{Pol} A. Polishchuk, \bibpaper{math/0606013}{Constant families of $t$-structures on derived categories of coherent sheaves}
+\bibitem[VP]{VP} D. Villalobos-Paz, \bibpaper{2105.14630}{Moishezon spaces and projectivity criteria}
+\bibitem[BoP]{BoP} \emph{Boundedness and projectivity of moduli in two-dimensional Calabi--Yau categories}, preliminary manuscript 05.
+\bibitem[Div]{Div} \emph{A division ring at a rational phase of a Calabi--Yau category}, preliminary manuscript 14.
+\bibitem[Hu]{Higher} \emph{Higher universal functors and the integral diagonal}, preliminary manuscript 34.
+\bibitem[KG]{KG} \emph{Geometricity of noncommutative abelian surfaces and equivariant K3 categories}, preliminary manuscript 01.
+\bibitem[Num]{Num} \emph{Numerical lattices of two-dimensional Calabi--Yau categories}, preliminary manuscript 15.
+\end{thebibliography}
+\end{document}

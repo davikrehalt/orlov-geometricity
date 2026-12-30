@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Finiteness up to rescaling}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\trS}{\operatorname{tr}^{S}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\Indx}{\operatorname{ind}}
+\newcommand{\Dtr}{\operatorname{Dtr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\h}{\mathrm h}
+\title[Finiteness up to rescaling]{Finiteness up to rescaling and the higher negative groups\\ in Calabi--Yau dimension one}
+\hypersetup{pdftitle={Finiteness up to rescaling and the higher negative groups in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. The proofs use the polynomial invariance and periodicity arguments of \cite{HI,FA,IG,FI,RS}.}
+\begin{document}
+\begin{abstract}
+For smooth proper categories with Serre functor $[1]$ over an algebraically closed field of characteristic zero, we prove that the first negative group is unchanged by arbitrary extension of the coefficient field and that all lower groups vanish universally. With periodic coefficients the indecomposable objects without integer gradings occur, at bounded size, in finitely many rescaling orbits. Passing to a longer period gives a representative over the field of the orbit parameter even when the rescaling itself requires extracting a root. This accounts for integrality over nonclosed extensions.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be an algebraically closed field of characteristic zero. Let $\C$ be a smooth proper $k$-linear stable $\infty$-category, small and idempotent-complete, with Serre functor identified with $[1]$. We write $\C_F=\C\otimes_k\Perf(F)$ for an extension field $F$ and $K$ for nonconnective algebraic $K$-theory.
+
+\begin{mainthm}\label{fo:neg}
+For every extension $F/k$ the map
+\[
+                         K_{-1}(\C)\longrightarrow K_{-1}(\C_F)
+\]
+is an isomorphism. Moreover $K_{-i}(\C_F)=0$ for every $i\ge2$.
+\end{mainthm}
+
+This leaves open the vanishing of the single group $K_{-1}(\C)$. By \cite{NT,RS} this is the group relevant to the proposed characterization of geometricity in dimension one. In the theorem the extension $F$ need not be algebraically closed, and the assertion is integral.
+
+For even $m>0$ let $k_m=k[u,u^{-1}]$ with $u$ in cohomological degree $-m$. Write $\C_m=\C\otimes_k\Perf(k_m)$ and $\per_m\colon\C\to\C_m$ for extension of scalars. A gradable object is one in the essential image. Write $P_t$ for the rescaling of $P$ by $u\mapsto tu$. For a generator $G$ of $\C$ the size of $P$ is
+\[
+                       \mu(P)=\sum_{0\le i<m}
+                             \dim\Ext^i_{\C_m}(\per_m G,P).
+\]
+
+\begin{mainthm}\label{fo:orbit}
+For fixed $m$ and $b$, the nongradable indecomposables of size at most $b$ form finitely many rescaling orbits. A list of representatives over $k$ works over every algebraically closed extension.
+\end{mainthm}
+
+The proof bounds the number of parameters of all indecomposable families by one. Rescaling uses this parameter for nongradable objects by \cite[Theorem A]{RS}. Theorem~\ref{fo:neg} then follows by descent of indices. We also record a constraint on odd maps between two rescalings of the same object.
+\section{Variation with periodic coefficients}\label{fo:var}
+
+For any smooth affine scheme $U$ of finite type put $\D=\C\otimes_k\Perf(U)$. We take absolute Hochschild homology over $k$. The index on $K$-theory and the residue on Hochschild homology will be denoted by
+\[
+              \partial\colon K_q(\D_m)\longrightarrow K_{q-1}(\D),
+              \qquad
+              \partial\colon \HH_q(\D_m)\longrightarrow\HH_{q-1}(\D).
+\]
+They are the boundaries for $k[u]\to k_m$ followed by forgetting $u$ on supported objects. We use two properties from \cite[Section 2]{RS}. The second arrow extracts the $d\log u$ coefficient of exponent zero up to a nonzero scalar. Also there is a class $e\in K_1(k_m)$ whose trace generates $\HH_1(k_m)=k\,d\log u$. Indeed the class of the augmentation in the supported category maps to zero in $K_0(k[u])$, so we can take a lift of it for $e$.
+
+\begin{lemma}\label{fo:nil}
+For a nilpotent endomorphism $f$ in degree zero in $\D_m$, the projection of $\Tr(f)\in\HH_0(\D_m)$ to $\HH_0(\D)$, using the coefficient of $1$ in $\HH(k_m)$, vanishes.
+\end{lemma}
+\begin{proof}
+The product
+\[
+                       e\cdot[1-zf]\in K_2(\D_m[z])
+\]
+vanishes at $z=0$. Its boundary in $K_1(\D[z])$ therefore vanishes by polynomial invariance on the original category with smooth base, \cite[Theorem B]{HI}. Apply the Dennis trace and pass to the dual numbers $z=\eps$. As in \cite[Lemma 2.1]{RS}, taking the coefficient of $d\eps$ modulo $\eps$ extracts $-\Tr(f)$ from the second factor. The trace preserves exterior products and commutes with the localization boundary. Hence
+\[
+                         \partial\big(d\log u\cdot\Tr(f)\big)=0.
+\]
+This is the desired projection up to a nonzero scalar, since $(d\log u)^2=0$. All coefficient operations with the dual numbers commute with the boundary up to sign by K\"unneth.
+\end{proof}
+
+\begin{proposition}\label{fo:ks}
+Let $P$ be a family over a smooth integral variety with geometrically indecomposable generic member in the periodic category. On a dense open one has
+\[
+           \KS_P(v)=\trS_P(\KS_P(v))\,\theta_P ,
+\]
+where $\theta_P$ is dual to the degree-zero residue functional. In particular the generic rank is at most one.
+\end{proposition}
+\begin{proof}
+Shrink to a smooth affine on which cohomology of the relative endomorphism complex in one period is locally free and commutes with base change. This follows from generic freeness for the finitely generated cohomology modules in one period, since after localizing further a basis in each degree lifts and gives an equivalence from a sum of shifted free modules. The same applies to any fixed finite collection of relative mapping complexes. In particular the idempotent and inverse equations give constructibility of indecomposability and isomorphism on finite type parameter schemes by stratification.
+
+Shrink so all geometric members are indecomposable. In the degree-zero endomorphism bundle the radical is the kernel of normalized trace of left multiplication. Its local basis sections give nilpotent endomorphisms, since suitable powers vanish at every fiber and the base is reduced. Apply Lemma~\ref{fo:nil} to them. Contract on the base by $v$, specialize and pair with the opposite volume. This is the Serre trace of $\KS_P(v) f$ by the cap formula as in \cite[Section 2]{FI} and \cite[Section 3]{RS}. Indeed the coefficient of $1$ in the periodic factor is the only one entering the resulting scalar. The perfect pairing and the normalization of $\theta_P$ prove the formula.
+\end{proof}
+\section{Finiteness of orbits}\label{fo:finite}
+
+\begin{lemma}\label{fo:one}
+In a finite type family of periodic objects the nongradable indecomposable fibers are covered by finitely many rescaling orbits of objects defined over $k$. The assertion is on geometric points.
+\end{lemma}
+\begin{proof}
+The locus in question is constructible. For indecomposable fibers, gradability is equivalent to invariance under all rescalings by \cite[Theorem A]{IG}. Use the inverse equations on the product with the torus and projection of the complement. We may work by noetherian induction on a smooth integral stratum $V$ of the nongradable locus. Write $P$ for the family and consider
+\[
+                            (v,t)\longmapsto (P_v)_t
+\]
+on $V\times\GG_m$. Its Kodaira--Spencer map has generic rank one by Proposition~\ref{fo:ks} and the nonzero rescaling class from \cite[Theorem A]{RS}. On shrinking to an affine open we may assume the rank is one throughout and all endomorphism cohomology is locally free with base change.
+
+Choose a closed point there and use the vertical curve obtained by keeping $v=v_0$ fixed. It is transverse to the kernel of the Kodaira--Spencer map. Its saturation under isomorphism contains a dense open, by the flow argument of \cite[Lemma 3.2]{FI}. To recall the proof, integrate a basis of vector fields in the kernel formally through the transverse curve. The resulting map of completed neighborhoods is invertible on tangent spaces. The family along each flow is isomorphic to the constant translate to all orders, by lifting the identity over the dual numbers and averaging successive translates in independent square-zero variables. Compatible maps reducing to the identity exist by stabilization of images in finite-dimensional affine spaces. This applies with periodic coefficients since each degree of maps over an Artin base is finite-dimensional and maps over a complete local ring are complete degree by degree, as in \cite[Lemma 3.1]{RS}. Thus the constructible saturation contains the generic point and hence a dense open.
+
+The image in $V$ of that dense open contains a dense open and its objects are rescalings of $P_{v_0}$. Apply induction to the complement. Constructibility ensures the same covering over algebraically closed extensions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fo:orbit}]
+It suffices to parametrize objects of bounded size by finitely many finite type families. A finite construction of the diagonal of $\C$ from $G^\op\boxtimes G$ extends to $k_m$. On evaluation at $P$ the coefficient complex is a sum of $\mu(P)$ shifted copies of $k_m$, with the shifts taken modulo $m$, by the graded field property. Thus $P$ is a retract of a bounded successive extension of sums from a finite list. Equivalently use successive evaluations killing maps from shifts of $\per_m G$ as in \cite[Section 4]{FI}. Their length is bounded by generation of the diagonal and their sizes at each step are bounded in terms of the previous size and the endomorphism cohomology in one period.
+
+Parametrize extensions by vector bundles of degree-one maps, stratifying for base change as in Proposition~\ref{fo:ks}. On affine pieces the universal classes lift to maps, so their fibers give the next families. Impose the equations for degree-zero idempotents and split them, again over affine strata. This covers the objects in question over every algebraically closed extension. Apply Lemma~\ref{fo:one}.
+\end{proof}
+
+In particular, for each bound on size the stabilizer orders of nongradable indecomposables are bounded. They are finite because an infinite constructible subgroup of the torus is the whole torus.
+\section{Descent of the index}\label{fo:index}
+
+Let $\Indx_m$ denote the surjective index $K_0(\C_m)\to K_{-1}(\C)$, given by the localization boundary for $u$ followed by forgetting $u$ on supported objects, as in \cite[Section 5]{FA}. It is invariant under rescaling by naturality of localization and restriction of scalars, and it vanishes on gradable objects. For $r\ge1$ write $e$ for extension from period $mr$ to period $m$ along $u_{mr}\mapsto u_m^r$. We have
+\begin{equation}\label{fo:mult}
+                       \Indx_m(eQ)=r\Indx_{mr}(Q).
+\end{equation}
+Indeed the same extension of polynomial rings before inverting the variable is free of rank $r$ on even-degree generators. Thus after taking boundaries and forgetting the action the class is multiplied by $r$. The argument works over any extension of $k$.
+
+\begin{lemma}\label{fo:descent}
+Let $P$ be a nongradable indecomposable over $k$ with stabilizer $\mu_r$. There is an object $Q$ in period $mr$ over $k$ such that for any extension $F/k$ and $a\in F^\times$ the object $e(Q_a)$ satisfies
+\[
+                      e(Q_a)_{\bar F}\simeq P_t,\qquad t^r=a,
+           \qquad \Indx_m(e(Q_a))=\Indx_m(P)_F .
+\]
+\end{lemma}
+\begin{proof}
+By \cite[Lemma 2.2]{IG}, $P\simeq eQ$ for a summand $Q$ of the restriction of $P$ to period $mr$. Extension intertwines the rescaling by $t$ in period $m$ with the rescaling by $t^r$ in period $mr$. This proves the first assertion. For the second use \eqref{fo:mult} and invariance of $\Indx_{mr}$ under rescaling, all over $F$.
+\end{proof}
+
+\begin{lemma}\label{fo:forms}
+For every field extension $F/k$, the index of every object $M$ in period $m$ over $F$ belongs to the image of $K_{-1}(\C)$.
+\end{lemma}
+\begin{proof}
+Decompose $M_{\bar F}$ into indecomposables. The Galois group permutes this finite multiset of isomorphism classes. By Theorem~\ref{fo:orbit} the nongradable ones belong to rescaling orbits represented over $k$. Choose one such representative for each distinct orbit. The stabilizer of a representative remains $\mu_r$ after algebraically closed extension by constructibility. Within its orbit each isomorphism class is uniquely specified by $a=t^r$, with Galois action the ordinary action on $a$.
+
+For each Galois orbit of nongradable summands, use Lemma~\ref{fo:descent} over $F(a)$ and restrict scalars to $F$. With the required multiplicities these objects give an object $N$ over $F$ whose geometric indecomposable summands are exactly the nongradable ones of $M_{\bar F}$. Its index is in the required image. Indeed restriction of scalars commutes with the boundary and forgetting the action. On classes already defined over $F$ the composite of extension and restriction is multiplication by the field degree.
+
+We give details that $M$ is the sum of $N$ and an object with zero index over $F$. A splitting off of $N$ exists geometrically. The condition that maps $N\to M\to N$ have invertible composite is open in the product of the two finite-dimensional Hom spaces. These spaces commute with field extension, and the nonempty open has an $F$-point since $F$ is infinite. Thus $N$ splits off over $F$ itself. Write $M'$ for the complement. Its geometric fiber is gradable by uniqueness of decomposition. Such a grading and an equivalence descend to some finite extension $L/F$, since perfect objects and maps use only finite data. After restriction of scalars the object $(M')^{\oplus [L:F]}$ is gradable. So is $M'$.
+
+For the last assertion, periodization of any indecomposable over $F$ remains indecomposable. Its degree-zero endomorphism algebra has a nilpotent ideal given by the original radical and the terms of nonzero shift, with quotient the original residue division algebra. This follows by the finite list of partial shifts argument of \cite[Section 4]{RS}, which does not require scalar residue. Thus the image of periodization over $F$ is closed under summands. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fo:neg}]
+The surjectivity in the first assertion follows from Lemma~\ref{fo:forms} and surjectivity of the index. Injectivity holds for arbitrary categories over an algebraically closed field. If a class dies after field extension, it already dies over some finitely generated $k$-subalgebra by preservation of filtered colimits by nonconnective $K$-theory \cite{BGT}. Specialize at a $k$-point.
+
+For every $F/k$, the localization boundary for the parameter $t$ gives a surjection
+\[
+                     K_{-1}(\C_{F(t)})\longrightarrow K_{-2}(\C_F),
+\]
+split, up to sign, by exterior product with $[t]$. See \cite[Section 3]{RE} for the parameter calculation with coefficients. The source comes from $k$, so the boundary is zero. Thus $K_{-2}$ vanishes over every extension of $k$. Iteration gives the assertion for all $i\ge2$.
+\end{proof}
+\section{A divisibility condition on cones}\label{fo:cone}
+
+Let $P$ be a nongradable indecomposable with stabilizer $\mu_r$. Write $P(a)=e(Q_a)$ as in Lemma~\ref{fo:descent}, so $P(1)\simeq P$. Put $c_P=\trS_P(\alpha_P)$ for the Serre trace of the infinitesimal rescaling class. By \cite[Theorem A]{RS}, $c_P\ne0$. The trace form of $P(a)$ is
+\begin{equation}\label{fo:dlog}
+                                \frac{c_P}{r}\,\frac{da}{a}.
+\end{equation}
+Indeed after $a=t^r$ the family is the rescaling $P_t$, with trace form $c_P\,dt/t$ by the group law. The scalar $c_P$ is constant along the orbit by invariance of the index. Both facts use that $u\mapsto tu$ preserves the Serre identification extended from $k$.
+
+\begin{proposition}\label{fo:double}
+Suppose a map $f\colon P\to P(a)[1]$ over the rational function field $k(a)$ has geometrically indecomposable fiber $Y=\fib(f)$, where $a$ is an indeterminate. Then $Y$ belongs geometrically to an orbit with stabilizer $\mu_s$ satisfying $2r\mid s$. If in addition $f$ induces a nonzero map on total cohomology from $\per_m G$, then
+\[
+                              \frac{\mu(Y)}s<\frac{\mu(P)}r .
+\]
+\end{proposition}
+\begin{proof}
+The scalar of $Y$ under rescaling is $2c_P$ by additivity of the index. Hence $Y$ is nongradable. By Theorem~\ref{fo:orbit} and the description of the orbit in Lemma~\ref{fo:descent}, it is geometrically a rescaling of a fixed object, with orbit parameter $b\in k(a)^\times$. Indeed the unique orbit parameter is invariant under the absolute Galois group. Thus by \eqref{fo:dlog} the trace form is $(2c_P/s)\,db/b$. It is also $(c_P/r)\,da/a$ by additivity for the triangle, since the other endpoint is constant. The two expressions can be compared after a finite separable extension carrying the isomorphism, which detects equality of rational differentials. The residue at $a=0$ gives
+\[
+                              \operatorname{ord}_0 b=\frac{s}{2r}.
+\]
+This proves divisibility. Finally, the exact sequence of maps from $\per_m G$ gives $\mu(Y)=2\mu(P)-2\sum_{i\bmod m}\rk\Ext^i(\per_m G,f)$, proving the inequality.
+\end{proof}
+
+The proposition requires indecomposability of the fiber. It gives no assertion that the displayed normalized sizes have an attained minimum when the orders of stabilizers are unbounded.
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[HI]{HI} \emph{Homotopy invariance of algebraic $K$-theory for smooth proper linear categories}, preliminary manuscript 22.
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[RE]{RE} \emph{Residues, extension of objects and negative $K$-theory}, preliminary manuscript 26.
+\bibitem[IG]{IG} \emph{Integer gradings at a logarithmic point}, preliminary manuscript 42.
+\bibitem[FI]{FI} \emph{Families of indecomposable objects in Calabi--Yau dimension one}, preliminary manuscript 53.
+\bibitem[NT]{NT} \emph{The first negative trace and geometricity in Calabi--Yau dimension one}, preliminary manuscript 56.
+\bibitem[RS]{RS} \emph{Rescaling and the first negative trace}, preliminary manuscript 57.
+\end{thebibliography}
+\end{document}

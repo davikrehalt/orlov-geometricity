@@ -1,0 +1,588 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Integral $K$-theory and the additive category}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\hc}{\mathrm h}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\N}{\mathcal N}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Modf}{\operatorname{mod}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Irr}{\operatorname{ind}}
+\newcommand{\Db}{D^{\mathrm b}}
+\newcommand{\AR}{\operatorname{AR}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rep}{\mathsf p}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\sing}{\mathrm{sg}}
+\newcommand{\Slant}{\mathbin{/\mkern-6mu/}}
+\title[Integral $K$-theory and the additive category]{Integral $K$-theory from the additive category}
+\hypersetup{pdftitle={Integral K-theory from the additive category}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We recover the integral algebraic $K$-theory spectrum of a smooth proper linear stable category over a field from its ordinary additive homotopy category, with the partition into shift orbits specified only on the isolated indecomposables. Away from these factors the construction is functorial for fully faithful additive functors admitting a left adjoint. The formula identifies $K$-theory with a cofiber out of the homotopy $K$-theory of the abelian category of finitely presented functors. Its target is connective. In particular the entire negative part is given by the abelian category alone. The argument combines the theorem of the heart for homotopy $K$-theory with an identity for two Cartan maps.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+All categories in the stable setting are small idempotent-complete $k$-linear stable $\infty$-categories, with $k$ a field. Write $K$ for nonconnective algebraic $K$-theory and $\KH$ for homotopy $K$-theory. The category $\hc\C$ is the ordinary homotopy category. We retain its additive $k$-linear structure. Properness means that each mapping object is perfect over $k$.
+
+\begin{mainthm}\label{ha:comparison}
+Call a nonzero indecomposable \emph{isolated} if there is no nonzero radical map into or out of it, including radical endomorphisms. Let $\C,\D$ be proper. Suppose a $k$-linear additive equivalence $F\colon\hc\C\simeq\hc\D$ identifies the partitions into shift orbits on the isolated indecomposables. Then
+\[
+                      \KH(\C)\simeq\KH(\D).
+\]
+If both categories are smooth proper this gives $K(\C)\simeq K(\D)$ as $K(k)$-modules, integrally in all degrees.
+\end{mainthm}
+
+There is no requirement on the action of $F$ on triangles or on the order within each isolated orbit. The orbit condition is necessary in general. The homotopy categories of $\Perf(k)$ and $\Perf(k)\oplus\Perf(k)$ are additively equivalent by reindexing a countably infinite set of simple objects, and their $K_0$ have different ranks. Over an arbitrary field no condition on residue division algebras is needed.
+
+\begin{mainthm}\label{ha:coherent}
+Consider proper categories without isolated indecomposables. On fully faithful exact linear functors admitting left adjoints, the functor $\KH$ factors coherently through passage to the additive homotopy category. The resulting functor on additive categories is defined on \emph{all} fully faithful $k$-linear additive functors admitting left adjoints, and their natural isomorphisms. In the smooth proper case this holds for $K$ with values in $K(k)$-modules.
+\end{mainthm}
+
+In particular the coherent action of the space of linear autoequivalences on $K$ in the smooth proper case factors through the $2$-group of additive autoequivalences. For an action of a group this recovers the action on $K$ from the additive action including its composition isomorphisms. For functors which need not be fully faithful see \S\ref{ha:apps}.
+
+For an additive category $A=\hc\C$ put
+\[
+           \Hh(A)=\Modf A,\qquad
+           I_A=\KH(\Perf(A)),\qquad J_A=\KH(\Db\Hh(A)).
+\]
+Here $\Modf$ denotes the abelian category of finitely presented contravariant additive functors to vector spaces. The scalar action on the values comes from the source. The category $\Perf(A)$ consists of perfect complexes of modules over the ordinary category $A$. The Yoneda functor induces $i_A\colon I_A\to J_A$. Let $s$ denote the action on either term of \emph{inverse} suspension on $A$, acting by precomposition with suspension on right modules.
+
+\begin{mainthm}\label{ha:formula}
+There is a unique morphism $u_A\colon J_A\to I_A$ in the homotopy category of $K(k)$-modules such that
+\begin{equation}\label{ha:two}
+                      i_Au_A=1+s .
+\end{equation}
+One has $u_A i_A=1+s$, the map $i_A$ is split injective, and
+\[
+ \KH(\C)\simeq\cofib(u_A),\qquad
+ I_A\simeq\bigoplus_{x\in\Irr A} K(D_x),\qquad
+                  D_x=\End_A(x)/\rad\End_A(x).
+\]
+Here $\Irr A$ denotes a set of representatives of nonzero indecomposables. There is a natural equivalence
+\begin{equation}\label{ha:negative}
+              \tau_{<0}\KH(\C)\simeq \Sigma\,\tau_{<-1}J_A .
+\end{equation}
+Without any smoothness assumption there is also a natural isomorphism
+\[
+                     K_{-1}(\C)\simeq K_{-2}(\Hh(A)).
+\]
+\end{mainthm}
+
+In particular for smooth proper categories the negative part of $K$-theory is an invariant of the additive category, without any shift data. The full result for $K$ uses polynomial invariance \cite[Theorem A]{PolInt}. The results for $\KH$ and the last isomorphism are independent of that input. The key comparison with abelian categories is Efimov's theorem \cite[Theorem 0.1 and Corollary 0.4]{EfKH}. The construction of $u_A$ uses the third Tor between simple modules and a category of complexes with two homotopy modules. In the presence of a Serre functor these complexes have an explicit description by almost split maps.
+
+The integral result complements the connective finite-coefficient calculation in \cite{FCoeff} and the description of $K_{-1}$ by pointwise finite functors in \cite{FA}. Smoothness is important to the passage to integral algebraic $K$-theory. For general triangulated categories, invariance of algebraic $K$-theory under triangulated equivalence fails \cite{SchTri}.
+
+\section{The category of defects}\label{ha:loc}
+
+Let $B$ be the category on the objects of $\C$ with mapping objects
+\[
+                  B(x,y)=\tau_{\ge0}\Map_\C(x,y).
+\]
+It has functors to both $\C$ and $A=\pi_0 B$. Write $p_y=B(-,y)$ and $h_y=A(-,y)$. We will use the following presentation, closely related to the stable envelope description of effaceable functors in \cite[Propositions 3.9 and 3.11]{SW}.
+
+\begin{proposition}\label{ha:kernel}
+There is a Verdier sequence
+\[
+           \N\longrightarrow\Perf(B)\xrightarrow{q}\C
+\]
+in which $\N$ consists of the modules with finitely many nonzero homotopy groups, all finitely presented over $A$. It has a bounded $t$-structure with heart $\Hh(A)$, and restriction of scalars gives its realization functor
+\[
+                       \Db\Hh(A)\longrightarrow\N .
+\]
+\end{proposition}
+\begin{proof}
+Since $A$ has weak kernels from triangles, $\Hh(A)$ is abelian with the pointwise exact structure. There is a cofiber sequence of $B$-modules
+\begin{equation}\label{ha:sigma}
+                p_{y[-1]}[1]\xrightarrow{\sigma_y}p_y\longrightarrow h_y .
+\end{equation}
+The first map takes the $1$-connective cover at every object by the suspension equivalence. The category $\C$ is obtained by making the $\sigma_y$ invertible. To verify the localization, after restriction to $B$ the representable of $\C$ at $y$ is
+\[
+              \Map_\C(-,y)=\operatorname*{colim}_{m\ge0}p_{y[m]}[-m].
+\]
+The transitions are the shifted $\sigma$'s and the terms evaluate to the truncations at $-m$. Thus the unit of extension and restriction on each $p_y$ has cone generated under colimits and shifts by the $h_z$. The latter modules extend to zero. The same unit assertion holds on all modules by colimits and exactness, and extension after restriction is the identity as can be checked on the representables of $\C$. This proves the localization on modules. Passing to compact objects identifies the kernel with the thick closure of the $h_z$.
+
+Every discrete finitely presented module belongs to this kernel. Write it as the cokernel of $h_y\to h_z$ and complete the arrow to a triangle $x\to y\to z$. The total cofiber
+\[
+                     \cofib\big(\cofib(p_x\to p_y)\to p_z\big)
+\]
+is that module, since the map into $p_z$ is an isomorphism on positive homotopy groups and a monomorphism on $\pi_0$ with the prescribed cokernel. The total cofiber vanishes after extension by the triangle. Postnikov filtrations now give one inclusion in the description of $\N$, and the other follows since the specified condition is thick and contains every $h_z$. The pointwise $t$-structure restricts. For the realization functor take a bounded complex of finitely presented $A$-modules as a module over $A$, then restrict to $B$. This is $t$-exact and induces the identity on hearts.
+\end{proof}
+
+\begin{corollary}\label{ha:ef}
+Applying $\KH$ gives a cofiber sequence
+\begin{equation}\label{ha:triangle}
+                     J_A\xrightarrow{u} I_A\longrightarrow\KH(\C).
+\end{equation}
+The first map is induced by the functor
+\[
+    U\colon\Db\Hh(A)\longrightarrow\Perf(A),\qquad
+                          M\longmapsto M\otimes_B A .
+\]
+All tensor products here and below are derived.
+\end{corollary}
+\begin{proof}
+The first term of the Verdier sequence has homotopy $K$-theory $J_A$ by \cite[Theorem 0.1]{EfKH}. Extension of scalars $\Perf(B)\to\Perf(A)$ gives an equivalence on $\KH$ by the truncating property \cite[Proposition 3.14]{LTnil}, applied to endomorphisms of finite sums and then passing to the filtered colimit. The map is the indicated composite. These constructions are linear, hence compatible with the $K(k)$-module structures by exterior product.
+\end{proof}
+
+\begin{lemma}\label{ha:points}
+For a proper $\C$ one has
+\[
+                      I_A\simeq\bigoplus_{x\in\Irr A} K(D_x),
+                   \qquad K_{<0}(\Perf(B))=0 .
+\]
+\end{lemma}
+\begin{proof}
+The radical quotient $L$ of $A$ is semisimple with division rings $D_x$ by Krull--Schmidt. On any finite sum of objects the map of ordinary endomorphism algebras to the quotient is surjective with nilpotent kernel. Thus $\KH(A)\to\KH(L)$ is an equivalence by nil-invariance and filtered colimits. A finite-dimensional division algebra has $K=\KH$ connective by regularity and polynomial invariance for regular noetherian rings, applied also to central polynomial extensions. This proves the first formula. On the negative homotopy of algebraic $K$-theory the same reductions from $B$ to $A$ and to $L$ are valid by the connective ring comparison \cite[Corollary 3.5]{LTnil}.
+\end{proof}
+
+\begin{proof}[Proof of the negative assertions in Theorem~\ref{ha:formula}]
+Formula \eqref{ha:negative} follows by applying $\tau_{<0}$ to the boundary in \eqref{ha:triangle}, using connectivity of $I_A$. For algebraic $K$-theory use instead the boundary of Proposition~\ref{ha:kernel}. By Lemma~\ref{ha:points} this gives
+\[
+                     K_{-1}(\C)\simeq K_{-2}(\N).
+\]
+For a bounded $t$-structure the realization of the heart induces an isomorphism on $K_{-2}$ by \cite[Corollary 0.4 with $n=1$]{EfKH}. This proves the result.
+\end{proof}
+
+Naturality here is for exact functors of stable categories. Indeed their functors on $B$ induce extension of scalars preserving the kernels. On a discrete finitely presented module this is the functor on presentations, since the total cofiber in Proposition~\ref{ha:kernel} goes to the corresponding total cofiber of a triangle. Hence the functor on kernels is $t$-exact, and on hearts is left Kan extension on additive modules. The realizations commute with it. One can see the last assertion from the natural map from extension over $B$ to extension over $A$ followed by restriction, using bounded complexes and resolutions by representables over $A$ on the latter side. The functor on finitely presented modules is exact, so those resolutions compute its ordinary value. The map is an equivalence on a presentation by the triangle calculation.
+
+\section{The two composites}\label{ha:com}
+
+Let $I\colon\Perf(A)\to\Db\Hh(A)$ be the usual inclusion of perfect complexes. We record the bimodule calculation giving both composites in Theorem~\ref{ha:formula}.
+
+\begin{lemma}\label{ha:identity}
+The homotopy bimodules of $A\otimes_B A$ are the diagonal $A$ in degree zero and $A(-,(-)[-1])$ in degree two, with all other groups zero. Consequently
+\begin{equation}\label{ha:seq}
+                       s[2]\longrightarrow I U\longrightarrow\id
+\end{equation}
+is a cofiber sequence on $\Db\Hh(A)$. Its restriction to $\Perf(A)$ gives the analogous sequence for $U I$.
+\end{lemma}
+\begin{proof}
+Fix the second variable $y$ and extend \eqref{ha:sigma} from $B$ to $A$. The first arrow after extension runs from $h_{y[-1]}[1]$ to $h_y$, so the cofiber has the asserted homotopy modules. The calculation of the first map as the positive connective cover was natural in $y$. In particular on degree-two homotopy a morphism in $A$ acts by inverse suspension of that morphism, as one sees by lifting it to $B$ and using the naturality on connective covers. This identifies the second module as a bimodule. The map to degree zero is multiplication.
+
+Take the Postnikov triangle of bimodules and tensor by $M$ over $A$. The two homotopy bimodules induce the identity and the exact equivalence $s$, since $h_y\otimes_A A(-,(-)[-1])=h_{y[-1]}$. This gives \eqref{ha:seq}. Here $\Db\Hh(A)$ embeds fully faithfully in the derived category of all modules since finitely presented modules admit resolutions by finitely generated projectives in every degree, using weak kernels inductively. All three terms are perfect when $M$ is perfect.
+\end{proof}
+
+The lemma asserts a cofiber sequence, with no splitting assertion for the bimodule. The connecting transformation may encode additional structure. After applying an additive invariant only the two homotopy bimodules enter the composites.
+
+\begin{proof}[Proof of Theorem~\ref{ha:formula}]
+By additivity and the even shift, Lemma~\ref{ha:identity} gives
+\[
+                       i_Au=1+s,\qquad ui_A=1+s.
+\]
+In the decomposition of Lemma~\ref{ha:points}, $s$ permutes the summands along free $\ZZ$-orbits. Indeed a nonzero periodic object contradicts properness. After identifying the summands in each orbit with one spectrum $P$ using the equivalence $s$, the map $1+s$ on $I_A$ is a direct sum of copies of
+\[
+       1+\mathrm{shift}\colon\bigoplus_{j\in\ZZ}P\longrightarrow
+                                            \bigoplus_{j\in\ZZ}P .
+\]
+This is split injective in the homotopy category. For example write $e_j$ for the $j$th inclusion and take the shift $e_j\mapsto e_{j+1}$. A left inverse $l$ is given by $le_0=0$ and $le_{j+1}=e_j-le_j$ recursively in both directions. Each column has finite support. Thus $i_A$ admits a left inverse, by following $u$ with a left inverse to $1+s$ on $I_A$. This proves uniqueness in \eqref{ha:two}. Apply Corollary~\ref{ha:ef} and the negative calculation of \S\ref{ha:loc}.
+\end{proof}
+
+\begin{remark}
+Already for an additive equivalence intertwining the suspensions up to natural isomorphism the formula gives the comparison. Indeed the equivalence identifies both $i_A$ and $s$ on $J_A$. It therefore identifies $u$ in the homotopy category. Homotopic maps have equivalent cofibers. For smooth proper categories use the natural equivalence $K\to\KH$ of \cite[Theorem A]{PolInt}.
+\end{remark}
+
+There is a useful form involving the ordinary singularity category of the abelianization. Put
+\[
+                    Q_A=\KH\big(\Db\Hh(A)/\Perf(A)\big).
+\]
+We take idempotent completion in Verdier quotients. The splitting of $i_A$ gives $J_A\simeq I_A\oplus Q_A$. Applying the cofiber sequence for a composite to $u i_A$ gives
+\begin{equation}\label{ha:sing}
+           Q_A\longrightarrow\bigoplus_{[x]\bmod[1]}K(D_x)
+                              \longrightarrow\KH(\C).
+\end{equation}
+Indeed the cofiber of $1+\mathrm{shift}$ on each free orbit is $P$, by alternating summation. The first map is induced by $u$ and the comparison of its composite with $1+s$. Its class in the homotopy category can also be computed by taking any section of $J_A\to Q_A$, applying $u$ and then alternating summation. This is independent of the section by $u i_A=1+s$.
+
+\section{The third Tor between simple modules}\label{ha:tor}
+
+Write $L=A/\rad A$, with its full additive structure, and put
+\[
+              S_x^r=L(-,x),\qquad S_x^\ell=L(x,-)
+\]
+for an indecomposable $x$. These are simple right and left $A$-modules. They need not be finitely presented. All derived tensor products below are taken in the categories of arbitrary modules.
+
+\begin{lemma}\label{ha:torlemma}
+Let
+\[
+                  R_x=A\otimes_B S_x^\ell
+\]
+as a left $A$-module. There is a triangle
+\begin{equation}\label{ha:k}
+       S_{x[1]}^\ell[2]\longrightarrow R_x\longrightarrow S_x^\ell
+                    \xrightarrow{\kappa_x} S_{x[1]}^\ell[3].
+\end{equation}
+For every discrete right $A$-module $M$ the complex $M\otimes_A R_x$ has homotopy only in $[0,2]$. Moreover
+\begin{equation}\label{ha:tor3}
+ \Tor_3^A(S_y^r,S_x^\ell)=
+ \begin{cases}
+  0 & y\not\simeq x[1]\ \text{or }x\text{ isolated},\\
+  D_y & y\simeq x[1]\ \text{and }x\text{ nonisolated},
+ \end{cases}
+\end{equation}
+as left $D_y$-modules. In the second case $\kappa_x$ induces this isomorphism.
+\end{lemma}
+\begin{proof}
+Apply the bimodule calculation of Lemma~\ref{ha:identity} on the left module $S_x^\ell$. The twist on left modules evaluates $S_x^\ell$ at the inverse suspension, giving the first assertion. For finitely presented $M$, use the total cofiber on a triangle from Proposition~\ref{ha:kernel} to compute $M\otimes_B S_x^\ell$. It is a complex of vector spaces in homological degrees $0,1,2$. Every module is a filtered colimit of finitely presented modules, so this bound holds for arbitrary $M$. Applying $M\otimes_A-$ to \eqref{ha:k} now gives an injection
+\begin{equation}\label{ha:torinj}
+           \Tor_3^A(M,S_x^\ell)\lhook\joinrel\longrightarrow
+                                      M\otimes_A^{\rm ord} S_{x[1]}^\ell .
+\end{equation}
+Here the superscript denotes the ordinary tensor product. This proves the vanishing for $y\not\simeq x[1]$. For an isolated $x$ the left simple is representable.
+
+Let $y=x[1]$ be nonisolated. There exists a nonzero radical map $e\to y$ from an indecomposable. Indeed if we start with a nonzero radical map out of $y$, complete it to a triangle and take the preceding arrow into $y$. The arrow is nonzero since the given map is not split monic, and no component can be split epic. Complete $e\to y$ to a triangle
+\[
+                          w\longrightarrow e\longrightarrow y
+                                \longrightarrow w[1].
+\]
+Let $M$ be the cokernel of $h_e\to h_y$. The long exact sequence gives a projective resolution whose portion in degrees $4,3,2$ is
+\[
+                       h_{e[-1]}\longrightarrow h_{y[-1]}
+                                      \longrightarrow h_w .
+\]
+Both arrows are radical. For the second use that $y\to w[1]$ cannot be split monic since $e\to y$ is nonzero. Consequently $\Tor_3^A(M,S_x^\ell)\ne0$. The ordinary tensor in \eqref{ha:torinj} for $M$ maps isomorphically to the one for its simple top $S_y^r$, since reduction modulo the radical gives that top. Naturality makes the injection for $S_y^r$ nonzero. Its target is one-dimensional over $D_y$, proving the lemma.
+\end{proof}
+
+\begin{corollary}\label{ha:unique}
+For nonisolated $x$ the isomorphism type of $R_x$ as a left $A$-module is intrinsic to $A$. More explicitly there is a unique isomorphism class with homotopy $S_x^\ell$ in degree zero, $S_y^\ell$ in degree two and zero elsewhere, with nonzero Postnikov invariant, where $y$ is detected by \eqref{ha:tor3}. The kernel of the map
+\[
+                \End(R_x)\longrightarrow \End(S_x^\ell)=D_x^\op
+\]
+on degree-zero endomorphisms is square zero and the map is surjective.
+\end{corollary}
+\begin{proof}
+For $y$ as indicated, the adjunction between tensor and Hom gives
+\[
+ \Ext_A^3(S_x^\ell,S_y^\ell)
+      \simeq \Hom_{D_y}\big(\Tor^A_3(S_y^r,S_x^\ell),D_y\big).
+\]
+Indeed $S_y^\ell$ is the $D_y$-linear dual of the left $D_y$-module $S_y^r$, by composition in $L$. Thus the automorphisms of $S_y^\ell$ act transitively on nonzero invariants. The invariant of \eqref{ha:k} is nonzero by Lemma~\ref{ha:torlemma}.
+
+The natural right $D_x$-action on $R_x$ proves surjectivity. An endomorphism which is zero on degree zero is zero on degree two by naturality of the nonzero invariant, since every nonzero endomorphism of $S_y^\ell$ is invertible. Such a map factors through the projection to degree zero and also through the inclusion of the term in degree two, by the Postnikov triangle. Hence a composite of two such maps is zero.
+\end{proof}
+
+\section{A comparison natural for equivalences}\label{ha:natural}
+
+Assume first there are no isolated indecomposables. We give a formula in which the right actions on the $R_x$ need not be chosen. This will also address naturality beyond the homotopy category.
+
+Let $E$ be the opposite of the full linear category of finite sums of the left modules of Corollary~\ref{ha:unique}, with mapping objects replaced by their connective covers. Use the whole essentially small category of such modules. Taking $\pi_0$ of each module gives a functor
+\[
+                             p\colon E\longrightarrow L.
+\]
+Indeed $L$ identifies by Yoneda with the opposite of the category of finite sums of simple left modules. The map $\pi_0 E\to L$ is full and its kernel is square zero. To check this for a map between two different types, observe that their degree-two simples are distinct by \eqref{ha:tor3}. Thus a map zero in degree zero is again zero on both homotopy modules. The argument with the Postnikov triangles applies to rectangular matrices of maps as well.
+
+Let $\D_{\rm f}(E)$ be the category of right $E$-modules with finite total homotopy over $k$ on summing over one representative $R_x$ of each type. The condition is independent of the representatives. Restriction gives an equivalence on $\KH$,
+\begin{equation}\label{ha:restrict}
+       \KH(\Perf(L))\xrightarrow[\sim]{\,p^*\,}
+                                        \KH(\D_{\rm f}(E)).
+\end{equation}
+In fact the pointwise $t$-structure on modules over the connective category $E$ restricts to a bounded one here. Its heart has finite length. Filter by the square-zero ideal of $\pi_0 E$ to obtain factors in the category of finite right $L$-modules. This latter category is semisimple and its bounded derived category is $\Perf(L)$. Apply \cite[Theorems 0.1 and 0.2]{EfKH}.
+
+Consider the functor
+\begin{equation}\label{ha:intr}
+     W_A\colon\Db\Hh(A)\longrightarrow\D_{\rm f}(E),\qquad
+                              W_A(M)(R)=M\otimes_A R .
+\end{equation}
+The variance comes from the opposite in the definition of $E$. To check finiteness choose $\C$ giving $A$ and use $R_x=A\otimes_B S_x^\ell$. The output at $R_x$ is the value of $U(M)$ after reduction to $L$ at $x$. It has the required total finiteness since $U(M)$ is perfect.
+
+\begin{theorem}\label{ha:cofibadd}
+There is a natural equivalence for linear equivalences of proper categories without isolated indecomposables
+\[
+                  \KH(\C)\simeq\cofib\big(\KH(W_A)\big).
+\]
+The right hand side is a functor of the ordinary additive category and additive equivalences.
+\end{theorem}
+\begin{proof}
+The choice of $\C$ provides a functor $j\colon L\to E$ by
+\[
+                      x\longmapsto A\otimes_B L(x,-).
+\]
+Here each left module $L(x,-)$ is restricted to $B$ before extension to $A$. The functor into the opposite module category factors through the connective covers since $L$ is connective. We have $pj\simeq\id_L$ by taking degree zero. Thus restriction along $j$ is inverse on $\KH$ to \eqref{ha:restrict}. Moreover $j^*W_A$ identifies with the composite of $U$ with reduction to $L$, by associativity of tensor products. Reduction is an equivalence on $\KH$ by Lemma~\ref{ha:points}. Apply Corollary~\ref{ha:ef}.
+
+All comparisons just used are natural on the groupoid of linear equivalences. In more detail, transport along an additive equivalence induces equivalences on the categories of modules, carries the radical quotient to the radical quotient, and identifies the full subcategories defined by the simple modules and their nonzero Postnikov invariants. This constructs $E,p$ and \eqref{ha:intr} functorially, without taking a skeleton or choosing representatives of the invariants. The construction of $B,j$ and the comparison with $j^*W_A$ use only functorial truncations, restriction and extension of modules along the canonical arrows associated to a linear equivalence. The realization in Proposition~\ref{ha:kernel} is restriction of modules, also functorial. Hence the comparisons of arrows before taking cofibers are natural transformations on the corresponding groupoids. No choice of a homotopy in \eqref{ha:two} enters the construction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ha:comparison}]
+Theorem~\ref{ha:cofibadd} proves the assertions without isolated objects, using \cite[Theorem A]{PolInt} to pass from $\KH$ to $K$ in the smooth proper case. Each shift orbit of isolated objects generates an orthogonal factor equivalent to $\Perf(D_x)$. Indeed a representative has endomorphism algebra concentrated in degree zero by properness and isolation. Distinct orbits are mutually orthogonal in all degrees and are orthogonal to the remaining objects. The decomposition is a direct sum, since each object has only finitely many indecomposable summands. Equivalences respecting the partitions match the factors by their division rings. This proves the general comparison.
+\end{proof}
+
+\subsection{Fully faithful additive functors}
+
+Let $A=\hc\C$ and $A'=\hc\D$ be as in Theorem~\ref{ha:coherent}. For a fully faithful additive functor $F\colon A\to A'$ with left adjoint $P$, the extension of right modules $F_!$ is exact on ordinary modules. In fact it is given by precomposing with $P^\op$, as is seen on representables and then by colimits. It preserves finite presentation. Here and below restriction of left modules along $F$ is denoted by $F^*$.
+
+\begin{lemma}\label{ha:preserve}
+One has $F(x[1])\simeq F(x)[1]$ for every object $x$. On the modules of Lemma~\ref{ha:torlemma}, for $z$ indecomposable in $A'$, one has
+\[
+    F^*R'_z\simeq
+       \begin{cases}R_x & z\simeq F(x),\\
+                     0 & z\notin\operatorname{im}(F)
+       \end{cases}
+\]
+as left $A$-modules, where the image is essential.
+\end{lemma}
+\begin{proof}
+Full faithfulness gives $F^*S^\ell_{Fx}=S_x^\ell$ for $x$ indecomposable, and the restriction of a simple outside the image vanishes. For a finitely presented right module $M$,
+\[
+                  M\otimes_A F^*R'_z\simeq F_!M\otimes_{A'}R'_z
+\]
+has homotopy only in $[0,2]$. This holds for arbitrary discrete $M$ by filtered colimits. Now take $z=Fx$ and restrict \eqref{ha:k} for $z$. The resulting injection
+\[
+        \Tor_3^A(S_{x[1]}^r,S_x^\ell)
+           \lhook\joinrel\longrightarrow
+                S_{x[1]}^r\otimes_A^{\rm ord}F^*S_{(Fx)[1]}^\ell
+\]
+has nonzero source, by \eqref{ha:tor3}. Thus $(Fx)[1]\simeq F(x[1])$, and the restricted Postnikov invariant is nonzero. Apply Corollary~\ref{ha:unique}. The image of $F$ is also closed under inverse suspension by the same argument at $x[-1]$. This gives the assertion outside the image, and finite sums give the shift assertion for arbitrary $x$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ha:coherent}]
+By Lemma~\ref{ha:preserve}, restriction of modules gives a functor $F^*\colon E'\to E$. Restriction along \emph{this} functor carries $\D_{\rm f}(E)$ to $\D_{\rm f}(E')$. Indeed each nonzero type in $E$ occurs exactly once up to isomorphism in the list of restrictions of the types in $E'$. This supplies the vertical map on the targets of \eqref{ha:intr}, while the vertical map on the sources is $F_!$. Associativity of tensor products supplies the identification of the two composites as in Lemma~\ref{ha:preserve}. Take $\KH$ and cofibers. Restriction, Kan extension and this tensor identification are functorial for composition, giving the asserted additive construction.
+
+We check comparison on fully faithful exact functors. Here $F$ comes from a linear exact functor $\C\to\D$ and the induced functor $B\to B'$ will also be denoted by $F$. The localization comparison in Corollary~\ref{ha:ef} is natural on these arrows by the calculation following its proof. Reduction from $A$ to $L$ commutes with extension of modules along $F$, since full faithfulness preserves radical maps. Under the identification of $L$ with the opposite category of finite semisimple left modules, restriction from $L'$ to $L$ is the left adjoint to $L\to L'$. Consequently on right modules restriction along this left adjoint is precisely extension from $L$ to $L'$.
+
+For a finite semisimple left $L'$-module $V$ we have the canonical comparison
+\[
+        A\otimes_B F^* V\longrightarrow F^*(A'\otimes_{B'}V).
+\]
+It is an equivalence. On degree zero it is the identity, and on degree two it is the suspension comparison for the given exact functor, by the natural resolution \eqref{ha:sigma} and Lemma~\ref{ha:identity}. Both sides have no other homotopy. These base change maps identify the two composites of $j$ with restriction in the construction of Theorem~\ref{ha:cofibadd}. They are compatible with successive restrictions and the evaluation formula for $W_A$, since they are induced by the units of extension and restriction. Thus the comparison by $j^*$ in that theorem gives a natural equivalence also on these arrows. Polynomial invariance finishes the proof for $K$.
+\end{proof}
+
+\begin{corollary}
+For any smooth proper $\C$, the action of the space of linear autoequivalences on $K(\C)$ is trivial on all homotopy groups of that space in degrees at least two, in the sense that the corresponding maps to the homotopy groups of the space of automorphisms of $K(\C)$ vanish.
+\end{corollary}
+\begin{proof}
+On the nonisolated factor use Theorem~\ref{ha:coherent}, in the case of equivalences, since the space of additive equivalences is a $1$-type. On the isolated factors the space of linear equivalences is itself a $1$-type. Indeed the endomorphisms of the identity are the endomorphisms of an ordinary division algebra as a bimodule and have no negative cohomology. A based family preserves all orthogonal factors in the indicated decomposition.
+\end{proof}
+
+\section{The almost split formula}\label{ha:ar}
+
+Suppose $\C$ admits a Serre functor $S$. Keep the notation of \S\ref{ha:loc}. For each indecomposable $x$ take a triangle
+\begin{equation}\label{ha:AR}
+                      x\xrightarrow{a_x}e_x\xrightarrow{b_x}z_x
+                                \longrightarrow x[1],
+                  \qquad z_x=S^{-1}x[1],
+\end{equation}
+whose last arrow is almost vanishing. In detail, choose a nonzero functional on $D_x$ and take the map $S^{-1}x\to x$ corresponding by Serre duality to the induced functional on $\End(x)$. A map out of $x$ kills this arrow by postcomposition exactly when it is in the radical. Indeed one tests the functional on all composites back to $x$, using that a nonzero residue in a division algebra can be multiplied to any other residue. The dual argument gives the property for maps into $S^{-1}x$. Complete the shifted arrow to \eqref{ha:AR}.
+
+Write $p^x=B(x,-)$ and $h^x=A(x,-)$ for the left representables. In degrees $2,1,0$, respectively, form the complex of left $A$-modules
+\begin{equation}\label{ha:Rx}
+             T_x=\big[\,h^{z_x}\xrightarrow{b_x^*}h^{e_x}
+                                          \xrightarrow{a_x^*}h^x\,\big].
+\end{equation}
+
+\begin{lemma}\label{ha:three}
+Under the hypotheses of this section, $R_x$ of Lemma~\ref{ha:torlemma} is equivalent to $T_x$ as a left $A$-module.
+\end{lemma}
+\begin{proof}
+Use the triangle \eqref{ha:AR} in the opposite category. The total cofiber of
+\[
+                         p^{z_x}\longrightarrow p^{e_x}\longrightarrow p^x
+\]
+is discrete, by the same computation as in Proposition~\ref{ha:kernel}, and its degree-zero part is $S_x^\ell$ by the almost split property. After extension to $A$ the nullhomotopy of the composite is unique since the representables are ordinary projectives. This gives \eqref{ha:Rx}.
+\end{proof}
+
+\begin{proposition}\label{ha:explicit}
+Over an algebraically closed field the map $u_A$ of Theorem~\ref{ha:formula} is the map on $\KH$ of
+\[
+ \begin{split}
+       \Db\Hh(A)&\longrightarrow\bigoplus_{x\in\Irr A}\Perf(k),\\
+       M&\longmapsto
+                \big(\,[M(z_x)\longrightarrow M(e_x)\longrightarrow M(x)]\,\big)_x .
+ \end{split}
+\]
+For a complex $M$ this denotes the total complex with $M(x)$ in column zero. For general $k$ replace the target components by $\Perf(D_x)$ and take $M\otimes_A R_x$ with the right actions inherited from $S_x^\ell$. For nonisolated objects these actions may be dispensed with by \eqref{ha:restrict}--\eqref{ha:intr}.
+\end{proposition}
+\begin{proof}
+The image of $U(M)$ under reduction to $L$ at $x$ is
+\[
+       (M\otimes_B A)\otimes_A S_x^\ell
+                 \simeq M\otimes_A(A\otimes_B S_x^\ell).
+\]
+Apply Lemma~\ref{ha:three}. The formula has finite support up to quasi-isomorphism since reduction of a perfect module is perfect. The direct sum is the full subcategory of the product with only finitely many nonzero components. Thus the componentwise identifications assemble in the direct sum.
+\end{proof}
+
+For nonisolated $x$ one can also recover the terms of $T_x$ from $A$. The first arrow of \eqref{ha:AR} is minimal left almost split and the second is its minimal weak cokernel. For minimality, a summand of $e_x$ missed by $a_x$ would split off $z_x$ by the triangle, impossible since $z_x$ is indecomposable and the last arrow is nonzero. The same test applies to the target of $b_x$, since $b_x=0$ would imply that $a_x$ is split surjective, hence $e_x=0$ as $a_x$ is radical. Then $x$ would be isolated. These summand tests give minimality by Fitting decomposition. Each of the two arrows is thus determined up to isomorphism by its factorization property and minimality.
+
+\section{Additive functors and negative groups}\label{ha:apps}
+
+The negative calculation in Theorem~\ref{ha:formula} admits a direct functorial interpretation. For a $k$-linear additive functor $F\colon A\to A'$ with left adjoint $L$, set
+\[
+              F_!(M)=M\circ L^\op .
+\]
+This is exact on additive modules and carries $h_x$ to $h_{Fx}$. It thus preserves finite presentation and is left Kan extension. It induces maps on $J$ and on $K(\Hh)$.
+
+\begin{corollary}\label{ha:fun}
+On proper categories, $\tau_{<0}\KH$ and $K_{-1}$ extend to additive functors of homotopy categories admitting left adjoints. On smooth proper categories the same applies to $\tau_{<0}K$. These maps are compatible with composition, isomorphisms and direct sums and agree with the usual maps for exact functors inducing such additive functors.
+\end{corollary}
+\begin{proof}
+Use $F_!$ in the formulas of Theorem~\ref{ha:formula}. The description by Kan extension gives compatibility with the boundary maps for exact functors by \S\ref{ha:loc}. Apply polynomial invariance for the last passage.
+\end{proof}
+
+In particular for smooth proper $\C$ and $j>0$,
+\[
+                 K_{-j}(\C)=\KH_{-j-1}(\Hh(\hc\C)).
+\]
+At $j=1$ the comparison $K_{-2}(\Hh(\hc\C))\to\KH_{-2}(\Hh(\hc\C))$ is an isomorphism, by the naturality of the two boundaries for $K\to\KH$. Thus the question of the vanishing of $K_{-1}$ is equivalent to vanishing in degree $-2$ on a particular Frobenius abelian category. The latter generally has no noetherianity property. For the Frobenius assertion, representables are projective, are injective by the long exact sequence of a triangle completing a presentation, and give enough injectives by embedding the cokernel into the next representable.
+
+\begin{corollary}\label{ha:split}
+Suppose that $\C,\D$ are proper and that additive functors
+\[
+                 \hc\C\xrightarrow{F}\hc\D\xrightarrow{G}\hc\C
+\]
+admit left adjoints and $GF\simeq\id$. Then $\tau_{<0}\KH(\C)$ is a retract of $\tau_{<0}\KH(\D)$. If both functors commute with suspension up to natural isomorphism, $\KH(\C)$ is a retract of $\KH(\D)$ in $K(k)$-modules. For smooth proper categories these assertions apply to integral algebraic $K$-theory.
+\end{corollary}
+\begin{proof}
+The negative assertion is Corollary~\ref{ha:fun}. In the second assertion both functors act on $I$ by extension of scalars and on $J$ by the construction above. They commute with $i$ and $s$. For instance, denoting the two maps for $F$ by $F_I,F_J$, we have
+\[
+           i_{A'}u_{A'}F_J=(1+s')F_J=F_J(1+s)=i_{A'}F_Iu_A .
+\]
+The split monomorphism $i_{A'}$ can be cancelled in the homotopy category. Take a homotopy witnessing the resulting equality and form a map of cofibers. Do the same for $G$. Their composite on cofibers is an equivalence, since the maps on both terms of the presentation are equivalences. Composing with the inverse gives a retraction. This avoids requiring uniqueness of either homotopy.
+\end{proof}
+
+Taking $\D=\Perf(X)$ for $X$ smooth projective, the additive retraction of Corollary~\ref{ha:split} already forces vanishing of all negative groups of a smooth proper $\C$ without preserving shifts. In the presence of the shift condition one has a retraction on all $K$-groups, also after applying any change of coefficients to spectra. A retraction on $K$-theory alone does not construct an admissible embedding.
+
+\begin{corollary}\label{ha:ff}
+Let $\C$ be smooth proper without isolated indecomposables and $\D$ smooth proper. If there is a fully faithful additive $k$-linear functor $F\colon\hc\C\to\hc\D$ with a left adjoint, then $K(\C)$ is a retract of $K(\D)$ in $K(k)$-modules. In fact $K(\C)$ identifies with the $K$-theory of the full stable subcategory of $\D$ on the essential image.
+\end{corollary}
+\begin{proof}
+The image avoids every isolated object by full faithfulness and Krull--Schmidt. We may remove the isolated factors of $\D$. These are a finite direct sum by existence of a generator. The remaining factor is smooth proper by restriction of the diagonal.
+
+The image is closed under shifts by Lemma~\ref{ha:preserve} and under summands by full faithfulness and idempotent completeness. It is also closed under fibers. In fact a weak kernel stays a weak kernel under $F$ by the left adjunction, and a minimal one stays minimal by full faithfulness. Recall that a weak kernel of $a$ is a map $b$ into its source such that $ab=0$ and all maps killed by $a$ factor through $b$. Minimality means that every $u$ on its domain with $bu=b$ is invertible. A fiber arrow is a weak kernel. It becomes minimal after removing a summand mapping to zero, by Fitting decomposition. Any two minimal weak kernels are isomorphic over the source by factoring through one another. The removed summand shifted by one splits off the target of $a$, by the triangle. Hence the fiber of $Fa$ belongs to the image, as claimed.
+
+The resulting full stable subcategory $\D_0$ is admissible. Indeed the left approximations given by the adjunction induce equivalences of mapping complexes into objects of the subcategory, since the subcategory is closed under all shifts. These representability statements give the left adjoint on stable categories. For the right adjoint use the same argument after taking the ordinary right adjoint of $F$, which is $S_\C P S_\D^{-1}$ for $P$ the ordinary left adjoint, by Serre duality. Now $\D_0$ is smooth proper and has additive category equivalent to $\hc\C$. Apply Theorem~\ref{ha:comparison} and the admissible splitting for $K$. The map on $K$ given by Theorem~\ref{ha:coherent} agrees with this inclusion after the equivalence on the source by composition.
+\end{proof}
+
+Thus an embedding as in Corollary~\ref{ha:ff} into the additive homotopy category of a smooth projective scheme forces all negative groups to vanish. The argument identifies an admissible subcategory with equivalent \emph{additive} category. It leaves open whether the original stable category is geometric.
+
+\section{Recognition of a bounded derived category}
+
+There is a case in which one recovers a stable category itself from the additive data. For results on uniqueness with the triangulated category given, see \cite{CNS} and \cite[Propositions 3.10 and 3.12]{Lor}.
+
+\begin{proposition}\label{ha:real}
+Let $\mathcal U$ be a small idempotent-complete $k$-linear exact category. Let $\mathcal V$ be a proper linear stable category. A $k$-linear additive equivalence
+\[
+                         \hc\Db(\mathcal U)\simeq\hc\mathcal V
+\]
+identifying the partitions on isolated objects implies a $k$-linear equivalence $\Db(\mathcal U)\simeq\mathcal V$. No compatibility with triangles is assumed. We do not prescribe the functor on the entire homotopy category.
+\end{proposition}
+\begin{proof}
+Both additive categories are idempotent complete and Hom-finite, hence Krull--Schmidt. There are no periodic nonzero objects on the left, since maps from any fixed bounded complex to sufficiently negative shifts of a fixed bounded complex vanish. After rearranging the isolated factors we may assume that suspensions of objects correspond up to isomorphism on these factors.
+
+For a nonisolated indecomposable $x$ there is a nonzero radical map $f\colon x\to y$ with $y$ indecomposable. This follows by the dual of the argument in Lemma~\ref{ha:torlemma} if we start with an incoming map. In a triangle on $f$ the next two arrows are successive minimal weak cokernels. For the first of them, a missed summand of its target would give a summand of $x$ on which $f$ is zero. For the next, use indecomposability of $x[1]$ and nonvanishing of the connecting map. Thus $x[1]$ is determined up to isomorphism by the additive category alone. In particular we need no assumption of properness on $\Db(\mathcal U)$ at this step.
+
+Cones correspond up to isomorphism of objects. Indeed split a map $a$ as the sum of a map to zero and a map $a'$ with no nonzero summand of the source killed by it. The cone of $a'$ is the target of a minimal weak cokernel, by the same summand test. The other summand contributes a suspension.
+
+Write $F$ for the additive equivalence so chosen. On $\mathcal U$ the full subcategory of its values in $\mathcal V$ has discrete mapping spaces by negative vanishing and the shift assertion. Hence $F|_{\mathcal U}$ lifts to a linear functor on $\mathcal U$. In a short exact sequence in $\mathcal U$ the second map is a minimal weak cokernel of the first in $\hc\Db(\mathcal U)$, by the summand test for the first map, which is monic in $\mathcal U$. The same holds in the target. Thus the sequence goes to a cofiber sequence. The nullhomotopy needed here is unique by negative vanishing. Extend by the universal property of the bounded derived category \cite{Kl} to obtain
+\[
+                              \Phi\colon\Db(\mathcal U)\to\mathcal V .
+\]
+
+For $X,Y$ in $\mathcal U$ every map $FX\to FY[n]$, $n>0$, can be killed by precomposing with the image of a deflation in $\mathcal U$. Indeed use any isomorphism $FY[n]\simeq F(Y[n])$ and transport the map back by $F$. A Yoneda extension is killed by pullback along its last deflation. This uses only the equivalence on maps and compatibility with composition. The identification with Yoneda extensions here is the usual one for exact categories, see also \cite[Appendix A]{Lor}.
+
+Consequently $\Phi$ induces isomorphisms on all extension groups between objects of $\mathcal U$, by the uniqueness of effaceable cohomological functors extending the degree-zero functor. It is fully faithful by generation. Its image contains all objects, by the correspondence of cones and shifts for $F$ and generation of the source by $\mathcal U$.
+\end{proof}
+
+For a smooth projective scheme apply Proposition~\ref{ha:real} with $\mathcal U$ the coherent sheaves. More generally, in Corollary~\ref{ha:ff}, if the image category $\D_0$ is a bounded derived category as in the proposition then $\C\simeq\D_0$.
+
+\begin{thebibliography}{AMMN}
+\bibitem[CNS]{CNS} A. Canonaco, A. Neeman and P. Stellari, \bibpaper{2101.04404}{Uniqueness of enhancements for derived and geometric categories}
+\bibitem[Ef]{EfKH} A. I. Efimov, \href{https://arxiv.org/pdf/2603.08653\#page=3}{\emph{Theorem of the heart for Weibel's homotopy $K$-theory}}, Theorem 0.1 and Corollary 0.4, \arxiv{2603.08653}.
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, companion manuscript, preliminary version.
+\bibitem[FC]{FCoeff} \emph{Finite coefficients and the additive homotopy category}, companion manuscript, preliminary version.
+\bibitem[Kl]{Kl} J. Klemenc, \bibpaper{2010.04957}{The stable hull of an exact $\infty$-category}
+\bibitem[LT]{LTnil} M. Land and G. Tamme, \bibpaper{1808.05559}{On the $K$-theory of pullbacks}
+\bibitem[Lor]{Lor} A. Lorenzin, \bibpaper{2204.09527}{Formality and strongly unique enhancements}
+\bibitem[PI]{PolInt} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[SW]{SW} V. Saunier and C. Winges, \bibpaper{2502.03408}{On exact categories and their stable envelopes}
+\bibitem[Sc]{SchTri} M. Schlichting, \href{https://doi.org/10.1007/s00222-002-0231-1}{\emph{A note on $K$-theory and triangulated categories}}, Invent. Math. \textbf{150} (2002), 111--116.
+\end{thebibliography}
+\end{document}

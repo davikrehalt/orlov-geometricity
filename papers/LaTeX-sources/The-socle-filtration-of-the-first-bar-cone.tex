@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{The socle filtration of the first bar cone}
+\newcommand{\lf}{\mathrm{lf}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\Tel}{\operatorname{Tel}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\HJ}{\mathsf H}
+\title{The socle filtration of the first bar cone}
+\hypersetup{pdftitle={The socle filtration of the first bar cone}}
+\thanks{Preliminary manuscript.}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $\C$ be smooth proper of diagonal dimension at most one over a perfect field. All negative algebraic $K$-groups vanish, universally under extension of the field. A fixed object generates the Grothendieck group by its summands after every extension. Over an algebraically closed field the Grothendieck group is finitely generated and invariant under field extension. The proof filters a cone by the socle series of a graded module. A projector on the cone can be replaced by a filtered endomorphism modulo maps through sums of shifts of the generators. Its invertible part gives the required equality in the Grothendieck group.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field. All categories are idempotent-complete $k$-linear stable $\infty$-categories and $K$ denotes nonconnective algebraic $K$-theory. Suppose $\C$ is smooth proper and its diagonal is a summand of a cone between finite sums of exterior products. This means that the diagonal dimension of Elagin and Lunts \cite{EL} is at most one. For a field extension $L/k$ write $\C_L$ for scalar extension.
+
+\begin{mainthm}\label{sc:main}
+Suppose $k$ is perfect. For every field extension $L/k$,
+\[
+                       K_i(\C_L)=0\qquad (i<0).
+\]
+There is one object $G\in\C$ such that the classes of the indecomposable summands of $G_L$ generate $K_0(\C_L)$ for every $L$. If $k$ is algebraically closed, $K_0(\C)$ is finitely generated and $K_0(\C)\to K_0(\C_L)$ is an isomorphism.
+\end{mainthm}
+
+Over an arbitrary field of positive characteristic a single power of the characteristic kills all the negative groups in the statement, independently of the extension. We prove this in \S\ref{sc:ext}.
+
+The two-step condition in \cite{PC} concerns all objects separately. It gives vanishing when the cohomology algebra of the generator is syzygy-finite. Here the stronger condition on the diagonal removes the hypothesis on that algebra. A section of the first bar augmentation can be chosen so that its last component takes values in the radical in the coefficient slot. This gives an endomorphism on each socle layer, even though the socle series itself need not lift to a filtration of the original object.
+
+\begin{mainthm}\label{sc:geo}
+Let $k$ be algebraically closed. For each regular separated scheme $X$ of finite type over $k$, the exterior product
+\[
+                 K_0(\C)\otimes_\ZZ K_0(X)\longrightarrow K_0(\C_X)
+\]
+is surjective and $K_i(\C_X)=0$ for $i<0$. In particular $\C$ is geometric if and only if its integral $K_0$-motive is a finite direct sum of copies of the point.
+\end{mainthm}
+
+For this last result we use purity with coefficients \cite{Pu} and the integral geometricity criterion \cite{Int}. Geometric means admissible in $\Perf(X)$ for some smooth projective $X/k$. Theorem~\ref{sc:geo} leaves open whether the diagonal class always splits into exterior products of objects of $\C^\op$ and $\C$.
+\section{The two terms and the section}
+
+Suppose $\C\ne0$. Write $\C_{\lf}\subset\Ind(\C)$ for the objects $Y$ such that each $H^n\Map(X,Y)$ is finite-dimensional for each $X\in\C$. Given a generator $G$, put
+\[
+        R=H^*\End(G),\qquad \HJ Y=H^*\Map(G,Y),\qquad J=\rad R .
+\]
+The radical of the underlying finite-dimensional algebra is homogeneous. One may see this over an infinite purely transcendental field by the scaling action, then descend. Such extension commutes with the radical since it preserves semisimplicity of the quotient.
+
+For a graded right $R$-module $M$ finite in each degree form
+\begin{equation}\label{sc:b}
+ D_1(M)=G\otimes R\otimes M
+        \xrightarrow{\ d\ } D_0(M)=G\otimes M
+        \longrightarrow B(M).
+\end{equation}
+Here $B(M)$ is the cofiber and $d$ is the difference of the two actions, with the tensor signs. Graded vector spaces denote split complexes. Fix linear representatives of $R$ in the mapping complex. The construction is functorial on graded modules and sends short exact sequences to cofiber sequences, since the terms $D_0,D_1$ do. Identity slots are allowed. For $M=\HJ Y$ there is a natural identification with the first two lengths of the unnormalized bar and a natural augmentation
+\[
+                   e_Y\colon B(\HJ Y)\longrightarrow Y.
+\]
+For this identification one splits $\Map(G,Y)$ on the level of complexes. The action in the map $d$ then agrees up to homotopy with its cohomology action, since a map from a sum of shifts of $G$ is determined by its values on the generators. This comparison is needed separately at each $Y$. We use naturality of the bar itself for a section, without making the splitting of complexes natural in $Y$.
+
+Put $W(M)=\HJ B(M)$. The cohomology sequence gives a natural exact sequence of graded modules
+\begin{equation}\label{sc:w}
+ 0\longrightarrow M\xrightarrow{j_M} W(M)\xrightarrow{\pi_M}
+              U(M)\longrightarrow0,\qquad
+ U(M)=\ker\big(\HJ D_1(M)\to\HJ D_0(M)\big)[1].
+\end{equation}
+Indeed the cokernel before shifting is $M$ via the action. The map $\HJ D_0(M)\to W(M)$ is the free presentation followed by $j_M$. Both $U$ and $W$ are exact. For $U$ this follows by the kernel sequence using exactness of the two free terms and their cokernel. For $M=\HJ Y$ we have $\HJ(e_Y)j_M=1$.
+
+\begin{lemma}\label{sc:section}
+Over a perfect field one can choose $G$ and a natural section $s$ of the bar augmentation such that
+\begin{equation}\label{sc:top}
+ \pi_R\HJ(s_G)(1)\in(R\otimes R\otimes J)[1]
+                               \subset\HJ D_1(R)[1].
+\end{equation}
+The last factor is the coefficient module $\HJ G=R$. These choices work after every field extension.
+\end{lemma}
+
+\begin{proof}
+First work over the algebraic closure. We spell out the consequence of the section construction of \cite[Proposition~3.1]{First}. Start with a finite list of indecomposables, up to shift, containing the output objects needed for the two layers of the diagonal, after decomposition. The two-length bar for simultaneous evaluation has a section since the twofold evaluation cone map kills the diagonal. By the cited proposition, after enlarging the list the section can be taken with the following form on the last piece. For an inner arrow and its coefficient write
+\[
+       a\colon P_i\longrightarrow P_j[p],\qquad
+       b\colon \bS P_j[p-1]\longrightarrow P_i ,
+\]
+where $\bS$ is Serre duality. All $b$ may be taken radical. Indeed when $b$ is invertible, $a$ runs from an Auslander--Reiten translate to the object itself. Such a radical arrow is a sum of products of radical arrows by \cite[Lemma~2.1]{First}. The next bar boundary replaces it by the corresponding single arrows with radical coefficients. One can use the unnormalized bar by taking the inner slots in the radical in length one. This gives the same two faces and augmentation.
+
+On evaluation at a vertex $X$ the coefficient of $a$ is a sum of tensors of arrows $X\to P_i$ and $P_j\to X$, allowing shifts. The first arrows arise by composing with $b$ the Serre duals of a basis of the second arrows, by Yoneda. Choose the basis to contain the identity when possible, with the remaining arrows radical. The dual of the identity for this basis is almost vanishing, so composition with the radical arrow $b$ kills it. Hence only radical second arrows occur. This proves the required condition on the coefficient slot.
+
+The same section works for any one object containing the list among its summands up to shift. Indeed insert the chosen summand inclusions and projections in the two bar lengths. The faces and augmentation commute with these insertions since projection after inclusion is the identity. In mapping complexes one may use the direct sum presentation and ordinary block matrices, with shifts absorbed by the coefficient lines. The condition on the last slot persists for all additional summands by the same dual basis argument. Radical matrices here give precisely $J$, since the quotient is a product of matrix algebras and the radical arrows on a finite list up to shifts generate a nilpotent ideal \cite[\S3]{First}.
+
+Each added object is defined over a finite extension. Over the original field take the sum of an original generator and the restrictions of scalars of these objects and the initial list. Separability ensures that the scalar extension of this sum contains the required list. For this $G$, the two conditions $es=1$ and \eqref{sc:top} are linear equations on the space of natural transformations in degree zero. Their formation commutes with scalar extension by perfectness of the kernels, and $J$ commutes with every extension since the semisimple quotient is separable. A solution over the algebraic closure therefore gives one over $k$. This proves the last assertion as well.
+\end{proof}
+\section{Filtering the endomorphism}\label{sc:proof}
+
+Here is the main step. We state it for any projector with the indicated condition. Use the socle filtration of a graded module $M$,
+\[
+                M_i=\{m\in M\mid mJ^i=0\},\qquad M_0=0,
+                  \qquad L_i=M_i/M_{i-1}.
+\]
+It is finite by nilpotence of $J$. Regard $B(M)$ as filtered by the $B(M_i)$, with layers $B(L_i)$.
+
+\begin{proposition}\label{sc:filter}
+Let $p$ be a degree-zero endomorphism of $B(M)$. Suppose
+\begin{equation}\label{sc:lower}
+             \pi_M\HJ(p)j_M(M_i)\subset U(M_{i-1})
+                                      \qquad\text{for all }i .
+\end{equation}
+There is a filtered endomorphism $x$ of $B(M)$ with the following properties.
+\begin{enumerate}
+\item On forgetting the filtration, $x-p$ factors through $D_1(M)[1]$.
+\item On each layer $x$ induces $B(f_i)$ for a degree-zero $R$-linear endomorphism $f_i$ of $L_i$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write $\theta=\HJ(p)j_M\colon M\to W(M)$. We first prove by induction that
+\[
+                         \theta(M_i)\subset W(M_i).
+\]
+Reduce $\theta(m)$ for $m\in M_i$ in $W(M/M_{i-1})$. By \eqref{sc:lower} and \eqref{sc:w} it belongs to $j(M/M_{i-1})$. It is annihilated by $J$, since $mJ\subset M_{i-1}$ and the assertion holds there. Its preimage therefore lies in $M_i/M_{i-1}$. Exactness of $W$ proves the induction. On each layer the map induced by $\theta$ has the form $j_{L_i} f_i$.
+
+For a map $D_0(M)\to B(M)$ the condition that its composite with $d$ be zero is precisely $R$-linearity of the corresponding graded linear map $M\to W(M)$. Use $\theta$ to obtain such a map $u$ on the filtered objects. More explicitly choose homogeneous vector space splittings of the filtration of $M$. Then each filtered $D_h(M)$, for $h=0,1$, is a sum of diagrams which are zero before a certain index and constant from there on. Maps from such a diagram into a filtered object are computed at that index. Thus one can choose $u$ on each new set of basis vectors using its image at that step. Its values on all the steps are prescribed on cohomology. The composite $ud$ is zero at every step by linearity, hence zero as a filtered map, by the same description of $D_1(M)$.
+
+A filtered nullhomotopy gives an endomorphism $x$ of the filtered cofiber. On forgetting the filtration, its restriction to $D_0(M)$ equals that of $p$ in degree zero, which proves (i). On each layer, $x$ agrees with $B(f_i)$ on $D_0(L_i)$. The difference therefore factors through the boundary to $D_1(L_i)[1]$, followed by some map $w_i$ to $B(L_i)$. Each $w_i$ lifts to a map to $B(M_i)$, since $W(M_i)\to W(L_i)$ is surjective and the source is a sum of shifts of $G$. The lifts assemble into a filtered map from $D_1(M)[1]$ by the chosen splittings. Correcting $x$ by its composite with the boundary gives (ii) and retains (i).
+\end{proof}
+
+\begin{lemma}\label{sc:check}
+With $G,s$ as in Lemma~\ref{sc:section}, take any $Y\in\C_{\lf}$. For $M=\HJ Y$ the endomorphism $p=s_Y e_Y$ satisfies \eqref{sc:lower}.
+\end{lemma}
+\begin{proof}
+Extend the bar and the section to $\Ind(\C)$ by colimits. We have $\HJ(p)j_M=\HJ(s_Y)$. The projection from the bar to its last term is natural. For a homogeneous element $m$ of $M$, apply this naturality to the corresponding map from a shift of $G$ to $Y$. It gives $\pi_M\HJ(s_Y)(m)$ by applying postcomposition with $m$ in the last factor of \eqref{sc:top}, with the shifts understood. If $m\in M_i$ this lies in $(R\otimes R\otimes M_{i-1})[1]$ since $mJ\subset M_{i-1}$. It belongs to the kernel defining $U$, so lies in $U(M_{i-1})$ by injectivity on the two free terms.
+\end{proof}
+\section{The invertible part}
+
+Let $\cP\subset\C_{\lf}$ be the additive subcategory of summands of locally finite sums of shifts of $G$. In the compact case instead take $\cP\subset\C$ to be the summands of finite sums of shifts of $G$. In either category write $[\cP]$ for the ideal in degree zero of maps factoring through $\cP$.
+
+\begin{lemma}\label{sc:tel}
+Let $Z\in\C_{\lf}$ and $x$ a degree-zero endomorphism. The telescope
+\[
+                    Z_x=\operatorname{colim}(Z\xrightarrow x Z
+                                                   \xrightarrow x\cdots)
+\]
+is a locally finite summand, and a compact summand if $Z$ is compact. Suppose $x$ agrees with a projector $p$ modulo $[\cP]$. Then
+\[
+            [Z_x]-[\im p]\in\la [D]\mid D\in\cP\ra
+\]
+in the Grothendieck group of the chosen category.
+\end{lemma}
+\begin{proof}
+On each degree of $\HJ Z$ the telescope keeps the invertible part by finite dimensionality. To split it off, choose polynomials $q_n$ with $q_n(0)=1$ annihilating the invertible parts in all degrees of absolute value at most $n$. Form a second telescope $Z'$ with successive maps $q_n(x)$. The two initial maps give an equivalence
+\[
+                               Z\simeq Z_x\oplus Z'
+\]
+since this is so on $\HJ$. On the nilpotent part all $q_n(x)$ are invertible and on the invertible part they are eventually zero in each degree. The equivalence intertwines $x$ with the induced endomorphisms. Indeed each polynomial commutes with $x$, so acts on the diagram of the endomorphism, with the commutations obtained by taking powers and sums. On $Z_x$ the map $x$ is invertible, and on $Z'$ the map $1-x$ is invertible.
+
+In the additive quotient by $[\cP]$ the endomorphism $x$ is idempotent, hence is one on the first part and zero on the second. It follows that $Z_x$ and $\im p$ are isomorphic in that quotient. Such an isomorphism gives equality of classes modulo $\cP$. Indeed for inverse representatives $f\colon A\to B$ and $g$ write $1-gf=vu$ through $D\in\cP$. Then $(f,u)$ splits $A$ off $B\oplus D$. The complement becomes zero in the additive quotient, hence belongs to $\cP$ since its identity factors through $\cP$.
+\end{proof}
+
+\begin{proposition}\label{sc:classes}
+Whenever the section of Lemma~\ref{sc:section} exists for $G$, the classes of summands of $G$ generate $K_0(\C)$, and $K_{-1}(\C)=0$.
+\end{proposition}
+\begin{proof}
+Work first in $\C_{\lf}$. For $Y$ as in Lemma~\ref{sc:check} apply Proposition~\ref{sc:filter}. By Lemma~\ref{sc:tel} we have
+\begin{equation}\label{sc:formula}
+   [Y]\equiv[B(M)_x]=\sum_i [B(L_i)_{B(f_i)}]
+                               \qquad\bmod\la [D]\mid D\in\cP\ra .
+\end{equation}
+Indeed telescopes preserve the finite filtration and carry its layers to the stated telescopes by exactness of colimits. One can choose a representative of the filtered endomorphism and repeat it. Only its degree-zero class on each layer matters.
+
+Every term on the right is a cone between two locally finite sums of shifts of $G$. In \eqref{sc:b} take the telescope of $f_i$ on the coefficients. These coefficients are still finite in each degree, and $R$ has finite total dimension. All classes in \eqref{sc:formula} therefore vanish by \cite[Lemma~2.1 and Proposition~3.1]{PC}. In detail, summands of locally finite sums of compacts are again sums of compacts, and locally finite sums of compacts have zero class. The suspension $K_0(\C_{\lf})=K_{-1}(\C)$ gives the claim.
+
+For compact $Y$ the entire construction has compact terms, including each invertible part, and the same argument gives \eqref{sc:formula} in $K_0(\C)$. The coefficients of the telescopes are now finite-dimensional in total. The right side belongs to the subgroup generated by $\cP$, which is generated by the indecomposable summands of $G$ by the Krull--Schmidt property.
+\end{proof}
+\section{Fields}\label{sc:ext}
+
+\begin{proof}[Proof of Theorem~\ref{sc:main}]
+Use Lemma~\ref{sc:section} and Proposition~\ref{sc:classes} over every $L/k$. Applying successive split injections given by multiplication by the class of a variable,
+\[
+           K_i(\C_L)\longrightarrow K_{i+1}(\C_{L(t)}),
+\]
+gives the higher negative vanishing. The splitting is the localization boundary at zero followed by restriction of scalars on supported objects \cite[\S4]{PC}.
+
+When $k$ is algebraically closed, the indecomposable summands of $G$ remain indecomposable since the degree-zero endomorphism rings are local with residue field $k$. This proves finite generation and surjectivity. Injectivity in this case holds for every small $k$-linear stable category with summands. A relation after scalar extension uses finitely many cofiber sequences and equivalences. Spread it out to a finitely generated $k$-subalgebra of $L$ and evaluate at a closed point, whose residue field is $k$. For the spreading assertion one uses that finite constructions of perfect modules and idempotents descend along a filtered union of rings, and mapping complexes between descended perfect modules commute with this union.
+\end{proof}
+
+\begin{corollary}\label{sc:imp}
+For $k$ of characteristic $p>0$ there exists $r\ge0$ such that $p^r K_i(\C_L)=0$ for every field extension $L/k$ and $i<0$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{sc:section} over the perfection. Descend the generator, its generation data, the section and the radical condition to a finite purely inseparable extension $k'/k$ of degree $p^r$. More explicitly, descend also a basis for the radical ideal over the perfection and the multiplication table of the quotient. Nilpotence and separability of the quotient hold after finite descent, using the equations for a separability idempotent. Thus the descended ideal remains the radical after arbitrary extension. The section lives in the maps between perfect kernels, so the equations on it descend too.
+
+For any $L$ choose a compositum $Lk'$. Its degree over $L$ is a power of $p$ at most $p^r$. The preceding proof gives vanishing over the compositum. Restriction after scalar extension multiplies by the degree, since the underlying vector space of the larger field is free of that rank. This proves the bound.
+\end{proof}
+\section{Testing the motive}
+
+\begin{proof}[Proof of Theorem~\ref{sc:geo}]
+For $X$ as in the theorem use the dimension filtration of \cite[Theorem~B]{Pu}. Its successive quotients are sums over points $x$ of fixed dimension of $K(\C_{k(x)})$. They have no negative homotopy by Theorem~\ref{sc:main}. For $K_0$, the generators at each point lift to the classes of
+\[
+                          P_i\boxtimes\OO_{\overline{\{x\}}},
+\]
+where $P_i$ runs through the summands of $G$. Here the structure sheaf with reduced support is perfect by regularity. The assertion on its image follows by localization at the generic point of the support and the pushforward description of the purity equivalence. Subtract such classes and proceed down the finite filtration.
+
+Suppose $\C$ is admissible in $\Perf(X)$ for a smooth projective $X$. In the category of integral $K_0$-correspondences, composition of the inclusion with its projection back gives the identity. The projection is represented by a class of $K_0(\C_X)$ using perfect duality on $X$. By the first assertion it is a sum of exterior products. Hence the identity factors through finitely many copies of the point. A summand of this sum is again a sum of points, since an idempotent matrix over $\ZZ$ splits with free image. The converse is the integral diagonal criterion \cite[Theorem~2.1]{Int}.
+\end{proof}
+
+In particular a geometric example in this range has free $K_0$ and unimodular Euler pairing. Indeed its dual motive is the dual free module, with evaluation given by Euler characteristic. The proof does not obtain this pairing from the socle filtration alone. That filtration takes place in graded vector spaces after evaluating on $G$. Applying it directly to a family with values in $\C$ would require a further argument.
+\begin{thebibliography}{First}
+\bibitem[EL]{EL} A. Elagin and V. A. Lunts, \bibpaper{1901.09461}{Three notions of dimension for triangulated categories}
+\bibitem[Fi]{First} \emph{The first obstruction in diagonal dimension one}, companion manuscript, preliminary version.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[PC]{PC} \emph{Projectors modulo compact objects and negative algebraic $K$-theory}, companion manuscript, preliminary version.
+\bibitem[Pu]{Pu} \emph{Purity for smooth proper coefficients}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

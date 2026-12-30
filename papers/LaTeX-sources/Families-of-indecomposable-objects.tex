@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Families of indecomposable objects}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\Dtr}{\operatorname{Dtr}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Specm}{\operatorname{Spec}}
+\newcommand{\bbG}{\mathbb G}
+\newcommand{\vol}{\eta}
+\newcommand{\trS}{\operatorname{tr}^{S}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\title[Families of indecomposable objects]{Families of indecomposable objects\\ in Calabi--Yau dimension one}
+\hypersetup{pdftitle={Families of indecomposable objects in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. The trace argument uses the polynomial invariance result of \cite{HI}. The geometric application uses \cite{SO}. The bound on radical powers is independent of these inputs.}
+\begin{document}
+\begin{abstract}
+In a smooth proper category of Calabi--Yau dimension one over an algebraically closed field of characteristic zero, the generic Kodaira--Spencer classes of a family of indecomposable objects are multiples of the almost vanishing extension. We deduce a bound of one parameter for isomorphism classes, allowing arbitrary negative self-extensions. We also give a bound on powers of the radical on bounded sets of objects in any smooth proper category. Together with the proposed classification with a spherical object, the variation result applies to a category with at least one nonzero object having no negative self-extensions.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic zero. Work with a smooth proper $k$-linear stable $\infty$-category $\C$, small and idempotent-complete. Functors are exact and linear, and a family on a scheme $U$ is an object of $\C_U=\C\otimes_k\Perf(U)$. Write $\Map$ for the mapping complex, $\Ext^j$ for its cohomology in degree $j$, and $\Hom$ for $\Ext^0$. Fix a generator $G$ and put
+\[
+                      m(x)=\sum_j\dim_k\Ext^j(G,x).
+\]
+Such a generator exists by applying a finite construction of the diagonal from exterior products to objects of $\C$. Properness gives finite-dimensional mapping complexes in the sense of total cohomology. In particular there are finite decompositions into indecomposables, unique up to isomorphism and order.
+
+Assume first that the Serre functor of $\C$ is $[1]$, with a chosen identification. For a nonzero indecomposable $x$ put $\theta_x\in\Ext^1(x,x)$ equal by Serre duality to the residue functional
+\[
+                   \End^0(x)\longrightarrow
+                      \End^0(x)/\rad\End^0(x)=k.
+\]
+This class annihilates nonisomorphisms incident to $x$ between indecomposables, on either side. Indeed in the Serre pairing one then evaluates the residue on a nonunit, since a composite giving a unit would split the given map. This is the almost vanishing map defining the Auslander--Reiten triangle of $x$.
+
+\begin{mainthm}\label{ta:ks}
+Let $U$ be a smooth integral variety and $X\in\C_U$ a family with indecomposable geometric generic fiber. On a dense open the Kodaira--Spencer map satisfies
+\[
+             \KS_{X,u}(\xi)=\omega_X(\xi)\,\theta_{X_u},
+           \qquad \omega_X=\trS_X(\KS_X).
+\]
+If $\omega_X=0$, all the objects on a dense open are isomorphic. Otherwise a family on a smooth curve realizes all isomorphism classes on a dense open. The latter curve can be taken inside $U$.
+\end{mainthm}
+
+\begin{mainthm}\label{ta:var}
+For each integer $b$, the indecomposable objects with $m(x)\le b$ are covered, up to isomorphism and shift, by a finite list of individual objects and finitely many families on smooth affine curves. The families can be taken with nowhere vanishing $\omega_X$ and finite fibers on isomorphism classes.
+\end{mainthm}
+
+The assertion concerns isomorphism classes. Obstructions, automorphisms and negative self-extensions can all occur in the deformation theory used in the proof. In particular we do not assume that a rigidified moduli problem for these objects is an algebraic space.
+
+\begin{mainthm}\label{ta:hs}
+For any smooth proper $\C$ over an algebraically closed field of arbitrary characteristic and any $b$, there is an $N$ such that a composite of $N$ nonisomorphisms
+\[
+                              x_0\to x_1\to\cdots\to x_N
+\]
+between indecomposables with $m(x_i)\le b$ is zero.
+\end{mainthm}
+
+This is a version of the Harada--Sai bound \cite{HS}. Here $m$ is measured by a generator in a stable category. The proof uses a constructible strict partial order on objects with a vector and a covector, and the uniform generation bound given by smoothness.
+
+\begin{mainthm}\label{ta:glu}
+Under the hypotheses of Theorem~\ref{ta:ks} on $\C$, suppose there exists a nonzero $x$ with $\Ext^{<0}(x,x)=0$. Then $\C$ contains a spherical object. Consequently, if $\C$ is indecomposable, the proposed result of \cite[Theorem A and Lemma 10.1]{SO} gives $\C\simeq\Perf(Z)$ for an elliptic curve $Z$.
+\end{mainthm}
+
+The new point in this last application is the passage from one object without negative self-extensions to a spherical object. We do not prove existence of the former in general.
+\section{An endomorphism of a family}\label{ta:tr}
+
+We write $\HH_i=\pi_i\HH(-/k)$ and $K$ for nonconnective algebraic $K$-theory. Use the following polynomial invariance input of \cite[Theorem B]{HI}, also obtained in \cite[Theorem B]{PI}. If $\C$ is smooth proper over $k$ of characteristic zero and $U$ is smooth affine of finite type over $k$, then
+\begin{equation}\label{ta:reg}
+             K(\C_U)\xrightarrow{\ \sim\ }K(\C_{U\times\bbA^1}).
+\end{equation}
+Indeed take the other tensor factor to be $\Perf(U)$ and use ordinary homotopy invariance for the regular base. Only injectivity of evaluation at zero on $K_1$ will be needed.
+
+\begin{lemma}\label{ta:nil}
+Suppose $\D$ is a $k$-linear category for which evaluation at zero on $K_1(\D[z])$ is injective, where $\D[z]=\D\otimes_k\Perf(k[z])$. Then for every nilpotent $f\in\End^0_\D(x)$ one has
+\[
+                              \Tr_x(f)=0\quad\text{in }\HH_0(\D).
+\]
+\end{lemma}
+\begin{proof}
+The automorphism $1-zf$ of $x[z]$ is invertible by the finite geometric series. Its class is zero on evaluation at zero, hence zero. Put $D=k[\eps]/\eps^2$. Reduce to $D$ and apply the Dennis trace. The result is zero in $\HH_1(\D\otimes\Perf(D))$.
+
+To compute its component in $\HH_0(\D)\otimes\HH_1(D)$ use the functor from $\Perf(k[s])$ sending the free module to $x$ and the variable to $f$. It exists because the polynomial algebra on a single variable is the free associative algebra on that generator. Extend by $D$. Before applying the functor, the trace of $1-\eps s$ is
+\[
+                        (1-\eps s)^{-1}d(1-\eps s)
+\]
+by the formula for a unit in a commutative ring. This follows by mapping from the universal unit $u$ with Hochschild class $u^{-1}[u]$. In the second differential factor, evaluated modulo $\eps$, the coefficient of $d\eps$ is $-s$. Thus the indicated component after taking this coefficient is $-\Tr_x(f)$ by naturality and K\"unneth. This proves the assertion.
+\end{proof}
+
+For smooth proper categories over a field of characteristic zero the trace vanishing itself is due to Brav--Gao--Wang \cite[Theorem 1.3]{BGW}. Here \eqref{ta:reg} permits the use of Lemma~\ref{ta:nil} on a smooth affine parameter scheme, keeping the absolute Hochschild class over $k$. See also \cite{TS} for the argument with nilpotent operators in $K$-theory.
+
+Let $U$ be smooth affine and $\xi$ a vector field. For $X\in\C_U$ denote by $\KS_X(\xi)$ the connecting morphism of the first-order translate of $X$ along $\xi$. We take the convention corresponding to the cap action of the derivation. For $f\in\End^0_{\C_U}(X)$ one has
+\begin{equation}\label{ta:cap}
+           \iota_\xi\Tr_X(f)=\Tr_X\big(\KS_X(\xi) f\big)
+                                  \quad\text{in }\HH_{-1}(\C_U).
+\end{equation}
+In fact $\xi$ gives a degree-one class of the identity by tensoring the derivation bimodule extension with the identity on $\C$. Its action on $X$ is the indicated translate extension, as seen using the two maps from the coordinate ring to the dual numbers, one ordinary and the other translated by $\eps\xi$. Acting in the coefficient position of the trace composes the endomorphism with this class. This gives \eqref{ta:cap}. For $f=1$ the left side is contraction of the character on the base.
+
+Return to the case of the Serre functor $[1]$. The functional on $\HH_{-1}(\C)$ pairing with the opposite volume takes the trace of an element of $\Ext^1(x,x)$ to its Serre trace. Indeed composing evaluation with the Serre identification pairs the endomorphism with $1_x$. This is also the defining contraction in the trace of that element.
+
+\begin{proposition}\label{ta:residue}
+In the setting of Theorem~\ref{ta:ks}, on a dense open all the first-order classes $\KS_{X,u}(\xi)$ pair to zero with the radical of $\End^0(X_u)$.
+\end{proposition}
+\begin{proof}
+Shrink to a smooth affine open on which the relative endomorphism cohomology is locally free and commutes with base change. Shrink again so that the geometric fibers are indecomposable, using constructibility by the idempotent equations. The radical in degree zero is a subbundle. Indeed for a finite-dimensional local algebra of dimension $r$ over an algebraically closed field of characteristic zero, the trace of left multiplication divided by $r$ is the residue functional. This follows from nilpotence of the radical. It gives a split map to the structure sheaf with the indicated kernel.
+
+Sections spanning this kernel lift to degree-zero endomorphisms since the open is affine. Each is nilpotent. Its $r$-th power vanishes on all fibers and therefore vanishes on the reduced base by local freeness. Apply Lemma~\ref{ta:nil} with \eqref{ta:reg}, then \eqref{ta:cap}, and finally specialize and pair with the opposite volume. This gives the assertion.
+\end{proof}
+
+The annihilator of the radical is the line $k\theta_{X_u}$ and the trace of $\theta_{X_u}$ is one. This proves the formula of Theorem~\ref{ta:ks}. In particular the class in the formula depends only on the ordinary degree-zero residue map, even when there are negative self-extensions.
+\section{Directions with zero Kodaira--Spencer class}\label{ta:flows}
+
+Here $\C$ may be any smooth proper category over $k$ of characteristic zero. The isomorphism relation between fibers of two families is constructible in the product of their parameter schemes of finite type. In fact stratify so the relative Hom cohomology in both directions and the endomorphism cohomology are vector bundles compatible with base change. This is possible since the complexes are perfect. Then project the locus of pairs of mutual inverses. Over a geometric point the resulting condition is exactly equivalence of the two objects. The same proof with the equations for a nontrivial idempotent gives constructibility of indecomposability among nonzero objects.
+
+\begin{lemma}\label{ta:flow}
+Let $X$ be a family over a smooth affine $U=\Spec A$ and let $\xi$ be a derivation of $A$ such that $\KS_X(\xi)=0$ in $\Ext^1_{\C_U}(X,X)$. Along the formal flow
+\[
+                   a\longmapsto\sum_{j\ge0}\frac{z^j}{j!}\xi^j(a)
+\]
+the family is isomorphic to the constant translate modulo $z^{n+1}$ for all $n$. The same holds for successive flows in several variables, modulo any prescribed powers of the variables.
+\end{lemma}
+\begin{proof}
+Over $A[\eps]/\eps^2$ compare the two pullbacks by $a\mapsto a+\eps\xi(a)$ and $a\mapsto a$. After forgetting $\eps$ the first is an extension of $X$ by $X$ with connecting class $\KS_X(\xi)$. The identity of $X$ lifts to a map to this extension. By adjunction it gives a map of the two pullbacks reducing to the identity, hence an isomorphism by Nakayama applied to maps from $G$.
+
+Compose this infinitesimal translation $n$ times with independent square-zero parameters $\eps_i$, pulling back the isomorphism at each step. The resulting algebra map is the given series at $z=\sum_i\eps_i$. In
+\[
+           B=A[\eps_1,\ldots,\eps_n]/(\eps_1^2,\ldots,\eps_n^2)
+\]
+the invariants for permutation of the parameters are precisely $A[z]/z^{n+1}$, since $z^i/i!$ is the sum of all square-free monomials of degree $i$. Both objects come from this invariant ring. Average the composite map. Invariants of the complex of maps over $B$ recover the complex over the invariant ring by base change and the averaging projector. Its degree-zero cohomology therefore gives a map over the invariant ring still reducing to the identity, as required. Successive flows follow by successive base changes. No commutation of different derivations is required.
+\end{proof}
+
+\begin{lemma}\label{ta:slice}
+Let $U$ be smooth and integral and let the generic rank of the Kodaira--Spencer map be $q$. Then there is a smooth locally closed subvariety $W\subset U$ of dimension $q$ such that every geometric fiber on a dense open of $U$ is isomorphic to a fiber over $W$, allowing algebraically closed extensions. The restricted Kodaira--Spencer map on $W$ can be taken injective everywhere.
+\end{lemma}
+\begin{proof}
+Shrink so the relevant cohomology sheaves are vector bundles compatible with base change, the rank is constant and the kernel has a basis of vector fields $\xi_1,\ldots,\xi_{d-q}$, where $d=\dim U$. Take the open affine. The vanishing statements for these fields then hold as classes on the open. Through a closed point $u$ choose a smooth transverse slice $W$ by taking local parameters, and shrink it around $u$ to ensure injectivity.
+
+Apply the successive formal flows to the formal neighborhood of $u$ in $W$. The resulting map
+\[
+             \Spec\big(\widehat{\OO}_{W,u}[[z_1,\ldots,z_{d-q}]]\big)
+                    \longrightarrow U
+\]
+is dominant, since on completed local rings it is an isomorphism by its differential. On this source the translated family and the pullback from $W$ are isomorphic. Indeed, modulo every power of the maximal ideal there is an isomorphism reducing to the identity by Lemma~\ref{ta:flow}. The sets of degree-zero maps with this reduction are nonempty affine spaces of finite dimension. The images at each level stabilize and give a compatible sequence. It lifts to a map over the complete ring by completeness of the perfect complex of maps and the exact sequence for degree-zero cohomology of a sequential limit. The lift is an equivalence by Nakayama.
+
+The constructible saturation of $W$ under isomorphism thus contains the generic point of $U$ and hence a dense open. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{ta:ks}]
+Apply Lemma~\ref{ta:slice} with $q=0$ or $1$. In the second case take the curve smooth, integral and affine. The locus on this curve isomorphic to any fixed object is finite. Otherwise it contains an open. On a further open the Hom cohomology to and from the constant family is locally free and compatible with base change. An isomorphism at a point lifts locally to a morphism and is an isomorphism on a neighborhood, by openness of vanishing for its cone. This contradicts the injective Kodaira--Spencer map. The argument works after extension of algebraically closed fields.
+\end{proof}
+
+\begin{corollary}\label{ta:cone}
+Suppose the Serre functor is $[1]$. A generically indecomposable family of cofibers of maps between two fixed objects over a smooth integral base is constant up to isomorphism on a dense open.
+\end{corollary}
+\begin{proof}
+The Hochschild character is additive, so contraction on the base gives zero. By \eqref{ta:cap} the form $\omega$ vanishes. Apply Theorem~\ref{ta:ks}.
+\end{proof}
+\section{Objects of bounded size}\label{ta:bounded}
+
+We include the finiteness argument to specify the boundedness required here. This section through Proposition~\ref{ta:finite} works over an algebraically closed field of any characteristic. For a complex of maps we denote its total cohomology by $H(-,-)$.
+
+\begin{lemma}\label{ta:ghost}
+There is an integer $h$ such that a composite of $h$ maps in $\C$ inducing zero on $H(G,-)$ is zero. The same integer works after extending the field.
+\end{lemma}
+\begin{proof}
+A finite construction of the diagonal from $G^\op\boxtimes G$ shows that every object is a retract of an iterated extension with at most $h$ layers that are finite sums of shifts of $G$, with $h$ independent of the object. Indeed the diagonal is compact by smoothness, the exterior product generates, and the coefficients obtained on evaluation are perfect by properness. Here one can move retracts to the end by adjoining complements and extending maps by zero. The construction persists after field extension. A map zero on $H(G,-)$ kills maps from a single layer. Successive factorization through the remaining layers proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{ta:finite}
+For fixed $b$ the indecomposables $x$ with $m(x)\le b$ and $\Hom(G,x)\ne0$ occur in a finite list of families over affine schemes of finite type. The parameter schemes can be taken reduced, with all geometric fibers satisfying these conditions. The same list works over algebraically closed extensions.
+\end{proposition}
+\begin{proof}
+Choose $d\ge1$ with $H(G,G)$ supported in $[-d,d]$. Starting with $x_0=x$ form triangles
+\[
+                         T_i\to x_i\to x_{i+1},\qquad 0\le i<h
+\]
+using maps from $G[-a]$ representing bases of $\Ext^a(G,x_i)$. Then $x$ is a retract of the fiber of $x_0\to x_h$ by Lemma~\ref{ta:ghost}. This fiber is an iterated extension of the $T_i$. We have $m(x_{i+1})\le(1+m(G))m(x_i)$ and all indices $a$ in $T_i$ are within $i(d+1)$ of some occupied degree of $H(G,x)$.
+
+A gap larger than $(2h+3)(d+1)$ between consecutive occupied degrees now separates all the layers into two parts with zero maps in degrees zero and one between parts in either direction. These vanishings persist under extensions. The iterated extension splits into the two parts and so does its projector onto $x$. The degrees of maps from $G$ to either part miss the occupied degrees on the opposite side. Both parts of $x$ would be nonzero. This contradicts indecomposability. Since at most $b$ degrees occur and one is zero, all shifts in our construction are bounded. The $T_i$ thus come from a finite list.
+
+Parametrize the successive extensions. Stratify the current finite type base so that the cohomology of the relevant perfect mapping complexes is locally free and compatible with base change. Over affine pieces of the resulting vector bundles lift the universal degree-one classes to maps and take fibers. Finally parametrize the degree-zero projectors by their equations, again on affine pieces after stratification, and split them by idempotent completeness. One may work with reduced strata throughout. Indecomposability and the two bounds in the statement are constructible as in Section~\ref{ta:flows}. Restrict and stratify once more. Every step works for geometric points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ta:var}]
+Shift each object to have a map from $G$ in degree zero. On each irreducible parameter scheme of Proposition~\ref{ta:finite}, apply Theorem~\ref{ta:ks} to a smooth dense open. It gives the desired covering there after shrinking, with the nonconstant families having nowhere vanishing trace form and finite fibers on isomorphism classes. Apply noetherian induction on the complement.
+\end{proof}
+\section{Powers of the radical}\label{ta:powers}
+
+\begin{lemma}\label{ta:order}
+Let $Z$ be of finite type over an algebraically closed field and $R\subset Z\times Z$ a constructible relation which is transitive and irreflexive on geometric points. Then lengths of chains in $R$ are uniformly bounded.
+\end{lemma}
+\begin{proof}
+If lengths are unbounded, by transitivity we may restrict to an affine piece with the same property. There is an infinite chain over some algebraically closed extension. Indeed express membership in the constructible sets by polynomial equations with auxiliary variables, using $ab=1$ for $a\ne0$ and allowing finite disjunctions by adding selectors. Write these equations for countably many points with each earlier point related to each later one. Every finite subsystem has a solution, so the ideal generated by the equations is proper. Take an algebraic closure of a residue field.
+
+Over this extension take an irreducible closed subset $V$ of minimal dimension containing infinitely many of the chain points. The resulting subsequence and every tail are dense in $V$. The ordered pairs of earlier and later points are dense in $V\times V$, by first fixing the earlier point and varying the later one. Thus the relation contains a dense open in the square. So does its transpose, contrary to transitivity and irreflexivity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ta:hs}]
+On the finite type parameter schemes of Proposition~\ref{ta:finite}, after stratification take the space of triples
+\[
+       (x,v,\lambda),\qquad v\in\Hom(G,x),\quad
+       \lambda\in\Hom(G,x)^\vee,\quad \lambda(v)=1.
+\]
+Declare such a triple to precede $(y,w,\mu)$ if some nonisomorphism $f\colon x\to y$ satisfies
+\[
+                   f_*v=w,\qquad \mu f_*=\lambda .
+\]
+This relation is constructible by stratification of the product, the inverse equations and projection. A composite which is an isomorphism between indecomposables forces both factors through an indecomposable to be isomorphisms. Hence the relation is transitive. A nonunit of the local finite-dimensional degree-zero endomorphism algebra is nilpotent and cannot fix $v$. This gives irreflexivity.
+
+By Lemma~\ref{ta:order} there is an $L$ such that every composite of $L$ nonisomorphisms as in the theorem is zero on $H(G,-)$. Otherwise shift the whole sequence to detect the composite in degree zero. Propagate a vector with nonzero image forward and a covector evaluating to one on its image backward. Choosing parameter points for the objects gives a chain of the prohibited length. Now take $N=hL$ by Lemma~\ref{ta:ghost}.
+\end{proof}
+
+The proof of Theorem~\ref{ta:hs} uses no Serre dimension hypothesis and gives a common bound over algebraically closed field extensions. It does not give an effective estimate for $L$.
+\section{An object without negative self-extensions}\label{ta:applications}
+
+\begin{proof}[Proof of Theorem~\ref{ta:glu}]
+Among nonzero objects without negative self-extensions choose $x$ minimizing $\dim\End^0(x)=e$. Such an object is indecomposable, since passing to any proper nonzero direct summand preserves the vanishing and decreases the dimension. By Serre duality
+\[
+                    \Ext^{\ge2}(x,x)=0,\qquad
+                    \dim\Ext^1(x,x)=e.
+\]
+
+Use the stack of objects without negative self-extensions. It is algebraic and locally of finite presentation. Its tangent space of first-order classes is $\Ext^1$ and obstructions lie in $\Ext^2$ by \cite[Theorems 7.1, 7.4 and 7.5]{HP}, using the tangent complex given by the shifted endomorphism complex. Thus the stack is smooth at $x$. Take a smooth atlas locally there. We obtain a smooth integral parameter scheme through a lift of $x$, with Kodaira--Spencer map surjective to the space of first-order classes at every point after shrinking.
+
+We first exclude degeneration of the family to the zero object on a dense open. At the chosen point the surjective Kodaira--Spencer map has nonzero Serre trace, since $1_x\ne0$. The trace is a regular one-form on the atlas by \eqref{ta:cap} and projection to $\HH_{-1}(\C)$ on fibers. Shrink so it is nowhere zero. Thus all fibers are nonzero, and by semicontinuity and minimality they have $\dim\End^0=e$ near the chosen point.
+
+Each remaining closed fiber is indecomposable by minimality, and the same holds at the geometric generic point by constructibility. Apply Proposition~\ref{ta:residue}. The surjective Kodaira--Spencer map has generic rank at most one. Hence $e=1$, which gives the assertion since the only other nonzero endomorphism cohomology is the one-dimensional dual in degree one. The last conclusion follows from \cite[Theorem A and Lemma 10.1]{SO}.
+\end{proof}
+
+\begin{corollary}\label{ta:heart}
+In Theorem~\ref{ta:glu} it suffices that some $t$-structure on $\C$ have a nonzero heart. In particular a bounded $t$-structure on a nonzero category suffices.
+\end{corollary}
+\begin{proof}
+Any nonzero object of the heart has no negative self-extensions.
+\end{proof}
+
+\begin{corollary}\label{ta:forms}
+Let $F$ be any characteristic-zero field and $\C$ smooth proper over $F$. Suppose each indecomposable factor over $\bar F$ has Serre functor $[1]$ and contains a nonzero object without negative self-extensions. Subject to \cite[Theorem C]{SO}, $\C$ is geometric over $F$, as are its invariants for any finite group acting $F$-linearly.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{ta:glu} over $\bar F$ and then the cited descent result.
+\end{proof}
+
+A geometric category here means one admitting a fully faithful functor to perfect complexes on a smooth projective scheme. For a smooth proper source the image is admissible.
+\begin{thebibliography}{BGW}
+\bibitem[BGW]{BGW} C. Brav, Y. Gao and Z. Wang, \bibpaper{2612.28036}{Calabi--Yau dimension and Hochschild traces}
+\bibitem[HS]{HS} M. Harada and Y. Sai, \emph{On categories of indecomposable modules I}, Osaka J. Math. \textbf{7} (1970), 323--344.
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[HI]{HI} \emph{Homotopy invariance of algebraic $K$-theory for smooth proper linear categories}, preliminary manuscript 22.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[TS]{TS} \emph{Hochschild traces and suspension in arbitrary characteristic}, preliminary manuscript 25.
+\bibitem[SO]{SO} \emph{Spherical objects in Calabi--Yau dimension one}, preliminary manuscript 52.
+\end{thebibliography}
+\end{document}

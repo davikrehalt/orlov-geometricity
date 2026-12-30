@@ -1,0 +1,307 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=668pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.00}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A graded Laurent localization}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\vr}{\operatorname{vr}}
+\newcommand{\str}{\operatorname{str}}
+\title[A graded Laurent localization]{A graded Laurent localization in dimension one}
+\hypersetup{pdftitle={A graded Laurent localization in dimension one}}
+\date{}
+\thanks{Preliminary manuscript. The argument uses the two restrictions and their duality from \cite{DE}. We use the method of \cite{OD} simultaneously in all residues.}
+\begin{document}
+\begin{abstract}
+Let $\C$ be smooth proper with Serre functor the shift by one. Suppose its Ind-completion contains a degreewise finite object whose graded endomorphism algebra is a Laurent algebra on a generator of nonzero even degree. We prove that the associated functor on compact objects gives a Verdier localization onto the perfect Laurent modules up to idempotent completion. Before completion its image is either everything or precisely the objects of virtual rank zero. We construct the denominators using two objects bounded in opposite directions.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic zero. Let $\C$ be a small idempotent-complete smooth proper $k$-linear stable $\infty$-category with Serre functor identified with $[1]$. Use cohomological degrees. Let $\Lf$ denote the objects $M$ of $\Ind\C$ with finite-dimensional $\Hom(X,M)$ for all compact $X$, where $\Hom=\Ext^0$. Put
+\[
+                  R=k[u,u^{-1}],\qquad |u|=-m,
+\]
+with $m$ a positive even integer. Assume
+\begin{equation}\label{vl:ass}
+                 M\in\Lf,\qquad \Ext^*(M,M)=R
+\end{equation}
+as graded algebras. Use the invertible generator to act by $R$ on $M$. In fact one acts by the free algebra on this generator and then inverts it, so $R\to\Map(M,M)$ is an equivalence of $E_1$-algebras.
+
+For $X\in\C$ define
+\[
+         F(X)=\Map_R\big(\Map(X,M),R\big),\qquad
+                    \Kk=\ker(F\colon\C\to\Perf(R)).
+\]
+The $R$-dual is taken on finite sums of shifts of $R$, since the graded field and the finiteness hypothesis imply that $\Map(X,M)$ is such a sum. Write $\vr(V)=\sum_{i\bmod m}(-1)^i\dim H^i(V)$.
+
+\begin{mainthm}\label{vl:main}
+The induced functor $\C/\Kk\to\Perf(R)$ is fully faithful before idempotent completion, and becomes an equivalence after completion. Before completion the image is either all of $\Perf(R)$ or its full subcategory of objects with $\vr=0$.
+\end{mainthm}
+
+\begin{mainthm}\label{vl:approx}
+There are compact objects $X_n$ with maps
+\[
+                    a_n\colon X_n\longrightarrow M\oplus M[1]
+\]
+such that the following hold.
+\begin{enumerate}
+\item Precomposition with $a_n$ gives an equivalence on complexes of maps into $M$.
+\item For every compact $T$ the map on $\Hom(T,-)$ induced by $a_n$ is an isomorphism for all sufficiently large $n$.
+\end{enumerate}
+The sequence may be made compatible after passing to a subsequence, with colimit $M\oplus M[1]$.
+\end{mainthm}
+
+The direct sum with the shift is material. Under \eqref{vl:ass} the class of $M$ in $K_0(\Lf)=K_{-1}(\C)$ from \cite{FA,BGT} is nonzero, as we check below. A compact approximation of $M$ alone satisfying \textup{(ii)} would contradict \cite[Section 4]{FA}. The extra property \textup{(i)} is what gives Theorem~\ref{vl:main}.
+
+One source of \eqref{vl:ass} would be an object of primitive nonzero index in $\C\otimes_k\Perf(R)$ with self-extension lines in residues zero and one only, by \cite[Proposition 5.1]{OD}. This is the first alternative in \cite[Theorem A]{GS}. We do not assume the existence of such an example outside our hypotheses.
+\section{The category orthogonal to the test}\label{vl:ends}
+
+Let $\D=\operatorname{thick}(\C,M)\subset\Lf$. Maps in $\D$ have finite-dimensional cohomology in each degree. Indeed this is true for $M$ and compact objects by \eqref{vl:ass}, the definition of $\Lf$, and the duality
+\[
+                       \Map(Y,T)^\vee\simeq\Map(T,Y[1])
+                          \quad(T\in\C,\ Y\in\Lf),
+\]
+where the dual is over $k$. It passes to finite constructions and summands. Write
+\[
+                \A=\{Z\in\D\mid\Map(Z,M)=0\}.
+\]
+The functor $F$ extends by its formula to $\D$. There is a natural triangle
+\begin{equation}\label{vl:projection}
+                  Y\longrightarrow M\otimes_R F(Y)
+                                  \longrightarrow N_Y
+\end{equation}
+with $N_Y\in\A$. Indeed evaluation induces an equivalence on maps into $M$ by \eqref{vl:ass}. In particular $\A$ is generated by the $N_X$ for compact $X$, since the functor $N$ is exact and kills $M$.
+
+Write $E$ for ordinary mapping complexes on $\D$, and $E^\pm$ for the maps after killing objects bounded above or bounded below, respectively, in $\Lf$. Thus the positive end retains cohomology in large positive degrees. Set $S=E^+\oplus E^-$. By \cite[Section 2]{DE} we have a triangle
+\begin{equation}\label{vl:j}
+               J\longrightarrow E\xrightarrow{\rho}S
+                      \xrightarrow{\delta}J[1],\qquad
+               J(Y,Z)^\vee\simeq E(Z,Y[1]).
+\end{equation}
+Here $J$ is the coend through compact objects. The image of $H^*J$ in $H^*E$ consists of maps factoring through a compact object.
+
+On $(M,M)$ that image is zero. Every nonzero homogeneous endomorphism is invertible, and $M$ cannot be compact by properness. Both restrictions of $M$ are nonzero by periodicity. In degree $j$ the dimension of $H^j S(M,M)$ is
+\[
+                      \dim R^j+\dim R^{-j}=2\dim R^j .
+\]
+Thus each end has endomorphisms exactly $R$, with the specified action inducing the equivalence. The two restrictions of any $Y\in\D$ are consequently described by $V_+(Y),V_-(Y)\in\Perf(R)$, using $M$ as generator of each image. In particular
+\[
+             S(Y,Z)=\bigoplus_{\pm}\Map_R(V_\pm(Y),V_\pm(Z)).
+\]
+An object with both restrictions zero is compact since its cohomology on a generator is bounded and finite and $\C$ is smooth. For $Z\in\A$ we have an equivalence
+\begin{equation}\label{vl:lift}
+                    E(M,Z)\xrightarrow{\ \sim\ }S(M,Z)
+\end{equation}
+by \eqref{vl:j}. It holds also with $M$ replaced by $M\otimes_R V$ for $V$ perfect.
+
+\begin{lemma}\label{vl:orth}
+Write $L(Y,Z)$ for the image of $\Hom(Y,Z)$ in $H^0 S(Y,Z)$. Then $L(Y,Z)$ and $L(Z,Y)$ are orthogonal complements for the pairing
+\[
+                (a,b)\longmapsto
+                       \str(b_+a_+)-\str(b_-a_-)
+\]
+on end spaces, where supertrace is computed on one period.
+\end{lemma}
+\begin{proof}
+The kernel of $\delta$ on $H^0 S(Y,Z)$ is $L(Y,Z)$, and the target is dual to $\Hom(Z,Y)$. By naturality, the pairing with a reverse map $b$ is the functional $c\mapsto\la\delta c,1_Y\ra$ applied to $\rho(b)a$.
+
+For $Y=M$ this functional is a nonzero multiple of the difference of the two entries by \eqref{vl:j}. It changes sign on shifting by one and is additive on block diagonals by the trace calculation in \cite[Section 2]{DE}. For a finite sum of shifts it therefore gives the same multiple of the difference of supertraces. This proves the formula for $Y=M\otimes_R V$. It also gives the nonvanishing of $[M]$ asserted in the introduction. Indeed the value on the projector onto the positive end of $M$ is nonzero and is the image of the character of $M$ under the trace at one end \cite[Proposition 2.1]{DE}.
+
+For $Y=N_X$ with $X$ compact, the second arrow in \eqref{vl:projection} induces isomorphisms on the two ends. Cycle it as in \cite[Lemma 2.1]{OD} to obtain the formula on $N_X$. We give the argument for general $Y$ as well. In the quotient of $\Lf$ by compacts the two ends split as a product after idempotent completion, by the decomposition of degreewise finite complexes into tails, tensored with $\C$. In the quotient every $Y\in\D$ is a summand of the image of a finite sum of shifts of $M$. The functional on the end spaces is cyclic for ordinary maps. It is also cyclic for inverses of maps with compact cofiber by cycling the map and then cancelling it in the quotient. Thus it is cyclic for all maps in the quotient, by the fraction description. Cycling the two summand maps proves the formula for $Y$. Now \eqref{vl:j} gives the claimed orthogonal complements.
+\end{proof}
+\section{Two lines at one end}\label{vl:pair}
+
+A position means a choice of end and a residue of the cohomological grading modulo $m$. The multiplicity at a position is the corresponding dimension of $V_\pm$. Its sign is $(-1)^j$ at the positive end in degree $j$ and $-(-1)^j$ at the negative end.
+
+\begin{proposition}\label{vl:lines}
+Every noncompact indecomposable $B$ of $\D$ has two lines of opposite signs, at different positions. For two nonisomorphic such objects, at any position common to both there is a map in one direction whose end matrices have the prescribed single nonzero entry there and zero at all other positions.
+\end{proposition}
+\begin{proof}
+Degree-zero Hom finiteness and idempotent completeness give decomposition into indecomposables with local endomorphism algebras. If the multiplicities for $B$ are $n_i$, its image algebra on the spaces at the positions is local. Take composition series on each space. The diagonal entries are a common scalar, since the only simple module over this algebra is the residue field. Thus Lemma~\ref{vl:orth} gives
+\[
+             \tfrac12\sum_i n_i^2=\dim L(B,B)
+                      \le 1+\tfrac12\sum_i n_i(n_i-1).
+\]
+There are at most two lines. Pairing the identity with itself gives two lines of opposite signs. The image of $\End(B)$ on them is the scalar diagonal.
+
+Compositions through a nonisomorphic indecomposable are nonunits and have zero image on the lines. For each common position at most one direction of maps has a nonzero entry. The dimensions of the two images add to the number of common positions by Lemma~\ref{vl:orth}. Thus each entry in its allowed direction is available separately.
+\end{proof}
+
+\begin{lemma}\label{vl:nonperiod}
+No noncompact $B\in\A$ is isomorphic to $B[m]$.
+\end{lemma}
+\begin{proof}
+Suppose there is such an isomorphism. Then $B$ and $M$ have periodic lifts $Q,P$ in $\C_m=\C\otimes_k\Perf(R)$, respectively. Indeed act by an invertible periodicity and use smoothness of $\C$ and finite rank over $R$. Since $E(B,M)=0$, we have
+\[
+                         \Map_{\C_m}(Q,P_t)=0
+                                \quad(t\in k^\times)
+\]
+for every rescaling of $P$. Maps linear over the Laurent coefficients are the fiber of the difference of the two periodicities on the ordinary mapping complex, after identifying the shift by one of the periodicities. This follows from the two-term resolution of the Laurent diagonal.
+
+The relative complex on $\GG_m$ of maps from $Q$ to $P_t$ is perfect over the periodic coefficients and zero on all fibers. Thus it is zero, by finite generation in each degree and reduction at each point. After forgetting the parameter it computes $J(B,M)$. For recall, forgetting $t$ on $P_t$ but retaining the new periodic variable gives $\per_m M$ in the Ind-completion, by change of Laurent variables. Use a filtered compact presentation of $M$ and
+\[
+                        \Map_{\C_m}(Q,\per_m X)=E(B,X)
+                                    \quad(X\in\C)
+\]
+from the two Serre pairings and adjunction, as in \cite[Proposition 5.1]{OD}. Consequently $S(B,M)=0$ by \eqref{vl:j}. This is impossible since a nonzero perfect $R$-module at either end has nonzero maps to a shift of $R$.
+\end{proof}
+
+\begin{proposition}\label{vl:half}
+There are $U^+,U^-\in\A$ with
+\[
+       (V_+(U^+),V_-(U^+))=(R\oplus R[1],0),\qquad
+       (V_+(U^-),V_-(U^-))=(0,R\oplus R[1]).
+\]
+In particular $U^+$ is bounded below and $U^-$ is bounded above.
+\end{proposition}
+\begin{proof}
+For either chosen end there is a noncompact indecomposable $B\in\A$ with a line at that end. Use a summand of $N_X$ for a compact $X$ with $F(X)\ne0$, which exists since $M$ is nonzero. Denote the position of that line by $a$ and the other position by $b$. By Lemma~\ref{vl:nonperiod}, $B$ and $B[m]$ are nonisomorphic. Use Proposition~\ref{vl:lines} to take a map in the available direction between them, invertible at $b$ and zero at $a$. Its cofiber in $\A$ has just the line at $a$ and its shift by one, both at the chosen end. Shift together to give the asserted pair.
+\end{proof}
+\section{Compact denominators}\label{vl:comp}
+
+\begin{proof}[Proof of Theorem~\ref{vl:approx}]
+Put $W=M\oplus M[1]$ and
+\[
+                   Z_n=U^+[-nm]\oplus U^-[nm]\qquad(n\ge1).
+\]
+The end restrictions of $Z_n$ are isomorphic to those of $W$. By \eqref{vl:lift} choose $p_n\colon W\to Z_n$ inducing these isomorphisms, and put $X_n=\fib(p_n)$. Then $X_n$ is compact, and $a_n\colon X_n\to W$ induces an equivalence on maps into $M$ since $Z_n\in\A$. For any compact $T$ and fixed $j$ we have $\Ext^j(T,Z_n)=0$ for all sufficiently large $n$ by the bounds in Proposition~\ref{vl:half}. This proves \textup{(ii)}.
+
+Inductively choose the next index so that the previous map to $W$ lifts along the new one by \textup{(ii)}. Choose a homotopy for each comparison. The resulting sequential diagram over $W$ has colimit $W$, as is checked on maps from compact objects and all shifts.
+\end{proof}
+
+\begin{proof}[Proof of full faithfulness in Theorem~\ref{vl:main}]
+The same approximation works for finite sums of shifts of $W$. For any compact $Y$ put $\widehat Y=Y\oplus Y[1]$. Then
+\[
+                W_Y=M\otimes_R F(\widehat Y)
+\]
+is such a sum. For large $n$ the evaluation map $\widehat Y\to W_Y$ factors through a compact approximation $A_n\to W_Y$. The resulting map $s_n\colon\widehat Y\to A_n$ has cofiber in $\Kk$ since both arrows to $W_Y$ induce equivalences on maps into $M$.
+
+For any compact $X$ we have
+\[
+                \Hom(X,W_Y)=\Hom_R(F(X),F(\widehat Y)).
+\]
+Thus a map on the right is induced by a map $X\to A_n$ followed by the inverse of $s_n$ in the quotient, taking $n$ sufficiently large. Project to $Y$ to obtain fullness. If a map $X\to Y$ is sent to zero, its composite with the inclusion into $\widehat Y$ and evaluation into $W_Y$ is zero. Hence the composite to $A_n$ is zero for large $n$ by injectivity in the approximation. This kills the original map in the quotient. Every map in the Verdier quotient is a fraction, so this proves faithfulness. The argument works for every shift, giving full faithfulness on mapping complexes. The image contains an object mapping to $R\oplus R[1]$ by Theorem~\ref{vl:approx}, so becomes all of $\Perf(R)$ upon splitting idempotents.
+\end{proof}
+
+One can also see that the right adjoint of the induced localization on Ind-completions sends $R$ to $M$. On each compact $X$ the defining adjunction evaluates to $\Map_R(F(X),R)=\Map(X,M)$.
+\section{Virtual rank}\label{vl:image}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{vl:main}]
+First all objects of virtual rank zero occur. The image before completion is a full stable subcategory containing every $R[j]\oplus R[j+1]$. An even line and an odd line in arbitrary degrees can be obtained from these by cancellation. Given $R[a]\oplus R[b]$, map $R[b]\oplus R[b+1]$ to $R[a]\oplus R[b]$ by the common entry. The result is $R[a]\oplus R[b+2]$. Iteration suffices since $m$ is finite. Pair off the lines of opposite parity.
+
+We claim the existence of an object of nonzero virtual rank implies the existence of one of rank one up to sign. For a compact $X$ with $\vr(F(X))\ne0$, decompose $N_X$. At the positive end its virtual rank is $\vr(F(X))$ by \eqref{vl:projection}. An indecomposable summand supported at just one end contributes zero to that rank by Proposition~\ref{vl:lines}. Thus some $B\in\A$ has one line at each end, of the same parity. Write their degrees modulo $m$ as $a,b$.
+
+We can add shifted copies of $U^+$ and $U^-$ to $B$ to make the two graded end spaces isomorphic. Indeed the difference $e_a-e_b$ of the two multiplicity vectors in $\ZZ^{\ZZ/m}$ is an integral linear combination of $e_i+e_{i+1}$, by telescoping in steps of two. Use the positive and negative coefficients on the respective sides to cancel the difference. The resulting $Z\in\A$ has identical end spaces $V$ of virtual rank $1$ or $-1$. By \eqref{vl:lift} there is a map
+\[
+                            M\otimes_R V\longrightarrow Z
+\]
+invertible at both ends. Its fiber is compact and has image $V$. Finally one can remove pairs of opposite parity by taking cofibers of their inclusions using fullness. Thus a single line occurs, proving essential surjectivity.
+\end{proof}
+
+\begin{corollary}\label{vl:zero}
+If all compact objects have virtual rank zero under $F$, every noncompact indecomposable of $\A$ is supported at just one end.
+\end{corollary}
+\begin{proof}
+The cancellation argument starting from $B$ in the preceding proof works for any indecomposable meeting both ends.
+\end{proof}
+
+The localization leaves open whether a smooth proper category with the stated Serre functor can contain a test satisfying \eqref{vl:ass}. In particular the existence of the two objects in Proposition~\ref{vl:half} alone gives no assertion of orthogonality between the subcategories they generate.
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[GS]{GS} \emph{Gaps in periodic self-extensions in dimension one}, preliminary manuscript 64.
+\bibitem[OD]{OD} \emph{One-dimensional tests in Calabi--Yau dimension one}, preliminary manuscript 65.
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[DE]{DE} \emph{Duality at the ends in Calabi--Yau dimension one}, preliminary manuscript 62.
+\end{thebibliography}
+\end{document}

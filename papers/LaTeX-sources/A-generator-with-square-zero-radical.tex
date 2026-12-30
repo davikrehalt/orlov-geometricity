@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A generator with square-zero radical}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\dual}{\mathsf D}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\one}{\mathbf 1}
+\title{A generator with square-zero radical}
+\hypersetup{pdftitle={A generator with square-zero radical}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Every smooth proper linear category over a field becomes, on adjoining exceptional objects, the perfect category of an augmented algebra $A$ with $k\otimes_A k\simeq k$. Its graded algebra is local with square-zero radical in degrees $1-g$ and $g$, for any prescribed $g\ge2$. One can arrange that an arbitrarily long initial part of the higher products agrees with that of a category with a full exceptional collection, even with $g=2$. The construction uses the sum of the residue functionals on an exceptional generating list and one final gluing.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Fix a field $k$. We use idempotent-complete $k$-linear stable $\infty$-categories and cohomological degrees. Algebras are $E_1$-algebras in complexes over $k$. Write $\dual$ for the linear dual. By adjoining exceptional objects we mean a finite succession of gluings with $\Perf(k)$ in which the old category is a semiorthogonal component.
+
+\begin{mainthm}\label{ag:main}
+Let $\C$ be smooth proper, $g\ge2$ and $b\ge3$. By adjoining exceptional objects to $\C$ one can obtain a category $\D=\Perf(A)$ with the following properties.
+\begin{enumerate}
+\item The algebra $A$ admits an augmentation $\epsilon\colon A\to k$ with
+\[
+                  k\otimes_A k\simeq k,\qquad
+                  \End_A(k)\simeq k.
+\]
+\item For some $r>0$ the graded algebra is given by
+\[
+            H^*A=k\oplus V,\qquad V^2=0,\qquad
+            V=k^r[g-1]\oplus k^r[-g].
+\]
+\item In a minimal strictly unital augmented presentation, the operations on $V$ vanish except in arities $j\equiv3\bmod (2g-1)$. Through arity $b$ only the ternary operation is nonzero.
+\item The augmented presentation through arity $b$ can be taken identical to one arising from a smooth proper category with a full exceptional collection.
+\end{enumerate}
+\end{mainthm}
+
+In particular the generator is indecomposable, with scalar endomorphisms in degree zero and no first self-extensions. Neither the two degrees in (ii) nor the initial range in (iii) depends on $\C$.
+
+\begin{mainthm}\label{ag:geo}
+For any fixed $g,b$ as above, Orlov's geometricity question over $k$ is equivalent to its restriction to the algebras in Theorem~\ref{ag:main}. The same reduction holds for the vanishing of all negative algebraic $K$-groups.
+\end{mainthm}
+\begin{proof}
+Geometricity means admissibility in the perfect category of a smooth projective scheme. It is preserved on adjoining exceptional objects by Orlov's gluing theorem \cite[Theorem 4.15]{Orl} and passes to admissible subcategories. Algebraic $K$-theory gains one copy of $K(k)$ at each step.
+\end{proof}
+
+We first show how to replace a suitable list by a single generator. This step also works without the restriction on the two degrees.
+\section{One generator from a list}\label{ag:list}
+
+Suppose $\B$ is smooth proper, generated up to summands by exceptional objects $X_i$, $1\le i\le l$, with no repetitions up to shift. Put
+\[
+           X=\bigoplus_i X_i,\quad R=\End_\B(X),\quad
+           H^*R=S\oplus J,\qquad S=\prod_i k e_i.
+\]
+Here $e_i$ are the vertex idempotents and $J$ is the off-diagonal part. Products returning to the starting vertex through a different vertex vanish, since a nonzero such product would split one shifted indecomposable off another. Thus $J$ is an ideal, nilpotent since a sufficiently long path repeats a vertex. Suppose every $X_i$ has a nonzero outgoing arrow in $J$, allowing shifts.
+
+Let $\bS$ denote the Serre functor. Take the map
+\[
+       a\colon X\longrightarrow\bS X,\qquad
+       a\in H^0\dual R,\qquad a(e_i)=1,\quad a(J)=0.
+\]
+Its components are the diagonal maps dual to the respective identities. Glue on a point by taking triples
+\[
+                  (Z,W,u\colon Z\longrightarrow \bS X\otimes W)
+                     \qquad (Z\in\B,\ W\in\Perf(k)).
+\]
+A map between triples is a pair of maps together with a homotopy in the resulting square. In particular the mapping complex is the fiber of the difference of the two composites. Denote the new category by $\D$ and put
+\[
+   iZ=(Z,0,0),\qquad E=(0,k,0),\qquad
+   E'=(\bS X,k,\id),\qquad P=(X,k,a).
+\]
+The two adjoints to projection to $W$ are given by $E,E'$. Explicitly,
+\[
+       \Map(E,(Z,W,u))=W,\qquad \Map((Z,W,u),E')=\dual W.
+\]
+Both $E,E'$ are exceptional. We have the semiorthogonal decomposition $\D=\la i\B,E\ra$.
+
+\begin{proposition}\label{ag:gen}
+The object $P$ generates $\D$ up to summands. Its endomorphism algebra $A$ has an augmentation as in Theorem~\ref{ag:main}(i), and the kernel on cohomology fits into an exact sequence of graded vector spaces
+\begin{equation}\label{ag:vec}
+              0\longrightarrow(\dual J)[-1]\longrightarrow
+          H^*\ker(\epsilon)\longrightarrow J\longrightarrow0 .
+\end{equation}
+Here $\ker(\epsilon)$ denotes the fiber.
+\end{proposition}
+\begin{proof}
+For each $i$ choose one nonzero arrow from $X_i$ to a shift of another vertex. Extend it by zero to a map on $X$ and take the column
+\[
+                       f\colon X\longrightarrow \bigoplus_i X[t_i],
+\]
+using a separate target copy for each arrow. Since $a$ annihilates radical arrows on precomposition, $f$ lifts to a map $P\to\bigoplus_i P[t_i]$ with zero map on the vector spaces.
+
+Write $Z=\cofib(f)$ and $c\colon Z\to X[1]$ for the connecting map. Every component $c_j\colon Z\to X_j[1]$ is a non-retraction. Indeed a section would give a column $X_j\to X$ with identity component at $j$, killed by $f$. Its composite with the $j$-th row of $f$ is the chosen nonzero arrow. Consequently $a[1]c=0$, since the functional on maps from $X_j[1]$ given by composition with $c_j$ is zero.
+
+The cone in $\D$ has first entry $Z$ and second entry $\bigoplus_i k[t_i]\oplus k[1]$. The component of the structure map to $\bS X[1]$ is $a[1]c$ by naturality of the connecting map. It vanishes, so $E[1]$ is a summand of this cone. The triangle $E\to P\to iX$ now proves generation.
+
+Projection to $W$ induces the augmentation of $A$. In the equivalence $\D\simeq\Perf(A)$ by maps out of $P$, the right augmentation module is $E'$. Thus it is exceptional. Its linear dual is the left augmentation module, and duality identifies the dual of $k\otimes_A k$ with $\End_A(k)$. The multiplication to $k$ is an equivalence since its dual is the unit.
+
+Finally the fiber of the augmentation is the fiber of
+\[
+             R\longrightarrow \Map(X,\bS X)=\dual R,
+                            \qquad p\longmapsto a p.
+\]
+On cohomology this map identifies $S$ with $\dual S$ and vanishes on $J$. This proves \eqref{ag:vec}.
+\end{proof}
+
+\begin{remark}\label{ag:consequence}
+The right augmentation module misses the entire old component. Indeed $\Map(iZ,E')=0$, so every object of $i\B$ becomes zero on tensoring over $A$ with $k$. The same holds for the cofiber of $E\to P$. In particular extension of scalars to the residue field need not be conservative on perfect modules even in the situation of Theorem~\ref{ag:main}.
+\end{remark}
+\section{The first products}\label{ag:cube}
+
+Assume now that $l\ge5$ and that the only arrows in $J$ follow the oriented cycle
+\[
+                  X_1\longrightarrow X_2\longrightarrow\cdots
+                     \longrightarrow X_l\longrightarrow X_1.
+\]
+Every edge space is nonzero. Thus $J^2=0$. We write products in operator order.
+
+\begin{proposition}\label{ag:ternary}
+There is a minimal strictly unital augmented presentation of $A$ on
+\[
+                          k\oplus J\oplus(\dual J)[-1]
+\]
+in which, on the augmentation ideal, all products through arity $l-2$ vanish except $m_3$. The latter is nonzero and is determined by the graded $S$-bimodule $J$.
+\end{proposition}
+\begin{proof}
+We give the transfer calculation. Use a minimal strictly unital presentation of $R$ over $S$, by splitting the mapping complexes separately on each pair of vertices \cite[\S3]{Ke}. Its products $m_j$ vanish for $3\le j<l$. Indeed on off-diagonal arrows a path of length $j$ in this range has no possible output, and a vertex unit kills the product.
+
+In the gluing, the two objects $iX,E$ have maps
+\[
+    \End(iX)=R,\qquad \End(E)=k,\qquad
+    \Map(E,iX)=0,\qquad \Map(iX,E)=(\dual R)[-1].
+\]
+The last identification is one of right $R$-modules. The fiber formula gives maps into $\bS X$ shifted by $-1$ and Serre duality is natural on the source. Thus use the shifted dual of the left regular module for this slot. Its operations are dual to multiplication in $R$ on the other side. This describes all compositions since any path crossing between the two vertices crosses only once. In particular all operations of arities $3,\ldots,l-1$ vanish here too.
+
+The object $P$ is the extension of $iX$ by $E$ given by the degree-one matrix entry $a\in(\dual R)[-1]$, with the sign chosen for the triangle $E\to P\to iX$. In endomorphisms of this extension one inserts the twisting entry in the strings of maps \cite[\S7]{Ke}. There is room for at most one insertion. Therefore through arity $l-2$ the only operations before transfer are the differential and the ordinary matrix multiplication. On the kernel of projection to $\End(E)$ these are, with the suspension signs,
+\begin{equation}\label{ag:matrix}
+  (p,h)\longmapsto(0,\pm a p),\qquad
+  (p,h)(q,u)=(p q,h q),\qquad
+                  p,q\in R,\quad h,u\in(\dual R)[-1].
+\end{equation}
+In these formulas the graded spaces for $R$ are understood. The unit of the whole algebra is the identity matrix.
+
+Cancel $S\to(\dual S)[-1]$ by its inverse as contracting homotopy, zero on the complementary factors. This leaves $V=J\oplus(\dual J)[-1]$. The only possibly nonzero binary product of two entries in $V$ before projection has the form
+\[
+             h q\in(\dual S)[-1],
+                      \quad h\in(\dual J)[-1],\quad q\in J .
+\]
+Its projection is zero. The homotopy returns a vertex combination in $S$. In the tree formula for transfer, an internal edge can therefore carry only such a combination. Multiplying it by a further input gives an element of $V$ or zero, and multiplying two such combinations gives an element of $S$. The homotopy kills all these results. At the root, a product of two combinations in $S$ projects to zero as well. This leaves only the two ternary trees.
+
+For nonvanishing choose a homogeneous arrow $q$ from $X_j$ and a shifted dual vector $h$ pairing to one with $q$, zero on the other edges. The homotopy applied to $h q$ gives $\pm e_j$. For any nonzero homogeneous $z$ ending at $X_j$ one obtains
+\[
+                             m_3(h,q,z)=\pm z ,
+\]
+as $q z=0$. The calculation uses just the graded edge spaces. Transfer on the augmentation ideal followed by strict unitalization gives the asserted augmented presentation.
+\end{proof}
+\section{Two degrees}
+
+\begin{proof}[Proof of Theorem~\ref{ag:main}]
+Put $n=2g-1$. We use the reduction of \cite[\S12, Corollary 12.2]{Int}. By adjoining exceptional objects one obtains a smooth proper category $\A$ with a generator $G$ satisfying
+\begin{equation}\label{ag:input}
+                   H^*\End(G)\text{ supported in }\{0,n\}.
+\end{equation}
+That reduction works for every fixed $n\ge2$. It first obtains maps in degrees $0,N$, for $N$ a sufficiently large multiple of $n$, with the return of degree $N$ on a long chain. Shifting consecutive vertices distributes the return over $N/n$ arrows of degree $n$. We may start by adjoining a point if $\C=0$, and replace $G$ by two copies to ensure $\dim H^0\End(G)>1$.
+
+Take $l=2+t n$ with $t\ge1$ so large that $l-2\ge b$, and put $s=l-1$. Glue the perfect category of representations of the line $1\to\cdots\to s$ to $\A$ by the functor $Y\mapsto G\otimes Y_1$, using the same triple convention as in \S\ref{ag:list}. This adjoins $s$ exceptional objects. Denote the resulting category by $\B$. Write $k_j$ for the vertex simples and $Q$ for the constant representation with one-dimensional entries and identity arrows. Consider the list
+\[
+              X_j=(0,k_j,0)\quad (1\le j\le s),\qquad
+              X_l=(G,Q,\id).
+\]
+It generates since the first $s$ objects generate the added component and the last object projects to $G$. The fiber formula gives exceptional objects with the following complete list of maps between distinct vertices:
+\begin{align*}
+      \Map(X_j,X_{j+1})&= k[-1] &&(1\le j<s),\\
+      \Map(X_s,X_l)&=k,\\
+      \Map(X_l,X_1)&=\fib(k\longrightarrow\End(G)).
+\end{align*}
+Indeed $Q$ is projective at the first vertex and injective at the last. The last space has degrees $1,1+n$, allowing a zero group in the latter degree.
+
+Shift the vertices so that the last edge has possible degrees $1-g,g$ and, among the first $s$ edges, exactly $q=1+t g$ have degree $g$, the others degree $1-g$. This is possible since $s-q=t(g-1)$ and
+\[
+                          l(1-g)+q n=s .
+\]
+Both sides count the sum of the prescribed or original degrees around the cycle using the lower degree at the last edge. Shifting changes adjacent degrees by successive differences, so equality of the sums suffices.
+
+Use the shifted list in Proposition~\ref{ag:gen}. Its off-diagonal space $J$ has degrees $1-g,g$. The shift in $(\dual J)[-1]$ exchanges them. Hence each degree of $V$ has dimension $r=\dim_k J$. Proposition~\ref{ag:ternary} gives the multiplication and the initial range of operations. Since every degree of $V$ is $g$ modulo $n$, an operation $m_j$ landing in $V$ requires
+\[
+             j g+2-j\equiv g\pmod n,\qquad
+                       \text{equivalently}\qquad j\equiv3\pmod n.
+\]
+The output lies in $V$ on augmented inputs by the augmented transfer.
+
+Finally replace $\A$ by a gluing of two exceptional objects, with forward mapping complex having graded dimension that of $\End(G)$ less two copies of $k$ in degree zero. Use their sum as generator. All the graded edge spaces of the cycle are unchanged, so Proposition~\ref{ag:ternary} gives the same augmented presentation through arity $b$. The new category has a full exceptional collection, proving (iv).
+\end{proof}
+
+\begin{corollary}\label{ag:difference}
+Fix $g\ge2$ and any finite $b\ge3$. There are two algebras as in Theorem~\ref{ag:main} with identical augmented presentations through arity $b$ whose perfect categories have different $K_0$-ranks.
+\end{corollary}
+\begin{proof}
+Use \eqref{ag:input} directly with $\A=\Perf(k)$ and $G=k^{\oplus2}$, and with $\A=\Perf(k^4)$ and $G$ the regular module. In both cases the graded endomorphisms have dimension four, all in degree zero. The same construction adds $l$ points in each case. The ranks are $1+l$ and $4+l$.
+\end{proof}
+
+Thus the finite bound for a specified evaluation exponent in \cite{FD} cannot be replaced by a bound depending only on the degrees of the graded algebra, even for the augmented algebras above.
+\section{An idempotent ideal}
+
+There is a distinction here between the multiplication over the field and that over the algebra itself. Put $I=\fib(A\to k)$ as an $A$-bimodule. For the algebras in Theorem~\ref{ag:main},
+\[
+         I\otimes_k I\longrightarrow I\ \text{is null over }k,\qquad
+         I\otimes_A I\xrightarrow{\ \sim\ } I .
+\]
+The first assertion follows from $V^2=0$ and splitting over the field. For the second, tensor the fiber sequence first with $k$ and then with $I$, using $k\otimes_A k\simeq k$.
+
+\begin{proposition}
+The functor $-\otimes_A I$ is the projection to $i\B$ with its inclusion in $\D$ understood. In particular its class in $K_0(\Perf(A^{\op}\otimes A))$ has the same image as the diagonal modulo classes factoring through a point.
+\end{proposition}
+\begin{proof}
+In the notation of \S\ref{ag:list} tensoring with the augmentation bimodule $k$ is the projection $(Z,W,u)\mapsto E'\otimes W$. Indeed the underlying vector space functor is extension of scalars along the augmentation, as is seen on $P$ with its endomorphisms. Restriction of scalars then sends $k$ to $E'$. The unit into this composite has fiber with second entry zero. On $i\B$ the fiber is the identity. The assertion on classes follows by additivity.
+\end{proof}
+
+By the integral diagonal criterion \cite[Theorem 2.1]{Int}, geometricity is therefore equivalent to expressing $[I]$ as a sum of classes of composites through smooth projective schemes, allowing signs. The nullhomotopy over $k$ alone gives no such expression.
+\begin{thebibliography}{Int}
+\bibitem[FD]{FD} \emph{Finite determination by the diagonal}, companion manuscript, preliminary version.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[Or]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{\emph{Geometricity and gluing, Theorem 4.15}}, \arxiv{1402.7364}.
+\end{thebibliography}
+\end{document}

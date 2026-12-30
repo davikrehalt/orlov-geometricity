@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=672pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.00}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Integral composites through fields}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\KM}{K^{\rm M}}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\Zh}{\ZZ_\ell}
+\newcommand{\Ku}{\mathrm{KU}^{\wedge}_{\ell}}
+\newcommand{\kl}{\mathrm{ku}^{\wedge}_{\ell}}
+\newcommand{\colim}{\operatorname{colim}}
+\newcommand{\pt}{\mathbf1}
+\newcommand{\ffld}{\mathfrak F}
+\newcommand{\ann}{\mathfrak I}
+\newcommand{\tors}{\mathfrak T}
+\title{Integral composites through fields}
+\hypersetup{pdftitle={Integral composites through fields}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Over an uncountable algebraically closed field of characteristic zero, the motive of a smooth proper category which splits off a sum of field motives of transcendence degree at most two is a finite sum of points, integrally. We prove a nilpotence statement for correspondences using field factorizations in both directions. The torsion calculation uses the first two columns of the coniveau spectral sequence and the Bockstein from the third.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Statements}
+
+Let $k$ be algebraically closed of characteristic zero. Use the finitary $\bbA^1$-invariant localizing motive $U$ of small idempotent-complete $k$-linear stable $\infty$-categories. Write $\pt=U(k)$. All motives and correspondences are integral. A smooth proper motive means a retract of $U(\A)$ for $\A$ smooth proper. Write $H(M)=\KH(M)$ for the colimit-preserving extension of homotopy $K$-theory to motives, and
+\[
+                       H_i(M,N)=\pi_i H(M\otimes N).
+\]
+We abbreviate $H_i(\pt,N)$ to $H_i(N)$.
+
+\begin{mainthm}\label{tf:one}
+Suppose $k$ is uncountable. If $M=U(\A)$ for a smooth proper $\A$ and $M$ is a retract of a coproduct of $U(F)$ for fields of transcendence degree at most two over $k$, then
+\[
+                         M\simeq\pt^{\oplus b},\qquad b=\rk H_0(M).
+\]
+\end{mainthm}
+
+For arbitrary transcendence degrees one has a rational splitting \cite[Proposition 5.1]{PM}. Integrally, the summand left after removing the points has the following property.
+
+\begin{mainthm}\label{tf:torsion}
+Let $N$ be a retract of a finite sum of field motives, of arbitrary transcendence degrees. Suppose $n\id_N=0$ for some $n>0$. Then
+\[
+                  H(N\otimes U(Y))=0
+\]
+for every smooth $k$-variety $Y$ of dimension at most two and for every field $Y=\Spec T$ with $\td_k T\le2$.
+\end{mainthm}
+
+There is no cardinality assumption in Theorem~\ref{tf:torsion}. We prove it for all degrees simultaneously. For Theorem~\ref{tf:one} only degree zero is needed.
+For the statement on composites, let $\ffld$ be the ideal of degree-zero maps between smooth proper motives factoring through finite sums of $U(F)$. Let $\ffld_d$ bound the transcendence degrees by $d$, and write $\ffld^\vee$ for the ideal of maps whose \emph{duals} lie in $\ffld$. Write $\ann$ for the ideal of maps acting by zero on $H_0$ and $\tors$ for the ideal of torsion maps. Products are read from right to left.
+
+\begin{mainthm}\label{tf:six}
+Over uncountable $k$ one has
+\[
+ \ann\ffld^\vee\subseteq\tors,\qquad
+ \ffld\,\tors\,\ffld\,\ann\,\ffld_2^\vee=0,\qquad
+ \ffld\,\ann\,\ffld^\vee\,\ffld\,\ann\,\ffld_2^\vee=0.
+\]
+In particular, in a sequence $M_0\xrightarrow{f_1}M_1\to\cdots\xrightarrow{f_6}M_6$, suppose that
+\[
+        f_1^\vee\in\ffld_2,\qquad
+        f_2,f_3,f_4^\vee,f_5,f_6\in\ffld .
+\]
+Then $f_6\cdots f_1$ factors through a finite sum of points.
+\end{mainthm}
+
+The positions of the duals matter. For $M=U(\A)$ one has $M^\vee=U(\A^\op)$. Taking opposite categories gives a \emph{covariant} involution on motives, whereas $f\mapsto f^\vee$ reverses arrows. On a retraction of $U(\A)$ from a sum of fields the covariant involution gives a retraction of $U(\A^\op)$, since it preserves each field motive up to equivalence. For a general summand $M$ of $U(\A)$ the two operations on projectors require separate consideration.
+\section{Torsion on a surface}
+
+Fix a prime $\ell$ and a compatible system of primitive $\ell$-power roots of unity in $k$. Put $m=\ell^s$. Use the corresponding Bott class
+\[
+             \beta\in\pi_2 K(k)^\wedge_\ell,\qquad
+             K(k)^\wedge_\ell\simeq\kl .
+\]
+Here and below we use Suslin rigidity and comparison, first over the algebraic closure of $\QQ$ and then over $\CC$ and $k$ \cite[VI, \S1]{We}. Write $K_i(-;m)$ for homotopy groups after reduction modulo $m$. Bott multiplication acts on the reduction using the completed coefficient ring. This convention also works for $\ell=2$.
+
+\begin{lemma}\label{tf:fields}
+For every extension $L/k$ one has
+\[
+                  K_i(L;m)=
+           \bigoplus_{a\ge0}\beta^a\big(\KM_{i-2a}(L)/m\big),
+\]
+with negative Milnor groups set to zero. The summands are given by integral symbols times the indicated power of the Bott class. In particular reduction from $m\ell$ to $m$ is surjective, and the torsion subgroup of $K_i(L)$ is divisible.
+\end{lemma}
+\begin{proof}
+In the motivic spectral sequence the entries in weight $q$ and total degree $i$ are $H^{2q-i}(L,\ZZ/m(q))$. By the norm residue theorem the nonzero range is $0\le 2q-i\le q$. These groups are generated by products of integral unit classes with powers of the chosen root of unity. Each power comes from the field $k$, where the spectral sequence is concentrated in cohomological degree zero. The integral unit classes act by permanent cycles. This gives degeneration and the displayed splitting, using the finite filtration in each degree. See \cite[VI, Theorems 4.1--4.2, Addendum 4.2.1 and Example 4.5]{We}. The pairing of integral classes with finite coefficients suffices. In degree $2a$ over $k$ the reduction of $\beta^a$ generates the unique term.
+
+Reduction is now surjective by lifting these products. If $x\in K_i(L)$ is killed by $m$, choose $w\in K_{i+1}(L;m)$ with Bockstein $x$ and lift it modulo $m\ell$. The new Bockstein is killed by $m\ell$ and its $\ell$-fold multiple is $x$.
+\end{proof}
+
+Write $\partial_m$ for the Bockstein with values in integral $K$-theory.
+
+\begin{proposition}\label{tf:bock}
+Let $V$ be a regular scheme of dimension at most two, smooth or essentially smooth over a field containing $k$. If $w\in K_{i+1}(V;m)$ vanishes after inverting $\beta$, then $\partial_m w$ belongs to a divisible torsion subgroup of $K_i(V)$. For $i=0$ one has $\partial_m w=0$.
+\end{proposition}
+\begin{proof}
+Use the coniveau spectral sequence with finite coefficients, obtained by reducing the localization tower of \cite[\S7]{Qu},
+\[
+            E_1^{p,q}=\bigoplus_{x\in V^{(p)}} K_{-p-q}(k(x);m)
+                         \ \Longrightarrow\ K_{-p-q}(V;m).
+\]
+All maps in the tower commute with $\beta$. In the first differential from column zero to column one, the valuation residues preserve the exponent $a$ of Lemma~\ref{tf:fields}. Indeed symbols of units have residue zero, and a symbol with one uniformizer has residue the symbol of the remaining units, up to the boundary sign. These symbols generate by multilinearity and the Steinberg relation.
+
+Thus $\beta$ is injective on column zero and on the cokernel of this first differential, since it shifts a direct sum decomposition by one place. It is injective on the first two columns of $E_2$, hence also on those of $E_\infty$, as no further differential enters either column. Consequently $w$ has coniveau at least two.
+
+The last column comes from the groups $K_{i+1}(k(x);m)$ at codimension-two points by pushforward. Their integral Bocksteins lie in divisible torsion groups by Lemma~\ref{tf:fields}, and vanish when $i=0$ since $K_0(k(x))=\ZZ$. Apply compatibility with pushforward.
+\end{proof}
+
+The argument applies in particular to $V=Y_E$ for any field $E/k$ and any $Y$ in Theorem~\ref{tf:torsion} with $T$ finitely generated in the field case. For $Y=\Spec T$ this is a localization over $E$ of a smooth affine scheme of dimension $\td_k T$. Arbitrary $T$ of the indicated transcendence degree follow by filtered colimits. Both a class and a specified vanishing of a power of $\beta$ descend to a finite stage.
+\section{Torsion maps between fields}
+
+Consider the realization in $\ell$-complete $\Ku$-modules
+\[
+       R(M)=\big(H(M)^\wedge_\ell[\beta^{-1}]\big)^\wedge_\ell .
+\]
+On reduction modulo $m$ it computes $(H(M)/m)[\beta^{-1}]$. This is a colimit-preserving lax symmetric monoidal functor, with completed tensor products in the target. Indeed $H$ is corepresented by the tensor unit, by the mapping formula \cite[Theorem 2.4]{Ta}, and takes values in $K(k)$-modules. Completion and extension of scalars to periodic modules have the stated properties. For a scheme $X$ or field $E$ write $R(X)$ or $R(E)$ for the value on its motive.
+
+\begin{lemma}\label{tf:real}
+For any fields $E,L$ over $k$, every torsion morphism $t\colon U(E)\to U(L)$ induces the zero map $R(E)\to R(L)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{tf:fields} the transition maps on the homotopy groups of $R(E)/\ell^s$ are surjective. Thus $\pi_i R(E)$ is the inverse limit of these groups. The Bockstein argument of the lemma makes its $\ell$-primary torsion divisible. A divisible $\ell$-primary subgroup maps to zero in each reduction, so $\pi_iR(E)$ is torsion-free. The same holds for $L$.
+
+Moreover $R(E)$ is a completed direct sum of copies of $\Ku$ and $\Sigma\Ku$. Choose bases of $\pi_0,\pi_1$ modulo $\ell$ and lift them to homotopy classes. The induced map from the completed sum is an equivalence modulo $\ell$ by torsion-freeness and periodicity, hence an equivalence by completeness. Consequently the degree-zero maps $R(E)\to R(L)$ form a product of torsion-free groups.
+\end{proof}
+
+\begin{lemma}\label{tf:kun}
+For smooth $Y$ of finite type over $k$ or $Y=\Spec T$ for any field $T/k$, and a field $E/k$, exterior product gives
+\[
+       R(Y)\widehat\otimes_{\Ku} R(E)\ \simeq\ R(U(Y)\otimes U(E)).
+\]
+These equivalences are natural for morphisms of field motives in the second variable.
+\end{lemma}
+\begin{proof}
+First take two smooth varieties $Y,Z$. They descend to an algebraically closed subfield of $k$ admitting an embedding in $\CC$. By rigidity under algebraically closed extensions \cite[Theorem 1.3(ii)]{Ri}, applied also to the product, the assertion can be checked over $\CC$. On these regular schemes $\KH=K$.
+
+Over $\CC$, Thomason's comparison after Bott inversion \cite{Th,AS} identifies $R(Y)$ with the $\Ku$-valued cochains on $Y(\CC)$, compatibly with external products. Indeed this holds after reduction modulo every $\ell^s$, and both sides are complete. The complex points have finite CW type, so the product formula follows by dualizing their suspension spectra with a disjoint base point.
+
+Field motives are filtered colimits of motives of smooth affine varieties by generic smoothness and continuity. Pass to these colimits in either variable, using completed tensor products. Naturality follows from the product of $H$ on motives, independently of the presentation of the field.
+\end{proof}
+
+\begin{proposition}\label{tf:fieldmap}
+Let $t\colon U(E)\to U(L)$ be torsion, and let $Y$ be as in Theorem~\ref{tf:torsion}. Then
+\[
+          t_*\colon K_i(Y_E)_{\tor}\longrightarrow K_i(Y_L)_{\tor}
+\]
+has image in the maximal divisible subgroup, and is zero for $i=0$.
+\end{proposition}
+\begin{proof}
+The map is the action of $\id_{U(Y)}\otimes t$ on $H$. Here $\KH=K$ by regularity and filtered colimits. Given $x$ of $\ell$-power order choose $m$ and $z\in K_{i+1}(Y_E;m)$ with $\partial_m z=x$. Lemmas~\ref{tf:real} and~\ref{tf:kun} give
+\[
+                          (t_*z)[\beta^{-1}]=0 .
+\]
+Use Proposition~\ref{tf:bock} on $t_*z$ and the equality $t_*x=\partial_m(t_*z)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tf:torsion}]
+Let $e$ be the projector on the finite sum of field motives. Its entries are torsion. On $H_i(U(Y),-)$ the image of $e$ is killed by $n$, so applying $e$ again puts it into the divisible torsion subgroup by Proposition~\ref{tf:fieldmap}. The next application kills it since $ne=0$. Thus $e=e^3$ acts by zero.
+\end{proof}
+\section{Composition}
+
+For smooth proper motives $A,B$ the mapping formula and duality give
+\[
+           \Hom(A,B)=H_0(B,A^\vee),\qquad
+           H_0(U(\B),U(T))=K_0(\B_T)
+\]
+for $T/k$ a field and $\B$ smooth proper, with $\B_T=\B\otimes_k\Perf(T)$. For the second equality and the interpretation of correspondences by ordinary kernels we use \cite[Theorem A]{PI}. On the first group $B$ is covariant by postcomposition and $A^\vee$ by precomposition.
+
+\begin{lemma}\label{tf:cut}
+Suppose $a\colon A\to B$ and $a^\vee$ factors through $\bigoplus_j U(T_j)$, a finite sum. If $g\colon B\to C$ induces zero on $H_0(-,U(T_j))$ for all $j$, then $ga=0$. If these maps have torsion image, $ga$ is torsion.
+\end{lemma}
+\begin{proof}
+Write $a^\vee=vu$ through the sum $P$. The composite $ga$ is the image of $\id_B$ along
+\[
+ H_0(B,B^\vee)\xrightarrow{u_*}
+ H_0(B,P)\xrightarrow{g_*} H_0(C,P)\xrightarrow{v_*} H_0(C,A^\vee).
+\]
+\end{proof}
+
+Suppose henceforth that $k$ is uncountable. For $g\in\ann$ the maps
+\begin{equation}\label{tf:sp}
+                  H_0(B,U(T))\longrightarrow H_0(C,U(T))
+\end{equation}
+have torsion image for all $T/k$. This is the zero-image case of \cite[Lemma 2.1]{PM}. To recall the argument, include the summands into smooth proper motives of categories and extend $g$ by zero. Descend the categories and kernel to a countable field of definition. Descend a class over $T$ to a finitely generated extension of that field inside $T$. Embed the latter extension into $k$ over the field of definition. The image class becomes zero. By continuity this equality holds over a finitely generated subalgebra of $k$ over the extension. A closed point gives vanishing after finite extension. Transfer and then base change to $T$ give the assertion.
+
+\begin{proof}[Proof of Theorem~\ref{tf:six}]
+The first inclusion follows from Lemma~\ref{tf:cut} and \eqref{tf:sp}. Consider
+\[
+       A\xrightarrow{a} B\xrightarrow{g} C\xrightarrow{b}
+                  D\xrightarrow{t} E\xrightarrow{c} G
+\]
+with $a^\vee\in\ffld_2$, $g\in\ann$, $b,c\in\ffld$ and $t$ torsion. Factor $b,c$ through finite sums of fields $P,Q$, respectively. The resulting arrow $P\to D\to E\to Q$ has torsion entries. For any field $T$ of transcendence degree at most two, apply $H_0(-,U(T))$. The image in $H_0(P,U(T))$ from $B$ is torsion by \eqref{tf:sp}. Consequently the image in $H_0(Q,U(T))$ is zero by Proposition~\ref{tf:fieldmap}. Lemma~\ref{tf:cut} gives $ctbga=0$. Substitution of the first inclusion proves the third formula.
+
+Finally a morphism factoring through a finite sum of fields differs from one in $\ann$ by a map through points. Indeed for each field use a retraction $U(F)\to\pt$ of the unit, which induces the inverse on $H_0$ since $K_0(F)=\ZZ$. For a finitely generated field such a retraction is given by specialization along a flag through a smooth $k$-point \cite[Lemma 6.1]{FM}. For general fields we can first reduce to finitely generated ones, as explained below. Subtract these point contributions in $f_2$ and $f_5$ and use the third formula.
+\end{proof}
+\section{Retracts}
+
+A map from a smooth proper motive $M$ to a coproduct of field motives factors through a finite sum with finitely generated fields. In fact it is a class in $H_0(M^\vee,-)$ of the coproduct, and this functor preserves filtered colimits. For each of the finitely many components pass to a finitely generated subfield by continuity. This also justifies the reduction at the end of the preceding proof.
+
+\begin{proof}[Proof of Theorem~\ref{tf:one}]
+The identity of $U(\A)$ lies in $\ffld_2$. Taking opposites in the retraction gives the same assertion for $U(\A^\op)$. Apply Theorem~\ref{tf:six} with all six maps the identity. Thus $M$ is a retract of a finite sum of points. The associated idempotent is an integral matrix, whose image is free of rank $b$.
+\end{proof}
+
+More generally, suppose $M=U(\A)$ is a retract of a sum of fields with no bound on transcendence degree. Then $H_0(M)$ splits off $\ZZ^a$ for some finite $a$. Its basis gives maps from points. The dual basis is induced by maps to points, by composing the section to the fields with the specializations of \S4 and taking integral combinations. This gives a splitting
+\[
+                  M=\pt^{\oplus b}\oplus N,\qquad H_0(N)=0.
+\]
+Let $e$ be the projector onto $N$. Since $e\in\ann$ and $\id_M\in\ffld^\vee$, Theorem~\ref{tf:six} makes $e$ torsion. Thus $N$ satisfies Theorem~\ref{tf:torsion}. The dual $N^\vee$ does as well by torsion and the retraction of $M^\vee$ from field motives. In particular
+\[
+              \Map(U(Y),N)=\Map(N,U(Y))=0
+                  \qquad (Y\text{ smooth projective},\ \dim Y\le2)
+\]
+by duality. A nonzero remaining summand would require transcendence degree at least three in any such retraction.
+
+\begin{remark}
+Theorem~\ref{tf:one} also holds for a summand $M$ of the motive of a smooth projective variety, even without a field retraction for $M^\vee$. Indeed a section from $M$ to a field $U(T)$ of transcendence degree at most two lifts through a smooth projective variety with function field $T$, by localization for $K_0$ with regular coefficients. This is applied after reduction to finitely generated fields. Thus $M$ splits off smooth projectives of dimension at most two. Splitting off points as above leaves $N$ with zero $H_0$. Its projector on the sum of projectives squares to a map through points rationally by \cite[Theorem 4.1]{PM}. A third application kills this map, so $\id_N$ is torsion. By Theorem~\ref{tf:torsion} all maps from the projectives to $N$ vanish, giving $N=0$.
+\end{remark}
+\begin{thebibliography}{PM}
+\bibitem[AE]{AS} N. Addington and E. Elmanto, \bibpaper{2312.06930}{The Lichtenbaum--Quillen dimension of complex varieties}
+\bibitem[FM]{FM} \emph{Field motives and the integral diagonal}, preliminary manuscript 134.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[PM]{PM} \emph{Maps through fields and the action on $K$-theory}, preliminary manuscript 135.
+\bibitem[Qu]{Qu} D. Quillen, \emph{Higher algebraic $K$-theory I}, Lecture Notes in Math. 341 (1973), 85--147.
+\bibitem[Ri]{Ri} G. Tabuada, \bibpaper{1703.10599}{Noncommutative rigidity}
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\bibitem[Th]{Th} R. W. Thomason, \href{https://www.numdam.org/articles/10.24033/asens.1495/}{\emph{Algebraic $K$-theory and etale cohomology}}, Ann. Sci. \'Ec. Norm. Sup\'er. 18 (1985), 437--552.
+\bibitem[We]{We} C. Weibel, \emph{The $K$-book}, \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.VI.pdf}{Chapter VI}, Grad. Stud. Math. 145 (2013).
+\end{thebibliography}
+\end{document}

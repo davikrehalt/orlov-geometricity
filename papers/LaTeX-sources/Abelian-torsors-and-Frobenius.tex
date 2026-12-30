@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Abelian torsors and Frobenius}
+\newcommand{\et}{\textup{ét}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\ol}{\overline}
+\newcommand{\ob}{\operatorname{ob}}
+\newcommand{\FS}{\mathrm{Fr}_S}
+\title[Abelian torsors and Frobenius]{Abelian torsors and Frobenius}
+\hypersetup{pdftitle={Abelian torsors and Frobenius}}
+\date{}
+\thanks{Preliminary manuscript. The absolute application uses the canonical fibration argument of \cite{UP}.}
+\begin{document}
+\begin{abstract}
+In characteristic two, an equivalence between the perfect categories of two abelian torsors over a base gives an isomorphism of their products with the dual abelian schemes after one Frobenius pullback on the base. For isotrivial abelian schemes the isomorphism holds before pullback. We deduce invariance of relative liftability over square-zero thickenings in this case, and invariance of liftability of the total spaces when the base is recovered from the canonical ring and satisfies a tangent bundle vanishing.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $S$ be smooth and connected over a field of characteristic two. Let $X,Y$ be torsors under abelian schemes $A,B$ over $S$, projective over $S$. Write $\widehat A$ for the dual abelian scheme, $U_A=A\times_S\widehat A$ and $X^+=X\times_S\widehat A$. Define $U_B,Y^+$ similarly. Superscript $(2)$ denotes base change by the absolute Frobenius $\FS$ of $S$. All products in the relative argument are over $S$.
+
+\begin{mainthm}\label{th:fr}
+Let $\Perf(X)\simeq\Perf(Y)$ be an equivalence of $\Perf(S)$-linear stable $\infty$-categories. The induced isometry $\sigma\colon U_A\to U_B$ identifies the torsors
+\[
+                   (X^+)^{(2)}\simeq (Y^+)^{(2)}
+\]
+via $\sigma^{(2)}$. If $A$ becomes constant on a finite étale cover after extension to an algebraic closure of the ground field, and the ground field is perfect, already
+\[
+                          X^+\simeq Y^+
+\]
+via $\sigma$. In the latter case, for any locally noetherian square-zero thickening of $S$, the smooth schemes $X/S$ and $Y/S$ lift simultaneously.
+\end{mainthm}
+
+In particular, over a perfect field of characteristic two an untwisted equivalence between abelian torsors preserves the existence of rational points. We use the action on torsors of Antieau--Krashen--Ward \cite[\S5]{AKW} and the quadratic refinements of Poonen--Rains \cite[\S3]{PR}. Compare \cite{AAFH,La} for the role of torsors of line bundles in equivalences. We will compute the entire correction term using conjugation of the translation and tensor functors.
+
+\begin{mainthm}\label{th:abs}
+Let $k$ be algebraically closed of characteristic two. Suppose $S/k$ is smooth connected projective with $\omega_S$ ample, and
+\[
+              H^0(S',T_{S'})=0
+\]
+for a finite étale cover $S'\to S$ trivializing $A$. If $Z$ is smooth projective over $k$ and $\Perf(Z)\simeq\Perf(X)$ $k$-linearly, then $X$ lifts to $W_2(k)$ if and only if $Z$ does.
+\end{mainthm}
+
+Here liftability means existence of a smooth lift. It is equivalent to existence of a smooth projective lift for these projective schemes over $k$, since the square of any ample line bundle lifts over a square-zero ideal killed by two. Theorem~\ref{th:abs} applies to the example of \cite{Va} for \emph{every} choice of its ordinary elliptic curve.
+\section{The line bundle of a conjugation}
+
+Use rigidified line bundles throughout. The Poincaré bundle gives a biextension $P_A$ on $U_A\times U_A$ by the formula
+\[
+               P_A\big((x,\xi),(y,\eta)\big)=\eta_x .
+\]
+Put $e_A(u,v)=P_A(u,v)P_A(v,u)^{-1}$, writing multiplication for tensor product. Then $j_A\colon u\mapsto e_A(u,-)$ identifies $U_A$ with its dual. On the trivial torsor we use the operators
+\[
+       T^A_{(x,\xi)}(D)=t_x^*D\otimes\xi,\qquad
+       T^A_u T^A_v=P_A(u,v)\otimes T^A_{u+v}.
+\]
+Here a line on the parameter space acts by pullback. The formula is an identity in families.
+
+\begin{proposition}\label{th:delta}
+An equivalence as in Theorem~\ref{th:fr} induces an isometry $\sigma\colon U_A\to U_B$. The biextension
+\begin{equation}\label{th:biext}
+                   (\sigma,\sigma)^*P_B\otimes P_A^{-1}
+\end{equation}
+is symmetric. Let $\lambda\colon U_A\to\widehat{U_A}$ be the corresponding homomorphism. In $H^1(S,\widehat{U_A})$ one has
+\begin{equation}\label{th:diff}
+          j_{A*}\big((\sigma^{-1})_*[Y^+]-[X^+]\big)
+                         = [\Pic^\lambda_{U_A/S}],
+\end{equation}
+where $\Pic^\lambda$ parametrizes line bundles $M$ inducing $\lambda$. We take cohomology for the faithfully flat topology.
+\end{proposition}
+\begin{proof}
+Write $F$ for the equivalence. It and its inverse are represented by perfect relative kernels by duality for smooth projective morphisms. Work étale locally with chosen origins of both torsors. The conjugate family $F T^A_u F^{-1}$ is given by graphs of translations with degree-zero lines. Indeed, on a geometric fiber the locus of graph kernels of automorphisms with lines is an open subgroup modulo scalar lines. Openness follows by applying openness of flat families of length-one sheaves, with each source point as parameter, also to the inverse. The connected group maps into this subgroup since it contains the identity in its preimage. The connected automorphisms of an abelian variety are translations, by rigidity, and the line bundles lie in the identity component.
+
+The family statement follows by the same length-one criterion over $U_A$. More explicitly, the shifted degrees are all zero, so the kernel is a flat family of sheaves over source and parameters. Its support with the annihilator ideal is the graph of a morphism, as follows by pushing the sheaf forward along its finite support to a line bundle. The graph is a translation on each fiber and hence relatively, by evaluation at zero and reducedness. Rigidification at zero separates the line bundle into its Picard class and a line on the parameters. We obtain
+\begin{equation}\label{th:family}
+                  F T^A_u F^{-1}=M(u)\otimes T^B_{\sigma u}.
+\end{equation}
+The product formula and the inverse equivalence give the group isomorphism $\sigma$. The commutators give preservation of $e$, so \eqref{th:biext} is symmetric. Comparing the products themselves gives
+\[
+                 \frac{M(u+v)}{M(u)M(v)}
+                      =\frac{P_B(\sigma u,\sigma v)}{P_A(u,v)} .
+\]
+Thus $M$ induces $\lambda$. The unit rigidifies $M$ at zero.
+
+Choose origins on a cover indexed by $i$, and let $x_{ij},y_{ij}$ denote the origins of chart $j$ in the coordinates of chart $i$. The equivalences in these coordinates satisfy
+\[
+ F_i=T^B_{-(y_{ij},0)} F_j T^A_{(x_{ij},0)} .
+\]
+Consequently $\sigma$ is independent of the choices and descends. The scalar lines in \eqref{th:family} satisfy
+\[
+      M_i(u)M_j(u)^{-1}
+       =e_A((x_{ij},0),u)\, e_B((y_{ij},0),\sigma u)^{-1}.
+\]
+Taking the coordinates of $M_j$ relative to $M_i$ gives \eqref{th:diff}.
+\end{proof}
+\section{One pullback by Frobenius}
+
+We record a relative version of the calculation in \cite[Proposition 3.6(b)]{PR}. This step works over any base of characteristic two.
+
+\begin{lemma}\label{th:ker}
+Let $P/S$ be an abelian scheme and $\lambda\colon P\to\widehat P$ a symmetric homomorphism. The torsor of symmetric line bundles inducing $\lambda$ admits a canonical reduction of structure group from $\widehat P[2]$ to $\ker(F_{\widehat P/S})$. In particular $\FS^*\Pic^\lambda_{P/S}$ has a section.
+\end{lemma}
+\begin{proof}
+Write $F$ and $V$ for relative Frobenius and Verschiebung. The orthogonal of $P[F]$ in $\widehat P[2]$ for the Weil pairing is $\widehat P[F]$. Indeed the quotient of $P[2]$ by $P[F]$ is $P^{(2)}[V]$, Cartier dual to $\widehat P[F]$, with dual inclusion into $\widehat P[2]$ by duality of the factorization of $[2]$. It follows that
+\[
+         \widehat P[2]/\widehat P[F]\ \xrightarrow{\ \sim\ }\
+                           \Hom(P[F],\mu_2)
+\]
+as flat sheaves, with internal Hom understood.
+
+Symmetric representatives $M$ of $\lambda$ exist locally in the flat topology. By \cite[Proposition 3.2 and (16)]{PR}, inversion gives a quadratic form $q_M$ on $P[2]$ with values in $\mu_2$, polar form $(x,y)\mapsto e_2(x,\lambda y)$, and
+\[
+                        q_{M\otimes L}(x)=q_M(x)e_2(x,L)
+                      \qquad(L\in\widehat P[2]).
+\]
+The polar form is trivial on $P[F]\times P[F]$ by the orthogonality just proved. Hence $q_M|_{P[F]}$ is a character. Requiring this character to be trivial gives exactly the asserted reduction. Its extension of structure group by $F_{\widehat P/S}$ is trivial, which proves the last assertion by naturality of relative Frobenius on torsors.
+\end{proof}
+
+\begin{corollary}\label{th:can}
+If $P$ becomes constant over a finite étale cover after extension to an algebraic closure of a perfect ground field, the torsor under $\widehat P[F]$ in Lemma~\ref{th:ker} has a unique section over $S$.
+\end{corollary}
+\begin{proof}
+On each connected component of such a cover, $\lambda$ is constant by rigidity. Over an algebraically closed field the torsor under $\widehat P[F]$ has a point since it is finite and nonempty. It has only one point since its structure group is infinitesimal. Pull the point back to the cover. Uniqueness holds over any reduced scheme and gives descent on all overlaps, which are reduced by smoothness and separability. Equivalently one can first descend over the étale cover of $S_{\ol k}$ and then use Galois descent.
+\end{proof}
+
+Apply the lemma and corollary to $P=U_A$ in \eqref{th:diff}. This proves both isomorphism assertions in Theorem~\ref{th:fr}. Over a perfect field the projection and zero section of the dual factor then give morphisms $X\to Y$ and $Y\to X$. In particular each field extension gives the same answer to the question of existence of a rational point on the two varieties.
+\section{Lifting}
+
+Let $S\hookrightarrow\widetilde S$ be a locally noetherian square-zero thickening with ideal $I$. For a smooth scheme $h\colon D\to S$ the obstruction is
+\[
+                  o_D\in H^2(D,T_{D/S}\otimes h^*I).
+\]
+For $u\colon D\to D'$ over $S$ one has $du(o_D)=u^*o_{D'}$. Both assertions follow from the cotangent triangle, by pulling back the extension class of the thickening. In particular a retract of a liftable smooth scheme is liftable, by applying the equality to the retraction and pulling back by its section.
+
+\begin{lemma}\label{th:prod}
+The torsor $X$ lifts over $\widetilde S$ if and only if $X^+$ does.
+\end{lemma}
+\begin{proof}
+Suppose $\widetilde X$ is a smooth lift. It is proper since $X$ is proper. Its geometric fibers are abelian varieties after choice of origins. Thus $\Pic^\tau_{\widetilde X/\widetilde S}$ is a family of abelian varieties by \cite[\S4]{LS}, with special fiber $\widehat A$. This last identification follows étale locally on $S$, since translations act trivially on the dual. Taking the product with $\widetilde X$ gives the lift of $X^+$. If the relative Picard functor is taken as an algebraic space, its square-zero thickening of a scheme is a scheme. The reverse implication follows from the retraction.
+\end{proof}
+
+This proves the last assertion of Theorem~\ref{th:fr}. It also gives a variant for nonconstant families.
+
+\begin{corollary}\label{th:split}
+Suppose $S$ is Frobenius split and admits a flat lift $\widetilde S$ to the second Witt vectors of a perfect ground field with an endomorphism lifting $\FS$. Then $X$ and $Y$ lift simultaneously over this $\widetilde S$.
+\end{corollary}
+\begin{proof}
+A lift of $X$ gives a lift of $X^+$, hence of $(X^+)^{(2)}$ by the lifted Frobenius. Theorem~\ref{th:fr} and the retraction give a lift of $Y^{(2)}$. The obstruction for $Y^{(2)}$ is the pullback of that for $Y$, since $2\OO_{\widetilde S}$ identifies with $\OO_S$ by multiplication by two and the lifted Frobenius preserves $2$. This pullback is injective. Indeed $\OO_S\to(\FS)_*\OO_S$ splits, and finite base change to $Y$ and the projection formula give the same splitting for any vector bundle on $Y$. Interchange $X$ and $Y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:abs}]
+For $f\colon X\to S$, the canonical bundle is $f^*(\omega_S\otimes\det(\Lie A)^\vee)$. The determinant is torsion by the norm from $S'$. Since $f_*\OO_X=\OO_S$, the canonical ring recovers $S$ and the fibration. The equivalence is linear over $S$ and the resulting map $g\colon Z\to S$ is smooth, by the arguments of \cite[\S\S2--3]{UP}. Those arguments use semiampleness and smoothness of the first fibration over a smooth canonical base. Each geometric fiber of $g$ is an abelian variety after choosing a point, since its perfect category is equivalent to that of the corresponding abelian fiber. Thus $Z$ is a torsor under an abelian scheme $B$ by \cite[Theorem 5.3]{LS}. Moreover $B_{S'}$ is constant on each connected component as a direct factor of $(U_A)_{S'}$ via $\sigma$, by rigidity of idempotents.
+
+It remains to compare absolute and relative lifts. For $h\colon D\to S$ equal to either fibration one has
+\[
+ H^0(S,T_S\otimes R^1h_*\OO_D)=0,
+\]
+since the second factor trivializes on $S'$ and this cover is étale. Leray gives an isomorphism in degree one and an injection in degree two for
+\[
+                     H^i(S,T_S)\longrightarrow H^i(D,h^*T_S).
+\]
+If $D$ lifts, then the absolute obstruction of $S$ pulls back to zero by functoriality, so $S$ lifts. Choose a lift. For a fixed lift of $D$ the obstruction to lifting $h$ belongs to $H^1(D,h^*T_S)$. Varying the lift of $S$ translates this class by the pullback of $H^1(S,T_S)$, as is seen by changing the overlap identifications by vector fields. Thus $h$ lifts for some choice of the base lift. The lifted morphism is smooth by flatness over the Witt vectors and the fiber criterion. Apply Theorem~\ref{th:fr} for this base lift and forget the resulting map.
+\end{proof}
+
+\begin{corollary}
+For the variety $X$ of \cite{Va}, every smooth projective $Z$ with $\Perf(Z)\simeq\Perf(X)$ fails to lift to $W_2(k)$, including over $\overline{\mathbb F}_2$.
+\end{corollary}
+\begin{proof}
+The splitting cover there is a product of finite étale covers of curves of genus at least two. Apply Theorem~\ref{th:abs} and \cite[Theorem A]{Va}.
+\end{proof}
+\begin{thebibliography}{AAFH}
+\bibitem[AAFH]{AAFH} N. Addington, B. Antieau, S. Frei and K. Honigs, \bibpaper{1906.02261}{Rational points and derived equivalence}
+\bibitem[AKW]{AKW} B. Antieau, D. Krashen and M. Ward, \bibpaper{1409.2580}{Derived categories of torsors for abelian schemes}
+\bibitem[La]{La} T. Lane, \bibpaper{2411.10274}{Semi-homogeneous sheaves and twisted derived categories}
+\bibitem[LS]{LS} B. Laurent and S. Schröer, \bibpaper{2101.10829}{Para-abelian varieties and Albanese maps}
+\bibitem[PR]{PR} B. Poonen and E. Rains, \bibpaper{1104.2105}{Self cup products and the theta characteristic torsor}
+\bibitem[UP]{UP} \emph{Untwisted partners of the nonliftable variety}, companion manuscript, preliminary version.
+\bibitem[Va]{Va} \emph{A nonliftable variety with liftable perfect category}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

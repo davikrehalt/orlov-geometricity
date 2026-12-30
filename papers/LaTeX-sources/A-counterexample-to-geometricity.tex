@@ -1,0 +1,932 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A counterexample to geometricity}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\tail}{\mathrm{s}}
+\newcommand{\head}{\mathrm{t}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\HHom}{\operatorname{Hom}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\kk}{\mathsf{k}}
+\newcommand{\triv}{\mathbf1}
+\newcommand{\Del}{\Delta}
+\title{A counterexample to geometricity}
+\hypersetup{pdftitle={A counterexample to geometricity}}
+\date{}
+\thanks{Preliminary manuscript, 21 December 2026. This argument is independent of the other manuscripts in the series and has not been independently reviewed.}
+\begin{document}
+\begin{abstract}
+We construct a smooth proper linear stable category with a split copy of
+$\ZZ/2$ in $K_{-1}$. Its two open pieces are Verdier quotients of categories
+with full exceptional collections. Their intersection is the category of
+perfect two-periodic complexes. Both restriction maps have image
+$2\ZZ$ on $K_0$. The two quotients arise from the same quiver with
+potential, with two choices of the cohomological grading.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Call a $k$-linear category geometric if it occurs as an admissible
+subcategory of $\Perf(X)$ for a smooth projective $k$-scheme $X$.
+Orlov asks whether a smooth proper nongeometric category exists
+\cite[Question~4.4]{Or}.
+
+\begin{mainthm}\label{th:main}
+Let $k$ be a field of characteristic different from two.
+There exists a small idempotent-complete smooth proper $k$-linear
+stable $\infty$-category $\C$ such that, for every $n\geq 1$, the comparison
+\[
+ K_{-n}(\C^{\otimes n})\longrightarrow
+ \KH_{-n}(\C^{\otimes n})\simeq\ZZ/2
+\]
+is split surjective. In particular $\C$ is not geometric.
+\end{mainthm}
+
+Indeed, nonconnective $K$-theory takes a semiorthogonal summand to a
+retract. The negative groups of a regular noetherian scheme of finite
+dimension vanish. This argument also excludes an admissible embedding
+into the perfect complexes of any smooth proper scheme.
+
+Here is the construction. Write $\cQ=\Perf(k[\beta^{\pm1}])$ with
+$|\beta|=2$. Take spherical objects $U_-$ and $U_+$ of dimensions
+$-1$ and $3$ in smooth proper categories $\D_-$ and $\D_+$.
+For either object put $\PP=\D/\thick(U)$. Restriction to $U$,
+followed by passage to the singularity category of its endomorphisms,
+gives a localization $p\colon\PP\to\cQ$. We form the pullback
+\begin{equation}\label{eq:pull}
+ \C=\PP_-\times_{\cQ}\PP_+ .
+\end{equation}
+In sufficiently negative degrees $p_-$ induces isomorphisms on
+maps and the maps on $\PP_+$ vanish. In sufficiently positive degrees
+the roles are reversed. This proves properness. Smoothness requires
+a separate calculation of the two mixed restrictions of the diagonal.
+
+For the objects constructed below, both $\D_\pm$ have full exceptional
+collections and
+\[
+ \chi(U_\pm,K_0(\D_\pm))=2\ZZ.
+\]
+The class in $K_{-1}$ is the boundary of the free rank-one object of
+$\cQ$. To realize the two Euler pairings, we first construct a graded
+representation which is a nondegenerate critical point modulo change of
+basis. A finite interval of the associated Ginzburg algebra retains the
+Serre pairing at this representation. The top self-extension has bidegree
+$(3,4)$. Reading the first degree gives $U_+$, and taking the difference
+of the degrees gives $U_-$.
+
+\subsection*{Conventions}
+All categories, functors and tensor products are $k$-linear. Small stable
+categories and Verdier quotients are idempotent-completed. A localization
+of small categories means a Verdier localization up to this completion.
+We write $\Map$ for the complex of maps and use cohomological degrees,
+so $H^j\Map(X,Y)$ consists of classes of maps $X\to Y[j]$.
+All tensor products, maps, pullbacks and quotients are derived.
+We write $(-)^\vee$ for $k$-linear duality.
+\section{The quotient by a spherical object}\label{sec:sphere}
+
+Let $\D$ be smooth and proper. For $d\in\{-1,3\}$ suppose $U\in\D$
+has endomorphism algebra
+\[
+ R=k\oplus k\epsilon,\qquad |\epsilon|=d,\qquad \epsilon^2=0.
+\]
+Suppose also that projection to $k\epsilon=k[-d]$ gives perfect pairings
+\begin{equation}\label{eq:pair}
+ \Map(X,U)\otimes_k\Map(U,X)\longrightarrow k[-d]
+ \qquad (X\in\D).
+\end{equation}
+These are the spherical hypotheses used here.
+For the algebra condition it suffices to give the indicated cohomology.
+Here is an explicit formality argument. Resolve $R$ by the free
+associative algebra on $b_j$ of degree $j(d-1)+1$, $j\geq1$, with
+$\partial b_j=\sum_{a+b=j}b_a b_b$ and $b_1\mapsto\epsilon$.
+All letters are odd. Words with index sum $j\geq2$ form an acyclic
+complex, since they correspond to subsets of the $j-1$ possible
+cuts and the differential inserts a cut with alternating signs.
+To map this resolution to the given endomorphism algebra, represent
+the nonunit by a cocycle and then extend one generator at a time.
+The obstruction in degree $j(d-1)+2$ vanishes for $j\geq2$.
+The resulting map is an equivalence.
+
+Let $\T=\Perf(R)$, identified with $\thick(U)$, and let $\cH$
+denote the category of right $R$-modules perfect over $k$.
+There is a commutative square
+\begin{equation}\label{eq:square}
+\begin{array}{ccc}
+ \D &\xrightarrow{\ X\mapsto M_X=\Map(U,X)\ }&\cH\\[-2pt]
+ \big\downarrow &&\big\downarrow\\
+ \PP=\D/\T&\xrightarrow{\quad p\quad}&\cH/\T .
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{lem:residue}
+There are equivalences
+\[
+ \cH\simeq \Perf(k[u]),\qquad \cH/\T\simeq
+ \Perf(k[u^{\pm1}]),\qquad |u|=1-d.
+\]
+The residue $k$ corresponds to the free $k[u]$-module.
+The right vertical functor in \eqref{eq:square} inverts $u$.
+\end{lemma}
+\begin{proof}
+A free resolution of the right residue module has generators $e_j$
+for $j\geq0$ of degree $j(d-1)$ with
+$\partial e_0=0$ and $\partial e_j=e_{j-1}\epsilon$ for $j>0$.
+A cocycle in the lowest nonvanishing degree $h$ of $M\in\cH$ for $d=-1$,
+or in the highest for $d=3$, extends to a map $k[-h]\to M$.
+Indeed the obstruction at step $j>0$ is in degree $h+j(d-1)+1$.
+Taking the cofiber for a nonzero class decreases total cohomology
+dimension by one. Thus $k$ generates.
+
+The shift $e_j\mapsto e_{j-1}$, with $e_0\mapsto0$, represents $u$.
+Its powers form a basis of self-extensions, by mapping the resolution
+to $k$. This identifies the $E_1$-algebra of endomorphisms with
+$k[u]$, giving the first equivalence. Under it $R$ goes to a shift
+of $k[u]/u$.
+In fact $R\simeq R^\vee[-d]$ as a right module by multiplication
+and projection to $\epsilon$, so $\Map_R(k,R)\simeq k[-d]$ over $k$.
+A generator is annihilated by $u$ in cohomology and hence extends from
+a free module to the cofiber of $u$, giving the asserted equivalence.
+Finally the kernel of inverting $u$ on all modules is generated under
+colimits by this cofiber. This follows by writing inversion as the
+telescope of multiplication by $u$.
+\end{proof}
+
+We identify the lower right corner with $\cQ$ by $u=\beta$ for $d=-1$
+and $u=\beta^{-1}$ for $d=3$. Every object of $\cQ$ is a finite
+sum of shifts of the free module. Indeed its graded cohomology is free
+on finitely many homogeneous generators, which lift to maps of modules.
+
+\begin{lemma}\label{lem:fib}
+For $X,Y\in\D$ and their images $\bar X,\bar Y\in\PP$, there is
+a fiber sequence
+\begin{equation}\label{eq:fiber}
+\Map_\D(X,Y)\longrightarrow
+\Map_\PP(\bar X,\bar Y)\oplus\Map_{\cH}(M_X,M_Y)
+\longrightarrow \Map_{\cQ}(p\bar X,p\bar Y),
+\end{equation}
+where the last map is the difference.
+\end{lemma}
+
+\begin{proof}
+The fiber of the map from $\D$ to its quotient on mapping complexes is
+\[
+ M_Y\otimes_R\Map_\D(X,U).
+\]
+Indeed, in $\Ind\D$ the colocalization of $Y$ in $\Ind\T$ is
+$M_Y\otimes_R U$. Map out of the compact object $X$.
+Applying the same argument in $\Ind\cH$ gives the fiber
+$M_Y\otimes_R\Map_R(M_X,R)$. The comparison of these two fibers is
+induced by composition
+\[
+ \Map_\D(X,U)\longrightarrow\Map_R(M_X,R)
+ \simeq M_X^\vee[-d].
+\]
+This is an equivalence by \eqref{eq:pair}. In the second calculation
+$M_X$ is compact in $\Ind\cH$, as required. No compactness of $M_X$
+in $\Mod_R$ is used.
+\end{proof}
+
+\begin{proposition}\label{prop:tails}
+Write $\sigma=-1$ for $d=-1$ and $\sigma=1$ for $d=3$.
+For each $x,y\in\PP$ the groups $H^i\Map_\PP(x,y)$ are finite
+dimensional. They vanish for $\sigma i\ll0$, and
+\begin{equation}\label{eq:tail}
+ H^i\Map_\PP(x,y)\longrightarrow H^i\Map_{\cQ}(px,py)
+\end{equation}
+is an isomorphism for $\sigma i\gg0$.
+If $p$ is nonzero, it is a localization.
+\end{proposition}
+
+\begin{proof}
+For perfect $k[u]$-modules, inverting $u$ is an isomorphism on maps
+in degrees far in the direction of $|u|$, and the source vanishes far
+in the opposite direction. This holds for free modules and passes to
+finite constructions and retracts. Now use \eqref{eq:fiber} and
+properness of $\D$, then pass to retracts.
+
+Choose an even $i$ with $\sigma i$ sufficiently large that
+multiplication by $\beta^{i/2}$ on $py$ lifts to $s\colon y\to y[i]$.
+In $\Ind\PP$ form the telescope of the shifts of $s$,
+\[
+ y^\prime=\colim\big(y\longrightarrow y[i]\longrightarrow
+ y[2i]\longrightarrow\cdots\big).
+\]
+The cofiber of $y\to y^\prime$ is generated under colimits by
+$\ker p$. For each $x\in\PP$, compactness and \eqref{eq:tail} give
+\[
+ \Map(x,y^\prime)\simeq\colim_n\Map_{\PP}(x,y[ni])
+ \xrightarrow{\ \sim\ }\colim_n\Map_{\cQ}(px,py[ni])
+ \simeq\Map_{\cQ}(px,py).
+\]
+Indeed the comparison is eventually an isomorphism in each fixed
+degree and the transitions on the right are equivalences.
+In particular $y^\prime$ is right orthogonal to $\ker p$, so this
+computes maps in the quotient by $\ker p$. The induced functor from
+that quotient is fully faithful. Every nonzero object of $\cQ$
+generates it up to summands.
+\end{proof}
+\section{Gluing and the diagonal}\label{sec:glue}
+
+Take two pairs as in Section~\ref{sec:sphere}, with $d_-=-1$ and
+$d_+=3$. Suppose $p_-$ and $p_+$ are nonzero. Let $\C$ be
+\eqref{eq:pull}, with projections $j_i\colon\C\to\PP_i$
+for $i\in\{-,+\}$. Its objects are triples $(x_-,x_+,\alpha)$ with
+$\alpha\colon p_- x_-\simeq p_+ x_+$.
+
+\begin{lemma}\label{lem:cover}
+The projections $j_i$ are localizations. Their kernels are mutually
+orthogonal in both orders. For $i\ne j$, the projection $j_i$
+identifies $\ker j_j$ with $\ker p_i$.
+\end{lemma}
+\begin{proof}
+Write hats for Ind-completions and for extensions preserving colimits.
+First form
+\[
+ \E=\widehat{\PP}_-\times_{\widehat{\cQ}}\widehat{\PP}_+.
+\]
+Colimits are computed on each component. The projections
+$J_i\colon\E\to\widehat{\PP}_i$ have fully faithful right adjoints
+$J_{i,*}$, since the localizations $\widehat p_i$ do. Explicitly
+\begin{equation}\label{eq:cross}
+ J_i J_{i,*}=\id,\qquad
+ J_i J_{j,*}=\widehat p_{i,*}\widehat p_j\quad(i\ne j).
+\end{equation}
+The right adjoints preserve colimits, as each $\widehat p_i$ preserves
+compact objects. The kernel of $J_j$ consists of $\ker\widehat p_i$
+placed on the $i$-th component, with zero on the other. It is generated
+under colimits by the corresponding small kernel.
+
+The objects of $\C$ are compact in $\E$ by the pullback formula for
+maps. For every $x\in\PP_i$, the object $x\oplus x[1]$ belongs
+to $j_i(\C)$. Indeed $p_i x$ is a summand of some $p_j y$.
+The cofiber of the projector to its complement is
+$p_i x\oplus p_i x[1]$. This cofiber belongs to the image of $p_j$,
+since the quotient before idempotent completion is full and stable.
+
+An object of $\E$ right orthogonal to $\C$ is therefore right orthogonal
+to the kernel of $J_i$. It lies in the image of $J_{i,*}$, and its
+$i$-th component vanishes by the preceding lifts. Thus
+$\E\simeq\Ind\C$. Restricting these localizations with compactly
+generated kernels to compact objects proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:finite}
+Let $B$ be a smooth $E_1$-algebra over $k$ with graded right
+noetherian cohomology. A right $B$-module $M$ with finitely generated
+cohomology over $H^*B$ is perfect.
+\end{lemma}
+\begin{proof}
+Call a morphism a ghost if it is zero on cohomology. Smoothness
+gives a uniform bound $l$ such that every composite of $l$ ghosts
+is zero. Indeed the diagonal is a retract of a finite extension of
+shifts of the free bimodule. Tensor that expression on the left with
+an arbitrary right module. The free bimodule contributes a sum of
+shifts of $B$, since complexes over $k$ split. One ghost out of
+such a sum is zero, and the bounds add in a cofiber sequence by
+factoring the first composite through the cofiber.
+
+Set $M_0=M$. Choose a finite sum of shifts of $B$ mapping onto the
+cohomology of $M_r$, and take its cofiber $M_{r+1}$. The new
+cohomology is finitely generated by noetherianity. Each map
+$M_r\to M_{r+1}$ is a ghost. Consequently $M\to M_l$ is zero,
+so $M$ is a summand of its fiber, a perfect module.
+\end{proof}
+
+\begin{proposition}\label{prop:glue}
+The category $\C$ is smooth and proper.
+\end{proposition}
+\begin{proof}
+For two triples $x,y$ the mapping complex is the fiber of
+\[
+ \Map_{\PP_-}(x_-,y_-)\oplus\Map_{\PP_+}(x_+,y_+)
+ \longrightarrow\Map_{\cQ}(p_-x_-,p_-y_-),
+\]
+with the second term on the left transported by the chosen
+identifications. By Proposition~\ref{prop:tails} this is a map of
+degreewise finite cohomology which is an isomorphism on cohomology
+for $|i|$ large. This proves properness.
+
+\smallskip
+\noindent\emph{Detection of compactness.}
+Suppose two localizations of a small category have orthogonal kernels
+in both orders. Their extensions $L_1,L_2$ to Ind-categories jointly
+detect compactness. To see this, let $A$ have compact images.
+For a variable target $B$ use the fiber sequence
+\[
+ B'\longrightarrow B\longrightarrow L_{1,*} L_1 B .
+\]
+The fiber $B'$ belongs to $\ker L_1$ and is $L_2$-local. Indeed
+the two kernels are generated by mutually orthogonal compact objects.
+Both outside terms preserve filtered colimits in $B$, since the
+right adjoints preserve colimits. Mapping from $A$ into the last
+term is computed from $L_1 A$, and into the first from $L_2 A$.
+This proves the assertion.
+
+The two localizations of Lemma~\ref{lem:cover} retain this property
+on taking opposites or tensoring with any small $k$-linear category.
+For the tensor assertion, quotienting kills exactly the thick
+subcategory generated by the elementary tensors with the kernel,
+by the universal property of the tensor product and of the quotient.
+Orthogonality follows on elementary tensors. Applying detection
+in each variable shows that compactness of the diagonal
+$\Del_\C(x,y)=\Map_\C(x,y)$ may be checked on the four extensions
+along $j_i^{\op}\otimes j_j$.
+
+\smallskip
+\noindent\emph{The four extensions.}
+Here extension of bimodules is left Kan extension. Extending the
+first variable sends the representable $\Map_\C(-,y)$ to
+$\Map_{\PP_i}(-,j_i y)$. For the second variable, extension of
+a covariant exact functor $F$ along $j_j$ takes the value
+$\widehat F(J_{j,*} b)$ at $b\in\PP_j$. This formula holds on
+corepresentables by adjunction, hence on all functors by colimits.
+By \eqref{eq:cross} the four bimodules are
+\begin{equation}\label{eq:four}
+ (a,b)\longmapsto
+ \begin{cases}
+   \Map_{\PP_i}(a,b), &i=j,\\
+   \Map_{\cQ}(p_i a,p_j b), &i\ne j .
+ \end{cases}
+\end{equation}
+The same calculation for any single localization shows that it sends
+the diagonal to the diagonal on extending in both variables.
+Extension preserves compactness, since restriction preserves colimits.
+Thus $\PP_i$ is smooth as a localization of $\D_i$, giving the two
+diagonal cases of \eqref{eq:four}.
+
+\smallskip
+\noindent\emph{The mixed bimodules.}
+Choose a generator $G_i$ of $\PP_i$ and put $B_i=\End(G_i)$.
+Such generators are obtained from finite generators of $\D_i$,
+which exist by compactness of the diagonal and properness.
+Write $\sigma_-=-1$ and $\sigma_+=1$.
+For $r$ sufficiently large choose
+\[
+ z_i\in H^{2\sigma_i r}B_i
+ \quad\text{lifting}\quad
+ \beta^{\sigma_i r}\id_{p_i G_i}.
+\]
+This element is central in graded cohomology. In fact for every
+nonzero homogeneous $a\in H^*B_i$ the signed degree
+$\sigma_i |a|$ has a common lower bound. Thus one $r$ puts all
+products $z_i a$ and $a z_i$ in the range of injectivity in
+\eqref{eq:tail}, and their images agree. Multiplication by $z_i$
+is an isomorphism sufficiently far in that direction. It follows
+that $H^* B_i$ is finite over $k[z_i]$.
+
+The algebra for a mixed bimodule is a tensor product of one of the
+$B_i$ with the opposite of the other. It is smooth. Its cohomology
+is finite over the central polynomial ring $k[z_-,z_+]$, hence
+noetherian. The cohomology of
+$\Map_{\cQ}(p_iG_i,p_jG_j)$ is finite over $k[\beta^{\pm1}]$,
+and the two central variables act by $\beta^{-r}$ and $\beta^r$.
+It is therefore finite over the same polynomial ring.
+Lemma~\ref{lem:finite} gives compactness in both mixed cases.
+This proves smoothness.
+\end{proof}
+\section{The boundary of a free periodic module}\label{sec:kt}
+
+Write $K$ for nonconnective algebraic $K$-theory and
+\[
+ \KH(\A)=\big|[q]\longmapsto
+ K(\A\otimes\Perf(k[\Delta^q]))\big|
+\]
+for homotopy $K$-theory. We use localization for $K$
+\cite[\S\S5,9]{BGT}, hence also for $\KH$, and polynomial homotopy
+invariance of $\KH$ \cite[\S\S5--6]{Ta}. Over a field
+$\KH(k)=K(k)$ is connective by regularity. The only contractions
+used below scale a single generator to zero.
+
+\begin{proposition}\label{prop:K}
+Suppose each $\D_i$ has a full exceptional collection and
+\begin{equation}\label{eq:even}
+ \chi(U_i,K_0(\D_i))=2\ZZ .
+\end{equation}
+Then $p_i$ is nonzero and has image $2\ZZ$ on $K_0$ under the
+identification $K_0(\cQ)=\ZZ$ given by the free module.
+The category \eqref{eq:pull} satisfies Theorem~\ref{th:main}.
+\end{proposition}
+
+\begin{proof}
+For either sign, scaling $\epsilon$ and $u$ to zero gives
+\[
+ \KH(\T)\simeq K(k),\qquad \KH(\cH)\simeq K(k)
+\]
+by Lemma~\ref{lem:residue}. The free $R$-module and the residue
+module, respectively, give the generators. The map
+$K_0(\cH)\to\KH_0(\cH)=\ZZ$ is Euler characteristic over $k$.
+Indeed the construction by cofibers in Lemma~\ref{lem:residue}
+expresses every class as its Euler characteristic times the residue
+class. Since $\chi_k(R)=0$, localization gives
+\[
+ K_0(\cQ)\xrightarrow{\sim}\KH_0(\cQ)=\ZZ
+\]
+with generator the image of the residue. Here $K_0(\cQ)=\ZZ$
+also follows directly by taking even rank minus odd rank.
+Since $\KH_{-1}(\T)=0$ we have a surjection
+\[
+ K_0(\D)=\KH_0(\D)\longrightarrow\KH_0(\PP).
+\]
+The equality uses the exceptional collection. The composite to
+$\KH_0(\cQ)$ is $[X]\mapsto\chi(U,X)$ by \eqref{eq:square}.
+Consequently the image of $K_0(\PP)$ in $K_0(\cQ)$ is contained
+in $2\ZZ$, and the objects from $\D$ give all of $2\ZZ$.
+This proves the first assertion.
+
+For $F=K$ or $\KH$, Lemma~\ref{lem:cover} supplies a fiber sequence
+\begin{equation}\label{eq:mv}
+ F(\C)\longrightarrow F(\PP_-)\oplus F(\PP_+)
+ \xrightarrow{\,F(p_-)-F(p_+)\,} F(\cQ).
+\end{equation}
+Indeed the two vertical localizations in the pullback square have
+the same kernel. The sequence persists after tensoring all four
+categories with any $\A$, since tensor products preserve exact
+sequences of small stable categories. In particular, the boundary
+of the free module has order two in $K_{-1}(\C)$.
+
+For clarity we give the calculation with coefficients. Suppose
+$\KH_j(\A)=0$ for $j<b$ and put $L=\KH_b(\A)$.
+The contractions just used work after tensoring with $\A$. Thus
+$\KH(\T\otimes\A)$ and $\KH(\cH\otimes\A)$ are both $\KH(\A)$.
+In these coordinates the map between them is zero on homotopy
+groups. Indeed $R$ has a filtration as an $R$-module with quotients
+$k[-d]$ and $k$, and the induced maps add by additivity.
+Hence $\KH(\cQ\otimes\A)$ vanishes below $b$ and in degree $b$
+is $L$ by tensoring with the free periodic module.
+
+Likewise $\KH(\PP_i\otimes\A)$ vanishes below $b$, and in degree
+$b$ is a quotient of a sum of copies of $L$ indexed by the exceptional
+objects of $\D_i$. On each copy the composite to $L$ multiplies by
+$\chi(U_i,X)$ for that exceptional object $X$. This follows by
+expressing $M_X$ by successive residue modules as above and applying
+additivity with coefficients. By \eqref{eq:even} the image is $2L$.
+Sequence \eqref{eq:mv} gives
+\begin{equation}\label{eq:last}
+ \KH_j(\C\otimes\A)=0\quad(j<b-1),\qquad
+ \KH_{b-1}(\C\otimes\A)=L/2L.
+\end{equation}
+
+Start with $\A=\Perf(k)$ and $b=0$, and iterate \eqref{eq:last}.
+At every step a lift in $K_b(\A)$ of a generator of $L$ gives a
+lift of the next generator. Tensor it with the free periodic module
+and apply the boundary in \eqref{eq:mv} for $K$. Twice this boundary
+is zero. In fact the maps obtained by tensoring with
+$p_i\bar X$ act on the image of $K_b(\A)$ in $K_b(\cQ\otimes\A)$
+by the indicated Euler multiples, since $p_i\bar X$ splits into
+shifts of the free module. Those multiples generate $2\ZZ$.
+This proves the splitting in all degrees claimed.
+\end{proof}
+\section{A critical representation of even dimension}\label{sec:tan}
+
+It remains to construct the two spherical objects. Everything in this
+section concerns ordinary vector spaces with an auxiliary integer
+weight. For a weight-graded space $E$ write $[E](t)$ for its Laurent
+character. Paths are composed from right to left.
+
+Put $S=ke_1\oplus ke_2$ and $V=V_1\oplus V_2$, with
+\[
+ [V_1]=2,\qquad [V_2]=1+t .
+\]
+Fix homogeneous bases. We construct a two-vertex quiver $Q$ and a
+representation $\rho$ on $V$ respecting the weights. First take six
+arrows acting by zero.
+\[
+\begin{array}{c|rrrr}
+   \text{arrow}&1\to2&1\to1&2\to2&2\to2\\ \hline
+   \text{weight}&-2&-3&0&-1\\
+   \text{multiplicity}&1&1&1&3
+\end{array}
+\]
+For every matrix unit of $\End_k(V)$ from $V_i$ to $V_j$ add
+one arrow $i\to j$ acting by that matrix unit. Its weight $w$ is
+the weight of the output vector minus that of the input vector.
+For each such arrow add a distinct arrow $j\to i$ of weight $-4-w$
+acting by zero. This finishes the list of $38$ arrows.
+In particular $kQ\to\End_k(V)$ is onto.
+
+Write $s(a),t(a)$ for the source and target of $a$.
+Set
+\[
+ \mathfrak g=\End_S(V),\quad
+ E=\bigoplus_{a\in Q_1}\Hom_k(V_{s(a)},V_{t(a)}),\quad
+ T=E/\im(\delta),
+\]
+where $\delta(h)_a=h_{t(a)}\rho(a)-\rho(a)h_{s(a)}$.
+A variation at $a$ taking weight $i$ to weight $j$ has weight
+$j-i-w(a)$. With this convention $\delta$ has weight zero.
+Its kernel consists of scalars.
+
+\begin{lemma}\label{lem:char}
+The character of $T$ satisfies $[T](t)=t^4[T](t^{-1})$.
+\end{lemma}
+\begin{proof}
+An arrow $a$ contributes
+$t^{-w(a)}[V_{t(a)}](t)[V_{s(a)}](t^{-1})$ to $[E]$.
+For the six initial arrows, subtracting $[\mathfrak g]-1$ gives
+\begin{align*}
+ &2t^2(1+t)+4t^3+(1+3t)(2+t+t^{-1})-(6+t+t^{-1})+1\\
+ &\hspace{40mm}=6t+5t^2+6t^3 .
+\end{align*}
+Each added pair contributes $f(t)+t^4f(t^{-1})$ for the character
+$f$ of its first arrow.
+\end{proof}
+
+A potential is a linear combination of cyclic paths. Its trace
+on representations is a polynomial on the affine space of arrow
+matrices. We only use its value and derivatives at $\rho$.
+
+\begin{lemma}\label{lem:hessian}
+There is a potential $W$ of weight $-4$ and path length at most six
+such that $\rho$ is critical for $\Tr W$ and the radical of its
+Hessian at $\rho$ is exactly $\im(\delta)$.
+\end{lemma}
+\begin{proof}
+Choose a nondegenerate symmetric form on $T$ pairing only weights
+whose sum is four. This is possible by Lemma~\ref{lem:char}, with any
+nonsingular symmetric form on weight two. Let $q$ be half its quadratic
+evaluation, pulled back to $E$.
+
+Let $I$ be the kernel of $kQ\to\End_k(V)$. A set of homogeneous
+relations $f$ of length at most two is given by the arrows acting
+by zero, the matrix-unit multiplication table, and the two relations
+expressing $e_i$ as a sum of diagonal matrix units. These generate
+$I$ since every path reduces modulo them to a linear combination of
+the sixteen matrix units.
+
+The linear maps $D_\rho f$ on $E$ annihilate $\im(\delta)$ and
+jointly separate $T$. Indeed, a variation annihilated by all of them
+induces a derivation of $\End_k(V)$ vanishing on $S$. Every derivation
+of a full matrix algebra is inner, and an implementer here commutes
+with $S$. Thus the variation lies in $\im(\delta)$.
+
+The entries of $D_\rho f$ therefore span $T^\vee$. An entry with
+output and input weights $b,c$ is supported on variations of weight
+$b-c-w(f)$. Express $q$ in products of entries of $D_\rho f$ and
+$D_\rho g$, keeping terms for which the two variation weights sum
+to four. Each product is the quadratic term at $\rho$ of
+\[
+               \Tr(f\,M\,g\,N)
+\]
+for matrix-unit arrows $M,N$ selecting the two entries. Indeed both
+$f$ and $g$ vanish at $\rho$, so the arrows $M,N$ contribute just
+their values to this term. If the two entries are indexed by
+$(i,j)$ and $(l,m)$, take $M$ and $N$ acting by the units
+$E_{jl}$ and $E_{mi}$. The weight of the cyclic word is minus
+the sum of the two variation weights, hence $-4$. The length bound
+is $2+1+2+1$. Summing with the coefficients of $q$ gives $W$.
+Its constant and linear terms vanish at $\rho$, and its Hessian
+is the prescribed form.
+\end{proof}
+\section{A finite interval and the Serre pairing}\label{sec:window}
+
+Keep the weight grading. We now add a cohomological degree $q$.
+Form the uncompleted Ginzburg algebra for $(Q,W)$
+\cite{Gi,Ky}. We give all formulas needed in the proof. The
+underlying graded algebra $A$ is freely generated over $S$ by the
+arrows $a$ of $Q$, new opposite arrows $a^*$, and a loop $\tau_i$
+at each vertex. We also give each generator a positive integral
+filtration degree $\ell$, extended additively to paths. Take $N=7$.
+\[
+\begin{array}{c|rrr}
+ g&q(g)&w(g)&\ell(g)\\ \hline
+ a&0&w(a)&1\\
+ a^*&-1&-4-w(a)&N-1\\
+ \tau_i&-2&-4&N
+\end{array}
+\]
+The differential is the derivation of cohomological degree one
+specified by
+\begin{equation}\label{eq:ginz}
+ \partial a=0,\qquad
+ \partial a^*=\partial_a W,\qquad
+ \partial\tau_i=e_i\sum_{a\in Q_1}(aa^*-a^*a)e_i.
+\end{equation}
+Here $\partial_a$ deletes each occurrence of $a$ in a cyclic word
+and reads the remaining path starting at the cut. The identity
+$\sum_a[a,\partial_aW]=0$ gives $\partial^2=0$. The differential
+preserves weight. It strictly lowers $\ell$ on the $a^*$ since
+$\partial_aW$ has length at most five. The representation $\rho$
+extends to $A$ by zero on the new generators. Indeed the equations
+$\rho(\partial_a W)=0$ express criticality of $\Tr W$ under variation
+of each arrow, by the matrix trace pairing.
+
+Let $F_m A$ be the span of paths of filtration degree at most $m$,
+zero for $m<0$. Define a finite linear category $\cW$ with objects
+$(i,s)$ for $i=1,2$ and $0\leq s\leq N$, and mapping complexes
+\[
+             \cW((i,s),(j,t))=e_j F_{t-s} A\, e_i
+\]
+with composition inherited from $A$. Use covariant modules and
+write $P_{i,s}=\cW((i,s),-)$ for their representables.
+Let $U$ have value $V_i$ at $(i,s)$ with structure maps given by
+$\rho$. In particular the length-zero paths between successive
+copies of one vertex act by identities.
+
+We consider all weights of maps of modules. Forgetting weights gives
+the ordinary mapping complex, since the resolutions below are finite.
+A bidegree will always list cohomological degree first.
+
+\begin{proposition}\label{prop:window}
+The module $U$ is perfect. Its self-extensions have dimension one in
+bidegrees $(0,0)$ and $(3,4)$ and vanish elsewhere. A nonzero trace in
+bidegree $(3,4)$ induces perfect composition pairings with every
+representable $P_{i,s}$.
+\end{proposition}
+
+\begin{proof}
+\emph{The resolution.}
+Use the two terms $L_1\xrightarrow{\lambda}L_0$ which in layer $t$
+have underlying graded spaces
+\begin{align}
+ L_0(t)&=F_t A\otimes_S V,\notag\\
+ L_1(t)&=\bigoplus_g
+ F_{t-\ell(g)} A e_{t(g)}\otimes_k k\{g\}\otimes_k V_{s(g)},\label{eq:terms}\\
+ \lambda(b\otimes g\otimes v)&=bg\otimes v-b\otimes\rho(g)v .
+ \notag
+\end{align}
+Here $g$ runs over all three kinds of generators, $k\{g\}$ is placed
+in its indicated bidegree, and the idempotents on the left select
+vertices in the layer. The sequence
+\[
+ 0\longrightarrow L_1(t)\xrightarrow{\lambda}L_0(t)
+       \xrightarrow{\rho} V\longrightarrow0
+\]
+is exact on graded spaces. Every nonempty path has a unique rightmost
+letter. The first term of $\lambda$ accounts for that path and the
+second has fewer letters.
+
+For a path $w$ put
+\[
+ \nabla_\rho(w)(v)=
+    \sum_{w=b g c} b\otimes g\otimes \rho(c)v ,
+\]
+summing over a single marked letter. This satisfies
+$\lambda\nabla_\rho(w)(v)=w\otimes v-1\otimes\rho(w)v$.
+Give $L_1$ the differential specified on its generating vectors by
+\begin{equation}\label{eq:marked}
+ \partial(1\otimes g\otimes v)=\nabla_\rho(\partial g)(v)
+\end{equation}
+and the module rule. This stays in \eqref{eq:terms}, commutes with
+$\lambda$ by the displayed telescoping identity, and squares to zero
+by injectivity. In particular the sequence gives a resolution of $U$
+by the cofiber of $\lambda$. Its terms are perfect. Indeed $L_0$ is
+a sum of representables in layer zero with coefficients $V_i$.
+Filtering the new generators of $L_1$ in the order $a,a^*,\tau_i$
+gives representables in layers $\ell(g)$ with the indicated coefficient
+spaces, by \eqref{eq:marked}.
+
+\smallskip
+\noindent\emph{Self-extensions.}
+Mapping this resolution to $U$ gives the four-term complex, in
+degrees zero through three,
+\begin{equation}\label{eq:crit}
+ \mathfrak g\xrightarrow{\ \delta\ } E
+ \xrightarrow{\ \operatorname{Hess}_\rho(\Tr W)\ } E^\vee
+ \xrightarrow{\ \delta^\vee\ } \mathfrak g^\vee .
+\end{equation}
+In this formula add four to the weights on both dual terms.
+To check the differentials, precomposing with $\lambda$ gives the
+difference of the two actions on a variation of basis. Marking one
+letter of $\partial_a W$ gives its derivative on arrow variations,
+which is the middle map under the trace pairing. Marking $a^*$ in
+$\partial\tau_i$ gives the $i$-th component of
+$\sum_a(\rho(a)b_{a^*}-b_{a^*}\rho(a))$, the transpose of the
+first map. Signs common to a differential can be absorbed in its
+target. This proves \eqref{eq:crit}. By Lemma~\ref{lem:hessian} its
+only cohomology consists of the scalars in degree zero and their
+dual in degree three. A trace for the latter is the sum of the
+matrix traces on the two loop components.
+
+\smallskip
+\noindent\emph{The pairing.}
+Fix a vertex $i$. Let $H_s$ be the complex obtained by mapping
+the resolution to $P_{i,s}$. Length-zero paths give inclusions
+\[
+                    H_N\subset H_{N-1}\subset\cdots\subset H_0 .
+\]
+The term from $L_0$ occurs only for $s=0$ and is $V_i^\vee$.
+The term from the letter $g$ is
+\begin{equation}\label{eq:piece}
+ \Hom_k\big(k\{g\}\otimes V_{s(g)},\
+                e_{t(g)} F_{\ell(g)-s} A e_i\big)[-1].
+\end{equation}
+For $s=N$ only $g=\tau_i$ remains, giving $V_i^\vee$ placed in
+bidegree $(3,4)$.
+
+We check that $H_{s+1}\to H_s$ is a quasi-isomorphism for $s<N$.
+In the quotient keep only paths of degree exactly $\ell(g)-s$
+in \eqref{eq:piece}. Terms involving $\partial a^*$ disappear by
+strict decrease of filtration degree. In \eqref{eq:marked}, evaluating
+a suffix of positive filtration degree also strictly decreases the
+filtration degree available for the output path. Thus only terms
+with empty suffix survive.
+
+For $0<s<N$ the output paths all have filtration degree less than
+$N$, so their induced internal differential is zero. The differential
+from the terms $a,a^*$ to the loop terms prefixes the complementary
+letter $a^*,a$ respectively, with a sign. It is an isomorphism of the
+corresponding summands, with cohomological degree one. Indeed each
+path of degree $N-s$ in a loop term is nonempty and begins on the
+left with exactly one such letter. Removing it leaves a path
+of degree $\ell(g)-s$ in the term for its partner $g$, with the same
+input vector space $V_{s(g)}$. This accounts for every basis path once.
+
+For $s=0$ there is the additional path $\tau_i$ in the loop term.
+The map from the vertex summand $V_i^\vee$ projects isomorphically
+onto this component by the first term of $\lambda$.
+The vertex summand together with its differential image is a
+contractible subcomplex. Quotienting it out removes the vertex and
+the single path $\tau_i$. All other output paths have zero induced
+internal differential, and the same prefix bijection applies.
+This proves acyclicity in each case.
+
+At $s=N$, composition of the functional in $H_N$ with a vector
+in $\Map(P_{i,N},U)=V_i$ gives a rank-one endomorphism at the loop
+$\tau_i$. Its trace is evaluation. The comparison
+$P_{i,N}\to P_{i,s}$ induces the quasi-isomorphism just proved in
+one variable and the identity on $V_i$ in the other. Naturality gives
+the required perfect pairing at every layer.
+\end{proof}
+\section{The two gradings}\label{sec:end}
+
+Retain the category $\cW$ and the module $U$ of
+Section~\ref{sec:window}. First forget weights and keep the ordinary
+cohomological degree. This gives $\cW_+$ and $U_+$. For $\cW_-$ and
+$U_-$ give an element of bidegree $(q,w)$ the new cohomological
+degree $q-w$. Keep the differential and use the product
+\begin{equation}\label{eq:koszul}
+                  b*a=(-1)^{w(b)q(a)}ba .
+\end{equation}
+Use the same rule for module actions. The exponent makes the product
+associative and gives the Leibniz rule in the new degree. Equivalently,
+this is monoidal totalization, with the sign for interchanging the
+weight of the first factor and the cohomological degree of the second.
+
+Write $|a|'=q(a)-w(a)$. The sign for maps of \emph{left modules}
+uses the new degree of the input. For a map $f$ of bidegree $(q,w)$
+in the complex of maps set
+\[
+             \widetilde f(v)=(-1)^{w|v|'}f(v).
+\]
+Indeed, expanding $\widetilde f(a*v)$ and using
+$f(av)=(-1)^{q q(a)}af(v)$ gives the sign exponent
+$w(|a|'+|v|')+w(a)q(v)+q q(a)$. Modulo two this is
+$(q-w)|a|'+w|v|'+w(a)(q+q(v))$, as required for
+$(-1)^{(q-w)|a|'}a*\widetilde f(v)$.
+Since the differential raises $|v|'$ by one and preserves weight,
+\[
+ \partial\widetilde f=\widetilde{\partial f},\qquad
+ \widetilde g\circ\widetilde f=
+       (-1)^{w(g)|f|'}\widetilde{g\circ f}.
+\]
+The latter sign describes composition in the complexes of module maps.
+The resulting comparison on mapping complexes is an equivalence for
+the perfect sources used above.
+Indeed the construction takes a representable with coefficients in a
+bigraded complex to the corresponding representable with totalized
+coefficients, by the sign in \eqref{eq:koszul}. The comparison follows
+for representables and then for the finite filtration of the resolution.
+In particular the nonzero pairings of complementary bidegrees in
+Proposition~\ref{prop:window} remain perfect, as the sign is constant
+on each pair of homogeneous summands.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $\D_\pm$ to be the categories of perfect covariant modules
+over $\cW_\pm$. In either grading the representables in decreasing
+order of layer, with either order within one layer, form a full
+exceptional collection. The mapping complexes are finite. This gives
+smoothness and properness directly, since the finite directed bar
+resolution of the diagonal has only finitely many nonidentity steps.
+
+Proposition~\ref{prop:window} and \eqref{eq:koszul} give the top
+self-extension of $U_+$ in degree $3$ and that of $U_-$ in degree
+$3-4=-1$. Composition with its trace gives \eqref{eq:pair} on every
+representable and hence on every perfect module. Finally
+\[
+\begin{array}{c|rr}
+                 & i=1&i=2\\ \hline
+ \chi(P_{i,s},U_+)&2&2\\
+ \chi(P_{i,s},U_-)&2&0
+\end{array}
+\]
+by evaluation at $(i,s)$. The zero in the table comes from the
+two weights $0,1$ in $V_2$. Since the spherical dimensions are odd,
+$\chi(U_\pm,P_{i,s})=-\chi(P_{i,s},U_\pm)$ by \eqref{eq:pair}.
+The Euler images are therefore exactly $2\ZZ$. Propositions
+\ref{prop:glue} and \ref{prop:K} applied to these two pairs give
+all assertions.
+\end{proof}
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. J. Blumberg, D. Gepner and G. Tabuada,
+\bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[Gi]{Gi} V. Ginzburg,
+\bibpaper{math/0612139}{Calabi--Yau algebras}
+\bibitem[Ky]{Ky} B. Keller,
+\bibpaper{0908.3499}{Deformed Calabi--Yau completions}
+\bibitem[Or]{Or} D. Orlov,
+\href{https://arxiv.org/pdf/1402.7364\#page=26}{\emph{Geometric noncommutative schemes}, Definition 4.3 and Question 4.4} in \arxiv{1402.7364}.
+\bibitem[Ta]{Ta} G. Tabuada,
+\bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\end{thebibliography}
+\end{document}

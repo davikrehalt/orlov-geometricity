@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{The order of the shifts}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\sig}{\epsilon}
+\title[The order of the shifts]{The order of the shifts in dimension one}
+\hypersetup{pdftitle={The order of the shifts in dimension one}}
+\date{}
+\thanks{Preliminary manuscript. We use the duality of \cite{DE} and the one-vertex calculation of \cite{OD,CW}.}
+\begin{document}
+\begin{abstract}
+Let $M$ be an exceptional degreewise finite object in the Ind-completion of a smooth proper linear stable category with Serre functor the shift by one. For a compact object at the mouth of an Auslander--Reiten tube, consider the integers $i$ with multiplicity $\dim\Hom(X,M[i])$. We construct a cyclic order on these occurrences. The order results from simultaneous evaluation at any finite set of shifts. On erasing vertices the labels on a directed path compose by a cofiber, and the dimensions of maps to the resulting object count the erased occurrences in the open arc.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic zero and $\C$ a small idempotent-complete smooth proper $k$-linear stable $\infty$-category with Serre functor identified with $[1]$. We use cohomological degrees, $\Hom=\Ext^0$, and put
+\[
+         \Lf=\{Y\in\Ind\C\mid\dim\Hom(T,Y)<\infty
+                                      \text{ for all }T\in\C\}.
+\]
+Suppose $M\in\Lf$ satisfies $\Ext^*(M,M)=k$ concentrated in degree zero. In particular $M$ cannot be compact. We require that it be unbounded on both sides on a generator. Put
+\[
+       M_i=M[i],\qquad U_i(X)=\Hom(X,M_i)^\vee,\qquad
+                             v_i(X)=\dim U_i(X)
+\]
+for $X\in\C$. By a mouth we mean the first object on a ray as in \cite[Theorem A]{TF}. We consider the objects detected by at least one $U_i$.
+
+\begin{mainthm}\label{vi:order}
+For a mouth $X$ there is a cyclically ordered set $P(X)$ with a map to $\ZZ$ whose fiber $P_i(X)$ has size $v_i(X)$. For every finite $I\subset\ZZ$ meeting the image, form
+\begin{equation}\label{vi:cof}
+  N_I(X)=\cofib\left(X\xrightarrow{\ev}
+                  W_I(X)=\bigoplus_{i\in I}M_i\otimes_k U_i(X)\right).
+\end{equation}
+Its indecomposable summands, with multiplicity, are indexed by the consecutive pairs of occurrences over $I$ in their cyclic order. For a single occurrence take the pair from that occurrence to itself. The summand $B$ for a pair $p,p'$ has the following property for every $j\notin I$:
+\begin{equation}\label{vi:arc}
+             \dim\Hom(M_j,B)=\#\big(P_j(X)\cap(p,p')\big).
+\end{equation}
+Here the open arc from $p$ to itself is the complement of $p$. The construction uses only the isomorphism classes of $M,X$ and the distinction between the two ends of the grading.
+\end{mainthm}
+
+The set can be infinite. We construct its order through finite restrictions, keeping the names of occurrences at the same vertex distinct by the rotations of a primitive word. This last point matters when several summands of \eqref{vi:cof} are isomorphic. We prove a composition rule for the summands and give an application to stationary objects. The hypotheses on $M$ arise conditionally in \cite{GS,EP}.
+\section{Evaluation at several shifts}\label{vi:ends}
+
+Use the two restrictions $\rho_\alpha$ at the ends of the grading, where $\alpha=+,-$ retains the positive or negative tail. We recall the triangle of \cite[Section 2]{DE}
+\begin{equation}\label{vi:dual}
+          J(Y,Z)\longrightarrow\Map(Y,Z)\longrightarrow R(Y,Z)
+                         \xrightarrow{\delta} J(Y,Z)[1],
+      \qquad J(Y,Z)^\vee=\Map(Z,Y[1]).
+\end{equation}
+Here $R$ is the sum of mapping complexes at the two ends, and $J$ is given by composition through compacts. In particular $\Map(Y,T)^\vee=\Map(T,Y[1])$ for $T$ compact. Vanishing at both ends characterizes compactness in $\Lf$. Maps $M_i\to M_j$ factoring through a compact are zero, since the only possible nonzero map is an invertible scalar.
+
+By \eqref{vi:dual} the cohomology of $R(M,M)$ is concentrated in degree zero and there the two identities give a basis. Thus for the shifts $M_i$ at each end there is a separate simple line at each $i$ on degree-zero maps. For a finite $I$ consider direct summands of objects having the form
+\[
+              \cofib\left(T\longrightarrow
+                   \bigoplus_{i\in I} M_i\otimes_k V_i\right),
+              \qquad T\in\C,\quad \dim V_i<\infty .
+\]
+Maps in each degree between such objects are finite-dimensional by the triangles and duality. Hence we have unique finite decompositions into indecomposables with local endomorphism algebras. For such an object $Y$ let $Y_{\alpha,i}$ be its multiplicity space at the indicated end and shift. Assign to this position the sign $\alpha(-1)^i$.
+
+\begin{lemma}\label{vi:positions}
+Every noncompact indecomposable in this class has precisely two lines in total, one at a positive and one at a negative position. Its degree-zero endomorphisms act there by common scalars. At each position the distinct isomorphism classes meeting that position are linearly ordered. For distinct indecomposables $Y,Z$ the image of $\Hom(Y,Z)$ on their common positions is the sum of the coordinates where $Y$ precedes $Z$.
+\end{lemma}
+\begin{proof}
+In degree zero the images for $(Y,Z)$ and $(Z,Y)$ are exact orthogonal complements under the trace pairing on the coordinates with weights $\alpha(-1)^i$. Indeed the connecting map in \eqref{vi:dual} paired with a reverse map is computed by composition and evaluation against the identity. On $M$ the functional is a nonzero multiple of the difference of the two coordinates, as follows from the diagonal image of $k$. On $M_i$ it gains $(-1)^i$ by the shift sign for the trace. Equivalently cycle the degree $i$ and $-i$ identifications before evaluating. Cycling inclusions and projections gives the matrix traces. The cofiber arrow is an equivalence at both ends so the same formula follows for the cofiber by naturality, then for summands, as in \cite[Lemma 2.1]{OD}.
+
+Write $n_a$ for the dimensions at the positions of a noncompact indecomposable. The local algebra acts by triangular matrices with common scalar diagonal after choosing flags. The dimension of its image is $\frac12\sum_a n_a^2$ by the pairing. This is at most $1+\frac12\sum_a n_a(n_a-1)$, whence $\sum_a n_a\le2$. The signed trace of the identity vanishes. This gives the two lines of opposite signs and the diagonal assertion. For two distinct classes composition forces at most one direction at each position, since all composites are nonunits. Complementarity forces every coordinate to occur independently in one of the two directions. Composition also gives transitivity.
+\end{proof}
+
+Call a noncompact indecomposable an edge for $I$ if it belongs to this class and, for all $i\in I$, satisfies
+\begin{equation}\label{vi:edge}
+           \Hom(M_i,B)\xrightarrow{\ \sim\ }
+                 B_{+,i}\oplus B_{-,i},\qquad
+                                  \Ext^1(B,M_i)=0.
+\end{equation}
+Its source and target are the indices at its positive and negative positions respectively. Thus the two positions at vertex $i$ are outgoing and incoming, in that order at even $i$, in reverse order at odd $i$, if the positive tail is listed first. Use the two orders of Lemma~\ref{vi:positions} at each vertex. We take one representative per edge and fix bases of its two lines.
+
+\begin{lemma}\label{vi:facts}
+The cofiber $N=N_I(X)$ in \eqref{vi:cof} satisfies \eqref{vi:edge} for every $i\in I$. Every compact summand $T$ of $N$ gives a summand $T[-1]$ of $X$ with all $U_i=0$ for $i\in I$. For $j\notin I$ there is an isomorphism
+\begin{equation}\label{vi:other}
+             \Hom(M_j,N)\xrightarrow{\ \sim\ }\Ext^1(M_j,X)
+                                      =U_j(X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The map $\Hom(W_I(X),M_i)\to\Hom(X,M_i)$ is an isomorphism by exceptionality. In degree one the corresponding map is injective, being an isomorphism when $i+1\in I$ and having zero source otherwise. Thus $\Ext^1(N,M_i)=0$, and $\Hom(N,M_i)$ restricts to zero at both ends. By the pairing, all the coordinates on maps from $M_i$ lift. Their total dimension is $2v_i(X)$, an upper bound for $\dim\Hom(M_i,N)$ by the triangle and compact duality. This proves \eqref{vi:edge}. In particular $W_I(X)\to T$ vanishes and $\Hom(T[-1],M_i)=0$. Finally $\Hom(M_j,W_I(X))=0$ for $j\notin I$, and every composite $M_j\to X[1]\to W_I(X)[1]$ vanishes by compact factorization.
+\end{proof}
+\section{The finite graph calculation}
+
+At vertex $i$ use a space $V_i$ with two decreasing filtrations, one indexed by the incoming edges and one by the outgoing edges, each with finite support. For every edge $e\colon i\to j$ identify the outgoing graded piece at $i$ for $e$ with the incoming graded piece at $j$ for $e$. A map of these systems preserves the filtrations and identifications. Zero pieces can always be inserted.
+
+\begin{proposition}\label{vi:finite}
+On degree-zero maps the additive quotient of $\C$ by the ideal killed by all $U_i$, $i\in I$, is the category of these systems, with $V_i=U_i(X)$. Among compact objects without a nonzero invisible summand this construction reflects isomorphisms and indecomposability. The indecomposable systems are given by a primitive directed cyclic path, a scalar $t\in k^\times$ and a positive integer $q$.
+\end{proposition}
+\begin{proof}
+Discard invisible summands. By Lemma~\ref{vi:facts}, decompose $N_I(X)$ as a sum of edges with multiplicity spaces $L_e$. At each of the two positions of $i$ the cofiber arrow is an identification of $U_i(X)$ with the sum of the $L_e$ there. Take the flags of final segments in the two orders. For an edge the common space $L_e$ identifies its two graded pieces. This is independent of the decomposition by Lemma~\ref{vi:positions}. Every degree-zero map of compact objects gives a map of systems by extending the evaluation square to cofibers.
+
+Conversely a map of systems gives maps of the $N_I$ on all their positions, triangular with common diagonal blocks at the two positions of every edge. These lift by Lemma~\ref{vi:positions}. The lifted square on $W_I\to N_I$ commutes since it commutes at the ends and restriction on maps from $W_I$ is injective by \eqref{vi:edge}. Take fibers to lift the map to $\C$. For essential surjectivity split the two flags separately, using the specified identifications of their graded pieces. They prescribe invertible maps at both ends from the sum of the $M_i\otimes V_i$ to the sum of the $B_e\otimes L_e$. These lift by \eqref{vi:edge}. The fiber is compact. Applying $\Hom(-,M_i)$ shows that the fiber arrow is evaluation, using \eqref{vi:edge} and the zero restrictions of the reverse maps to $M_i$. Thus the system is realized.
+
+For reflection, an endomorphism acting invertibly at all vertices has invisible nilpotent Fitting summand and is therefore invertible. Apply this to composites of lifts of inverse maps. Locality of the endomorphism algebra of an indecomposable passes to its nonzero quotient, and a decomposition into visible pieces remains a decomposition.
+
+The last assertion is the finite directed graph calculation of \cite[Section 3]{CW}. We recall the construction. Replace each vertex by the pairs of an incoming and outgoing edge with nonzero joint graded piece of the two flags. More precisely, the new vertices are the old edges with their common graded spaces. The new edges are the consecutive pairs with their joint graded pieces. The induced filtrations at a new vertex come from the two ends of the old edge. Simultaneous splitting of two flags at each old vertex lifts all systems and all maps in this refinement, with nilpotent kernel on endomorphisms. The number of nonzero vertices cannot decrease and is bounded by the sum of their dimensions, which stays fixed. Equality of successive counts means every vertex has one incoming and one outgoing edge, giving cycles. Their distinct positions record distinct paths of fixed length in the initial graph. Hence the resulting words are primitive. On each cycle there remains an invertible operator up to conjugacy, a single Jordan block of size $q$ with eigenvalue $t$ for an indecomposable.
+\end{proof}
+
+Here is the explicit realization. Use one copy of $k^q$ at each occurrence of a vertex in the path and likewise at each edge. For $W_I\to N_I$ use the two incident maps at an occurrence, with the corresponding unit coordinate at the ends of each incident edge. These maps are unique on degree-zero classes by \eqref{vi:edge}. Tensor them with identifications of the spaces, taken to be identities except for the inverse Jordan block on the incoming side of one occurrence. All other components are zero. The monodromy in the direction of the path is the Jordan block. Repeated occurrences are kept separate in these sums.
+\section{Erasing vertices}\label{vi:erase}
+
+Let $X$ be indecomposable and $I\subset H$ finite, with some $i\in I$ detecting $X$. In the realization of Proposition~\ref{vi:finite} for $H$ we have a directed cyclic path with operator $g$ on a space of dimension $q$. Retain the occurrences at the vertices of $I$. Each consecutive pair of retained occurrences cuts out a path
+\[
+             a_0\xrightarrow{e_1}a_1\longrightarrow\cdots
+                      \longrightarrow a_{d-1}\xrightarrow{e_d}a_d,
+        \qquad a_0,a_d\in I,\quad a_1,\ldots,a_{d-1}\notin I.
+\]
+For this path form
+\begin{equation}\label{vi:path}
+      D(e_1,\ldots,e_d)=
+         \cofib\left(\bigoplus_{r=1}^{d-1} M_{a_r}
+                           \longrightarrow\bigoplus_{r=1}^d B_{e_r}\right).
+\end{equation}
+At $a_r$ take the two incident maps of unit coordinate. Changing their nonzero coefficients does not change the isomorphism class, by rescaling along the path. There is no identification between the two endpoints in this formula even if $a_0=a_d$.
+
+\begin{proposition}\label{vi:contract}
+The object in \eqref{vi:path} is an edge for $I$ from $a_0$ to $a_d$. The path for $I$ is obtained by replacing each of the displayed paths by this edge, and the integer $q$ is unchanged. Successive replacements give the same edge as direct replacement. For $j\in H\setminus I$,
+\begin{equation}\label{vi:count}
+        \dim\Hom(M_j,D(e_1,\ldots,e_d))
+                        =\#\{1\le r<d\mid a_r=j\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Taking the cofiber of the summands of $W_H$ over $H\setminus I$ mapping to $N_H$ leaves $N_I$. This follows by composition of cofibers from \eqref{vi:cof}. Place the monodromy block at a retained occurrence. The new cofiber is then the sum of the objects \eqref{vi:path} tensored with $k^q$, one for each path. At the ends the internal coordinates cancel, leaving just the initial outgoing and final incoming lines. Each object has exactly one noncompact indecomposable summand by Lemma~\ref{vi:positions}. No compact summand is possible by Lemma~\ref{vi:facts} and indecomposability of $X$. Thus we have edges. The two unused incident maps induce maps to the new edge with the prescribed nonzero coordinates. These determine the maps by \eqref{vi:edge}. Taking cofibers first on disjoint subpaths gives the same construction by associativity of pushouts, since rescaling the incident maps has no effect on the isomorphism class.
+
+The resulting string, so far possibly imprimitive, carries an operator conjugate to a nonzero scalar multiple of $g$, because choices of line bases on replacement edges can introduce scalars. If the string is an $r$-fold repetition with $r>1$, regroup its equal positions over the primitive string. Around that string the operator cyclically permutes $r$ copies of the $q$-space with one transition modified by the given invertible block. Its characteristic polynomial is $(z^r-c)^q$ with $c\ne0$. This follows by eliminating successive copies in $z$ minus the operator, or by the companion block matrix formula. The generalized eigenspaces give at least two summands over $k$, contrary to Proposition~\ref{vi:finite}. Hence the string is primitive and the block size remains $q$.
+
+Finally apply $\Hom(M_j,-)$ to \eqref{vi:path}. Every internal occurrence of $j$ gives one source coordinate and two independent target coordinates by \eqref{vi:edge}. The map on them is the diagonal up to scalars. In degree one the map out of the source is injective, since the map of \eqref{vi:path} is injective on the multiplicity spaces at each end and restriction on maps to sums of shifted $M_i$ is injective in all degrees. This proves \eqref{vi:count}, also when there are internal occurrences at adjacent integers.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{vi:order}]
+On projection to a single detecting vertex, \cite[Theorem B]{CW} identifies $q$ with the position of $X$ on its ray. Thus $q=1$ for a mouth in all the finite systems. For each $i$ with $v_i>0$ take $P_i(X)$ to be the distinct rotations of its single-vertex word. Index a rotation by its initial occurrence. This gives exactly $v_i(X)$ elements.
+
+For a finite $I$, identify its occurrences at $i$ with $P_i(X)$ by retaining only $i$ and taking the rotation starting at the given occurrence. Proposition~\ref{vi:contract} proves that these identifications are bijections and are compatible with every further erasure. Hence all finite cyclic orders agree on restriction and define the requested order on $\coprod_i P_i(X)$. The path realization gives the asserted labeling of the summands up to isomorphism, without making any assertion of canonical inclusions in $N_I$. Apply Proposition~\ref{vi:contract} with $H=I\cup\{j\}$ to obtain \eqref{vi:arc}.
+\end{proof}
+\section{Subsets of the order}
+
+For distinct $p,p'$ one can speak of the edge of the arc $(p,p')$ if the arc contains no further occurrence over either endpoint vertex. Indeed use just these vertices and take the edge from $p$ to $p'$. If a larger finite set of vertices does not meet the arc, this edge stays unchanged by Proposition~\ref{vi:contract}. All maps from other shifts are counted by \eqref{vi:arc}. In particular when $p,p'$ are the only occurrences at their respective vertices $a\ne b$ and $B$ is this edge, we have
+\begin{equation}\label{vi:two}
+          \dim\Hom(M_j,B)
+            ={\bf1}_{j=a}+{\bf1}_{j=b}
+                             +\#\big(P_j(X)\cap(p,p')\big).
+\end{equation}
+The two terms at the endpoints follow from \eqref{vi:edge}.
+
+\begin{corollary}\label{vi:cut}
+Suppose each of $a,b,c$ has just one occurrence, and they appear in that cyclic order. Write $B_{ab},B_{bc},B_{ac}$ for the corresponding directed edges on the two-vertex sets. There is a triangle
+\[
+                     M_b\longrightarrow B_{ab}\oplus B_{bc}
+                             \longrightarrow B_{ac}\longrightarrow M_b[1]
+\]
+in which the first map has the two incident coordinates nonzero.
+If the whole open arc from $a$ to $b$ is empty, then
+\[
+       \Hom(M_j,B_{ab})=0\ (j\ne a,b),\qquad
+                         \Hom(B_{ab},M_j)=0\quad(j\in\ZZ).
+\]
+\end{corollary}
+\begin{proof}
+For the triangle erase $b$ from the three-vertex system. For the vanishing use \eqref{vi:two} and \eqref{vi:dual}. In detail, all maps $M_j\to B_{ab}$ are identified with their coordinates at the ends, in every shift. Thus $J(M,B_{ab})=0$, which gives the other vanishing.
+\end{proof}
+
+\begin{proposition}\label{vi:shift}
+Under $X\mapsto X[r]$ the indices of occurrences increase by $r$. The cyclic order is preserved for even $r$ and reversed for odd $r$. On the multiplicative family of mouths of any fixed single-vertex word, the cyclic order with its integer labels and all the edge isomorphism classes are constant.
+\end{proposition}
+\begin{proof}
+For the first assertion shift the whole diagram of evaluation, including its edges. The sign of every position changes by $(-1)^r$. For the second assertion, start with a member of the family and any larger finite graph containing that vertex. Vary the monodromy there. On contraction to the original vertex this varies the parameter by multiplication by a fixed nonzero scalar, or by this followed by inversion if the original word uses the opposite orientation. Indeed one may place the variable at a retained occurrence. Thus the construction realizes the entire original family with one fixed path, by the single-vertex classification. This applies for every finite enlargement, and erasure gives the claim for arbitrary finite sets.
+\end{proof}
+
+\subsection{Stationary objects}
+In the setting of \cite[Theorem B]{EP} choose a countable algebraically closed field of definition and a sample $M$ over its possibly larger algebraically closed coefficient field. Almost surely the hypotheses on $M$ hold, by \cite{GS,EP}. Unboundedness on both sides also follows from the nonzero index, since the categories bounded on either side have zero Grothendieck group by summing shifts.
+
+Almost surely every mouth defined over the countable field and detected by $M$ has infinitely many occurrences in each direction of the integer grading. For any such fixed object $X$, the assertions $v_j(X)=a$ are measurable finite matrix tests by \cite[Section 4]{DE}. On each positive probability event of this form with $a>0$, recurrence for translation by two gives infinitely many translates in both directions with the same value. Discard the null events and take the countable intersection. The statement concerns the grading. It does not assert density in the cyclic order. In particular \eqref{vi:two} does not imply that there is any empty open arc.
+\begin{thebibliography}{CW}
+\bibitem[CW]{CW} \emph{Cyclic words and compact objects in dimension one}, preliminary manuscript 66.
+\bibitem[DE]{DE} \emph{Duality at the ends in Calabi--Yau dimension one}, preliminary manuscript 62.
+\bibitem[EP]{EP} \emph{Excluding a periodic test in dimension one}, preliminary manuscript 70.
+\bibitem[GS]{GS} \emph{Gaps in periodic self-extensions in dimension one}, preliminary manuscript 64.
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[OD]{OD} \emph{One-dimensional tests in Calabi--Yau dimension one}, preliminary manuscript 65.
+\bibitem[TF]{TF} \emph{Formal families in Calabi--Yau dimension one}, preliminary manuscript 54.
+\end{thebibliography}
+\end{document}

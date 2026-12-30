@@ -1,0 +1,596 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Descent and higher universal functors}
+\newcommand{\SC}{\mathcal S}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sph}{\mathfrak S}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\fM}{\mathfrak M}
+\newcommand{\fZ}{\mathfrak Z}
+\newcommand{\fX}{\mathfrak X}
+\newcommand{\fY}{\mathfrak Y}
+\newcommand{\num}{\mathrm{num}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\HN}{\mathrm{HN}}
+\newcommand{\zG}{\Gamma_H}
+\newcommand{\inc}{\lhook\joinrel\longrightarrow}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ii}{\mathrm i}
+\title[Descent and higher universal functors]{Descent and finite actions via\\higher universal functors}
+\hypersetup{pdftitle={Descent and finite actions via higher universal functors}}
+\date{}
+\thanks{Preliminary manuscript. Several inputs are proposed theorems of companion manuscripts. They are specified in the text.}
+\begin{document}
+\begin{abstract}
+Let $k\subset\CC$ and let $\C$ be a smooth proper $k$-linear category whose complexification is indecomposable and $2$-Calabi--Yau. We propose a proof of geometricity of the invariants of a finite group acting on $\C$ if the group and the scalar automorphisms fix a common numerical stability condition with the support property. The main case is that of a binary invariant lattice of determinant three modulo eight. A pair of gerbes of stable objects gives an odd annihilator of the diagonal. At odd primes we use fixed points and the characters of symmetric powers of a single mapping complex. The universal functor calculation on a wall is needed in arbitrarily high symmetric degree.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Categories are small idempotent-complete linear stable $\infty$-categories. Functors are linear and exact. Actions include all coherences. A category is geometric over a field if it is a semiorthogonal component of $\Perf(X)$ for a smooth projective scheme $X$ over that field. All fields in the argument are subfields of $\CC$.
+
+\begin{mainthm}\label{ac:main}
+Suppose $\C/k$ is smooth proper and $\C_\CC$ is nonzero, indecomposable, with Serre functor $[2]$. Let a finite group $G$ act on $\C$ over $k$. If $G$ and $\Aut(\CC/k)$ fix a common locally finite numerical stability condition on $\C_\CC$ with the support property or with rational charge, then $\C^{hG}$ is geometric over $k$.
+\end{mainthm}
+
+We transport the slicing and precompose the charge with the inverse numerical map. There is no action on the values of the charge. A rational charge takes values in $\QQ+\ii\QQ$. Taking $G=1$ gives a descent statement. Taking $k=\CC$ gives a statement about arbitrary finite actions fixing such a stability condition. In particular the exception of \cite[Theorem B]{DK} for forms of twisted projective K3 categories can be dropped.
+
+The argument uses the integral criterion of \cite{Int}, the preliminary results on moduli spaces and numerical classes in \cite{BoP,Num}, and the higher universal functors of \cite{Hi}. For the case of nonzero first Hochschild cohomology we use the Kummer presentation and descent arguments of \cite{KG,DK}. We use the characteristic zero trace theorem of Brav--Gao--Wang \cite{BGW}. Our purpose is to give an integral argument for invariants, including the dependence on the action on the trace line.
+
+\subsection{The semilinear problem}
+Fix a finite Galois extension $E/k$, a finite group $H$ and an exact sequence
+\[
+        1\longrightarrow J\longrightarrow H
+              \xrightarrow{\epsilon}\Gal(E/k)\longrightarrow 1 .
+\]
+Let $H$ act semilinearly on a smooth proper $E$-linear category $\D$, so $h$ acts by an $\epsilon(h)$-linear equivalence. Put
+\[
+ \zG=\{(h,\gamma)\in H\times\Aut(\CC/k)\mid\gamma|_E=\epsilon(h)\}.
+\]
+It acts on $\D_\CC$. In Sections~\ref{ac:fields}--\ref{ac:odd} we impose the following hypotheses.
+\begin{enumerate}
+\item $\D_\CC$ is nonzero indecomposable with Serre functor $[2]$, and $\HH^1(\D_\CC)=0$.
+\item $\zG$ fixes a common locally finite numerical stability condition with the support property or with rational charge.
+\end{enumerate}
+The line $t=\HH_{-2}(\D/E)$ carries its semilinear action. Our grading is $\HH_i=\pi_i\HH$ and mapping complexes have cohomological indexing.
+
+\begin{mainthm}\label{ac:semi}
+If $J$ acts faithfully on $t$, then $\D^{hH}$ is geometric over $k$.
+\end{mainthm}
+
+Here $J$ can be trivial. Theorem~\ref{ac:main} reduces to Theorem~\ref{ac:semi} and the case of a Kummer presentation by first taking invariants under the kernel of the trace character. The reduction is given in Section~\ref{ac:general}.
+
+\subsection{The diagonal and the argument}
+For a smooth proper category $\A$ over a field $F$ set
+\[
+ Q_\A=K_0\Fun_F(\A,\A)/I_\A,\qquad o_\A=[\id_\A]\bmod I_\A .
+\]
+Here $I_\A$ is the two-sided ideal generated additively by composites through $\Perf(X)$ with $X/F$ smooth projective. By \cite[Theorem 2.1]{Int}, recalled in \cite[\S7]{Hi}, $\A$ is geometric if and only if $o_\A=0$. Write $V o_\A$ for the endomorphism class given by tensoring with a representation $V$ when $\A$ is an invariant category.
+
+Write $N=K_\num(\D_\CC)$ with pairing $(x,y)=-\chi(x,y)$, and $L=N^{\zG}$. For $v\in L$ put $n(v)=1+v^2/2$. We obtain the relations
+\[
+ N_{n(v)-r+1}(t)\,o_{(\SC_r\D)^{hH}}=0,\qquad
+ \SC_r\D=(\D^{\otimes_E r})^{h\sph_r},\qquad N_m(t)=\sum_{i=0}^{m-1}t^i
+\]
+for fixed $r$ and primitive $v$ of sufficiently large square. We also need the relation with an auxiliary factor. The first power gives the result except when $L$ is binary and $\det L\equiv3\bmod 8$. In this case it gives $1+t=0$ in $Q_{\D^{hH}}$.
+
+At two, a pair $v,w$ with odd pairing gives an odd coefficient from a product of parameter spaces over $E$. This avoids choosing points over odd degree extensions. At each odd prime one can instead obtain equivariant objects with odd pairing after an extension and a change of group of index prime to that prime. In both cases induction from $\sph_{r-1}$ to $\sph_r$ transfers the relation back to $\D$. At odd primes the first transferred coefficient can still be divisible by the prime. The other even values of $r$ remove it.
+\section{Descent and factorizations}\label{ac:fields}
+
+Let $R(H)$ denote the Grothendieck ring of finite dimensional semilinear $H$-spaces over $E$. Exactness of invariants follows by averaging. We also regard a perfect complex of such spaces as a class in $R(H)$.
+
+\begin{lemma}\label{ac:ind}
+Let $\A$ be a smooth proper $E$-linear category with semilinear action of $H$.
+\begin{enumerate}
+\item For $S\subset H$ and $V\in R(S)$ one has
+\[
+ V o_{\A^{hS}}=0\ \Longrightarrow\
+                  (\Ind_S^H V)o_{\A^{hH}}=0.
+\]
+The base for $\A^{hS}$ on the left is $E^{\epsilon(S)}$.
+\item Suppose $J$ acts faithfully on $t$, and let $e=|J|$. Then $J$ is cyclic and
+\[
+                  R(H)=\ZZ[t]/(t^e-1).
+\]
+For $S\supset J$, $\Ind_S^H 1=[H:S]$.
+\item For $E'/k$ finite Galois containing $E$, set
+$H'=H\times_{\Gal(E/k)}\Gal(E'/k)$. Then
+\[
+                 (\A_{E'})^{hH'}\simeq\A^{hH}.
+\]
+The correspondence respects tensoring with representations extended from $E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All invariant categories here are smooth proper by separability of the fields and the finite group argument of \cite[Lemma 3.14 and Proposition 3.15]{BP}. For (i) precompose with restriction and postcompose with induction. The projection formula on the direct sum indexed by the cosets gives tensor product by $\Ind_S^H V$. A smooth projective scheme over the intermediate field is smooth projective over $k$.
+
+For (ii) the inclusion $J\subset E^\times$ identifies $J$ with all $e$th roots of unity. The corresponding decomposition of any representation into eigenspaces indexed by powers of $t|_J$ is $H$-stable. Indeed conjugating $j\in J$ by $h$ acts on its eigenvalue on $t$ by $\epsilon(h)$. Tensor the $i$th part with $t^{-i}$. It descends to a $k$-space by ordinary Galois descent. This proves the formula and also the assertion for the permutation representation, since $J$ acts trivially on the cosets.
+
+For (iii) take invariants first under $\Gal(E'/E)$ and then under $H$, by transitivity of limits over classifying spaces. Descent on maps between extended objects is Galois descent for complexes. The extended objects generate after descent up to summands, since equivariant objects are retracts of induced objects and the induction of an extended object descends by the permutation representation formula. The equivalence is natural in the whole system.
+\end{proof}
+
+One can make this enlargement so that $\Aut(\CC/E')$ acts trivially on $N$. In fact a finite set of objects representing generators of $N$ spreads to families over finite type $E$-schemes. Geometric connected components of these schemes are defined over a finite extension and the numerical class is constant on each, by local constancy of Euler characteristics with test objects. Finiteness of the rank also follows from the factorization of $\chi$ through Hochschild homology. Thus the image of $\zG$ on $N$ is finite and is unchanged by enlargement, since every pair lifts with the same scalar automorphism.
+
+\subsection{The stack criterion}
+We recall precisely the version of \cite[\S\S2--3]{DK} used below. Let $\fX/F$ be a finite type algebraic stack with affine diagonal, a vector bundle faithful on geometric stabilizers, and a proper good moduli space. If $\A/F$ is smooth proper and $U,V\colon\A\to\Perf(\fX)$, then the right adjoints exist and
+\begin{equation}\label{ac:stack}
+                             [U^R V]\in I_\A .
+\end{equation}
+One gets the assertion for two functors from that for one by using $\A\oplus\A$ and taking the corresponding matrix entry. In particular if a smooth proper category embeds fully faithfully in $\Perf(\fX)$, that category is geometric over $F$.
+
+For clarity, in this result one uses the frame space of a faithful bundle, affine over the good moduli space $Y$. Finitely many associated bundles suffice to generate the images locally up to summands, by taking a generator of $\A$. Their direct sum gives a coherent endomorphism algebra over $Y$. The mapping complexes are computed by the diagonal of this algebra with two locally perfect modules. The integral factorization of the diagonal class is \cite[Proposition 11.1]{UF} and \cite[Proposition 3.2]{DK}. It uses splitting bundles on Brauer--Severi varieties of the generic simple factors, then resolution and induction on support. This is where integrality over $F$ is required.
+
+The hypotheses on $\fX$ are preserved by products and finite group quotients, including semilinear quotients over the fixed field. For a quotient take the sum of the translates of a faithful bundle of positive rank. For the good moduli map use exactness of finite pushforward and of invariants. Proper good moduli spaces descend from $\CC$ for a stack with the other stated properties by \cite[Lemma 3.1]{DK}, using the affine frame space and descent of the good moduli map by uniqueness.
+
+\subsection{Auxiliary factors}
+We allow a smooth proper $E$-linear category $\B$ with semilinear action and an equivariant fully faithful functor $\B\to\Perf(\fZ)$, where $\fZ/E$ has the properties just listed and a compatible action. This includes $\Perf(E)$, and a weight component for a product of scalar gerbes over smooth proper spaces carrying twisted bundles of positive rank. In the latter case the weight component is perfect modules for an Azumaya algebra, by descent from the endomorphisms of a bundle of the chosen weight. Smoothness and properness follow from those of the base and the local matrix description of the diagonal. We will also use
+\begin{equation}\label{ac:aux}
+                             o_{\B^{hH}}=0,
+\end{equation}
+by the induced fully faithful functor to $\Perf([\fZ/H])$ and \eqref{ac:stack}.
+\section{Large invariant classes}\label{ac:wall}
+
+Write $b$ for the order of the image of $\zG$ on $N$. The existence of the trace line, vanishing of negative Hochschild cohomology and $\HH^0(\D_\CC)=\CC$ follow from \cite[Theorem 1.1 and Corollary 2.7]{BGW} and the Serre functor assumption. The lattice $N$ is even by the alternating pairing on first extensions. We use \cite[Theorems A and E]{Num} in the following form.
+\begin{enumerate}
+\item The stability condition has the support property. The real and imaginary parts of the charge, identified with vectors by the pairing, span a positive plane. The orthogonal complement of this plane in $N_\RR$ is negative definite.
+\item Every class of positive square has a semistable representative at any compatible phase.
+\end{enumerate}
+In particular $L$ is saturated, nondegenerate and of positive index two. Averaging on $N_\QQ$ is orthogonal projection $\pi$ onto $L_\QQ$, with $b\pi(N)\subset L$.
+
+\begin{mainthm}\label{ac:wallthm}
+Let $r\ge1$. For each primitive vector $v\in L$ satisfying
+\[
+ v^2>4(r+1)b^2,\qquad n=1+v^2/2\ge3r-1
+\]
+and each auxiliary factor as in Section~\ref{ac:fields} one has
+\[
+                  N_{n-r+1}(t)\,o_{(\SC_r\D\otimes_E\B)^{hH}}=0.
+\]
+No faithfulness assumption on $J$ is required.
+\end{mainthm}
+
+We prove the theorem in this and the next two sections. For a twisted projective K3 surface, $r=1$ and no auxiliary factor, this is the wall argument of \cite[\S12]{UF} and \cite[\S4]{DK}. We include details of the extension to abstract categories and higher powers.
+
+\subsection{The invariant perturbation}
+Choose a nearby invariant stability condition $\sigma=(Z,\PP)$ for which classes of nonzero collinear charges have proportional projections onto $L_\QQ$. Indeed the action preserves the stability metric. In a sufficiently small invariant ball the charge map is injective and open by the deformation theorem \cite{Brid,Bay}. The invariant charges near the original one lift to invariant stability conditions. They factor through $\pi$. Avoid the countably many proper real algebraic conditions of collinearity for pairs with independent projections.
+
+Choose a compatible phase $\phi$ for $v$. For $j=1,2$ let $\fM_j$ be the classical stack of semistable objects of class $jv$ at $\phi$. These stacks over $\CC$ are nonempty by (ii) and finite type opens by \cite[Theorem A]{BoP}. The diagonal is affine since negative extensions between objects of a common phase vanish. They have proper good moduli spaces by \cite[Example 2.29, Theorem 2.35 and Remark 2.36]{HLR}. To check the boundedness hypothesis there, rotate to place $\phi$ inside the heart. Numerical classes are locally constant on connected families. Over $\CC$ it suffices to bound complex points with bounded mass and bounded extremal phases. By support, masses of nonzero semistable objects have a positive lower bound and only finitely many classes can occur under the mass bound. There are finitely many possible lists of classes and phases of Harder--Narasimhan factors. These factors are bounded by \cite[Theorem A]{BoP}, and extensions of two bounded families are bounded by perfectness of their relative mapping complexes. This gives condition (2) of that theorem of Halpern-Leistner and Robotis.
+
+The opens and their stable loci descend to $E$ and carry an $H$-action. Indeed they are invariant under $\Aut(\CC/E)$, so on affine charts the ideals of their reduced complements descend by intersecting with finite dimensional subspaces defined over $E$ and using the fixed field property \cite[Lemma 2.2]{DK}. Invariance under $\zG$ now gives the assertion for $H$. We use $\fM_j$ also for the descended stack.
+
+\subsection{Dimension and the cotangent complex}
+Work over $\CC$. For any list of nonzero objects at $\phi$ with classes $x_1,\ldots,x_s$ summing to $jv$, write
+\begin{equation}\label{ac:proj}
+ x_i=a_i v+z_i,\quad \pi z_i=0,\qquad
+ a_i\ge 1/b,\qquad \sum_i a_i=j,\qquad \sum_i z_i=0 .
+\end{equation}
+The lower bound follows from primitivity and $b\pi(N)\subset L$. For $s>1$ we have
+\begin{equation}\label{ac:cross}
+ \sum_{i<l}(x_i,x_l)=v^2\sum_{i<l}a_i a_l-\tfrac12\sum_i z_i^2
+                               >4(r+1)\binom{s}{2}.
+\end{equation}
+
+\begin{lemma}\label{ac:lci}
+The stacks $\fM_j$ are local complete intersections of pure dimension $j^2v^2+1$, with dense stable loci. At a graded point $P$ the cotangent complex has the class of $\Map(P,P)[1]^\vee$ with a weight-zero line in cohomological degree $-1$ removed. Its cohomology in degree $-1$ is an equivariant quotient of $\Hom(P,P)$ for the grading torus.
+\end{lemma}
+
+\begin{proof}
+At a polystable object $P$, the formal equations on $\Ext^1(P,P)$ are the components of the Yoneda square, modulo the action of $\Aut(P)$. This follows from \cite[Corollary 4.9 and Proposition 5.10]{Da} applied to the distinct stable summands, with their multiplicities. Here the Calabi--Yau class lifts to negative cyclic homology by degeneration \cite{Ma}. The trace of the square vanishes by skew symmetry. Thus there are at most $\dim\Ext^2(P,P)-1$ equations. Subtracting $\dim\Aut(P)$ gives the local lower bound $j^2v^2+1$. Every object specializes to its polystable graded by the Rees construction. Hence each component satisfies this lower bound, by applying it to components through the specialization on a smooth chart.
+
+Stable objects form a smooth stack of the stated dimension by \cite[Theorem A]{BoP}. Bound the remaining locus by flags with stable quotients of classes $x_i$. There are finitely many lists by support. The stable pieces contribute $\sum_i(x_i^2+1)$. Adding the $l$th quotient contributes at most $\sum_{i<l}((x_i,x_l)+1)$, since the relative stack of extensions has dimension $\dim\Ext^1-\dim\Hom$ and the second extension dimension is at most $l-1$ by duality and simplicity. The forgetful map from flags is representable, so the dimension of the image is at most
+\[
+                   j^2v^2+s+\binom{s}{2}-\sum_{i<l}(x_i,x_l)
+                               <j^2v^2+1
+\]
+by \eqref{ac:cross}. This gives purity and density. The formal equations at polystable objects now have their expected codimension, so form a complete intersection. The property passes from completions by faithful flatness and holds everywhere by openness and specialization.
+
+The cotangent map from the derived object stack restricted to the classical open has source $\Map(P,P)[1]^\vee$. It induces isomorphisms in degrees zero and one and a surjection in degree $-1$ by classical truncation. The fiber is therefore a line in degree $-1$ by the dimension just proved. In families it is a shifted line bundle by perfectness. At a polystable object it is a one-dimensional subrepresentation of
+$\Ext^2(P,P)^\vee\simeq\End(P)$ under a product of general linear groups acting by conjugation. Every such line is trivial, since the center acts trivially. For an arbitrary graded object specialize each graded piece to its polystable graded, keeping the original torus. The weight on the line is constant along this specialization. This proves both assertions.
+\end{proof}
+
+\begin{lemma}\label{ac:faithful}
+The stack $\fM=\fM_1$ over $E$ satisfies the hypotheses of \eqref{ac:stack}. Its universal object is denoted by $P$.
+\end{lemma}
+\begin{proof}
+Take a stable object $D$ in $\fM_2$ over a finite extension of $E$ using a closed point on an atlas, by Lemma~\ref{ac:lci}. On $\fM$ over that extension, $\Map(D,P)[1]$ is a vector bundle. In fact $D$ cannot occur as a stable factor of any member of $\fM$, by the charge. Degree-zero maps in both directions vanish. On a stable factor of class $x_i$ this bundle has rank $2a_i v^2>0$. Hence the functor $\Ext^1(D,-)$ on the extension closure of all these simple factors is exact and faithful, by applying it to images of morphisms. This proves faithfulness on stabilizers. The assertion can be checked over $\CC$ by constructibility and characteristic zero. Finite pushforward gives a faithful bundle over $E$. The good moduli space descends by Section~\ref{ac:fields}.
+\end{proof}
+\section{Restriction to a chamber}\label{ac:chamber}
+
+Work over $\CC$ in this section. Choose a sufficiently close $\sigma'$ generic for $v$, with all independent classes of nonzero charge noncollinear. There is no invariance requirement on $\sigma'$. Let $\fM'\subset\fM$ be the open of objects semistable at $\sigma'$ in the corresponding phase. Primitivity of $v$ in $N$ implies that all these objects are stable. Its scalar rigidification $M'$ is nonempty and projective by \cite[Theorem E]{Num} and \cite[Theorems A and B]{BoP}. It is irreducible holomorphic symplectic of dimension $2n$.
+
+Put
+\[
+ F_r\colon\SC_r\D\longrightarrow\Perf(\fM),\qquad
+                   F_r(x)=\Map_{\SC_r\D}(P^{\boxtimes r},x)
+\]
+using the permutation linearization, with the same parameter in all slots. Use the same notation after scalar extension.
+
+\begin{proposition}\label{ac:restrict}
+For $B=\OO$ and for $B=F_r(x)^\vee\otimes F_r(y)$, restriction induces an equivalence
+\[
+                   R\Gamma(\fM,B)\xrightarrow{\ \sim\ }
+                            R\Gamma(\fM',B|_{\fM'}).
+\]
+\end{proposition}
+
+\begin{proof}
+We give the numerical invariant for the wall in some detail. We use the conventions of \cite[\S4.1]{HLD}.
+
+\emph{Filtrations.}
+All $\sigma'$-semistables of the indicated class and phase are $\sigma$-semistable at $\phi$. Conversely the $\sigma'$ Harder--Narasimhan factors of each object in $\fM$ belong to $\PP(\phi)$. Indeed as $\sigma'$ tends to $\sigma$ their old phases are uniformly close to $\phi$ and their old masses are bounded, by the stability metric. The same bounds hold for the old factors of a new semistable of class $v$. By support there are only finitely many old classes of semistables to consider, hence no other old phases sufficiently close. All the resulting filtrations are exact in the abelian category $\PP(\phi)$, by taking the triangles in a common heart.
+
+A filtration of a point of $\fM$ in the sense of maps from $\Theta=[\bbA^1/\GG_m]$ is a finite weighted filtration with graded terms in this phase. Indeed the Rees correspondence identifies families over $\Theta$ with filtered objects, with the weights of the split fiber giving the grading. One sees this by writing a graded object with its action of the polynomial variable as a sequence of maps in the category of ind-objects. A perfect object is generated up to summands by constant objects tensored with graded free modules, so this filtration is finite and exhaustive. Conversely such a filtration gives a perfect Rees object by successive extensions. The split fiber belongs to $\fM$ exactly when all its nonzero summands have phase $\phi$ and the total class is $v$. The resulting triangles are exact in the phase category. We use decreasing filtrations, with the largest weight on the first subobject.
+
+\emph{Numerical invariant.}
+Rotate the new charge so that the phase of $v$ is $1/2$. The imaginary part is positive on the finite list of classes of nonzero subquotients in phase $\phi$ of objects in $\fM$. Approximate it and the real part by rational forms $\rho,d$ with $d(v)=0$, keeping positivity and the phase order on that list. Ties are between proportional classes, so are preserved. The new phase order is the order of $\mu=-d/\rho$. In $\PP(\phi)$ the new Harder--Narasimhan filtration is the one for these slopes on the subquotients in question. For example, the filtration above has decreasing phases and each piece is semistable for the slope since its subobjects in the phase category are subobjects in the new heart after rotation. For this last assertion one may use the unapproximated charge first, since the entire old phase lies in the new heart by the metric estimate.
+
+At a filtration with graded classes $x_i$ and weights $w_i$ use the invariant
+\[
+                   \frac{-\sum_i w_i d(x_i)}
+                        {(\sum_i w_i^2\rho(x_i))^{1/2}} .
+\]
+The numerator is the negative weight of a rational determinant line bundle. Indeed $d$ is an Euler pairing with a rational class, so use the determinant of maps from that class to $P$. Similarly the denominator is a rational quadratic norm, using twice the second Chern character of the analogous complex for $\rho$. It is positive definite on each grading torus acting with finite kernel, since every nonzero graded piece has positive $\rho$ and the characters span rationally.
+
+The maximum for an unstable point is attained by its slope filtration with weights proportional to the slopes. To see this, put the weights in decreasing order on consecutive intervals of lengths $\rho(x_i)$. The partial sums of $-d(x_i)$ lie below the Harder--Narasimhan polygon, by intersecting the corresponding subobjects with its filtration. Thus summation by parts bounds the numerator by the integral of the weight function times the decreasing slope function of that polygon. Cauchy--Schwarz gives the desired bound, attained by the stated rational weights after common scaling. The semistable open for the invariant is precisely $\fM'$. By \cite[Theorem 4.1.3]{HLD} and the proper good moduli space, this gives a $\Theta$-stratification with the indicated centers. We have used the classical stack here. The restriction theorem below uses its quasi-smooth structure as a classical local complete intersection.
+
+\emph{Weights.}
+Write a graded point of a center in increasing order as
+\[
+          P_0=\bigoplus_{i=1}^s P_i,\qquad
+          w_1<\cdots<w_s,\qquad x_i=[P_i].
+\]
+The $P_i$ are $\sigma'$-semistable of strictly increasing new phases. Thus $\Hom(P_l,P_i)=0$ for $l>i$. Lemma~\ref{ac:lci} gives nonnegative weights on $H^{-1}$ of the cotangent complex, as required by condition $(\dagger)$ of \cite[Proposition 3.2.6]{HLD}. The determinant has total weight zero by symmetry of the Euler pairing. The weight $\eta$ of the determinant of the positive part is
+\[
+  \eta=\sum_{i<l}(w_l-w_i)(x_i,x_l)
+      =\sum_{i=1}^{s-1}(w_{i+1}-w_i)(u_i,v-u_i),\qquad
+            u_i=\sum_{l\le i}x_l .
+\]
+Indeed the off-diagonal mapping complexes shifted by one have virtual ranks $(x_i,x_l)$, and the omitted line has weight zero. For $u_i=a v+z$ as in \eqref{ac:proj} one has $a,1-a\ge1/b$ and
+\[
+                 (u_i,v-u_i)=a(1-a)v^2-z^2>r .
+\]
+Consequently $\eta>r(w_s-w_1)$. Each weight on $F_r(x)$ is between $-rw_s$ and $-rw_1$, including after permutation invariants. Hence every weight on either $B$ is strictly less than $\eta$.
+
+Apply \cite[Proposition 3.2.6(2)]{HLD} with cut zero. The determinant weight of the nonpositive part is $-\eta$. The dualizing complex has weight zero, so the dual of $B$ with respect to it has weights at least $1-\eta$. This is the strict upper condition on the target $B$. The source $\OO$ has the weak lower condition at zero. By \cite[Proposition 2.1.3]{HLD} maps from $\OO$ to $B$ are preserved upon removing the stratum. Successive restriction proves the result.
+\end{proof}
+\section{The equivariant splitting}\label{ac:sym}
+
+\begin{proposition}\label{ac:power}
+Over $E$ there is an $H$-equivariant equivalence
+\[
+       \bigoplus_{i=0}^{n-r}t^{\otimes i}[-2i]\otimes_E\id_{\SC_r\D}
+                              \xrightarrow{\ \sim\ } F_r^R F_r .
+\]
+\end{proposition}
+\begin{proof}
+The right adjoint exists by Lemma~\ref{ac:faithful} and Section~\ref{ac:fields}. Its composite with $F_r$ is computed by the mapping complexes between the $F_r(x)$. These commute with extension of the ground field by the affine frame description and flat base change on the proper good moduli space. Equivalently one may first evaluate on objects over $E$ and then use thick generation.
+
+By Proposition~\ref{ac:restrict}, structure sheaf cohomology after extension to $\CC$ is that of $M'$, since the scalar gerbe does not affect it. The map
+\[
+              t\longrightarrow H^2(\fM,\OO)
+\]
+induced by $F_1$ on Hochschild homology followed by the trace to functions is semilinearly equivariant. The second map is given on affine charts by ordinary trace, compatibly with pullback. Over $\CC$ restrict to $\fM'$ and take the Hochschild trace of a top endomorphism of Serre trace one of a member of the family. Its image is nonzero by \cite[Lemma 2.2]{Hi}. Thus this is an isomorphism of lines. Their cup powers identify $t^{\otimes i}$ with $H^{2i}(\fM,\OO)$ for $0\le i\le n$.
+
+Use the unit and the action of $R\Gamma(\fM,\OO)$ on $F_r$ to give the displayed map, taking the indicated cohomology summands. This construction is equivariant, since complexes of semilinear representations split into their cohomology by averaging. After extension and restriction to $\fM'$ all the mapping complexes are preserved by Proposition~\ref{ac:restrict}. On the gerbe the image is in weight $-r$ and the map is precisely the one of \cite[Theorem A]{Hi}. Indeed any two distinct stable members of the same phase are orthogonal in degree zero, extensions occur only in $[0,2]$, and the Kodaira--Spencer map on the rigidification identifies the tangent space with first extensions by the object moduli problem. Moreover $H^1(M',\OO)=0$ and $n\ge3r-1$. This proves the equivalence by faithful flatness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ac:wallthm}]
+Take the exterior product of $F_r$ with the fully faithful functor for $\B$ and pass to invariants. This gives a functor
+\[
+        (\SC_r\D\otimes_E\B)^{hH}\longrightarrow
+                            \Perf([(\fM\times_E\fZ)/H]).
+\]
+Before taking invariants its right-adjoint composite is $F_r^R F_r\otimes\id_\B$ by the K\"unneth formula on exterior products and thick generation. This identification respects the actions. The adjunction passes to invariants by equivariance of the unit and counit. Proposition~\ref{ac:power} computes the resulting class as $N_{n-r+1}(t)$, since the shifts are even. The class vanishes in the quotient by \eqref{ac:stack}.
+\end{proof}
+\section{The binary case}\label{ac:binary}
+
+\begin{lemma}\label{ac:gcd}
+The greatest common divisor of $n(v)$ over primitive $v\in L$ with $v^2$ exceeding any fixed bound is one, except when $\rk L=2$ and $\det L\equiv3\bmod8$, in which case it is two.
+\end{lemma}
+
+\begin{proof}
+We recall the argument of \cite[Proposition 13.1]{UF}. Every nonzero residue modulo a prime lifts to primitive vectors of arbitrarily large square. First take a primitive lift by elementary matrices modulo the prime, using $\rk L\ge2$. Choose a primitive positive direction independent of this lift, possible since the positive index is two. In a basis starting with that direction, add arbitrarily large multiples of the prime times another nonzero coordinate to the first coordinate. These shears preserve primitivity and the residue.
+
+Write $Q(v)=v^2/2$. For a prime to divide all $n(v)$ it is necessary that $Q=-1$ on every nonzero residue. At an odd prime apply the parallelogram identity to two independent vectors. It gives $-2=-4$, a contradiction. At two the associated alternating form must take the value one on every independent pair. By bilinearity this requires rank two. In a basis the matrix is then
+\[
+                    \begin{pmatrix}2a&c\\c&2d\end{pmatrix},
+                    \qquad a,c,d\text{ odd},
+\]
+equivalently the determinant is three modulo eight. All primitive vectors have $Q$ odd. In the first basis direction add twice the second basis vector. This varies $Q$ by two modulo four, and adding further multiples of four gives arbitrarily large square in the same residue. Thus four does not divide the gcd.
+\end{proof}
+
+Apply Theorem~\ref{ac:wallthm} with $r=1$ and $\B=\Perf(E)$. The identity $N_a-t^{a-b}N_b=N_{a-b}$ for $a>b$ gives the relation for the greatest common divisor by the Euclidean algorithm. This proves geometricity outside the binary case. In the rest of the proof of Theorem~\ref{ac:semi} assume that case and the faithfulness hypothesis. We have
+\begin{equation}\label{ac:minus}
+                 (1+t)o_{\D^{hH}}=0 .
+\end{equation}
+In particular any polynomial in $t$ acting on the diagonal may be evaluated at $-1$. When $e=|J|$ is odd we have $2o_{\D^{hH}}=0$ as well, since $t^e=1$.
+
+Enlarge $E$ as in Lemma~\ref{ac:ind} so that the numerical action of $\Aut(\CC/E)$ is trivial. Let $S$ be a Sylow two-subgroup of $H$. Choose large primitive $v,w\in L$ with $(v,w)$ odd. For instance take independent residues modulo two in the proof of Lemma~\ref{ac:gcd}. In particular $n(v)$ and $n(w)$ are both even.
+
+\begin{lemma}\label{ac:nowall}
+There are $S$-equivariant scalar gerbes $\fY_v,\fY_w$ over smooth proper $E$-spaces $M_v,M_w$ with tautological families of the corresponding classes. Each $\fY_u$ has a bundle of weight one and positive rank. Over $\CC$ the spaces $M_u$ are irreducible holomorphic symplectic of dimension $2n(u)$, and
+\[
+                 \chi(M_u,\OO)=n(u)+1,\qquad
+                 H^2(M_u,\OO)\simeq t|_S
+\]
+with the second isomorphism over $E$.
+\end{lemma}
+
+\begin{proof}
+Write $\pi_S$ for the projection to $N^S_\QQ$ by averaging. It satisfies $|S|\pi_S(N)\subset N^S$. Both $v,w$ are primitive in $N^S$ by saturation and primitivity in $L$. Suppose $\pi_S(x)=a v$. Then $|S|a$ and $a(v,w)=(x,w)$ are integers. Since $(v,w)$ is odd, $a$ is integral. The same argument applies with $v,w$ interchanged.
+
+Apply the invariant perturbation in Section~\ref{ac:wall} to $S$ over $E^{\epsilon(S)}$. Its absolute numerical group acts through $S$ by the choice of $E$. There can be no strictly semistable objects in either class, since the projections of the factors would be positive integral multiples summing to one copy. The semistable opens descend with the $S$-action. Over $\CC$ apply \cite[Theorem E]{Num} and \cite[Theorems A and B]{BoP}. Rigidification by scalars gives the required spaces over $E$, with smoothness and properness checked over $\CC$. The bundle of Lemma~\ref{ac:faithful} has weight one. The cohomology and the action on its generator follow as in Proposition~\ref{ac:power}, now on the whole gerbe.
+\end{proof}
+\section{An odd annihilator from two families}\label{ac:two}
+
+We first record the transfer calculation with coefficients. All tensor products in this section are over $E$ unless otherwise specified. Let $\B$ be an auxiliary factor with $S$-action. Given $p,q\in(\D\otimes\B)^{hS}$, define equivariant functors
+\[
+       T_p\colon\D\longrightarrow\SC_2\D\otimes\B,\qquad
+                x\longmapsto\Ind_{\{1\}}^{\sph_2}(x\otimes p).
+\]
+Here the permutations act on the two $\D$-factors only.
+
+\begin{lemma}\label{ac:mackey2}
+After passage to $S$-invariants the class of $T_q^R T_p$ in $Q_{\D^{hS}}$ is
+\[
+                          [\Map_{\D\otimes\B}(q,p)]\,o_{\D^{hS}} .
+\]
+The coefficient is the full complex with its semilinear action, taken before invariants.
+\end{lemma}
+\begin{proof}
+Forgetting permutation equivariance gives two summands. Pairing $q$ with the last two factors of $x\otimes p$ gives $x\otimes\Map(q,p)$. The transposed summand factors through $\B^\op$. It contracts $q$ with $x$ in $\D$, then contracts the output in $\B^\op$ with $p$ in $\B$. On $q=q_0\otimes b_0$ and $p=p_0\otimes b_1$ it gives
+\[
+                  p_0\otimes\Map_\D(q_0,x)\otimes\Map_\B(b_0,b_1).
+\]
+The formulas are the two evaluation pairings, hence natural and equivariant, and extend to arbitrary coefficients by exactness and summands. After invariants the second term factors through $(\B^{hS})^\op$, geometric by \eqref{ac:aux} and perfect duality. This proves the formula.
+\end{proof}
+
+\begin{proposition}\label{ac:oddann}
+There is an odd integer $m$ such that $m o_{\D^{hH}}=0$.
+\end{proposition}
+\begin{proof}
+On $\fZ=\fY_v\times_E\fY_w$ let $p_0,q$ be the two tautological families of Lemma~\ref{ac:nowall}, of weights $(1,0)$ and $(0,1)$. Put $Z=M_v\times_E M_w$ and set
+\[
+               V=\Map_\D(q,p_0),\qquad W=V\otimes V^\vee .
+\]
+The map complex here is relative. It has weight $(1,-1)$ and odd virtual rank $-(w,v)$. Thus $W$ descends to a perfect complex of odd rank on $Z$. All constructions carry their $S$-action.
+
+Choose $2^a>\dim Z$ and put
+\[
+       \B=\Perf(\fZ)_{(0,1)},\qquad
+       p=p_0\otimes V^\vee\otimes W^{\otimes(2^a-1)} .
+\]
+Now $p,q$ have the same weight $(0,1)$, so are equivariant objects of $\D\otimes\B$. This identification uses descent for families with values in the smooth proper category $\D$, or tensoring the weight decomposition with the dualizable category of ind-objects and taking compact objects. In particular the full mapping complex with its action is
+\[
+             A=\Map_{\D\otimes\B}(q,p)
+                   = R\Gamma(Z,W^{\otimes2^a}).
+\]
+Its Euler characteristic is odd. Indeed on the coherent Grothendieck group $G_0(Z)$, $[W]-\rk W$ lowers the dimension of support by at least one. Restrict to the generic points of each support and use localization. Thus its $2^a$th power is zero as an operator. In characteristic two the binomial identity gives $[W]^{2^a}=1$ on $G_0(Z)/2$. Applying this to $[\OO_Z]$ and pushing forward yields
+\[
+                     \chi(A)\equiv(n(v)+1)(n(w)+1)\equiv1\bmod2 .
+\]
+
+Take $r=2$ and a sufficiently large primitive class $u\in L$ in Theorem~\ref{ac:wallthm} for $S$, with the auxiliary factor $\B$. The class is still primitive in $N^S$. Write $n=n(u)$, which is even. Compose the resulting relation on both sides with $T_q^R,T_p$. They commute with tensoring by representations, so Lemma~\ref{ac:mackey2} gives
+\[
+                   N_{n-1}(t|_S)[A]\,o_{\D^{hS}}=0 .
+\]
+Induce the coefficient to $H$ by Lemma~\ref{ac:ind}. The virtual dimension over $E$ is $[H:S](n-1)\chi(A)$, an odd integer. Write the coefficient as a polynomial $P(t)$ by the faithfulness hypothesis. Its value at $1$ is odd, so $P(-1)$ is odd. By \eqref{ac:minus} this last integer annihilates the diagonal, as asserted.
+\end{proof}
+\section{The odd primes}\label{ac:odd}
+
+If $e$ is odd, Proposition~\ref{ac:oddann} and \eqref{ac:minus} already prove Theorem~\ref{ac:semi}. Assume $e$ is even. Put $J_2=J\cap S$, the Sylow two-subgroup of the cyclic group $J$.
+
+\begin{lemma}\label{ac:fixed}
+After a further enlargement as in Lemma~\ref{ac:ind}, there exist $J_2$-equivariant objects of $\D$ of classes $v$ and $w$.
+\end{lemma}
+
+\begin{proof}
+Let $g$ generate $J_2$. The action on $M_v$ over $\CC$ has holomorphic Lefschetz number on the structure sheaf
+\[
+                           \sum_{i=0}^{n(v)} t(g)^i
+\]
+by Lemma~\ref{ac:nowall}, up to inverting $g$ according to the convention for pullback. It is nonzero since $n(v)+1$ is odd and $t(g)$ has order a positive power of two greater than one. Thus $g$ has a fixed point by the holomorphic Lefschetz formula \cite{KP}. One only needs the vanishing for the empty fixed locus, which also follows from disjointness of the graph and the diagonal.
+
+A fixed point gives a stable object $X$ with $gX\simeq X$. The product of a chosen isomorphism and its translates around the cycle is scalar after the prescribed identification $g^{|J_2|}\simeq\id$. Rescale by a root to make this scalar one. This gives the coherent linearization since negative extensions vanish. These choices can be made over a finite extension of $E$. On the finite type gerbe, isomorphisms from the $g$-translate and the cyclic equation give a finite type stack, and it has a complex point. Repeat for $w$ and take a common Galois enlargement. The linear subgroup $J$ is unchanged by inflation.
+\end{proof}
+
+\begin{lemma}\label{ac:series}
+Let $A$ be a perfect complex of semilinear $H$-representations of odd virtual dimension and $\tau\in J$ the involution. The integers
+\[
+                  c_d=\Tr(\tau\mid\Sym^d A),\qquad d\ge1\ \text{odd},
+\]
+have greatest common divisor one. Traces use the alternating convention.
+\end{lemma}
+\begin{proof}
+If $a,b$ are the virtual multiplicities of $1,-1$ on $A$, respectively, then
+\[
+            \sum_{d\ge0}c_d s^d=(1-s)^{-a}(1+s)^{-b},
+\]
+where we use the same formula for the even coefficients. This follows from the sign on permutations of odd degree summands. The first coefficient $a-b$ is odd. If an odd prime divided all the odd coefficients, the series would be unchanged by $s\mapsto-s$ over that prime field. In its rational function field this gives
+\[
+                    \left(\frac{1+s}{1-s}\right)^{a-b}=1 .
+\]
+The order at $s=-1$ is $a-b\ne0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ac:semi}]
+It remains to produce an annihilator prime to each odd prime $\ell$. Use the enlargement of Lemma~\ref{ac:fixed}, still denoted by $E,H$, and let $T\subset H$ be the preimage of a Sylow $\ell$-subgroup of $\Gal(E/k)$. Then
+\[
+                J\subset T,\qquad [H:T]\ \text{is prime to }\ell,
+                         \qquad [T:J_2]\ \text{is odd}.
+\]
+Induce the two objects of Lemma~\ref{ac:fixed} from $J_2$ to $T$, obtaining $p,q\in\D^{hT}$. Their underlying numerical classes are $[T:J_2]v$ and $[T:J_2]w$ since the classes are invariant under the absolute action. Thus $A=\Map_\D(q,p)$ has odd virtual dimension as a semilinear $T$-space.
+
+We still have $(1+t)o_{\D^{hT}}=0$. Indeed use the same primitive classes in $L$ as for $H$, now in the larger fixed lattice. They remain primitive, and the bound on the numerical group order can only decrease. The Euclidean algorithm on this subset gives the relation. The representation ring for $T$ has the same description as in Lemma~\ref{ac:ind}, with the restriction of $t$ denoted again by $t$. Evaluation at $-1$ is precisely trace at $\tau$.
+
+For each odd $d\ge1$ put $r=d+1$ and use the equivariant functor
+\[
+ T_{p,d}\colon\D\longrightarrow\SC_r\D,\qquad
+             x\longmapsto\Ind_{\sph_d}^{\sph_{d+1}}
+                                   (x\otimes p^{\boxtimes d}).
+\]
+The two double cosets give
+\begin{equation}\label{ac:double}
+ T_{q,d}^R T_{p,d}(x)\simeq
+      (x\otimes\Sym^d A)\oplus
+      (p\otimes\Map_\D(q,x)\otimes\Sym^{d-1} A).
+\end{equation}
+In fact, after restriction the distinguished slot is either unchanged, with stabilizer $\sph_d$, or is among the other $d$ slots, with stabilizer $\sph_{d-1}$. Contracting the last $d$ slots with $q^{\boxtimes d}$ gives the displayed invariants. After passage to $T$-invariants the second term factors through the category of perfect semilinear $T$-representations. By the eigenspace argument of Lemma~\ref{ac:ind} this is a direct sum of copies of $\Perf(E^{\epsilon(T)})$.
+
+Choose a primitive $u\in L$ of sufficiently large square for this $r$. By Theorem~\ref{ac:wallthm} for $T$ and \eqref{ac:double}, the coefficient
+\[
+                              N_{n(u)-d}(t)[\Sym^d A]
+\]
+annihilates the diagonal of $\D^{hT}$. The first factor evaluates to one at $-1$ since $n(u)$ is even and $d$ odd. Thus $c_d o_{\D^{hT}}=0$ for every odd $d$. Lemma~\ref{ac:series} gives $o_{\D^{hT}}=0$. By induction to $H$ we obtain $[H:T]o_{\D^{hH}}=0$, as $J\subset T$. This is the required annihilator.
+
+Together with Proposition~\ref{ac:oddann}, the annihilators generate the unit ideal of $\ZZ$. The integral criterion proves the theorem.
+\end{proof}
+\section{Arbitrary finite groups}\label{ac:general}
+
+\subsection{The case of nonzero first Hochschild cohomology}
+We specify the semilinear version of the Kummer input. Keep $E,k,H$ as in the introduction. Suppose $\D_\CC$ is the invariant category of a Kummer pair in the sense of \cite{KG}. Then $\D^{hH}$ is geometric over $k$. There is no restriction on $J$ here.
+
+Indeed the proof of \cite[Theorem A]{DK} works with this semilinear group. We give the changes of fields and actions to make the scope of this application clear. Start the proof of \cite[Lemma 6.1]{DK} over $E$, then take a Galois closure over $k$ and use Lemma~\ref{ac:ind}(iii). In the rest of that proof use the resulting fiber product group in place of the direct product of a linear group with a Galois group. Write $g_h$ for its given equivalences. The abelian fourfold $B$ of connected autoequivalences is defined over the enlarged $E$, with the semilinear conjugation action. Its descent to $k$ is unnecessary. There is an inversion $i$ over $E$ and $\T=\D^{h\la i\ra}$ is the category of a projective K3 surface with its dual involution $j$.
+
+For each $h$, $g_h i g_h^{-1}=c_h i$ on isomorphism classes with $c_h\in B$. The choices of $a_h=b_hg_h$ commuting with $i$ are obtained by $2b_h=-c_h$. They form the extension $\widehat H$ by $B[2]$ of \cite[\S6]{DK}, after a further finite Galois enlargement as above. The commutations with the involution give the second extension by $\la j\ra$ acting on $\T$, with the possible scalar discrepancy of the $a_h$. These constructions use composition of semilinear equivalences and conjugation on $B$, so are unchanged. In particular every comparison used after enlarging $E$ is made together with its Galois conjugates.
+
+The proof of \cite[Proposition 7.1]{DK} now gives geometricity of
+\[
+                  (\D_g\otimes_E\D_a^\op\otimes_E\D_a)^{h\widehat H}.
+\]
+The discrepancy cancels in the two occurrences of $a$. The required calculation on $\T$ there is already semilinear, including scalar discrepancies, in \cite[\S4]{DK}. Its invariant lattice has even pairings because of $j$. Finally the twisted bundle of \cite[Lemma 8.1]{DK} is constructed by the lift of multiplication by two on $B$. Its fiber at zero contains the trivial $B[2]$-character once, with its canonical semilinear structure. Exterior product with the bundle followed by evaluation at zero and $B[2]$-invariants retracts the displayed category onto $\D^{hH}$ as in that proof. All these functors are over $k$. This proves the stated version.
+
+\begin{proof}[Proof of Theorem~\ref{ac:main}]
+Choose an invariant stability condition of rational charge. If necessary perturb inside a small invariant charge chart as in Section~\ref{ac:wall}. In this application finiteness of the numerical image follows by the same spreading argument as in Section~\ref{ac:fields}, independently of Hochschild cohomology. Invariant rational charges are dense in the invariant subspace.
+
+Let $K$ be the kernel of the character of $G$ on $\HH_{-2}(\C/k)$. Put $\A=\C^{hK}$ and $P=G/K$. Then $\A$ is smooth proper, with residual $P$-action, and
+\[
+                         \C^{hG}\simeq\A^{hP}.
+\]
+On extending scalars to $\CC$, invariants commute with extension by the induction and retract argument of Lemma~\ref{ac:ind}. A nonzero functional on the trace line gives the Serre pairing on $\C_\CC$. It is $K$-invariant. Pulling back along forgetful gives a nondegenerate pairing on $\A_\CC$, since restriction of an invariant perfect pairing to invariants is perfect by averaging. Thus $\A_\CC$ has Serre functor $[2]$. The map
+\[
+                        \HH_{-2}(\A/k)\longrightarrow\HH_{-2}(\C/k)
+\]
+is $P$-equivariant. Over $\CC$ it is nonzero on the trace line of every indecomposable summand, by this same nondegeneracy.
+
+The stability condition induces a locally finite numerical stability condition on $\A_\CC$ by testing on the underlying object \cite{MMS}. In detail the Harder--Narasimhan filtration lifts by uniqueness and functoriality. The forgetful functor preserves strict filtrations in the small phase intervals, giving local finiteness. It takes numerically zero classes to numerically zero classes by the induction adjunction, so the pulled back charge is numerical and rational. Both the residual action and the scalar automorphisms preserve the condition. It restricts to each orthogonal summand, since the phase subcategories are closed under summands and the Harder--Narasimhan filtration is compatible with projection to a direct factor.
+
+The algebra $\HH^0(\A/k)$ is finite étale by scalar extension and \cite{BGW}. Choose a finite Galois extension $E/k$ splitting it. Its primitive idempotents give the orthogonal decomposition of $\A_E$ into categories indecomposable after complexification. The group $P\times\Gal(E/k)$ permutes them. Invariants on each orbit identify with the invariants on one summand $\D$ for its stabilizer $H$, by restriction and transport around the orbit. Use as ground field for this summand $k_0=E^{\epsilon(H)}$, with $\epsilon$ the projection to the Galois group. The group $\zG$ for $E/k_0$ fixes the restricted stability condition. Its linear subgroup $J=H\cap P$ acts faithfully on the trace line of $\D$, by the nonzero map of lines above and faithfulness of $P$ on the target.
+
+If $\HH^1(\D_\CC)=0$ apply Theorem~\ref{ac:semi}. Otherwise \cite[Theorem E]{KG} gives a Kummer presentation and we apply the semilinear version just proved. The resulting varieties over $k_0$ are smooth projective over $k$. Taking their disjoint union over the orbits finishes the proof.
+\end{proof}
+
+\begin{remark}
+The common fixed stability condition is essential to this argument. Even geometricity after extension to $\CC$ by itself supplies neither an invariant chamber nor the invariant wall used in Theorem~\ref{ac:wallthm}. No descent assertion for arbitrary smooth proper categories follows here.
+\end{remark}
+\begin{thebibliography}{HLR}
+\bibitem[Ba]{Bay} A. Bayer, \bibpaper{1606.02169}{A short proof of the deformation property of Bridgeland stability conditions}
+\bibitem[BP]{BP} A. Bayer and A. Perry, \bibpaper{2202.04195}{Kuznetsov's Fano threefold conjecture via K3 categories and enhanced group actions}
+\bibitem[BGW]{BGW} C. Brav, Y. Gao and Z. Wang, \bibpaper{2612.28036}{Calabi--Yau dimension and Hochschild traces}
+\bibitem[Br]{Brid} T. Bridgeland, \bibpaper{math/0212237}{Stability conditions on triangulated categories}
+\bibitem[Da]{Da} B. Davison, \bibpaper{2106.07692}{Purity and $2$-Calabi--Yau categories}
+\bibitem[HL]{HLD} D. Halpern-Leistner, \bibpaper{2010.01127}{Derived $\Theta$-stratifications and the $D$-equivalence conjecture}
+\bibitem[HLR]{HLR} D. Halpern-Leistner and A.-A. Robotis, \bibpaper{2501.00710}{The space of augmented stability conditions}
+\bibitem[KP]{KP} G. Kondyrev and A. Prikhodko, \bibpaper{1607.06345}{Categorical proof of Holomorphic Atiyah--Bott formula}
+\bibitem[MMS]{MMS} E. Macrì, S. Mehrotra and P. Stellari, \bibpaper{0705.3752}{Inducing stability conditions}
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[KG]{KG} \emph{Geometricity of noncommutative abelian surfaces and equivariant K3 categories}, preliminary manuscript 01.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[BoP]{BoP} \emph{Boundedness and projectivity of moduli in two-dimensional Calabi--Yau categories}, preliminary manuscript 05.
+\bibitem[UF]{UF} \emph{Universal functors on K3 moduli spaces and the integral diagonal}, preliminary manuscript 08.
+\bibitem[Num]{Num} \emph{Numerical lattices of two-dimensional Calabi--Yau categories}, preliminary manuscript 15.
+\bibitem[DK]{DK} \emph{Descent and finite group actions on noncommutative abelian surfaces}, preliminary manuscript 17.
+\bibitem[Hi]{Hi} \emph{Higher universal functors and the integral diagonal}, preliminary manuscript 34.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Graded Serre matrices of finite posets}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Out}{\operatorname{Out}}
+\title[Graded Serre matrices of finite posets]{Graded Serre matrices of finite posets}
+\hypersetup{pdftitle={Graded Serre matrices of finite posets}}
+\date{}
+\thanks{Preliminary manuscript. The graph obstructions use the companion manuscript \emph{Split gluings and the Serre functor}. Source code and the list of candidates accompany the finite verification.}
+\begin{document}
+\begin{abstract}
+We give two necessary conditions for a power of the Serre functor of an incidence category to return its projectives up to shift. The first is a finite order identity over a Laurent polynomial ring for every grading of the comparisons. The second concerns deletion of a rectangle in the comparability graph. Together with a test on single vertices, they give a computer-assisted proof that every connected twisted fractionally Calabi--Yau poset on at most twelve vertices is simply connected, over any field.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $P$ be a finite connected poset, $k$ a field and $\C(P)$ the $k$-linear stable $\infty$-category of perfect modules over its incidence algebra. Take the convention
+\[
+       \Map(p_x,p_y)=
+       \begin{cases}
+                 k & (x\le y),\\
+                 0 & \text{otherwise}
+       \end{cases}
+\]
+on the representables, with composition given by transitivity. These objects form a full exceptional collection in any linear extension. Let $S$ be the Serre functor. We consider a simultaneous return
+\begin{equation}\label{gm:return}
+                  S^m p_x\simeq p_x[d]\quad(x\in P)
+                  \qquad(m>0).
+\end{equation}
+In particular if a power of $S$ is a shift followed by an algebra automorphism, some further power satisfies \eqref{gm:return}, since the automorphism permutes the indecomposable projectives. Write $|P|$ for the order complex of $P$.
+
+\begin{mainthm}\label{gm:main}
+If $|P|$ has at most twelve vertices and \eqref{gm:return} holds, then $\pi_1(|P|)=1$. Consequently
+\[
+                \Out_k(kP)=\Aut(P),\qquad
+                \HH^1(\C(P)/k)=0,\qquad S^m\simeq[d].
+\]
+\end{mainthm}
+
+This answers \cite[Question 1.10]{CDIM} for these incidence algebras. In arbitrary size Theorem~\ref{gm:power} imposes a Laurent polynomial identity on the graded Serre matrix. It also determines the characteristic polynomial of every cyclic cover coming from an integral cocycle. Theorem~\ref{gm:rect} excludes certain nonzero classes of degree one directly by the projection of a single exceptional object.
+
+\begin{proof}[Proof of the consequences in Theorem~\ref{gm:main}]
+An automorphism permutes the vertices modulo the radical. This permutation preserves the order. Indeed two systems of primitive idempotents with the same reduction are conjugate by the unit $\sum_x e'_x e_x$, which reduces to $1$. After removing the permutation and such an inner automorphism, each comparison is multiplied by a scalar, giving a cocycle with values in $k^\times$. Simple connectivity makes this a coboundary, hence the automorphism is inner by diagonal conjugation. Permutations of $P$ act faithfully on the semisimple quotient, giving the first equality.
+
+For a derivation $\delta$, subtract the inner derivation of $\sum_x\delta(e_x)e_x$ to make it zero on the vertex idempotents. The resulting scalars on comparisons are an additive cocycle, again a coboundary. This proves the second equality. Finally $S^m[-d]$ preserves the sum of the representables with its vertex decomposition. Since its endomorphisms are concentrated in degree zero, the corresponding invertible bimodule is given by an automorphism fixing the vertex idempotents. As just proved this is inner, so the functor is the identity.
+\end{proof}
+\section{The graded Euler matrix}\label{gm:matrix}
+
+A cocycle $c$ is an assignment of integers $c_{xy}$ for $x<y$ with $c_{xz}=c_{xy}+c_{yz}$ for $x<y<z$. Set $c_{xx}=0$. In a linear extension of $P$ put
+\[
+   E_c(t)_{xy}=\begin{cases}t^{c_{xy}}& x\le y,\\0&\text{otherwise},\end{cases}
+   \qquad
+   M_c(t)=E_c(t)^{-1} E_c(t^{-1})^{\mathsf t}.
+\]
+Both matrices are invertible over $\ZZ[t,t^{-1}]$. Replacing $c$ by a cohomologous cocycle gives simultaneous conjugation by a diagonal matrix of monomials.
+
+\begin{theorem}\label{gm:power}
+Let $P$ be connected of size $n$ and suppose \eqref{gm:return} holds. Then
+\[
+             M_c(t)^m=(-1)^d I,\qquad M_c(t)^{D_n}=I,\qquad
+             D_n=\operatorname{lcm}\{r\ge1\mid \varphi(r)\le n\}
+\]
+for every integral cocycle, with $\varphi$ Euler's totient. The identities hold over $\ZZ[t,t^{-1}]$, including when the original relation holds in positive characteristic.
+\end{theorem}
+
+\begin{proof}
+Assign the forward arrow from $p_x$ to $p_y$ internal degree $c_{xy}$. The cocycle identity makes composition homogeneous. Write $U$ for increase of internal degree by one, and let $P_x$ be the graded representable lifting $p_x$. Thus the degree-zero maps from $P_x$ to $U^a P_y$ give a copy of $k$ for $x\le y$ and $a=-c_{xy}$ and vanish otherwise. Form the perfect category on all the $U^a P_x$. Forgetting the grading gives a functor $\Pi$ with
+\begin{equation}\label{gm:fold}
+         \bigoplus_a\Map(X,U^a Y)\ \simeq\ \Map(\Pi X,\Pi Y).
+\end{equation}
+This follows first on representables, then by exactness and retracts. Only finitely many summands contribute.
+
+The graded Serre functor $\widetilde S$ takes each representable to the corresponding graded injective, using the internal graded dual, and commutes with $U$. To see this directly, tensor with the graded dual of the incidence bimodule. The pairing on representables is the defining evaluation pairing and extends to perfect objects. Finite-dimensional graded modules are perfect by the normalized resolution on strict chains, of length at most $n-1$. Applying the same argument to the opposite category gives the inverse functor. Forgetting the grading commutes with this construction.
+
+For each $x$ we have $\widetilde S^m P_x\simeq U^{w_x}P_x[d]$ for some $w_x$. Indeed decompose an equivalence downstairs and its inverse by \eqref{gm:fold}. The degree-zero part of their composite on $P_x[d]$ is the identity, so some term is a nonzero scalar. The resulting retract is an equivalence since the other object is exceptional too. For $x<y$ there is exactly one translate of $P_y$ receiving a nonzero map from $P_x$. Preservation of this index by $\widetilde S^m$ gives $w_x=w_y$. Write $w$ for the common value.
+
+The Grothendieck group is free over $\ZZ[t,t^{-1}]$ on the $P_x$, with $t$ acting by $U$. Indeed the vertex decomposition into copies of graded perfect complexes over $k$ gives this basis. The pairing
+\[
+              \chi_t(X,Y)=\sum_a\chi(X,U^a Y)t^{-a}
+\]
+is semilinear in $X$ for $\bar t=t^{-1}$ and has matrix $E_c(t)$. Serre duality gives $\chi_t(X,Y)=\overline{\chi_t(Y,\widetilde S X)}$. Thus $\widetilde S$ acts on columns by $M_c(t)$. This matrix has determinant one, whereas its $m$th power is $(-1)^d t^w I$. Taking determinants forces $w=0$.
+
+Over $\QQ(t)$ all eigenvalues are roots of unity and the matrix is semisimple. The cyclotomic polynomials remain irreducible over this purely transcendental extension, hence every order $r$ occurring satisfies $\varphi(r)\le n$. This proves the second identity.
+\end{proof}
+
+\begin{remark}
+One may use any finite number of integer gradings at once, or equivalently use the torsion-free quotient of $H_1(|P|,\ZZ)$ and its Laurent group ring. The same proof applies. In particular every coefficient of the characteristic polynomial of the graded matrix is constant. Testing the matrix power also detects nontrivial Jordan blocks.
+\end{remark}
+
+\begin{corollary}\label{gm:covers}
+For any finite cyclic cover defined by a cocycle, the characteristic polynomial of the ordinary Serre operator is the characteristic polynomial downstairs raised to the degree of the cover. The lifted projectives have the same returns with the same shifts.
+\end{corollary}
+\begin{proof}
+Reduce internal degrees modulo the degree $a$ of the cover. This gives the incidence category on the lifted vertices, with one lift of each comparison from each starting point. The Serre construction commutes with this reduction, and $w=0$. Over $\CC$ the matrix splits by evaluating $M_c(t)$ at the $a$th roots of unity, giving the assertion.
+\end{proof}
+\section{An obstruction on a rectangle}\label{gm:block}
+
+We use \cite[Theorem A]{SG} in the following form. If $e$ is exceptional and $S^r e\simeq e[h]$ for some $r>0$, write
+\[
+      \C=\la e,\R\ra,\qquad \Map(\R,e)=0,\qquad
+      \Map(e,y)=\Map(b,y)\quad(y\in\R).
+\]
+Then the projection of $b$ to each connected component of $\R$ is zero or indecomposable. Components here are the factors in the decomposition as an orthogonal sum.
+
+\begin{lemma}\label{gm:restrict}
+Consider a grading of $\C(P)$ as above and an exceptional object $e$ with a graded lift and such a return. Suppose $\R$ has generators with graded lifts such that the maps between any two lifted generators have only internal weight zero. Then the grading cocycle is a coboundary.
+\end{lemma}
+\begin{proof}
+On these generators one can replace the graded mapping complexes by their zero-weight parts, since the inclusions are equivalences and preserve composition. The graded module of maps from $e$ to these generators therefore splits as a direct sum over the internal weights. There are only finitely many weights, taking a finite set of generators. By Yoneda this splits $b$. We may take the generators to lie in individual connected components, since a degree-zero idempotent in the ungraded category lifts when all weights on endomorphisms are zero. By the quoted theorem, on each component all maps from $e$ to the generators thus have at most one common weight.
+
+Translate the lifted generators of each component together to make this weight zero. All maps between the members of the resulting generating set, including $e$, now have weight zero. The full stable idempotent-complete subcategory generated by these lifts maps equivalently to $\C(P)$ under forgetting. Indeed full faithfulness on generators follows from \eqref{gm:fold} and persists under finite constructions and retracts. In particular it gives lifts of the $p_x$ with every nonzero map in weight zero. Each of these lifts is a translate of $P_x$ by the retract argument in Theorem~\ref{gm:power}. The translation integers express the original weights as differences.
+\end{proof}
+
+\begin{theorem}\label{gm:rect}
+Assume \eqref{gm:return}. Let $B,D$ be disjoint nonempty subsets of $P$ such that $B$ is a lower ideal, $D$ an upper ideal, every member of $B$ is below every member of $D$, and $B\cup D$ is order-convex. Suppose that $|B|$ or $|D|$ has the homology of a point over $k$. Deleting the edges $B\times D$ from the comparability graph leaves no path from $B$ to $D$.
+\end{theorem}
+
+\begin{proof}
+By duality assume that $|B|$ has the homology of a point. Put weight one on $B\times D$ and weight zero elsewhere. The ideal and convexity conditions give the cocycle identity. A path as in the statement would show that this cocycle is not a coboundary.
+
+In the full category generated by $B$ take the object $e$ given by the constant contravariant module of rank one. It is perfect by the resolution on strict chains. The same resolution computes its endomorphisms by the cochains of $|B|$, so $e$ is exceptional. It has a graded lift of weight zero within $B$.
+
+The functor $S^m[-d]$ fixes the generators up to equivalence. Choosing the equivalences identifies it with an automorphism of their ordinary endomorphism algebra fixing the vertex idempotents. Indeed the equivalence is determined by the image of the free module with its endomorphism action, and all endomorphisms here are concentrated in degree zero. On any comparison it acts by a scalar. The resulting multiplicative cocycle on $B$ has finite order modulo coboundaries. In fact $H_1(|B|,\ZZ)$ is finite since $H_1(|B|,k)=0$, and the cocycle class is a character of this finite group. Taking a further power therefore gives a return of $e$.
+
+Write $\C(B)=\la e,\R_0\ra$. Since $B$ is a lower ideal, the complement of $e$ in $\C(P)$ is generated by $\R_0$ and the projectives outside $B$. Lift the first category using weight zero within $B$. The maps from $\R_0$ to $p_y$ vanish for $y\in D$, because $\Map(-,p_y)$ restricted to $\C(B)$ is represented by $e$. All other maps between these generators have weight zero. Lemma~\ref{gm:restrict} proves the claim.
+\end{proof}
+
+For instance, take the predecessor masks
+\[
+                    (0,0,1,1,2,2,5,11,51,55,191,831)
+\]
+numbering from zero as below. The sets $B=\{1,4,5\}$ and $D=\{8,9,11\}$ satisfy the hypotheses on the rectangle. The path $1,7,0,8$ avoids its edges. This example passes the matrix tests in the next section and the single-vertex component count, but fails Theorem~\ref{gm:rect}.
+\section{The finite verification}\label{gm:search}
+
+For a connected poset $P$ on at most twelve vertices, $\pi_1(|P|)$ is free by Cianci and Ottina \cite[Theorem 5.7]{CO}, using the weak equivalence between a finite space and its order complex. Thus it suffices to exclude positive first Betti number. This already requires at least four vertices.
+
+\subsection{Generating the posets}
+Number vertices starting at zero in a linear extension. Encode the strict predecessors of vertex $j$ by $d_j=\sum_{i<_{P}j} 2^i$. Start with the empty poset. At each step adjoin one vertex above any lower ideal of the prefix. The list of ideals is updated by retaining the old list and adjoining the new vertex to each old ideal containing its predecessor set. Each list is sorted by its mask, with the new ideals last. The following restrictions preserve at least one labelling of each isomorphism type.
+\begin{enumerate}
+\item The sequence of predecessor masks is nondecreasing.
+\item If $i<j$ are interchangeable in the current prefix and the next mask contains $j$, it must contain $i$.
+\end{enumerate}
+For the second rule, interchangeability is checked by equality of the predecessor sets and the sets of successors in the prefix. To justify both rules choose the lexicographically least mask sequence among all linear extensions. A descent at adjacent positions allows the later vertex to move one place earlier, since the later mask does not contain the preceding vertex. This decreases the sequence. A violation of the second rule likewise decreases the sequence on interchanging $i,j$. All earlier masks are unchanged. We keep duplicate isomorphism types when these two restrictions do not distinguish them.
+
+We may also discard a poset having more minimal than maximal elements, since passage to the opposite reverses the Serre functor and preserves the twisted fractional property. We discard disconnected posets and those whose comparability graph is a tree.
+
+\subsection{Integer and modular tests}
+Write $M=M_0(1)$ for the ordinary Serre matrix. First check
+\[
+                         |\operatorname{tr}(M^j)|\le n\qquad(1\le j\le4).
+\]
+These are immediate from Theorem~\ref{gm:power}. Next choose a spanning tree in the comparability graph. Set the weights on its edges to zero, which can always be achieved by a coboundary. Impose $c_{xy}+c_{yz}=c_{xz}$ on all triples by integer elimination over $\QQ$. The number of free variables is the first Betti number. If it is positive, take an integral cocycle for each free variable by setting the others to zero and clearing denominators.
+
+In the prime field with $1000003$ elements we test
+\begin{equation}\label{gm:tests}
+                 M^{D_n}=I,\qquad M_c(2)^{D_n}=I
+\end{equation}
+for each of the chosen cocycles. All inverses in the two triangular solves exist, since the matrices are unitriangular and 2 is a unit. For $n$ in the consecutive pairs $4,5$ through $10,11$ and then for $12$ the exponents are
+\[
+                        120,\quad2520,\quad5040,\quad55440,\quad720720.
+\]
+For example one can compute the list from $r\le2n^2$, using $\varphi(r)^2\ge r/2$ prime power by prime power. A failure modulo this one prime disproves an identity over the integral Laurent ring. No lifting of a congruence to characteristic zero is used.
+
+\subsection{The two graph tests}
+We recall the graph obstruction of \cite[Theorem 6.1]{SG}. For each vertex $v$, write $L=P_{<v}$, $U=P_{>v}$ and $I$ for the vertices incomparable with $v$. Form two graphs.
+\begin{enumerate}
+\item $G_v$ has vertex set $P\setminus\{v\}$ and edges all comparabilities except pairs in $L\times U$.
+\item $H_v$ has vertex set $L\cup U$, with the comparabilities internal to $L$ or $U$, and edges from $x\in L$ to $y\in U$ when $x<z<y$ for some $z\in I$.
+\end{enumerate}
+For \eqref{gm:return} it is necessary that $|\pi_0 H_v|=|\pi_0 G_v|$ for every $v$. This is a test on a single vertex and uses no assumption on the rest of the orbit of that vertex. In particular the graph calculation is independent of the choice of cocycle made above.
+
+When all the component counts agree, enumerate lower ideals $B$ having a least or a greatest element. For each, form the subset of $P\setminus B$ above some element of $B$. Try its connected components as $D$ in Theorem~\ref{gm:rect}. Verify the rectangle conditions directly, then check for a path avoiding its edges. This procedure can also be applied in the opposite poset. Any witness suffices, so completeness of the search for rectangles is unnecessary.
+\subsection{Counts and reproduction}
+
+Here $A$ counts the presentations generated, $B$ the connected ones, and $C$ the positive first Betti number cases remaining after the extrema, tree and four trace tests. The columns $D,E$ count the rows of $C$ passing the ordinary and then all the weighted congruences \eqref{gm:tests}. These counts include repetitions of isomorphism types.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+$n$&$A$&$B$&$C$&$D$&$E$\\
+\hline
+4&16&10&1&0&0\\
+5&67&45&1&0&0\\
+6&370&272&6&0&0\\
+7&2\,693&2\,148&24&0&0\\
+8&25\,752&21\,903&372&8&0\\
+9&322\,452&287\,438&7\,089&50&0\\
+10&5\,270\,946&4\,855\,943&168\,490&6\,104&0\\
+11&112\,183\,539&105\,733\,237&3\,201\,601&121\,411&58\\
+12&3\,101\,357\,063&2\,969\,706\,454&68\,773\,785&1\,660\,770&14\,302
+\end{tabular}
+\end{center}
+
+For $n=11$ the single-vertex test gives counts $(1,2)$ on every row in $E$. For $n=12$ it gives $(1,2)$ on $13\,280$ rows and $(2,3)$ on $1\,012$ rows, using the first failing vertex in the given order. The remaining ten rows all have a rectangle with $|B|=|D|=3$ and an extremum in $B$. In each case the comparability graph without that rectangle has a path from $B$ to $D$. Thus every row in $E$ has an obstruction over every field. This proves Theorem~\ref{gm:main}.
+
+The supplied \texttt{poset\_candidates.txt} contains all $14\,360$ rows of $E$ in enumeration order, with size and first Betti number preceding the masks. The independent graph calculation uses Python 3.9 or later and its standard library. Run
+\begin{verbatim}
+python3 poset_witness.py
+python3 poset_witness.py --list
+\end{verbatim}
+for totals and individual witnesses, respectively. The program checks the prime and exponents as well. To regenerate the list with Clang, using $32$-bit \texttt{int} and $64$-bit \texttt{long long}, the following commands suffice.
+\begin{verbatim}
+clang++ -O3 -std=c++17 -Wall -ftrapv poset_search.cpp -o search
+for n in 4 5 6 7 8 9 10 11 12
+do
+  ./search "$n" > "out$n.txt"
+done
+cat out11.txt out12.txt | cmp - poset_candidates.txt
+\end{verbatim}
+Use the last line on standard error for each size, as in \texttt{poset\_counts.txt}. Signed overflow traps and the checks of all solved cocycles should be left enabled. Only the final graph calculation is performed on the supplied list. Exhaustiveness depends on the enumeration and the arithmetic tests above.
+\begin{thebibliography}{CDIM}
+\bibitem[CDIM]{CDIM} A. Chan, E. Darpö, O. Iyama and R. Marczinzik, \bibpaper{2012.11927}{Periodic trivial extension algebras and fractionally Calabi--Yau algebras}
+\bibitem[CO]{CO} N. Cianci and M. Ottina, \href{https://arxiv.org/pdf/1512.06088\#page=17}{Theorem 5.7}, \arxiv{1512.06088}.
+\bibitem[SG]{SG} \emph{Split gluings and the Serre functor}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{An orbit condition in diagonal dimension one}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tr}{\operatorname{tr}}
+\title{An orbit condition in diagonal dimension one}
+\hypersetup{pdftitle={An orbit condition in diagonal dimension one}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $\C$ be a nonzero smooth proper linear stable category over an algebraically closed field. If its diagonal dimension is at most one, some component of its Auslander--Reiten quiver meets only finitely many orbits under Serre duality and shift. In particular, if every indecomposable is periodic under Serre duality up to shift, the category has finite type up to shift and admits a full exceptional collection. The main construction is a derivation on graded morphisms obtained by contracting a bar section against the ternary product.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Statement}
+
+Let $k$ be algebraically closed, of arbitrary characteristic. Let $\C$ be a nonzero smooth proper idempotent-complete $k$-linear stable $\infty$-category. Suppose the diagonal is a summand of a cone between finite sums of exterior products. Thus the diagonal dimension of Elagin and Lunts \cite{EL} is at most one.
+
+Write $\bS$ for Serre duality and $\tau=\bS[-1]$. Use the graph whose vertices are the indecomposables modulo $\tau$ and shift. Two vertices are joined when there is an irreducible arrow between representatives. We allow loops. Denote this graph by $\Gamma$.
+
+\begin{mainthm}\label{or:main}
+The graph $\Gamma$ has a finite connected component.
+\end{mainthm}
+
+This is a condition on the entire category. There is no hypothesis on the algebra of a chosen list. We distinguish a finite component of $\Gamma$ from finiteness of the corresponding set of indecomposables up to shift.
+
+\begin{mainthm}\label{or:period}
+Suppose every indecomposable $X$ satisfies
+\[
+                     \bS^{n_X}X\simeq X[t_X],\qquad n_X>0 .
+\]
+Then there are only finitely many indecomposables up to shift. The category is a finite product of perfect categories of Dynkin quivers and is geometric. If $\bS\simeq[s]$, then $s=0$ and $\C$ is a product of copies of $\Perf(k)$.
+\end{mainthm}
+
+The main argument occupies \S\S2--5. A section on a finite list gives a derivation of the graded maps of \emph{all} indecomposables. Its values on the almost vanishing arrows are scalars equal to one away from that list. We show that if every component of $\Gamma$ were infinite, a modification of the section would make all the scalars one. After an inner correction the derivation would then act nilpotently on a suitable finite list, contradicting its value on an almost vanishing arrow.
+\section{A derivation with finite support on arrows}\label{or:op}
+
+Use a skeleton of indecomposables up to shift with the graded maps
+$\cA(X,Y)=H^*\Map(X,Y)$. We include shifts freely in taking components of homogeneous maps. Write $J$ for the radical. Between indecomposables it consists of the nonisomorphisms in each degree, after shifting. Properness excludes nontrivial shift periods. On every finite list up to shift this ideal is nilpotent, since in a nonzero product the partial products can reach only finitely many shifted targets. Apply radical nilpotence to their sum. We use path order for multiplication.
+
+Choose a finite list $P$ and a section of the first bar augmentation as in \cite[Proposition~3.1]{First}. Recall the construction. The diagonal factors through the two lengths
+\[
+                  Q_1\longrightarrow Q_0\longrightarrow F
+\]
+where $Q_0$ is simultaneous evaluation and $Q_1$ uses one inner radical slot. The first arrow is the difference of the two faces. Indeed two successive maps to the cone of evaluation vanish on the diagonal by the stated dimension bound, upon including the required output objects in $P$. The fiber of the composite is $F$. Write the resulting section and augmentation as
+\[
+                    \one_\C\xrightarrow{s} F\xrightarrow{e}\one_\C.
+\]
+By the cited proposition, a finite enlargement and a change of $s$ allow the coefficients of its last component to be radical under Serre duality. This ensures that both outside slots below are radical.
+
+Use a minimal strictly unital $A_\infty$ presentation on the indecomposables, obtained by splitting each mapping complex over $k$ and retaining the identities \cite[\S3]{Ke}. Evaluate the last projection of $s$ at $X$. Its class is a tensor
+\begin{equation}\label{or:z}
+         Z_X=\sum x|a|y,\qquad
+           X\xrightarrow x P_i\xrightarrow a P_j\xrightarrow y X ,
+           \qquad |x|+|a|+|y|=1 ,
+\end{equation}
+where all three entries are radical. In fact for each inner arrow the coefficient is given by a radical map $b$ from a shift of $\bS P_j$ to $P_i$. Pairing the last factor against $g$ from $X$ to this shift gives $gb$ in the first factor. The Serre dual to the scalar identity is almost vanishing and is killed by $b$. This gives the assertion for every $X$, including any later enlargement.
+
+With cohomological shifts taken outside the tensor the two-face equation and naturality say
+\begin{equation}\label{or:cent}
+             \sum xa|y=\sum x|ay,\qquad
+                   Z_X f=(-1)^{|f|}f Z_Y
+                       \quad (f\colon X\to Y).
+\end{equation}
+Here and below a graded arrow may have arbitrary homogeneous degree. Use the sign convention in which $m=\pm m_3$ satisfies
+\begin{align}
+ (-1)^{|u|}u m(v,w,t)-m(uv,w,t)+m(u,vw,t) \nonumber\\
+                  {}-m(u,v,wt)+m(u,v,w)t=0. \label{or:cocycle}
+\end{align}
+Choose its overall sign so the contribution of the second length to $es$ on an identity is $m(Z_X)$. To see this convention directly, the two-sided bar in the minimal presentation has differential on the first two lengths given by the two binary faces. The augmentation on those lengths acts by the binary and ternary operations including the two outer entries. For instance, with all entries suspended, the binary and ternary expressions have signs $(-1)^{|u|}$ and $(-1)^{|v|}$ on $(u,v)$ and $(u,v,w)$ respectively. Moving the suspensions to the whole tensor cancels these signs and gives alternating faces. The remaining common sign of the length-one augmentation is absorbed in $m$. Equivalently, one computes this composition by the two nullhomotopies in transfer. In particular
+\[
+       c_X=m(Z_X)\in\cA^0(X,X),\qquad \gamma_X=\res(c_X)\in k
+\]
+satisfy $\gamma_X=1$ outside $P$. Indeed the term of length zero factors through sums of shifts of $P_i$. Here $\res$ denotes the quotient by the radical.
+
+\begin{proposition}\label{or:der}
+On the graded maps put
+\begin{equation}\label{or:opdef}
+    L(f)=m(Z_X f),\qquad
+    d(f)=c_X f-L(f),\qquad d'(f)=f c_Y-L(f)
+                      \quad(f\colon X\to Y).
+\end{equation}
+Both $d,d'$ are degree-zero derivations preserving the radical. For $d$ every value factors through sums of shifts of $P_i$ with radical first arrow. For $d'$ the last arrow is radical. For an almost vanishing $\delta_X\colon X\to\bS X$,
+\[
+                            d(\delta_X)=\gamma_X\delta_X.
+\]
+\end{proposition}
+\begin{proof}
+Equation \eqref{or:cocycle} on $Z_X,f$ and on $f,Z_Y$, using \eqref{or:cent}, gives
+\[
+ d(f)=-\sum_{Z_X}(-1)^{|x|}x\,m(a,y,f),\qquad
+ d'(f)=-(-1)^{|f|}\sum_{Z_Y}m(f,x,a)\,y .
+\]
+For $f\colon X\to Y$ and $g\colon Y\to U$ compute $L(fg)$ on $(-1)^{|f|} f Z_Y g$. Apply \eqref{or:cocycle} to $f,x,a,yg$. The two middle faces cancel by \eqref{or:cent}, giving
+\[
+                       L(fg)= fL(g)+(L(f)-f c_Y)g.
+\]
+This proves the derivation identities. Finally $Z_X\delta_X=0$ and $c_X\delta_X=\gamma_X\delta_X$ by the almost vanishing property.
+\end{proof}
+
+The construction uses graded maps on the chosen representatives. We extend the derivations to arrows between shifts via their homogeneous components. In particular they commute with simultaneous shift. Identifying an object such as $\bS X$ with a chosen shifted representative makes no difference on irreducibles or on the scalar of an almost vanishing map.
+\section{Translation of arrows}
+
+We recall the needed properties of the Auslander--Reiten triangle
+\[
+            \tau X\xrightarrow{u} E_X\xrightarrow{v} X
+                     \xrightarrow{\delta_X}\bS X .
+\]
+Here $\delta_X$ corresponds under Serre duality to the residue on the local endomorphism ring of $X$. It kills radical arrows on either side. The components to and from each indecomposable summand of $E_X$ give bases of the irreducibles out of $\tau X$ and into $X$, with the respective multiplicities. Indeed a radical arrow to $X$ factors through $v$ by the triangle. The map is minimal since a zero summand would split off $\tau X$, contrary to indecomposability and $\delta_X\ne0$. This gives the assertions on irreducibles by reduction modulo the radical squared, and dually at $\tau X$.
+
+Write $\Irr(X,Y)=J(X,Y)/J^2(X,Y)$, allowing every intermediate indecomposable in $J^2$. In particular it is the full space of irreducibles, graded over the shifts. Use
+\[
+                              e_X=1-\gamma_X .
+\]
+This is a finitely supported function on the vertices up to shift. The derivation on $\Irr(X,Y)$ is zero if $Y$ is outside $P$, by the first factorization in Proposition~\ref{or:der}. If $X$ is outside $P$, the second factorization gives $d=e_Y\id$ there.
+
+\begin{lemma}\label{or:serre}
+Transporting the operator on $\Irr(\tau X,\tau Y)$ back by $\tau$ gives
+\[
+                          d_{X,Y}+(e_X-e_Y)\id .
+\]
+\end{lemma}
+\begin{proof}
+Write $\tr_X$ for the Serre trace. Choose $b_X\in\cA^0(X,X)$ such that
+\[
+             \tr_X(dh)=\tr_X(b_X h)\qquad (h\colon X\to\bS X).
+\]
+Such $b_X$ exists by the perfect pairing. Taking $h=\delta_X$ gives $\res(b_X)=\gamma_X$. For $f\colon X\to Y$, $g\colon Y\to\bS X$ in complementary degrees apply the derivation to the two expressions in the trace pairing $\tr_X(fg)=\pm\tr_Y(g\,\bS f)$. More explicitly expand $\tr_X(d(fg))$ and $\tr_Y(d(g\,\bS f))$ by Leibniz and use the description by $b_X,b_Y$. The terms involving $d g$ cancel by the same trace pairing. By nondegeneracy the result is
+\[
+                  d(\bS f)-\bS(d f)=\bS(f b_Y-b_X f).
+\]
+The signs of the graded trace are the same for $f$ and $d f$. Passing to irreducibles gives the formula because $\gamma_Y-\gamma_X=e_X-e_Y$.
+\end{proof}
+
+In $\Gamma$ each vertex is a $\tau$-orbit on indecomposables modulo shift. Call such an orbit periodic if it is finite. Incidence in the graph is locally finite by the middle terms of the triangles. Neighbors of periodic orbits are periodic, since a power of $\tau$ fixing a vertex modulo shift permutes the finitely many neighbors before taking the orbit graph.
+
+\begin{lemma}\label{or:ray}
+An infinite connected component of periodic orbits is a ray. Between consecutive orbits the arrows form one orbit in each direction modulo shift and translation, with multiplicity one. The periods are equal.
+\end{lemma}
+\begin{proof}
+Write $m_{ij}$ for the number of summands from orbit $j$ in a middle term at orbit $i$, with multiplicities. For distinct orbits adjacency means that both $m_{ij},m_{ji}$ are positive. For each chosen orbit take the sum $V$ of its representatives up to shift. Then
+\[
+                   h_i=\dim_k H^*\Map(V,X_i)
+\]
+is constant along orbit $i$. It is positive throughout the component by connectedness and
+\[
+                       2h_i\ \ge\ \sum_j m_{ij} h_j,
+\]
+with strict inequality at the chosen orbit by its connecting map. Along any simple infinite path the successive differences are nonincreasing, hence nonnegative. There is such a path starting at each vertex by local finiteness.
+
+At a chosen vertex $i$, the first neighbor on an infinite path has value at least $h_i$. Each further neighbor of $i$ has value at least $h_i/2$. Strictness therefore excludes loops, degree at least three, and multiplicity two toward the infinite path. A multiplicity of at least two toward another neighbor would use at least $h_i$ as well. This applies with any chosen vertex. Thus the component is a ray or a doubly infinite line. On the line the values would be constant, contradicting strictness.
+
+The unique incoming arrow up to scalar from a neighboring orbit is matched by the unique outgoing one in the reverse description of the same middle term. In particular the assignment of the neighbor is bijective on the two finite orbits and commutes with translation. This proves the final assertions.
+\end{proof}
+
+\begin{corollary}\label{or:sum}
+If a connected component of $\Gamma$ is infinite, the sum of $e_X$ on each of its orbits is zero.
+\end{corollary}
+\begin{proof}
+For adjacent infinite orbits choose an irreducible arrow. Sum the formula of Lemma~\ref{or:serre} along simultaneous translations, identifying the irreducible spaces by translation. The operators are zero at both ends for a sufficiently long interval. The two sums of $e_X$ are equal. For periodic orbits use one common period by Lemma~\ref{or:ray}. Here the irreducible space is a line, so transport around the period fixes every operator. Again the two sums are equal, without division by the period. Since the component is infinite and the support finite, the common sum is zero.
+\end{proof}
+\section{Changing the section}
+
+\begin{lemma}\label{or:move}
+On an orbit in an infinite component one can change $(e_X)$ by an arbitrary multiple of the difference of two consecutive point masses. Only a finite enlargement of the list is needed. The outside entries of \eqref{or:z} stay radical.
+\end{lemma}
+\begin{proof}
+Take consecutive vertices $\tau Y,Y$, assumed distinct up to shift. Adjoin these and the shifted representatives of the summands of $E_Y$. The old section still maps to the enlarged bar and has the same values of $e_X$. In particular the summands added so far change no tensor in \eqref{or:z}.
+
+Write the middle of the Auslander--Reiten triangle as
+\[
+                 \tau Y\xrightarrow{(u_j)}\bigoplus_j B_j
+                       \xrightarrow{(v_j)}Y,\qquad \sum_j u_jv_j=0 .
+\]
+Use the two-slot bar word $\sum_j u_j|v_j$ with coefficient $\id_{\tau Y}$. This defines a map of the diagonal into $Q_2[1]$, the unshifted length-two piece shifted by one. Indeed the coefficient space for the word from $\tau Y$ to $Y$ is
+\[
+      H^0\operatorname{Nat}(\one_\C,\tau Y\otimes\Map(Y,-)[1])
+                                 =H^0\End(\tau Y)
+\]
+by Serre duality and Yoneda. Here $\operatorname{Nat}$ denotes the complex of linear natural transformations. Add a multiple of this map followed by the attaching map $Q_2[1]\to F$. The augmentation kills that map, so the result is still a section.
+
+At $X$ the change of the top piece is the ordinary boundary of the sum of words
+\[
+                           g|u_j|v_j|h ,
+\]
+over the middle components and dual homogeneous bases of maps $h$ from $Y$ to $X$ and $g$ from $X$ to $\tau Y$, with the shifts understood. The middle face sums to zero. If $g$ has a scalar part, its partner is the almost vanishing arrow, so $v_j h=0$. Likewise a scalar in $h$ has partner killed by $u_j$. Here bases at coincident vertices separate the identity from the radical. The outside entries of the two remaining faces are therefore radical.
+
+Apply $m$ and take residues. By \eqref{or:cocycle} the change is a sum of residues of $g\,m(u_j,v_j,h)$ and $m(g,u_j,v_j)\,h$ up to signs. Thus it is supported on $\tau Y,Y$. At $Y$ the only term that can contribute has $h$ the identity and $g$ the almost vanishing map. Its value is nonzero. Indeed the scalar of the ternary bracket on the rotation of an exact triangle is a unit here. To recall the calculation, for $U\to V\to W\to U[1]$ the identity of the cofiber $W$ gives the lift and extension computing the bracket on $W$. Other choices change the bracket by composites with the outside arrows. In the Auslander--Reiten triangle these are radical, so transfer gives the same nonzero residue. The middle components occur with the usual matrix sum, using the actual shifted $B_j$ before decomposing them. There is no multiplicity factor on the identity of $Y$.
+
+Corollary~\ref{or:sum} applies before and after the change. Hence the other value is the negative of the first. Scaling proves the claim.
+\end{proof}
+
+If all components are infinite, Corollary~\ref{or:sum} and Lemma~\ref{or:move} allow us to arrange
+\begin{equation}\label{or:all}
+                              \gamma_X=1\qquad\text{for every }X.
+\end{equation}
+Indeed every finitely supported function of sum zero on a line or a finite cyclic orbit is a finite linear combination of consecutive differences. Only finitely many orbits need be considered.
+\section{Nilpotence on a finite enlargement}
+
+\begin{proof}[Proof of Theorem~\ref{or:main}]
+Suppose all components of $\Gamma$ are infinite and make the choice \eqref{or:all}. By Lemma~\ref{or:serre}, $d$ on irreducibles is invariant under translation. It vanishes on all arrows in components of infinite orbits, by translating the target away from the finite list.
+
+On a component of periodic orbits use the ray of Lemma~\ref{or:ray}. The operator on every arrow line is a scalar depending only on the oriented edge. These scalars have finite support. We claim that the scalars on opposite directions of an edge sum to zero.
+
+At a vertex $X$ over an interior point of the ray, use the relation $\sum_j u_jv_j=0$ from its triangle. The two terms give just one relation modulo the cube of the radical. In detail, if
+\[
+                          \sum_j t_j u_j v_j\in J^3 ,
+\]
+factor the last arrow of each triple through the right almost split map $(v_j)$. This writes the sum as $\sum_j b_j v_j$ with all $b_j\in J^2$. Exactness at the middle term of the triangle gives
+\[
+                     (t_j u_j-b_j)_j=(a u_j)_j
+                                 \qquad (a\in H^0\End(\tau X)).
+\]
+Hence all $t_j$ equal $\res(a)$, since every $u_j$ is irreducible. Applying $d$ to the relation shows that the sums of the two opposite scalars agree on consecutive edges. The common sum is zero away from the finite support, as claimed.
+
+Choose scalars $b_X$ constant along each periodic orbit so that $d$ on $\Irr(X,Y)$ is $(b_Y-b_X)\id$. To do so, set them to zero far along each ray and integrate the edge differences back to its initial point. Set them equal to zero throughout the components of infinite orbits. Only finitely many $b_X$ modulo shift are nonzero. The corrected derivation
+\[
+                       d_0(f)=d(f)-(b_Y-b_X)f
+\]
+is zero on all irreducibles of the full category. Since $b_{\bS X}=b_X$, it still acts as the identity on every $\delta_X$.
+
+We now pass to a finite list. This step is needed because the radical of the full category need not be separated. Start with $P$ after all the changes of section, and adjoin the support of $b$ and any one pair $X,\bS X$. Also do the following.
+\begin{enumerate}
+\item At vertices of the support of $b$ include the middle summands for the right and left almost split maps.
+\item Between vertices of $P$ choose a homogeneous basis for the square of the \emph{full} radical and include the intermediate objects of expressions of these elements as sums of products of two radical maps.
+\end{enumerate}
+This gives a finite list $Q$ by properness. Let $J_Q$ denote its own radical. We have
+\[
+                             d_0(J_Q)\subset J_Q^2 .
+\]
+For arrows incident to the support of $b$, the full radical squared is obtained already in $Q$, by factoring the first or last arrow through the corresponding almost split map. For arrows between vertices of $P$ use (ii). For the remaining arrows the correction is zero and at least one vertex lies outside $P$. If the target lies outside $P$, the factorization of $d$ in Proposition~\ref{or:der} has two radical factors in $Q$. If the source lies outside $P$, use $d'$ and note that $d-d'$ is zero modulo $J_Q^2$ on radical arrows by \eqref{or:all}.
+
+It follows by Leibniz that $d_0(J_Q^l)\subset J_Q^{l+1}$ for $l\ge1$. As it kills the identities, $d_0$ is nilpotent on the graded maps of $Q$. This contradicts $d_0(\delta_X)=\delta_X\ne0$.
+\end{proof}
+\section{Periodic objects}
+
+\begin{proof}[Proof of Theorem~\ref{or:period}]
+By hypothesis every orbit is finite. Theorem~\ref{or:main} gives a component consisting of finitely many indecomposables up to shift. Their sums and shifts give an orthogonal factor. Indeed a map to an outside indecomposable factors through the left almost split map. All the new sources are still in the component. Repetition kills the map by radical nilpotence on this finite list up to shift. Dually there are no maps in the other direction. The two additive factors are closed under cofibers by orthogonality, detection by maps and decomposition into indecomposables.
+
+The complementary factor retains the diagonal bound by restriction and projection. A generator for $\C$ is a finite sum of indecomposables, so this process terminates, proving finiteness up to shift.
+
+For completeness we describe the use of the classification in this finite case. Work one component at a time. If a middle term is zero, its vertex is isolated even for radical maps, giving $\Perf(k)$. Otherwise, before passage to shifts the Auslander--Reiten quiver is connected. Nonzero maps between indecomposables give paths by radical nilpotence, and $X$ is connected to $\tau X$ by the middle term and to $\tau X[1]$ by $\delta_X$. Thus its whole shift orbit belongs to the same component. The quiver is infinite by properness.
+
+Local finiteness holds since only finitely many shifted indecomposables have maps to or from a given vertex. By the Xiao--Zhu structure theorem \cite[Theorem~3.5]{Kr}, the quiver has the form $\ZZ\Delta/G$ for a Dynkin tree. There is a height on the repetition quiver increasing by one on arrows, with finite fibers. Every automorphism changes height by a constant. A nonzero such constant would make the quotient finite. Thus height descends and the quiver has no oriented cycle. The tilting list of \cite[Lemma~5.2]{Kr} generates and has maps concentrated in degree zero, with endomorphisms the hereditary algebra of the Dynkin species. Since $k$ is algebraically closed and maps are finite-dimensional, the division rings are $k$ and this is a Dynkin path algebra. The $E_1$-algebra of maps is its degree-zero algebra, so the required equivalence of stable categories follows by the generator.
+
+These categories have full exceptional collections, giving geometricity by \cite{Orl}. If $\bS\simeq[s]$, apply Serre duality to an exceptional vertex to obtain $s=0$. A nonzero arrow between distinct vertices in a directed list would then require a nonzero reverse map. This proves the last assertion.
+\end{proof}
+\begin{thebibliography}{EL}
+\bibitem[EL]{EL} A. Elagin and V. A. Lunts, \bibpaper{1901.09461}{Three notions of dimension for triangulated categories}
+\bibitem[Fi]{First} \emph{The first obstruction in diagonal dimension one}, companion manuscript, preliminary version.
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[Kr]{Kr} H. Krause, \bibpaper{1101.3233}{Report on locally finite triangulated categories}
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\end{thebibliography}
+\end{document}

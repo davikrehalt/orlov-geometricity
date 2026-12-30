@@ -1,0 +1,611 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Growth of morphisms and the integral diagonal}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\aaD}{\mathfrak a}
+\newcommand{\bbD}{\mathfrak b}
+\newcommand{\nnD}{\mathfrak n}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\vect}{\operatorname{vect}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\eul}{\operatorname{eu}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\ex}{\operatorname{ext}}
+\newcommand{\Db}{\mathrm D^{\mathrm b}}
+\newcommand{\gen}{\operatorname{gen}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\hr}{h^\natural}
+\title[Growth of morphisms and the integral diagonal]{Growth of morphisms and the integral diagonal}
+\hypersetup{pdftitle={Growth of morphisms and the integral diagonal}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $\C$ be a smooth proper linear stable category over a field. Suppose it is admissible in the category of a smooth projective scheme. We show that every localization of $\C$ at an infinite dimensional amenable division algebra has numerical rank function of square zero for the inverse Euler pairing. In fact either a nonzero multiple of the diagonal factoring through smooth projective schemes in $K_0$, or one stability condition satisfying a mass--Hom bound, suffices. The obstruction uses negative $K$-theory with coefficients in spaces of families of sublinear growth. In dimension two we apply this to the division ring at a rational phase. Its failure of amenability gives a linear estimate on the dimensions of morphism spaces. This proves the boundedness conjecture of Halpern-Leistner and Robotis for geometric $2$-Calabi--Yau categories with numerical stability conditions satisfying the support property over $\CC$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\C$ be a small idempotent-complete smooth proper $k$-linear stable $\infty$-category. We write
+\[
+      N=K_0(\C)/\rad\chi,\qquad
+      \chi(X,Y)=\sum_l(-1)^l\dim_k\Ext^l(X,Y).
+\]
+The two radicals agree by Serre duality. The group $N$ is free of finite rank. In characteristic zero the Euler pairing factors through finite dimensional Hochschild homology, so finitely many integral columns detect the radical. In positive characteristic see \cite[Theorem 6.1]{TabN}. One can always extend to a perfect field for the rank bound since extension preserves every finite Euler matrix.
+
+We call a homomorphism $h\colon K_0(\C)\to\RR$ numerical if it factors through $N$. For such $h$ define
+\[
+   \hr\in N_\RR,\qquad \chi(\hr,x)=h(x),\qquad
+                   \chi^{-1}(h,h)=h(\hr).
+\]
+There is no symmetry assumption on $\chi$.
+
+By geometricity we mean admissibility in $\Perf(X)$ for some smooth projective $k$-scheme. We will use a weaker hypothesis. Let $I_\C\subset K_0(\C^\op\otimes\C)$ be the subgroup generated by classes of composites of exact linear functors through such categories $\Perf(X)$. We use the identification of $\C^\op\otimes\C$ with the category of exact linear endofunctors. Put
+\[
+       \OOo_\C=[\Delta_\C]\bmod I_\C,
+\]
+where $\Delta_\C$ corresponds to the identity. Geometricity gives $\OOo_\C=0$. For the proposed converse see \cite[Theorem 2.1]{Int}. Only the forward implication is needed here.
+
+A locally finite stability condition $\sigma$ has a \emph{mass--Hom bound} if for every $A\in\C$ there is a constant $c_A$ such that
+\begin{equation}\label{w:mh}
+               \dim_k\Hom(A,X)\le c_A m_\sigma(X)
+                        \qquad(X\in\C).
+\end{equation}
+Here $m_\sigma$ is the sum of the absolute values of the charges of the Harder--Narasimhan factors. Halpern-Leistner and Robotis conjecture \eqref{w:mh} for every stability condition on a smooth proper category \cite[Conjecture 1]{HLR}. We use the following alternative assumptions on $\C$.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item\label{w:geo} The class $\OOo_\C$ has finite order.
+\item\label{w:one} Some locally finite stability condition on $\C$ satisfies \eqref{w:mh}.
+\end{enumerate}
+We do not require the stability condition in \ref{w:one} to be numerical.
+
+\subsection{A restriction on localizations}
+For a division $k$-algebra $D$, left amenability means that for every finite $F\subset D$ and $\varepsilon>0$ there is a nonzero finite dimensional $k$-subspace $W\subset D$ with
+\[
+                \dim_k(W+FW)\le(1+\varepsilon)\dim_k W.
+\]
+Products of subspaces or subsets denote the spans of products. Right amenability uses $WF$. A localization is an exact functor inducing a localization on ind-completions. In particular a Verdier quotient up to idempotent completion is allowed.
+
+\begin{mainthm}\label{w:amen}
+Assume \ref{w:geo} or \ref{w:one}. Let $q\colon\C\to\Perf(D)$ be a $k$-linear localization, where $D$ is an infinite dimensional division algebra over $k$. If $D$ is left or right amenable, then the rank function
+\[
+            h(X)=\sum_l(-1)^l\dim_D H^l(qX)
+\]
+is numerical and satisfies $\chi^{-1}(h,h)=0$.
+\end{mainthm}
+
+Thus a localization violating the conclusion would give an obstruction of infinite order to the geometricity conjecture and rule out \eqref{w:mh} for every stability condition. The theorem by itself does not produce such a localization. The hypothesis of infinite dimension is essential, as seen by taking $q$ to be the identity of $\Perf(k)$.
+
+\subsection{The Calabi--Yau case}
+In the next statement $k$ is uncountable and algebraically closed and the Serre functor of $\C$ is $[2]$. Numerical stability conditions are taken with the support property on $N$.
+
+\begin{mainthm}\label{w:CY}
+Suppose $\C$ satisfies \ref{w:geo} or \ref{w:one}. For every numerical stability condition $\sigma$ with the support property there is a constant $c_\sigma$ such that
+\begin{equation}\label{w:total}
+      \sum_l\dim_k\Ext^l(X,Y)
+             \le c_\sigma m_\sigma(X)m_\sigma(Y)
+                        \qquad(X,Y\in\C).
+\end{equation}
+In particular this holds on every geometric $2$-Calabi--Yau category over $\CC$.
+\end{mainthm}
+
+This uses the description in \cite[Theorems A--B]{Div} of the stable quotient by one phase at a rational charge. No positivity theorem for the numerical lattice is needed in Theorem~\ref{w:CY}. We perturb to a rational charge whose imaginary part has nonzero square for the inverse Euler form. Theorem~\ref{w:amen} supplies a finite set of endomorphisms in the quotient expanding every finite dimensional subspace of the corresponding division ring. A common denominator in the heart turns this expansion into a bound by first extensions from a single object of the chosen phase.
+
+\subsection{Method}
+Given a family of positive integers $d_i$, we use families of vector spaces of dimension $O(d_i)$ modulo those of dimension $o(d_i)$. An exact functor out of $\C$ with values in the resulting bounded derived category defines, when the limits exist, a real functional on $K_0(\C)$ by normalized Euler characteristic. The main step is a lifting result for the class of such a functor. The obstruction lies in $K_{-1}$ with coefficients of sublinear growth. The existence of a stability condition satisfying \eqref{w:mh} makes this coefficient category after tensoring with $\C$ admit a bounded $t$-structure. For the implication from \ref{w:geo} we apply the same argument to smooth projective schemes, using \cite[Theorems 6.2 and 7.5]{LLL}.
+
+The lift computes the value of the diagonal on two such functors by the inverse Euler pairing. On the other hand, compression of multiplication on almost invariant subspaces of $D$ gives two functors for which the diagonal goes to zero. In this calculation it is important to take limits successively. One of the limits then computes ordinary linear algebra over a division ring.
+
+\section{Families of sublinear growth}\label{w:controls}
+
+Let $I$ be a directed set, and let $d=(d_i)_{i\in I}$ consist of positive integers. Write
+\begin{align*}
+      \A_d&=\{(V_i)\in\textstyle\prod_I\vect_k:
+                              \sup_i\dim_k(V_i)/d_i<\infty\},\\
+      \cN_d&=\{(V_i)\in\A_d:\lim_i\dim_k(V_i)/d_i=0\},\\
+      \B_d&=\A_d/\cN_d.
+\end{align*}
+Here $\vect_k$ denotes the finite dimensional vector spaces. The uniform bound is imposed on all indices, even for a net. Throughout, $O(d_i)$ includes this uniformity and $o(d_i)$ means a uniform bound and convergence of the ratio to zero.
+
+These are abelian categories with split exact sequences. In fact the first two are Serre subcategories of the product, where splitting is coordinatewise. The last is the Serre quotient. Its morphisms are represented by families of maps, two representatives being identified when the ranks of their differences are $o(d_i)$. To see this, extend the map on the source subobject of a roof to the whole source and lift across the target quotient by splittings. The kernel ideal consists of maps with image in $\cN_d$. This description also gives splitting in the quotient.
+
+Put $\aaD_d=\Db(\A_d)$, $\nnD_d=\Db(\cN_d)$ and $\bbD_d=\Db(\B_d)$, with their linear stable structures. They form an exact sequence
+\begin{equation}\label{w:seq}
+      \nnD_d\longrightarrow\aaD_d\longrightarrow\bbD_d.
+\end{equation}
+Indeed every bounded complex splits as a sum of its shifted cohomology objects. On the first two categories this proves full faithfulness of the inclusion. In the Verdier quotient a map is inverted exactly when its maps on cohomology have negligible kernel and cokernel. Taking the roofs degree by degree proves the equivalence on homotopy categories and hence on stable categories. In particular the quotient is idempotent complete.
+
+There is an additive map
+\begin{equation}\label{w:eu}
+       \eul_d\colon K_0(\bbD_d)\longrightarrow
+                   \ell^\infty(I,\RR)/c_0(I,\RR),\qquad
+       [V]\longmapsto
+       \left(\frac{\sum_l(-1)^l\dim_k V_i^l}{d_i}\right)_i .
+\end{equation}
+Here $V_i^l$ represent the cohomology objects and $c_0$ denotes bounded functions tending to zero along $I$. Isomorphisms preserve the class on the right by the description of morphisms. Exact sequences in the heart split, so the map is well defined on $K_0$.
+
+\subsection{Tensoring with a smooth proper category}
+For a perfect complex of vector spaces $M$ put $|M|=\sum_l\dim_k H^l(M)$. Recall that smoothness gives a finite construction of $\Delta_\C$ by cones, finite sums, shifts and retracts from exterior products $A_j^\op\boxtimes B_j$. This follows from compactness of the diagonal in the category of bimodules. Evaluating gives a construction of each $X$ by the same operations from
+\begin{equation}\label{w:resolution}
+                \Map_\C(A_j,X)\otimes_k B_j.
+\end{equation}
+In particular $\C$ has a classical generator $G$.
+
+\begin{lemma}\label{w:uniform}
+The natural functor
+\[
+          \C\otimes\aaD_d\longrightarrow \prod_I\C
+\]
+is fully faithful. Its essential image consists of the families $X_i$ such that
+\begin{enumerate}
+\item $\Map_\C(G,X_i)$ have cohomology in a fixed finite interval,
+\item $|\Map_\C(G,X_i)|=O(d_i)$.
+\end{enumerate}
+For $\C\otimes\nnD_d$ the same statement holds with $o(d_i)$.
+\end{lemma}
+\begin{proof}
+For two exterior products, the mapping complex on the left is
+\[
+       \Map_\C(A,B)\otimes_k\prod_i\Map_k(V_i,W_i).
+\]
+Here we used uniform boundedness and the split exact structure in the coefficient category. The first factor is perfect, so tensoring with it commutes with the product. This gives the mapping complex in the target, and passage to thick closure gives full faithfulness. The two conditions plainly hold on exterior products and pass to thick closure. If they hold for $G$, they hold for every fixed object of $\C$, by thick generation. Apply the construction \eqref{w:resolution} simultaneously to all $X_i$. Its initial terms lie in the image by the conditions for $A_j$, which proves the converse. The proof for $\nnD_d$ is identical.
+\end{proof}
+
+\begin{proposition}\label{w:t}
+If $\sigma$ satisfies \eqref{w:mh}, coordinatewise truncation for the heart $\PP((0,1])$ of $\sigma$ induces bounded $t$-structures on both categories of Lemma~\ref{w:uniform}.
+\end{proposition}
+\begin{proof}
+We claim that the two conditions in the lemma are equivalent to the following pair.
+\begin{enumerate}
+\item The phases of all Harder--Narasimhan factors of all $X_i$ belong to a fixed bounded interval.
+\item The masses $m_\sigma(X_i)$ are $O(d_i)$, respectively $o(d_i)$.
+\end{enumerate}
+In the direction from Lemma~\ref{w:uniform} use \eqref{w:resolution}. The fixed bounds on cohomological degrees give phase bounds on the initial terms. Bounds on phases pass through a finite construction, since extension closure and summands preserve bounds and a shift translates them. For the mass estimate use additivity on direct sums, invariance under shift and the triangle inequality \cite[Proposition 3.3]{Ik}.
+
+Conversely a bounded interval of phases gives a uniform cohomological interval for maps from $G$. In low degrees this is phase orthogonality, and in high degrees it follows by applying phase orthogonality to maps to the Serre translate of $G$. In the remaining finitely many degrees apply \eqref{w:mh} to the corresponding shifts. This proves the claim.
+
+Truncation selects parts of the Harder--Narasimhan filtration. Hence it preserves both bounds, and boundedness of the resulting $t$-structure follows from the phase interval for each family.
+\end{proof}
+
+\subsection{The lifting assertion}
+\begin{theorem}\label{w:lift}
+Suppose $r[\Delta_\C]\in I_\C$ with $r>0$. Then for every $d$,
+\begin{equation}\label{w:km}
+   r K_{-1}(\C\otimes\nnD_d)=0,\qquad
+   rK_0(\C\otimes\bbD_d)\subset
+             \im\big(K_0(\C\otimes\aaD_d)\to K_0(\C\otimes\bbD_d)\big).
+\end{equation}
+If \ref{w:one} holds one can take $r=1$ in \eqref{w:km}. The same statements hold for $\C^\op$.
+\end{theorem}
+\begin{proof}
+Under \ref{w:one}, Proposition~\ref{w:t} and \cite[Theorem 1.1]{AGH} give the first vanishing. For the opposite use the reflected stability condition, with charge $-\overline Z$ and phase $1-\phi$ on the opposite of a semistable object of phase $\phi$. Serre duality transfers \eqref{w:mh} to it.
+
+For a smooth projective scheme $X/k$, \cite[Theorems 6.2 and 7.5]{LLL} provide a stability condition satisfying \eqref{w:mh} on $\Perf(X)$. Thus $K_{-1}(\Perf(X)\otimes\nnD_d)=0$. Tensoring an exact functor with $\nnD_d$ and applying $K_{-1}$ gives an action additive in exact triangles of functors, by additivity of nonconnective $K$-theory. Consequently every element of $I_\C$ acts by zero. The assumed multiple of the diagonal acts by $r$. Taking opposites gives the same factorization of $r$ times the opposite diagonal, since $\Perf(X)^\op\simeq\Perf(X)$.
+
+Finally tensor \eqref{w:seq} with $\C$ and apply localization in nonconnective $K$-theory \cite{BGT}. Tensoring preserves exact sequences by full faithfulness on exterior products for the first arrow and the universal property of the Verdier quotient. The boundary has values in the group just shown to be killed by $r$.
+\end{proof}
+
+\section{The inverse Euler pairing}\label{w:pair}
+
+Suppose $\rho\colon\C\to\bbD_d$ is exact and $k$-linear. If $\eul_d(\rho(X))$ has a limit for every $X$, let $\lambda_\rho(X)$ denote this limit. This gives a real homomorphism on $K_0(\C)$. For a functor $\nu\colon\C^\op\to\bbD_e$ use $\lambda_\nu(X)$ for the limit at $X^\op$.
+
+Let $e=(e_j)_{j\in J}$ be a second family of positive integers. Use double families $V_{ij}$ of vector spaces with $\dim V_{ij}\le C d_i e_j$ for some $C$ independent of $i,j$. Form the Serre quotient by the objects with
+\begin{equation}\label{w:negl}
+           \limsup_i\limsup_j\frac{\dim V_{ij}}{d_i e_j}=0 .
+\end{equation}
+Let $\bbD_{d,e}$ be its bounded derived category. As in \S\ref{w:controls}, the normalized Euler characteristic of an object is defined modulo bounded functions $f$ with $\limsup_i\limsup_j|f_{ij}|=0$. We write $L_{d,e}=c$ on a class if its normalized Euler function $u$ satisfies
+\begin{equation}\label{w:lim}
+                  \limsup_i\limsup_j |u_{ij}-c|=0 .
+\end{equation}
+The notation only asserts a value when \eqref{w:lim} holds.
+
+The exterior product $(V,W)\mapsto (V_i\otimes_k W_j)_{ij}$ induces an exact linear functor
+\[
+                \bbD_d\otimes\bbD_e\longrightarrow\bbD_{d,e},
+\]
+since it kills either negligible subcategory. For $\nu,\rho$ as above write $P(\nu,\rho)$ for the image of $\Delta_\C$ under $\nu\otimes\rho$ followed by this product, with the $d$-index always outermost.
+
+\begin{theorem}\label{w:equality}
+Assume \ref{w:geo} or \ref{w:one}. For all $\rho,\nu$ whose limits exist, both $\lambda_\rho$ and $\lambda_\nu$ are numerical, and
+\begin{equation}\label{w:eq}
+         L_{d,e}\big([P(\nu,\rho)]\big)
+               =\lambda_\nu\big(\lambda_\rho^\natural\big).
+\end{equation}
+\end{theorem}
+\begin{proof}
+By duality $\rho$ is represented by $(\id\otimes\rho)(\Delta_\C)$ in $\C^\op\otimes\bbD_d$. By Theorem~\ref{w:lift} its class multiplied by $r$ lifts to the class of an object $Z$ of $\C^\op\otimes\aaD_d$. A difference of two classes can be represented by one object using a shift. Write $Z_i^\op$ for its values in $\C^\op$. Evaluation at $X$ gives
+\begin{equation}\label{w:liftX}
+        r\lambda_\rho(X)=\lim_i\frac{\chi(Z_i,X)}{d_i}.
+\end{equation}
+Indeed the evaluation of the lift at the $i$-th coordinate is $\Map_\C(Z_i,X)$, as seen on exterior products, and the equality in $K_0(\bbD_d)$ gives the equality of normalized Euler functions modulo $c_0$. In particular $\lambda_\rho$ is numerical. Since finitely many columns of the Euler matrix are coordinates on $N_\RR$, \eqref{w:liftX} gives
+\[
+                \lim_i\frac{[Z_i]}{r d_i}=\lambda_\rho^\natural
+                                  \quad\text{in }N_\RR.
+\]
+The analogous lift for $\C^\op$ proves numericality of $\lambda_\nu$.
+
+Apply $\nu$ to the first factor of $Z$ and take the exterior product of its coefficient factors. The resulting class in $K_0(\bbD_{d,e})$ is $r[P(\nu,\rho)]$. Before imposing \eqref{w:negl}, this construction takes values in the intermediate quotient defined by
+\[
+                 \limsup_j\frac{\dim V_{ij}}{e_j}=0
+                                   \quad\text{for every fixed }i.
+\]
+Indeed only the $e$-factor has yet been quotiented in the source. This intermediate category has evaluation at each $i$ with values in $\bbD_e$, giving exactly $\nu(Z_i^\op)$. Thus for any representative of the normalized Euler function of this intermediate class, the inner limit at $i$ is $\lambda_\nu(Z_i)/d_i$. The outer limit is $r\lambda_\nu(\lambda_\rho^\natural)$, proving \eqref{w:eq}.
+\end{proof}
+
+\begin{remark}
+The argument also applies to any $K\in\C^\op\otimes\C$ in place of the diagonal. If $F_K$ is its functor, replace $\rho$ by $\rho F_K$. In particular the resulting pairing on kernels factors through their action on $N_\RR$. This follows from \eqref{w:eq} and the existence of adjoints to $F_K$.
+\end{remark}
+
+\section{Compression over a division algebra}\label{w:folner}
+
+Let $D$ be an infinite dimensional left amenable division $k$-algebra. Choose a net of nonzero finite dimensional subspaces $W_i\subset D$ with
+\begin{equation}\label{w:Fol}
+         d_i=\dim_k W_i,\qquad
+         \dim_k(W_i+FW_i)=d_i+o(d_i)
+\end{equation}
+for each fixed finite dimensional subspace $F\subset D$. Index, for example, by pairs consisting of a finite subset and a positive integer, with tolerance the reciprocal of that integer. Then $d_i\to\infty$. Indeed for any fixed $F$ and any nonzero $w\in W_i$ one has $\dim_k Fw=\dim_k F$.
+
+Choose $k$-linear projections $\pi_i\colon D\to W_i$. Left multiplication gives an algebra homomorphism
+\begin{equation}\label{w:compress}
+       D\longrightarrow\End_{\B_d}((W_i)),\qquad
+                    a\longmapsto(\pi_i a|_{W_i})_i .
+\end{equation}
+For fixed $a,b$ the error of multiplicativity is zero on $W_i\cap b^{-1}W_i$ if $b\ne0$, hence has rank $o(d_i)$. A homomorphism as in \eqref{w:compress} induces a linear exact functor
+\[
+                  u\colon\Perf(D)\longrightarrow\bbD_d .
+\]
+Indeed the endomorphism algebra of the indicated heart object is concentrated in degree zero. Equivalently apply the homomorphism to matrices on finite free modules and extend to bounded complexes. The normalized Euler functional of $u$ is the ordinary rank on $\Perf(D)$.
+
+We allow a second division $k$-algebra $E$ and a unital homomorphism
+\begin{equation}\label{w:other}
+               E\longrightarrow\End_{\B_e}((V_j)),\qquad
+                             \dim_k V_j=e_j .
+\end{equation}
+Denote the corresponding functor by $v$. In particular one may take $E=D^\op$ with the transpose of \eqref{w:compress} on $W_j^\vee$. No second amenability assumption is involved. Put $R=D\otimes_k E$ and use right modules. Write
+\[
+            U_E=U\otimes_k E\subset R\qquad (U\subset D).
+\]
+
+\subsection{An image estimate}
+For a right $R$-submodule $L\subset R^m$ and a nonzero finite dimensional $k$-space $U\subset D$ put
+\[
+      L_U=L\cap U_E^m,\qquad
+      \delta(L)=\sup_U\frac{\dim_E L_U}{\dim_k U}.
+\]
+
+\begin{lemma}\label{w:delta}
+For every such $L$,
+\begin{equation}\label{w:density}
+                  \delta(L)=\lim_i\frac{\dim_E L_{W_i}}{d_i}.
+\end{equation}
+For a matrix $T\colon R^n\to R^m$ with $L=\im T$ one has moreover
+\begin{equation}\label{w:image}
+                  \delta(L)=\lim_i
+                 \frac{\dim_E T((W_i)_E^n)}{d_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the minimal dimension argument in the linear infimum rule of Jiang and Li \cite[Lemma 6.3]{JL}. For $0\le r<\delta(L)$ take $U$ of smallest dimension with
+\[
+                        c=\frac{\dim_E L_U}{\dim_k U}>r.
+\]
+For any finite dimensional $k$-subspace $V\subset D$ we claim
+\begin{equation}\label{w:min}
+                      \dim_E(L_U V)\ge c\dim_k(UV).
+\end{equation}
+The right translations here are by $v\otimes1$ and commute with the right $E$-action. Adjoin the elements $v$ of a basis of $V$ successively. If $V'$ is the previous span, then
+\[
+          (L_U v)\cap (L_U V')\ \subset\
+                      L_{Uv\cap UV'} .
+\]
+The dimension on the right over $E$ is at most $c\dim_k(Uv\cap UV')$. For a proper subspace of $Uv$ this follows by minimality. For the whole of $Uv$ it follows by translation by $v^{-1}$. Subtracting the overlap proves \eqref{w:min} by induction.
+
+Apply \eqref{w:min} with $V=W_i$. We have $\dim_k(UW_i)\ge d_i$. Moreover $L_UW_i\subset L_{W_i+UW_i}$, and replacing $W_i+UW_i$ by $W_i$ costs at most $m\dim_k((W_i+UW_i)/W_i)=o(d_i)$ in $E$-dimension. This proves \eqref{w:density}, the upper bound being immediate. The case $\delta(L)=0$ is automatic.
+
+For \eqref{w:image} choose a fixed finite dimensional $H\subset D$ with $L_U\subset T(H_E^n)$, by lifting an $E$-basis. Now
+\[
+                      L_U W_i\subset T((HW_i)_E^n).
+\]
+Enlarging $W_i$ by $HW_i$ costs $o(d_i)$ again. This proves the lower bound. For the upper bound take a fixed finite dimensional $F$ containing the $D$-coefficients of the entries of $T$. Its restricted image lies in $L_{W_i+FW_i}$, proving the assertion.
+\end{proof}
+
+\subsection{Acyclicity}
+View $u\boxtimes v$ as taking values in $\bbD_{d,e}$. On a matrix $T$ of free right $R$-modules its value is a map of heart objects. We claim that its image has normalized dimension $\delta(\im T)$ in the sense of \eqref{w:lim}. Indeed first replace the $D$-entries of $T$ by their compressed matrices on $W_i$. For fixed $i$ this gives the matrix over $E$ of
+\[
+        (W_i)_E^n\xrightarrow{\ T\ }R^m
+                     \xrightarrow{\pi_i\otimes1}(W_i)_E^m .
+\]
+Its $E$-rank is the limit of the ranks divided by $e_j$ after applying \eqref{w:other} to the entries. This follows by reducing a fixed matrix over $E$ to an identity block and a zero block, since invertible changes of basis become isomorphisms in $\B_e$. These computations can be made with any representatives for the finitely many original coefficients. In the inner limit $i$ is fixed. The loss of $E$-rank under $\pi_i\otimes 1$ is at most $m\dim_k((W_i+FW_i)/W_i)=o(d_i)$, with $F$ as above. Now use \eqref{w:image}.
+
+\begin{proposition}\label{w:acyclic}
+If $P\in\Perf(R)$ has cohomology of finite dimension over $E$, then
+\[
+                    (u\boxtimes v)(P)=0\quad\text{in }\bbD_{d,e}.
+\]
+\end{proposition}
+\begin{proof}
+Take a bounded complex of finite projectives representing $P$. Write the term in one degree as $pR^m$ for an idempotent $p$. Extend incoming and outgoing differentials to free modules using the chosen summand projections and inclusions, and denote the resulting matrices by $S,T$. Thus $pS=S$, $Tp=T$ and $TS=0$. Put $B=(S,\ 1-p)$, a matrix with target $R^m$. Then
+\[
+             \im B\subset\ker T,\qquad
+             (\ker T)/(\im B)\simeq H^l(P)
+\]
+in this degree $l$. By \eqref{w:density} the two submodules have equal $\delta$, since $d_i\to\infty$ and the quotient has finite $E$-dimension. Rank and nullity on $(W_i)_E^m$, followed by \eqref{w:density} and \eqref{w:image}, give
+\[
+         \delta(\im B)+\delta(\im T)=
+                       \delta(\ker T)+\delta(\im T)=m.
+\]
+After applying $u\boxtimes v$ the images of $S$ and $1-p$ are complementary in the image of $B$. Thus the normalized dimension of cohomology is zero, by the matrix calculation. Here one computes cohomology using the ordinary complex in the split abelian coefficient category, since the additive functor on projectives extends by totalization. A heart object of normalized dimension zero vanishes by \eqref{w:negl}. This proves the assertion in all degrees.
+\end{proof}
+
+\section{Localizations}
+
+Let $q\colon\C\to\Perf(D)$ and $p\colon\C^\op\to\Perf(E)$ be exact linear functors, with $D,E$ as in \S\ref{w:folner}. Denote their rank functions on $\C$ by $h_q,h_p$, using $X^\op$ in the definition of the second function.
+
+\begin{corollary}\label{w:mixed}
+Assume \ref{w:geo} or \ref{w:one}. Both $h_q$ and $h_p$ are numerical. If, after switching the factors, $(p\otimes q)(\Delta_\C)$ has finite dimensional cohomology over $E$, then
+\[
+                         h_p(h_q^\natural)=0 .
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{w:equality} to $\rho=uq$, $\nu=vp$, then Proposition~\ref{w:acyclic} to the image of the diagonal.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{w:amen}]
+First let $D$ be left amenable. Take $E=D^\op$ with the transposed action and take $p$ to be $q^\op$ followed by perfect duality $\Perf(D)^\op\simeq\Perf(D^\op)$. The rank functions coincide. The image of the diagonal is the diagonal bimodule $D$. Indeed extension of the diagonal on the two sides is the bimodule of the composite of the colimit extension of $q$ with its right adjoint, in the order giving an endofunctor on $\Ind\Perf(D)$. The counit is an equivalence by localization. Equivalently one has the derived multiplication identity $D\otimes_\C D\simeq D$ using the two modules of $q$. In particular $D$ is perfect over $D\otimes D^\op$ and has rank one over $D^\op$, so Corollary~\ref{w:mixed} applies.
+
+If $D$ is right amenable, use $D^\op$ for the outer index. Apply Corollary~\ref{w:mixed} to $\C^\op$ with the two functors interchanged. The coevaluation of the dual category is the transposed coevaluation by the symmetry of duality, so the same bimodule calculation applies. The Euler matrix is transposed and the scalar $\chi^{-1}(h,h)$ is unchanged.
+\end{proof}
+
+The proof uses neither a simultaneous left and right Følner net nor commutativity.
+
+\section{Expansion at a rational phase}\label{w:expand}
+
+Assume in this section that $k$ is uncountable and algebraically closed, $\C\ne0$ is indecomposable, and the Serre functor is $[2]$. Fix a locally finite numerical stability condition $\sigma=(Z,\PP)$ with $Z(K_0(\C))\subset\QQ+i\QQ$, and put
+\[
+                 \Hh=\PP((0,1]),\qquad \cS=\PP(1).
+\]
+Recall the results of \cite[Theorems A--B and Corollary 7.1]{Div}. The heart $\Hh$ is noetherian, $\cS$ is a Serre subcategory of finite length and the stable quotient by the objects with cohomology in $\cS$ is $\Perf(D)$ for an infinite dimensional division algebra $D$. Write $q$ for the quotient. It is $t$-exact and presents $\Hh/\cS$ as the finite dimensional right $D$-spaces. Normalize the charge by a positive rational multiple so that $h=\Im Z$ has image $\ZZ$. On $\Hh$ we have
+\[
+                          h(X)=\dim_D qX.
+\]
+We call $h$ the rank. An object of $\Hh$ is torsion-free if it has no nonzero subobject in $\cS$. Torsion-free objects of rank one exist and are stable. Each object of $\Hh$ has a filtration by stable objects of ranks zero and one.
+
+Suppose for the moment only that $D$ is \emph{not right amenable}. Thus there are a finite $F\subset D$ containing $1$ and a number $\eta>0$ with
+\begin{equation}\label{w:expa}
+                         \dim_k WF\ge(1+\eta)\dim_k W
+\end{equation}
+for every finite dimensional $k$-subspace $W\subset D$. The same estimate holds for a subspace of any $D^a$ by induction on $a$, using projection to the last coordinate and the kernel.
+
+\begin{proposition}\label{w:source}
+For each torsion-free $A$ of rank one there is a $Q\in\cS$ such that
+\begin{equation}\label{w:ine}
+            \eta\dim_k\Hom(A,Y)\le\dim_k\Ext^1(Q,Y)
+              \qquad(Y\in\Hh\ \text{torsion-free}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Identify $qA$ with $D$. In the Serre quotient represent the finitely many endomorphisms in $F$ by roofs with a common denominator
+\[
+                 A \xleftarrow{\ i\ } A'\xrightarrow{f_b} A
+                       \qquad(b\in F).
+\]
+Here $i$ is a subobject with $Q=A/A'\in\cS$ and $f_1=i$. Indeed the target has no nonzero subobject in $\cS$, so one can take the intersection of the finitely many source subobjects. The maps
+\[
+       \Hom(A,Y)\longrightarrow\Hom_D(qA,qY),
+       \qquad \Hom(A',Y)\longrightarrow\Hom_D(qA',qY)
+\]
+are injective, since a map killed by $q$ has torsion image. Identify the targets by $qi$. If $W$ is the first image, the second contains $WF$ by precomposition with the $f_b$. Thus the dimension gain in passing from $A$ to $A'$ is at least $\eta\dim_k W$. By the exact sequence for $i$ it is at most $\dim_k\Ext^1(Q,Y)$.
+\end{proof}
+
+\begin{corollary}\label{w:torsion}
+Suppose $\sigma$ is numerical with the support property. For each torsion-free $A$ of rank one there is a constant $b_A$ with
+\begin{equation}\label{w:S}
+                 \dim_k\Hom(A,T)\le b_A |Z(T)|
+                                 \qquad(T\in\cS).
+\end{equation}
+\end{corollary}
+\begin{proof}
+It suffices to treat simples of $\cS$, since absolute charge adds on this category. Fix $Q$ as in Proposition~\ref{w:source}. For a simple $T$ the dimensions of $\Hom(Q,T)$ and $\Hom(T,Q)$ are bounded by the length of $Q$. Between objects of the heart only degrees $0,1,2$ can occur by Serre duality. Hence
+\[
+        \dim_k\Ext^1(Q,T)\le 2\ell(Q)+|\chi(Q,T)|
+                             \le 2\ell(Q)+c_Q |Z(T)|.
+\]
+The last bound follows from the support property. As the charge is rational and $N$ finitely generated, there is a uniform positive lower bound for $|Z(T)|$.
+
+If $\Ext^1(T,A)=0$, then $\Hom(A,T)$ has dimension $\chi(A,T)$ by duality and torsion-freeness, so again the support property suffices. Otherwise choose a nonsplit extension
+\[
+                       0\to A\to Y\to T\to0 .
+\]
+It is torsion-free, since a nonzero torsion subobject would map isomorphically onto $T$ and split the extension. Thus
+\begin{align*}
+        \dim_k\Hom(A,T)
+          &\le\dim_k\Hom(A,Y)+\dim_k\Ext^1(A,A)\\
+          &\le\eta^{-1}\big(\dim_k\Ext^1(Q,A)+\dim_k\Ext^1(Q,T)\big)
+                                 +\dim_k\Ext^1(A,A).
+\end{align*}
+This gives \eqref{w:S}.
+\end{proof}
+
+\subsection{Positive rank}
+\begin{lemma}\label{w:pos}
+In the situation of Corollary~\ref{w:torsion}, for each such $A$ there is $b'_A$ with
+\[
+                \dim_k\Hom(A,X)\le b'_A|Z(X)|
+\]
+for every semistable $X\in\Hh$ of positive rank.
+\end{lemma}
+\begin{proof}
+Such $X$ is torsion-free. Choose maps $A\to X$ whose images in $\Hom_D(qA,qX)$ form a basis of the right $D$-span of the images of all maps. Let $l$ be their number. The resulting $A^l\to X$ is monic, since its kernel is torsion. We may assume $l>0$. Let $J\subset X$ be the preimage of the largest torsion subobject of $X/A^l$, which exists by noetherianity. Thus $T=J/A^l$ belongs to $\cS$ and $X/J$ is torsion-free. Every map from $A$ to $X$ lands in $J$, since its composite into $X/J$ vanishes under $q$. Consequently
+\[
+               \dim_k\Hom(A,X)\le l + b_A |Z(T)|.
+\]
+We used $\End(A)=k$ by stability. Set $\mu=-\Re Z/h$ in positive rank. Since $J$ has rank $l$ and $\mu(J)\le\mu(X)$,
+\[
+                 |Z(T)|=l(\mu(J)-\mu(A))
+                   \le |\Re Z(X)|+h(X)|\mu(A)|.
+\]
+Now $l\le h(X)\le|Z(X)|$, which proves the assertion.
+\end{proof}
+
+\section{Boundedness on the stability space}
+
+\begin{proof}[Proof of Theorem~\ref{w:CY}]
+We may suppose that $\C$ is nonzero and indecomposable. Indeed $\C$ is a finite orthogonal sum of indecomposable categories, as seen by splitting the central idempotents of the identity in its finite dimensional endomorphism algebra. Any slicing restricts to each factor, by functoriality of the Harder--Narasimhan truncations and closure of the slices under summands. The numerical group and the Euler pairing split accordingly. The support property restricts, as do \ref{w:geo} by inclusion and projection and \ref{w:one} by restriction. The estimates on the factors give the desired estimate on their sum.
+
+By deformation of stability conditions with the support property \cite{Ba} we can make a small perturbation of $\sigma$ to a rational charge with
+\begin{equation}\label{w:notnull}
+                    \chi^{-1}(\Im Z,\Im Z)\ne0 .
+\end{equation}
+Indeed the numerical lattice is nonzero and the Euler form is symmetric and nondegenerate on $N_\QQ$. The two mass functions are uniformly comparable by the stability metric \cite[\S6]{Brid}, so it suffices to work after perturbation. Rescale as in \S\ref{w:expand}.
+
+Theorem~\ref{w:amen} applied to the quotient $q$ of \S\ref{w:expand} implies that $D$ is neither right nor left amenable. For a torsion-free $A$ of rank one, Corollary~\ref{w:torsion} and Lemma~\ref{w:pos} therefore give
+\[
+            \dim_k\Hom(A,X)\le c_A |Z(X)|
+\]
+for every stable $X\in\Hh$. For the reverse Hom the left hand side with $A,X$ interchanged vanishes if $X\in\cS$. For positive rank use the reflected stability condition on $\C^\op$ as in Theorem~\ref{w:lift}. The imaginary charge is unchanged under $X\mapsto X^\op$. Both $X^\op,A^\op$ are stable in its heart and $A^\op$ has rank one. The alternatives \ref{w:geo}, \ref{w:one} and condition \eqref{w:notnull} still hold. Applying the argument to that quotient gives the reverse bound. This does not require identifying the division rings of the two cuts.
+
+By Serre duality and the estimate $|\chi(A,X)|\le c'_A|Z(X)|$ we obtain
+\begin{equation}\label{w:gen}
+             |\Map_\C(A,X)|\le c''_A |Z(X)|
+\end{equation}
+for all stable $X\in\Hh$. The same estimate holds for any fixed simple $A$ of $\cS$. In fact \cite[Corollary 7.1]{Div} exhibits it as a composition factor of a torsion quotient $B/B'$ of a torsion-free object of rank one. Taking preimages of two successive terms of the composition series writes $A$ as the cokernel of a monomorphism of two torsion-free objects of rank one. Use \eqref{w:gen} for these two objects.
+
+The filtration in \S\ref{w:expand}, shifts and boundedness of the heart now give \eqref{w:gen} for every fixed $A\in\C$. Applying the estimate to the stable factors in all phases gives
+\[
+              |\Map_\C(A,Y)|\le c''_A m_\sigma(Y)
+                                \qquad(Y\in\C).
+\]
+Finally, using \eqref{w:resolution} for $X$ and mapping to $Y$, the total dimension is bounded by a fixed finite sum with multiplicities of
+\[
+                   |\Map_\C(A_j,X)|\,|\Map_\C(B_j,Y)|.
+\]
+This proves \eqref{w:total}, also a consequence of \cite[Proposition 2.13]{HLR}.
+\end{proof}
+
+\begin{corollary}\label{w:dich}
+Let $\C\ne0$ be indecomposable with Serre functor $[2]$ over an uncountable algebraically closed field. Suppose it admits a numerical stability condition with the support property. The following are equivalent.
+\begin{enumerate}
+\item Some stability condition on $\C$ satisfies \eqref{w:mh}.
+\item All numerical stability conditions with the support property satisfy \eqref{w:total}.
+\item At every rational numerical stability condition with the support property satisfying \eqref{w:notnull}, the division algebra of \S\ref{w:expand} is neither right nor left amenable.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The implication from (i) to (iii) is Theorem~\ref{w:amen}. For (iii) to (ii) one needs (iii) also for the reflected charge on the opposite category. Equivalently one can work with the two cuts of $\C$ obtained by putting the chosen ray at the top or the bottom of a heart. We give the identification. The opposite of the thick subcategory generated by $\PP(1)$ is the thick subcategory of $\C^\op$ generated by its reflected phase zero, which is also generated by phase one by shifting. Thus the two stable quotients are opposite. An equivalence between perfect categories of division rings identifies their division rings by taking the endomorphisms of an indecomposable object, which is a shift of a line. The reflected quotient therefore has opposite division ring. The proof of Theorem~\ref{w:CY} now applies. The remaining implication follows by fixing the first variable in \eqref{w:total}.
+\end{proof}
+
+\begin{corollary}
+Let $k=\CC$ and assume in addition that $\HH^1(\C)=0$. For a locally finite numerical stability condition with rational charge the support property and \eqref{w:notnull} are automatic. In particular, under \ref{w:geo} or \ref{w:one} the division algebra at every rational ray of such a condition fails both amenability conditions.
+\end{corollary}
+\begin{proof}
+By \cite[Theorem A]{Num} the charge spans a positive plane for the negative inverse Euler pairing and satisfies the support property. Apply Theorem~\ref{w:amen}, also after rotation to any rational ray.
+\end{proof}
+
+\subsection{Scope}
+Theorem~\ref{w:amen} is independent of the description of rational phases. Theorem~\ref{w:CY} uses that description, and the last corollary uses the additional numerical theorem of \cite{Num}. The obstruction obtained here does not decide whether an amenable division algebra can occur at a rational cut with \eqref{w:notnull} in a smooth proper $2$-Calabi--Yau category. Such a cut would disprove both geometricity and boundedness.
+
+\begin{thebibliography}{AMMN}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[Ba]{Ba} A. Bayer, \bibpaper{1606.02169}{A short proof of the deformation property of Bridgeland stability conditions}
+\bibitem[Br]{Brid} T. Bridgeland, \bibpaper{math/0212237}{Stability conditions on triangulated categories}
+\bibitem[Div]{Div} \emph{A division ring at a rational phase of a Calabi--Yau category}, companion manuscript, preliminary version.
+\bibitem[HLR]{HLR} D. Halpern-Leistner and A.-A. Robotis, \bibpaper{2501.00710}{The space of augmented stability conditions}
+\bibitem[Ik]{Ik} A. Ikeda, \bibpaper{1612.00995}{Mass growth of objects and categorical entropy}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[JL]{JL} B. Jiang and H. Li, \bibpaper{2002.12522}{Sylvester rank functions for amenable normal extensions}
+\bibitem[LLL$^+$]{LLL} C. Li, Z. Liu, Z. Liu, E. Macrì, A. Perry, P. Stellari and X. Zhao, \bibpaper{2607.28411}{Stability conditions and moduli spaces on projective families}
+\bibitem[Num]{Num} \emph{Numerical lattices of two-dimensional Calabi--Yau categories}, companion manuscript, preliminary version.
+\bibitem[Ta]{TabN} G. Tabuada, \bibpaper{1707.04248}{Noncommutative motives in positive characteristic and their applications}
+\end{thebibliography}
+\end{document}

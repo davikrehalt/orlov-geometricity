@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Torsion and cones at a logarithmic point}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\tor}{\operatorname{tor}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\title[Torsion and cones at a logarithmic point]{Torsion and cones at a logarithmic point}
+\hypersetup{pdftitle={Torsion and cones at a logarithmic point}}
+\date{}
+\thanks{Preliminary manuscript. The main argument uses the two generic lines and the order of \cite{Ord}.}
+\begin{document}
+\begin{abstract}
+At a hypothetical logarithmic point of a category of Calabi--Yau dimension one, every generator has torsion in its graded endomorphisms. We show that some indecomposable meeting the generic fiber has none. We minimize a length and then minimize again on a finite set. The cone of a torsion arrow has two indecomposable summands meeting the generic fiber, counted with multiplicity. This proves the assertion by strict decrease of the second length. We obtain intersecting spherical objects on a double, as well as objects with endomorphisms in just two degrees on a different compactification.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k=\CC$, $R=k[t]$, $L=k[t,t^{-1}]$, $D=k[[t]]$ and $F=k((t))$. Suppose $A$ is an $E_1$-algebra over $R$, perfect over $R$ and smooth over $k$, with a specified equivalence
+$\Perf(A_L)\simeq\Perf(L)$ over $L$. Suppose there is a class in $\HH_1(A/k)$ identifying the inverse dualizing bimodule with $A[-1]$ and restricting to $\dt/t$. Put
+\[
+          \B=\Perf(A_D),\qquad
+          H(x,y)=\Ext^\bullet_\B(x,y),\qquad V_x=H^\bullet(x_F).
+\]
+Here the last expression uses the generic equivalence. We work with small idempotent-complete linear stable $\infty$-categories and use cohomological degrees. Write
+\[
+                  l(g,x)=\length_D\big(\tor_D H(g,x)\big)
+\]
+for the total length over all degrees. The $V_x$ are finite-dimensional graded $F$-spaces.
+
+\begin{mainthm}\label{co:exist}
+There exists an indecomposable $x$ with $V_x\ne0$ and $H(x,x)$ torsion-free. One can require that $l(g,x)$ be as small as possible among \emph{all} indecomposables meeting the generic fiber. Here $g$ is any prescribed generator.
+\end{mainthm}
+
+No $x$ as in the theorem generates $\B$. Indeed the row construction of \cite{RL} would realize a module of generic rank one, contradicting the pole of the volume. We give the argument after completion below. In particular the statement does not by itself decide the existence of $A$.
+
+\begin{mainthm}\label{co:generate}
+For any $x$ as in Theorem~\ref{co:exist}, the objects $y$ for which $H(x,y)$ is torsion-free generate $\B$. More generally if $P$ is a finite sum of objects and $H(P,P)$ is torsion-free, every $y$ lies in the stable subcategory generated by $P$ and a single $z$ with $H(P,z)$ torsion-free. One can obtain $z$ from $y$ by at most $l(P,y)$ successive cofibers of maps from shifts of $P$.
+\end{mainthm}
+
+Let $\C$ be the double obtained by gluing two copies of $\Perf(A)$ over the punctured line by inversion. Let $\C_+$ be the analogous compactification with ordinary second chart $\Perf(k[t^{-1}])$. They are smooth proper, and $\C$ has Serre functor $[1]$ by \cite{GR}. For $a\in k^\times$ let $p_a$ be the ordinary skyscraper on the common open.
+
+\begin{mainthm}\label{co:pair}
+There is an odd integer $d\ge1$ with the following properties.
+\begin{enumerate}
+\item In $\C$ there is a family $b_s$ of spherical objects parametrized by $\GG_m$, pairwise orthogonal at distinct parameters, such that $\Map(b_s,p_a)$ has two one-dimensional cohomology groups at distance $d$ for all $s,a\in k^\times$.
+\item In $\C_+$ there are objects $b_+,b_-$ with the same two generic degrees as $b_s$ and
+\[
+                 \Ext^\bullet(b_\pm,b_\pm)
+                         =k\oplus k[\mp d]
+\]
+as graded algebras, with square-zero second summand.
+\end{enumerate}
+The objects $b_s,b_+,b_-$ may be taken to restrict to $x$ on the completed chart at zero. With $\beta$ the gluing boundary of $[\OO_{\Spec L}]$ in $K_{-1}(\C)$, the family satisfies
+\[
+                     [b_s]-[b_1]=\pm[s]\beta
+            \qquad\text{in } K_0(\C\otimes_k\Perf(k[s,s^{-1}])) .
+\]
+\end{mainthm}
+
+A spherical object here has one-dimensional self-extensions in degrees zero and one only. The existence of a logarithmic chart as above is equivalent as an existence question to that of a spherical object of zero Hochschild character in an indecomposable smooth proper complex category with Serre functor $[1]$, by \cite[Theorem C]{GR}. Thus Theorem~\ref{co:pair} strengthens the configuration one may assume in studying that question.
+\section{The length inequality}
+
+Here are the only properties needed in the minimization. We state the argument independently of the geometric hypotheses. Let $\D$ be a $D$-linear category proper over $D$, with a linear exact functor to $\Perf(F)$. Assume that $\D$ has the Krull--Schmidt property and that for every indecomposable $y$ the total generic dimension is zero or the same positive number $r$. Write $\cS$ for the nonempty set of indecomposables meeting the generic fiber, up to isomorphism and shift. Assume a test object $g$ has the property
+\begin{equation}\label{co:bounded}
+          \#\{y\in\cS\mid l(g,y)\le c\}<\infty
+                         \qquad(c\in\ZZ).
+\end{equation}
+We use the notation of the introduction also for $\D$.
+
+\begin{lemma}\label{co:length}
+Let $a\xrightarrow{f}b\to c$ be a cofiber sequence and suppose $t^N f=0$ for some $N$. For any $p$ one has
+\[
+       l(p,c)\le l(p,a)+l(p,b)
+                              -\length_D\im H(p,f).
+\]
+\end{lemma}
+\begin{proof}
+The image consists of torsion. The torsion of the cokernel is therefore the quotient of the torsion in $H(p,b)$ by this image. The torsion of the kernel is contained in the torsion of $H(p,a)$. Use the exact sequence with these cokernel and kernel terms on the two sides of $H(p,c)$, shifting the kernel by one. Torsion length is subadditive in a short exact sequence.
+\end{proof}
+
+\begin{proposition}\label{co:abstract}
+Among the members of $\cS$ minimizing $l(g,-)$ one can choose a nonempty subset $\cP$ such that all $H(x,y)$ for $x,y\in\cP$ are torsion-free.
+\end{proposition}
+\begin{proof}
+Write $m$ for the minimum and $S$ for the sum of representatives of all its minimizers. This is a finite sum by \eqref{co:bounded}. Among these minimizers let $\cP$ consist of those minimizing $l(S,-)$, with value $n$.
+
+Suppose $x,y\in\cP$ and take a nonzero homogeneous torsion map $f\colon x\to y[j]$. Its cofiber $c$ has total generic dimension $2r$, since $f$ becomes zero over $F$. It therefore has precisely two summands in $\cS$, counting shifts and multiplicities. By Lemma~\ref{co:length}
+\[
+                           2m\le l(g,c)\le2m .
+\]
+Both summands are thus first minimizers. In particular $l(S,c)\ge2n$. But $H(S,f)$ is nonzero, by evaluating on a shifted projection onto $x$. The same lemma gives $l(S,c)<2n$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{co:generate}]
+When $l(P,y)>0$ take a nonzero homogeneous torsion class and write it as a map $P[-j]\to y$. Its cofiber $y'$ satisfies $l(P,y')<l(P,y)$ by Lemma~\ref{co:length}, since $l(P,P)=0$ and the map is detected by a shift of the identity. Iterate to obtain $z$ and reverse the triangles.
+\end{proof}
+\section{Finiteness of the first minimum}
+
+We verify the hypotheses for $\D=\B$. The endomorphism rings in degree zero are finite over the complete local ring $D$, so $\B$ is Krull--Schmidt. The duality of \cite[Lemma 2.1]{RL} identifies the image of $H(x,x)$ on $V_x$ with its own dual lattice for $\str/t$. For indecomposable $x$ meeting the generic fiber, \cite[Theorem A and Lemma 2.1]{Ord} gives
+\[
+                   \dim_F V_x=2
+\]
+with lines of opposite parity. The finiteness theorem \cite[Theorem B]{Ord} bounds the number of classes if the two generic degrees and the degrees and total length of torsion in maps from a fixed generator are bounded. To obtain \eqref{co:bounded} we have to recover the degree bounds up to simultaneous translation.
+
+\begin{lemma}\label{co:strong}
+There is an $h$ such that every perfect $A_D$-module is a summand of an extension with at most $h$ layers of finite sums of shifts of the free module.
+\end{lemma}
+\begin{proof}
+Call a map a ghost if its map on cohomology is zero. A finite construction of the diagonal of $A$ over $k$ gives a bound $h$ on composites of ghosts out of \emph{any} $A$-module. Indeed tensoring that construction with the module expresses it as a summand of an extension of $h$ layers of sums of shifts of $A$, allowing arbitrary sums. A single ghost kills maps from each such layer. The bound adds under extension by the exact sequence of maps, and passes to summands.
+
+For a perfect $A$-module $M=M_0$ choose triangles
+\[
+        E_i\longrightarrow M_i\longrightarrow M_{i+1}\qquad(0\le i<h)
+\]
+using a finite sum of shifts of $A$ on a set of homogeneous $R$-generators of $H^\bullet(M_i)$. All $M_i$ remain perfect over $R$. The composite $M\to M_h$ is zero, so $M$ is a summand of its fiber, an extension of the $h$ layers $E_i$. The same bound holds for every base change of such an $M$.
+
+Every perfect $A_D$-module $Y$ is such a base change. Indeed choose a sum of shifts of free modules on $\Spec L$ identifying with its generic fiber over $F$. Patch with $Y$ over $D$ by \cite[Lemma 3.1]{Ord}. The result over $R$ has perfect underlying complex by patching and is perfect over $A$ by smoothness, as in \cite[Lemma 6.1]{GR}. This proves the bound.
+\end{proof}
+
+\begin{lemma}\label{co:nogap}
+Fix any generator $g$ of $\B$. There is a constant $c_g$ such that consecutive degrees of nonvanishing of $H(g,y)$ are at distance at most $c_g$ for every indecomposable $y$.
+\end{lemma}
+\begin{proof}
+Since $g$ builds $A_D$ in finitely many layers up to summands, Lemma~\ref{co:strong} gives a uniform bound $h'$ for $g$. Let $b$ bound the absolute degrees of $H(g,g)$. Make the same evaluation triangles for $y$ with $g$, choosing finite $D$-generators of the maps from $g$. Then $y$ is a summand of the fiber of $y\to y_{h'}$, by the ghost bound. This fiber is an extension of the evaluation layers. In layer $i$ the copies of $g[-j]$ have indices at distance at most $i(b+1)$ from the original support of $H(g,y)$ by the cohomology exact sequences.
+
+A gap between consecutive occupied indices exceeding $(2h'+3)(b+1)$ separates these layers into left and right parts. There are no maps between parts in degrees $0,1$ in either direction, including between their successive extensions. Thus all extensions and the final idempotent split by parts. The cohomology tested by $g$ of each part misses the occupied indices on the other side, by the same bound. This would decompose $y$ nontrivially.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{co:exist}]
+For each $y$ meeting the generic fiber and indecomposable the number of occupied degrees is at most
+\[
+                   2\dim_F V_g+l(g,y).
+\]
+Indeed the generic maps are all graded maps from $V_g$ to $V_y$, by base change on perfect modules. By Lemma~\ref{co:nogap}, a bound for the length bounds the spread of the occupied degrees. Shift $y$ to put the lowest occupied degree at zero. Both the torsion degrees and the two generic degrees are then bounded, the latter since $V_g\ne0$ is fixed. Apply \cite[Theorem B]{Ord} and then Proposition~\ref{co:abstract}.
+\end{proof}
+\section{The two compactifications}
+
+Let $x$ be as in Theorem~\ref{co:exist}. Up to shift, $V_x$ has lines in degrees $0,d$ with $d$ positive and odd. In a suitable homogeneous basis, the map from $H(x,x)$ to generic endomorphisms is injective with image
+\begin{equation}\label{co:ring}
+    \left\{\begin{pmatrix}a&tb\\c&e\end{pmatrix}
+               \ \middle|\ a,b,c,e\in D,\qquad a-e\in tD\right\},
+\end{equation}
+possibly interchanging the two coordinates. This is the single-pair case of the flag calculation of \cite[\S3]{RL}, applied over the complete discrete valuation ring. Equivalently the two off-diagonal entries $u,v$ of valuations zero and one are square-zero and $uv+vu=t$.
+
+\begin{proposition}\label{co:not}
+No finite sum $P$ with $H(P,P)$ torsion-free generates $\B$. Consequently for a prescribed generator $g$, a choice $x$ as in Theorem~\ref{co:exist} gives $z$ with
+\[
+ \B=\thick(x,z),\qquad l(x,z)=l(z,x)=0,\qquad l(z,z)>0 .
+\]
+\end{proposition}
+\begin{proof}
+If $P$ generated, the row realization \cite[Theorem B]{RL} applied to its endomorphism algebra would give a module perfect over $D$ with generic image the line. The proof of that theorem works verbatim over $D$ as it uses only the self-dual lattice and the lifting of graded projectives. Under the equivalence of module categories the result still has perfect underlying $D$-complex, by evaluating on the original generator built from $P$. It therefore patches with the ordinary free line over $L$ by the argument of \cite[Lemma 3.1]{Ord}. The patched module is perfect over $A$ by smoothness as above.
+
+Maps out of this module would give an exact functor $\Perf(A)\to\Perf(R)$ generically the identity over $L$, hence would send the volume to a regular differential restricting to $\dt/t$. This is impossible. Now use Theorem~\ref{co:generate} with $y=g$. The duality over $D$ of \cite[Lemma 2.1]{RL} exchanges the torsion in $H(x,z)$ with the dual of that in $H(z,x)$ up to a shift. Thus only $H(z,z)$ can contribute torsion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{co:pair}]
+Patch $x$ with the two free lines on the overlap, using the basis of \eqref{co:ring}, to get an object on the first chart. Do the same on the second chart, using a copy of $x$. Choose a gluing, diagonal in the two degrees. Powers of $t$ can be chosen independently on the two lines.
+
+Consider first the sheaves of endomorphism cohomology on $\bbP^1$ for this object. They are locally free by the torsion-freeness hypothesis and the description over the overlap. In degree zero we have the subsheaf of $\OO^2$ in which the two entries agree at $0$ and at $\infty$, thus
+\[
+                            \OO\oplus\OO(-2).
+\]
+In degrees $d,-d$ the two line bundles have degrees adding to $-2$, since at each end the product of their lattices is the ideal of the point by \eqref{co:ring}. Changing the gluing of one generic line by a power of $t$ changes the two degrees by opposite amounts. Choose the gluing so that both line bundles have degree $-1$. All other sheaves vanish. The spectral sequence for global sections on a curve gives precisely the two self-extensions of a spherical object.
+
+Multiply the gluing of one line by $s\in\GG_m$ to get the family $b_s$. The gluing works with the parameter, by descent for modules over the sheaf of algebras on the two charts as in \cite[Lemma 2.1]{GR}. For maps from $b_s$ to $b_{s'}$ the off-diagonal line bundles keep degree $-1$. The diagonal sheaf is the kernel of two independent conditions on the values at $0,\infty$ of a pair of functions. In common frames on the open, these conditions take the form
+\[
+                  f(0)=g(0),\qquad f(\infty)=(s'/s)g(\infty)
+\]
+up to interchanging the ratio with its inverse. If $s\ne s'$ the map from constant pairs to the two one-dimensional quotients is invertible. Thus all cohomology vanishes. Maps to $p_a$ are computed on the open and give the two claimed one-dimensional terms.
+
+For $\C_+$ the degree-zero endomorphism sheaf is instead $\OO\oplus\OO(-1)$ and the two off-diagonal degrees add to $-1$. Give either chosen off-diagonal bundle degree zero and the other degree $-1$ by the same change of gluing. Taking global sections gives the stated graded endomorphism algebras.
+
+Finally use the Mayer--Vietoris sequence of \cite[Lemma 2.2]{GR} with coefficients in $\Perf(k[s,s^{-1}])$. Changing a gluing by an automorphism changes the class by the boundary of the automorphism class on the overlap, up to sign. Indeed the two entries of the point in the pullback of $K$-theory spectra are unchanged, and the identifying path is composed with the loop of the automorphism. Here the class of the loop is $[s]$ or its negative according to the parity of the line. Compatibility with external products, from the localization sequences tensored in localizing motives \cite[\S5]{HSS}, gives $[b_s]-[b_1]=\pm[s]\beta$.
+\end{proof}
+
+By \cite[Theorem B]{GR} the class $\beta$ has nonzero Hochschild trace. Thus the obstruction to extending the new spherical family over the origin is nonzero even though both its restrictions to the original charts are constant. In particular an order on the completed objects need not force a constant global family on the double.
+\begin{thebibliography}{Ord}
+\bibitem[GR]{GR} \emph{Generic rank over the affine line and negative $K$-theory}, preliminary manuscript 39.
+\bibitem[RL]{RL} \emph{Row lattices and logarithmic volume}, preliminary manuscript 40.
+\bibitem[Ord]{Ord} \emph{An order on local objects in Calabi--Yau dimension one}, preliminary manuscript 41.
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\end{thebibliography}
+\end{document}

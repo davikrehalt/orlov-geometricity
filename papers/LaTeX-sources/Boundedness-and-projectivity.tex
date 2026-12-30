@@ -1,0 +1,661 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Boundedness in Calabi--Yau categories}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\hco}{\mathcal H}
+\newcommand{\nuu}{\mathrm{num}}
+\newcommand{\good}{\mathrm{s}}
+\newcommand{\ex}{\operatorname{ext}}
+\newcommand{\ho}{\operatorname{hom}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\St}{\mathrm{st}}
+\newcommand{\Ss}{\mathrm{ss}}
+\newcommand{\vvs}{\mathsf V}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\CH}{\operatorname{CH}}
+\title[Boundedness in Calabi--Yau categories]{Boundedness and projectivity of moduli in\\ two-dimensional Calabi--Yau categories}
+\hypersetup{pdftitle={Boundedness and projectivity of moduli in two-dimensional Calabi--Yau categories}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We propose a boundedness theorem for numerical stability conditions with the support property on smooth proper complex $2$-Calabi--Yau categories. The hypothesis on the center is that it is one-dimensional in degree zero and vanishes in negative degrees. No geometric realization is assumed. The proof uses both a stability condition and its opposite to obtain openness, a diagonal calculation to control the components of the stable locus, and a uniform bound on jets of curves specializing to stable objects. When all semistable objects of the given class and phase are stable, their space is projective. If first Hochschild cohomology vanishes and this space has positive dimension, it is irreducible holomorphic symplectic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\D$ be a small idempotent-complete smooth proper $\CC$-linear stable $\infty$-category. We assume
+\begin{equation}\label{eq:cy}
+ S_\D\simeq [2],\qquad \HH^{<0}(\D)=0,\qquad \HH^0(\D)=\CC ,
+\end{equation}
+where $S_\D$ is the Serre functor. Let $\sigma=(Z,\PP)$ be a locally finite numerical stability condition with the support property. We take the numerical group $N=K_0(\D)/\operatorname{rad}\chi$ and the symmetric form $(v,w)=-\chi(v,w)$. It is a lattice of finite rank since the Euler form factors through finite-dimensional Hochschild homology and finitely many integral columns detect its radical.
+
+Fix $v\in N$ and $\phi\in\RR$ such that $Z(v)\in\RR_{>0}e^{i\pi\phi}$. We say a set of objects is \emph{bounded} if its members occur as complex fibers of an object in $\D_U=\D\otimes_\CC\Perf(U)$ for a scheme $U$ of finite type over $\CC$. The family may be disconnected. We write $\Map$ for mapping complexes, $\Hom$ for degree-zero maps and $\ex^j$ for the dimensions of extension groups.
+
+\begin{mainthm}\label{th:bounded}
+The semistable objects of class $v$ and phase $\phi$ are bounded. They form an open algebraic stack of finite type in the stack of objects of $\D$. The stable objects form an open substack. Their rigidification by scalars is either empty or a smooth irreducible separated algebraic space $M$ of finite type, of dimension $m=2+(v,v)$, with a symplectic form.
+\end{mainthm}
+
+\begin{mainthm}\label{th:projective}
+Suppose every semistable object of class $v$ and phase $\phi$ is stable, and $M$ is nonempty. Then $M$ is projective. If $\HH^1(\D)=0$ and $m>0$, it is an irreducible holomorphic symplectic variety with vanishing odd cohomology. In this case determinant classes give a surjection
+\[
+ v^\perp_\QQ\longrightarrow\NS(M)_\QQ,
+ \qquad b_2(M)\le \dim\HH_0(\D)+1 ,
+\]
+where $v^\perp$ is taken in $N$.
+\end{mainthm}
+
+Neither theorem asserts existence for a given class. For example, if $v$ is primitive, a sufficiently general small deformation of the stability condition avoids strictly semistable objects of class $v$. This does not decide nonemptiness. In the opposite direction we will obtain a restriction on the classes occurring at the same phase.
+
+\begin{mainthm}\label{th:gap}
+Suppose $\HH^1(\D)=0$. If $v,w$ are different classes of stable objects at the same phase with $(v,v),(w,w)\ge0$, then
+\[
+ (v,w)\ \ge\ 2+\min\{(v,v),(w,w)\}.
+\]
+\end{mainthm}
+
+\subsection{Method}
+
+We work with the usual support property on the full numerical lattice. The passage to a rational charge is carried out within the walls for the fixed class. The use of rational charges is twofold. It gives noetherian hearts and reduces semistable extension over a discrete valuation ring to removing parameter torsion. Openness of semistability follows by taking two nearby cuts, one in the opposite category. This part of the argument applies to arbitrary smooth proper categories.
+
+Boundedness is proved by induction on the integral mass at phase one. The induction hypothesis controls strict semistability, so that the stable locus is open before its boundedness is known. We use Markman's calculation of the diagonal \cite{Mk} on compactifications of dense opens of components. The induced action on holomorphic top forms detects a component. It factors through the Chern character of the universal family. In positive irregularity the contraction of the resulting one-forms against the symplectic form is numerical, by a separate argument with correspondences of codimension two.
+
+The passage from irreducibility to finite type uses arcs. Let $X$ be a smooth projective variety with the function field of the stable locus. Its rational volume form is regular, by extension of the class of a universal family in integral $K_0$. At an arbitrary stable point blow up a smooth chart at that point. The rational map to $X$ becomes regular at a general point of the exceptional divisor, and there the order of its Jacobian is at most $m-1$. Thus sharing a $2m$-jet on $X$ suffices to realize the original stable point as a limit. Such jets can be matched by a finite type family of pointed curves. We extend the objects on this family after stratifying its parameter space. Uniqueness of a stable limit among semistable limits proves boundedness.
+
+The projectivity assertion uses the determinant divisor of Bayer and Macrì \cite{BM1} and the criterion of Villalobos-Paz \cite{VP}. In this last step it suffices that the divisor have strictly positive degree on every integral curve. The diagonal then also determines the holomorphic forms when $\HH^1(\D)=0$.
+
+\subsection{Relation to geometricity}
+
+Geometricity means occurrence as a semiorthogonal component of perfect complexes on a smooth projective variety. Theorems~\ref{th:bounded} and \ref{th:projective} construct projective varieties from a category satisfying \eqref{eq:cy} whenever the indicated stable objects exist and the class has no strictly semistable representatives. For $m=2$ the universal family gives an equivalence from a twisted surface. For $m>2$ distinct stable objects of the class have $m-2$ first extensions between them. The same argument for an equivalence does not apply. In particular boundedness alone does not give an integral factorization of the diagonal of $\D$.
+
+\section{Relative hearts and extension of classes}\label{sec:heart}
+
+Fix a locally finite numerical stability condition $\sigma$ with rational charge $Z$. Clear denominators. Its heart $\Hh$ is noetherian. Indeed in any increasing chain of subobjects of $E$ the imaginary charges are eventually constant. Every subsequent nonzero successive quotient has strictly negative integral real charge. The quotients of $E$ have bounded imaginary charge and smallest phase bounded below by the smallest phase of $E$. Their real charges are therefore bounded above, proving the assertion. For any occurring phase we may rotate it to phase one and rescale so as to retain an integral charge, since all charges are Gaussian integers. Hence the same argument applies to each of the resulting hearts.
+
+\subsection{Base change}
+We use the constant $t$-structure of \cite{AP,Pol}. We give the details needed for abstract linear categories.
+
+\begin{lemma}\label{lem:product}
+Let $\D$ be smooth and proper over $k=\CC$ with a bounded $t$-structure with noetherian heart. For every smooth quasi-projective $k$-scheme $Z$, $\D_Z$ admits a bounded $t$-structure with noetherian heart for which tensor product with vector bundles on $Z$ is $t$-exact.
+\end{lemma}
+\begin{proof}
+For $Z=\Spec B$ take the $t$-structure on $B$-modules in $\Ind(\D)$ detected on underlying objects. For a polynomial algebra it restricts to the compacts and has the asserted properties by iterated application of \cite[Proposition 3.14]{AGH}. Here adjoining a polynomial variable amounts to taking objects with an endomorphism.
+
+Choose a presentation $P\twoheadrightarrow B$ with $P$ polynomial. Restriction preserves compacts since $B$ is perfect over $P$. It also detects them. Indeed a $B$-module in $\Ind(\D)$ is compact if and only if its values under the extended Yoneda functor on $\D$ are perfect over $B$. Necessity follows from properness. For sufficiency, apply a finite construction of the diagonal from pure tensors and retracts to the module. A $B$-complex perfect over $P$ is bounded with finitely generated cohomology over $B$, hence perfect by regularity. This proves the assertion about restriction. It commutes with truncations and is faithful exact on hearts, giving boundedness, preservation of compactness by truncation and noetherianity.
+
+Localization is $t$-exact by compatibility with filtered colimits. The truncations therefore descend, and the compactness criterion on values is local. The remaining assertions follow on a finite affine cover.
+\end{proof}
+
+This construction is local also for étale maps. Indeed flat pullback on the affine categories is $t$-exact by expressing flat modules as filtered colimits of finite free modules. Pushforward under a closed immersion of smooth varieties is $t$-exact by restriction of scalars.
+
+\begin{lemma}\label{lem:extclass}
+Let $U$ be a smooth open subvariety of a smooth projective variety $X$. Every class in $K_0(\D_U)$ extends to $K_0(\D_X)$. Over the local ring $R$ at the generic point of a smooth divisor in a smooth variety, any object of the heart over the fraction field extends to a torsion-free object of the heart over $R$.
+\end{lemma}
+\begin{proof}
+For the first assertion remove the boundary by successively deleting smooth closed strata $i\colon Y\hookrightarrow V$ in regular open subsets of $X$. Write $\D_{V,Y}$ for the kernel of restriction from $\D_V$ to $\D_{V\setminus Y}$. It is generated up to summands by the pushforwards of the heart on $Y$. This follows by tensoring localization with $\D$ and filtering coherent sheaves supported on $Y$ by powers of the defining ideal. For heart objects $P,Q$ on $Y$,
+\[
+ \Hom(i_*P,i_*Q[j])=
+ \begin{cases}
+ 0& j<0,\\
+ \Hom(P,Q)&j=0.
+ \end{cases}
+\]
+Indeed the self-intersection $i^*i_*P$ has a filtration with quotients $P\otimes\bigwedge^j N^\vee_{Y/V}[j]$, $j\ge0$, by the Koszul computation on the kernel of the self-intersection, and vector bundles act $t$-exactly.
+
+The subcategory generated before taking summands has a bounded $t$-structure. Order the shifts of a finite filtration by objects $i_*P[d]$ decreasingly starting at the first subobject. For adjacent factors $i_*P[d],i_*Q[e]$ in the wrong order the attaching map vanishes if $e>d+1$. For $e=d+1$ it is induced by a map $u\colon Q\to P$ in the heart, so the two factors can be replaced by $i_*\ker(u)[e]$ and $i_*\coker(u)[d]$ in that order. These operations decrease the number of inversions. The resulting filtrations give truncations by cutting at shift zero, with orthogonality by the displayed formula. A bounded $t$-structure implies idempotent completeness, so this proves the assertion on the entire support category. Thus $K_{-1}(\D_{V,Y})=0$ by \cite[Theorem 1.1]{AGH}, giving surjectivity by localization.
+
+Over $R$, its residue field and its fraction field we use the same hearts by localization. Coefficient hearts over these local rings are obtained by taking filtered unions over open neighborhoods. Indeed the truncations commute with localization, and an object of the heart spreads by taking the zeroth cohomology of a spread. These hearts are noetherian since localization is a Serre quotient on hearts. To lift an inclusion, extend its source, clear denominators in the map and take the image. Increasing chains lift by taking successive finite sums of such subobjects. Every generic object is a summand of a restriction. Its direct sum with its shift therefore extends by taking the cone of the complementary idempotent in the Verdier quotient. If the object is in the heart, taking zeroth cohomology of an extension isolates it. Divide by the subobject of parameter-power torsion, which stabilizes by noetherianity. This proves the second assertion.
+\end{proof}
+
+\subsection{Openness}
+
+For any real $a$ such that $e^{i\pi a}$ has rational direction we may use the noetherian heart $\PP((a,a+1])$. Here $\PP$ denotes the slicing, and rational direction means that the ray contains a nonzero Gaussian integer. We use also the opposite stability condition on $\D^\op$, with charge $\bar Z$ and slicing $\PP^\op(t)=\PP(-t)^\op$. Its corresponding hearts are again noetherian. For a smooth variety $U$ duality
+\[
+ (\D_U)^\op\simeq(\D^\op)_U
+\]
+uses perfect duality on $U$, hence commutes with fibers. Write $E^\vee$ for the family in the opposite category corresponding to $E$.
+
+\begin{lemma}\label{lem:localheart}
+Let $U$ be smooth and integral of finite type, $u\in U(\CC)$, and $E\in\D_U$. If $E_u\in\Hh$, then $E\in\Hh_U$ on some neighborhood of $u$. If $E\in\Hh_U$, its fibers belong to $\D^{\le0}$ and at least one complex fiber belongs to $\Hh$.
+\end{lemma}
+\begin{proof}
+Work on an affine open. For the first assertion use induction on dimension by cutting out a smooth divisor through $u$ with equation $f$. After shrinking, the restriction belongs to the heart over the divisor by induction. By the cofiber sequence and $t$-exactness of pushforward, multiplication by $f$ on $\Hh^j(E)$ is surjective for $j\ne0$. It is therefore invertible by noetherianity. These cohomology objects vanish near $u$ by Nakayama after evaluation on a generator, proving the assertion.
+
+Right $t$-exactness of taking fibers follows by the same cofiber sequences for a regular system of parameters. For the final assertion one may shrink to make the family torsion-free in the heart. Indeed the sum of its subobjects killed by nonzero functions stabilizes by noetherianity, hence is killed by a single nonzero function. Now cut by any nonempty smooth divisor defined by one function. Its equation acts injectively, so the restriction is in the heart. Conclude by induction.
+\end{proof}
+
+\begin{proposition}\label{pr:open}
+For a family $E$ on a smooth variety, the locus of complex points where the fiber belongs to $\Hh$ is open. If $E\in\Hh_U$ for $U$ integral, this open is dense. The same openness holds for membership in any fixed phase of the slicing.
+\end{proposition}
+\begin{proof}
+Vanishing of a fiber is open by evaluation on a generator. At a nonzero fiber in the heart choose $a>0$ of rational direction smaller than its least phase. Take $0<\delta<a/2$ of rational direction. Apply the first assertion of Lemma~\ref{lem:localheart} to $E$ for the cut $a$ and to $E^\vee$ for the opposite cut $-1-\delta$. The prescribed fiber belongs to both indicated hearts after the respective identifications. By right $t$-exactness of restriction all nearby fibers have their phases in
+\[
+ (a,1+\delta).
+\]
+In fact the aisle of the first heart bounds the phases from below, and the aisle of the opposite heart bounds them from above.
+
+In this interval the sum of the absolute charges of the factors is at most
+$|Z(E_u)|/\sin(\pi a/4)$ by projection to the bisecting ray. The total charge is locally constant. Discreteness now leaves only finitely many possible charges and phases, independently of $\delta<a/2$. Choose $\delta$ small enough to exclude every phase strictly above one in this finite list. This proves openness for the heart, and density follows from Lemma~\ref{lem:localheart}. For a given nonempty phase, rotate it to one with integral charge. Membership in the heart then suffices in a neighborhood by constancy of the negative real charge.
+\end{proof}
+
+On a smooth curve a torsion-free object of the relative heart has all fibers in the heart by the parameter cofiber sequence. Here torsion-free means that every nonzero local function acts injectively. In particular a family all of whose fibers belong to the heart is torsion-free there. In higher dimensions Proposition~\ref{pr:open} supplies the generic flatness assertion needed for the residue fields of divisors.
+
+
+\subsection{Reduction to a rational charge}
+
+The open loci on smooth schemes specified in Proposition~\ref{pr:open} give open loci on arbitrary finite type bases. Indeed, take a proper surjection from a disjoint union of smooth varieties by resolution of the reduced irreducible components. The complement of the locus in question is the image of the corresponding closed complement. Open sets are determined by complex points. This argument applies to families in the stack of objects by taking charts. Numerical classes are locally constant by constancy of the Euler characteristics of the relative perfect mapping complexes against fixed objects.
+
+\begin{lemma}\label{lem:rational}
+For a stability condition with the support property, a fixed class $v$ and a prescribed phase, the sets of semistable and of stable objects of the class and phase are unchanged by a suitable arbitrarily small perturbation to rational charge after rotation. The phase after rotation can be taken to be one.
+\end{lemma}
+\begin{proof}
+Rotate to phase one. By \cite{Ba} there exist arbitrarily close stability conditions with rational charge $Z'$ such that
+\[
+ \ker(\Im Z|_N)\ \subseteq\ \ker(\Im Z'|_N).
+\]
+Indeed these are rational linear constraints on the perturbed charge. Work with sufficiently small deformations. For any object of class $v$ semistable of phase one in either condition, its phases for the other condition are arbitrarily close to one and both masses are uniformly bounded. This follows from continuity in the stability metric and the given class. By the support property there are only finitely many possible numerical classes of stable factors in the original condition. There is likewise a uniform finite list in the new conditions, since the original mass of each new factor is bounded by the same continuity estimate and bounds its class in norm. For these classes the only phases sufficiently close to one in either condition are exactly one. Here the kernel condition is used for the new charges of classes of old phase one. This proves equality of semistable sets.
+
+A proper subobject in either phase category and its quotient have masses bounded by that of the total object. The same argument places both in the other phase category. The triangle is a short exact sequence there as well, proving equality of stable sets.
+\end{proof}
+
+Henceforth we take the integral charge of \S\ref{sec:heart} and phase one. We write $\cP=\PP(1)$ for the abelian category of that phase including zero. It is a Serre subcategory of $\Hh$ by nonnegativity of the imaginary part, and every nonzero member has mass a positive integer. Semistability is open by Proposition~\ref{pr:open}.
+
+\subsection{Specialization}
+
+\begin{lemma}\label{lem:dvr}
+Let $T$ be smooth integral with smooth irreducible divisor $D$ and let $R=\OO_{T,\eta_D}$. Suppose a family over a dense open of $T$ has fibers in $\cP$. At the generic point of $D$ it has an extension over $R$ which spreads to a neighborhood with all complex fibers in $\cP$.
+\end{lemma}
+\begin{proof}
+The generic object belongs to the heart by Lemma~\ref{lem:localheart}. Extend it to a torsion-free heart object by Lemma~\ref{lem:extclass}. This spreads to the relative heart on some open containing $\eta_D$, and the inclusion of its multiplication by a local equation of $D$ remains monic after shrinking. Indeed the kernel vanishes at $\eta_D$ and we can test its support after evaluation on a generator. Thus the restriction to $D$ belongs to the relative heart. It has a complex fiber in the heart by Lemma~\ref{lem:localheart}. The negative real charge is unchanged, so the assertion follows from Proposition~\ref{pr:open}.
+\end{proof}
+
+\begin{lemma}\label{lem:uniquelimit}
+Over a discrete valuation ring with residue field $\CC$, consider two generically isomorphic families with special fibers in $\cP$. If one special fiber is stable then so is the other and the families are isomorphic.
+\end{lemma}
+\begin{proof}
+After rescaling by a power of the parameter, a generic isomorphism lifts to an element of the finite module of morphisms whose image modulo torsion is primitive. It reduces to a nonzero map by the parameter cofiber sequence. In $\cP$ it is monic or epic by stability and has source and target of the same mass by constancy of classes. Hence it is an isomorphism. The cone vanishes by Nakayama.
+\end{proof}
+
+\begin{proposition}\label{pr:stopen}
+Suppose semistable objects of phase one of each given class of mass less than $n$ are bounded. For $-Z(v)=n$ the strictly semistable objects of class $v$ in $\cP$ are bounded and form a closed locus among semistable objects.
+\end{proposition}
+\begin{proof}
+There are only finitely many possible classes of members of $\cP$ of mass at most $n$, by the support property. A strictly semistable object of class $v$ is an extension of two nonzero members of smaller mass. Take bounded families of these two terms and restrict to the corresponding open loci by Proposition~\ref{pr:open}. Their extensions are bounded. Stratify the product of the bases so the cohomology of the perfect complex of relative maps is locally free and commutes with base change. On affine pieces extension classes are parametrized by the resulting vector bundles and the tautological class lifts to a map, giving the required families by taking fibers. This also proves constructibility on any finite type chart of the semistable locus. Indeed identifications with a given total object can be parametrized in the same way, using openness of invertibility.
+
+It suffices to check specialization on smooth curves. Suppose the generic object has a proper nonzero subobject as above, allowing a finite extension of the function field. Such an extension suffices on a curve with general fiber in the constructible locus, by taking a multisection of the parameter space of presentations. Pass to the normalization in that extension and work over the local ring at a point above the desired specialization. All three generic objects are in the heart by Lemma~\ref{lem:localheart}. The total family is in the heart with no parameter torsion by the hypothesis on its special fiber. Extend the source in the heart by Lemma~\ref{lem:extclass} and extend its map to the total family by clearing denominators. Take the image and saturate it by the parameter torsion of the quotient. The resulting subobject and quotient are torsion-free, so reduction gives a short exact sequence of heart objects. The two outer terms still have their original negative real charges and hence give a proper nonzero subobject in $\cP$. This proves closedness by the curve criterion for constructible subsets.
+\end{proof}
+
+\section{Simple objects and two-forms}\label{sec:forms}
+
+Let $\M$ denote the space of simple objects of $\D$ with no negative self-extensions, rigidified by scalars. It is a quasi-separated algebraic space locally of finite type, with a tautological $\GG_m$-gerbe \cite[\S7]{HP}. For quasi-separatedness one can work on pairs of finite type charts. The isomorphic pairs lie in the open where the negative morphisms vanish. Relative degree-zero morphisms there are represented locally by a kernel of vector bundles. Isomorphisms form an open subspace and quotienting by scalars preserves quasi-compactness over the charts.
+
+The space $\M$ is smooth with tangent space $\Ext^1(x,x)$ at $x$. Indeed a Calabi--Yau class lifts to negative cyclic homology by degeneration \cite{Ma}. By formality \cite[Corollary 4.9 and Proposition 5.10]{Da}, the formal equation is the Yoneda square on $\Ext^1(x,x)$. This is identically zero by skew symmetry of the Serre pairing since the second extension group is one-dimensional.
+
+\subsection{The trace form}
+Fix a volume $\omega\in\HH_2(\D)$ inducing the Serre trace. This group and its dual $\HH_{-2}(\D)$ have dimension one by \eqref{eq:cy}. Let $P$ be a family over a smooth quasi-projective variety $U$. Use the component
+\[
+ \ch(P)_{-2,2}\in\HH_{-2}(\D)\otimes\HH_2(U).
+\]
+Applying the Calabi--Yau trace on the first factor and projecting to $H^0(U,\Omega^2_U)$ under Hochschild--Kostant--Rosenberg gives a two-form $\theta_P$. It is additive in $K_0$, compatible with pullback and unchanged under tensor product with a line bundle. On a smooth projective compactification it extends by Lemma~\ref{lem:extclass}, using any representative of an extended class.
+
+\begin{lemma}\label{lem:form}
+At a point $u$, the form $\theta_P$ is the pullback of the alternating Serre form by the Kodaira--Spencer map to $\Ext^1(P_u,P_u)$, up to a common nonzero scalar. In particular these forms define a symplectic form on $\M$.
+\end{lemma}
+\begin{proof}
+Choose a smooth projective compactification $X$ and an extension of the class. Integration against the extension gives a functor $\Perf(X)\to\D$. On objects supported at $u$ the map on Hochschild homology agrees with that for $P$. Indeed the association of a kernel on $U$ with its transform on objects supported at $u$ is exact, so its Hochschild action is additive in the class of the kernel \cite[Theorem 3.4]{HSS}.
+
+Two tangent vectors, regarded as first extensions of $k_u$, are carried by the transform of $P$ to the corresponding Kodaira--Spencer classes. Consider the Hochschild trace of their product. On $X$ this trace pairs with $\HH_2(X)$ by evaluation of the holomorphic two-form component on the two vectors, up to a nonzero scalar. In local parameters the Koszul resolution gives the point class as the local fundamental class and the two extensions as contractions. Inserting them contracts the fundamental class twice, and the residue pairing gives the stated evaluation. Equivalently the degree-two component of the Atiyah character of the point is the exterior square of the identity in $T_uX\otimes T_u^\vee X$, with the usual nonzero normalization. This is the cap product calculation in Hochschild--Kostant--Rosenberg coordinates \cite[Theorem 1.4]{CRV}. Terms of positive Todd degree do not contribute to this evaluation.
+
+By duality the action of a kernel on Hochschild homology is contraction with its Chern character. Naturality of the trace of the product now gives the assertion, since in $\D$ the trace followed by the volume pairing is the Serre trace. On an étale chart of $\M$ the Kodaira--Spencer map is an isomorphism. The forms descend by invariance under the line bundle ambiguity. They are closed by extension to smooth projective compactifications.
+\end{proof}
+
+
+\subsection{The stable locus}
+
+At the inductive step of Proposition~\ref{pr:stopen} we have an open space $M\subset \M$ of stable objects of class $v$ and phase one. It has pure dimension $m=2+(v,v)$ if nonempty. In particular $m$ is even. The space $M$ is separated. Indeed on a pair of charts carrying families the diagonal is the locus of nonzero degree-zero maps by stability. To see properness of the diagonal, the space of maps up to scalar is closed in an ambient projective bundle locally, using a nonnegative complex of vector bundles for relative maps. All its points are isomorphisms. Thus this projective space of maps cut out by linear equations represents the pullback of the diagonal, as two isomorphisms differ by an invertible scalar.
+
+Let $M_i$ be an irreducible component. It is also a connected component, open and closed by smoothness. Take a dense open subscheme with a connected finite étale Galois cover $U_i$ carrying a family $P_i$. Such an open exists by choosing a dense scheme in a finite type open, splitting the gerbe over a finite Galois extension of its function field and shrinking. Write $\Gamma_i$ for the group of the cover and $R_i$ for the disjoint union of its graphs in $U_i\times U_i$. Let $X_i$ be a smooth projective compactification of $U_i$ and $\bar P_i$ an extension of its class by Lemma~\ref{lem:extclass}. The top form
+\[
+ \eta_i=\theta_{\bar P_i}^{m/2}
+\]
+is nonzero and invariant under the birational action of $\Gamma_i$ since the changes of family on $U_i$ are by line bundles.
+
+\begin{lemma}\label{lem:volume}
+On any smooth projective variety $X$ with function field $\CC(M_i)$ the volume form of $M_i$ extends to a regular top form.
+\end{lemma}
+\begin{proof}
+By resolving the rational map from $X_i$ to $X$ we see that the form becomes regular on a smooth proper generically finite cover. A pole along a divisor downstairs would remain a pole after pullback. Indeed use a divisor over its generic point on the normalization in the field extension, resolving afterward. In characteristic zero, order $b$ changes to $e b+e-1$ for ramification index $e$. This proves the claim.
+\end{proof}
+
+
+\section{Components of the stable locus}\label{sec:diag}
+
+For $m=0$ there is at most one stable object of the given class and phase. Indeed distinct stable objects have nonpositive mutual Euler characteristic, whereas the self-Euler characteristic is two. Suppose $m>0$.
+
+\subsection{A diagonal identity}
+
+We recall the local calculation of Markman \cite{Mk}, cf.\ \cite{MZ}. All Chow groups have rational coefficients. Suppress the index $i$ of a single component and allow further shrinking of the dense open and its cover.
+
+\begin{lemma}\label{lem:markman}
+For $K=\Map_\D(P_s,P_t)$ on $U\times U$ one has, after shrinking,
+\[
+ c_m(-K)=[R]\quad\text{in }\operatorname{CH}^m(U\times U).
+\]
+\end{lemma}
+\begin{proof}
+By stability and Serre duality, $K$ is represented by a complex of vector bundles $A\to M\to D$ in degrees $0,1,2$. Off $R$ the first arrow is injective on fibers and the second surjective. On $R$ the kernel and cokernel are lines, which can be made trivial by shrinking. The middle cohomology on $R$ is the tangent bundle of $U$ on each graph and may also be assumed trivial.
+
+Blow up $R$ with exceptional divisor $E$, writing $\pi$ for the blowup. Enlarge $\pi^*A$ in $\pi^*A(E)$ along the kernel line, and take the kernel of $\pi^*D\to\OO_E$ along the cokernel. Denote the results by $A'$ and $D'$. Thus $A'/\pi^*A=\OO_E(E)$ and $\pi^*D/D'=\OO_E$. The induced complex
+\[
+ A'\longrightarrow \pi^*M\longrightarrow D'
+\]
+is exact at the ends on every fiber. Indeed at a point of $E$ the new maps on the exceptional directions are given by the first differentials on cohomology. For the first arrow this sends an isomorphism to the difference of the Kodaira--Spencer classes under the identification, the obstruction to lifting the isomorphism. It is nonzero in every nonzero normal direction since both families are étale over the rigidified space. The assertion for the last arrow is dual by Serre duality.
+
+Let $L$ be the middle cohomology bundle of rank $m-2$. Then
+\[
+ c(\pi^*(-K))=c(L)(1+E)(1-E).
+\]
+On a fiber $\bbP^{m-1}$ of $E$ over $R$ the class of $L$ is
+$m[\OO]-[\OO(-1)]-[\OO(1)]$ by the two modifications. Since $m$ is even, $c_{m-2}(L)$ there is the $(m-2)$nd power of the hyperplane class. Pushing forward $-E^2c_{m-2}(L)$ gives $[R]$.
+\end{proof}
+
+
+For components $i,j$, consider the perfect-complex class
+\[
+ K_{ij}=\Map_\D(\bar P_{i,s},\bar P_{j,t})
+ \quad\text{on }X_i\times X_j
+\]
+defined by bilinearity. We use the same notation for two components belonging to possibly different classes. First take both of class $v$. Then
+\begin{equation}\label{eq:corr}
+ c_m(-K_{ij})_*(\eta_i)=
+ \begin{cases}
+  |\Gamma_i|\eta_i & i=j,\\
+  0 & i\ne j .
+ \end{cases}
+\end{equation}
+Indeed for $i\ne j$ the mapping complex on $U_i\times U_j$ is a vector bundle of rank $m-2$ in degree one, by stability and duality. For $i=j$ apply Lemma~\ref{lem:markman}. Localization shows that the difference from the indicated graphs or from zero is supported on the boundary in one factor. Such a correspondence acts by zero on holomorphic top forms. For a boundary in the first variable restrict the form to a resolution of the support there. For a boundary in the second variable restrict the result to the open target. The graph closures act by the corresponding birational maps or their inverses and $\eta_i$ is invariant.
+
+\subsection{Extreme Hodge components}
+
+Only the component of type $(0,m)$ on $X_i$ and $(m,0)$ on $X_j$ contributes to \eqref{eq:corr}. We recall its form. In the Hochschild--Kostant--Rosenberg decomposition, Hochschild degree is the difference of the Hodge indices. By evaluation, the Chern character of $K_{ij}$ is the contraction of the characters of the two families after dualizing the first. Dualization preserves Hochschild degree. On $\D$ the possible degrees are $-2$ to $2$, with the two extreme spaces of dimension one by \eqref{eq:cy}. Thus only two pieces of $\ch(K_{ij})$ can enter the calculation of \eqref{eq:corr},
+\[
+ L_{ij}\in H^{0,1}(X_i)\otimes H^{1,0}(X_j),
+ \qquad
+ T_{ij}\in H^{0,2}(X_i)\otimes H^{2,0}(X_j).
+\]
+Indeed antiholomorphic indices on the target and holomorphic indices on the source cannot cancel in a cup product. With $r=\dim\HH^1(\D)=\dim\HH_{-1}(\D)$, and fixed choices of bases, we have
+\begin{equation}\label{eq:Lt}
+ L_{ij}=\sum_{a=1}^r u_{i,a}\otimes b_{j,a},\qquad
+ T_{ij}=t_i\otimes\theta_{\bar P_j}.
+\end{equation}
+All signs and nonzero normalizations are absorbed in the first factors. Here the $b_{j,a}$ are the one-form coefficients of $\ch(\bar P_j)_{-1,1}$. In particular the factors on the left and right of each tensor product depend separately on their indicated indices.
+
+By the Chern character formula for total Chern classes the component in question is
+\begin{equation}\label{eq:exp}
+ \sum_{a+2b=m}\frac{(-L_{ij})^a\,T_{ij}^b}{a!\,b!}.
+\end{equation}
+We use multiplicative Hochschild--Kostant--Rosenberg coordinates with ordinary Chern character. The only coefficients needed are $-1$ for $\ch_1$ and $1$ for $\ch_2$ in $\log c(-K_{ij})$.
+
+\begin{proposition}\label{pr:comp}
+At any inductive step the number of components of $M$ is at most
+\[
+ \sum_{\substack{0\le a\le m\\a\ \mathrm{even}}}\binom{r}{a}.
+\]
+In particular it is finite, and is at most one if $\HH^1(\D)=0$.
+\end{proposition}
+\begin{proof}
+Take any finite list of components. In \eqref{eq:corr} evaluate the output on each $X_j$ at a point and frame on which $\eta_j$ takes the value one. The resulting matrix is diagonal with nonzero entries. By \eqref{eq:Lt} and \eqref{eq:exp} it is a sum of matrices of rank at most one indexed by subsets of $\{1,\ldots,r\}$ of size $a$ with $a+2b=m$. Indeed one-forms occur in exterior powers, so repeated indices vanish and a simultaneous permutation has only a fixed sign from the product convention. This gives the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gap}, assuming boundedness in Theorem~\ref{th:bounded}]
+The reduction of Lemma~\ref{lem:rational} can be made simultaneously for the two classes. Put $m=2+(v,v)\le 2+(w,w)$ after interchanging them. Use a component $i$ for $v$ and $j$ for $w$. The mapping complex on the product of the two dense opens is a bundle of rank $(v,w)$ in degree one. If this rank is less than $m$, the action of $c_m(-K_{ij})$ on $\eta_i$ is zero by localization as before. The boundary argument on the target applies to holomorphic $m$-forms even when it has dimension larger than $m$.
+
+Since $r=0$, formula \eqref{eq:exp} gives just $T_{ij}^{m/2}/(m/2)!$. The self-correspondence \eqref{eq:corr} shows that the integral of $t_i^{m/2}$ against $\eta_i$ is nonzero. The target form $\theta_{\bar P_j}^{m/2}$ is nonzero by nondegeneracy on the open. This contradicts the zero action and proves the stated bound.
+\end{proof}
+
+\section{Bounded jets and finite type}\label{sec:jets}
+
+Fix a component $Y=M_i$ of positive dimension $m$. It is smooth and separated, locally of finite type. Let $O\subset Y$ be a dense open scheme of finite type and choose a smooth projective $X$ containing $O$ as a dense open, shrinking $O$ if necessary. Write $\xi$ for the volume form on $Y$ and $\bar\xi$ for its extension to $X$ by Lemma~\ref{lem:volume}. An arc means a map from $\Spec\CC[[t]]$. Its $N$-jet is its restriction modulo $t^{N+1}$.
+
+\begin{lemma}\label{lem:jet}
+For every $y\in Y(\CC)$ there exists a $2m$-jet on $X$ such that every arc with this jet and generic point in $O$ has a lift to $Y$ with closed point $y$. The lift here is required to agree with the given map to $O$ at the generic point.
+\end{lemma}
+\begin{proof}
+Take a smooth integral étale chart $V\to Y$ through $y$ with lift $z$. Blow up $V$ at $z$, with exceptional divisor $E$. The induced rational map to $X$ is regular at the generic point of $E$ by properness. Denote its restriction to a neighborhood of that generic point by $g\colon W\to X$ and the given map by $f\colon W\to Y$. We have
+\[
+ g^*\bar\xi=f^*\xi,\qquad
+ \operatorname{ord}_E(g^*\bar\xi)=m-1 .
+\]
+The first equality holds on the common dense open, and the second is the Jacobian order of the blowup since $\xi$ is nowhere vanishing. Thus the order $e$ of the Jacobian determinant of $g$ along $E$ is at most $m-1$, since $\bar\xi$ is regular.
+
+Choose a general closed point $p$ of $E$ and a transverse arc $\gamma$ in $W$ there, so its Jacobian order is exactly $e$. We use the $2m$-jet of $g\gamma$. In completed smooth coordinates an arc $\beta$ sharing that jet is in the image of an arc based at $p$. Indeed start with $\gamma$ and write $b$ for the order of the error in $g\gamma-\beta$, initially at least $2m+1$. Multiply the error by the inverse Jacobian matrix over $\CC((t))$ and subtract the result from the coordinates of the arc. The correction has order at least $b-e$, and the new error has order at least $2(b-e)>b$. The determinant order stays $e$ since $b-e>e$. Iteration converges to an arc $\gamma'$ with $g\gamma'=\beta$. The arc $f\gamma'$ has center $y$. It agrees at the generic point with the specified map to $O$, since on $g^{-1}(O)$ the two maps to $Y$ agree by separatedness.
+\end{proof}
+
+\begin{lemma}\label{lem:curves}
+There is a finite type family of pointed smooth curves mapping to $X$ whose completed arcs at the marked points have generic point in $O$ and realize all $2m$-jets of $X$.
+\end{lemma}
+\begin{proof}
+Cover $X$ by finitely many affine opens $B$ with étale maps $q\colon B\to\bbA^m$. The closure of $q(B\setminus O)$ is a proper closed subset $H$ of $\bbA^m$. With parameter $(z,a_1,\ldots,a_{2m+1})\in B\times(\bbA^m)^{2m+1}$ use the polynomial
+\[
+ t\longmapsto q(z)+\sum_{j=1}^{2m+1}a_j t^j .
+\]
+Use the open of parameters for which the polynomial does not map the line into $H$. For any prescribed jet the last coefficient can be so chosen, as is seen by evaluating at $1$. Pull back $q$ along this polynomial. The resulting family is étale over the relative affine line with a section given by $z$ at zero, and maps to $B$. The completed local coordinate along the section is $t$. Formal étaleness gives the prescribed jet. The component through the section of every fiber dominates the affine line, so has generic image in $O$.
+\end{proof}
+
+\begin{lemma}\label{lem:spreadlimits}
+Let $C\to T$ be a finite type smooth family of curves with section over a finite type base, mapping to $X$. Suppose the component through the section of each complex fiber meets $O$. Consider the arcs at the section which admit a lift to $Y$ agreeing generically over $O$. The stable objects at the centers of all such lifts form a bounded set.
+\end{lemma}
+\begin{proof}
+By noetherian induction we may pass to a smooth integral base and work over a dense open in it. Keep the irreducible component of the smooth total space containing the section. It meets $O$ under the given map. Over its generic point the gerbe of objects splits after a finite field extension. Normalize the total space in such an extension. We obtain a finite surjection $C'\to C$ with an actual family of stable objects over a dense open of $C'$, inducing there the given map to $O$. Shrink this dense open to lie over $O$.
+
+Consider the inverse image of the section. There are finitely many prime divisors over it. The normalization is smooth at their generic points. At each of them extend the generic family by Lemma~\ref{lem:dvr}. We have thus obtained finitely many families with semistable fibers on open neighborhoods of these generic points, agreeing with the given family on a common dense open. After shrinking $T$, these neighborhoods cover the inverse image of the section since that inverse image is finite over $T$. We may also arrange that the complement of the common dense open has finite fibers over $T$, by the dimension theorem. In particular the maps from the generic points of the completed curves at the marked points, lifted to $C'$, land in the common dense open. Indeed the underlying maps to the corresponding algebraic curves send generic points to generic points.
+
+To check the resulting limits, take a completed arc with a lift to $Y$. Lift it also to $C'$ after a finite extension of the complete discrete valuation ring, using finiteness and surjectivity. The two maps over the generic point to $O$ agree. The lift to $Y$ carries an actual family over the trait, since the gerbe admits étale local sections and the ring is strictly henselian. The other family is supplied by one of the neighborhoods just constructed, with semistable special fiber. Generically these families are isomorphic since the isomorphisms form a scalar torsor over a field. By Lemma~\ref{lem:uniquelimit} the stable special object occurs in one of our finite type families. This proves the assertion on the dense open of $T$, completing the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:bounded} except irreducibility]
+Use Lemma~\ref{lem:rational} and induct on the positive integer $-Z(v)$. Proposition~\ref{pr:stopen} applies at each step, including the first where the strict locus is empty. The stable space is thus smooth and separated as in \S\ref{sec:forms}, with finitely many components by Proposition~\ref{pr:comp}. Each component of positive dimension has bounded objects by Lemmas~\ref{lem:jet}--\ref{lem:spreadlimits}. Components of dimension zero cause no difficulty. Together with Proposition~\ref{pr:stopen} this gives boundedness at that mass.
+
+The two open stacks are of finite type. Indeed inside a bounded family one may restrict to the indicated opens. Its quasi-compact image covers all complex points. A quasi-compact open substack containing this image therefore equals the entire stack in question, since a nonempty closed complement would contain a complex point on a finite type chart. The same conclusion holds for the rigidification of the stable locus. This completes the induction.
+\end{proof}
+
+\section{Irreducibility}\label{sec:unique}
+
+We account for the one-form terms in \eqref{eq:exp}. The preceding boundedness proof and the proof of Theorem~\ref{th:gap} are independent of this section.
+
+\subsection{A family detecting the trace}
+
+\begin{lemma}\label{lem:detect}
+Suppose some stable object at phase one has positive-dimensional moduli. There is a smooth projective variety $X$ and a family $P$ on $X$ for which the coefficient
+\[
+ t\in H^{0,2}(X)
+\]
+of the dual family in \eqref{eq:Lt} is nonzero.
+\end{lemma}
+\begin{proof}
+If there is a stable object with moduli of dimension greater than $r$, use that component in \eqref{eq:corr}. The term involving only $L_{ii}$ vanishes by exterior degree, so $t_i\ne0$. If there is a stable object with moduli of dimension two, then $\ch_2(K_{ii})$ itself restricts to $[R_i]$. Indeed the mapping complex vanishes off the graphs, so $c_1(K_{ii})$ on the open is zero by codimension, and $\ch_2(K_{ii})=c_2(-K_{ii})$ there. The action on holomorphic two-forms is therefore nonzero by Lemma~\ref{lem:markman}. Only $T_{ii}$ contributes to this action.
+
+It remains to show that one of these alternatives occurs. Suppose all stable objects at that phase have at most $r$ first self-extensions and there is a stable class $w$ of strictly positive square. Choose distinct stable objects $x,y$ of class $w$ by smoothness. Then $\ex^1(x,y)=(w,w)\ge2$. For $n\ge1$ use two independent extension classes with coefficient matrices the two inclusions into consecutive coordinates of $\CC^{n+1}$ to form
+\[
+ 0\longrightarrow y^{\oplus(n+1)}\longrightarrow Q_n
+    \longrightarrow x^{\oplus n}\longrightarrow 0 .
+\]
+Every endomorphism preserves the first term since $\Hom(y,x)=0$. Since $\Hom(x,y)=0$, the endomorphism is determined by the two matrices intertwining the two inclusions. Comparing the overlapping columns forces both matrices to be scalar with the same scalar. Thus $Q_n$ is simple, and its space of deformations in $\M$ has dimension
+\[
+ 2+(2n+1)^2(w,w).
+\]
+
+Take an integral étale chart of this dimension through $Q_n$ carrying a family and shrink so all objects are in $\cP$ by Proposition~\ref{pr:open}. By boundedness already proved, its Jordan--Hölder filtrations are covered by finite type families. Indeed there are finitely many possible stable classes and lengths by the support property and integrality, and one parametrizes extensions and identifications as in Proposition~\ref{pr:stopen}. Some such family dominates the chart. Pass to a smooth open of an integral component on which its map to the chart is smooth. By additivity the pullback of the symplectic form is the sum of the forms of the stable factors. These have rank at most $r$ by Lemma~\ref{lem:form}. The number of factors is at most $(2n+1)(-Z(w))$, by integral charge. This contradicts the displayed quadratic rank for large $n$.
+\end{proof}
+
+\subsection{The numerical contraction}
+
+\begin{lemma}\label{lem:numch}
+Let $Y$ be smooth projective of dimension $d\ge4$. If $\kappa\in K_0(Y)$ is numerically trivial, then $\ch_2(\kappa)=0$ in cohomology.
+\end{lemma}
+\begin{proof}
+By Riemann--Roch and the rational Chern character isomorphism to Chow groups, $c=\ch_2(\kappa)$ is a numerically trivial cycle class. Let $h$ be an ample class. In the Lefschetz decomposition $c=c_0+h a$, with $c_0$ primitive and $a$ of degree two, $a$ is a rational $(1,1)$-class, hence algebraic. For every divisor class $b$,
+\[
+ 0=\int_Y c\,h^{d-3}b=\int_Y a\,h^{d-2}b.
+\]
+By the index theorem $a=0$. Then $\int_Y c^2 h^{d-4}=0$ implies $c=0$ by the Hodge--Riemann relations for primitive $(2,2)$-classes.
+\end{proof}
+
+Put $W=\HH^1(\D)$. For a simple object $x$ write $\epsilon_x\colon W\to\Ext^1(x,x)$ for evaluation of natural transformations. Let $\langle-,-\rangle_x$ denote the Serre pairing normalized as in Lemma~\ref{lem:form}.
+
+\begin{proposition}\label{pr:contraction}
+Assume there is a stable object with positive-dimensional moduli at phase one. Then the alternating form
+\[
+ (a,b)\longmapsto
+ \langle\epsilon_x(a),\epsilon_x(b)\rangle_x
+ \qquad(a,b\in W)
+\]
+for a stable object $x$ depends only on the numerical class of $x$.
+\end{proposition}
+\begin{proof}
+For $r<2$ the assertion is automatic. Otherwise take a smooth integral étale chart $T$ of the identity component of the space of autoequivalences through the identity, with a family of equivalences $g$ on it and base point $o$. This space is a smooth algebraic group with tangent space $W$ by \cite[Proposition 8.2 and Lemmas 8.10--8.11]{HP}. Lifts form a scalar gerbe, so we may take such a chart, affine after shrinking. Evaluation of a first-order deformation of the identity at $x$ is the map $\epsilon_x$. Thus it suffices to show that $\theta_{g(x)}=\theta_{g(y)}$ on $T$ whenever $[x]=[y]$ numerically.
+
+Choose $X,P$ as in Lemma~\ref{lem:detect} and consider the functor
+\[
+ H\colon\D\longrightarrow\Perf(X\times T),
+ \qquad z\longmapsto\Map_\D(P_s,g_u(z)).
+\]
+It corresponds to a family with coefficients in $\D^\op$. Extend its class to $X\times\bar T$ for a smooth projective compactification of $T$ by Lemma~\ref{lem:extclass} applied to the opposite category with its rational condition. Represent the extended class by a functor $\bar H$. Its value on $[x]-[y]$ is numerically trivial since the functor has adjoints. Lemma~\ref{lem:numch} applies as $\dim X,\dim\bar T\ge2$.
+
+In the component of the Chern character of Hochschild degree $-2$ on $X$, project to $H^2(X,\OO_X)$ and to the holomorphic two-form term on $\bar T$. This is a component of $\ch_2$, hence zero. Restricting to $X\times T$ and contracting the characters as in \eqref{eq:Lt}, we obtain
+\[
+ t\otimes(\theta_{g(x)}-\theta_{g(y)})=0 .
+\]
+The extension was made for the kernel of $H$ itself, so the numerical vanishing is on the projective product. The class $t$ is nonzero, which proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:bounded}]
+Suppose $m>0$. The one-forms $b_{j,a}$ in \eqref{eq:Lt} are, up to fixed changes of basis, contractions of $\theta_{\bar P_j}$ on $U_j$ with the vector fields given by $\epsilon_x$ for a basis of $W$. Indeed the coefficient of the one-form of a family evaluated on a tangent vector is the Hochschild trace of the Kodaira--Spencer class, by the proof of Lemma~\ref{lem:form} with one tangent vector. Pairing this trace with an element of $W$ by the Calabi--Yau trace gives the Serre pairing of that class with the evaluation of the element. This follows by inserting the natural transformation at the object in the trace, equivalently by linearity of the trace map for endomorphisms of the identity.
+
+For each even set of indices $I$ of size $a\le m$, the ratio on $U_j$
+\[
+ \frac{\bigwedge_{h\in I} b_{j,h}\ \wedge\
+       \theta_{\bar P_j}^{(m-a)/2}}{\theta_{\bar P_j}^{m/2}}
+\]
+is a universal multiple of the Pfaffian of the pairwise symplectic contractions of these one-forms. This is the exterior power formula in a symplectic basis. By Proposition~\ref{pr:contraction} this scalar is independent of the point and of the component $j$ for the fixed numerical class. The corresponding equality of forms extends across the compactification. Consequently \eqref{eq:exp}, applied to a fixed input $\eta_i$, gives the same multiple of $\eta_j$ for every $j$. By \eqref{eq:corr} there is only one component. The case $m=0$ was settled at the start of \S\ref{sec:diag}.
+\end{proof}
+
+\section{Projectivity and holomorphic forms}\label{sec:proj}
+
+Assume the hypotheses of Theorem~\ref{th:projective}. If $m=0$, the space is a point. Assume $m>0$. By Lemma~\ref{lem:rational} we may still use the integral charge and phase one.
+
+\subsection{Properness and positivity}
+
+The space $M$ is proper. Indeed take a proper compactification by \cite{CLO}. A boundary point would be approached by a smooth pointed curve with generic point in $M$, by taking a curve on an étale chart and normalizing. The gerbe on the open curve is neutral by Tsen's theorem and regularity. Lemma~\ref{lem:dvr} extends the generic family with semistable special fiber, which is stable by hypothesis. The resulting map to the compactification contradicts separatedness.
+
+Choose $a\in K_0(\D)$ such that $\chi(a,-)$ is a positive integral multiple of $\Im Z$, using nondegeneracy over $\QQ$. The line
+\[
+ \det\Map_\D(a,P)
+\]
+for the universal family $P$ on the gerbe descends to $M$, since $\chi(a,v)=0$. Write $L$ for the resulting line bundle. The argument of \cite[Positivity Lemma 3.3]{BM1} gives the following statement.
+
+\begin{lemma}\label{lem:positive}
+For every nonconstant map $h\colon C\to M$ from a smooth connected projective curve, one has $\deg h^*L>0$.
+\end{lemma}
+\begin{proof}
+Choose a family $E$ on $C$ inducing $h$, again by Tsen's theorem. Write
+\[
+ \Phi(F)=R\Gamma(C,E\otimes F)\in\D
+\]
+for its transform. By Riemann--Roch on the curve and rank zero, $\deg h^*L$ is the same positive multiple of $\Im Z(\Phi(F))$ for every line bundle $F$.
+
+We recall why $\Phi(F)\in\Hh$ when $\deg F$ is sufficiently large. The family is in the relative heart by Lemma~\ref{lem:localheart}. On that heart $R\Gamma$ has amplitude $[0,1]$ by a cover by two affine opens and the construction of Lemma~\ref{lem:product}. A relative heart object is a quotient in the heart of finitely many $B_j\boxtimes\OO_C(-d_j)$ with $B_j\in\Hh$, for a fixed very ample line bundle on $C$. Indeed over an affine open the underlying object belongs to $\Ind(\Hh)$, so maps from objects of $\Hh$ generate it. Extending scalars gives maps from constant objects, finitely many of which suffice by noetherianity of the relative heart. On standard affine opens of the projective embedding these maps extend after twisting the source by negative powers, by localization of the relative mapping complex. The resulting maps together are surjective by locality on $C$. The asserted vanishing in degree one follows from the quotient presentation and ordinary vanishing on a curve, uniformly for line bundles of large degree.
+
+Thus $\deg h^*L\ge0$. In case of equality take $F$ of degree so large that $\Phi(F)$ and every $\Phi(F(-c))$ belong to $\Hh$. They belong to $\cP$ by their imaginary charges. The exact sequences
+\[
+ 0\to \Phi(F(-c))\longrightarrow\Phi(F)\longrightarrow E_c\to0
+\]
+in $\cP$ show that each $E_c$ is among the finitely many stable factors of $\Phi(F)$. This contradicts the choice of $h$.
+\end{proof}
+
+The smooth proper algebraic space $M$ is projective by \cite[Corollary 1.2]{VP}. In fact otherwise there is a rational curve $C$ with $-[C]$ in the closed cone of curves, which contradicts Lemma~\ref{lem:positive}.
+
+\subsection{A global diagonal}
+
+We give the remaining argument for $\HH^1(\D)=0$. Denote the descended symplectic form by $\theta$. The gerbe on $M$ has torsion class. For example $\chi(b,v)$ is positive for some $b\in K_0(\D)$, and the corresponding determinant line on the gerbe has that weight. Choose a reduction to a $\mu_d$-gerbe $p\colon\mathfrak M\to M$ for a positive multiple $d$ of the order. Write $P$ also for the resulting family. Rational cohomology on the gerbe is canonically the cohomology of $M$ by the vanishing of higher rational cohomology of the finite stabilizer. Use these identifications on products as well.
+
+\begin{lemma}\label{lem:globdiag}
+Let $K=\Map_\D(P_s,P_t)$ over $\mathfrak M\times\mathfrak M$. In rational cohomology of $M\times M$ one has
+\[
+ c_m(-K)=[\Delta_M].
+\]
+\end{lemma}
+\begin{proof}
+Off the inverse image of the diagonal $-K$ is the class of a rank $m-2$ bundle, so the left hand side is a multiple of the diagonal by the cohomology sequence with supports and purity. Test this multiple on $\{x\}\times M$, choosing a lift of $x$ to the gerbe. There the complex has a global presentation by three vector bundles in degrees $0,1,2$. Indeed on the projective base the Brauer class has an Azumaya representative by \cite{dJ}. A twisted bundle of positive rank together with twists by ample line bundles supplies resolutions in its weight, and one truncates using the fiber amplitude.
+
+Blow up $x$ and pull back the gerbe. The two modifications in Lemma~\ref{lem:markman} apply on this slice, since the Kodaira--Spencer map at $x$ is an isomorphism. The kernel and cokernel lines on the residual gerbe of $x$ have the same character, and their rational first Chern classes are zero. More precisely, with $B$ the modified middle cohomology bundle, $E$ the exceptional divisor and $J$ the common character line pulled back from the residual gerbe, one has
+\[
+ [\pi^*(-K)]=[B]+[\OO_E(E)\otimes J]-[\OO_E\otimes J].
+\] The rational Chern characters of the exceptional terms are those of the same sheaves without the characters, by the divisor pushforward formula. Equivalently the characters become trivial after a finite étale cover of the residual gerbe. Thus the Chern class calculation is again
+\[
+ c(\pi^*(-K))=c(B)(1-E^2)
+\]
+on the slice, where $\pi$ denotes the blowup. The restriction of $c_{m-2}(B)$ to $E$ is the $(m-2)$nd power of the hyperplane class, by the calculation of Lemma~\ref{lem:markman}. Consequently the degree is one. These computations use rational classes pulled back from the ordinary blowup, so integration here is on that blowup. This proves the identity.
+\end{proof}
+
+\subsection{Cohomology and divisor classes}
+
+Choose a bundle $W$ of weight one and rank $q>0$ on the gerbe, using \cite{dJ}, and a rational class $z$ of weight one, rank one and vanishing first Chern class by taking
+\[
+ z=q^{-1}[W]\exp(-c_1(W)/q)
+\]
+in Chern character notation. This notation makes sense in rational $K_0$ by taking the exponential factor from $M$. Indeed $c_1(W)$ is pulled back from a rational divisor by taking the $d$th power of the determinant, and the rational Chern character is an isomorphism onto rational Chow groups on $M$. Let $Q$ be the class on $M$ with coefficients in $\D$ obtained by descending $P\otimes z^\vee$ in weight zero. The classes $\ch(z)$ and $\ch(z^\vee)$ are pulled back from rational algebraic cohomology classes on $M$. For example take the $d$th tensor power, descend it and take the unique $d$th root with constant term one in cohomology. Thus, writing $K_Q=\Map_\D(Q_s,Q_t)$ on $M\times M$, we have
+\begin{equation}\label{eq:q}
+ \ch(K_Q)=p_1^*\ch(z)\,p_2^*\ch(z^\vee)\,\ch(K).
+\end{equation}
+All factors on the right are understood on the ordinary product by rational cohomology descent.
+
+\begin{proof}[Proof of the holomorphic symplectic and cohomology assertions]
+By contraction of the characters of $Q$, all the target components in $\ch(K_Q)$ are of even cohomological degree, since the only possible Hochschild degrees are $-2,0,2$. Among the terms of target type $(p,0)$ for $p>0$, only $p=2$ can occur and its target factor is proportional to $\theta$. Indeed $\theta_Q=\theta$, as seen on étale charts by rank one and the description of the form in Lemma~\ref{lem:form}. By \eqref{eq:q} the same assertions hold for $\ch(K)$.
+
+Applying Lemma~\ref{lem:globdiag} to odd cohomology shows that it vanishes, since a polynomial in $\ch(K)$ has no odd target components. Applying it to $H^{p,0}(M)$ shows that all holomorphic forms lie in the algebra generated by $\theta$. Indeed the target factors of type $(p,0)$ use only factors of that same holomorphic kind. Thus
+\[
+ H^0(M,\Omega^\bullet_M)=\CC[\theta]/(\theta^{m/2+1}),\qquad
+ \chi(\OO_M)=1+m/2 .
+\]
+
+By the Beauville--Bogomolov decomposition \cite{Bv}, a finite étale cover is a product of a torus and simply connected factors. There is no positive-dimensional torus factor since $\chi(\OO_M)\ne0$. The nondegenerate two-form excludes Calabi--Yau factors without holomorphic two-forms. The resulting product of irreducible holomorphic symplectic varieties is the universal cover. A deck transformation preserves its symplectic form. On the spaces of holomorphic forms it permutes the generators coming from the factors, normalized so their sum is the pulled-back form. Indeed the zero set of the top power on the space of two-forms is the union of the coordinate hyperplanes, so these lines are permuted. All odd spaces are zero and on the even ones the resulting monomial bases are permuted. Its holomorphic Lefschetz number on the structure sheaf is therefore positive. A nonidentity deck transformation cannot have a fixed point, so the cover is trivial. Since $h^{2,0}(M)=1$, only one factor occurs.
+\end{proof}
+
+\begin{proof}[Proof of the remaining assertions of Theorem~\ref{th:projective}]
+Let $V=\HH_0(\D)$ with pairing given by dualization in the first argument and evaluation. Its restriction to Chern characters is $\chi$. Write $u\in V$ for the coefficient of $\ch(Q)$ in $H^0(M,\OO_M)$, the character of a member of the family. Define
+\[
+ D\colon V\longrightarrow H^{1,1}(M)
+\]
+by contraction with the $H^{1,1}$-coefficient of $\ch(Q)$, using the same convention for the first argument. We show that $D(u^\perp)=H^{1,1}(M)$. Note that $u\ne0$ as $v\ne0$ numerically.
+
+Take $x\in H^{1,1}(M)$ and apply the diagonal of Lemma~\ref{lem:globdiag} to $x$. In the Chern class polynomial keep only the part of target type $(1,1)$. Since the odd cohomology is zero this uses exactly one term of target type $(1,1)$ and all others of target degree zero. By \eqref{eq:q} the factor involving $p_2^*\ch(z^\vee)$ has no effect. On the source, $\ch(K)$ of target degree zero is the character of the restriction to $M$ times a point. In particular all its components are rational algebraic. Hence the resulting expression is $x=D(a_x)$, where $a_x$ is a linear combination of integrals of the coefficients of $\ch(Q)$ on the source against $x$ times rational algebraic classes. More explicitly, expand $c_m(-K)$ in the $\ch_j(K)$. In each monomial mark one factor $\ch_j(K)$. The source term of that factor has degree $2j-2$ in
+\[
+ \ch(z)^{-1}(\id\otimes\vee_M)\ch(Q),
+\]
+where $\vee_M$ acts by $(-1)^p$ on $H^{p,p}(M)$, and the category coefficient is to be dualized in the pairing defining $D$. Only terms of source type $(j-1,j-1)$ enter here. Integrate this term multiplied by $x$ and the source restrictions of all unmarked factors. Summing over the markings with the coefficients of the polynomial gives $a_x$.
+
+The pairing of $a_x$ with $u$ is zero. Replacing the marked target term by $u$ in this calculation gives the integral against $x$ of the coefficient of a formal variable $l$ of degree two in $c_m(-K|_{M\times\{t\}}\otimes e^l)$, in formal Chern root notation. Indeed in the Chern character this replaces a marked $\ch_j$ by $\ch_{j-1}$ on the source. For a virtual bundle $B$ of rank $m-2$ the coefficient is
+\[
+ (\rk B-m+1)c_{m-1}(B)=-c_{m-1}(B)
+\]
+by the splitting formula for tensoring by a line. Here $c_{m-1}(-K)=0$ already on the product since it is supported in codimension $m$. This proves the assertion. It gives $h^{1,1}(M)\le\dim V-1$ and hence the claimed bound on $b_2$.
+
+If $x$ is a rational divisor class, $a_x$ is the Chern character of a rational $K_0$-class on $\D$. Indeed all the integrands paired against $\ch(Q)$ are algebraic, and each such integral is obtained by integrating $Q$ against a rational class in $K_0(M)$, choosing its character with the inverse Todd factor by Riemann--Roch. For an integral $b\in K_0(\D)$ with $\chi(b,v)=0$, the class $D(\ch(b))$ is the first Chern class of the descended determinant of $\Map_\D(b,P)$ by rank one and $c_1(z)=0$. Its numerical divisor class depends only on the numerical class of $b$. This follows by the curve computation of Lemma~\ref{lem:positive}, using $\chi(b,\Phi(\OO_C))$ for the degree. Numerical equivalence of divisors agrees with equality in $\NS(M)_\QQ$ after tensoring with $\QQ$. The assertion $x=D(a_x)$ thus proves the surjection.
+\end{proof}
+
+\begin{corollary}\label{cor:ample}
+When $\HH^1(\D)=0$ the determinant ray of Lemma~\ref{lem:positive} is ample under the hypotheses of Theorem~\ref{th:projective}.
+\end{corollary}
+\begin{proof}
+All sufficiently small perturbations with $\Im Z(v)=0$ retain the same stable and semistable objects of class $v$ at phase one. Indeed any new semistable object is old semistable by the finite-list argument of Lemma~\ref{lem:rational}, and any destabilizing sequence for an old stable object would have both its terms of old phase one by the same argument. For rational perturbations Lemma~\ref{lem:positive} applies after rescaling. By the surjection of Theorem~\ref{th:projective}, the determinant map on $v^\perp_\RR$ is open. The class therefore lies in the interior of the nef cone, by density and closedness of that cone. Apply Kleiman's criterion on the projective variety $M$.
+\end{proof}
+
+\begin{thebibliography}{BLM$^+$}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[AP]{AP} D. Abramovich and A. Polishchuk, \bibpaper{math/0309435}{Sheaves of $t$-structures and valuative criteria for stable complexes}
+\bibitem[Ba]{Ba} A. Bayer, \bibpaper{1606.02169}{A short proof of the deformation property of Bridgeland stability conditions}
+\bibitem[Bv]{Bv} A. Beauville, \href{https://doi.org/10.4310/jdg/1214438181}{\emph{Variétés Kähleriennes dont la première classe de Chern est nulle}}, J. Differential Geom. \textbf{18} (1983), 755--782.
+\bibitem[BM1]{BM1} A. Bayer and E. Macrì, \bibpaper{1203.4613}{Projectivity and birational geometry of Bridgeland moduli spaces}
+\bibitem[CLO]{CLO} B. Conrad, M. Lieblich and M. Olsson, \bibpaper{0910.5008}{Nagata compactification for algebraic spaces}
+\bibitem[CRV]{CRV} D. Calaque, C. A. Rossi and M. Van den Bergh, \bibpaper{0904.4890}{Căldăraru's conjecture and Tsygan's formality}
+\bibitem[Da]{Da} B. Davison, \bibpaper{2106.07692}{Purity and $2$-Calabi--Yau categories}
+\bibitem[dJ]{dJ} A. J. de Jong, \href{https://www.math.columbia.edu/~dejong/papers/2-gabber.pdf}{\emph{A result of Gabber}}, preprint.
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[Mk]{Mk} E. Markman, \bibpaper{math/0009109}{Generators of the cohomology ring of moduli spaces of sheaves on symplectic surfaces}
+\bibitem[MZ]{MZ} A. Marian and X. Zhao, \bibpaper{1711.10045}{On the group of zero-cycles of holomorphic symplectic varieties}
+\bibitem[Pol]{Pol} A. Polishchuk, \bibpaper{math/0606013}{Constant families of $t$-structures on derived categories of\newline coherent sheaves}
+\bibitem[VP]{VP} D. Villalobos-Paz, \bibpaper{2105.14630}{Moishezon spaces and projectivity criteria}
+\end{thebibliography}
+\end{document}

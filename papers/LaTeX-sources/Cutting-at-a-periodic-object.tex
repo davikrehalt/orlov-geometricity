@@ -1,0 +1,377 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=668pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.008}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Cutting at a periodic object}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RRr}{\mathcal R}
+\newcommand{\Uu}{\mathcal U}
+\newcommand{\vr}{\operatorname{vr}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\cl}{\operatorname{cl}}
+\title[Cutting at a periodic object]{Cutting at a periodic object in dimension one}
+\hypersetup{pdftitle={Cutting at a periodic object in dimension one}}
+\date{}
+\thanks{Preliminary manuscript. We use the localization proved in \cite{VL}, the interval criterion of \cite{FI} and the two restrictions of \cite{DE}.}
+\begin{document}
+\begin{abstract}
+We study the category obtained by cutting a smooth proper category of Calabi--Yau dimension one at a degreewise finite object with graded Laurent endomorphisms. The new category is smooth and has two Laurent quotients with parameters of opposite degrees. The maps in their images form two matrix orders with paired diagonal entries. We prove finiteness of indecomposables meeting the quotients at bounded dimension of the kernel on maps from a generator. The essential estimate bounds a relative shift by the finite interval which detects a negative Grothendieck class.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+Let $k$ be algebraically closed of characteristic zero. Let $\C$ be a small idempotent-complete smooth proper $k$-linear stable $\infty$-category with Serre functor $[1]$. Write $\Lf\subset\Ind\C$ for the objects $Y$ with finite-dimensional $\Hom(X,Y)$ for every compact $X$, where $\Hom=\Ext^0$. Suppose
+\[
+           M\in\Lf,\qquad \Ext^*(M,M)=R=k[u,u^{-1}],
+                       \qquad |u|=-m,\quad 0<m\in2\ZZ .
+\]
+As in \cite{VL} we use the resulting action of $R$. We put $\RRr=\Perf(R)$ and
+\[
+ \D=\thick(\C,M)\subset\Lf,\qquad
+ \A=\{Y\in\D\mid\Map(Y,M)=0\},\qquad
+ \Kk=\A\cap\C .
+\]
+The two restrictions at infinity give $V=(V_+,V_-)\colon\A\to\RRr\oplus\RRr$, using the restriction of $M$ as generator at each end. The positive end retains cohomology in large positive degrees. Write
+\[
+        F(X)=\Map_R(\Map(X,M),R),\qquad
+        P X=\fib\big(X\longrightarrow M\otimes_R F(X)\big).
+\]
+Thus $P\colon\C\to\A$ is exact and $V_\pm(PX)=F(X)[-1]$.
+
+\begin{mainthm}\label{ct:main}
+The category $\A$ is smooth. The functor $V$ is a Verdier localization with kernel $\Kk$, up to idempotent completion. The square
+\begin{equation}\label{ct:square}
+\begin{matrix}
+               \C &\xrightarrow{P}&\A\\
+           {\scriptstyle F[-1]}\downarrow &&\downarrow{\scriptstyle V}\\
+               \RRr&\xrightarrow{\rm diag}&\RRr\oplus\RRr
+\end{matrix}
+\end{equation}
+is cartesian. For a generator $g=P G$ with $G$ a generator of $\C$, the graded endomorphism algebra of $g$ is left and right graded noetherian.
+\end{mainthm}
+
+Call an indecomposable of $\A$ a boundary object if its image under $V$ is nonzero. For $y,z\in\A$ set
+\[
+ \begin{split}
+   H(y,z)&=\Ext^*_\A(y,z),\qquad
+   S(y,z)=\bigoplus_{\alpha=\pm}\Ext^*_R(V_\alpha y,V_\alpha z),\\
+   T(y,z)&=\ker(H(y,z)\to S(y,z)),\qquad
+   \ell(y,z)=\dim_k T(y,z).
+ \end{split}
+\]
+\begin{mainthm}\label{ct:finite}
+All $\ell(y,z)$ are finite. For every $b$ only finitely many boundary objects up to isomorphism and shift satisfy $\ell(g,y)\le b$.
+\end{mainthm}
+
+We give the matrix orders in Proposition~\ref{ct:order} and the finite rank bound for a signed count of their entries in Proposition~\ref{ct:euler}. These are analogues of the calculations at a logarithmic point in \cite{LP,SO}. The degree of the parameter on one branch is $-m$ and on the other it is $m$. In particular a bound on the number of occupied degrees of a space of maps is unavailable here.
+\section{The two quotients}\label{ct:dual}
+Use $E$ for mapping complexes in $\D$. Write $\mathsf S$ for the complexes of maps on the two ends, so $H^*\mathsf S=S$. By \cite[\S2]{DE} and \cite[\S2]{VL} we have
+\begin{equation}\label{ct:seq}
+ J(y,z)\longrightarrow E(y,z)\longrightarrow\mathsf S(y,z),\qquad
+ J(y,z)^\vee\simeq E(z,y[1]).
+\end{equation}
+Here $J$ is the coend of maps through $\C$, and $(-)^\vee$ is the $k$-dual. All complexes have degreewise finite cohomology. For $z\in\A$ we have
+\begin{equation}\label{ct:lift}
+ E(M\otimes_R W,z)\xrightarrow{\ \sim\ }\mathsf S(M\otimes_R W,z)
+                      \qquad(W\in\RRr).
+\end{equation}
+Also $P$ generates $\A$ under finite constructions and retracts, since its formula extends to $\D$, acting by the identity on $\A$ and killing $M$.
+
+\begin{proposition}\label{ct:cart}
+The square \eqref{ct:square} is cartesian. The functor $V$ induces an equivalence $(\A/\Kk)^\natural\simeq\RRr\oplus\RRr$, where $\natural$ means idempotent completion.
+\end{proposition}
+\begin{proof}
+For $X,Y\in\C$ the fiber of $E(PX,PY)\to\mathsf S(PX,PY)$ is $E(X,PY)$. Indeed use $M\otimes_R F(X)[-1]\to PX\to X$ in the source and apply \eqref{ct:lift}. This is also the fiber of
+\[
+                    E(X,Y)\longrightarrow\Map_R(FX,FY)
+\]
+by the defining triangle of $P Y$. The comparison of fibers is the identity by composition, giving full faithfulness into the pullback. An object there is $z\in\A$ and $W\in\RRr$ with specified isomorphisms $W\simeq V_\pm z$. Use \eqref{ct:lift} to take a map $M\otimes_R W\to z$ with these end values. Its cofiber $X$ is compact, since it vanishes at both ends. Applying maps into $M$ identifies the triangle with
+\[
+             M\otimes_R F(X)[-1]\longrightarrow PX\longrightarrow X .
+\]
+This proves essential surjectivity, with the specified identifications.
+
+By \cite[Theorem A]{VL}, $F$ is a localization with kernel $\Kk$ up to idempotent completion. On Ind-completions its right adjoint takes $R$ to $M$. Thus the fiber of $X\to M\otimes_R F(X)$ belongs to $\Ind\Kk$ inside $\Ind\C$. The same holds for all objects of $\A$. In particular in the coend $J(y,z)$ for $y,z\in\A$ one can use just $\Kk$. Indeed present $z$ as a filtered colimit of objects of $\Kk$ and apply co-Yoneda in either coend. By the formula for maps in the quotient this proves full faithfulness of $\A/\Kk\to\RRr\oplus\RRr$. To recall the formula, in $\Ind\A$ the projection of the representable of $z$ to $\Ind\Kk$ is obtained by restriction and extension of scalars. Mapping from $y$ gives the indicated coend. Passing to its cofiber computes maps to the localization. Finally \cite[Proposition 3.3]{VL} gives objects $U^\alpha\in\A$ with
+\[
+              V_\alpha U^\alpha=R\oplus R[1],\qquad
+              V_{-\alpha}U^\alpha=0 .
+\]
+Their images generate after taking summands.
+\end{proof}
+
+\begin{proposition}\label{ct:sm}
+The diagonal of $\A$ is a retract of the extension of the diagonal of $\C$ along $P$.
+\end{proposition}
+\begin{proof}
+Let $B$ be that extension, with its multiplication map $B\to\Delta_\A$. The cofiber $L$ vanishes if either variable belongs to $\Kk$. Indeed for $T\in\Kk$ we have $PT=T$ and
+\[
+              E(PX,T)=E(X,T),\qquad E(T,PX)=E(T,X).
+\]
+These follow from orthogonality to $M$ in both directions by Serre duality with one compact argument. Substituting either equality in the coend for $B$ gives the assertion by co-Yoneda.
+
+Consequently $L$ is the restriction of a bimodule on $\Uu=\RRr\oplus\RRr$ along $V$. Extension of scalars recovers this bimodule, by Proposition~\ref{ct:cart}. The extension of $\Delta_\A$ is $\Delta_\Uu$, since restriction along a localization is fully faithful on module categories. The extension of $B$ is the extension of $\Delta_\C$ along $VP$. First extend along $F[-1]$, again a localization up to summands. The result is $\Delta_{\RRr}$. Extension along the diagonal functor into the two copies now gives $\Delta_{\RRr}$ on each of the four blocks. Multiplication is the identity on the two diagonal blocks and zero elsewhere. Therefore the extension of $L$ is supported on the two off-diagonal blocks.
+
+By adjunction $\Map_{\A^\op\otimes\A}(\Delta_\A,L)=0$. Hence $B\to\Delta_\A$ splits. Extension of scalars preserves perfect bimodules, so $\A$ is smooth.
+\end{proof}
+
+Two consequences of \eqref{ct:seq} will be used throughout. With $L(y,z)=\im(H(y,z)\to S(y,z))$, they are
+\begin{equation}\label{ct:pair}
+ T^j(y,z)\simeq T^{1-j}(z,y)^\vee,\qquad
+ L^j(y,z)=L^{-j}(z,y)^\perp .
+\end{equation}
+The second uses the pairing given by the difference of supertraces of products in degree zero, by \cite[Lemma 2.1]{VL}. For the first, the map $H^jJ\to H^j E$ is dual to the reverse map in degree $1-j$ by cyclicity of composition through a compact. Equivalently the connecting map in \eqref{ct:seq} evaluates on a reverse map by pairing with its restriction to the ends. Also $T(PX,PY)$ is finite-dimensional. It is the image of $H(X,PY)$ in $H(PX,PY)$ by the first paragraph of Proposition~\ref{ct:cart}, and the map factors through $H(X,Y)$ because $E(PX,PY)=E(PX,Y)$. Thus $\ell$ is finite on the generator. The stronger assertion for all pairs follows below.
+\section{The graded orders}\label{ct:orders}
+
+For each $\alpha$ use a coordinate $s_\alpha$ on its Laurent ring given by
+\[
+               s_+=u,\quad s_-=u^{-1},\qquad
+               D_\alpha=k[s_\alpha],\quad e_\alpha=|s_\alpha|.
+\]
+We identify $\alpha$ with $1$ or $-1$ in signs. The sign attached to a line of degree $d$ at $\alpha$ is $\alpha(-1)^d$. Degree means the degree of a homogeneous basis vector.
+
+\begin{lemma}\label{ct:high}
+For $j$ sufficiently negative the restriction of $H^j(y,z)$ to the positive end is an isomorphism onto the full space of entries there and the other restriction is zero. For $j$ sufficiently positive the roles are reversed.
+\end{lemma}
+\begin{proof}
+First consider $z=U^+$. A map
+\[
+                M\otimes_R V_+z\longrightarrow z
+\]
+with identity at the positive end and zero at the other exists by \eqref{ct:lift}. Its cone is bounded above on every compact test. In particular
+\[
+       E(M\otimes_R F X,z)\longrightarrow E(X,z)
+\]
+is an isomorphism in sufficiently positive degrees, using \eqref{ct:lift} on the source and the map just constructed on the target. The target is zero in sufficiently negative degrees. Thus $H^j(PX,z)$ maps isomorphically to $S^j(PX,z)$ for $j\ll0$ and vanishes for $j\gg0$. These two properties pass to all $y$ in place of $PX$ by finite constructions and retracts. The reverse assertion for maps out of $U^+$ follows by \eqref{ct:pair}. Use the opposite bounds for $U^-$.
+
+Composing through shifts of $U^+$ now gives every elementary entry at the positive end, zero at the negative end, in all sufficiently negative degrees. Indeed fix an available entry into one line of $U^+$ for each source line, then use the entries out of that line in all sufficiently negative compatible degrees. Similarly the negative end is full in sufficiently positive degrees. The opposite entries must vanish in these ranges by \eqref{ct:pair}. Finally the kernel has finite total dimension. For example the cone of restriction to the positive end has bounded below cohomology on pairs $(PX,PY)$ by the just proved image calculation and finiteness of $T(PX,PY)$. This bound persists under finite constructions and summands in both variables. The opposite bound at the other end proves the claim.
+\end{proof}
+
+By \cite[Proposition 3.1]{VL} each boundary object has exactly two lines of opposite attached signs. Choose representatives up to shift. No such object is periodic by Lemma~\ref{ct:high}. We call the individual lines of the representatives positions.
+
+\begin{proposition}\label{ct:order}
+There are homogeneous frames at the positions and a linear order on each branch such that the following holds on every finite sum of distinct representatives. The image algebra $L$ consists of the matrices on the two branches with entries
+\[
+      D_\alpha \quad(a\le b),\qquad
+      s_\alpha D_\alpha\quad (a>b)
+                         \quad\text{from $a$ to $b$ on branch $\alpha$}.
+\]
+The constant diagonal entries at paired positions agree. These are all the conditions. Frames on any fixed finite list may be chosen first by the construction below, then retained for all objects.
+\end{proposition}
+\begin{proof}
+Temporarily use any homogeneous frames. For distinct positions on the same branch the pure entry from $a$ to $b$ occurs in a half-line of powers of $s_\alpha$. In fact each off-diagonal entry is available separately whenever it occurs. For distinct objects this follows from \cite[Proposition 3.1]{VL} after shifting, using nonperiodicity. On one object the two lines either belong to different branches or have opposite parities. If the two off-diagonal entries can occur in the same degree, compare the object with a nontrivial shift of itself and apply the same proposition.
+
+For a fixed position $a$ the entry $s_\alpha$ on the diagonal there alone occurs. Indeed all sufficiently high positive powers occur by Lemma~\ref{ct:high}. No negative power occurs, since taking arbitrary powers would contradict the other bound. Apply \eqref{ct:pair} in degrees $e_\alpha,-e_\alpha$, or the comparison with a shift. This proves the half-line assertion by composition. Write $n_{ba}$ for the least exponent from $a$ to $b$ when $a\ne b$ and set $n_{aa}=0$. Opposite entries pair only in opposite powers, so
+\[
+           n_{ba}+n_{ab}=1\quad(a\ne b),\qquad
+           n_{ca}\le n_{cb}+n_{ba}.
+\]
+For the second relation use composition, with the common identity on a pair for a trivial step. The diagonal degree-zero image on a single object consists of the scalar pair by \cite[Proposition 3.1]{VL}.
+
+Choose one fixed position $o$ per branch and replace the basis vector at $a$ by $s_\alpha^{n_{ao}}$ times that vector. All exponents become nonnegative by the second inequality. For different positions they are zero or one, and exponent zero defines the strict order by the same inequality. The procedure works on the entire set of representatives and is compatible with retaining the reference positions. This proves the proposition.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{ct:main}]
+The cartesian statement and smoothness were proved in Section~\ref{ct:dual}. On a sum of representatives the image algebra is finite over the central ring
+\[
+                       k[s_+,s_-]/(s_+s_-),
+\]
+acting by the indicated variable on its branch and zero on the other. This holds also on a sum with shifts and repetitions by using the same scalar on all copies. Compact summands contribute zero to the image. Thus the image is left and right noetherian. The kernel is finite-dimensional by Lemma~\ref{ct:high}, giving the result for $H(g,g)$.
+\end{proof}
+
+One useful consequence is that a left or right module over the endomorphism algebra of $g$ with finitely generated graded cohomology is perfect, by smoothness and \cite[Lemma 2.1]{LP}. In brief, a finite construction of the diagonal bounds the length of a nonzero composite of maps inducing zero in cohomology. Take successive fibers of finite free surjections on cohomology, using graded noetherianity. After this many steps the original module is a retract of the finite construction.
+\section{Finiteness at bounded kernel dimension}\label{ct:bound}
+
+Fix the frames of Proposition~\ref{ct:order}, keeping $g$ fixed and using shifted frames on shifts. Write $d_a$ for the degree of a position and $\alpha(a)$ for its branch. We use both roles of a compact generator $G$, as a test in $\C$ and as a source of the reference positions of $g=P G$.
+
+\begin{lemma}\label{ct:width}
+There is a constant $c$ depending only on $G$ and the frames on $g$ such that, for a boundary object $y$ with positions $a,b$,
+\[
+                       |d_a-d_b|\le c(1+\ell(g,y)).
+\]
+\end{lemma}
+\begin{proof}
+For a line $a$ let $W_a$ be the corresponding free graded $R$-line. By \eqref{ct:lift} use the map
+\[
+                h_a\colon M\otimes_R W_a\longrightarrow y
+\]
+with the indicated inclusion on its branch and zero elsewhere. For a subset $I$ of the two positions let $h_I$ be the sum of these maps from the direct sum of their sources.
+
+We describe the map on $H^j(-,G)$ given by $h_I$. First $E(y,g)=E(y,G)$ since $y\in\A$. In
+\[
+ E(M\otimes_R W_a,g)\longrightarrow E(M\otimes_R W_a,G)
+\]
+either of the two summands of the source in \eqref{ct:lift} maps isomorphically onto the target. Indeed this map takes the quotient by the diagonal from $M\otimes_R F(G)[-1]$, using $\Map(M,M)=R$. Thus restriction to $h_a$ on $H^j(y,G)$ takes the entries of the column of $a$ in $L(y,g)$ followed by an isomorphism.
+
+There is a fixed $c_0$ such that, outside $|j+d_a|\le c_0$, that column is full or zero according to the following rule, including all congruences for the graded entries:
+\[
+ \begin{array}{c|cc}
+       & j+d_a<-c_0&j+d_a>c_0\\ \hline
+       \alpha(a)=+&\text{full}&0\\
+       \alpha(a)=-&0&\text{full}.
+ \end{array}
+\]
+Indeed an entry to position $p$ on $g$ has degree $d_p-d_a+ne_{\alpha(a)}$ with lower exponent zero or one. The common diagonal constant condition involves only degrees in the omitted intervals. The same estimate works for a shifted copy of a summand of $g$. Therefore outside both intervals, for $I$ the set of full columns, the map on $H^j(-,G)$ is surjective with kernel $T^j(y,g)$. In particular it is an isomorphism except in at most $\ell(g,y)$ further degrees, by \eqref{ct:pair}.
+
+Recall that the class of an object of $\Lf$ is determined by either tail, and also by a map giving an isomorphism on $H^*(G,-)$ on a single interval of fixed length. For the latter assertion apply \cite[Proposition 3.3]{FI} and the exchange of tails in \cite[\S4]{FI} to the algebra of $G$, shifting the interval as necessary. Equivalently the cofiber has a sufficiently long zero interval and hence class zero. By duality with the compact $G$ the same assertion holds on $H^*(-,G)$. Write $c_1$ for a sufficient length. In particular
+\[
+          [y]=\sum_{\alpha(a)=+}(-1)^{d_a}[M]
+              =\sum_{\alpha(a)=-}(-1)^{d_a}[M]\quad\text{in }K_0(\Lf).
+\]
+Use the maps from all lines on either branch and pass to that tail. The class $[M]$ is nonzero by \cite[Lemma 2.1]{VL}.
+
+In the interval between the two omitted bands the set of full columns differs from its initial value by precisely one line. Hence the source of $h_I$ has class differing from $[y]$ by $\pm[M]$. No $c_1$ consecutive degrees of this interval can all avoid $T^*(y,g)$. Its length is thus at most $c_1(1+\ell(g,y))$. This proves the estimate.
+\end{proof}
+
+\begin{lemma}\label{ct:liftbound}
+For fixed $b$, each boundary object $y$ with $\ell(g,y)\le b$ occurs up to shift as a summand of $PX$ with $X$ compact and $\dim_k H(G,X)$ bounded in terms of $b$.
+\end{lemma}
+\begin{proof}
+Shift $y$ so the degrees of its two lines belong to a fixed finite interval, by Lemma~\ref{ct:width}. There are only finitely many possible pairs of end spaces. In each case add a fixed object $z$ to make the two end spaces of $y\oplus z$ isomorphic. To do so recall that the virtual ranks on the two ends agree by the signs of the two lines. The difference of the multiplicity vectors belongs to the kernel of alternating sum on $\ZZ^{\ZZ/m}$. This kernel is generated by $e_i+e_{i+1}$ in the standard basis. Add shifts of $U^+$ and $U^-$ on the appropriate sides. All degrees for these finitely many $z$ are bounded as well.
+
+Choose a common end space $W$ and take the cofiber $X$ of $M\otimes_R W\to y\oplus z$ as in Proposition~\ref{ct:cart}. Thus $PX=y\oplus z$. Outside a fixed band the column calculation in Lemma~\ref{ct:width} gives a surjection on $H^j(-,G)$ with kernel $T^j(y\oplus z,g)$. Indeed there all columns on one branch and only those are full, and we use an isomorphism on that branch. Its total kernel outside the band is bounded. Inside the band the dimensions are bounded by the fixed end dimensions and the total kernel bound. The long exact sequence now bounds $\dim H(X,G)=\dim H(G,X)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ct:finite}]
+Take $X$ indecomposable in Lemma~\ref{ct:liftbound} by selecting a summand. Up to shift these $X$ occur in finitely many families over affine schemes of finite type, by \cite[\S4]{Fam}. Apply $P$ to the families and take the indecomposable summands meeting the boundary. We give the details justifying constructibility here.
+
+For families in $\A$ given by finite constructions and summands over an affine base with coordinate ring $B$, the cohomology of maps in each fixed degree is a finite $B$-module. This follows from degreewise finiteness over $k$ on the generator and finite constructions. For any finite list of degrees the formation of these groups commutes with taking fibers after stratification. Indeed on a smooth affine stratum the Tor dimension of residue fields is uniformly bounded, so local freeness in a fixed larger finite range suffices by the finite filtration for base change. Use generic freeness and repeat on the complement with the families pulled back. The same argument applies at the ends. Thus degree-zero projectors can be parametrized and split on affine pieces, as in \cite[\S4]{Fam}. Isomorphism, indecomposability and having specified multiplicities at the two ends are constructible by the inverse and idempotent equations and ordinary rank conditions. For maps between two fibers use the product base.
+
+On an irreducible stratum of indecomposables having a line at a fixed end in a fixed residue, consider two fibers. If they are nonisomorphic, \cite[Proposition 3.1]{VL} gives exactly one direction in which a map has nonzero entry at this position. The direction is constructible by the preceding argument. On the square of the stratum the three cases, including isomorphism, are interchanged by transposition with only the isomorphism case fixed. The unique dense case must be isomorphism. Here it suffices to work with closed points over $k$. Slicing a dense open gives a fixed isomorphism class on a dense open in the stratum. Noetherian induction proves finiteness. This proves the theorem.
+\end{proof}
+\section{A finite rank pairing}\label{ct:rk}
+Write $\chi$ for alternating dimension of a graded space of finite total dimension. In the chosen frames let $\Lambda_\alpha(y,z)$ consist of all polynomial matrices on a branch. Put
+\[
+         \Lambda_1(y,z)=\bigoplus_\alpha s_\alpha\Lambda_\alpha(y,z),
+         \qquad
+         e(y,z)=\chi T(y,z)+\chi\big(L(y,z)/\Lambda_1(y,z)\big).
+\]
+Here we use shifts, repetitions and sums of the frames of Proposition~\ref{ct:order}. Thus $e$ is additive on direct sums. For distinct boundary objects up to shift it is
+\begin{equation}\label{ct:count}
+       e(y,z)=\chi T(y,z)+
+         \sum_{\alpha}\ \sum_{\substack{a\ \mathrm{of}\ y,\ b\ \mathrm{of}\ z\\
+                                a<b\ \mathrm{on}\ \alpha}}(-1)^{d_b-d_a}.
+\end{equation}
+For a boundary object the diagonal value is zero when both lines lie on one branch and one otherwise, since $\chi T(y,y)=0$ by \eqref{ct:pair}.
+
+\begin{proposition}\label{ct:euler}
+There is a uniform bound on the ranks of finite matrices of $e$, computed over $k$.
+\end{proposition}
+\begin{proof}
+First use objects with isomorphic end spaces. For each choose an identification by matching lines of the same residue. Let $Y$ denote the compact lift of $y$ in Proposition~\ref{ct:cart}. For the line $a$ at the positive end write the matched degree as $d_a^-=d_a^++m r_a$. Identify the positive basis vector with $u^{r_a}$ times its mate. Use the corresponding notation for $z$ and $Z$.
+
+By the cartesian square the maps from $Y$ to $Z$ are the fiber of the difference of the two restrictions from $y$ to $z$, after matching the lines. The map on cohomology factors through $L(y,z)$. Its index, the alternating dimension of the kernel minus that of the cokernel, is the Euler characteristic $\chi_\C(Y,Z)$. Passing from $H(y,z)$ to $\Lambda_1(y,z)$ in this calculation removes exactly $e(y,z)$ from the index. On the entry from $a$ to $b$, the two remaining spaces of powers of $u$ in positive coordinates are respectively
+\[
+                       n\ge1,\qquad n\le -1-r_b+r_a .
+\]
+Thus
+\[
+            \chi_\C(Y,Z)= e(y,z)+
+                      \sum_{a,b}(-1)^{d_b^+-d_a^+}(-1-r_b+r_a).
+\]
+The correction is a sum of three products of functions in separate variables. The ordinary Euler pairing has finite rank over $k$, by factorization through the finite-dimensional Hochschild homology of $\C$ using the evaluation pairing \cite{HSS}.
+
+It suffices now to consider indecomposables. By Lemma~\ref{ct:liftbound} and its proof we can add a compensating object to each to match its end spaces, chosen from a fixed finite list independent of $\ell$. In fact the choice uses only the residues, with the zero object for a compact. The three extra matrices in the expansion of $e$ on these sums have bounded ranks since at least one argument ranges over that list. This proves the result.
+\end{proof}
+
+\begin{remark}
+Both the smoothness argument and the index computation use the two branches at once. They impose no orthogonality between objects supported on different branches. Their maps may have nonzero finite total cohomology.
+\end{remark}
+\begin{thebibliography}{HSS}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[DE]{DE} \emph{Duality at the ends in Calabi--Yau dimension one}, preliminary manuscript 62.
+\bibitem[Fam]{Fam} \emph{Families of indecomposable objects in Calabi--Yau dimension one}, preliminary manuscript 53.
+\bibitem[FI]{FI} \emph{A finite interval for negative $K$-theory}, preliminary manuscript 46.
+\bibitem[LP]{LP} \emph{Excluding a logarithmic point}, preliminary manuscript 51.
+\bibitem[SO]{SO} \emph{Spherical objects in Calabi--Yau dimension one}, preliminary manuscript 52.
+\bibitem[VL]{VL} \emph{A graded Laurent localization in dimension one}, preliminary manuscript 67.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A matrix test for the first negative group}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lf}{\mathrm{lf}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\bV}{\mathcal V}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\wh}{\widehat}
+\title{A matrix test for the first negative group}
+\hypersetup{pdftitle={A matrix test for the first negative group}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We give a necessary condition for a nonzero first negative group of a smooth proper linear category. If $d+1$ simultaneous evaluations kill the diagonal, the operations on at most $2d$ arrows of a suitable periodic object act simply on its integer-graded unfolding. Over an algebraically closed field they generate all Laurent matrices on adjoining the projections to the degree residues. The projections are unnecessary away from an order-two exception. We prove a lifting theorem for invariant subspaces by correcting the diagonal projector in one matrix entry. This gives a finite interval test for an individual class.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a smooth proper idempotent-complete $k$-linear stable $\infty$-category over a field. Choose a finite generating list $P=(P_i)$ of indecomposables, up to summands, with no repetitions up to shift. Work on $\A=\C^\op$ with the same list. Write
+\[
+     Q=\bigoplus_i P_i\otimes\Map_\A(P_i,-),\qquad
+     Q\longrightarrow\one_\A\xrightarrow{\eta} T .
+\]
+Choose $d\ge1$ with $\eta^{d+1}\colon\one_\A\to T^{d+1}$ zero as a natural transformation. Such an integer exists by smoothness \cite[\S3]{FD}. One may equivalently take the same bound for the original list in $\C$, by interchanging the two sides of the bar resolution.
+
+Use cohomological degrees. Put $R(i,j)=H^*\Map_\A(P_i,P_j)$ and choose a minimal strictly unital presentation on these spaces. For even $m>0$ put $K_m=k[u^{\pm1}]$, $|u|=m$. A periodic object
+\[
+       Y\in\C_m=\C\otimes_k\Perf(K_m)
+           \simeq\Fun_k(\A,\Perf(K_m))
+\]
+has graded values $V_i=H^*Y(P_i)$, finite free over $K_m$. On $V=\bigoplus_i V_i$ use any choice of its transferred functor operations. For a path of $j$ homogeneous arrows these are matrices
+\[
+ v_j(a_1,\ldots,a_j)\colon V_{i_0}\longrightarrow V_{i_j},
+                  \qquad |v_j|=1-j+\sum_h |a_h|.
+\]
+The size $\mu(Y)$ is the rank of $V$ over $K_m$. Let $B\subset\End^*_{K_m}(V)$ be the graded algebra generated \emph{over $k$} by the vertex projections and all the matrices with $1\le j\le 2d$. In particular we do not adjoin the periodicity or its inverse. Let $\wh B$ also include the projections to the degree residues modulo $m$.
+
+Forgetting the periodicity gives the index $\ind(Y)\in K_{-1}(\C)$, recalled in \S\ref{pm:tail}. The following statement allows minimization outside any proper subgroup, for instance the subgroup killed by two.
+
+\begin{mainthm}\label{pm:main}
+Suppose $\Lambda\subsetneq K_{-1}(\C)$. Among all even periods and all $Y$ with $\ind(Y)\notin\Lambda$ choose the least size, and at this size the greatest period. Both extrema exist. For every such $Y$ and every choice of the operations the following hold.
+\begin{enumerate}
+\item The integer-graded space $V$ is simple over $B$. A nonzero homogeneous vector generates all degrees, with no use of $u^{\pm1}$ as extra operators.
+\item If $k$ is algebraically closed, then
+\[
+                           \wh B=\End^*_{K_m}(V).
+\]
+If also $2\ind(Y)\ne0$ or $4\mid m$, then already $B=\End^*_{K_m}(V)$.
+\end{enumerate}
+\end{mainthm}
+
+The result uses a fixed list and the evaluation bound for that list. The number of arrows counts the inputs to the functor, excluding the vector on which a matrix acts. Compare the irreducibility test for actions in a finite cell presentation in \cite[Theorem C]{FI}.
+
+\begin{mainthm}\label{pm:sub}
+Let $Y\in\C_m$ be indecomposable and not a shift of a periodized $P_i$. Suppose $W\subset V$ is a graded $K_m$-submodule stable under $B$. There is a triangle $Y_1\to Y\to Y_2$ in $\C_m$ inducing on the list the exact sequence
+\[
+                        0\to W\to V\to V/W\to0.
+\]
+\end{mainthm}
+
+We do not prescribe the higher operations on the two outer terms. In particular, the theorem does not require the specified operations on $W$ to extend to all arities.
+
+Theorem~\ref{pm:window} gives the completion test for a single class. One only needs matrices through arity $2d$ satisfying equations through $2d+1$.
+\section{The last matrix entry}\label{pm:entry}
+
+Use the interval of bar lengths $0,\ldots,d$ with a section
+\[
+            F=\fib(\one_\A\to T^{d+1}),\qquad
+            \one_\A\xrightarrow{s} F\xrightarrow{e}\one_\A,\quad es=1 .
+\]
+The description by the normalized bar follows by filtering the fiber by the successive fibers $Q T^a$, splitting off the unit in the intervening slots \cite[\S2]{Bar}. Use $S=\bigoplus_i k e_i$ and $\bar R=R/S$. For $L=Y F$ the length $a$ piece is
+\begin{equation}\label{pm:pieces}
+     D_a(V)=\bigoplus_{i_0,\ldots,i_a}
+      V_{i_0}\otimes\bar R(i_0,i_1)\otimes\cdots\otimes
+              \bar R(i_{a-1},i_a)\otimes\Map_\A(P_{i_a},-)[a].
+\end{equation}
+Here and below graded spaces denote split complexes and tensors in this formula are over $k$. We also allow $Y$ taking values in complexes finite-dimensional in each degree and omit $K_m$-linearity in that case.
+
+We also use \emph{partial actions}. They consist of the graded vertex spaces and the matrices $v_j$ through arity $2d$, with strict units, satisfying the functor equations through arity $2d+1$. This makes sense since both source and target are minimal. The component of arity $2d+1$ does not enter its own equation, and we take it to be zero. Morphisms are degree-zero maps intertwining the displayed matrices.
+
+\begin{lemma}\label{pm:change}
+For a partial action $V$ one obtains a filtered object $L_V$ with pieces \eqref{pm:pieces} and an endomorphism $x_V$. A short exact sequence of actions gives a triangle
+\begin{equation}\label{pm:triangle}
+                    L_W\xrightarrow{i}L_V\xrightarrow{q}L_U
+\end{equation}
+with endomorphism. For the partial action of an actual functor $Y$, we have $L_V=L$ and
+\[
+                x_V=(Ys)(Ye)-\theta ,
+         \qquad \theta\colon L\to D_d(V)\to D_0(V)\to L.
+\]
+In particular $\theta^2=0$.
+\end{lemma}
+\begin{proof}
+Present $F$ by a triangular twisting matrix with indices $0,\ldots,d$ strictly decreasing along the twisting entries. Use the filtered formulas of \cite[Lemma 2.1]{FD}, with the conventions of \cite[\S\S3,7]{Ke}. On applying the partial functor to the output objects, a string of $j$ twisting entries uses $v_j$, composing on the representable factors. Thus the twisting of $L_V$ uses only $j\le d$. For $x_V$ apply the formulas to $se$, inserting one marked entry of this matrix among the twisting entries. A term from length $a$ to length $c$ uses at most $a+1+d-c$ arrows. The equations through $2d+1$ therefore give a closed map. One can use associative composition on complexes of representable modules by precomposing with transfer to $R$. Composition through any given arity only uses components through that arity.
+
+All formulas commute with strict intertwiners, and the short exact sequence is split on the underlying graded vector spaces. This gives \eqref{pm:triangle} with the required endomorphism. For an actual action the only change in applying the functor to $se$ is in arity $2d+1$. This affects only the entry from $d$ to zero. Since the two maps are closed, the difference there is a closed map of those pieces, giving the asserted factorization. The composite of the bottom inclusion with the top projection is zero since $d>0$.
+\end{proof}
+
+For an object of the functor category, write $H$ for its graded values on $P$. Here $H$ retains the maps on cohomology but we will often just use the graded spaces.
+
+\begin{lemma}\label{pm:exact}
+The sequence $0\to H L_W\to H L\to H L_U\to0$ is exact. Put
+\[
+                a=H(Ys)\colon V\to H L,\qquad
+                r=H(Ye)\colon H L\to V .
+\]
+Then $a,r$ preserve the indicated subspaces $W,H L_W$.
+\end{lemma}
+\begin{proof}
+At $P_i$ the spectral sequence of the finite filtration has first differential the alternating sum of adjacent compositions, using $v_1$ at the first end. These are the ordinary normalized bar complexes of the graded modules $W,V,U$ evaluated at $P_i$ and stopped at length $d$. Only lengths zero and $d$ remain on the second page. At zero we obtain the modules themselves, and at $d$ the kernel of the last differential. This kernel is exact in the module, by the short exact sequence of the full bar resolutions and exactness in positive lengths. Equivalently apply the kernel sequence successively, beginning at the augmentation.
+
+For $V$ there is no further differential, since the augmentation $Ye$ is the identity on the length-zero homology. A possible higher differential for $W$ vanishes by injection on this homology, and one for $U$ vanishes by surjection on the last kernel. Thus exactness holds on the associated graded and hence on the filtered spaces.
+
+At $P_i$ each of $s,e$ is a map between a vertex of height zero and a filtered object of height $d$. The same marked entry calculation uses at most $d+1\le 2d$ inputs. It proves the assertion about $a,r$.
+\end{proof}
+\section{The invertible part}
+
+\begin{lemma}\label{pm:lin}
+Suppose $D\xrightarrow{a}L_0\xrightarrow{r}D$ are finite-dimensional vector spaces with $ra=1$. Let $\theta$ be an endomorphism of $L_0$ with $\theta^2=0$ and $r\theta a$ nilpotent. Then $r$ identifies the invertible part of $x=ar-\theta$ with $D$.
+\end{lemma}
+\begin{proof}
+The determinant identity for rectangular products gives
+\[
+ \det(1-tx)=\det(1+t\theta)
+          \det(1-t r(1-t\theta)a)
+       =\det((1-t)1_D+t^2 r\theta a)=(1-t)^{\dim D}.
+\]
+Thus the invertible part has dimension $\dim D$. For every $N$, expansion into words gives $r x^N a$ a polynomial in $r\theta a$ with constant term one. Hence $r$ maps $\im x^N$ onto $D$. Take $N$ large.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pm:sub}]
+The degree-zero endomorphism algebra of any object in $\C_m$ is finite-dimensional, and the same holds for the category of triangles by the fiber formula on maps of arrows. Thus one can take the invertible part of the endomorphism in Lemma~\ref{pm:change} as a triangle. Indeed split the Fitting idempotent given by a polynomial in $x$. On each term this splits off exactly the invertible part since the complementary part is nilpotent.
+
+Write $s'=Ys$, $e'=Ye$ and $x=x_V$. The endomorphism $e'\theta s'$ of $Y$ factors through $D_0(V)$, a finite sum of shifts of the periodized $P_i$. Each such shift is indecomposable. To see this, in the total graded endomorphisms of an ordinary indecomposable the homogeneous nonisomorphisms form a nilpotent ideal. In a nonzero product every intermediate shift has nonzero maps from the starting object, leaving only finitely many shifts by properness. Use ordinary radical nilpotence on that finite sum. In the endomorphisms of degree zero after periodization the quotient by this ideal is still the original residue division algebra. Thus $e'\theta s'$ cannot be invertible by the hypothesis on $Y$. It is nilpotent by locality.
+
+On graded values, $H\theta=ar-Hx$ preserves $H L_W$ by Lemma~\ref{pm:exact}. So $r(H\theta)a$ is nilpotent also on $W$ and $U$, and $(H\theta)^2=0$ on each of the three terms. Apply Lemma~\ref{pm:lin} in each degree on all three terms. On the middle one, $e'$ induces an equivalence from the invertible part to $Y$, since $H$ detects equivalences. On the other two, the induced maps of graded spaces identify the invertible parts with $W,U$. These identifications respect the inclusion and projection by construction. This gives the claimed triangle.
+\end{proof}
+
+We will also need a simpler lifting assertion in which both complementary subspaces are invariant.
+
+\begin{lemma}\label{pm:proj}
+A degree-zero projector on $V$ commuting with the operations through arity $d+1$ lifts to a projector on $Y$. One may also forget the periodicity altogether and lift any such graded projector on the unfolding to the underlying functor with values in complexes over $k$.
+\end{lemma}
+\begin{proof}
+Use the projector as vertex component of a transformation, with the other components zero. The equations through length $d+1$ say exactly that it commutes with the specified operations. By \cite[Proposition 4.1]{FD}, it lifts on vertices to a natural endomorphism. The kernel on degree-zero maps is nilpotent by the section and the filtration of $F$, so one can lift the idempotent across it.
+
+For clarity, transformations through length $h$ are computed by maps from $Y\fib(\one_\A\to T^{h+1})$ to $Y$. The fiber of restriction from actual transformations is given by maps from $YT^{h+1}$ to $Y$. Its transition from length $d+1$ to zero is zero by $\eta^{d+1}=0$, proving the lifting on vertices. Each endomorphism zero on the vertices vanishes on precomposition by every piece of $F$. Hence a product of $d+1$ such maps vanishes on $F$ by successive factorization across the filtration, and then on the identity by the section.
+\end{proof}
+\section{Unbounded words}\label{pm:tail}
+
+Let $\bV$ be complexes finite-dimensional in each degree, and write
+\[
+          \C_{\lf}=\Fun_k(\A,\bV),\qquad
+                   K_0(\C_{\lf})=K_{-1}(\C).
+\]
+The second identification is the suspension of \cite[\S2]{FA}. In brief, dualizability gives $\C_{\lf}=\C\otimes\bV$. The subcategories of $\bV$ bounded on the two sides give equivalent quotients
+\[
+           \bV_+/\Perf(k)\simeq\bV/\bV_-
+\]
+by splitting complexes into their two tails. Both halves have zero $K$-theory, also after tensoring with $\C$, by summing successive even shifts toward the infinite end. Localization gives the formula. In particular any functor bounded on one side on the list has zero class.
+
+The index of $Y\in\C_m$ is the class of its underlying object of $\C_{\lf}$. Every class occurs for each positive even $m$ by \cite[\S5]{FA}, also explained in \cite[\S5]{FI}. Indeed in the localization inverting $u$ in $k[u]$, the supported category receives the augmentation module. Its two-term free resolution shows that the composite to the polynomial category vanishes on $K$-theory, including with coefficients in $\C$. The boundary therefore lifts the image of every class. Forgetting the variable on supports and comparing with the two tails above gives the asserted index.
+
+\begin{proposition}\label{pm:words}
+If $Y\in\C_{\lf}$ has nonzero class, the cohomological degrees of the nonzero words in its matrices through arity $2d$ are unbounded on both sides.
+\end{proposition}
+\begin{proof}
+Suppose the degrees are bounded below. In $V=H Y$ take for $W$ the $B$-submodule generated by the degrees $\ge0$. It is bounded below and $U=V/W$ is bounded above. Use Lemma~\ref{pm:change} without periodic coefficients. The middle endomorphism $x=x_V$ differs from the projector onto $Y$ by a map through $D_0(V)$. This last object is a locally finite sum of shifts of the $P_i$.
+
+Take the telescope of $x$ on the triangle. It is again a triangle in $\C_{\lf}$, since in each degree of the values at each vertex the telescope retains the invertible part of a finite-dimensional endomorphism. On $L_W$ the result is bounded below, and on $L_U$ it is bounded above, by the finite filtration and properness. Thus the middle telescope has zero class.
+
+By \cite[Lemma 4.1]{Soc}, the class of the middle telescope equals $[Y]$ modulo classes of summands of locally finite sums of shifts of the $P_i$. We recall why. There is a complementary summand to the telescope on which $1-x$ is invertible. It is obtained by taking successive polynomials in $x$ with constant term one, annihilating the invertible parts in an increasing sequence of finite ranges exhausting the degrees. Together the two maps into the telescopes are an equivalence, as checked degree by degree. In the additive quotient by maps through the indicated summands, $x$ equals the original projector, hence is one on its invertible part and zero on the complement. The invertible part and $Y$ are therefore isomorphic in that quotient. Such an isomorphism gives equality of classes modulo those summands, by adjoining a factorization of the error of an inverse to get a split injection with complement in the same subcategory.
+
+All the indicated summands have zero class. They are sums of compact objects by \cite[Lemma 2.1]{PC}, as can be seen directly here. Indeed for each vertex test in each degree, a summand of the original sum admits an endomorphism factoring through a finite subsum that acts by the identity on the test. Its invertible part splits off a compact summand, using the Fitting decomposition on the finite subsum. Exhausting the countable tests splits the object into compact summands. In this case they are shifts of the $P_i$, since a compact summand already splits off a finite subsum. Separating the shifts by sign now gives two halves of zero class. This contradicts $[Y]\ne0$. The upper bound is excluded with the tails reversed.
+\end{proof}
+
+\begin{corollary}\label{pm:bound}
+Put $c=\max(1,\max\{|i|:R^i\ne0\})$. For $\ind(Y)\ne0$ one has
+\[
+                             m\le 2d(c+1)\mu(Y).
+\]
+\end{corollary}
+\begin{proof}
+Each matrix changes degree by at most $2d(c+1)$. A gap between successive occupied degrees greater than this would recur with period $m$, bounding the displacement of every nonzero word. Sum over the gaps in one period.
+\end{proof}
+\section{The choice of period}\label{pm:fold}
+
+Take $Y$ as in Theorem~\ref{pm:main}. Existence follows from the index description and Corollary~\ref{pm:bound}. The object is indecomposable by minimality. A shift of a periodized generator has index zero, since its unfolding is a sum of shifts of one compact object, split into two tails. By Theorem~\ref{pm:sub}, there is no proper nonzero invariant graded $K_m$-submodule. Indeed at least one of the two smaller terms would still have index outside $\Lambda$.
+
+Write $H_0=\bigoplus_{0\le a<m} V^a$, so $V=H_0\otimes_k K_m$ as graded spaces. Projecting a homogeneous operator to its source and target residues isolates one power of $u$. Thus
+\[
+       \wh B=\bigoplus_{n\in\ZZ} u^n B_n,\qquad
+       B_n\subset\End_k(H_0),\quad B_nB_j\subset B_{n+j}.
+\]
+Every $B_n$ allows projection on both sides to the degree residues. The exponent in this display counts powers of $u$. The corresponding cohomological degree on the block from $a$ to $b$ is $mn+b-a$.
+
+The algebra $D=\sum_n B_n$ acts irreducibly on $H_0$, since it contains the residue projections and a submodule extends periodically. In particular $D$ is simple, by the structure theorem for finite-dimensional algebras with a faithful simple module. For each integer $N$ we have
+\begin{equation}\label{pm:bidir}
+                   \sum_{n\ge N} B_n=D=\sum_{n\le -N}B_n .
+\end{equation}
+Indeed the descending sequences of subspaces stabilize and their stable values are two-sided ideals. Both are nonzero by Proposition~\ref{pm:words}.
+
+\begin{lemma}\label{pm:corner}
+There are orthogonal idempotents $p=p_1,p_2,\ldots,p_h$ in $B_0$ with sum one, each supported at one degree residue. There are integers $a_i$ and elements
+\[
+              l_i\in p_i B_{a_i}p,\qquad
+              r_i\in p B_{-a_i}p_i,\qquad
+              l_i r_i=p_i,\quad r_i l_i=p .
+\]
+The exponents occurring in $\bigoplus_n u^n pB_n p$ form a subgroup $e\ZZ$ with $e\ge1$. Every nonzero homogeneous element of this corner is invertible in the corner.
+\end{lemma}
+\begin{proof}
+Choose a nonzero $f\in B_j$ of least possible rank over all $j$, supported on one block by projection. Write $F_0=\im f$. There exist homogeneous matrices $g$ of arbitrarily high and low exponent with $f g f\ne0$, by \eqref{pm:bidir} and simplicity of $D$. Project to the relevant block of $g$. Then $f g$ has image $F_0$ and acts invertibly on it by minimality of the rank. Choose two such matrices $f g$ of opposite exponents and multiply positive powers to obtain exponent zero. Taking a polynomial with zero constant term gives an idempotent $p\in B_0$ with image $F_0$.
+
+In the corner all nonzero homogeneous matrices act invertibly on $F_0$. The support is therefore closed under addition, and contains terms of both signs by \eqref{pm:bidir}. Such a submonoid of $\ZZ$ is a subgroup. Multiplication by an element of the opposite degree and inversion of a matrix of degree zero by a polynomial give the homogeneous inverse.
+
+Take $p_1=p$, $a_1=0$ and $l_1=r_1=p$. At any stage let $q$ be the complementary idempotent in $B_0$. If $q\ne0$, choose a homogeneous nonzero $l\in qB_a p$, supported at one target residue, and $r\in pB_b q$ with $rl\ne0$. These choices are possible since $D$ acts irreducibly. Replace $r$ by $(rl)^{-1}r$, so it belongs to $pB_{-a}q$. Then $lr$ is the next idempotent. This ends by finite dimensionality.
+\end{proof}
+
+\begin{lemma}\label{pm:shift}
+Suppose a summand of the graded values on the unfolding of $Y$ is cut out by a projector commuting with the operations through arity $d+1$. If it has an invertible operator of positive even degree $s$ commuting with those operations on the summand, its lift in Lemma~\ref{pm:proj} admits period $s$.
+\end{lemma}
+\begin{proof}
+Extend the operator by zero on the complement. As in Lemma~\ref{pm:proj}, it lifts on vertices to a map to the shift by $s$ of the unfolding. Sandwich by the lifted projector and its shift. The resulting map on the summand is an equivalence, since this is so on the generating list.
+
+An equivalence to the shift by $s$ supplies an action of $k[w^{\pm1}]$, $|w|=s$. Indeed the polynomial algebra is the free associative algebra on this one generator. After specifying its action in the functor category, localization at $w$ is an equivalence on the object by the telescope description. This gives a functor to modules over the graded field, perfect there on each value by local finiteness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pm:main}(i)]
+Put $L=p\wh B p$ and $L_0=pB_0p$. The residue support of $p$ is a single degree $\alpha$ in $H_0$. Thus the homogeneous pieces of $L$ have cohomological degrees $m e n$, $n\in\ZZ$. Fix a unit $z$ in degree $me$ of $L$. Choose a basis $v_1,\ldots,v_t$ of $pH_0$ as a left vector space over the division ring $L_0$. Then a homogeneous $L$-basis of $pV$ is
+\[
+                      u^c v_j\qquad(0\le c<e,\ 1\le j\le t).
+\]
+Indeed powers of $z$ identify all the spaces in each congruence class of exponents, normalizing $L_0$.
+
+The idempotent $p$ is full in $\wh B$ by Lemma~\ref{pm:corner}. Multiplication identifies $V$ with $\wh B p\otimes_L pV$, as one also sees directly from the inverse pairs $u^{a_i} l_i,u^{-a_i} r_i$. In particular the basis just chosen decomposes $V$ into $et$ shifted copies of $\wh B p$ as integer-graded modules. On each copy right multiplication by $z$ is an invertible operator of degree $me$ commuting with $\wh B$.
+
+The projections lift simultaneously on the unfolding by Lemma~\ref{pm:proj}, lifting one at a time in successive complementary corners. Each resulting summand admits period $me$ by Lemma~\ref{pm:shift}. In one such period its size is
+\[
+                    h\dim_k L_0=\mu(Y)/t ,
+\]
+since the $h$ terms $p_i\wh B p$ are shifts of $L$ and $\dim_k H_0=h\dim_k pH_0$. The sum of the indices is $\ind(Y)$, so at least one lies outside $\Lambda$. Minimality of the size forces $t=1$, and maximality of the period forces $e=1$.
+
+It follows that $pV$ is simple as a graded $L$-module and $V$ is simple over $\wh B$. Any integer-graded submodule over $B$ is automatically preserved by projections to the degree residues. This proves (i).
+\end{proof}
+\section{Laurent matrices}
+
+\begin{proof}[Proof of Theorem~\ref{pm:main}(ii)]
+Suppose $k$ is algebraically closed. From the preceding proof $L_0=k$, and the $p_iH_0$ are lines. The corner contains every $u^j p$ since $e=1$. Multiplying by the inverse pairs of Lemma~\ref{pm:corner} now gives every Laurent matrix unit in $\wh B$.
+
+For the assertion about $B$, consider all homogeneous $k$-linear endomorphisms $f$ of $V$ commuting with $B$ in the ordinary sense. They need not a priori be periodic. Every nonzero one is invertible by (i), since the kernel and image are graded. In degree zero the commutant is a finite-dimensional division algebra, by restriction to any occupied degree. Hence it is $k$. The support of this graded commutant is a subgroup $s\ZZ$ containing $m\ZZ$ since multiplication by $u$ commutes with the matrices.
+
+If $s$ is even, an operator of degree $s$ gives the entire underlying object period $s$ by Lemma~\ref{pm:shift}. Minimality of its size, which would now be $s\mu(Y)/m$, gives $s=m$. If $s$ is odd, the same argument with $2s$ gives $m=2s$. Moreover a commuting operator $f$ of degree $s$ yields an equivalence of the unfolded object with its shift by $s$. For this statement replace $f$ on inputs of degree $i$ by $(-1)^i f$. The result intertwines the matrices with those of the shifted functor, since shifting through an odd degree multiplies a map of degree $a$ by $(-1)^a$. Use the vertex lifting argument of Lemma~\ref{pm:proj} for maps to the shift. Hence $2\ind(Y)=0$.
+
+Outside this last case the entire homogeneous commutant is $K_m$, as multiplication by $u$ is invertible. Take a homogeneous basis $w_1,\ldots,w_{\mu(Y)}$ of $V$ over $K_m$. In the direct sum of copies of $V$ with the gradings reindexed to put the respective $w_i$ in degree zero, consider the tuple $(w_i)_i$. Each copy is simple as a graded $B$-module by (i). If the tuple generated a proper submodule, some nonzero graded map from the sum to a reindexed copy of $V$ would kill the tuple, by semisimplicity of this finite direct sum. Its components are homogeneous commuting operators, giving an impossible linear dependence over $K_m$. The tuple therefore generates. This says that all prescribed homogeneous images of the basis of a common relative degree are attained by a single element of $B$. Thus $B=\End^*_{K_m}(V)$.
+\end{proof}
+
+\section{A finite interval}\label{pm:int}
+
+Let $\mathcal R$ be the abelian category of integer-graded partial actions of \S\ref{pm:entry} with finite-dimensional components in each degree. It is a category of ordinary graded representations. Choose bases on the list, use the entries of the multilinear operations on basis strings as generators, and impose the stated equations as relations. There are finitely many generators and relations, without a bound on the dimensions of representations.
+
+\begin{proposition}\label{pm:lambda}
+There is a homomorphism
+\[
+             \lambda\colon K_0(\mathcal R)\longrightarrow K_{-1}(\C),
+                 \qquad [V]\longmapsto[\operatorname{tel}(x_V)]
+\]
+sending the partial action of each actual $Y\in\C_{\lf}$ to $[Y]$. The value depends only on either tail of the action.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{pm:change} and exactness of telescopes. The calculation in Proposition~\ref{pm:words} comparing the telescope with the original projector proves the assertion for $Y$.
+
+Suppose two actions are identified in all sufficiently high degrees. In $\bV/\bV_-$ a map of graded spaces is a sequence of linear maps on a high tail, modulo agreement on a smaller tail, with the same rule in every degree. This description respects composition on the split spaces \cite[Lemma 2.2]{FI}. Indeed the inclusions of high tails refine every denominator with bounded-above cofiber. Thus the partial actions agree in this quotient, giving an isomorphism of the objects $L_V$ there with their endomorphisms. More precisely one uses the quotient as target and tensors with $\C$, or equivalently takes functors out of $\A$.
+
+The two invertible parts, formed before passing to the quotient, are still isomorphic there. Compose the inclusion of the first summand with the given isomorphism and the projection to the second summand. On every vertex the given isomorphism intertwines the endomorphisms degree by degree in sufficiently high degrees. The composite therefore induces isomorphisms of the invertible parts in those degrees, by ordinary Fitting decomposition. This detects an equivalence in the quotient target and hence on the functors. Passage to this quotient preserves $K$-theory after tensoring by $\C$ since the discarded half has zero $K$-theory. Reversing the roles of the two halves proves the result on the lower tail.
+\end{proof}
+
+For a finite interval retain the spaces at every vertex in those degrees and the matrices with both endpoints in the interval. Isomorphisms on the interval are simultaneous changes of basis in these spaces. Use $c$ of Corollary~\ref{pm:bound} and set $D=2d(c+1)$.
+
+\begin{mainthm}\label{pm:window}
+Let $Y\in\C_{\lf}$ and let $V$ be any choice of its partial action. Then $[Y]=0$ in $K_{-1}(\C)$ if and only if the restriction of $V$ to
+\[
+                            [-2D,2D]\cap\ZZ
+\]
+is isomorphic to the restriction of a partial action of finite total dimension. The same test works on every larger finite interval.
+\end{mainthm}
+\begin{proof}
+Two partial actions agreeing on the interval have the same value under $\lambda$. Indeed use the first in degrees below zero and the second in nonnegative degrees, keeping the common entries across the cut. Every functor equation is a sum of single matrices and products of two matrices, since the target has associative composition on split graded spaces. Each matrix changes degree by at most $D$. Thus every path crossing the cut lies in the common interval, and each equation agrees with that of the action at its starting degree. Apply Proposition~\ref{pm:lambda} to both tails. For a finite total action the telescope is bounded, proving sufficiency.
+
+Conversely if $[Y]=0$, there is a compact $T\to Y$ inducing isomorphisms on the graded values on any prescribed finite interval $J$, by \cite[Lemma 2.1]{FI}. Briefly, objects admitting these approximations on all finite intervals form a stable subcategory. For cofibers, first approximate the source and then enlarge the prescribed interval in the target so that the map from the compact approximation lifts. The subcategory contains tensors of compact objects with graded spaces, so is dense. Thomason's classification \cite{Th} gives the assertion.
+
+We explain why the matrices themselves can be matched on any fixed smaller interval $I$ in the interior of $J$. Transfer $T$ to graded values with a coherent map $f$ into the prescribed presentation of $Y$. Write $f_j$ for its components on $j$ arrows, so $f_0$ is an isomorphism on $J$. We may arrange $f_j=0$ for $1\le j\le2d$ whenever both vector degrees are in $J$. Indeed change the source presentation successively in these arities by a unital change of coordinates with identity linear map. At step $j$ a component $h_j$ on $j$ arrows changes $f_j$ by $-f_0 h_j$ and leaves all shorter components fixed. This is composition with the inverse triangular map on the module bar construction. Such a change is invertible by recursion on word length, and conjugating the module differential transports the whole action. Take $h_j=f_0^{-1} f_j$ on the indicated blocks and zero elsewhere.
+
+Choose $J$ to contain the $2D$-neighborhood of $I$. In the transformation equation on at most $2d$ arrows with endpoints in $I$, all intermediate vector degrees belong to $J$. Indeed components on $j$ arrows have degree $\sum |a_h|-j$ for a transformation and $\sum |a_h|+1-j$ for an action. The equation now says exactly that $f_0$ intertwines the matrices in $I$. The transferred action on $T$ has finite total dimension by properness.
+\end{proof}
+
+The cohomological degrees and evaluation exponent of the given list thus bound both the required operations and the interval. There is still no bound on the size of a finite completion.
+\begin{thebibliography}{Soc}
+\bibitem[Bar]{Bar} \emph{Nilpotence and the sparse diagonal}, preliminary manuscript 105.
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[FD]{FD} \emph{Finite determination by the diagonal}, preliminary manuscript 108.
+\bibitem[FI]{FI} \emph{A finite interval for negative $K$-theory}, preliminary manuscript 46.
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[PC]{PC} \emph{Projectors modulo compact objects and negative algebraic $K$-theory}, preliminary manuscript 110.
+\bibitem[Soc]{Soc} \emph{The socle filtration of the first bar cone}, preliminary manuscript 111.
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\end{thebibliography}
+\end{document}

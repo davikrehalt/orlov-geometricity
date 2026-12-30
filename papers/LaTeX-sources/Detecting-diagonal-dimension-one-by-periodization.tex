@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Detecting diagonal dimension one by periodization}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\dual}{\mathsf D}
+\newcommand{\utau}{\tau_H}
+\newcommand{\ad}{\operatorname{add}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\trans}{\mathsf t}
+\newcommand{\deldim}{\operatorname{Ddim}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\per}{\operatorname{per}}
+\title{Detecting diagonal dimension one by periodization}
+\hypersetup{pdftitle={Detecting diagonal dimension one by periodization}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+A smooth proper category over a field has diagonal dimension at most one if and only if the same holds after adjoining an invertible variable in any one positive even period. The periodic generators in the hypothesis can be arbitrary. The proof detects a finite component of the graph of translation orbits and shows that its vertices admit integer gradings.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Statement}
+
+Let $k$ be a field, $m>0$ even, $B=k[u,u^{-1}]$ with $|u|=-m$ in cohomological grading. For a smooth proper idempotent-complete $k$-linear stable $\infty$-category $\C$ write $\C_m=\C\otimes_k\Perf(B)$, with scalar extension $\per\colon\C\to\C_m$. Use the diagonal dimension of \cite{EL}, with exterior products over the indicated base.
+
+\begin{mainthm}\label{dp:main}
+For each $m$ as above we have
+\[
+                   \deldim_B\C_m\le1
+                           \quad\Longleftrightarrow\quad
+                   \deldim_k\C\le1.
+\]
+In particular either condition implies that $\C$ is geometric.
+\end{mainthm}
+
+The left side asks for a retraction of the periodic diagonal from a cone between two sums of exterior products of periodic objects. Neither the objects nor the map connecting the two sums are required to be given by scalar extension. For example take the graded quiver with two arrows $1\to2$, of degrees $0,m$. In the periodized category a module with one free copy of $B$ at each vertex may have both arrows invertible between the appropriate shifts. It is perfect by the arrow resolution. It cannot come from the ordinary category. On the cohomology of an ordinary lift there would be one dimension in a single degree at each vertex, so maps in two distinct degrees could not both be nonzero.
+
+We will work over an algebraically closed field until the last step. In a smooth proper $B$-linear category $\D$, use \emph{actual} indecomposable isomorphism classes and maps of degree zero. Shifts permute these classes with order dividing $m$. The Serre functor $\bS$ over $B$ gives ordinary Serre pairings in degree zero, since $B$ is a graded field. Write $\tau=\bS[-1]$. Let $\Gamma_\tau$ be the graph of $\tau$-orbits, with edges given by irreducibles. Quotienting also by the shift changes neither finiteness of a component nor existence of a finite component, since the shift has finite order.
+\section{The periodic orbit condition}
+
+\begin{proposition}\label{dp:exist}
+If $\D\ne0$ and $\deldim_B\D\le1$, the graph $\Gamma_\tau$ has a finite connected component.
+\end{proposition}
+\begin{proof}
+Suppose otherwise. We give the modifications to \cite[\S\S2--4]{One}. Let $J$ denote the full radical on actual vertices. All maps in a fixed degree are finite-dimensional. A component of periodic $\tau$-orbits is a ray with one family of arrows in each direction along every edge and equal periods. The proof of \cite[Lemma~2.1]{One} uses the dimension of degree-zero maps from the sum of the vertices in a fixed finite orbit here. It gives the same inequality with strictness at that orbit, hence the same conclusion. There are no self-arrows also on free orbits, by the strict inequality from the almost split triangle ending at the vertex. Consequently a derivation on degree-zero maps preserves $J$, by factoring a radical endomorphism through the middle term of that triangle.
+
+Use the evaluation square of \cite[\S3]{One} over $B$. We obtain a derivation $d$ on the degree-zero maps, a finite shift-stable list $P$, and the formulas
+\[
+ d(\delta_X)=\delta_X\quad(X\notin P),\qquad
+ d(f)\in\sum_{Z\in P}J(X,Z)J(Z,Y)\quad(X,Y\notin P).
+\]
+In detail, split the periodic mapping complexes and use transfer over the graded field, on all actual representatives. On the identity the section has top part $Z_X=\sum x|a|y$ of total degree one with middle arrow on the evaluation list. Tensor products are taken over $B$. With $b$ the ternary operation in the augmentation convention, the rule $d(f)=b(Z_X)f-b(Z_Xf)$ and the two-face calculation are unchanged. The scalar of $b(Z_X)$ is one outside the shifts of the list. The factorization on degree-zero maps uses the appropriate shifts of those vertices. All changes of degree by $m$ preserve the signs. No compatibility of the chosen splittings with the shift is needed.
+
+On the free orbits use $\bS$ itself to transport the operators. If
+\[
+           \tr_X(dh)=\tr_X(b_X h),\qquad \gamma_X=\res b_X,
+\]
+then $\gamma_X=1$ off $P$ and the operator on $\Irr(\bS X,\bS Y)$ transported back along $\bS$ is
+\[
+                          d_{X,Y}+(\gamma_Y-\gamma_X)\id .
+\]
+This is the degree-zero trace calculation of \cite[Proposition~4.1]{One}. The $\bS$-orbits on these vertices are free since $\bS^m=\tau^m$ on classes. Their graph has no finite component. Otherwise its union with its finitely many shifts would give finitely many $\tau$-orbits closed under incidence. Summing the formula along simultaneous Serre translations shows that the sums of $\gamma_X-1$ agree on neighboring $\bS$-orbits. They therefore vanish since the support is finite. Choose finitely supported $a_X$ with $a_{\bS X}-a_X=\gamma_X-1$ on these orbits. Subtract $(a_Y-a_X)f$ from $d(f)$ there. The new operators are Serre invariant on free irreducibles, hence zero by translating away from the support.
+
+On a periodic ray use the following direct argument, which allows the scalars on individual arrows to vary along an orbit. Assign a potential to every actual vertex by working backwards from the zero tail. From each vertex there is exactly one outgoing arrow to the next level of the ray. Prescribe the potential difference along it to equal its scalar. Subtracting these differences from the derivation makes every outward scalar zero. At an interior vertex the two hooks from its translate to the vertex have equal sums of scalars. Indeed this follows by applying the derivation to the mesh relation, whose uniqueness modulo $J^3$ follows by factoring last arrows through the almost split map as in \cite[Proposition~4.1]{One}. Each hook contains one inward arrow. Thus if the inward scalars from the higher level vanish, so do those to the lower level, since the translates range through the orbit. Descend from the zero tail. Only finitely many rays and finitely many vertices on them require a correction.
+
+We have made the derivation zero on all full irreducibles by finitely supported inner corrections. Include $P$, the supports and all their neighbors in a finite list and adjoin $X,\bS X$ outside $P$ and the supports. The corrected derivation sends the radical on this list into its square. At a corrected or original vertex use the almost split factorization, and elsewhere use the displayed factorization through $P$. Nilpotence on the finite list contradicts its value on $\delta_X$.
+\end{proof}
+\section{The finite components}
+
+\begin{proposition}\label{dp:finite}
+Suppose $\D$ is connected and $\Gamma_\tau$ has a finite component. Then the set of vertices of $\Gamma_\tau$ in finite components is finite.
+\end{proposition}
+\begin{proof}
+Take such a component together with all its shifts. If the translation orbits are periodic, this is a finite list of actual vertices closed under neighbors and shifts. It splits off an orthogonal factor by repeated almost split factorization and radical nilpotence. Thus it accounts for every vertex by connectedness.
+
+Otherwise the translation orbits are free. We apply the slice argument of \cite[\S\S5--8]{One} to degree-zero maps between actual vertices, explaining the role of the shift. Write $\sigma$ for shift by one on these vertices. By the concavity proof of \cite[Lemma~5.1]{One}, with dimensions of degree-zero maps, there are slices with displacements $0,-1$. One can choose their union $\Sigma$ invariant under $\sigma$. Take the componentwise maximum of the heights of the finitely many translates of an initial choice by $\sigma$. The inequalities $q_j\ge q_i+\ell$ for each displacement $\ell$ are preserved by maxima. The permutation of the orbits with additive changes of height preserves this maximum.
+
+Put $P=\bigoplus_{X\in\Sigma} X$. In this proof $\Hom$ on $\D$ means maps in degree zero. By the internal path argument of \cite[Lemma~5.2]{One},
+\[
+         R=\End(P)^{\op}=H\oplus K,\qquad K=J^\infty(P,P),
+\]
+where $H$ is the ordinary path algebra of the internal quiver in path order. It may have several connected factors. Maps into the slice from outside factor through sums of $\tau P$ up to summands, and likewise for $K$. For $M_Y=\Hom(P,Y)$ choose a right approximation $P_0\to Y$ from the slice and form the triangle
+\[
+                 P_1\xrightarrow{i}P_0\to Y\xrightarrow{h}P_1[1].
+\]
+Surjectivity on $M$ gives surjectivity for all shifts since the slice is shift stable. Hence $h$ followed by any map to a summand of a sum of $\tau P$ is zero. For $Y$ indecomposable with $M_Y\ne0$, the proof of \cite[Proposition~6.1]{One} shows that $P_1$ is on the slice up to sums and summands, and $i$ can be taken in $H$. Indeed the restriction of $i$ to an outside summand, extended by zero, would equal $i r$ with $r$ radical, so would vanish. The $K$ part of $i$ can be absorbed by the same factorization. The slice generates by connectedness since $\bS P$ lies in the subcategory it generates.
+
+Consequently \cite[Lemmas~7.1--7.2]{One} apply to $V_Y=H\otimes_R M_Y$. These modules distinguish actual indecomposables, are indecomposable on them, and maps of vertices surject onto the module maps. The short projective presentations over $R$ are induced from $H$ and
+\[
+          \Tor^R_1(H,M_Y)=0,\qquad \Tor^H_1(R,V_Y)=0,\qquad
+                           \Ext_H^1(V_Y,K)=0 .
+\]
+The opposite slice gives the corresponding assertions on the right. In particular the negative translates of $X_i$ reduce to the preprojectives $\utau^{-n}(H1_i)$, and $K$ has no preprojective summand on either side, by the proof of \cite[Proposition~7.3]{One}. To check infinite type block by block, the short exact sequences on negative translates give the dimension recurrence
+\[
+      D_0=B_0,\qquad D_n A=-D_{n-1}A^\trans,\qquad
+      (B_0)_{ij}=\dim 1_iH1_j,\qquad A=B_0^{-1}.
+\]
+Here $D_n$ has columns $\dim V_{\tau^{-n}X_i}$ as dimension vectors. They stay on their respective blocks. Each block thus has infinitely many distinct indecomposables.
+
+We detail the change to the matrix calculation in \cite[Proposition~8.1]{One}. Write $T_i=V_{\bS X_i}$, $T=\bigoplus T_i$, $C_{ij}=\dim\Hom(X_i,X_j)$ and $G$ for the matrix of classes $[T_i]$ in the projective basis, as columns. We still have $\Ext^1_H(T,T)=0$, by induction and injectivity of $M_{\bS X_i}$, and a surjection $H\to\End_H(T)^{\op}$. Indeed the infinite radical on $\bS\Sigma=\tau\Sigma$ factors through the slice and dies on reduction.
+
+Let $\Pi$ be the permutation matrix for $\sigma$ on the slice, acting on column vectors. The dimension identities now read
+\begin{equation}\label{dp:matrix}
+            C G=C^\trans,\qquad
+            C A+C^\trans\Pi^{-1} A^\trans=I+\Pi^{-1}.
+\end{equation}
+The first follows from the induced presentations of the injectives. For the second, the columns for the translates $\tau X_i$ are those of $C^\trans\Pi^{-1}$. Applying $\Hom(P,-)$ to the triangle ending at $X_i$ gives two connecting ranks, one at $X_i$ and the other at $X_i[-1]$. This accounts for the right hand side.
+
+All matrices commute with $\Pi$. For $G$ use $G=B_0^{-1}(\dim T_i)_i$ with dimension vectors as columns. The quotient defining $V$ is preserved by shift since the infinite radical is intrinsic. Restrict over $\QQ$ to the fixed subspace of $\Pi$ with its standard inner product. Transposes restrict to adjoints there. On that subspace \eqref{dp:matrix} gives
+\[
+      C(A+GA^\trans)=2I,\qquad
+      G=C^{-1}C^\trans,\qquad G A G^\trans=A ,
+\]
+the last by transposing $A+GA^\trans=2C^{-1}$ and multiplying by $G$ on the left. Thus $G^\trans B_0G=B_0$ on the fixed subspace. Pair with the all-ones vector on both sides. Since $B_0$ is the Euler matrix and $T$ has no self-extensions, this gives
+\[
+                            \dim\End_H(T)=\dim H .
+\]
+The surjection is an isomorphism. On the full vector space the Euler matrix on the $T_i$ therefore equals $B_0$, so $G$ has full rank. This proves that $T$ gives a derived autoequivalence by the orthogonality argument of \cite[Proposition~8.1]{One}.
+
+This autoequivalence preserves the union of the translates and shifts of projectives, also when it permutes blocks. These are precisely the components having finitely many translation orbits. Indeed the hereditary description gives this property on the projective components and their shifts \cite[Theorem~2.4]{MY}. The remaining components are shifts of regular components, which are tubes or of shape $\ZZ A_\infty$ \cite[\S3.6]{CB}, \cite[\S11.4]{GLS}. Thus each $T_i$ is preinjective since the preprojectives are already accounted for. It is a summand of $\dual(1_i R)$ and $\dual(1_i K)$ contains no preinjectives. Hence $T_i=\dual(1_i H)$ up to isomorphism. The Tor vanishing gives $\Ext^1_{H^{\op}}(R,H)=0$, making $R$ right projective. The absence of preprojective summands of $K$ implies $K=0$.
+
+Finally the indecomposables outside the chosen components cannot give a further finite component. On them $M$ takes the almost split triangles to almost split sequences of $H$-modules. Indeed the sequences are exact, nonsplit and right almost split by fullness. All ordinary $H$-modules occur, by lifting projective presentations. The kernels are indecomposable. Since every translate of such a vertex stays outside, the modules are regular. The sequences give all their neighbors, so a further finite component would give a regular component with finitely many translation orbits, a contradiction.
+\end{proof}
+\section{Rescaling and the lift}
+
+\begin{proof}[Proof of Theorem~\ref{dp:main}]
+Scalar extension gives the forward construction from $k$ to $B$. For the converse extend the field first to its algebraic closure. We may work there by \cite[Theorem~A]{One}. Take a connected factor of $\C$ at a time. The bound passes to each by restriction and projection.
+
+Recall two properties of periodization \cite[Lemma~2.1 and Proposition~2.2]{Lift}. It preserves indecomposables and identifies two of them precisely up to shift by a multiple of $m$. Moreover a periodic object comes from an ordinary object if its isomorphism class is fixed by all the rescalings $u\mapsto a u$, $a\in k^\times$. For the first property one uses
+\[
+          \Hom^0_{\C_m}(\per X,\per Y)
+                       =\bigoplus_{l\in\ZZ}\Hom^{lm}_{\C}(X,Y).
+\]
+For $X=Y$ indecomposable the nonzero-index summands together with the old radical form a nilpotent ideal with residue field $k$, by radical nilpotence on the finitely many shifts occurring in a nonzero product. For the second property, roots of unity of arbitrarily large order $r$ prime to the characteristic lift an invariant object to periods $mr$ by splitting the rescaling operator into eigenspaces on restriction. The total cohomology against a generator in one such period stays bounded, so an arbitrarily long gap of empty degrees allows a finite construction to be cut and lifted to integer degrees. We use the cited result in this form.
+
+The first property shows that $\C_m$ is connected. An orthogonal decomposition partitions the original indecomposables into shift-stable orthogonal families by the displayed formula, and their images generate after scalar extension.
+
+By Propositions~\ref{dp:exist} and \ref{dp:finite} the vertices of $\Gamma_\tau$ of $\C_m$ in finite components form a nonempty finite set. Rescaling acts on it and commutes with translation. The group $k^\times$ is divisible, so acts trivially on this finite set. On each individual orbit it acts by permutations commuting with the transitive translation, hence by translations. There is no nonzero homomorphism from $k^\times$ to either a finite cyclic group or $\ZZ$. Thus every actual vertex in these components is fixed up to isomorphism by every rescaling. In particular one such vertex has the form $\per X$.
+
+Periodization preserves the almost split triangle at $X$. Indeed the Serre pairing extends and the map dual to the residue remains dual to the residue by the displayed formula. All middle summands therefore remain indecomposable and give all the incident arrows at $\per X$, also using the triangle at its inverse translate. It follows that the entire translation component upstairs from $X$, after identifying shifts, has only finitely many orbits. Distinct original orbits modulo translation and shift cannot be identified, again by the first property. The orbit criterion \cite[Theorem~C]{One} now gives the ordinary bound. Geometricity follows from \cite[Theorem~B]{One}.
+\end{proof}
+\begin{thebibliography}{GLS}
+\bibitem[CB]{CB} W. Crawley-Boevey, \href{https://www.math.uni-bielefeld.de/~wcrawley/25RA/Representations_of_Algebras_final_version_2025-07.pdf}{\emph{Representations of Algebras}}, Bielefeld, 2025.
+\bibitem[EL]{EL} A. Elagin and V. A. Lunts, \bibpaper{1901.09461}{Three notions of dimension for triangulated categories}
+\bibitem[GLS]{GLS} C. Geiss, B. Leclerc and J. Schr\"oer, \bibpaper{1410.1403}{Quivers with relations for symmetrizable Cartan matrices I. Foundations}
+\bibitem[MY]{MY} Jun-ichi Miyachi and Amnon Yekutieli, \bibpaper{math/9904006}{Derived Picard groups of finite-dimensional hereditary algebras}
+\bibitem[Li]{Lift} \emph{Lifting periodic semiorthogonal decompositions}, companion manuscript, preliminary version.
+\bibitem[On]{One} \emph{Categories of diagonal dimension one}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

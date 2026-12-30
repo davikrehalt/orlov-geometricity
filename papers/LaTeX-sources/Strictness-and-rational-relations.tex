@@ -1,0 +1,659 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\usepackage{tikz-cd}
+\newcommand{\paperrunning}{Strictness and rational relations for smooth proper categories}
+\newcommand{\HP}{\mathrm{HP}}
+\newcommand{\HC}{\mathrm{HC}^{-}}
+\newcommand{\THh}{\mathrm{THH}}
+\newcommand{\TC}{\mathrm{TC}^{-}}
+\newcommand{\TP}{\mathrm{TP}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\HHp}{\mathsf H}
+\newcommand{\PPp}{\mathsf P}
+\newcommand{\sat}{\mathsf{Sat}}
+\newcommand{\mS}{\mathfrak S}
+\newcommand{\Ff}{\mathbb F}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\barQ}{\overline{\QQ}}
+\newcommand{\barK}{\overline K}
+\newcommand{\gal}{\operatorname{Gal}}
+\newcommand{\KK}{\mathsf{Corr}}
+\title[Strictness and rational relations]{Strictness and rational relations\\ for smooth proper categories}
+\hypersetup{pdftitle={Strictness and rational relations for smooth proper categories}}
+\thanks{Preliminary manuscript.}
+\date{}
+\begin{document}
+\begin{abstract}
+Over a field of characteristic zero, the Hodge filtration on relative periodic cyclic homology of smooth proper linear stable categories admits a simultaneous tensor splitting. We lift the Euler operator using degeneration for the fiber of a map on Hochschild homology. Separately, a Frobenius argument proves rationality of the linear relations among the maps on Hochschild homology. Thus the space of rational correspondences modulo homological equivalence has finite dimension, including its numerical radical. Both results extend to correspondences in every degree of nonconnective $K$-theory.
+\end{abstract}
+\maketitle
+
+\section{A splitting of the Hodge filtration}\label{h:splitting}
+
+Let $k$ be a field of characteristic zero. Let $X$ run through small idempotent-complete smooth proper $k$-linear stable $\infty$-categories, with exact $k$-linear functors as arrows. Write
+\[
+      \HHp(X)=\HH_*(X/k),\qquad
+      \PPp(X)=\HP_0(X/k)\oplus\HP_1(X/k).
+\]
+Here $\HP$ is relative periodic cyclic homology, obtained by applying the circle Tate construction to $\HH(X/k)$. We write $\HHp_e$ for the part of $\HHp$ in parity $e$.
+
+Use the Hochschild degree to number the Hodge filtration on $\PPp$. Thus in parity $e\in\{0,1\}$ and for $j=e+2a$ we put
+\[
+ \mathcal F^j\PPp_e(X)=
+    \operatorname{im}\big(t^a\colon\HC_j(X/k)\to\HP_e(X/k)\big),
+ \qquad |t|=-2 .
+\]
+Repeat the next step in the missing indices of each parity. Kaledin's degeneration theorem \cite[Theorem 1.1]{Ma} gives the canonical functorial identification
+\[
+                          \gr^j_{\mathcal F}\PPp(X)=\HH_j(X/k).
+\]
+The filtration is finite. Our question concerns the simultaneous choice of sections of these quotient maps.
+
+\begin{mainthm}\label{h:A}
+There is a splitting of the Hodge filtration on relative periodic cyclic homology, natural for all exact $k$-linear functors and compatible with exterior products. In other words one can choose isomorphisms
+\[
+       \bigoplus_{a\in\ZZ}\HH_{e+2a}(X/k)
+                \xrightarrow{\ \sim\ }\HP_e(X/k),\qquad e=0,1,
+\]
+having these compatibilities and inducing the identity on each associated graded piece. The filtration on the source is split by the Hochschild degree.
+\end{mainthm}
+
+The assertion is at the level of filtered vector spaces. No preferred splitting is asserted. We will lift the Euler operator
+\[
+                    E_X|_{\HH_j(X/k)}=j\,\id
+\]
+to a filtered endomorphism $D_X$ of $\PPp(X)$. Its eigenspaces will split the filtration. What requires proof is that the lifts can be made to commute with all the arrows.
+
+\subsection{One arrow}
+Fix $f\colon X\to Y$. The equations we want are
+\begin{equation}\label{h:desired}
+ \gr D_X=E_X,\qquad \gr D_Y=E_Y,\qquad
+            \PPp(f)D_X=D_Y\PPp(f) .
+\end{equation}
+To express these as a lifting problem, use the two canonical identifications
+\begin{align}
+ \HH_0\big(\Fun_k(X,Y)/k\big)
+    &\simeq \Hom_{\rm gr}\big(\HHp(X),\HHp(Y)\big), \label{h:Hend}\\
+ \mathcal F^0\HP_0\big(\Fun_k(X,Y)/k\big)
+    &\simeq \Hom_{\rm fil}\big(\PPp(X),\PPp(Y)\big). \label{h:Pend}
+\end{align}
+The first Hom consists of maps preserving the integer grading, the second of maps preserving parity and filtration. Under these identifications the quotient from $\mathcal F^0$ to $\gr^0$ takes a filtered map to its associated graded.
+
+Indeed $\Fun_k(X,Y)\simeq X^\op\otimes_k Y$. Apply Künneth and duality, using evaluation to turn a tensor into a map. For the filtered assertion the exterior product preserves the integer filtration since multiplying two odd classes uses an extra $t$ to return to degree zero. It induces Hochschild Künneth on associated gradeds, hence is an isomorphism for the tensor product filtration. Evaluation and coevaluation therefore identify the periodic realization of $X^\op$ with the filtered dual. This proves \eqref{h:Hend}--\eqref{h:Pend}, compatibly with composition.
+
+Now take the smooth proper categories
+\[
+      \A=\Fun_k(X,X)\oplus\Fun_k(Y,Y),\qquad
+      \B=\Fun_k(X,Y)
+\]
+and the exact $k$-linear functor
+\[
+ L\colon\A\longrightarrow\B,\qquad
+          (s,t)\longmapsto (f\circ s)\oplus(t\circ f)[1].
+\]
+The shift contributes a minus sign by additivity. Thus the induced maps are
+\[
+ \begin{aligned}
+  \HH_0(L)(S,T)&=\HHp(f)S-T\HHp(f),\\
+  \HP_0(L)(S,T)&=\PPp(f)S-T\PPp(f).
+ \end{aligned}
+\]
+By \eqref{h:Hend}, $E=(E_X,E_Y)$ is a vector of $\HH_0(\A/k)$. Since $\HHp(f)$ preserves degree, $\HH_0(L)E=0$. By \eqref{h:Pend}, what we need in \eqref{h:desired} is precisely a vector
+\[
+      D\in\mathcal F^0\HP_0(\A/k),\qquad
+      D\bmod\mathcal F^1=E,\qquad \HP_0(L)D=0 .
+\]
+
+\begin{lemma}\label{h:lift}
+For every exact $k$-linear functor $L\colon\A\to\B$ between smooth proper categories, every $E\in\ker\HH_0(L)$ admits such a lift $D$.
+\end{lemma}
+\begin{proof}
+Take the fiber with its circle action
+\[
+       W=\fib\big(\HH(\A/k)\xrightarrow{\HH(L)}\HH(\B/k)\big).
+\]
+The rows of the diagram are exact at the middle terms.
+\[
+\begin{tikzcd}[row sep=normal,column sep=large]
+ \pi_0(W^{hS^1}) \arrow[r] \arrow[d,two heads] &
+       \HC_0(\A/k) \arrow[r,"\HC_0(L)"] \arrow[d] & \HC_0(\B/k) \arrow[d]\\
+ \pi_0 W \arrow[r] & \HH_0(\A/k) \arrow[r,"\HH_0(L)"'] & \HH_0(\B/k)
+\end{tikzcd}
+\]
+Indeed homotopy fixed points preserve fibers. The left arrow is onto by Mathew's degeneration theorem for this fiber \cite[Corollary 3.12 and the preceding discussion]{Ma}.
+
+Start with $E$ in the bottom middle. Choose its preimage $e\in\pi_0 W$ along the bottom row. Lift $e$ up the left side to $\widetilde e$, then take its image $\widetilde E$ in the top middle. This class reduces to $E$ and maps to zero in $\HC_0(\B/k)$. Its image $D$ in $\HP_0(\A/k)$ is the desired lift, since $\mathcal F^0$ is the image of negative cyclic homology and projection to $\gr^0$ is reduction modulo $t$.
+\end{proof}
+
+For a fixed $L$, if $D$ is one lift, all lifts form the affine space
+\[
+      D+\big(\ker\HP_0(L)\cap\mathcal F^1\HP_0(\A/k)\big).
+\]
+To impose more equations we lift all the operators at once. The freedom that can remain even after imposing every equation is discussed separately in \S\ref{h:choices}.
+
+\subsection{Simultaneous lifts}
+\begin{proof}[Proof of Theorem~\ref{h:A}]
+For a finite list of categories $X_i$ use $\A=\bigoplus_i\Fun_k(X_i,X_i)$. Include one component of $L$ as above for each required arrow. To impose the tensor equation
+\begin{equation}\label{h:euler}
+ D_{X\otimes Y}=D_X\otimes 1+1\otimes D_Y ,
+\end{equation}
+include $X$, $Y$ and $X\otimes Y$ in the list and add the component with values in $\Fun_k(X\otimes Y,X\otimes Y)$ given by
+\[
+    (s_X,s_Y,s_{X\otimes Y})\longmapsto
+       (s_X\otimes\id_Y)\oplus(\id_X\otimes s_Y)\oplus s_{X\otimes Y}[1].
+\]
+On homology the first two terms insert the respective identity maps, by Künneth. Thus this component vanishes on the tuple of Euler operators because degrees add. Apply Lemma~\ref{h:lift} \emph{once}, with target the direct sum of all the targets. It gives one tuple of lifts satisfying all the chosen equations. The operator on the unit is automatically zero since its sole weight is zero.
+
+The equations for the entries of the $D_X$, including filtration preservation and $\gr D_X=E_X$, are linear over $k$. We have solved every finite subsystem. Hence the whole system has a solution over $k$. Indeed finite consistency makes the right sides a well-defined linear functional on the span of the coefficient rows. Extend it to the free vector space on the unknowns and take its values on the basis.
+
+For each $X$ the endomorphism $D_X-j$ takes $\mathcal F^j$ into $\mathcal F^{j+1}$. Consequently
+\[
+              \prod_{j:\,\HH_j(X/k)\ne0}(D_X-j)=0 .
+\]
+Thus $D_X$ is diagonalizable, as the roots are distinct in characteristic zero. Only the $j$-eigenspace can contribute to the $j$-th quotient. We get isomorphisms
+\[
+   \ker(D_X-j)\ \xrightarrow{\ \sim\ }\
+          \mathcal F^j\PPp(X)/\mathcal F^{j+1}\PPp(X)=\HH_j(X/k).
+\]
+Their inverses give the splitting. The arrow equations preserve eigenspaces, and \eqref{h:euler} makes weights add under tensor product.
+\end{proof}
+
+\begin{corollary}\label{h:strict}
+Each $g=\PPp(f)$ is strict for the Hodge filtration, meaning that
+\[
+           g(\mathcal F^j\PPp(X))=\operatorname{im}(g)\cap\mathcal F^j\PPp(Y)
+                         \qquad\text{for all }j .
+\]
+\end{corollary}
+\begin{proof}
+In the splitting $g$ preserves weights. If $g(x)$ belongs to $\mathcal F^j$, dropping all components of $x$ of weights less than $j$ gives a preimage in $\mathcal F^j$.
+\end{proof}
+
+\begin{remark}[Adams operations]\label{h:adams}
+A choice of $D$ gives a tensor action of $\mathbb G_m$ by $a^j$ on $\ker(D-j)$. Its weights are Hochschild degrees. For a smooth projective $X$ the usual Adams summand $\HP_e^{(r)}(X)$ is $H^{2r-e}_{\rm dR}(X)$, whereas $H^q(X,\Omega_X^p)$ has weight $p-q$ on our associated graded \cite[Proposition 4.1 and 4.3]{Whc}. For example, the three Hodge types in degree two of a complex K3 surface have the same Adams index and give weights $2,0,-2$ here. The lifts of the types depend on the splitting.
+\end{remark}
+
+\section{Rational correspondences and tensor diagrams}
+
+A rational correspondence from $\C$ to $\D$ is a class in
+\[
+              \KK_k(\C,\D)=K_0\Fun_k(\C,\D)\otimes_{\ZZ}\QQ .
+\]
+Both realizations are additive on kernels, hence act on correspondences. The splitting of Theorem~\ref{h:A} respects these as well.
+
+\begin{corollary}\label{h:lin}
+The associated graded of the kernel, image or cokernel of a matrix of $k$-linear combinations of correspondences on $\PPp$ is the corresponding construction on $\HHp$. The same holds for homology of bounded complexes of such maps.
+\end{corollary}
+\begin{proof}
+In a common splitting all maps preserve the grading.
+\end{proof}
+
+For instance the Jordan blocks in parity $e$ of an endomorphism on periodic homology are the union, with multiplicity, of its blocks on $\HH_j$ for $j\equiv e\bmod 2$.
+
+\begin{mainthm}\label{h:B}
+Let $x_1,\ldots,x_n$ be rational correspondences from $\C$ to $\D$. Then
+\[
+  \left\{(a_1,\ldots,a_n)\in k^n:
+         \ \sum_{i=1}^n a_i\HHp(x_i)=0\right\}
+\]
+is defined over $\QQ$, and agrees with the relation space for $\PPp$. The rationality holds also if the relations are imposed in a single parity.
+\end{mainthm}
+Write $\KK_k^{\rm hom}(\C,\D)$ for the image of $\KK_k(\C,\D)$ under either realization. This notation denotes a quotient over $\QQ$, before taking any $k$-linear span. We obtain an injection
+\begin{equation}\label{h:inj}
+ \KK_k^{\rm hom}(\C,\D)\otimes_\QQ k
+ \ \lhook\joinrel\longrightarrow\
+       \bigoplus_{e=0,1}\Hom_k(\HHp_e(\C),\HHp_e(\D)).
+\end{equation}
+In particular
+\[
+ \dim_\QQ\KK_k^{\rm hom}(\C,\D)
+       \le\sum_{e=0,1}\dim_k\HHp_e(\C)\,\dim_k\HHp_e(\D).
+\]
+For $\C=\Perf(k)$ this gives a rationality statement for Chern characters. For endomorphisms the bound concerns the full homological algebra. Passing to a trace pairing can lose information on a nilpotent ideal or on an entire matrix factor with equal multiplicities in the two parities.
+
+\subsection{Diagrams}
+A finite tensor diagram consists of a finite list of categories $\C_i$ and finitely many correspondences between tensor products of categories from the list. We allow the empty product $\Perf(k)$. Its realization consists of the super vector spaces attached to the vertices and the maps between the specified tensor products, using Künneth. Isomorphisms are simultaneous parity-preserving changes of basis at the vertices, acting on each tensor product by the induced tensor change of basis. In particular one can retain evaluation pairings, algebras and their actions. One may include ordinary direct sums and matrices by listing their components.
+
+\begin{mainthm}\label{h:C}
+Let $\iota,\iota'\colon k\hookrightarrow L$ be two embeddings into the same algebraically closed field of characteristic zero. The two scalar extensions to $L$ of the parity realization of any finite tensor diagram are isomorphic. Its geometric isomorphism class has a representative over $\barQ$ and is invariant under $\gal(\barQ/\QQ)$.
+\end{mainthm}
+The last assertion is about an orbit. We do not assert descent of the representing tensors to $\QQ$. Forgetting the integer grading in this statement matters. For example the two eigencharacters on the one-forms and on $H^1(\OO)$ of an elliptic curve with extra automorphisms can be conjugate and distinct.
+
+In \S\ref{h:graded} we prove the same results allowing correspondences in $K_n$ with arbitrary $n\in\ZZ$. These maps change the integer filtration by $n$. We show in particular that for smooth proper categories in characteristic zero the Dennis trace and periodic character have the same kernel in every degree.
+
+Theorems~\ref{h:B} and \ref{h:C} require a separate argument. Over an unramified $p$-adic field we place the periodic diagram in a family over a disk. Frobenius identifies the orbit at $z=p$ with the conjugate orbit at $z=p^p$. Iteration forces the orbit to be Frobenius invariant. We then use Chebotarev and spread out.
+
+\section{The periodic diagram over a disk}\label{h:special}
+
+We turn to the arithmetic assertions. Only the periodic specialization of the following comparison is needed, since Theorem~\ref{h:A} already identifies the two realizations.
+
+Fix an odd prime $p$, a finite field $l$ of order $p^s$ and
+\[
+ W=W(l),\qquad K=W[1/p],\qquad
+ \mS=W[[z]].
+\]
+Write $E$ for the normalized Eisenstein generator of $(z-p)$ as in \cite[\S11]{BMS}. Let $\sigma$ denote the Witt vector Frobenius, and $\varphi\colon\mS\to\mS$ its extension sending $z$ to $z^p$. Throughout this section let $\A$ be smooth proper over $W$ with all $\HH_j(\A/W)$ free over $W$. These groups are finite and zero outside a bounded interval by dualizability. The same freeness holds for any tensor product of categories satisfying these hypotheses.
+
+\subsection{The coefficient calculation}
+Use the map of ring spectra $\sph[z]\to W$ taking $z$ to $p$, where $\sph[z]=\sph[\mathbb N]$. Put
+\[
+ \begin{split}
+ T(\A)&=\THh(\A/\sph[z];\ZZ_p),\\
+ M(\A)&=T(\A)^{hS^1},\qquad N(\A)=T(\A)^{tS^1}.
+ \end{split}
+\]
+The coefficients denote $p$-completion. For the unit write $T_0,M_0,N_0$. Recall from \cite[Proposition 11.10]{BMS} and \cite[\S2.3]{MatBK} that
+\begin{equation}\label{h:coeff}
+ \pi_*T_0=W[u],\quad
+ R=\pi_*M_0=\mS[u,v]/(uv-E),\quad
+ \pi_*N_0=\mS[w^{\pm1}]
+\end{equation}
+with $|u|=|w|=2$ and $|v|=-2$. The map to $T_0$ sets $v=0$ and $z=p$. The canonical map and cyclotomic Frobenius from $M_0$ to $N_0$ are respectively
+\begin{align}
+ \mathrm{can}&\colon\quad \id_{\mS},\quad u\longmapsto Ew,\quad
+                         v\longmapsto w^{-1}, \label{h:can}\\
+ \Phi&\colon\quad\varphi,\quad u\longmapsto w,\quad
+                         v\longmapsto\varphi(E)w^{-1}.\label{h:phi}
+\end{align}
+There are canonical equivalences of $N_0$-modules
+\begin{equation}\label{h:equiv}
+      M(\A)\otimes_{M_0,\mathrm{can}}N_0
+       \ \xrightarrow{\sim}\ N(\A)\
+         \xleftarrow{\sim}\ M(\A)\otimes_{M_0,\Phi}N_0 .
+\end{equation}
+These are natural and symmetric monoidal on smooth proper categories. Indeed the relative invariant with circle action has values in perfect objects of the category of $T_0$-modules with circle action \cite[Propositions 2.5--2.6]{MatBK}. Here perfect means in the thick subcategory generated by the unit. Homotopy fixed points and the Tate construction satisfy Künneth on this subcategory by exactness and the case of the unit. The two monoidal transformations are then equivalences by duality, as in \cite[Proposition 2.7 and (2.7)]{MatBK}. For the second map the localization at $u$ in loc.\ cit.\ is automatic after extension along $\Phi$.
+
+\subsection{Freeness}
+We give the details that permit the use of ordinary matrices over $\mS$ on both sides of \eqref{h:equiv}. It is important here to distinguish rationalization of the circle object from rationalization of its homotopy fixed points.
+
+\begin{lemma}\label{h:free}
+The homotopy of $T(\A)$ is finite graded free over $W[u]$, with reduction modulo $u$ equal to $\HH_*(\A/W)$. The homotopy of $M(\A)$ is finite graded free over $R$ and its base change to $W[u]$ by $v=0$ is $\pi_* T(\A)$.
+\end{lemma}
+\begin{proof}
+Write $T_{\rm abs}$ for $p$-completed absolute topological Hochschild homology. The identities for change of base are
+\begin{align}
+ T(\A)&\simeq T_{\rm abs}(\A)\otimes_{T_{\rm abs}(W)}T_0,\label{h:bc1}\\
+ \HH(\A/W)&\simeq T(\A)\otimes_{T_0}W .\label{h:bc2}
+\end{align}
+They hold with circle action, by the cyclic tensor product formula for relative Hochschild homology, cf.\ \cite[Construction 2.6]{Ma}. In \eqref{h:bc1} one can first omit completions and then complete. The absolute term for $\A$ is perfect as an underlying module over the absolute term for $W$ by dualizability and Künneth before completion, so the displayed tensors after base change need no further completion. The same applies to \eqref{h:bc2}. In particular $T(\A)$ is bounded below.
+
+The augmentation $T_{\rm abs}(W)[1/p]\to K$ is an equivalence by the calculation of absolute topological Hochschild homology of a complete discrete valuation ring \cite[Theorem 4.4]{KN}. Thus \eqref{h:bc1} gives, naturally and with circle action,
+\begin{equation}\label{h:bc3}
+       T(\A)[1/p]\simeq
+            \HH(\A_K/K)\otimes_K T_0[1/p].
+\end{equation}
+The scalar structure on the last factor is the one obtained from the absolute term. This identity concerns the rationalization \emph{after} $p$-completion of the topological invariants.
+
+In the underlying module category $W$ is the cofiber of $u$ on $T_0$. The long exact sequence of \eqref{h:bc2} therefore has segments
+\[
+ \HH_{i+1}(\A/W)\longrightarrow \pi_{i-2}T(\A)
+ \xrightarrow{u} \pi_i T(\A)\longrightarrow
+ \HH_i(\A/W)\longrightarrow\pi_{i-3}T(\A).
+\]
+The outside arrows vanish rationally by \eqref{h:bc3}. Induction from below shows that they vanish integrally, since their targets are free over $W$ by induction. The short exact sequences give freeness over $W$ and lifting a homogeneous basis modulo $u$ gives freeness over $W[u]$.
+
+We claim that $\pi_* M(\A)\to\pi_*T(\A)$ is surjective. Rationally the circle object $\HH(\A_K/K)$ is a finite sum of shifted trivial objects. Indeed degeneration gives homotopy fixed lifts of a homogeneous basis, defining such an equivalence. The homotopy of $T_0[1/p]$ is even. Thus the homotopy fixed point spectral sequence for $T(\A)[1/p]$ degenerates by \eqref{h:bc3}. To apply this observation integrally, compute homotopy fixed points over the finite skeleta $\bbP^n(\CC)$ of $BS^1$. Their spectral sequences have free $W$-terms on the second page, and rationalization commutes with these finite computations. The differential on every subsequent page vanishes by induction, since it vanishes rationally and its target remains torsion-free. The restriction maps between consecutive finite computations are surjective on homotopy by the induced maps on associated gradeds. Passing to the limit gives the claim, without interchanging an infinite limit and rationalization.
+
+Lift the $W[u]$-basis just constructed to these homotopy fixed groups. The lifts give a map from a finite sum of shifts of $T_0$ to $T(\A)$ in $T_0$-modules with circle action, since maps from the equivariant unit compute homotopy fixed points. It is an equivalence on forgetting the action and hence an equivalence. Taking homotopy fixed points proves the assertion.
+\end{proof}
+
+\subsection{Frobenius and the periodic fiber}
+Let $U(\A)$ and $V(\A)$ be the two parity modules over $\mS$ obtained by taking degrees zero and one in
+\begin{equation}\label{h:uv}
+       \big(\pi_* M(\A)\big)[1/u],
+       \qquad \big(\pi_* M(\A)\big)[1/v],
+\end{equation}
+respectively. For parity tensor products we identify degree two with zero by $u^{-1}$ on the first and $v$ on the second. These modules are finite free. We write $U_c,V_c$ for specialization to $z=c$, where $c$ is an algebraic element of positive valuation over $K$, allowing $c=0$. We take values in $\barK$.
+
+\begin{proposition}\label{h:uvmaps}
+The two realizations satisfy the following comparisons, natural for functors and compatible with tensor diagrams.
+\begin{enumerate}
+\item $V\simeq\varphi^* U$ over $\mS$.
+\item $V_c\simeq U_c$ for $c\ne p$.
+\item $V_p\simeq\PPp(\A_K)_{\barK}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{h:free}, scalar extension in \eqref{h:equiv} is computed on homotopy by ordinary tensor product. Formulas \eqref{h:can} and \eqref{h:phi} identify the two sides with $V$ and $\varphi^*U$, using $w^{-1}$ for periodicity. This proves (i).
+
+For (ii) both modules are computed by inverting both $u$ and $v$. The two periodicity operators differ by the scalar $E(c)$, which is nonzero. An isomorphism of the parity tensor conventions is obtained by the identity in degree zero and rescaling degree one by a square root of this scalar or its inverse. Equivalently a homogeneous element of degree $j$ may be rescaled by the $j$-th power of a chosen square root when changing the constant used to identify degree two with zero. This accounts for the product of two odd elements.
+
+For (iii), specializing at $z=p$ after inverting $v$ sets $u=0$. The augmentation $T_0\to W$ gives a map
+\[
+               N_0\longrightarrow W^{tS^1}.
+\]
+On coefficients it is the specialization $z=p$, with $w^{-1}$ going to a unit multiple of the periodicity class. Indeed on homotopy fixed points the map on $\pi_0$ is evaluation at $p$ by the map to $\pi_0T_0$, and $v$ becomes invertible on both Tate terms. The induced map
+\[
+       N(\A)\otimes_{N_0} W^{tS^1}
+              \ \longrightarrow\ \HH(\A/W)^{tS^1}
+\]
+is an equivalence by \eqref{h:bc2}, exactness and perfection with circle action, or by the last paragraph of the proof of Lemma~\ref{h:free}. The periodic groups on the right commute with inverting $p$ since $\HH(\A/W)$ is bounded with finite free homology. In each fixed degree only finitely many filtration quotients contribute, also in the adjacent degrees. Adjusting the periodicity convention as in (ii) gives the assertion for $V$.
+\end{proof}
+
+\section{The orbit on the disk}\label{h:orbit}
+
+Consider a finite tensor diagram over $W$ satisfying the freeness hypothesis on the vertices. We may work with actual functors on the arrows, clearing rational coefficients and listing each of the finitely many summands separately. Choose homogeneous bases as above. The two diagrams $U,V$ are now points over $\mS$ of the same affine space of tensors, equipped with the action of the product $G$ of the general linear groups of the even and odd parts at the vertices. The tensor space and $G$ are defined over $\QQ$ after base change to characteristic zero. We use geometric orbits, so field extensions and square roots of periodicity constants cause no ambiguity.
+
+\begin{lemma}\label{h:many}
+Suppose the specializations of a tensor diagram over $W[[z]]$ at $z=p^{p^i}$ lie in a fixed geometric orbit for infinitely many $i\ge0$. Then the geometric generic diagram lies in this orbit after scalar extension. In particular at most one orbit occurs infinitely often.
+\end{lemma}
+\begin{proof}
+Membership in a prescribed geometric orbit is constructible by the orbit morphism. Over a finite extension of $K$, pull back its finitely many equations and inequations along the diagram. Every nonzero resulting power series is nonzero at all sufficiently late points since the points tend to zero. Thus membership agrees eventually with membership at the geometric generic point.
+\end{proof}
+
+\begin{proposition}\label{h:frobcomparison}
+The geometric orbit of $V_p$ contains the generic diagram and is invariant under every extension of $\sigma$ to $\barK$.
+\end{proposition}
+\begin{proof}
+Write $O_i$ for the geometric orbit of $V_{p^{p^i}}$. By Proposition~\ref{h:uvmaps}
+\[
+   O_i=\sigma\big[U_{p^{p^{i+1}}}\big]=\sigma O_{i+1}.
+\]
+Indeed $p^{p^{i+1}}\ne p$. The diagrams are defined over $K$, on which $\sigma^s=1$. Thus $O_{i+s}=O_i$. Lemma~\ref{h:many} gives $O_0=O_1$, as desired.
+\end{proof}
+
+\subsection{Spreading out}
+We record explicitly the descent used below. A finite tensor diagram over $k$ descends to a finitely generated integral subring $R_0\subset k$ which we may take smooth over $\ZZ$, after inverting finitely many elements. For the categories use the spreading theorem of Toën \cite{ToSp}, as in \cite[proof of Theorem 1.1]{Ma}. The arrows are perfect kernels by duality, hence descend by finite construction. Smoothness and properness are preserved by scalar extension. Hochschild complexes of the vertices are perfect over $R_0$ and commute with scalar extension. We may shrink so that their homology is finite free. This also applies to the indicated tensor products by Künneth.
+
+For a diagram over a number field the construction gives good reduction at all but finitely many places. At an unramified such place of odd residue characteristic the completed base is a ring $W$ as above. Proposition~\ref{h:frobcomparison} applies to its periodic realization and hence, by Theorem~\ref{h:A}, to its Hochschild realization in parity.
+
+\section{Galois conjugacy}\label{h:galois}
+
+\begin{lemma}\label{h:num}
+Suppose the finite tensor diagram is defined over a number field. Its geometric parity orbit is invariant under $\gal(\barQ/\QQ)$.
+\end{lemma}
+\begin{proof}
+Use $\HHp$ and choose a finite Galois extension $L/\QQ$ over which the diagram and the bases of its realization are defined. Spread out over the integers of $L$ away from finitely many primes, as in \S\ref{h:orbit}. For a remaining unramified prime $\mathfrak p$ the completion of the ring of integers is $W(l)$ for the residue field $l$. Arithmetic Frobenius at $\mathfrak p$ acts on $L$ by the restriction of $\sigma$ under this embedding. Proposition~\ref{h:frobcomparison} identifies the orbit with its Frobenius conjugate over an algebraic closure of the completion. The equations for an isomorphism are therefore solvable over $\barQ$ as well. Every element of $\gal(L/\QQ)$ occurs in this way by Chebotarev, allowing all primes above a rational prime \cite[Theorem 28.9]{Cheb}.
+\end{proof}
+
+\begin{lemma}\label{h:graph}
+Let $S$ be an irreducible smooth variety over $\barQ\subset\CC$ and $\bar S$ its conjugate by complex conjugation. The set of pairs
+\[
+                  (s,\bar s),\qquad s\in S(\barQ),
+\]
+is Zariski dense in $S\times\bar S$.
+\end{lemma}
+\begin{proof}
+Work around an algebraic point in an étale coordinate chart. Algebraic points are dense in a small analytic neighborhood, by taking algebraic values in the chart and using that the fibers of an étale map are zero-dimensional. A regular function vanishing on the indicated pairs vanishes on the analytic graph in that neighborhood. In local coordinates it is holomorphic in two independent sets of variables $z,w$ and vanishes for $w=\bar z$. Its Taylor coefficients are zero, as one sees by differentiating in $z$ and $\bar z$ on the graph. This proves the assertion by irreducibility.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{h:C}]
+Use the integral spreading in \S\ref{h:orbit} and take one geometric component $S$ of its characteristic zero base over $\barQ$. Shrink if necessary so the Hochschild tensor spaces are trivialized. The locus in $S\times\bar S$ where the two parity diagrams are geometrically isomorphic is constructible, since it is defined by the existence of changes of basis. By Lemma~\ref{h:num} it contains every pair of Lemma~\ref{h:graph}. Hence it contains a nonempty open.
+
+Fix an algebraic point in the second factor for which the fiber of this open is nonempty. The geometric generic diagram on $S$ is thus isomorphic to a diagram over $\barQ$ whose geometric orbit is Galois invariant. All geometric components of the characteristic zero base are conjugate, since the original base is integral. The same orbit therefore works on all of them. The two embeddings in the theorem give geometric generic points on such components, proving the claim for $\HHp$. Theorem~\ref{h:A} gives it for $\PPp$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{h:B}]
+Apply Theorem~\ref{h:C} to the two vertices with the specified list of arrows. Simultaneous changes of basis do not change the subspace of relations, also when the arrows are tested in just one parity. The relation subspace over $\barQ$ is therefore fixed by every element of $\gal(\barQ/\QQ)$. For instance its reduced row echelon basis has rational entries by uniqueness. Scalar extension and faithful flatness prove the assertion over $k$. The equality with periodic relations follows from Theorem~\ref{h:A}.
+\end{proof}
+
+\subsection{The integer grading}
+\begin{proposition}\label{h:integer}
+The realization of a finite tensor diagram on the integer-graded spaces $\HH_*$ has a representative over $\barQ$. There are only finitely many geometric graded orbits with prescribed dimensions in each degree and a given geometric parity orbit.
+\end{proposition}
+\begin{proof}
+Use the tensor space of \S\ref{h:orbit}. Let $\lambda$ be the cocharacter of $G$ acting with weight $j$ on $\HH_j$ at every vertex. By Theorem~\ref{h:C} the parity orbit $O$ is defined over $\barQ$. A point is integer-graded for the specified degrees if and only if it belongs to $O^\lambda$. Graded changes of basis are the centralizer $G^\lambda$.
+
+Each $G^\lambda$-orbit in $O^\lambda$ is open. In fact, at such a point $x$ the tangent space of the fixed locus is the weight-zero part of $T_xO$. The surjection $\Lie G\to T_xO$ induces a surjection on weight zero, so the tangent space equals that of the centralizer orbit. The latter is smooth in characteristic zero. Its dimension bounds the local dimension of the fixed locus from below and the tangent dimension bounds it from above. Thus the fixed locus is smooth at the point and the locally closed orbit is open there. Quasi-compactness gives finitely many orbits. They are also closed in the fixed locus and each has a $\barQ$-point. The same orbits after scalar extension exhaust the fixed locus over any algebraically closed extension.
+\end{proof}
+
+\begin{corollary}\label{h:field}
+Fix a smooth proper $\C/k$. There is a number field, in an algebraic closure of $k$, containing all coefficients of the characteristic polynomials of the actions of \emph{all} rational endomorphism correspondences on each $\HH_j(\C)$. The polynomials on each parity have rational coefficients.
+\end{corollary}
+\begin{proof}
+By \eqref{h:inj} we can choose a finite rational basis of the homological endomorphism algebra. Apply Proposition~\ref{h:integer} to these arrows and take a common field of definition of the resulting matrices. The parity assertion follows from Theorem~\ref{h:C}.
+\end{proof}
+
+The field in this corollary concerns the integer grading. For example, if the action of an endomorphism on a one-dimensional $\HH_j$ is scalar, the scalar lies in this number field even when $k$ has infinite transcendence degree. Neither the assertion of rationality in parity nor the existence of the number field gives integrality for integral kernels.
+
+\section{Field extension and families}\label{h:family}
+
+\begin{theorem}\label{h:extend}
+Let $k\subset L$ be algebraically closed fields of characteristic zero. The map
+\[
+ \KK_k^{\rm hom}(\C,\D)
+        \longrightarrow \KK_L^{\rm hom}(\C_L,\D_L)
+\]
+is an isomorphism. The same holds for the images of the integral Grothendieck groups.
+\end{theorem}
+\begin{proof}
+Injectivity follows by extension of scalars on Hochschild homology. Spread a kernel over $L$ to a perfect kernel over an integral variety $S/k$. Its Hochschild map between the two constant families defines a morphism to the affine space of parity-preserving linear maps. This follows from relative Hochschild homology and scalar extension, or by taking affine opens in the base and using that the two constant complexes have free homology.
+
+Extend further to an uncountable algebraically closed field $L'$ containing $L$. At every $L'$-point the map is a member of the finite-dimensional \emph{rational} vector space $\KK_{L'}^{\rm hom}(\C_{L'},\D_{L'})$ by \eqref{h:inj}. Thus there are only countably many values. A positive dimensional constructible image over $L'$ has uncountably many points. The image is therefore a single point by irreducibility. Specializing at any $k$-point gives the required kernel, including for the integral statement.
+\end{proof}
+
+\begin{corollary}
+For arbitrary $k$ of characteristic zero there is an equality
+\[
+ \KK_k^{\rm hom}(\C,\D)=
+       \KK_{\bar k}^{\rm hom}(\C_{\bar k},\D_{\bar k})^{\gal(\bar k/k)} .
+\]
+The Galois action on the space on the right before taking invariants factors through a finite quotient.
+\end{corollary}
+\begin{proof}
+A finite basis of the geometric space is represented by rational linear combinations of kernels over a common finite Galois extension. For an invariant class take a representative there, restrict scalars and divide by the degree. The geometric base change of restriction of scalars is the sum of the conjugates, giving the desired class.
+\end{proof}
+
+\begin{theorem}\label{h:families}
+Consider a finite tensor diagram of smooth proper families and relative correspondences over a smooth connected complex variety $S$. The graded Hochschild tensor diagrams at any two complex points are isomorphic.
+\end{theorem}
+
+\begin{proof}
+We recall why periodic homology has a connection compatible with the diagram. Locally take $S=\Spec R'$ and use mixed complexes over $\CC$. For a family $\A$ put $B=\HH(R'/\CC)$, $L=\HH(\A/\CC)$ and $D=B/\Omega^{\ge2}$ in the Hochschild--Kostant--Rosenberg presentation
+\[
+              B=\bigoplus_{i\ge0}\Omega^i_{R'/\CC}[i]
+\]
+with mixed differential $d$. The relative Hochschild complex is $J=L\otimes_B R'$. The square-zero ideal of $D\to R'$ gives a natural triangle of mixed complexes
+\[
+ J\otimes_{R'}\Omega^1_{R'/\CC}[1]\longrightarrow
+ L\otimes_B D\longrightarrow J
+      \xrightarrow{\partial}J\otimes_{R'}\Omega^1_{R'/\CC}[2] .
+\]
+On periodic homology the boundary divided by $t$ gives a connection, choosing the sign giving $d$ on the unit. In fact the boundary on the unit is $t\,d$ and the boundary on a module obeys the Leibniz rule over it. This follows by lifting cycles modulo the square-zero ideal and applying the differential to their product, using free resolutions for derived tensors. The same product rule on exterior products proves tensor compatibility, since the pairings before reduction are defined over $B$ and reduce to the relative Künneth maps. This construction commutes with restrictions and with functors. It suffices here to have a connection, without a flatness assertion.
+
+The relative Hochschild complex is perfect. Consequently the periodic groups in each parity are coherent, by the bounded range in each total degree of the periodic filtration. Formation of the periodic complex commutes with derived restriction to points, since their residue fields are perfect locally. A coherent module with connection over a smooth complex variety is locally free. Indeed its Fitting ideals are stable under derivations by applying the connection to a presentation, and differentiation in local parameters excludes nonzero proper such ideals locally. Thus the periodic groups commute with fiber restriction. Fiberwise degeneration implies that in each parity the sum of the dimensions of the Hochschild groups is constant. Upper semicontinuity gives constancy of each, hence local freeness and base change.
+
+Parallel transport along a piecewise smooth path now identifies the periodic tensor diagrams. By Theorem~\ref{h:A} the parity Hochschild diagrams also have a single orbit. In local graded frames the graded tensor diagrams take values in the fixed locus of the grading cocharacter in this orbit. Its graded orbits are open and closed by the proof of Proposition~\ref{h:integer}. Changing frames preserves each graded orbit. The graded orbit is consequently constant by connectedness.
+\end{proof}
+
+One consequence is constancy of the ranks of all compositions of a prescribed list of relative kernels on each Hochschild group, including all Jordan types for relative endomorphisms. This does not assert that the Hodge filtration is horizontal.
+
+\subsection{Freedom in the splitting}\label{h:choices}
+
+The following result concerns uniqueness only. A single category suffices to distinguish two simultaneous splittings, provided that both choices at that category really extend to the full functor.
+
+\begin{proposition}\label{h:nonunique}
+Let $\lambda_i\in k$ be any algebraically independent collection over $\QQ$, and let $E_i$ be the smooth projective elliptic curve
+\[
+                        y^2=x(x-1)(x-\lambda_i).
+\]
+For each $i$ prescribe an arbitrary complement to $H^0(E_i,\Omega^1_{E_i/k})$ in $H^1_{\rm dR}(E_i/k)$. There is a single splitting in Theorem~\ref{h:A} realizing all those complements on the odd periodic homology of $\Perf(E_i)$. In particular that theorem admits many choices over $\CC$.
+\end{proposition}
+\begin{proof}
+Fix one splitting. The weights in $H^1_{\rm dR}(E_i/k)$ are $1,-1$ by \cite[Proposition 4.1]{Whc}. Write $P_i$ for the line of forms and $M_i$ for the chosen weight $-1$ line. The prescribed complement is the graph of a map $\nu_i\colon M_i\to P_i$. Extend $\nu_i$ by zero on $P_i$.
+
+We seek a natural endomorphism $N$ of $\PPp$ raising weights by two, satisfying the tensor derivation law \eqref{h:euler}, with odd component $\nu_i$ at $\Perf(E_i)$. These are linear conditions. It suffices to solve any finite selection. Put the corresponding categories, arrows and tensor constraints into a finite tensor diagram. Let $H$ be its algebraic group of parity-preserving automorphisms. We claim that the image of $H$ on the indicated elliptic $H^1$'s contains the product of their special linear groups, geometrically.
+
+To check this, descend the finite data to a finitely generated field and embed it in $\CC$. Spread the diagram as in \S\ref{h:orbit} and base change to a smooth connected complex base $S$ containing the chosen point. The map to the product of the Legendre parameter curves is dominant by algebraic independence. The image on fundamental groups has finite index. Indeed take a generically finite multisection, restrict it to a finite étale cover of a dense open and use surjectivity on fundamental groups from that open to the smooth target.
+
+Parallel transport around loops in $S$ preserves the periodic diagram by the proof of Theorem~\ref{h:families}. On each elliptic $H^1$ the connection there is the ordinary Gauss--Manin connection. Indeed the Hochschild--Kostant--Rosenberg map on smooth charts identifies the boundary divided by $t$ with the de Rham boundary modulo products of two base differentials, and this identification glues. In a homology basis the two Legendre monodromies are
+\[
+                    \begin{pmatrix}1&2\\0&1\end{pmatrix},
+                    \qquad \begin{pmatrix}1&0\\-2&1\end{pmatrix}
+\]
+by \cite[pp.~20--21]{CMSP}. Nonzero powers still generate a Zariski dense subgroup of $\mathrm{SL}_2$, since their closures contain the two opposite unipotent subgroups. This applies independently to each factor and also on the dual. The image of an algebraic group homomorphism is closed, proving the claim.
+
+In characteristic zero the induced Lie algebra image therefore contains the product of the trace-zero endomorphisms. Lift the tuple $(\nu_i)$ to $\Lie H$ and take its weight-two component under conjugation by the grading of the fixed splitting. This grading belongs to $H$, and the tuple already has weight two. Membership in $\Lie H$ is exactly the linearized arrow and tensor conditions on $N$. The resulting linear system is thus soluble over an extension, hence over $k$.
+
+As in \S\ref{h:splitting}, solve the entire system by linearity. Then $\exp N$ is a tensor automorphism, a finite sum at each object since the weights are bounded there. It induces the identity on associated gradeds and takes $M_i$ to the prescribed graph. Compose the original splitting with this automorphism.
+\end{proof}
+
+This argument makes no assertion of nonuniqueness at every individual category. For example, on $\Perf(k)$ there is a single weight.
+
+\subsection{Geometricity}
+If a smooth proper $\C$ is admissible in $\Perf(X)$ for a smooth projective $X/k$, the rationality of the relations in Theorem~\ref{h:B} can be seen directly after spreading and embedding a field of definition in $\CC$. Inclusion and projection reduce the assertion to maps induced by algebraic kernels on smooth projective schemes. Their periodic realizations preserve the rational structures from the topological Chern character. The same argument works if the diagonal factors rationally through smooth projective schemes.
+
+For integral kernels geometricity gives an additional restriction. In that case the integral homological image for a pair of geometric categories is finitely generated over $\ZZ$. Indeed over $\CC$ embed both categories in smooth projective schemes and extend a kernel by projection and inclusion. The extended kernels preserve the finitely generated topological $K$-groups modulo torsion and act on periodic homology by the comparison with complexified topological $K$-theory \cite{Bl}. The original action is recovered by the two splittings. Over a general field pass to its algebraic closure, descend the two geometric presentations to an algebraically closed subfield of finite transcendence degree over $\QQ$, and apply Theorem~\ref{h:extend} and an embedding in $\CC$.
+
+Thus failure of finite generation for the integral homological endomorphisms of a smooth proper category would disprove geometricity. Theorem~\ref{h:B} bounds the rank of this group. It leaves open the denominators in a rational basis, even on classes in the numerical radical.
+
+\section{Correspondences in arbitrary degrees}\label{h:graded}
+
+Use nonconnective $K$-theory. For smooth proper categories over $k$, set
+\[
+          \KK^n_k(\C,\D)=K_n(\C^\op\otimes_k\D)_\QQ,\qquad n\in\ZZ .
+\]
+The index is homological. An element $x$ of this group acts with degree $n$ by taking the product with its trace and applying evaluation on the two middle factors. This gives maps
+\begin{equation}\label{h:ngraded}
+ x_H\colon\HH_j(\C)\to\HH_{j+n}(\D),
+ \qquad x_P\colon\HP_j(\C)\to\HP_{j+n}(\D).
+\end{equation}
+For the second map take the trace first in negative cyclic homology. The map preserves the filtration with shift $n$ in the integer indexing of \S\ref{h:splitting}. Its associated graded is the first map, by compatibility of products with reduction modulo $t$. After periodicity we get maps on the parity spaces with parity $n\bmod 2$. We use the usual symmetry signs on shifted tensors.
+
+\begin{mainthm}\label{h:all}
+The splitting in Theorem~\ref{h:A} can be chosen simultaneously for all the arrows \eqref{h:ngraded} in all degrees. Theorems~\ref{h:B} and \ref{h:C} hold for diagrams including these arrows. In particular, if $V_n(\C)$ is the image of the Dennis trace $K_n(\C)_\QQ\to\HH_n(\C/k)$ then
+\begin{equation}\label{h:V}
+      \bigoplus_{n\in\ZZ} V_n(\C)\otimes_\QQ k
+                    \lhook\joinrel\longrightarrow\HH_*(\C/k).
+\end{equation}
+The integral images in Hochschild homology are unchanged by extensions of algebraically closed fields of characteristic zero.
+\end{mainthm}
+
+For clarity the assertion on relations includes a collection of maps in different degrees viewed as maps on parity spaces. On Hochschild homology the relation decomposes by the integer degree shifts. On periodic homology the same decomposition of the relation follows from the simultaneous splitting.
+
+\subsection{Splitting in all degrees}
+In localizing motives an integral class in $\KK^n$ is an arrow
+\[
+                  (\Sigma^n\mathbf 1)\otimes X\longrightarrow Y
+\]
+by duality and \cite[Theorem 5.25]{HSS}. Use the construction of \S\ref{h:splitting} in localizing motives with $\Sigma^n\mathbf 1$ as additional vertices. Replace each $\Fun_k(X,Y)$ by $X^\vee\otimes Y$. The two components of $L$ are the difference between postcomposition and precomposition, and the difference between the two sides of \eqref{h:euler}, respectively. These are maps of motives since composition uses evaluation and insertion of identities uses coevaluation. Their realizations agree with the same formulas by duality. Each new vertex has just one weight, so its lifted operator is necessarily $n$. Naturality and \eqref{h:euler} give
+\[
+                      D_Y x_P-x_P D_X=n x_P .
+\]
+Thus all these maps are homogeneous in a single splitting.
+
+We justify the use of Lemma~\ref{h:lift} here. For the finite diagram defining $L$, spread the categories, then the finitely many integral classes, to a finitely generated subring $R\subset k$. This is possible by continuity of nonconnective $K$-theory. Apply absolute topological Hochschild homology with its cyclotomic structure over $\THh(R)$ to that diagram. It is a symmetric monoidal localizing invariant by the cyclic tensor product formula and localization on underlying spectra \cite[\S II.1]{NScyc}, \cite[Theorems 5.17--5.18]{HSS}. The resulting fiber is dualizable since every vertex is dualizable. On forgetting Frobenius and extending scalars along $\THh(R)\to k$ it gives $\HH(\fib L/k)$ with its circle action. This is the base change for the generators \cite[Construction 2.6]{Ma}, extended by exactness. Thus \cite[Theorem 3.11]{Ma} gives precisely the degeneration needed for the lemma.
+
+\subsection{The shift as a vertex}
+We use the same device for rationality. Adjoin to the diagram the vertices $S=\Sigma\mathbf 1$, $S^\vee=\Sigma^{-1}\mathbf 1$ and the evaluation $S^\vee\otimes S\to\mathbf 1$. Replace every degree-$n$ arrow by the degree-zero arrow $S^{\otimes n}\otimes X\to Y$, using the dual for negative powers.
+
+The comparisons of \S\ref{h:special} apply to this diagram. At a good place the two extra vertices are shifts of the unit, so freeness is automatic. For naturality, start with the absolute cyclotomic realization on localizing motives used above. Before completion the relative construction is
+\[
+             Z\longmapsto\THh(Z)\otimes_{\THh(\sph[z])}\sph[z].
+\]
+The Frobenius is induced by absolute Frobenius and $z\mapsto z^p$ on the second factor, using \cite[Proposition 11.3 and the construction following it]{BMS} and the lax tensor structure of the Tate construction. This formula is natural on modules and thus on every arrow of motives. Completion and the circle constructions preserve this naturality. The same holds for specialization to $V_p$ by the augmentation in Proposition~\ref{h:uvmaps}. This gives the periodic maps \eqref{h:ngraded} since the character is obtained by applying the realization to maps out of the unit.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{h:all}]
+Proposition~\ref{h:frobcomparison} and the argument of \S\ref{h:galois} now give Theorem~\ref{h:C} for the augmented diagram. A change of basis on $S$ acts by a scalar $b$, and evaluation forces $b^{-1}$ on $S^\vee$. In the Hochschild realization we may compose with the grading action by $b^{-j}$ in degree $j$ at every vertex. This fixes all arrows and cancels the scalar on $S$. Thus the original degree-$n$ maps are identified by changes of basis on the original vertices alone. This proves Theorem~\ref{h:C} and hence Theorem~\ref{h:B} in all degrees. For vectors in degree $n$ this gives \eqref{h:V}. To obtain the field extension statement argue as in Theorem~\ref{h:extend}. For an integral class spread over an integral affine parameter scheme, the relative Dennis trace has regular coefficients in the constant Hochschild groups and commutes with specialization. After extension to an uncountable algebraically closed field it takes just countably many values by \eqref{h:V}. Hence it is constant, and specialization proves the integral assertion.
+\end{proof}
+
+\begin{corollary}\label{h:obstr}
+In characteristic zero the trace $K_n(\C)\to\HH_n(\C/k)$ has the same kernel as the periodic character $K_n(\C)\to\HP_n(\C/k)$. If the diagonal of $\C$ factors rationally through smooth projective schemes, both maps vanish for all $n\ne0$.
+\end{corollary}
+\begin{proof}
+The first claim follows from the splitting, applied to a vector with source the unit. For the second claim it suffices by functoriality to treat smooth projective schemes. In negative degrees use regularity. For $n>0$ spread the scheme and the given class to a finitely generated field and embed it in $\CC$. The periodic character factors through topological $K$-theory and is the usual topological character in periodic Betti cohomology under the comparison of \cite[\S4.3 and Proposition 4.32]{Bl}. In each ordinary cohomological degree it is therefore a scalar multiple of a rational class. It also comes from negative cyclic homology in degree $n$, so under the Hodge decomposition it has only components of types $(a,b)$ with $a-b\ge n$. Indeed these are the components of the indicated step of the periodic filtration, by the Hochschild--Kostant--Rosenberg description by forms. A scalar multiple of a rational class in this subspace is zero, by complex conjugation. Faithful base change gives the result over the original field.
+\end{proof}
+
+In particular a single nonzero Dennis trace in \emph{any} nonzero degree would obstruct geometricity even up to rational correspondences. By \eqref{h:V} the direct sum of the rational images in all degrees is finite dimensional over $\QQ$. The dimension bound does not imply the vanishing of these images.
+
+\begin{thebibliography}{AMMN}
+\bibitem[BMS]{BMS} B. Bhatt, M. Morrow and P. Scholze, \bibpaper{1802.03261}{Topological Hochschild homology and integral $p$-adic Hodge theory}
+\bibitem[Bl]{Bl} A. Blanc, \bibpaper{1211.7360}{Topological K-theory of complex noncommutative spaces}
+\bibitem[CMSP]{CMSP} J. Carlson, S. M\"uller-Stach and C. Peters, \href{https://www-fourier.ujf-grenoble.fr/~peters/Books/PeriodBook.f/SecondEdition/PerBook.pdf\#page=32}{\emph{Period Mappings and Period Domains}}, second edition, \S1.1, pp.~20--21.
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[KN]{KN} A. Krause and T. Nikolaus, \bibpaper{1907.03477}{Bökstedt periodicity and quotients of DVRs}
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[Mat]{MatBK} K. Matsumoto, \bibpaper{2309.13654}{Crystalline representations and $p$-adic Hodge theory for non-commutative algebraic varieties}
+\bibitem[NS]{NScyc} T. Nikolaus and P. Scholze, \bibpaper{1707.01799}{On topological cyclic homology}
+\bibitem[Su]{Cheb} A. Sutherland, \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf\#page=6}{\emph{Global class field theory and the Chebotarev density theorem}}, MIT 18.785 (2021), Lecture 28.
+\bibitem[To]{ToSp} B. Toën, \href{https://www.math.univ-toulouse.fr/~btoen/defdgalg.pdf}{Bull. Lond. Math. Soc. \textbf{40} (2008), 642--650}, doi 10.1112/blms/bdn043.
+\bibitem[Wei]{Whc} C. Weibel, \href{https://sites.math.rutgers.edu/~weibel/papers-dir/hodge+hc.pdf}{\emph{The Hodge filtration and cyclic homology}}, $K$-Theory \textbf{12} (1997), 145--164.
+\end{thebibliography}
+\end{document}

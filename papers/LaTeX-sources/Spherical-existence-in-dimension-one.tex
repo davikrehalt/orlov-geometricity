@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Existence of spherical objects}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\UU}{\mathscr U}
+\newcommand{\Ulim}{\prod\nolimits_{\UU}}
+\newcommand{\Ss}{\mathscr S}
+\newcommand{\DD}{\mathscr D}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\ga}{\Gamma}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Indx}{\operatorname{ind}}
+\title[Existence of spherical objects]{Existence of spherical objects in dimension one}
+\hypersetup{pdftitle={Existence of spherical objects in dimension one}}
+\date{}
+\thanks{Preliminary manuscript. We use the sequence of arguments culminating in \cite{EP,OS,AR}. We give the dependence of the classification on the earlier manuscripts explicitly.}
+\begin{document}
+\begin{abstract}
+We propose a proof of the existence of a spherical object in a nonzero smooth proper linear stable category with Serre functor the shift by one over an algebraically closed field of characteristic zero. We close intervals between adjacent returns of an exceptional object in the Ind-completion. The main step is to show that maps of the resulting periodic object through compact objects vanish in every degree. We prove a continuation lemma for complexes of finite bandwidth and apply it at two cuts in a period. This reduces the question to the exclusion of a graded Laurent algebra of self-maps.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Categories are small idempotent-complete linear stable $\infty$-categories unless an Ind-completion or other enlargement is indicated. We use cohomological grading and put $\Hom=\Ext^0$.
+
+\begin{mainthm}\label{pr:main}
+Let $k$ be algebraically closed of characteristic zero. A nonzero smooth proper $k$-linear category $\C$ with Serre functor $[1]$ contains an object $X$ with
+\[
+                           \Map(X,X)\simeq k\oplus k[-1].
+\]
+\end{mainthm}
+
+The assertion concerns the ordinary integer grading. There is no stability condition in the hypotheses. Combining the assertion with the classification in the presence of a spherical object gives the following consequence.
+
+\begin{mainthm}\label{pr:geo}
+Over an algebraically closed field of characteristic zero every indecomposable nonzero smooth proper category with Serre functor $[1]$ is equivalent to $\Perf(E)$ for an elliptic curve $E$. Over any field $k$ of characteristic zero, a smooth proper category whose indecomposable factors over $\bar k$ have Serre functor $[1]$ is an admissible semiorthogonal component of $\Perf(Y)$ for a smooth projective $k$-scheme $Y$. The geometricity conclusion holds also after taking invariants under any finite group of $k$-linear equivalences.
+\end{mainthm}
+\begin{proof}[Deduction from Theorem~\ref{pr:main}]
+Use \cite[Theorem A and Lemma 10.1]{SO} for the algebraically closed assertion. Here the factors over $\bar k$ are the ordinary indecomposable factors after extension of the ground field. Apply Theorem~\ref{pr:main} to each nonzero factor in the hypotheses of \cite[Theorem C]{SO}.
+\end{proof}
+
+We detail the inputs to the proof of Theorem~\ref{pr:main}. Suppose no spherical object exists. Pass to a nonzero indecomposable factor and a countable algebraically closed field of definition as in \cite[Section 2]{AM}. A decomposition into factors terminates since the generator has finite-dimensional degree-zero algebra. For a generator $G$ put
+\[
+         \Lf=\{M\in\Ind\C\mid\dim\Ext^a(G,M)<\infty
+                                                \text{ for all }a\}.
+\]
+We use the same notation after extending coefficients. The two main prior results needed are as follows.
+\begin{enumerate}
+\item By \cite[Theorem A]{EP} there is no $M\in\Lf$ with endomorphism cohomology a Laurent algebra on one generator of nonzero even degree.
+\item The index and stationary arguments of \cite{RB,SI,AM,GS} together with \textup{(i)} put us in the exceptional case of \cite{AR}. By \cite[Theorem A and Section 6]{AR} we have intervals of lengths $L$ tending to infinity, two maps to a common object and a periodic object with a growing gap in its self-extensions. We recall the precise data in Section~\ref{pr:data}.
+\end{enumerate}
+The main point here is to pass from that gap to a statement in all degrees by using the two maps simultaneously. The proof is independent of how rapidly the lengths grow in comparison with the gaps. The classification with a spherical object enters only in Theorem~\ref{pr:geo}.
+\section{Continuation across a cut}\label{pr:continue}
+
+We give an argument about complexes of vector spaces. A complex $C$ on the integer line in this section has terms
+\[
+                        C^j=\prod_{a\in\ZZ} C^j_a .
+\]
+Its differential has bandwidth $w\ge1$, meaning that the output at $a$ uses only the entries at $b$ with $|b-a|\le w$. The same terminology applies to maps and homotopies. It suffices to have these conditions in a fixed finite range about the degrees being considered. A local solution in degree $j$ on an interval is a cochain $z$ with $dz=0$ on that interval. One may extend the cochain arbitrarily away from the entries used. We center a cut at zero and refer to $[-s,s]$ as the strip of radius $s$.
+
+Fix a nonprincipal ultrafilter $\UU$ and a sequence $C_n$ over fields $K_n$, with a common bandwidth in the degrees in use. Use the two complexes over the ultraproduct field
+\[
+            C_{\rm all}=\Ulim C_n,\qquad
+            C_{\loc}^j=\prod_{a\in\ZZ}\big(\Ulim C^j_{n,a}\big).
+\]
+The latter records all fixed finite windows about the cut. There is a short exact sequence
+\begin{equation}\label{pr:split}
+                 0\longrightarrow C_-\oplus C_+
+                      \longrightarrow C_{\rm all}
+                      \longrightarrow C_{\loc}\longrightarrow0 .
+\end{equation}
+Surjectivity follows by choosing a representative at each coordinate. The kernel consists of sequences zero in every fixed strip along $\UU$. It splits by retaining the negative and nonnegative indices separately, giving subcomplexes since the differential has bounded bandwidth. Every sequence of maps of bounded bandwidth respects the sequence and its two kernel summands.
+
+Suppose $H^j(C_n)=H^{j+1}(C_n)=0$ along $\UU$. Exactness of the ultraproduct of vector spaces gives the isomorphism
+\begin{equation}\label{pr:sides}
+                 H^j(C_{\loc})\xrightarrow{\ \sim\ }
+                       H^{j+1}(C_-)\oplus H^{j+1}(C_+).
+\end{equation}
+A class has zero first component precisely if a representative on the local complex lifts to a cochain in $C_{\rm all}$ closed to the left of the cut, including arbitrarily large fixed strips. In detail, start with any lift. Its differential is in the kernel of \eqref{pr:split}. Subtract a primitive of its negative part in $C_-$ if this part is exact. The resulting differential lies in $C_+$. The converse follows by using that lift in the connecting map. The statement for the other side is identical.
+
+Consider now two sequences $A_n,B_n$ of such complexes with identical entries and differentials in strips of radii tending to infinity along $\UU$. Thus $A_{\loc}=B_{\loc}$. We assume the two isomorphisms \eqref{pr:sides} exist. Suppose there is a third sequence $T_n$ with the same vanishing and maps of bounded bandwidth
+\begin{equation}\label{pr:span}
+            A_n\longrightarrow T_n\longleftarrow B_n
+      \qquad\text{or}\qquad
+            A_n\longleftarrow T_n\longrightarrow B_n
+\end{equation}
+inducing the same isomorphism on the local cohomology in degree $j$. A common nonzero scalar difference is allowed. Then the two splittings of $H^j(A_{\loc})$ agree. Indeed each map preserves the two summands by \eqref{pr:split}, and an invertible direct sum map is invertible on each summand. In particular the condition of zero obstruction on either specified side is the same for both complexes.
+
+\begin{lemma}\label{pr:transfer}
+Under these assumptions fix $s>2w$. There is $R>s+4w$ such that for $n$ in a member of $\UU$ the following holds. Let $z$ be a common local solution in radius $R$, of degree $j$. Suppose it can be continued to the left in $A_n$, in the sense that a cochain on $A_n$ agrees with $z$ in radius $R$ and has differential zero at all $a\le R$. Then it can be continued to the left in $B_n$ with agreement and the differential condition in radius $s$. One may interchange the complexes or the two directions.
+\end{lemma}
+\begin{proof}
+If no such $R$ exists, choose failures on radii tending to infinity along $\UU$. For example use the largest failing radius among the first $n$ choices for which the complexes agree with the needed margins, on the union of the failure sets. The input cochains define a cocycle on the common local complex. Its first obstruction vanishes in \eqref{pr:sides} for $A$ and hence for $B$. A lift with differential in $B_+$ agrees in radius $s$ with the prescribed entries and is closed at all indices $a\le s$ along $\UU$. This last assertion follows because a representative of an element of $B_+$ can be taken zero at all negative indices and vanishes in every fixed strip along $\UU$. This contradicts the chosen failures.
+\end{proof}
+
+The version in which the local data are specified only up to a boundary gives the same result. A primitive on the local complex lifts as a cochain by \eqref{pr:split}. In particular only equality of the induced maps on local cohomology in \eqref{pr:span} is needed.
+\section{A periodic complex on the line}\label{pr:line}
+
+Let $Q_n$ be periodic complexes of products with common bandwidth $w$. In each period mark a fixed finite number of cuts, with the distances between consecutive cuts going to infinity along $\UU$. On each segment between consecutive cuts suppose $Q_n$ agrees with a complex on the whole integer line, called the line for the segment, including margins at the two cuts tending to infinity. Use the same lines translated for the repeats. Assume the following in degree zero.
+\begin{enumerate}
+\item Each line has zero cohomology in degrees $-1,0,1$.
+\item At each cut the two neighboring lines satisfy the hypotheses of Lemma~\ref{pr:transfer} in degrees $-1$ and $0$.
+\end{enumerate}
+All assumptions need hold only along $\UU$. Write $Q_{n,c}$ for the finite support subcomplex.
+
+\begin{proposition}\label{pr:zero}
+For $n$ in a member of $\UU$, the map
+\[
+                           H^0(Q_{n,c})\longrightarrow H^0(Q_n)
+\]
+is zero.
+\end{proposition}
+\begin{proof}
+We first describe gluing in a strip. Two closed cochains agreeing in radius $s>2w$ can be joined by using their left and right parts at the cut. The differential is zero across the join since every row meeting both parts is computed on the common strip. The same applies to primitives where their differentials have been prescribed away from the strip.
+
+Fix $s>4w$. Apply Lemma~\ref{pr:transfer} in degree $-1$ with output radius $s$ to obtain a common input radius $R_1$. Choose $a>R_1+6w$. Apply the lemma in degree zero with output radius $a$ to obtain a common input radius $R_0$. Increase the input radii as needed, taking a common choice for both directions and the finitely many cuts. Work on a member of $\UU$ where all the conclusions hold, the margins exceed $R_0+4w$ and the lengths exceed $4R_0+10w$.
+
+Let $z$ be a finite support degree-zero cocycle on $Q_n$. Start at a cut well to the left of its support. There is a continuation of $z$ to the left on the incoming line with agreement in radius $R_0$, namely zero at this first cut. Transfer this continuation to the outgoing line, with agreement in radius $a$. Glue it there to $z$ on the segment up to and including the strip of radius $R_0$ at the next cut. This gives a continuation to the left there on the incoming line, again with agreement in radius $R_0$. Iterating gives continuations to the left at every cut. Starting to the right of the support and going backwards gives the continuations to the right. Transfer once if necessary so that at each cut both continuations use the same line and agree with $z$ in radius $a$.
+
+Joining these two cochains gives a closed cochain on that whole line, equal to $z$ near the cut. By \textup{(i)} it has a primitive there. Subtract its differential from $z$ using only the primitive in radius $a$ about the cut. We can do this at each of the finitely many cuts meeting the support in this radius, with disjoint changes. The new cocycle is zero in radius $a-w$ about every cut. It is a finite sum of cocycles supported on single segments and zero on these strips.
+
+For one such summand extend it by zero on the line for its segment, and take a degree $-1$ primitive there by \textup{(i)}. At the right cut this primitive is closed on the entire side going to the right, including the strip of radius $R_1$. Transfer its continuation to the right to the next line. Glue in the strip of agreement of radius $s$. At the next cut the cochain on this new line already continues to the right and is closed in radius $R_1$. Repeat indefinitely, and do the same to the left at the original left cut. The result is a primitive in the product complex on the repeated segments. Each row of its differential is checked on a single line or in a strip of agreement. Summing these primitives proves the proposition.
+\end{proof}
+
+The conclusion allows primitives of infinite support. Neither a bound on their sizes nor a uniform bound on the number of occupied periods is involved.
+\section{Mapping complexes of finite bandwidth}\label{pr:band}
+
+We recall the presentation used in \cite{IN,DE,GS}. With $A$ the algebra for the generator $G$ use perfect left modules and a retraction
+\[
+             A\xrightarrow{i} B\xrightarrow{r} A,\qquad ri\simeq\id ,
+       \qquad B=(k\langle x_1,\ldots,x_l\rangle,\partial x_s=f_s(x_{<s})).
+\]
+The algebra $B$ is a finite cell $E_1$-algebra. Use words for the fixed composite $ir$. A graded action is a representation of the graded algebra with relations $f_s=0$, regarded as a $B$-module on a complex with zero differential. All the actions in use have finite-dimensional graded pieces. We allow a varying algebraically closed coefficient extension $K/k$.
+
+Use the finite cell $B$-bimodule $F$ of \cite[Lemma 4.1]{DE}, representing extension of the perfect diagonal of $A$ with an extra copy shifted by one. Write
+\begin{equation}\label{pr:matrix}
+           \DD(X,Y)=\Map_{B^e}\big(F,\Map_K(X,Y)\big).
+\end{equation}
+By adjunction the product complex computes $E\oplus E[-1]$ with $E=\Map(i^*X,i^*Y)$. Its finite support subcomplex computes $J\oplus J[-1]$, where $J$ denotes composition through compacts, with the natural map to $E\oplus E[-1]$. In particular the image on cohomology of $J\to E$ consists of maps through compact objects \cite[Section 2]{DE}. In a given degree the matrix entries in \eqref{pr:matrix} are a finite number of maps
+\[
+                       X^a\longrightarrow Y^{a+c}
+\]
+at each index $a$, with $c$ bounded in any fixed finite range of cohomological degrees. The differential uses finitely many words of left and right multiplication. This gives bandwidth independent of the dimensions and of shifts of the modules, using the grading of the shifted module as its own grading. Agreement of both actions on a strip gives agreement of complexes with a fixed loss of radius. Simultaneous translation by an even integer simply translates the complex.
+
+We will need comparison maps which are invertible only near a cut. Let $X,Y$ have actions $\rho,\sigma$. A degree-zero morphism is represented by matrices $g$ in degree zero and $h_s$ of degree $|x_s|-1$, satisfying
+\begin{equation}\label{pr:deriv}
+       \sigma(x_s)g-g\rho(x_s)=h(f_s),\qquad
+       h(ab)=h(a)\rho(b)+(-1)^{|a|}\sigma(a)h(b),\qquad h(x_s)=h_s .
+\end{equation}
+These are the cocycle equations in the cone description obtained from the two free terms of the diagonal of $B$ in \cite[Lemma 3.1]{IN}. In this description maps differing by a coboundary represent the same class and conversely. The coboundary equations also use finitely many words. We use two facts about this calculation.
+
+\begin{lemma}\label{pr:bounded}
+A comparison \eqref{pr:deriv} gives cochain maps on $\DD$ of bounded bandwidth, in either variance, with any other graded action as second input to the construction. The formulas in a fixed finite range are local with a uniform radius. For sequences of these maps, if $g$ is invertible on strips of radii tending to infinity along $\UU$, the induced map on the local complexes of Section~\ref{pr:continue} is an equivalence. The strip here is centered at the grading under comparison, allowing for the shifts in the other input.
+\end{lemma}
+\begin{proof}
+Use the complex $V=X\oplus Y\oplus Y[-1]$ with
+\[
+       d(x,y,z)=(0,0,y-gx),\qquad
+       x_s(x,y,z)=(\rho(x_s)x,\sigma(x_s)y,
+                                  h_s x+(-1)^{|x_s|}\sigma(x_s)z).
+\]
+Equation \eqref{pr:deriv} is the assertion that the differential of this operator is the action of $f_s$. The projections to $X,Y$ give strict maps. The first projection is an equivalence with contractible kernel over vector spaces. It therefore supplies the inverse arrow in the diagram $X\leftarrow V\to Y$. This diagram represents the comparison in \eqref{pr:deriv}. Indeed the section on graded complexes sends $x$ to $(x,gx,0)$, and its failure to commute with $x_s$ has second component $\sigma(x_s)g-g\rho(x_s)$ and third component $h_s$. Contracting the kernel sends the latter to the second component. This is precisely the lift on the generator $\delta x_s$ in the free resolution, with the sign convention of \eqref{pr:deriv}.
+
+For the first projection on applying $\DD$, choose the inverse given by the bounded contraction in \cite[Lemma 3.1]{GS}. Explicitly, on the cone the finite cell filtration of $F$ gives successive complexes contracted by the vector space formulas. If $H$ is the sum of the contractions with respect to a graded splitting, $dH+Hd=1+N$ with $N$ strictly triangular. Thus $H(1+N)^{-1}$ contracts the cone, using a finite sum of powers. Its blocks give cochain inverses and homotopies. This construction is local with fixed bandwidth. Compose with the second projection in the appropriate variance. On every fixed strip in the local complex the second projection also admits the calculation just given, since $g^{-1}$ exists on every required enlargement along $\UU$. Use the splitting $y\mapsto(g^{-1}y,y,0)$ there. The formulas give the inverse and homotopies on the local complex. No bound on the dimensions in the other input is necessary.
+\end{proof}
+
+The lemma applies to sequences where both inputs are shifted. For example, in $\DD(X,Y[t])$ a cut at index $a$ uses the source matrices near $a$ and target matrices of the unshifted $Y$ near $a+t$. All radius losses in the lemma are independent of $t$.
+\section{A common comparison at the returns}\label{pr:data}
+
+We use the sequence of \cite[Theorem A]{AR} in the setting of Section 1. Suppress the sequence index. The coefficient fields may vary. The even positive lengths $L$ tend to infinity, with integers $b\to\infty$, $L>10b$. The data consist of the following.
+\begin{enumerate}
+\item There is a graded action $Z$ such that $M=i^*Z$ is exceptional, $\Ext^*(M,M)=K$. The actions $Z$ and $Z[L]$ agree on strips about zero of radii tending to infinity. Their common limit by degreewise ultraproduct is $Z_*$ with $i^*Z_*$ exceptional.
+\item There is $D\in\Lf$ with maps $p\colon M\to D$, $q\colon M[L]\to D$, both invertible on $\Ext^a(G,-)$ for $|a|\le b$, and
+\begin{equation}\label{pr:arc}
+            \Hom(M[j],D)=0,\qquad\Hom(D,M[j+1])=0
+                                                \qquad(0<j<L).
+\end{equation}
+\item Repeat the interval $[0,L)$ of $Z$ and restrict along $i$. The periodic object $P$ in $\C_K\otimes\Perf(K[u,u^{-1}])$, $|u|=-L$, has primitive nonzero index and satisfies
+\begin{equation}\label{pr:gap}
+               \dim\Ext^j(P,P)={\bf1}_{j=0}+{\bf1}_{j=1}
+                                      \qquad(-b\le j\le b+1).
+\end{equation}
+\end{enumerate}
+
+For the comparison choose the action $X=(ir)^*Z$ on the same graded space. Thus $X$ represents $r^*M$ by a fixed natural identification, and $X[L]$ represents $r^*(M[L])$. The agreement of the strips persists since $ir$ uses fixed words. The periodic repeat of $X$ is the image of the repeat of $Z$ by the same operation for large $b$. Indeed all the words crossing a cut are evaluated in the common strip. After restriction by $i$ this gives the same periodic object by the retraction. Choose a graded action $Y$ representing $r^*D$.
+
+\begin{lemma}\label{pr:same}
+For $X\to Y$ and $X[L]\to Y$ one can choose comparisons \eqref{pr:deriv} of $r^*p,r^*q$, allowing a scalar multiple of the latter, which agree on strips of radii tending to infinity along $\UU$. Their maps $g$ are invertible on these strips after decreasing the radii if necessary.
+\end{lemma}
+\begin{proof}
+At each fixed degree the dimensions of $Z$ and $Z[L]$ stay bounded along $\UU$ by construction in \cite[Section 6]{AR}. The same holds for $Y$ since the two maps induce isomorphisms on the specified cohomology. In the exact degreewise ultraproduct of \cite[Section 2]{AR}, $p,q$ give two equivalences from the same $i^*Z_*$ to the same object. They are proportional by exceptionality. Rescale $q$ by a sequence representing the needed nonzero scalar.
+
+Restriction along $r$ commutes with this ultraproduct, by the functoriality of the action on the underlying complexes in the algebra. The chosen word representative of $ir$ and its natural identification with the composite give the same identification on the two identical limit actions. Thus the ultraproduct comparisons represent equal classes of maps of $B$-modules. For precision, the comparison matrices in the ultraproduct represent the ultraproduct of the given maps by the explicit diagram $X\leftarrow V\to Y$ of Lemma~\ref{pr:bounded}. The same choices of $Y$ are used on the two sides.
+
+The difference of the two limit cocycles in the comparison complex is therefore a boundary. Choose a primitive there. Its entries on any fixed strip with all necessary margins are represented by sequences of matrices. The equations for that strip hold along $\UU$, since every row uses finitely many entries. We may thus change one comparison by a coboundary to make them identical on the strip. Indeed extend the entries of the primitive by zero outside the enlarged strip, using agreement of $X$ and $X[L]$ there. Taking strips tending to infinity along $\UU$ by diagonal choice proves the assertion. The maps on underlying cohomology are unchanged by these corrections.
+\end{proof}
+
+This argument arranges agreement of the homotopies on the generators as well as agreement of the maps of graded spaces. Thus Lemma~\ref{pr:bounded} supplies equal comparisons on the local complexes even if the dimensions of the other input grow without bound.
+\section{The two cuts and the contradiction}\label{pr:conclusion}
+
+Let $X_{\per}$ be the repeated action of Section~\ref{pr:data} and $U=i^*X_{\per}$ the underlying object obtained by forgetting periodicity. Consider integers $t$ depending on the sequence index with
+\[
+                             t\longrightarrow\infty,\qquad
+                             L-t\longrightarrow\infty .
+\]
+Apply Proposition~\ref{pr:zero} to the periodic product complexes
+\[
+                             Q=\DD(X_{\per},X_{\per}[t]).
+\]
+In a period $[0,L)$ there are two segments. With the grading of the source as the line coordinate $a$, their respective complexes on the whole line are
+\begin{equation}\label{pr:segments}
+ \begin{array}{c|c}
+      0\le a<L-t     & \DD(X,X[t])\\
+      L-t\le a<L     & \DD(X,X[t-L]).
+ \end{array}
+\end{equation}
+In fact in the first segment both coordinates $a,a+t$ lie in the chosen interval, and in the second the target coordinate is reduced by $L$. For the bounded offsets in \eqref{pr:matrix} use the agreement on the strips at $0,L$. The margins of agreement with each of the two lines in \eqref{pr:segments} tend to infinity, after reducing them to less than a third of the shorter segment. The two lines have zero cohomology in degrees $-1,0,1$ by exceptionality of $M$, since their cohomology in degree $j$ uses $\Ext^{t+j}(M,M)$ and $\Ext^{t+j-1}(M,M)$ or the same groups with $t-L$ in place of $t$.
+
+At $a=L-t$ we have the diagram
+\[
+                 \DD(X,X[t])\longrightarrow\DD(X,Y[t-L])
+                         \longleftarrow\DD(X,X[t-L])
+\]
+from $q,p$ respectively. Indeed $X[t]=X[L][t-L]$. The cohomology of the middle term in degrees $-1,0,1$ is zero by the first part of \eqref{pr:arc}. The groups used are
+\[
+                         \Hom(M[L-t-j],D),\qquad -2\le j\le1 .
+\]
+At the cut $a=0$ translate the preceding second segment by the even period, obtaining the line $\DD(X[L],X[t])$ there. The diagram at this cut is
+\[
+                 \DD(X[L],X[t])\longleftarrow\DD(Y,X[t])
+                              \longrightarrow\DD(X,X[t])
+\]
+again using $q,p$, this time by precomposition. The groups used in the middle term are
+\[
+                         \Hom(D,M[t+j]),\qquad -2\le j\le1 ,
+\]
+zero by the second part of \eqref{pr:arc}. At both cuts Lemmas~\ref{pr:bounded} and~\ref{pr:same} identify the two comparison maps on local cohomology and show they are invertible there. In the first diagram the comparison in the target is centered at $a+t-L=0$, in the second the comparison in the source is centered at $a=0$. Thus the hypotheses of Proposition~\ref{pr:zero} hold with bandwidth independent of $t$.
+
+It follows that along $\UU$ every map $U\to U[t]$ through a compact object is zero. Indeed this is a summand of the assertion about finite support in Proposition~\ref{pr:zero}, by \eqref{pr:matrix}. Consequently along $\UU$ the same assertion holds simultaneously for all $b<t<L-b$. Otherwise choose a failing $t$ at each index of a member of $\UU$, and use the argument just given with that sequence.
+
+\begin{proof}[Proof of Theorem~\ref{pr:main}]
+Choose one of the returns for which this simultaneous conclusion holds. By \eqref{pr:gap} and \cite[Proposition 5.1]{OD},
+\[
+                      \End(U)=K,\qquad
+                      \Ext^j(U,U)=0\quad(0<|j|\le b).
+\]
+The input to that proposition is a periodic object of primitive nonzero index with scalar endomorphisms and the given gap. In degree zero the identity cannot factor through a compact, since $U$ is nonzero and periodic. By periodicity and the preceding argument we obtain
+\[
+           U\longrightarrow T\longrightarrow U[j]\quad
+                        \text{has zero composite for every }
+                        T\in\C_K,\ j\in\ZZ .
+\]
+Apply \cite[Theorem A]{DE} to the uniform distribution on the finite orbit of the periodic matrix action under translation by two. Its hypothesis is exactly this vanishing, which is invariant by translation. Since $\End(U)=K$, the object is indecomposable. Its periodicity now forces its graded endomorphism algebra to be Laurent on a generator of nonzero even degree.
+
+This contradicts \cite[Theorem A]{EP} over $K$, proving Theorem~\ref{pr:main}.
+\end{proof}
+
+The inference from the periodic object uses the map from finite support to unrestricted cochains. We have made no assertion that every periodic cochain can be extended, with its specified values, to a cocycle before repetition. The argument also gives no classification for a general Serre functor.
+\begin{thebibliography}{AM}
+\bibitem[AM]{AM} \emph{Attainment of the periodic minimum in Calabi--Yau dimension one}, preliminary manuscript 63.
+\bibitem[AR]{AR} \emph{Adjacent returns in dimension one}, preliminary manuscript 72.
+\bibitem[DE]{DE} \emph{Duality at the ends in Calabi--Yau dimension one}, preliminary manuscript 62.
+\bibitem[EP]{EP} \emph{Excluding a periodic test in dimension one}, preliminary manuscript 70.
+\bibitem[GS]{GS} \emph{Gaps in periodic self-extensions in dimension one}, preliminary manuscript 64.
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[IN]{IN} \emph{A finite interval for negative $K$-theory}, preliminary manuscript 46.
+\bibitem[NT]{NT} \emph{The first negative trace and geometricity in Calabi--Yau dimension one}, preliminary manuscript 56.
+\bibitem[OD]{OD} \emph{One-dimensional tests in Calabi--Yau dimension one}, preliminary manuscript 65.
+\bibitem[OS]{OS} \emph{The order of the shifts in dimension one}, preliminary manuscript 71.
+\bibitem[RB]{RB} \emph{A rank bound for the first negative group in Calabi--Yau dimension one}, preliminary manuscript 60.
+\bibitem[SI]{SI} \emph{The size of a periodic index in Calabi--Yau dimension one}, preliminary manuscript 61.
+\bibitem[SO]{SO} \emph{Spherical objects in Calabi--Yau dimension one}, preliminary manuscript 52.
+\end{thebibliography}
+\end{document}

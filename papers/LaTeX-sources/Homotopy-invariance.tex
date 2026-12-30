@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Homotopy invariance for smooth proper categories}
+\newcommand{\Mot}{\operatorname{Mot}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\THH}{\mathrm{THH}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Cyc}{\operatorname{CycSp}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\For}{\operatorname{For}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\NN}{\mathrm N}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\smo}{\mathrm{sp}}
+\newcommand{\Lin}{\operatorname{Lin}}
+\title[Homotopy invariance for smooth proper categories]{Homotopy invariance of algebraic $K$-theory\\ for smooth proper linear categories}
+\hypersetup{pdftitle={Homotopy invariance of algebraic K-theory for smooth proper linear categories}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We prove integral homotopy invariance of nonconnective algebraic $K$-theory for smooth proper linear stable categories over a field of characteristic zero. More generally, over a connective commutative rational algebra $R$, extension of coefficients by a smooth proper category acts on the polynomial defect of a finitary localizing invariant by tensoring with absolute Hochschild homology over $\HH(R/\QQ)$. The proof combines the resolution of Levy--Sosnilo with Efimov's calculation of maps out of the reduced affine line in localizing motives. We give applications to correspondences and the integral diagonal.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $\C[t]=\C\otimes_R\Perf(R[t])$, with $t$ a central variable. All categories are small idempotent-complete linear stable $\infty$-categories. By $K$ we mean nonconnective algebraic $K$-theory.
+
+\begin{mainthm}\label{i:reg}
+Let $k$ be a field of characteristic zero and let $\C$ be smooth and proper over $k$. Then for every $n\ge0$ the natural maps
+\[
+             K(\C)\longrightarrow K(\C[t_1,\ldots,t_n]),
+        \qquad K(\C)\longrightarrow \KH(\C)
+\]
+are equivalences.
+\end{mainthm}
+
+Here $\KH$ is homotopy $K$-theory, given by realization on the algebraic simplices. There is no assumption on the existence of a bounded $t$-structure, a stability condition or an embedding into a category of sheaves. In particular the theorem applies to the endomorphism category $\C^\op\otimes_k\C$. For a field of characteristic $p>0$, the conclusion with $p$ inverted holds for all linear categories by \cite[Theorem 5.6]{SoA}.
+
+We establish a formula for the defect of polynomial invariance. Let $R$ be a connective commutative $\QQ$-algebra, possibly with higher homotopy, and let $E$ be a finitary localizing invariant of $R$-linear categories with values in spectra. Set
+\[
+         \NN E(\T)=\fib\big(E(\T[t])\xrightarrow{t=0} E(\T)\big),
+       \qquad B=\HH(R/\QQ).
+\]
+Thus $B$ is a commutative algebra in spectra. In the statement below the circle action is forgotten.
+
+\begin{mainthm}\label{i:formula}
+The spectrum $\NN E(\T)$ admits a natural $B$-module structure. For every smooth proper $R$-linear $\C$ and every $R$-linear $\T$ there is an equivalence
+\begin{equation}\label{i:eq}
+          \NN E(\C\otimes_R\T)\simeq
+                \HH(\C/\QQ)\otimes_B\NN E(\T),
+\end{equation}
+natural in $\C$ and $\T$.
+\end{mainthm}
+
+For example if $k$ is algebraic over $\QQ$, $B=k$ and the right side of \eqref{i:eq} is the tensor product over $k$ with $\HH(\C/k)$. Even over a field of infinite transcendence degree, vanishing for $\T$ implies vanishing for $\C\otimes_R\T$. This implication already proves Theorem~\ref{i:reg}, by taking $\T$ to be a polynomial algebra and using ordinary homotopy invariance for regular rings \cite{Qu}. More generally, it proves the same assertion over every commutative $\QQ$-algebra which is $K$-regular.
+
+The proof works in two steps. First the functor of absolute Hochschild homology with circle action is fully faithful on the motives of smooth proper categories tensored with the reduced affine line. Second the effect of this tensor on a Hochschild complex, in characteristic zero, depends functorially only on its underlying module. This permits a finite construction even though the reduced affine line need not be compact. We give the details, including the change of base in the first step.
+
+The theorem leaves open whether $K_i(\C)=0$ for $i<0$. It identifies these groups integrally with the corresponding homotopy $K$-groups in characteristic zero. Section~\ref{i:cor} concerns the effect of the same comparison on the geometricity problem.
+
+\section{Connective representatives in motives}\label{i:conn}
+
+Write $U\colon\mathrm{Cat}^{\mathrm{perf}}\to\Mot$ for the universal finitary localizing invariant over the sphere and $U_R\colon\mathrm{Cat}^{\mathrm{perf}}_R\to\Mot_R$ for its $R$-linear version. We use \cite{BGT, HSS}, in particular \cite[Theorems 5.17, 5.18 and 5.25]{HSS}. We write $U_R(A)$ for $U_R(\Perf(A))$. We use homological indexing for connectivity.
+
+\begin{lemma}\label{i:connlem}
+Let $R$ be a connective commutative ring spectrum. If $\D$ is smooth proper over $R$, there are $a\ge0$ and a connective associative ring spectrum $A$ with
+\[
+                           \Sigma^a U(\D)\simeq U(A).
+\]
+Here we forget the $R$-linear structure. In fact $\D$ has a $c$-structure in the sense of \cite{LevS}.
+\end{lemma}
+\begin{proof}
+We give the argument also used over a field in \cite{NL}. Choose a generator $g$ of $\D$. For existence, take the sum of the finitely many output objects in a construction of the diagonal from exterior products. On evaluating at a compact object the coefficients are perfect $R$-modules by properness. The zero category can be omitted. Let $\D_{\le0}$ be generated by $g$ under finite limits, extensions and retracts. The weight structure on $\Ind(\D)$ generated by this subcategory satisfies
+\[
+              x\in\Ind(\D)_{w\ge0}
+       \quad\Longleftrightarrow\quad \Map_\D(g,x)\text{ is connective}.
+\]
+This is orthogonality to the strictly negative shifts of $g$. The mapping spectrum here is naturally an $R$-module. The pre-$c$-structure condition follows since $\End(g)$ is bounded below, say $(-b)$-connective for $b\ge0$, and $g$ generates the compacts.
+
+By smoothness there is $d\ge0$ such that the diagonal can be built by finite sums, extensions and retracts from the bimodules corresponding to
+\[
+                x\longmapsto\Map_\D(g,x)\otimes_R g[j],
+                  \qquad j\ge-d .
+\]
+Indeed $g^\op\boxtimes g$ generates the category of perfect bimodules. In a finite construction one moves shifts to this generator, expressing a cofiber as an extension. Evaluate the resulting formula for the identity on $\Ind(\D)$, by colimit extension.
+
+Let $V$ be the finite sum, extension and retract closure of the $g[j]$, $j\ge-d$. It is closed under suspension and finite colimits. Its filtered colimit closure $\Ind(V)\subset\Ind(\D)$ is closed under all colimits, extensions and retracts. For extensions with a compact quotient in $V$, factor the connecting map through the suspension of a finite stage of a filtered presentation of the subobject. This expresses the extension as a filtered colimit of extensions in $V$. Pullback along a filtered presentation of the quotient gives the general case. Closure under retracts follows by telescopes.
+
+A connective $R$-module belongs to the colimit closure of $R$ in modules. For example one can attach free cells successively in nonnegative degrees to map to it by an equivalence, first covering $\pi_0$ and then killing the lowest homotopy of the fiber at each stage. It follows, by evaluating the diagonal construction above, that
+\[
+             \Ind(\D)_{w\ge0}\ \subset\ \Ind(V),
+     \qquad V\subset \Ind(\D)_{w\ge-d-b}.
+\]
+Every transition in such a presentation kills weights $\le-d-b-1$, since its target lies in $V$. By \cite[Lemma 3.2 and Definition 3.4]{LevS} this gives a $c$-structure of width at most $d+b$. Apply \cite[Proposition 5.3]{LevS} to $U$. The intermediate terms in the resolution admit the countable sum endofunctor and vanish by the swindle. The last term is the perfect category of a connective algebra.
+\end{proof}
+
+The lemma is used only for smooth proper categories and their tensor products. In particular we never require a multiplicative choice of the algebra $A$, or functoriality of this choice in all exact functors.
+
+\section{Maps from the reduced affine line}\label{i:maps}
+
+Put
+\[
+    L=\fib\big(U(\Sph[t])\longrightarrow U(\Sph)\big),\qquad
+    L_R=\fib\big(U_R(R[t])\longrightarrow U_R(R)\big).
+\]
+Here $\Sph[t]=\Sph[\mathbb N]$ is the monoid algebra, so this is the flat affine line. Evaluation at zero is split by constants. Denote by $H$ the functor $\THH$ with its cyclotomic structure on absolute motives. We shall use Efimov's calculation in the following form.
+
+\begin{proposition}[Efimov]\label{i:ef}
+For any $Y$ in the thick subcategory of $\Mot$ generated by $U(A)$ for connective associative ring spectra $A$, the map
+\begin{equation}\label{i:efmap}
+          \Map_{\Mot}(L,Y)\longrightarrow
+                          \Map_{\Cyc}(H(L),H(Y))
+\end{equation}
+is an equivalence.
+\end{proposition}
+\begin{proof}
+For $Y=U(A)$ use \cite[Theorem 9.1 and proof of Proposition 9.4]{EfM}, with first tensor power and target $U(A)$. In that proof the comparison is the loop of the inverse limit of relative cyclotomic traces for $A[x]/(x^n)\to A$, using the flat truncated polynomial algebra. Each trace is an equivalence by the nilpotent comparison theorem. Exactness in $Y$ gives the assertion on the thick closure.
+\end{proof}
+
+If $Z$ is a cyclotomic spectrum with rational underlying spectrum, the space of cyclotomic conditions on a circle-equivariant map to $Z$ is contractible. Indeed each target $Z^{tC_p}$ vanishes by finite group averaging. Thus for any $W$,
+\begin{equation}\label{i:rat}
+     \Map_{\Cyc}(W,Z)\simeq
+             \Map_{\Mod_\QQ^{BS^1}}(W\otimes\QQ,Z)
+\end{equation}
+on forgetting to spectra with circle action and rationalizing the source \cite{NScyc}. For a rational linear category $\T$ the underlying circle complex of $H(U(\T))$ identifies with $\HH(\T/\QQ)$ by the cyclic bar construction. In particular put
+\[
+ M=H(L)\otimes\QQ
+   =\fib\big(\HH(\QQ[t]/\QQ)\longrightarrow\QQ\big)
+          \quad\text{in }\Mod_\QQ^{BS^1}.
+\]
+
+\subsection{The change of base}
+
+Assume henceforth that $R$ is a connective commutative rational algebra. There is an adjunction
+\begin{equation}\label{i:adj}
+                (-)_R\colon\Mot\ \rightleftarrows\ \Mot_R:\res
+\end{equation}
+induced by scalar extension and restriction of scalars, with $L_R=(L)_R$. In fact both functors on categories preserve filtered colimits and localization sequences. For restriction, filtered colimits are formed on underlying categories, and a linear Verdier quotient is the underlying Verdier quotient with its descended action. The unit and counit therefore descend to transformations by the universal property of localizing motives. The triangle identities hold there by the same property. In particular $\res U_R(\T)=U(\T)$ with the $R$-action forgotten. The functor $(-)_R$ is symmetric monoidal.
+
+Use the symmetric monoidal functor
+\[
+       H_R\colon \Mot_R\longrightarrow\Mod_B(\Mod_\QQ^{BS^1}),
+       \qquad H_R(U_R(\T))=\HH(\T/\QQ),
+\]
+where $B$ now carries its circle action. We recall that the tensor formula is
+\begin{equation}\label{i:mon}
+   \HH(\C\otimes_R\D\,/\,\QQ)\simeq
+             \HH(\C/\QQ)\otimes_B\HH(\D/\QQ).
+\end{equation}
+It follows from the symmetric monoidal Hochschild construction \cite[Corollary 6.11 and Remark 6.12]{HSS}. Equivalently for algebras, compute relative tensor by the two-sided bar over $R$ and apply the Hochschild cyclic bar over $\QQ$. The latter commutes with these realizations by the diagonal formula for sifted colimits. The result is the two-sided bar over $B$, with its circle action. Passing to finite lists of objects suffices for categories by filtered colimits and Morita invariance. The natural maps are the monoidal comparison maps, so the formula extends to motives. In particular
+\begin{equation}\label{i:LR}
+                   H_R(L_R)=B\otimes_\QQ M .
+\end{equation}
+
+\begin{lemma}\label{i:ff}
+On the thick subcategory
+\[
+     \mathcal W_R=\thick\{L_R\otimes U_R(\C)\mid
+                             \C \text{ smooth proper over }R\}
+                    \subset\Mot_R
+\]
+the functor $H_R$ is fully faithful.
+\end{lemma}
+
+\begin{proof}
+It suffices to prove the mapping spectrum comparison on a pair of the indicated generators associated to $\C,\D$. By duality for $\C$ and the adjunction \eqref{i:adj}, the source of the comparison identifies with
+\begin{equation}\label{i:absmaps}
+                \Map_{\Mot}\big(L,L\otimes U(\C^\op\otimes_R\D)\big).
+\end{equation}
+For the target of the inner pair here one uses
+\[
+             \res\big(L_R\otimes U_R(\T)\big)
+                      = L\otimes U(\T),
+\]
+which follows directly from the polynomial algebra description on taking the reduced summand. Since $\C^\op\otimes_R\D$ is smooth proper over $R$, its absolute motive is a desuspension of $U(A)$ as in Lemma~\ref{i:connlem}. Then $L\otimes U(A)$ is a summand of $U(A[t])$, with $A[t]$ connective. Thus Proposition~\ref{i:ef} applies to \eqref{i:absmaps}.
+
+By \eqref{i:rat} the result is
+\begin{equation}\label{i:equivmaps}
+        \Map_{\Mod_\QQ^{BS^1}}\big(M,
+              M\otimes_\QQ\HH(\C^\op\otimes_R\D\,/\,\QQ)\big).
+\end{equation}
+Here the reduced polynomial summand in the second entry can be computed by ordinary Hochschild Künneth over $\QQ$. Now \eqref{i:LR}, extension of scalars along $\QQ\to B$ in circle complexes and duality for $H_R(U_R(\C))$ identify \eqref{i:equivmaps} with the mapping spectrum in $B$-modules with circle action between the two indicated images. These identifications give the map induced by $H_R$. Indeed the unit of \eqref{i:adj} acts on the Hochschild complex of the reduced line by $M\to B\otimes_\QQ M$, and the evaluation and coevaluation for $\C$ become the duality maps by \eqref{i:mon}. This proves the lemma.
+\end{proof}
+
+\begin{remark}
+The two appearances of rational coefficients in this proof concern the target of \eqref{i:efmap} and the Hochschild construction. The motive $L_R$ and the source of \eqref{i:efmap} have not been rationalized. In particular a retract obtained by full faithfulness here is an integral retract.
+\end{remark}
+
+\section{The free circle calculation}\label{i:free}
+
+Write
+\[
+   \For\colon\Mod_B(\Mod_\QQ^{BS^1})\longrightarrow\Mod_B
+\]
+for the forgetful functor and $\Lin$ for its left adjoint. The target uses the underlying commutative algebra of $B$. There is a natural equivalence
+\begin{equation}\label{i:ind}
+     \Lin(\For V)\simeq \QQ[S^1]\otimes_\QQ V,
+\end{equation}
+where $\QQ[S^1]$ denotes rational chains with the translation action and the right side has the diagonal action. The $B$-action on the right is through $V$. To verify \eqref{i:ind}, induction forms the sum indexed by the space $S^1$ of the transports of the underlying $B$-module. The equivariant structure on $V$ identifies the transport over $g$ with $V$ by its action map for $g$. Under these identifications the translation becomes the diagonal action. This argument allows a nontrivial action of the circle on $B$.
+
+\begin{lemma}\label{i:freelem}
+In circle complexes over $\QQ$ one has
+\[
+                 M\simeq \bigoplus_{r\ge1}\QQ[S^1].
+\]
+\end{lemma}
+\begin{proof}
+Give $t$ weight one. By the Hochschild--Kostant--Rosenberg calculation the weight $r$ part, $r>0$, has homology $\QQ t^r$ in degree zero and $\QQ t^{r-1}dt$ in degree one and no other homology. The degree-one class of the circle operates by the Connes operator. It sends $t^r$ to $rt^{r-1}dt$. Therefore the map from the free circle complex given by $t^r$ is an equivalence on underlying complexes, hence an equivalence in circle complexes. The weight zero part is removed by reduction.
+\end{proof}
+
+Consider the exact functor
+\begin{equation}\label{i:F}
+       J\colon\Perf(B)\longrightarrow\Mod_B(\Mod_\QQ^{BS^1}),
+                 \qquad W\longmapsto\bigoplus_{r\ge1}\Lin(W).
+\end{equation}
+By \eqref{i:ind} and Lemma~\ref{i:freelem} one has $J(B)\simeq H_R(L_R)$ and
+\begin{equation}\label{i:J}
+              J(\For V)\simeq M\otimes_\QQ V
+\end{equation}
+for all $V$ with perfect underlying $B$-module. In particular \eqref{i:J} applies to $V=H_R(U_R(\C))$ for every smooth proper $\C$, since this object is dualizable and forgetting the action preserves duality.
+
+\begin{proposition}\label{i:thick}
+There is an exact functor $\Phi\colon\Perf(B)\to\Mot_R$ with natural equivalences
+\begin{equation}\label{i:Phi}
+   \Phi(B)\simeq L_R,\qquad
+   \Phi\big(\For H_R(U_R(\C))\big)\simeq L_R\otimes U_R(\C)
+\end{equation}
+for all smooth proper $\C$. In particular $\mathcal W_R=\thick(L_R)$.
+\end{proposition}
+\begin{proof}
+The image of the fully faithful restriction of $H_R$ to $\mathcal W_R$ is thick. It contains $J(B)$ and hence all the values of $J$ since the source of $J$ is thickly generated by $B$. Take $\Phi$ to be the composite of $J$ with the inverse to that restriction on its essential image. Formula \eqref{i:Phi} follows from \eqref{i:J} and the monoidal comparison, also on morphisms. Since $L_R$ already comes from the smooth proper unit, the assertion on thick subcategories follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{i:formula}]
+Extend $E$ to a colimit-preserving functor on $\Mot_R$. For $\T$ fixed the exact functor
+\[
+           \Perf(B)\longrightarrow\Sp,\qquad
+      W\longmapsto E\big(\Phi(W)\otimes U_R(\T)\big)
+\]
+is tensoring over $B$ with its value at $B$, endowed with the action of $\End_B(B)$. Indeed one may extend the functor by filtered colimits to all $B$-modules and apply the usual universal property of the module category. The value at $B$ is $\NN E(\T)$ by construction. Apply \eqref{i:Phi} to get \eqref{i:eq}. This also constructs the stated module action functorially.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{i:reg}]
+For $\T=\Perf(k[t_1,\ldots,t_j])$ we have $\NN K(\T)=0$ for every $j\ge0$, by regularity and homotopy invariance for ordinary rings. Consequently
+\[
+                 \NN K(\C[t_1,\ldots,t_j])=0
+\]
+for every $j$. Induction proves the first assertion. On realizing the canonical map from the constant simplicial spectrum $K(\C)$ to $K$ on the algebraic simplices we obtain the second assertion, since the map is an equivalence in each degree.
+\end{proof}
+
+Only Proposition~\ref{i:thick}, and in fact only the inclusion of $L_k\otimes U_k(\C)$ in $\thick(L_k)$, is needed for this last argument. Neither degeneration of the Hodge-to-de Rham spectral sequence nor the existence of a splitting of the underlying $B$-module into free modules is used.
+
+\section{Correspondences and the diagonal}\label{i:cor}
+
+We give two consequences over a field $k$ of characteristic zero. Tensor products of categories in this section are over $k$. Let $\C,\D$ be smooth proper. There is an equivalence
+\begin{equation}\label{i:mapsKH}
+     \Map_{\Mot_k}(U_k(\C),U_k(\D))
+       \simeq K(\C^\op\otimes\D)\xrightarrow{\sim}\KH(\C^\op\otimes\D).
+\end{equation}
+The first assertion is corepresentability and duality as in \cite[Theorem 5.25]{HSS}. The second follows by Theorem~\ref{i:reg}. The maps to $\KH$ commute with the composition of correspondences. Indeed we use the ordinary exterior products followed by evaluation in the middle variable. The transformation from $K$ to $\KH$ respects these products, using multiplication on the algebraic simplices on the latter side.
+
+\begin{corollary}\label{i:diag}
+Let $\C$ be smooth proper over $k$. Then $\C$ is admissible in $\Perf(X)$ for some smooth projective $X/k$ if and only if the class of $\Delta_\C$ in $\KH_0(\C^\op\otimes\C)$ is an integral sum of composites through smooth projective $k$-schemes, with both factors taken in $\KH_0$.
+\end{corollary}
+\begin{proof}
+For each scheme occurring in a composite, \eqref{i:mapsKH} identifies the possible factors with their $K_0$ counterparts. By the same assertion on the target, equality of the sum with the diagonal is exactly the integral diagonal criterion \cite[Theorem 2.1]{Int}.
+\end{proof}
+
+There is also a detection result over an ordinary, possibly noncommutative algebra. We include the statement in all degrees. Here and below $K(\C\otimes A)$ means $K(\C\otimes\Perf(A))$.
+
+\begin{theorem}\label{i:detect}
+Let $\C$ be smooth proper over a field $k$ of exponential characteristic $c$. There are a finitely presented ordinary associative $k$-algebra $A$, an integer $n\ge0$, and $z\in K_n(\C\otimes A)$ with the following property. For every smooth proper $\D$ the map
+\begin{equation}\label{i:split}
+     K(\C^\op\otimes\D)[1/c]\xrightarrow{\ z\ }
+          \Sigma^{-n} K(\D\otimes A)[1/c],
+               \qquad f\longmapsto (f\otimes1)z
+\end{equation}
+is split injective as a map of spectra, naturally in $\D$. In particular in characteristic zero evaluation on $z$ detects arbitrary integral correspondences, and in all characteristics it detects correspondences with coefficients modulo $m$ prime to $c$.
+\end{theorem}
+\begin{proof}
+Work first with the $R=k$ version of the resolution of Lemma~\ref{i:connlem}. We obtain
+\begin{equation}\label{i:shift}
+                   U_k(\C^\op)\simeq \Sigma^{-n}U_k(A')
+\end{equation}
+for a connective $k$-algebra $A'$. To see linearity, in the resolution of \cite[Corollary 3.17]{LevS} each middle term is a full stable subcategory of an Ind-category, so is closed under the $\Perf(k)$-action. The localization sequences, the swindles and the identification of the final term using a generator are consequently linear. Set $A_0=\pi_0 A'$.
+
+Apply $K$ after tensoring \eqref{i:shift} with $U_k(\C)$, transport the coevaluation to $K_n(\C\otimes A')$ and reduce along $A'\to A_0$ to obtain $z_0\in K_n(\C\otimes A_0)$. Evaluation on $z_0$ identifies with the first two arrows in the composite
+\begin{equation}\label{i:three}
+\begin{aligned}
+      K(\C^\op\otimes\D)
+          &\xrightarrow{\ \sim\ }\Sigma^{-n}K(\D\otimes A')
+             \longrightarrow\Sigma^{-n} K(\D\otimes A_0)\\
+          &\longrightarrow\Sigma^{-n} \KH(\D\otimes A_0).
+\end{aligned}
+\end{equation}
+This is the coevaluation identity for the dual pair $U_k(\C),U_k(\C^\op)$, followed by \eqref{i:shift} and reduction. Equivalently one uses the action of the mapping spectrum from $U_k(\C)$ to $U_k(\D)$ on the transported coevaluation, which gives the same map by associativity.
+
+The entire composite \eqref{i:three} is an equivalence after inverting $c$. In fact by naturality it can be computed starting with $K(\C^\op\otimes\D)\to\KH(\C^\op\otimes\D)$, which is such an equivalence by Theorem~\ref{i:reg} and \cite[Theorem 5.6]{SoA}. The map
+\[
+                      \KH(\D\otimes A')\to\KH(\D\otimes A_0)
+\]
+is an equivalence integrally. Its fiber, as a functor of $\D$, is localizing and vanishes on connective algebras by the truncating property of $\KH$ and nil-invariance \cite[Proposition 3.14 and Corollary 3.5]{LTnil}. Apply the linear version of Lemma~\ref{i:connlem} to $\D$.
+
+Finally write $A_0$ as a filtered colimit of finitely presented ordinary algebras over $k$. The class $z_0$ lifts to a class $z$ at one such stage $A$. The composite of \eqref{i:split} with scalar extension to $A_0$ and passage to $\KH$ is the equivalence \eqref{i:three} with $c$ inverted. Composing these last maps with its inverse gives the splitting. All choices are independent of $\D$, and reduction modulo $m$ preserves the retraction.
+\end{proof}
+
+Thus in characteristic zero the test on a single class in \cite[Theorem 7.1]{NL} has zero kernel. More generally the kernel on correspondences between smooth proper categories of passage to truncating motives, as defined there, vanishes. Indeed $\KH$ kills the generating relative motives and their tensor products with the dual of a smooth proper category by the same resolution argument. Apply $\KH$ to the coevaluation form of the correspondence and use \eqref{i:mapsKH}.
+
+In \eqref{i:split} there is no bound on the negative groups of $A$ coming from finite presentation alone. In particular the splitting cannot by itself be used to deduce connectivity for $K(\C)$ by taking $\D=\Perf(k)$ and replacing $\C$ by its opposite.
+
+\begin{thebibliography}{AMMN}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[EfM]{EfM} A. Efimov, \bibpaper{2510.17010}{Rigidity of the category of localizing motives}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[LS]{LevS} I. Levy and V. Sosnilo, \bibpaper{2509.14774}{$c$-structures and trace methods beyond connective rings}
+\bibitem[LT]{LTnil} M. Land and G. Tamme, \bibpaper{1808.05559}{On the $K$-theory of pullbacks}
+\bibitem[NL]{NL} \emph{Nilpotence and lifting the diagonal through a Verdier quotient}, companion manuscript, preliminary version.
+\bibitem[NS]{NScyc} T. Nikolaus and P. Scholze, \bibpaper{1707.01799}{On topological cyclic homology}
+\bibitem[Qu]{Qu} D. Quillen, \href{https://doi.org/10.1007/BFb0067053}{\emph{Higher algebraic $K$-theory I}}, Lecture Notes in Math. \textbf{341} (1973), 85--147.
+\bibitem[So]{SoA} V. Sosnilo, \bibpaper{2211.05602}{$\bbA^1$-invariance of localizing invariants}
+\end{thebibliography}
+\end{document}

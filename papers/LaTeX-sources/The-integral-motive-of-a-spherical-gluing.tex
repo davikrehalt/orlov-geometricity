@@ -1,0 +1,755 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.01}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{The integral motive of a spherical gluing}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Mot}{\operatorname{Mot}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\homs}{\operatorname{hom}}
+\title{The integral motive of a spherical gluing}
+\hypersetup{pdftitle={The integral motive of a spherical gluing},pdfauthor={}}
+\date{}
+\begin{document}
+\begin{abstract}
+The construction of a smooth proper category with first negative
+$K$-group of order two involves a choice of periodicity. We compute
+the effect of rescaling this choice. The integral localizing motives
+of the resulting categories are classified by square classes of
+the field. The distinction is visible in the action of $K_1(k)$
+on $K_{-1}$. For one normalization the motive is the sum of fourteen
+copies of the unit, the cofiber of multiplication by two on the unit,
+and the desuspension of that cofiber. More generally we compute the
+motive of every spherical gluing of the indicated type.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Rescaling the periodicity}
+
+Let $k$ be a field. We work with small idempotent-complete $k$-linear
+stable $\infty$-categories, with exact $k$-linear functors. Write $K$
+for nonconnective algebraic $K$-theory. Let $U$ be the universal
+finitary localizing invariant over $k$, and let
+$\one=U(\Perf(k))$ be its tensor unit. We write $\one/m$ for the
+cofiber of multiplication by an integer $m$ on $\one$.
+
+The example in \cite[\S8]{SG} is a pullback of two localizations
+$p_-,p_+$ to the category of perfect two-periodic complexes. Fix
+these functors and the identification of the target with
+$\cQ_2=\Perf(k[\beta^{\pm1}])$, $|\beta|=2$. For $\lambda\in k^\times$
+let $g_\lambda$ be extension of scalars along
+$\beta\mapsto\lambda\beta$. Put
+\begin{equation}\label{eq:definition}
+  \C_\lambda=\PP_-\times_{\cQ_2}\PP_+,\qquad
+  \text{using }p_-\text{ and }g_\lambda p_+ .
+\end{equation}
+This changes the identification at the common quotient while keeping
+the two source categories fixed.
+
+\begin{mainthm}\label{th:square}
+Every $\C_\lambda$ is smooth proper with
+$K_{-1}(\C_\lambda)=\ZZ/2$. For $\lambda,\mu\in k^\times$,
+\[
+ U(\C_\lambda)\simeq U(\C_\mu)
+     \quad\Longleftrightarrow\quad
+                   \lambda/\mu\in(k^\times)^2 .
+\]
+For some $\lambda_*\in k^\times$ one has
+\[
+       U(\C_{\lambda_*})\simeq
+           \one^{\oplus14}\oplus\one/2\oplus\Sigma^{-1}(\one/2).
+\]
+If $\lambda/\lambda_*$ is a nonsquare then $K_0(\C_\lambda)$
+contains an element of order four.
+\end{mainthm}
+
+A nonsquare ratio therefore rules out an equivalence of the
+categories. A fourth-power ratio gives an equivalence of categories
+by Proposition~\ref{prop:fourth}. For a square which is not a
+fourth power the theorem decides only the question about motives.
+The square class of $\lambda_*$ depends on the initial
+identifications in \eqref{eq:definition}.
+
+\subsection*{The invariant in degree zero}
+Here is how to read the parameter from the two lowest groups.
+The generator of $K_{-1}(\C_\lambda)$ gives a map
+\[
+        k^\times=K_1(k)\longrightarrow K_0(\C_\lambda)
+\]
+by multiplication. It identifies $A_2=k^\times/(k^\times)^2$
+with a subgroup of the torsion. The quotient of the torsion by
+this subgroup has order two. Double any lift of its generator.
+The result in $A_2$ is the class of $\lambda/\lambda_*$.
+We prove this in Section~\ref{sec:detect}.
+
+\subsection*{General spherical gluings}
+We now specify the hypotheses used in the computation. They remain
+in force for the rest of the paper. Fix an even integer $e>0$ and
+write $\cQ_e=\Perf(k[\beta^{\pm1}])$ with $|\beta|=e$.
+Degrees on algebras are cohomological. Tensor products of categories
+are over $k$.
+
+\begin{definition}[Spherical data]\label{def:input}
+For $i=-,+$ take a smooth proper category $\D_i$ with a full
+exceptional collection of length $r_i$. Take a $d_i$-spherical
+object $G_i$ for $d_-=1-e$, $d_+=1+e$. This means that
+$\End(G_i)\simeq k\oplus k[-d_i]$ as a $k$-module, with the unit
+in the first summand and composition followed by the trace to the
+second summand inducing
+\[
+            \Hom(X,G_i)\simeq\Hom(G_i,X)^\vee[-d_i]
+\]
+for all $X\in\D_i$. Here $\Hom$ is the complex of morphisms and
+$(-)^\vee$ denotes $k$-linear duality.
+Suppose the image of
+\[
+       \chi_i\colon K_0(\D_i)\to\ZZ,\qquad
+       [X]\longmapsto\sum_j(-1)^j\dim_k H^j\Hom(G_i,X)
+\]
+is $m_i\ZZ$ with $m_i>0$. Put $r=r_-+r_+$ and
+$m=\gcd(m_-,m_+)$.
+\end{definition}
+
+Let $\PP_i=\D_i/\thick(G_i)$, with idempotent completion understood.
+We recall the restriction construction of \cite[\S2]{SG} in
+Section~\ref{sec:period}. It gives localizations $p_i\colon\PP_i\to\cQ_e$.
+Use \eqref{eq:definition} with this period to define $\C_\lambda$.
+
+Put $R=K(k)$ and $R/m=\cofib(m\colon R\to R)$ in $R$-modules.
+The group
+\[
+     A_m=k^\times/(k^\times)^m=\pi_1(R/m)
+\]
+will be written additively, with $[a]$ denoting the class of $a$.
+The identification follows from $\pi_0 R=\ZZ$ and $\pi_1 R=k^\times$.
+Thus $x\in A_m$ specifies a map $R\to\Sigma^{-1}(R/m)$ up to homotopy.
+Define a perfect $R$-module
+\begin{equation}\label{eq:E}
+           E_x=\cofib\big(R\xrightarrow{(m,x)}
+                               R\oplus\Sigma^{-1}(R/m)\big).
+\end{equation}
+
+\begin{mainthm}\label{th:general}
+The motives $U(\C_\lambda)$ belong to $\thick(\one)$.
+Under the equivalence $\thick(\one)\simeq\Perf(R)$ given by
+mapping out of $\one$, there is a choice $\lambda_*\in k^\times$
+such that for every $\lambda\in k^\times$ the corresponding module is
+\[
+        K(\C_\lambda)\simeq R^{\oplus(r-2)}
+                    \oplus E_{[\lambda/\lambda_*]} .
+\]
+Two of these motives are equivalent precisely when their classes
+$[\lambda/\lambda_*]$ generate the same cyclic subgroup of $A_m$.
+\end{mainthm}
+
+The proof has three parts. Section~\ref{sec:mot} uses the integral
+K\"unneth formula to reduce the motive to algebraic $K$-theory.
+Sections~\ref{sec:period} and~\ref{sec:compute} compute this $R$-module,
+including the effect of rescaling. Section~\ref{sec:detect} recovers the
+invariant from the action of $K_1(k)$.
+\section{When the unit generates a motive}\label{sec:mot}
+
+This section explains why a calculation of a single $K$-theory
+spectrum can determine an integral localizing motive. We first give a
+criterion valid for any smooth proper category.
+
+\subsection*{Lifting the diagonal}
+Let $\Mot_k$ denote the category of localizing motives over $k$.
+We use the symmetric monoidal functor $U$ and the identification
+\[
+                 \homs_{\Mot_k}(\one,U(\A))\simeq K(\A)
+\]
+of mapping spectra, with the exterior products induced by tensor
+product \cite[Theorems~5.17, 5.18, 5.25]{HSS},
+\cite[Proposition~5.9]{BGTM}. In particular $R=\homs(\one,\one)$.
+Mapping out of $\one$ identifies $\thick(\one)$ with $\Perf(R)$.
+Indeed it takes $\one$ to $R$, is fully faithful on this generator,
+and preserves finite stable constructions and retracts.
+
+\begin{lemma}\label{lem:cell}
+Let $V\in\thick(\one)$ and $W\in\Mot_k$. Then the exterior product
+\[
+ \homs(\one,V)\otimes_R\homs(\one,W)
+        \longrightarrow\homs(\one,V\otimes W)
+\]
+is an equivalence. For arbitrary $W$, the maps $V\to W$ correspond
+to $R$-linear maps $\homs(\one,V)\to\homs(\one,W)$.
+\end{lemma}
+\begin{proof}
+Both comparisons are equivalences for $V=\one$ and both properties
+are closed under finite stable constructions and retracts.
+\end{proof}
+
+\begin{proposition}\label{prop:diag}
+For a smooth proper category $\A$ the following conditions are equivalent.
+\begin{enumerate}
+\item $U(\A)$ belongs to $\thick(\one)$.
+\item For every small $k$-linear stable category $\B$ the exterior
+product
+\[
+            K(\A)\otimes_R K(\B)\longrightarrow K(\A\otimes\B)
+\]
+is an equivalence.
+\item For $\B=\A^\op$ the diagonal class lifts through $\pi_0$ of
+the exterior product.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:cell} gives (i)$\Rightarrow$(ii), and (ii) implies
+(iii). Assume (iii) and put $M=U(\A)$, $M^\vee=U(\A^\op)$.
+These are dual by smoothness and properness, with coevaluation
+the diagonal and evaluation the morphism functor
+\cite[Proposition~4.15]{HSS}.
+
+Write $K(\A)$ as a filtered colimit of perfect $R$-modules.
+A lift of the diagonal comes from some
+$\pi_0(P\otimes_R K(\A^\op))$ with $P$ perfect, since tensor product
+and $\pi_0$ commute with filtered colimits. Realize the map
+$P\to K(\A)$ by $v\colon V\to M$ with $V\in\thick(\one)$.
+By Lemma~\ref{lem:cell} the chosen element gives a map
+$\one\to V\otimes M^\vee$ lifting coevaluation along $v\otimes1$.
+Under duality this is a section of $v$. Thus $M$ is a retract of $V$.
+\end{proof}
+
+\subsection*{Application to the gluing}
+Theorem~B of \cite{SG} gives smoothness, properness and condition
+(ii) of Proposition~\ref{prop:diag} for the gluing of
+Definition~\ref{def:input}. The same theorem applies after rescaling
+by $\lambda$. Indeed the identification of the periodic algebra on
+the plus side can use $u_+=\lambda^{-1}\beta^{-1}$ in place of
+$\beta^{-1}$. This preserves ranks, the two bounds on morphism
+complexes and the kernels of the localizations.
+Consequently $U(\C_\lambda)\in\thick(\one)$.
+
+We shall compute $K(\C_\lambda)$ using homotopy $K$-theory. For
+any $\A$ put
+\[
+   \KH(\A)=\big|[q]\longmapsto K(\A\otimes\Perf(k[\Delta^q]))\big|,
+   \qquad k[\Delta^q]=k[t_0,\ldots,t_q]/\big(\textstyle\sum_j t_j-1\big).
+\]
+This is a localizing invariant valued in $R$-modules. Indeed tensoring
+preserves exact sequences and realization preserves fiber sequences.
+The comparison $K\to\KH$ is induced by constant polynomials
+\cite[\S5.3]{Ta}.
+
+\begin{corollary}\label{cor:comparison}
+For the spherical gluing the natural map
+$K(\C_\lambda)\to\KH(\C_\lambda)$ is an equivalence of $R$-modules.
+\end{corollary}
+\begin{proof}
+By the product formula with $\B=\Perf(k[\Delta^q])$, this comparison
+is obtained by tensoring $K(k)\to\KH(k)$ with $K(\C_\lambda)$ over
+$R$. Polynomial invariance for regular rings \cite{Qu} gives the result.
+\end{proof}
+\section{The two coordinates of periodic restriction}\label{sec:period}
+
+We now compute the maps used in the pullback. Each will have two
+coordinates. The first restricts to the Euler pairing on the
+exceptional generators. The second is a boundary. Rescaling adds a
+multiple of the second coordinate to the first.
+
+\subsection*{The restriction squares}
+For $i=-,+$ put $B_i=k\oplus k\epsilon_i$ with $\epsilon_i^2=0$
+and $|\epsilon_i|=d_i$. Recall from \cite[Lemmas~2.3--2.6]{SG}
+the equivalence $B_i\simeq\End(G_i)$ of $E_1$-algebras and the
+commutative diagram with exact rows
+\begin{equation}\label{eq:sq}
+\begin{array}{ccccc}
+ \T_i &\longrightarrow& \D_i &\longrightarrow& \PP_i \\
+ \big\Vert&& \big\downarrow && \big\downarrow{\scriptstyle p_i}\\
+ \T_i &\longrightarrow& \cH_i &\longrightarrow& \cQ_e .
+\end{array}
+\end{equation}
+Here $\T_i=\Perf(B_i)$, the upper left functor takes the free
+module to $G_i$, and $\cH_i$ consists of right $B_i$-modules
+perfect over $k$. The middle functor is $X\mapsto\Hom(G_i,X)$.
+
+The residue module $k$ identifies $\cH_i$ with $\Perf(k[u_i])$,
+$|u_i|=1-d_i$. Under this equivalence the residue becomes the free
+module and $B_i$ becomes $(k[u_i]/u_i)[-d_i]$. The lower right
+functor inverts $u_i$, identified with $\beta$ for $i=-$ and
+$\beta^{-1}$ for $i=+$. We apply $g_\lambda$ separately after the
+map $p_+$.
+
+\begin{lemma}\label{lem:KH}
+The free $B_i$-module and the residue $k$ give equivalences
+$R\simeq\KH(\T_i)$ and $R\simeq\KH(\cH_i)$, respectively.
+The bottom row of \eqref{eq:sq} gives a cofiber sequence
+\[
+ R\xrightarrow{\,0\,} R\xrightarrow{\ j\ }\KH(\cQ_e)
+                   \xrightarrow{\ b_i\ }\Sigma R ,
+\]
+where $j$ is induced by the free periodic module.
+\end{lemma}
+\begin{proof}
+Scale $\epsilon_i$ or $u_i$ by a polynomial parameter $t$.
+This gives a polynomial homotopy from augmentation followed by unit
+to the identity. Such a homotopy gives a homotopy on $\KH$.
+Indeed the substitutions $t=\sum_{\alpha(j)=1}t_j$ for nondecreasing
+$\alpha\colon[q]\to[1]$ define a simplicial homotopy.
+The first map in the sequence is determined by the class of
+$B_i$ in $\KH_0(\cH_i)$. The filtration with factors $k$ and
+$k[-d_i]$ gives zero because $d_i$ is odd.
+\end{proof}
+
+\subsection*{The loop defined by the periodicity}
+We give the rescaling computation, a special case of
+\cite[Theorem~A]{PR}. Write $L=k[\beta^{\pm1}]$.
+The equivalence $\beta\colon L\to L[e]$ gives a path between the
+two classes in the $K$-theory space of $\cQ_e$. There is another
+path, natural in $L$, since the cofiber sequence
+$L\to0\to L[1]$ identifies the class of a shift with the negative
+class and $e$ is even. Follow the path for $\beta$ and return along
+the shift path. Denote the image of this loop by
+$\gamma\in\KH_1(\cQ_e)$.
+
+\begin{lemma}\label{lem:loop}
+The map $j\oplus\gamma\colon R\oplus\Sigma R\to\KH(\cQ_e)$ is an
+equivalence. In these coordinates $b_-$ and $b_+$ are each the second
+projection up to sign. The action of $g_\lambda$ is
+\begin{equation}\label{eq:scale}
+           \begin{pmatrix}1&[\lambda]\\0&1\end{pmatrix},
+\end{equation}
+where the upper right entry is the map $\Sigma R\to R$ represented
+by $\lambda\in K_1(k)$.
+\end{lemma}
+\begin{proof}
+Lift multiplication by $\beta$ on the minus side to
+$k[u_-]\xrightarrow{u_-}k[u_-][e]$. Its cofiber is
+$(k[u_-]/u_-)[e]$, a shift of the free generator of $\T_-$.
+Thus $b_-(\gamma)=\pm1$. To see the boundary directly, the shift
+path already lifts. Additivity for the lifted map gives a path
+identifying the difference of target and source with the cofiber
+class. In the quotient the cofiber is zero and this path is the
+one given by the equivalence $\beta$. Closing with the lifted
+shift path therefore gives exactly the cofiber class in the fiber,
+up to the orientation of the boundary. This computes the boundary
+in $K$ and hence in $\KH$ by naturality.
+
+Lemma~\ref{lem:KH} now gives the splitting. Both boundaries induce
+equivalences from the cofiber of the same $j$ to $\Sigma R$,
+so they differ by a unit of $\pi_0R=\ZZ$. Finally rescaling fixes
+$j$ and the shift path. Replacing $\beta$ by $\lambda\beta$ adds
+the loop of multiplication by $\lambda$ on a free line, giving
+\eqref{eq:scale}.
+\end{proof}
+
+\subsection*{The column and row of a spherical object}
+Use the exceptional basis to write $K_0(\D_i)=\ZZ^{r_i}$.
+View $[G_i]$ as a column and $\chi_i$ as a row. The content of
+an integer vector is the positive greatest common divisor of its
+entries.
+
+\begin{lemma}\label{lem:input}
+Both vectors have content $m_i$ and $\chi_i[G_i]=0$.
+There is a choice $v_i=\pm[G_i]$ such that in the cofiber sequence
+\[
+         R\xrightarrow{\,v_i\,} R^{r_i}\longrightarrow
+         \KH(\PP_i)\xrightarrow{\,\delta_i\,}\Sigma R
+\]
+the map $\KH(p_i)$ has second coordinate $\delta_i$. Its first
+coordinate restricts on $R^{r_i}$ to $\chi_i$.
+\end{lemma}
+\begin{proof}
+The Euler matrix is triangular with diagonal entries one, so pairing
+with $[G_i]$ preserves content. Sphericity gives
+$\chi_i[G_i]=1+(-1)^{d_i}=0$.
+
+Apply $\KH$ to \eqref{eq:sq}. The top row starts with the column
+$[G_i]$ by the exceptional collection and Lemma~\ref{lem:KH}.
+By Lemma~\ref{lem:loop} we can choose its sign so that the boundary
+is the second coordinate. The restriction of the first coordinate
+is determined by its values on the exceptional objects. These are
+the periodic ranks $\chi_i$ by \cite[Lemma~2.6]{SG}.
+\end{proof}
+\section{An integral calculation with two maps of free modules}\label{sec:compute}
+
+Continue with $R=K(k)$, $r=r_-+r_+$ and $m=\gcd(m_-,m_+)$.
+We use the two coordinates of $\KH(\cQ_e)$ to take the pullback
+one coordinate at a time. The second determines the first map of
+free modules. The first gives a map out of its cofiber.
+
+\subsection*{Matching the boundary coordinates}
+Use the columns $v_i$ of Lemma~\ref{lem:input}. Form
+\[
+ v=\binom{v_-}{v_+},\qquad w=(\chi_-,-\chi_+),\qquad
+ M=\cofib(v\colon R\to R^r).
+\]
+Let $\delta\colon M\to\Sigma R$ be the boundary.
+By Lemma~\ref{lem:input} both $v$ and $w$ have content $m$,
+and $wv=0$.
+
+\begin{lemma}\label{lem:pull}
+There is an $R$-linear map $f\colon M\to R$ restricting to $w$ on
+$R^r$ such that
+\[
+        K(\C_\lambda)\simeq\fib\big(f-[\lambda]\delta\colon M\to R\big).
+\]
+Here $[\lambda]$ denotes multiplication by the class in $K_1(k)$.
+\end{lemma}
+\begin{proof}
+By Corollary~\ref{cor:comparison} we may work in $\KH$.
+Since both functors to $\cQ_e$ are localizations, the defining
+square of $\C_\lambda$ remains a pullback under $\KH$
+\cite[Lemma~4.1]{SG}. First match the two maps $\delta_i$ to
+$\Sigma R$ from Lemma~\ref{lem:input}. Their pullback is $M$.
+Indeed the fiber of its map to $\Sigma R$ is $R^{r_-}\oplus R^{r_+}$
+and the two components of the attaching map from $R$ are $v_-,v_+$.
+
+The remaining condition is the fiber of the difference of the
+first coordinates. For $\lambda=1$ call this difference $f$.
+Its restriction is $w$ by Lemma~\ref{lem:input}. By
+\eqref{eq:scale}, rescaling the plus side subtracts
+$[\lambda]\delta$ from $f$.
+\end{proof}
+
+\subsection*{Separating the free summands}
+\begin{lemma}\label{lem:basis}
+There is an integral basis of $\ZZ^r$ in which $v$ is $m$ times
+the first basis vector and $w$ is $m$ times the last coordinate
+functional.
+\end{lemma}
+\begin{proof}
+The primitive row $w/m$ splits off a copy of $\ZZ$. Its kernel
+contains $v/m$ since $wv=0$. This vector is primitive in the whole
+lattice, hence in the kernel, so it extends to a basis there.
+\end{proof}
+
+Write $P=R/m$ and denote its structure maps by
+$q\colon R\to P$ and $\partial\colon P\to\Sigma R$.
+After the change of basis of Lemma~\ref{lem:basis},
+\[
+             M=P\oplus R^{r-2}\oplus R,\qquad
+             \delta=(\partial,0,0).
+\]
+The restrictions in Lemma~\ref{lem:pull} determine everything except
+the map from $P$ to $R$. The next lemma identifies that ambiguity.
+
+\begin{lemma}\label{lem:unit}
+Homotopy classes of $R$-linear maps $P\to R$ are identified with
+$A_m$ by $[a]\mapsto \widetilde a\partial$, where
+$\widetilde a\colon\Sigma R\to R$ represents $a\in k^\times$.
+\end{lemma}
+\begin{proof}
+Apply $\homs_R(-,R)$ to the cofiber sequence for $m$. The relevant
+exact sequence is
+\[
+ \pi_1 R\xrightarrow{m}\pi_1R
+ \xrightarrow{\partial^*}\pi_0\homs_R(P,R)
+ \longrightarrow\pi_0R\xrightarrow{m}\pi_0R .
+\]
+The last arrow is injective and $\pi_1R=k^\times$.
+\end{proof}
+
+\begin{proposition}\label{prop:normal}
+There is a $\lambda_*\in k^\times$ such that for every $\lambda$,
+\[
+          K(\C_\lambda)\simeq R^{r-2}\oplus E_{[\lambda/\lambda_*]} .
+\]
+\end{proposition}
+\begin{proof}
+Choose $\lambda_*$ representing the class of $f|_P$ under
+Lemma~\ref{lem:unit}. Put $a=\lambda_*/\lambda$. In the displayed
+decomposition of $M$ the map of Lemma~\ref{lem:pull} is
+$(\widetilde a\partial,0,m)$. Thus it remains to compute the
+fiber of $(\widetilde a\partial,m)\colon P\oplus R\to R$.
+
+Quotienting the target by the last component identifies this
+fiber with the fiber of
+\[
+                P\xrightarrow{\partial}\Sigma R
+                 \xrightarrow{\widetilde a}R\xrightarrow{q}P .
+\]
+The composite $q\widetilde a$ is the suspension of the map
+$[a]\colon R\to\Sigma^{-1}P$ in \eqref{eq:E}.
+Pushing out $R\xrightarrow{m}R\to P$ along this desuspended map
+gives the cofiber of $(m,-[a])$. It fits into the sequence
+\[
+ \Sigma^{-1}P\longrightarrow E_{-[a]}\longrightarrow P
+                      \xrightarrow{(q\widetilde a)\partial} P .
+\]
+This is the desired fiber, since $-[a]=[\lambda/\lambda_*]$.
+The opposite convention for the sign of a boundary gives the same
+module by negating the $\Sigma^{-1}P$ summand of \eqref{eq:E}.
+\end{proof}
+\section{Detecting the gluing parameter in degree zero}\label{sec:detect}
+
+We finish by recognizing the modules of Proposition~\ref{prop:normal}
+without any chosen basis. The data we use are the two lowest groups
+and multiplication by units of the field.
+
+\subsection*{The extension of the torsion subgroup}
+Recall $P=R/m$, $A_m=\pi_1(P)=k^\times/(k^\times)^m$. For $x\in A_m$
+put $V_x=R^{r-2}\oplus E_x$ with $E_x$ as in \eqref{eq:E}.
+
+\begin{lemma}\label{lem:groups}
+There are identifications
+\[
+ \pi_{-1}V_x=\ZZ/m,\qquad
+ \pi_0 V_x=\ZZ^{r-2}\oplus
+              \frac{\ZZ\oplus A_m}{\langle(m,x)\rangle}.
+\]
+The second summand in degree zero is exactly the torsion subgroup.
+Its copy of $A_m$ is the image of the action of $\pi_1R$ on
+$\pi_{-1}V_x$. For a suitable
+generator of $\pi_{-1}V_x$ this action gives the quotient map
+$k^\times\to A_m$.
+\end{lemma}
+\begin{proof}
+Apply the long exact sequence to \eqref{eq:E} and use connectivity
+of $R$. The map $\pi_0 R\to\pi_0 R\oplus\pi_1 P$ is
+$n\mapsto(mn,nx)$. Its image meets $A_m$ trivially, and the quotient
+of the displayed second summand by $A_m$ is $\ZZ/m$. Hence that
+summand is killed by $m^2$. The assertion on multiplication follows
+from the inclusion $\Sigma^{-1}P\to E_x$, which is an isomorphism
+on $\pi_{-1}$. On $P$ the action on the image of $1$ is the
+quotient $\pi_1R\to\pi_1P$. We absorb a possible suspension sign
+in the choice of generator.
+\end{proof}
+
+For an arbitrary generator of the lowest group, multiplication
+identifies $A_m$ with the same subgroup, up to a unit of $\ZZ/m$.
+Modulo this subgroup the torsion has a generator represented by
+$(1,0)$. Multiplying any lift by $m$ gives $-x$ in the indicated
+coordinates. We now account for the ambiguity in these generators.
+
+\begin{proposition}\label{prop:class}
+For $x,y\in A_m$ the modules $V_x,V_y$ are equivalent if and only
+if $x,y$ generate the same cyclic subgroup of $A_m$.
+\end{proposition}
+\begin{proof}
+The case $m=1$ is immediate. Otherwise an equivalence acts on
+$\pi_{-1}$ by a unit $u$ of $\ZZ/m$. Hence it acts by $u$ on the
+distinguished $A_m$ by Lemma~\ref{lem:groups}. On the quotient
+of the torsion it acts by another unit $v$. Multiplying a lift
+of a generator by $m$ gives $ux=vy$.
+
+Conversely, if the cyclic subgroups are equal, write $y=nx$ with
+$n$ prime to $m$. Such an $n$ exists because a unit modulo the
+order of $x$ lifts to a unit modulo $m$ by the Chinese remainder
+theorem. Multiplication by $n$ on $P$ is an equivalence. Indeed
+every homotopy group of $P$ is an extension of two groups killed
+by $m$. Use this equivalence on the $\Sigma^{-1}P$ summand of
+\eqref{eq:E} and the identity on both free modules.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:general}]
+Proposition~\ref{prop:diag} and the product formula for the gluing
+place all the motives in $\thick(\one)$. The calculation is
+Proposition~\ref{prop:normal}. The classification follows by
+Proposition~\ref{prop:class} and full faithfulness of mapping out of
+$\one$ on this subcategory.
+\end{proof}
+
+\subsection*{The six-arrow construction and square classes}
+\begin{proof}[Proof of Theorem~\ref{th:square}]
+The two exceptional collections in \cite[Proposition~1.1]{SG}
+have length eight and both Euler images are $2\ZZ$. Thus $r=16$
+and $m=2$. The categories are smooth proper as in
+Section~\ref{sec:mot}, with first negative group $\ZZ/2$.
+In $A_2$ every cyclic subgroup has a unique generator, giving the
+criterion of Theorem~\ref{th:square} by Theorem~\ref{th:general}.
+For $\lambda=\lambda_*$, \eqref{eq:E} splits as
+$P\oplus\Sigma^{-1}P$. This gives the stated splitting of motives.
+For $x=[\lambda/\lambda_*]\ne0$ the class of $(1,0)$ in
+Lemma~\ref{lem:groups} has double $x$ and hence order four.
+\end{proof}
+
+\begin{example}[Two distinct motives over the real numbers]
+Over $\mathbb R$ the two classes are represented by $1$ and $-1$.
+The categories $\C_1$ and $\C_{-1}$ therefore have distinct motives.
+In some order their Grothendieck groups are
+\[
+        \ZZ^{14}\oplus(\ZZ/2)^2\qquad\text{and}\qquad
+        \ZZ^{14}\oplus\ZZ/4 .
+\]
+Over an algebraically closed field every parameter gives the split
+motive of Theorem~\ref{th:square}.
+\end{example}
+\section{Equivalences induced by the weights}\label{sec:weights}
+
+We turn from the motives to the categories. The plus side of the
+six-arrow construction has a grading which was forgotten in forming
+the $3$-spherical object. Rescaling that grading gives actual
+autoequivalences of the quotient. We first describe how an
+autoequivalence of the ambient category acts on the period.
+
+\begin{lemma}\label{lem:equiv}
+Let $G$ be $3$-spherical in $\D$ and write $p\colon\PP\to\cQ_2$
+for the localization of Section~\ref{sec:period}. Suppose $F$ is
+an autoequivalence of $\D$ with an identification $FG\simeq G$
+under which $F$ acts by $c\in k^\times$ on $H^3\End(G)$.
+Then $F$ induces an autoequivalence $\bar F$ of $\PP$ and
+\[
+                     p\bar F\simeq g_c p.
+\]
+\end{lemma}
+\begin{proof}
+Put $B=\End(G)\simeq k\oplus k\epsilon$, $|\epsilon|=3$.
+The induced automorphism of $B$ is homotopic to
+$\alpha\colon\epsilon\mapsto c\epsilon$. Indeed the free
+resolution of \cite[Lemma~2.3]{SG} has one generator in each
+degree $2j+1$ for $j\geq1$. On the first generator the two maps
+agree up to homotopy. For $j>1$ a homotopy on the preceding
+generators extends because $H^{2j+1}B=0$. This is the obstruction
+to joining two nullhomotopies of the prescribed differential.
+
+The identification of $FG$ with $G$ gives a natural
+$\alpha$-semilinear equivalence
+$\Hom(G,X)\to\Hom(G,FX)$. Thus restriction intertwines $F$ with
+extension along $\alpha$. This extension preserves the residue
+$k$. On $\End_B(k)=k[u]$, $|u|=-2$, it sends $u$ to $c^{-1}u$.
+Indeed a generator is the boundary of
+\[
+              k[-3]\xrightarrow{\ \epsilon\ }B\longrightarrow k .
+\]
+Multiplying the first arrow by $c$ multiplies its boundary by
+$c^{-1}$. This determines the map of algebras up to homotopy since
+$k[u]$ is the free associative algebra on $u$. Passing to the
+quotient inverts $u$ and identifies $u^{-1}$ with $\beta$. Thus
+the induced functor on the quotient is $g_c$. Since $F$ preserves
+$\thick(G)$, the claim follows from the restriction square.
+\end{proof}
+
+\begin{proposition}\label{prop:fourth}
+In the six-arrow construction, $\C_\lambda\simeq\C_\mu$ whenever
+$\lambda/\mu\in(k^\times)^4$.
+\end{proposition}
+\begin{proof}
+Choose $a\in k^\times$ with $\lambda=\mu a^4$. In the finite
+category defining $\D_+$ in \cite[\S\S6--8]{SG}, multiply every
+morphism of weight $j$ by $a^{-j}$. This preserves composition and
+the differential. Pullback of covariant modules defines an
+autoequivalence $F$. On the module $G_+$, multiplication by $a^l$
+on vectors of weight $l$ identifies $FG_+$ with $G_+$. Thus on a
+homogeneous endomorphism of weight $j$ the action is $a^j$.
+One may compute it on the weight-graded resolution of
+\cite[Lemma~6.5]{SG}. The top self-extension has weight four by
+\cite[Corollary~6.7]{SG}. Lemma~\ref{lem:equiv} gives
+\[
+                     g_\mu p_+\bar F\simeq g_\lambda p_+ .
+\]
+Use the identity on $\PP_-$ and $\bar F$ on $\PP_+$ in the pullback.
+\end{proof}
+
+\begin{corollary}\label{cor:two}
+Over a field with $(k^\times)^2=(k^\times)^4$, the six-arrow
+categories are classified up to $k$-linear equivalence by the
+square class of the parameter. This applies over real closed fields
+and over finite fields of odd cardinality congruent to $3$ modulo $4$.
+\end{corollary}
+\begin{proof}
+Combine Theorem~\ref{th:square} and Proposition~\ref{prop:fourth}.
+In a real closed field every positive element has a positive square
+root. In the stated finite fields the group of squares has odd order.
+\end{proof}
+\subsection*{Provenance}
+This note is part of a series of preliminary manuscripts developed
+with OpenAI Codex. The rescaling computation is included to make
+the dependence on the normalization explicit. The mathematical
+arguments have not been independently reviewed.
+
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGTM} A. J. Blumberg, D. Gepner and G. Tabuada,
+\bibpaper{1103.3923}{Uniqueness of the multiplicative cyclotomic trace}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla,
+\bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[PR]{PR} \emph{The action of periodic rescaling}, manuscript 74 in this series.
+\bibitem[Qu]{Qu} D. Quillen, \href{https://doi.org/10.1007/BFb0067053}{\emph{Higher algebraic $K$-theory I}},
+Lecture Notes in Mathematics 341 (1973), 85--147.
+\bibitem[SG]{SG} \emph{A smooth proper category with nonzero negative $K$-theory},
+manuscript 153 in this series.
+\bibitem[Ta]{Ta} G. Tabuada,
+\bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\end{thebibliography}
+\end{document}

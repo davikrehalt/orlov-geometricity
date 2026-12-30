@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Pole growth and the first negative group}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pole}{\operatorname{pole}}
+\newcommand{\car}{\operatorname{char}}
+\newcommand{\wh}{\widehat}
+\newcommand{\dual}{\mathbb D}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\mat}{\mathrm{mat}}
+\newcommand{\bZ}{\mathbb Z}
+\newcommand{\bbG}{\mathbb G}
+\title{Pole growth and the first negative group}
+\hypersetup{pdftitle={Pole growth and the first negative group}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We give a growth criterion for extending an object of a smooth proper linear category across a puncture. In a presentation of total dimension $n$, a nonzero boundary forces the pole orders of the higher operations to have upper slope at least $1/((2d+1)n)$, where $d+1$ evaluations kill the diagonal. In particular sublinear growth suffices for extension. Every object has presentations of arbitrarily small positive slope bound if the dimension is allowed to increase. The proof removes a common pole from a matrix of noncommutative power series by splitting the kernel of its leading term. We also bound the pairing with the first $K$-group.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field, $O=k[[t]]$, $F=k((t))$ and $\C$ a smooth proper idempotent-complete $k$-linear stable $\infty$-category. Use $\C_R=\C\otimes_k\Perf(R)$ and nonconnective algebraic $K$-theory. We study extension of $Y\in\C_F$ to $\C_O$. The obstruction is
+\[
+                     \partial[Y]\in K_{-1}(\C).
+\]
+We recall in \S\ref{po:cost} the use of polynomial invariance in this identification. Our extension argument from a growth bound is independent of that input.
+
+Choose a finite generating list of nonzero objects $P_i$ up to summands, and work with these objects in $\A=\C^\op$. Write
+\[
+   Q=\bigoplus_i P_i\otimes\Map_\A(P_i,-),\qquad
+   Q\longrightarrow\one_\A\xrightarrow{\eta} T.
+\]
+Choose $d\ge0$ such that $\eta^{d+1}\colon\one_\A\to T^{d+1}$ vanishes as a natural transformation. This is possible by smoothness. Set $L=2d+1$.
+
+Fix a minimal strictly unital $A_\infty$ presentation on the graded spaces of maps between the $P_i$, over $k$. Degrees are cohomological. Present the restriction of the functor
+\[
+                Y\colon\A\longrightarrow\Perf(F)
+\]
+on finite graded $F$-spaces $V_i$ with differentials $v_0$, allowing contractible summands. Its higher operations on a path of $j$ inputs are matrices
+\[
+                v_j(a_1,\ldots,a_j)\colon V_{i_0}\to V_{i_j},
+                    \qquad |v_j|=1-j+\sum_h |a_h|.
+\]
+In homogeneous bases and on fixed $k$-bases of inputs write $p_j$ for the largest pole order of an entry in arity $j$, set to zero if all are integral. Put
+\[
+         n=\sum_i\dim_F V_i,\qquad
+         \sigma=\limsup_{j\to\infty}\frac{p_j}{j}.
+\]
+The number $\sigma$ is unchanged under ordinary changes of bases. Higher changes of coordinates are allowed when choosing the presentation.
+
+\begin{mainthm}\label{po:A}
+Suppose $n>0$. If $\sigma<1/(Ln)$, then $Y$ extends to $\C_O$. In particular a presentation of sublinear pole growth suffices. More precisely, a uniform bound on the $p_j$ can be replaced by $p_j=0$ for all $j$, by an isomorphism of presentations with the same graded dimensions.
+\end{mainthm}
+
+The last assertion works for a finite proper list even without smoothness of the source. It is important that a uniform bound concerns all arities, although for an integral presentation it suffices to check a finite range.
+
+\begin{mainthm}\label{po:B}
+Every object of $\C_F$ admits a presentation with $\sigma\le s$ for every prescribed $s>0$. It extends across the puncture precisely when the dimensions needed as $s\downarrow0$ stay bounded.
+
+For $\beta\in K_{-1}(\C)$ let $N_\beta(s)$ be the smallest total dimension among presentations with $\sigma\le s$ and $\partial[Y]=\beta$, allowing the object to vary. For $\beta\ne0$ there is a finite constant $C_\beta$ such that
+\[
+                \frac{1}{Ls}\le N_\beta(s)\le \frac{C_\beta}{s}
+                          \qquad (0<s\le1).
+\]
+\end{mainthm}
+
+\begin{mainthm}\label{po:C}
+Take two cofiber sequences on the same objects $a,b,c$ in $\A$ and include these three objects as entries of the list. Let $\alpha\in K_1(\A)$ be the comparison of their additivity paths. For any presentation with $\sigma<\infty$ one has
+\[
+          |\la\alpha,\partial[Y]\ra|\le 3\,\sigma\,
+                   \big(\dim_F V_a+\dim_F V_b+\dim_F V_c\big).
+\]
+Here the pairing uses external product and evaluation.
+\end{mainthm}
+
+Theorem~\ref{po:B} gives a distinction between making the slope small and attaining zero. The outstanding problem is to bound the dimensions as the slope goes to zero. The arguments give neither that bound in general nor a nonzero example.
+\section{Matrices over power series}\label{po:series}
+
+Here are the conventions for writing the module equations. Put $S=\bigoplus_i k e_i$ for the vertex algebra. Choose complements to the identities in the graded morphism spaces and denote their sum by $J$. Write
+\[
+      R=\prod_{j\ge0} W^{\otimes_S j},\qquad W=(J[1])^\vee .
+\]
+This is a completed path algebra, with a letter of degree $1-|a|$ for an input of degree $|a|$. Use the path convention for which the matrices act on free right modules, reversing words on taking duals. Sums of shifts of vertex projectives will also be called free, with the vertices of a basis specified. The completion always refers to word length. Use $R_O,R_F$ for the same products with coefficients in $O,F$. In $R_F$ we initially impose no common denominator.
+
+The suspended operations of the source give a continuous derivation $\delta$ of degree one and a curvature $h$ of degree two. Its differential on letters uses the components of the products in $J$, and the curvature uses the components in $S$. Both have coefficients in $k$. The derivation increases length by at least one, and the curvature has length at least two. On $V\otimes_S R_F$ a module is given by a connection $D$ of degree one satisfying
+\begin{equation}\label{po:conn}
+ D(zb)=D(z)b+(-1)^{|z|}z\delta(b),\quad D^2(z)=-zh,
+ \qquad \delta^2(b)=hb-bh .
+\end{equation}
+In a basis its matrix $M$ consists of the values of $D$ on basis vectors. In particular the constant matrix is the differential. The coefficient of a word of length $j$ is the corresponding operation $v_j$ up to sign. The equations are
+\begin{equation}\label{po:eq}
+                  M^2+\delta_{\mat} M+H=0
+\end{equation}
+with $H$ the diagonal matrix of $h$ at the vertices, and $\delta_{\mat}$ acting with the signs from \eqref{po:conn}. A homogeneous change of basis $G$ of degree zero replaces $M$ by
+\begin{equation}\label{po:change}
+              G^{-1}MG+G^{-1}\delta_{\mat}G .
+\end{equation}
+Such a matrix $G$ is invertible if and only if its constant term is invertible.
+
+We recall why these formulas also apply to a list without an augmentation. In the suspended functor equation on a string of nonidentity inputs, cutting the string into two consecutive blocks, allowing empty blocks, gives the coefficient of $M^2$. Replacing a consecutive substring by a source operation projected to $J$ gives the derivation term, with the sign of moving the operation past the preceding factors. If the projection is to the identities, strict unitality leaves just the case of a single input after replacement. This gives the curvature term, with the sign convention of \eqref{po:eq}. These are all terms, and the equations with an identity input follow by strict unitality. The same argument on the source equations gives the last identity of \eqref{po:conn}. On transformations the differential is the graded commutator with the connections. Curvature cancels, composition is multiplication of matrices, and a closed change of coordinates gives \eqref{po:change}. This is the bar description of modules and transformations, with the identity inputs omitted. For the suspended conventions, transfer and filtered objects see \cite[\S\S3,4,7]{Ke}. In particular the use of an arbitrary graded complement does not assume that products preserve it.
+
+We will keep track of a second grading by a finite cyclic group when required. A homogeneous basis then has both a cohomological degree and a residue, and the letters also have both degrees. The following fact uses the order of the letters.
+
+\begin{lemma}\label{po:free}
+Let $U$ be a finite free right module over the completed path algebra over a field. For a homogeneous matrix $B\colon U\to U$ with $B^2=0$, there is a homogeneous basis in which
+\[
+                  B=\begin{pmatrix}0&P\\0&0\end{pmatrix},
+                  \qquad P\ \text{injective}.
+\]
+The basis can respect the vertices and both gradings.
+\end{lemma}
+
+\begin{proof}
+Let $I$ be the ideal of positive length. In $U/UI$ take a basis of the image of $\ker B$, and lift it to vectors of $\ker B$. Use homogeneous lifts by projecting to the indicated degrees and vertices. Complete to a basis modulo $I$ and lift the remaining vectors. This gives a basis by inversion in the length filtration.
+
+The restriction of $B$ to the second block is injective. Indeed any vector in its kernel there has zero constant term by construction. Write it as $\sum_a z_a a$ by the last letter $a$. Then $Bz_a=0$ separately for each $a$, since $B$ acts from the left. Each $z_a$ still belongs to the second block. Repeating proves that every coefficient vanishes. Thus the first block is the whole kernel. The image is in this block since $B^2=0$.
+\end{proof}
+\section{Removing a common pole}
+
+\begin{proposition}\label{po:remove}
+Suppose that the entries of $M$ have a common denominator $t^b$, where $b\ge0$ is an integer. Assume that the derivation and curvature in \eqref{po:eq} are integral. There is a change of basis over $R_F$ making $M$ integral, with both change of basis and inverse having a common denominator. If the data are homogeneous also for a cyclic grading in which the uniformizer has degree one and the connection has degree zero, the new basis can be taken homogeneous, with possibly new residues.
+\end{proposition}
+
+\begin{proof}
+Let $b>0$ be minimal and put $A=t^b M$. Then
+\begin{equation}\label{po:lead}
+                  A^2+t^b\delta_{\mat} A+t^{2b}H=0.
+\end{equation}
+In particular $\bar A^2=0$ modulo $t$. Take the basis of Lemma~\ref{po:free} for $\bar A$. Lift its matrix over the coefficient field. This is an integral invertible change of coordinates. The derivation term in the transformation of $A$ is divisible by $t^b$, so in the new coordinates
+\[
+             A=\begin{pmatrix}D&B\\ C&E\end{pmatrix},
+       \qquad D,C,E\equiv0\bmod t,\qquad \bar B\ \text{injective}.
+\]
+The upper-left entry of \eqref{po:lead} shows $BC\equiv0\bmod t^2$. Indeed $D^2$, $t^b\delta_{\mat}D$ and the curvature term are all divisible by $t^2$. Apply injectivity of $\bar B$ to $C/t$ modulo $t$. Thus
+\[
+                                  C\equiv0\bmod t^2 .
+\]
+Multiply the basis vectors of the second block by $t$. This replaces $B$ by $tB$ and $C$ by $C/t$, leaving the other two blocks unchanged. Now $A$ is divisible by $t$. The common pole order decreases by at least one. Iteration proves the assertion, including the grading statement since multiplying a basis vector by $t$ simply changes its residue.
+\end{proof}
+
+The use of the full power series algebra is essential to this proof. Over a truncation by length, the last-letter argument can fail. The next estimate uses the full series to obtain a conclusion about finitely many lengths.
+
+\begin{proposition}\label{po:weights}
+Suppose that $\sigma<p/q$ with $p,q$ positive integers. There is a presentation of the same object on the same graded spaces over $F$ and integer weights $r_i$ on its individual basis vectors such that every coefficient $a$ from vector $i$ to vector $l$ at length $j$, including $j=0$, satisfies
+\begin{equation}\label{po:ineq}
+                  q\,\ord_t(a)+pj+r_i-r_l\ge0 .
+\end{equation}
+After the extension $t=u^q$ there is also a basis in which all entries at length $j$ have pole order at most $pj$ in $u$.
+\end{proposition}
+
+\begin{proof}
+Extend to $k((u))$ and replace each letter $z$ by $u^p z$. Denote the resulting substitution, including $t\mapsto u^q$, by $\Phi$. Conjugate the derivation by the letter substitution, and apply it to the curvature as well. More explicitly the new derivation on a letter is $u^{-p}\Phi(\delta z)$ and the curvature is $\Phi(h)$. These are integral by their length bounds. The matrix $\Phi(M)$ has a common denominator since $p_j q-pj$ is bounded above. Give $u$ residue $1$, each new letter residue $-p$ modulo $q$ and the initial basis vectors residue zero. The new connection has residue zero.
+
+Apply Proposition~\ref{po:remove}, and let $r_i$ be integer representatives of the residues of the resulting basis vectors $b_i$. Multiply $b_i$ by $u^{-r_i}$. The vectors now have residue zero, and are images by $\Phi$ of a basis over $R_F$, since the coefficient of a word of length $j$ has only exponents congruent to $pj$ modulo $q$. This assertion also applies to the inverse matrix and requires no bound on the denominators after undoing the substitution. In the basis $b_i$ the matrix entry corresponding to $a$ is $u^{r_i-r_l+pj}a(u^q)$. Its integrality gives \eqref{po:ineq}. Undoing just the letter substitution in the integral connection proves the last assertion. The cyclic grading makes this argument valid even when the characteristic divides $q$.
+\end{proof}
+
+\begin{corollary}\label{po:short}
+Let $l\ge1$. If $\sigma<1/(ln)$, there is a presentation on the same graded spaces over $F$ in which the differential and all actions through arity $l$ are integral.
+\end{corollary}
+
+\begin{proof}
+Take $\sigma<p/q<1/(ln)$. Make a directed graph on the $n$ basis vectors with an edge $i\to h$ of cost $\ord_t(a)$ for each nonzero coefficient $a$ of length at most $l$. Summing \eqref{po:ineq} around a simple cycle gives total cost at least $-pln/q>-1$, hence nonnegative by integrality. Thus there is no negative cycle. Add a source with an edge of cost zero to every vertex and let $s_i$ be the shortest path costs. For an edge $i\to h$ we have $\ord_t(a)+s_i-s_h\ge0$. Rescale the $i$th vector by $t^{s_i}$.
+\end{proof}
+\section{A finite range for extension}
+
+We use the section of the diagonal in the form of \cite[\S\S2--3]{FD}. Put
+\[
+                B=\fib(\one_\A\longrightarrow T^{d+1}),\qquad
+          \one_\A\xrightarrow{s} B\xrightarrow{e}\one_\A,\quad es=1 .
+\]
+The filtration of $B$ has pieces $QT^j$, $0\le j\le d$. They are sums of exterior products of generators with perfect coefficients, as one sees by splitting evaluation on the generating objects at each step. Equivalently, use the normalized bar through length $d$ \cite[\S2]{Bar}. Existence of a finite $d$ follows because the full bar realizes the diagonal, which is compact by smoothness. The section need not respect the filtration.
+
+\begin{lemma}\label{po:finite}
+Suppose that a presentation over $F$ has integral differential and integral operations through arity $2d+1$. Then $Y$ extends to $\C_O$.
+\end{lemma}
+
+\begin{proof}
+The integral matrices are a partial functor on the list, valued in finite free complexes over $O$. The functor equations in the indicated range hold over $O$ because they hold over $F$. Apply this partial functor in the output variable to the filtered object $B$ and the map $se$ on it. This gives
+\[
+                        Z\in\C_O,\qquad u\in H^0\End(Z)
+\]
+restricting to $Y B$ and its projector $(Ys)(Ye)$ over $F$. For clarity, present $B$ by a triangular twisting matrix strictly lowering the bar index. The twisted object uses at most $d$ consecutive entries and the map uses at most $d$ entries on each side of a marked entry for $se$. The functor equations through $2d+1$ give a closed map. These are exactly the formulas of \cite[Lemma 2.1]{FD}, leaving the representable coefficient factor fixed. No equation about a product of two marked entries over $O$ is required.
+
+The commutative subalgebra $O[u]\subset H^0\End(Z)$ is finite over $O$ by properness. Its reduction modulo $t$ has an idempotent selecting the factors where $u$ is invertible. Lift this idempotent to $O[u]$ by completeness. On its factor $u$ is a unit, and on the complementary factor $1-u$ is a unit. Since $u$ becomes idempotent over $F$, the lift equals $u$ there. Its summand in $Z$ therefore extends $Y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{po:A}]
+Apply Corollary~\ref{po:short} with $l=L$ and then Lemma~\ref{po:finite}. For a uniform pole bound apply Proposition~\ref{po:remove} directly. Its changes of basis give isomorphisms by \eqref{po:change}.
+\end{proof}
+
+We record the converse used below. An object of $\C_O$ has a presentation over $O$ with finite free bounded values. Indeed its values are perfect over $O$. Choose bounded finite free representatives and transport the action to them. One can do this successively on strings of inputs by using the complexes of maps between the representatives. The inputs and their tensor powers are free over $O$, so the usual strictly unital bar construction computes the coherent action on these representatives. Equivalently, in the usual transfer formulas one may start with free complexes carrying the action and use homotopy equivalences to the bounded free representatives. This gives a presentation with all pole orders zero on restriction to $F$.
+\section{Small slopes}\label{po:cost}
+
+We first address finiteness of the slope. Throughout the argument a bound linear in length means a bound $cj+b$ for fixed constants $c,b$.
+
+\begin{lemma}\label{po:exists}
+Every $Y\in\C_F$ admits a presentation of finite slope.
+\end{lemma}
+
+\begin{proof}
+Choose a finite filtered object $Z$ of sums of shifts of the generators over $F$, and a projector on $Z$ with summand $Y$. On the list, $Z$ has finite graded values with operations of uniformly bounded pole order. Indeed for representables the operations are defined over $k$. Twisting uses only boundedly many insertions of the fixed triangular matrix, also in operations of arbitrarily high arity. A closed matrix representing the projector on $Z$ gives a transformation with the same boundedness property by inserting one marked entry \cite[\S7]{Ke}.
+
+Transfer to the cohomology of the values of $Z$. The operations and the transferred closed endomorphism $a$ have pole orders bounded linearly in length. To see the estimate directly, the perturbation formula inserts the positive-length part of the connection between fixed contracting homotopies for the differential on the values. Each insertion costs at least one letter, so in length $j$ there are at most $j$ such insertions. The coefficient derivation increases length and costs no poles. For the endomorphism one uses the same formula on either side of one marked entry. This proves the estimate.
+
+The constant term of $a$ is now a projector, since the differential on the values is zero. In the algebra of closed matrices put $w=a^2-a$, of positive length. There is a strict idempotent $a'$ congruent to $a$ modulo $w$, given by successively replacing $x$ by $3x^2-2x^3$ starting at $a$. Indeed the error is squared at each stage and the changes are multiples of the previous error. The limit exists in the length filtration, with $a'-a=w b$ for a closed matrix $b$, by summing the successive corrections divided formally by $w$. The class of $w$ is zero, hence $a'$ represents the same projector. This argument works in every characteristic.
+
+All these polynomials in $a$ retain a common linear bound, since one can first bound the pole order in every positive length $j$ by $cj$ after increasing $c$ and choose a basis diagonalizing the constant projector. With $a_0$ this constant projector, the matrix
+\[
+                 a'a_0+(1-a')(1-a_0)
+\]
+intertwines the projectors and has constant term $1$. Its inverse has the same linear bound by the geometric series. In this basis the connection preserves the two constant blocks because $a'$ was closed. Formula \eqref{po:change} preserves a linear bound. Take the desired block.
+\end{proof}
+
+\begin{lemma}\label{po:maps}
+For each $s\ge0$ the objects admitting presentations with $\sigma\le s$ form a full stable subcategory of $\C_F$.
+\end{lemma}
+
+\begin{proof}
+We prove that between any two such presentations every degree-zero morphism has a closed representative whose coefficients also have upper slope at most $s$. Denote the functors by $Y,Y'$ and the morphism by $f$. Use
+\[
+                Y\xrightarrow{Ys}YB\xrightarrow{f B}Y'B
+                                    \xrightarrow{Y'e}Y'.
+\]
+Here in $Ys$ the letter $s$ denotes the section of the diagonal. The composite represents $f$ by naturality and $es=\id$.
+
+For the estimate, restrict the bimodules and the chosen maps of the diagonal to the list. The components of $Ys$ in input length $j$ use the operations of $Y$ through length $j+d+1$. In the functor composition formula each block of unmarked input operations consumes at least one of the $j$ inputs, and the marked map contributes one additional slot. The only empty blocks come from the triangular twisting entries of $B$, at most $d$ in a row along the entire path on that side. Equivalently apply the functor to the map of diagrams from the identity to a height-$d$ filtered object. The operations and all the components of the original map of diagrams are over $k$. This gives an estimate $(s+\epsilon)j+O_\epsilon(1)$ for every $\epsilon>0$. The same estimate holds for $Y'e$. The middle map can be chosen with bounded pole orders. Indeed $YB$ and $Y'B$ are finite twisted sums of representables, so use a single closed matrix between them and the marked Yoneda formula as in Lemma~\ref{po:exists}. Composition adds input lengths, giving the claimed slope. The cone uses this map in its off-diagonal block. Shifts and finite sums preserve the bound as well.
+\end{proof}
+
+Recall the split sequence of \cite[Theorem A]{Re}
+\begin{equation}\label{po:loc}
+ 0\longrightarrow K_0(\C_O)\longrightarrow K_0(\C_F)
+        \xrightarrow{\partial}K_{-1}(\C)\longrightarrow0 .
+\end{equation}
+The argument uses polynomial invariance for smooth proper categories \cite[Theorems A and B]{PI}. Indeed support at zero on the line is unchanged by completion and is computed by the closed point, using the projective line decomposition and polynomial invariance on the complementary affine line. Pushforward from the closed point into the disk acts by zero by the two-term resolution. The splitting sends $\beta$ to $[t]\boxtimes\beta$ with the boundary convention giving $1$ on the parameter. The full subcategory of extending objects is stable and dense by localization before completion under summands. Thus the class criterion for extension follows from the density theorem \cite[Theorem 2.1]{Th}.
+
+\begin{proof}[Proof of Theorem~\ref{po:B}]
+For $\beta$ fixed choose one object of boundary $\beta$ with finite slope $\sigma_0$ and size $n_0$, using \eqref{po:loc} and Lemma~\ref{po:exists}. Regard its parameter as $u$, and restrict scalars along
+\[
+                        k((t))\subset k((u)),\qquad t=u^m .
+\]
+The resulting object has size $mn_0$ in the induced presentation. In the basis $1,u,\ldots,u^{m-1}$ a coefficient of pole order $b$ in $u$ gives entries of pole order at most $\lceil b/m\rceil$ in $t$. The slope is at most $\sigma_0/m$. The boundary remains $\beta$. In fact restriction of scalars commutes with the localization sequence, and on the supported categories it commutes with pushforward from the common residue field, which is the identification used in \eqref{po:loc}.
+
+Taking $m=\max(1,\lceil\sigma_0/s\rceil)$ proves the upper bound with $C_\beta=n_0(1+\sigma_0)$ for $s\le1$. The lower bound is Theorem~\ref{po:A}. For a specified object $Y$ choose the above object $W$ with boundary $\partial[Y]$ and slope at most $s$. Then $Y\oplus W[1]$ extends by \eqref{po:loc} and admits an integral presentation. The fiber of its projection to $W[1]$ is $Y$. Apply Lemma~\ref{po:maps}. Finally an extending object has a single integral presentation, and a bounded dimension along any sequence of slope bounds tending to zero suffices by Theorem~\ref{po:A}.
+\end{proof}
+\section{The determinant estimate}
+
+\begin{proof}[Proof of Theorem~\ref{po:C}]
+Write the two triangles
+\[
+                     a\rightrightarrows b\rightrightarrows c
+                                            \rightrightarrows a[1]
+\]
+using the identifications in the given pair. The integer in the theorem is, up to sign, the $t$-order of the determinant of $Y_*\alpha\in K_1(F)$. Indeed external product, evaluation and the localization boundary commute up to the suspension sign, and the boundary for the field is the order. See also \cite[\S4]{Pa}.
+
+Take $\sigma<p/q$ and extend by $t=u^q$. By Proposition~\ref{po:weights} there is a single presentation for which all operations of arity $j$ have $u$-pole order at most $pj$. For one triangle consider its total object with successive pieces
+\[
+                          c,\quad b[1],\quad a[2]
+\]
+in heights $0,1,2$, respectively. It is the cone of the specified equivalence from the cofiber of the first arrow to $c$, hence is zero. Fix a contracting homotopy in its twisted presentation over $k$. After applying the functor, the total complex is contractible with the induced contracting homotopy. The marked-entry formula sends the identity to the identity by strict unitality.
+
+Rescale the bases of all height-$i$ terms by $u^{pi}$. The total differential is integral. In fact an entry from height $i$ to height $j$ uses at most $i-j$ slots for twisting entries, and on each piece the differential was already integral. The contracting homotopy has pole order at most $3p$ after rescaling. Before the change of basis a term used at most $i$ slots before the marked entry, one for that entry, and at most $2-j$ after it. The basis change reduces the resulting bound by $p(i-j)$.
+
+Put $m=\dim_F V_a+\dim_F V_b+\dim_F V_c$. We have a bounded complex of finite free $k[[u]]$-modules of total rank $m$, acyclic generically, with cohomology killed by $u^{3p}$. The order of its determinant trivialization in the chosen bases has absolute value at most $3pm/2$. Indeed split it by elementary divisors into $m/2$ two-term complexes with nonzero differential, each of order between $0$ and $3p$. The determinant order is the signed sum of these orders.
+
+The second triangle uses exactly the same bases on the three heights. The ratio of the two determinant trivializations is the determinant of the comparison loop or its inverse. This follows by applying determinant additivity first to the cofiber of the first arrow and then to the specified equivalence with $c$. Thus
+\[
+                    q\,|\la\alpha,\partial[Y]\ra|\le3pm .
+\]
+Let $p/q$ decrease to $\sigma$.
+\end{proof}
+
+The two estimates use different consequences of a small slope. In Theorem~\ref{po:C} ramification gives a direct numerical bound. In Theorem~\ref{po:A} one has to return to the original field to detect torsion. This is the role of the cyclic grading and the integral costs in Corollary~\ref{po:short}.
+\begin{thebibliography}{Bar}
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[Re]{Re} \emph{Residues, extension of objects and negative $K$-theory}, preliminary manuscript 26.
+\bibitem[Pa]{Pa} \emph{The pairing in degrees one and minus one}, preliminary manuscript 45.
+\bibitem[Bar]{Bar} \emph{Nilpotence and the sparse diagonal}, preliminary manuscript 105.
+\bibitem[FD]{FD} \emph{Finite determination by the diagonal}, preliminary manuscript 108.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Periodic coefficients}
+\newcommand{\THH}{\mathrm{THH}}
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\NN}{N}
+\newcommand{\ta}{\mathbb T}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\indx}{\operatorname{ind}}
+\newcommand{\gl}{\operatorname{GL}}
+\newcommand{\res}{\operatorname{res}}
+
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sbm}{\mathcal S}
+\newcommand{\indc}{\operatorname{Ind}}
+\newcommand{\coind}{\operatorname{Coind}}
+\newcommand{\bigsum}{\bigoplus}
+\title[Periodic coefficients]{Algebraic $K$-theory with periodic coefficients}
+\hypersetup{pdftitle={Algebraic K-theory with periodic coefficients}}
+\date{}
+\thanks{Preliminary manuscript. We use integral polynomial invariance \cite{PI} and the comparison with topological cyclic homology from \cite{NL}. The homotopy $K$-theory calculation is in \cite{Re}.}
+\begin{document}
+\begin{abstract}
+We calculate the difference between algebraic and homotopy $K$-theory after adjoining an even periodicity to a smooth proper linear category over a field. The difference has a complete filtration with layers given by finite cyclic homotopy orbits of topological Hochschild homology. Its first possible group is a relative Hochschild group, in a degree determined by the period and the Hochschild amplitude. In characteristic zero we obtain a direct sum formula in all degrees, including the action of rescaling. In particular for a sufficiently long period the ordinary Grothendieck group is the sum of the original Grothendieck group and the first negative group.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a small idempotent-complete smooth proper $k$-linear stable $\infty$-category over a field $k$. We use homological indices, so $k[m]$ has homotopy in degree $m$. Fix a positive even $m$, put
+\[
+          A_m=k[u],\qquad B_m=k[u,u^{-1}],\qquad |u|=m,
+         \qquad \C_m=\C\otimes_k\Perf(B_m),
+\]
+and write $\per_m$ for scalar extension. The graded polynomial algebra is free as an $E_1$-algebra on the indicated line. Write $K$ for nonconnective algebraic $K$-theory and $\KH$ for homotopy $K$-theory. Let $d\ge0$ satisfy
+\[
+                             \HH_j(\C/k)=0\qquad(j<-d).
+\]
+
+\begin{mainthm}\label{po:main}
+There is a natural splitting
+\begin{equation}\label{po:split}
+           K(\C_m)\simeq K(\C)\oplus\Sigma K(\C)\oplus\NN_m(\C).
+\end{equation}
+The first map in is periodization. The second projection is the periodic index, with orientation as in Section~\ref{po:loc}. Comparison with $\KH$ is projection onto the first two summands. The last summand is $(m+1-d)$-connective and
+\[
+                  \pi_{m+1-d}\NN_m(\C)=\HH_{-d}(\C/k).
+\]
+In particular for $m\ge d$ there is an integral isomorphism
+\[
+                     K_0(\C_m)=K_0(\C)\oplus K_{-1}(\C).
+\]
+\end{mainthm}
+
+The filtration of $\NN_m$ is given in Theorem~\ref{po:tower}. Its first layer gives the formula at the bottom. All its groups are $p$-primary torsion in characteristic $p>0$. In characteristic zero one can describe the full answer in terms of absolute Hochschild homology.
+
+\begin{mainthm}\label{po:rat}
+If $\operatorname{char}(k)=0$, then for every $j\in\ZZ$
+\begin{equation}\label{po:formula}
+   K_j(\C_m)=K_j(\C)\oplus K_{j-1}(\C)
+              \oplus\bigoplus_{r\ge1}\HH_{j-1-rm}(\C/\QQ).
+\end{equation}
+In these coordinates extension along $u\mapsto cu$ for $c\in k^\times$ is
+\begin{equation}\label{po:rho}
+            (x,y,(z_r))\longmapsto(x+[c]y,y,(c^r z_r)).
+\end{equation}
+Here $[c]$ is the class of the unit in $K_1(k)$ and the products use the indicated order of the factors.
+\end{mainthm}
+
+There is no rationalization on the left in \eqref{po:formula}. Only finitely many weights occur in any given degree. In positive characteristic the formula on the first two summands still holds. The distinction between relative and absolute Hochschild homology in the two theorems matters when $k$ has positive transcendence degree over $\QQ$.
+
+Corollary~\ref{po:quot} isolates $K_{-1}(\C)$ using ordinary Grothendieck groups at any positive even period. Proposition~\ref{po:many} gives a test for higher negative groups. By Theorem~\ref{po:main}, the obstruction to generating $K_0(\C_m)$ by ordinary objects at a sufficiently long period is exactly $K_{-1}(\C)$. In contrast there are smooth projective examples at $m=d-1$ with a nonzero obstruction even though the first negative group vanishes. See Section~\ref{po:examples}.
+\section{Localization}\label{po:loc}
+
+For an algebra $D$ write $\C[D]=\C\otimes_k\Perf(D)$. Set
+\[
+           \NN_m(\C)=\fib\big(K(\C[A_m])\xrightarrow{u=0}K(\C)\big).
+\]
+Let $\sbm$ be the kernel of localization $\Perf(A_m)\to\Perf(B_m)$. The augmentation module generates $\sbm$ since it is the cofiber of multiplication by $u$ and localization inverts this map on all shifts. Taking the compact objects in the kernel of localization on modules gives its thick closure. We use localization for perfect categories and for nonconnective $K$-theory \cite{BGT,HSS}.
+
+\begin{lemma}\label{po:support}
+The inclusion of the augmentation module and restriction of scalars give inverse equivalences
+\[
+                  K(\C)\simeq K(\C\otimes_k\sbm).
+\]
+\end{lemma}
+\begin{proof}
+We recall the argument of \cite[Section 2]{TS}. The endomorphisms over $A_m$ of the augmentation module form the square-zero algebra $D=k\oplus k[-m-1]$. Indeed on the free resolution with $\partial h=u$, the operator sending $h$ to $1$ and $1$ to zero represents the nontrivial generator and has square zero. Thus $\sbm\simeq\Perf(D)$, with the chosen augmentation module corresponding to the free line.
+
+First $K(\sbm)\simeq K(\sbm[t])$ by constants for a degree-zero variable $t$. For a direct verification, over $k$ or $k[t]$ the supported category consists of modules with bounded, finitely generated homotopy over the coefficient ring. Necessity holds on the generator and persists under thick closure. For sufficiency use the Postnikov tower over the connective polynomial algebra in $u$. Each discrete layer comes from the coefficient ring by augmentation, and is perfect over it by regularity. The resulting bounded $t$-structures have noetherian hearts. The theorem of the heart and negative vanishing \cite{Ba,AGH} reduce the comparison to polynomial invariance over $k$.
+
+Apply \cite[Theorem B]{PI} with coefficients in $\sbm$. It gives
+\[
+                 K(\C\otimes\sbm)\simeq K(\C\otimes\sbm[t])
+\]
+by constants, so evaluation at zero and one agree. Scale the square-zero summand in $D$ by $t$. At zero this factors the identity through the free-line inclusion from $k$, and at one it is the identity. This proves the equivalence. Restriction from $\sbm$ to $k$ is a left inverse on the given generator functor, so it is the inverse on $K$-theory with coefficients.
+\end{proof}
+
+Thus the first map in the localization sequence
+\[
+              K(\C)\longrightarrow K(\C[A_m])\longrightarrow K(\C_m)
+                          \xrightarrow{\indx}\Sigma K(\C)
+\]
+is null by the triangle $A_m[m]\to A_m\to k$ and evenness. Here $\indx$ is the localization boundary followed by restriction to $k$ on supported objects.
+
+To choose a section take the class $e_m\in K_1(B_m)$ of the equivalence $u\colon B_m[m]\to B_m$ compared with the path on $K$-theory given by $m$ suspensions, as in \cite[Section 2]{Re}. The suspension path exists over $A_m$. The supported cofiber of multiplication by $u$ is the augmentation module, hence the index of this loop is the unit up to sign. Orient the loop so that
+\[
+                         \rho_c(e_m)=e_m+[c].
+\]
+Indeed the two paths for even suspension cancel and the two equivalences differ by the automorphism $c$ of the free line. Choose the boundary sign so that $\indx(e_m)=1$, and use the suspension coordinate on the left. Taking the external product $e_m\cdot(-)$ splits the index and proves \eqref{po:split}. The first two summands are preserved together by rescaling, with action as in \eqref{po:rho}. The last summand is preserved separately, by functoriality of the augmentation on the polynomial algebra.
+
+The same proof works for $\KH$, since the contractions of $D$ and $A_m$ act by equivalences to the constant parts on $\KH$. Here one uses the polynomial homotopy $u\mapsto tu$ for $A_m$. This kills the last summand under comparison. On the first two summands the comparison is an equivalence by \cite[Theorem A]{PI}.
+\section{The positive weights}\label{po:weights}
+
+Let $H=\THH(\C)$ denote absolute topological Hochschild homology, with circle $\ta$. For a positive integer $r$ let $C_r\subset\ta$ be the subgroup of order $r$. Define
+\[
+            W_r=H\otimes (S^m)^{\otimes r}
+\]
+in spectra with $C_r$-action, using restriction on $H$ and cyclic permutation on the sphere factors. In this section the tensors of spectra are smash products. In particular the permutation action is retained in forming homotopy orbits.
+
+\begin{theorem}\label{po:tower}
+There is a natural tower with $D_0=0$,
+\begin{equation}\label{po:layers}
+    \NN_m(\C)\simeq\lim_r D_r,\qquad
+               \fib(D_r\to D_{r-1})\simeq\Sigma (W_r)_{hC_r}.
+\end{equation}
+The map to $D_r$ induces an isomorphism on $\pi_j$ for $j\le (r+1)m-d$. In characteristic $p>0$ each $\pi_j\NN_m(\C)$ is killed by a power of $p$ depending only on $j,m,d$.
+\end{theorem}
+
+We include the computation to specify the filtration and the degree shift. By \cite[Corollary 2.2]{NL} the relative cyclotomic trace gives
+\begin{equation}\label{po:trace}
+        \NN_m(\C)\simeq
+        \fib\big(\TC(\C[A_m])\longrightarrow\TC(\C)\big).
+\end{equation}
+Indeed $A_m\to k$ is a map of connective algebras inducing an isomorphism on $\pi_0$. For connective algebra coefficients one applies the Dundas--Goodwillie--McCarthy theorem \cite[Theorem 1.1.1]{Rask}, including the usual comparison with $\pi_0$ in negative degrees. For the stated coefficients use the finite resolution by connective algebras from \cite{LevS}, as explained in \cite[Proposition 2.1]{NL}. Both sides are localizing in the category variable. This use of the finite resolution requires no continuity of $\TC$.
+
+\begin{lemma}\label{po:cyclic}
+The relative $\THH$ in \eqref{po:trace} is the sum of the circle spectra
+\[
+                  Z_r=\indc_{C_r}^{\ta} W_r,\qquad r\ge1 .
+\]
+The Frobenius at $p$ on the $r$th summand goes to the Tate construction for $C_p$ on the $pr$th summand.
+\end{lemma}
+\begin{proof}
+As an associative algebra over $k$, $A_m$ is obtained by extending the tensor algebra on $S^m$ from the sphere. Use the tensor product formula for $\THH$ and the cyclic bar of this tensor algebra. In simplicial degree $q$ and weight $r$, the summands are indexed by $q+1$ nonnegative lengths adding to $r$. The associated tensor is $(S^m)^{\otimes r}$. The faces concatenate words and a change of starting place rotates the factors.
+
+Equivalently this cyclic object is obtained from the representable cyclic set on $r$ vertices by tensoring over $C_r$ with $(S^m)^{\otimes r}$. A lift of a cyclic map from $q+1$ vertices to $r$ vertices is given by its starting value modulo $r$ and the successive increments with sum $r$. Changing the starting value gives the indicated action. The cyclic simplex realizes to a circle with the simplex of $r$ spacings. It retracts equivariantly onto the configurations with equal spacings. For instance lift the ordered points to $x_0,\ldots,x_{r-1}$ on the real line, with $x_{i+r}=x_i+1$, and interpolate linearly to the equally spaced list with the same average. This commutes with rotation, integer translation and cyclic change of the starting place. The action on the resulting circle is by the $r$th roots of unity. Tensor with $H$ and use the projection formula for induction.
+
+In the $p$-fold subdivision construction of the cyclotomic Frobenius \cite[Section III]{NScyc}, the Tate diagonal on a summand uses $p$ repetitions of its tensor. Thus the total length changes from $r$ to $pr$. This is also seen by naturality on the inclusions of the summands in each simplicial degree. The weight-zero term is split off by augmentation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{po:tower}]
+The spectrum $H$ is $(-d)$-connective with $\pi_{-d}H=\HH_{-d}(\C/k)$. Indeed $H$ is a perfect module over the connective spectrum $\THH(k)$, with base change to $\pi_0\THH(k)=k$ given by $\HH(\C/k)$, by dualizability and base change \cite[Section 4]{PI}. A bounded below module over a connective ring has unchanged bottom group on passing to the zeroth homotopy ring. Consequently $Z_r$ is $(rm-d)$-connective.
+
+Apply the equalizer formula of \cite[Section II.1]{NScyc} to the relative spectrum. The two terms are
+\[
+          \prod_{r\ge1}Z_r^{h\ta}
+                \quad\rightrightarrows\quad
+          \prod_{r\ge1}\prod_p(Z_r^{tC_p})^{h(\ta/C_p)}.
+\]
+Here the sum of the $Z_r$ agrees with their product. For the finite Tate constructions this passage to a product holds as well, since the orbits of the tails become arbitrarily connective and fixed points commute with limits. The canonical map uses the same weight. The Frobenius component at $(r,p)$ uses only weight $r/p$ if $p\mid r$, and is zero otherwise. Hence truncating both products at $r\le s$ defines an equalizer $D_s$, and the limit is \eqref{po:trace}.
+
+The fiber at $r$ is therefore
+\begin{equation}\label{po:can}
+            \fib\left(Z_r^{h\ta}\longrightarrow
+                         \prod_p(Z_r^{tC_p})^{h(\ta/C_p)}\right).
+\end{equation}
+In characteristic $p$ the other prime factors vanish by averaging. The circle Tate construction $Z_r^{t\ta}$ is $p$-complete. In fact $Z_r$ is bounded below with $p$-torsion homotopy groups killed by $p$, using its underlying $k$-module structure. Homotopy fixed points are complete by limits and orbits are complete by connectivity and the skeletal filtration. More explicitly each homotopy group of the orbits has a finite filtration with $p$-torsion layers killed by $p$, by the homology spectral sequence. Now use the norm sequence. By \cite[Lemma II.4.2]{NScyc} the target of \eqref{po:can} is precisely the $p$-completion of $Z_r^{t\ta}$. Thus the fiber is $\Sigma(Z_r)_{h\ta}=\Sigma(W_r)_{hC_r}$.
+
+In characteristic zero all finite Tate constructions vanish. The circle Tate construction of $Z_r$ also vanishes. Indeed the norm for an induced circle spectrum identifies with the suspension of the finite group norm for $C_r$, by circle duality with its invariant tangent line. Alternatively the rational circle calculation of Section~\ref{po:action} identifies the homotopy fixed points directly with $\Sigma(W_r)_{hC_r}$. This proves the fiber formula in both cases.
+
+The $r$th fiber is $(rm+1-d)$-connective. This gives the stated range for the projection from the limit, since each homotopy group stabilizes. In characteristic $p$ the $r$th fiber in degree $j$ has a filtration of at most $\max(0,j-rm+d)$ pieces killed by $p$, by the homotopy orbit spectral sequence. Only finitely many fibers in that degree occur, giving the exponent assertion.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{po:main}]
+The first term $D_1$ is $\Sigma^{m+1}H$. The range of Theorem~\ref{po:tower} includes its bottom possible degree $m+1-d$. Use the calculation of $\pi_{-d}H$ above and Section~\ref{po:loc}.
+\end{proof}
+\section{The action in characteristic zero}\label{po:action}
+
+\begin{proof}[Proof of Theorem~\ref{po:rat}]
+In characteristic zero $H=\HH(\C/\QQ)$ as a circle spectrum. The Tate constructions for all finite cyclic groups vanish, so the equalizer in the preceding proof reduces to the product of the $Z_r^{h\ta}$. For clarity we describe its equivalence to the direct sum in \eqref{po:formula}, keeping track of the action of units which need not be algebraic over $\QQ$.
+
+The rational permutation on $(S^m)^{\otimes r}$ is trivial since $m$ is even. Hence $Z_r$ is $H$ tensored with the rational chains of $\ta/C_r$, shifted by $rm$. The equivariant projection $\ta\to\ta/C_r$ is an equivalence on rational chains. With the diagonal action on the tensor, the result is thus induced from the underlying rational spectrum of $H$. The change of variables on $\ta$ that makes the action free on the circle factor alone is
+\[
+                          (t,h)\longmapsto(t,t^{-1}h).
+\]
+In particular the norm $\Sigma(Z_r)_{h\ta}\to Z_r^{h\ta}$ is an equivalence. On free rational circle chains this is the ordinary duality of the circle, with the fundamental class in degree one. It can also be computed by the mixed complex on two copies of the coefficient complex, with the circle operator the identity from the first copy to the suspended one.
+
+The map from $\Sigma^{rm}H$ into $Z_r$ using the zero-simplex $u^r$, followed by passage to homotopy orbits, is an equivalence onto $(Z_r)_{h\ta}$. Indeed it uses the base point on the circle before taking orbits. Equivalently under induction the map to orbits is the map to $C_r$-orbits of $W_r$, which is an equivalence since the rational action on homotopy is trivial. Compose the suspension of this map with the norm. This fixes the coordinates in the formula.
+
+After forgetting the circle, the map on $Z_r$ induced by $u\mapsto cu$ is linear over $\HH(k/\QQ)$. On the chosen inclusion of $H$ it replaces $u^r$ by $c^ru^r$. More explicitly, first use the external product
+\[
+                      H\otimes_\QQ\HH(\QQ[u]/\QQ)
+                              \longrightarrow \HH(\C[A_m]/\QQ).
+\]
+The substitution is induced by the algebra map $\QQ[u]\to k\otimes_\QQ\QQ[u]$ and the coefficient action on $\C$. On the zero-simplex $u^r$ it inserts the zero-simplex $c^r$ in the $k$-factor. Thus on the indicated coordinates the action is multiplication by $c^r$. No identification of absolute and relative Hochschild homology in other degrees is used.
+
+It follows that the factor at $r$ is $\Sigma^{rm+1}H$ with the asserted action on groups. The product agrees with the sum by increasing connectivity. The formulas on the other two terms were proved in Section~\ref{po:loc}.
+\end{proof}
+\section{Intrinsic detection by rescaling}\label{po:detect}
+
+Let $v$ be an indeterminate and write $\Delta_v=\rho_v-1$ after extension of scalars to $k(v)$. In a condition on $x$ defined over $k$ all powers of $\Delta_v$ are taken on its scalar extension. We return to arbitrary characteristic.
+
+\begin{lemma}\label{po:inv}
+If $c\in k^\times$ has infinite order, then $\rho_c-1$ is an equivalence of $\NN_m(\C)$.
+\end{lemma}
+\begin{proof}
+On the relative topological Hochschild spectrum of Lemma~\ref{po:cyclic} the action preserves the weights. In each weight the underlying spectrum $Z_r$ is a bounded below module over $\THH(k)$, and the map $\rho_c-1$ is linear over that ring. After extension to $k$ it is multiplication by $c^r-1$. Indeed this base change is the corresponding part of relative Hochschild homology over $k$. In each term of that cyclic bar construction the exponents on the $u$-factors add to $r$. This comparison respects the weights since the base has weight zero. Thus $\rho_c-1$ is an equivalence on $Z_r$, by applying the bottom group test to its cofiber. Hence it is an equivalence on the relative cyclotomic spectrum and on its $\TC$, as required by \eqref{po:trace}. This proof also works with additional ordinary Laurent polynomial variables left fixed.
+\end{proof}
+
+\begin{corollary}\label{po:quot}
+For every $m$ as above and $j\in\ZZ$ put
+\[
+   U_j=\{x\in K_j(\C_m)\mid\Delta_v^2 x_{k(v)}=0\},\qquad
+   V_j=\{x\in K_j(\C_m)\mid\Delta_v x_{k(v)}=0\}.
+\]
+Then
+\[
+             V_j=\per_m K_j(\C),\qquad
+             \indx\colon U_j/V_j\xrightarrow{\ \sim\ }K_{j-1}(\C).
+\]
+Comparison identifies $U_j$ with $\KH_j(\C_m)$.
+\end{corollary}
+\begin{proof}
+Scalar extension to $k(v)$ is injective on $K_j$ with arbitrary linear coefficients. Multiply there by $[v]$ and take the boundary at $v=0$ followed by forgetting supports, obtaining a left inverse up to sign. In fact the cofiber of multiplication by $v$ over $k[v]_{(v)}$ is $k$, so the assertion follows from compatibility with exterior products. The same calculation makes $y\mapsto[v]y_{k(v)}$ injective.
+
+By Lemma~\ref{po:inv}, the last summand of \eqref{po:split} contributes nothing to $U_j$. On the first two summands $\Delta_v$ has square zero and is given by $(x,y)\mapsto([v]y,0)$ after extension. The two injections just proved give all three assertions.
+\end{proof}
+
+The condition on the square is also equivalent to annihilation by some positive power. The quotient description involves only the action on ordinary $K$-groups. In particular at $j=0$ it uses the Grothendieck groups of the two periodic categories over $k$ and $k(v)$.
+
+\section{Several periods}\label{po:several}
+
+Let $\mathbf m=(m_1,\ldots,m_l)$ be positive even integers, with greatest common divisor $g$. Write $\C_{\mathbf m}$ for extension by the $l$ graded Laurent variables $u_i$ of these degrees. Let $\rho_v$ now scale $u_i$ by $v^{m_i/g}$ simultaneously, and define $U_j$ using this action as in Corollary~\ref{po:quot}.
+
+\begin{proposition}\label{po:many}
+For every $j$ the map $U_j\to\KH_j(\C_{\mathbf m})$ is an isomorphism, and $U_j=K_j(\C_{\mathbf m})$ for $j\le g-d$. In particular
+\begin{equation}\label{po:k0}
+          U_0\simeq\bigoplus_{I\subset\{1,\ldots,l\}} K_{-|I|}(\C).
+\end{equation}
+Over $F=k(t_1,\ldots,t_l)$ let $\sigma_i$ scale $u_i$ alone by $t_i$. Then
+\begin{equation}\label{po:mult}
+  K_{-l}(\C)=0\quad\Longleftrightarrow\quad
+      \prod_{i=1}^l(\sigma_i-1)\colon U_0\longrightarrow
+                           K_0((\C_{\mathbf m})_F)
+                      \ \text{vanishes}.
+\end{equation}
+Thus for $g\ge d$ there is no restriction on the source in this test.
+\end{proposition}
+\begin{proof}
+Choose an integral basis of exponents with one monomial of degree $g$ and the remaining $l-1$ of degree zero, by the primitive vector $(m_i/g)_i$. This identifies the coefficient ring with $L[u,u^{-1}]$ for an ordinary Laurent polynomial ring $L$ over $k$, with $|u|=g$. Under this identification $\rho_v$ scales only $u$.
+
+We detail the extension of the preceding proof to $\C[L]$. First $K=\KH$ on $\C[L]$ by \cite[Theorem B]{PI} and regularity of $L$ and its polynomial extensions. In Lemma~\ref{po:support} the ordinary coefficient rings are now $L,L[t]$, still regular noetherian, so the same proof applies. In \eqref{po:trace} use $L[u]\to L$ over $k$ and smooth proper coefficients $\C$. The spectrum $\THH(\C[L])$ is $(-d)$-connective by the tensor product formula over $\THH(k)$, since $\THH(L)$ is connective. The cyclic bar, tower and argument of Lemma~\ref{po:inv} apply unchanged with these coefficients. Thus $U_j$ identifies by comparison with the first two summands, and the last summand vanishes in degrees $j\le g-d$.
+
+In the original coordinates use the successive $\KH$ splittings of \cite[Theorem A]{Re} to obtain \eqref{po:k0}. The operations $\sigma_i$ carry the extension of $U_0$ into the corresponding subgroup over $F$, since they commute with the simultaneous rescaling. Hence comparison is injective on the result. In $\KH$ the product of differences kills every coordinate except the one indexed by the whole set. On that coordinate it multiplies by $[t_1]\cdots[t_l]$ up to sign and lands in the constant summand. The iterated boundary recovers the original class, proving \eqref{po:mult}.
+\end{proof}
+
+\section{The first extra classes}\label{po:examples}
+
+\begin{example}
+Take $X$ a product of $m+1$ elliptic curves over $k$ and $\C=\Perf(X)$. Then $K_{-1}(\C)=0$ by regularity, and
+\[
+         \HH_{-m-1}(\C/k)=H^{m+1}(X,\OO_X)\simeq k,\qquad
+                   \HH_j(\C/k)=0\quad (j<-m-1).
+\]
+Indeed for a smooth proper curve the bottom Hochschild group is $H^1(\OO)$ in degree $-1$, by the local Hochschild calculation and descent. Take exterior products. Thus in every characteristic
+\[
+          K_0(\C_m)/\per_m K_0(\C)\simeq(k,+).
+\]
+Every class of this quotient is represented by a single periodic object, by using sums and suspensions. A nonzero class here obstructs generation by the periodizations even for this smooth projective $X$. Increasing the period to $m+2$ makes the quotient zero by Theorem~\ref{po:main}.
+\end{example}
+
+In particular the distinction between generation on $K_0$ and vanishing of the periodic index is necessary. The latter condition alone asks only for vanishing of $K_{-1}(\C)$. Neither condition asserts that every individual periodic object comes from an integer grading.
+\begin{thebibliography}{BGT}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[Bw]{Ba} C. Barwick, \bibpaper{1212.5232}{On exact infinity-categories and the Theorem of the Heart}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[LS]{LevS} I. Levy and V. Sosnilo, \bibpaper{2509.14774}{$c$-structures and trace methods beyond connective rings}
+\bibitem[NS]{NScyc} T. Nikolaus and P. Scholze, \bibpaper{1707.01799}{On topological cyclic homology}
+\bibitem[Ra]{Rask} S. Raskin, \href{https://arxiv.org/pdf/1807.06709\#page=1}{\emph{On the Dundas--Goodwillie--McCarthy theorem}}, Theorem 1.1.1, \arxiv{1807.06709}.
+\bibitem[NL]{NL} \emph{Nilpotence and lifting the diagonal through a Verdier quotient}, preliminary manuscript 21.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[TS]{TS} \emph{Hochschild traces and suspension in arbitrary characteristic}, preliminary manuscript 25.
+\bibitem[Re]{Re} \emph{The action of periodic rescaling}, preliminary manuscript 74.
+\end{thebibliography}
+\end{document}

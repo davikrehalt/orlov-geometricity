@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{An arrow test for geometricity}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\triv}{\mathbf{1}}
+\newcommand{\mc}{\operatorname{map}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\spl}{K_0^\oplus}
+\newcommand{\Ksp}{K^\oplus}
+\newcommand{\Kcn}{K^{\mathrm{cn}}}
+\newcommand{\aut}{\mathrm{aut}}
+\newcommand{\rd}{\mathrm{red}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Ar}{\operatorname{Ar}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\ord}{\operatorname{ord}}
+\title{An arrow test for geometricity}
+\hypersetup{pdftitle={An arrow test for geometricity}}
+\date{}
+\thanks{Preliminary manuscript. The proof uses manuscripts 02, 24 and 146. The variant with deformations over arbitrary smooth curves uses manuscript 147.}
+\begin{document}
+\begin{abstract}
+To a smooth proper linear category we associate a square-zero endomorphism of a functor into it. The endomorphism vanishes on a generating list. Geometricity is equivalent to lifting this arrow through a smooth projective scheme with a single condition on the multiplicities of its source, target and cofiber. No identification of cofibers is required in the test. The proof removes automorphism classes from a $K_1$-pairing by tensor nilpotence on punctured rational lines over arbitrary fields.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Statement}
+
+Fix a field $k$. Categories are small idempotent-complete $k$-linear stable $\infty$-categories, and functors are exact and $k$-linear. A generating list generates up to summands. For any $\A$ put
+\[
+            P(\A)=\spl(\A),\qquad
+            P_-(\A)=P(\A)/(1+\tau)P(\A),\qquad \tau[M]=[M[1]].
+\]
+The first group uses only direct sum. An arrow $f:A\to B$ with cofiber $Z$ gives the test
+\begin{equation}\label{at:balance}
+                         [A]-[B]+[Z]=0\quad\text{in }P_-(\A).
+\end{equation}
+In the categories used below this simply asks for equality of signed multiplicities on each orbit of indecomposables under shift. It is generally a stronger condition than the automatic relation in ordinary $K_0$.
+
+\begin{mainthm}\label{at:test}
+Let $\C$ be smooth proper. There are a proper category $\E$ with a finite list of generators $Q_i$ and a natural endomorphism
+\[
+                     t:F\longrightarrow F,\qquad F:\E\to\C
+\]
+with the following properties.
+\begin{enumerate}
+\item $t^2$ is null, $t(Q_i)$ is null for every $i$, and
+\[
+                          \cofib(t)\simeq H\oplus H[1]
+\]
+for a functor $H:\E\to\C$.
+\item The arrow $t$ lifts through a category with a full exceptional collection.
+\item The following are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\C$ is geometric.
+\item For a smooth projective scheme $X/k$ there are a functor $\Phi:\Perf(X)\to\C$ and an arrow $f:A\to B$ in $\Fun(\E,\Perf(X))$ satisfying \eqref{at:balance} there, such that $\Phi f\simeq t$ as arrows.
+\end{enumerate}
+\end{enumerate}
+\end{mainthm}
+
+Geometricity means admissibility in $\Perf(Y)$ for some smooth projective $Y/k$. In (iii) the source and target of the lift may differ. We ask for no choice of decomposition of its cofiber, no agreement with the displayed decomposition of $\cofib(t)$, and no relation on the square of the lift. The existence of a lift in (ii) isolates the role of \eqref{at:balance}.
+
+For a nonzero $\C$ the construction in Section~\ref{at:build} uses just a generator and a sufficiently long finite interval. The same equivalence holds with an arrow on this interval having a cofiber of the form $H_0\oplus H_0[1]$ with $H_0$ factoring through $\Perf(k)$, if one allows the endomorphism to be nilpotent of higher order. For the zero category take the zero functor. The sufficiency argument retains the bound $\dim X$ for the integral diagonal factorization, which need not be the dimension of an ambient variety.
+\section{A rational curve over any field}\label{at:rational}
+
+Write $U$ for the finitary $\bbA^1$-localizing motive over $k$, $\triv=U(k)$, and $U(X)=U(\Perf(X))$. We use the mapping spectrum formula
+\begin{equation}\label{at:maps}
+                 \mc(\triv,U(\A))=\KH(\A)
+\end{equation}
+of \cite[Theorem 2.4]{Ta}. Products are induced by tensor product of categories and evaluation. For $\A$ arbitrary and $\B$ a second category this gives maps
+\begin{equation}\label{at:op}
+       K_j\Fun(\A,\B)\longrightarrow
+                  [\Sigma^j U(\A),U(\B)]
+\end{equation}
+by passage from nonconnective $K$-theory to homotopy $K$-theory. They preserve composition. With smooth proper source the right side is $\KH_j(\A^\op\otimes\B)$ by duality.
+
+\begin{proposition}\label{at:rat}
+Let $V\subset\bbP^1_k$ be the complement of a finite closed set $D$ with $d$ geometric points. For $p,q\in V(k)$,
+\[
+           (\ev_p-\ev_q)^{\otimes(d+4)}=0
+                 \qquad\text{as a map }U(V)^{\otimes(d+4)}\to\triv .
+\]
+The closed points need not be separable over $k$.
+\end{proposition}
+\begin{proof}
+We may take $p\ne q$. Put $X=\bbP^1$ and $\T=\Perf_D(X)$. Choose sections $\ell_p,\ell_q$ of $\OO(1)$ vanishing at the indicated points. On $\Perf(X)$ the two evaluations are cofibers of the two maps
+\[
+             R\Gamma(-\otimes\OO(-1))\rightrightarrows R\Gamma(-)
+\]
+given by these sections. On $\T$ both arrows are invertible. Hence $\ev_p-\ev_q$ on $U(V)$ is the composite of the localization boundary $U(V)\to\Sigma U(\T)$ with the map $\lambda:\Sigma U(\T)\to\triv$ induced, up to sign, by the automorphism $\ell_p/\ell_q$ of $R\Gamma|_{\T}$. Explicitly, the two cofiber formulas give paths from the two evaluations to the same difference of global section functors. Restricted to $\T$ the paths are the two identifications by multiplication. In the fiber description of maps out of $U(V)$ their comparison is exactly the stated loop. This also follows by applying the argument of \cite[Lemma 2.1]{Sh} to this localization.
+
+For the finite thickenings $D_a$ defined by $\mathcal I_D^a$ one has
+\begin{equation}\label{at:thick}
+                   \T\simeq\colim_a D^b\Coh(D_a).
+\end{equation}
+Indeed bounded complexes and finite diagrams in the abelian category of coherent sheaves supported on $D$ occur on a common thickening. The same holds for the tests for a quasi-isomorphism. Localizing the bounded complexes therefore gives the bounded derived category with this abelian input. It maps fully faithfully to $\Perf_D(X)$. For sheaves, first extensions agree by extension closure. Higher Yoneda extensions vanish since every two-extension can be killed by lifting a first extension across the intervening epimorphism in $\Coh(X)$, where $\Ext^2=0$. The middle sheaf of the lift is still supported on $D$. Bounded truncation then proves the assertion, including generation.
+
+Set $l=d+4$. On $(D_a)^l$ the product of the $l$ pullbacks of $f=\ell_p/\ell_q$ in degree one gives a compatible class of degree $l$ in
+\[
+              \lim_a\KH((D_a)^l)\simeq
+                               \KH\big((D^l)_{\rm red}\big).
+\]
+This is a limit of spectra, and the equivalence follows from nil-invariance \cite[Corollary 3.5 and Proposition 3.14]{LT}. Its image by evaluation is $\lambda^{\otimes l}$. Indeed on the stages one tensors the $l$ coherent inputs externally, multiplies by a perfect complex on $(D_a)^l$ and takes sections. This is compatible with pushforward of the inputs by the projection formula. It gives a map from the displayed limit to the mapping spectrum from $U(\T)^{\otimes l}$ to $\triv$ by \eqref{at:thick}. The class is the external product of the compatible unit automorphisms on the thickenings. This accounts for the nullhomotopy over the entire filtered union.
+
+At each residue field of $(D^l)_{\rm red}$ at most $d$ distinct units occur. This can be checked after embedding that field in an algebraic closure. By graded commutativity and $[a]^2=[-1][a]$ in $K_2$ of a field \cite[Chapter III]{We}, their product is divisible by $[-1]^4$. This last element is zero since it comes from $K_4(\ZZ)=0$ \cite{Ro}. Thus the compatible class vanishes, proving the result.
+\end{proof}
+
+\begin{corollary}\label{at:auto}
+Let $\E$ have a finite list of generators and let $\B$ be proper. Every sum of automorphism classes in $K_1\Fun(\E,\B)$ has tensor nilpotent image under \eqref{at:op}.
+\end{corollary}
+\begin{proof}
+Combine the classes by direct sum and replace negatives by inverses. Given an automorphism $\alpha$ of $P:\E\to\B$, use the family $1+s(\alpha-1)$ on the constant extension of $P$ to $\B_{\bbA^1}$. At a generator of $\E$ it is invertible over an open set $V$ containing $0,1$, by the determinant of multiplication in a finite-dimensional endomorphism algebra. Exactness extends invertibility to every object. This gives a class of $K_1\Fun(\E,\B_V)$ with values zero and $[\alpha]$ at the two points. Apply Proposition~\ref{at:rat} to the map \eqref{at:op} with target $U(\B)\otimes U(V)$.
+\end{proof}
+\section{The class of one arrow}\label{at:class}
+
+For this section set $\A=\Fun(\E,\B)$ with $\E$ generated by one object $Q$ and $\B$ proper. Several generators can be combined by direct sum.
+
+\begin{lemma}\label{at:ks}
+Every object of $\A$ has a finite decomposition into indecomposables with local endomorphism rings in degree zero. No nonzero object is periodic under shift. In particular $1+\tau$ acts injectively on $P(\A)$, and $P_-(\A)$ is free on a choice of one representative from each shift orbit of indecomposables.
+\end{lemma}
+\begin{proof}
+Evaluation at $Q$ is conservative and gives a bound on the number of nonzero summands, by the finite dimension of the degree-zero endomorphism ring of the value. A nonzero periodic value would contradict properness. For an endomorphism $a$ of an indecomposable functor $P$, apply the Fitting decomposition at $Q$. Its projector onto the invertible part is a polynomial $b(a_Q)$, by coprime factorization of the minimal polynomial. Take the two telescopes of $b(a)$ and $1-b(a)$ with values in $\Ind(\B)$. At $Q$ they are the indicated two summands, and the natural map from $P$ to their sum is an equivalence. Since the functors are exact and $Q$ generates, the telescopes take values in $\B$ and the equivalence holds everywhere. Thus $a_Q$ is either invertible or nilpotent. Either $a$ or $1-a$ is consequently invertible. This gives locality. Krull--Schmidt uniqueness now gives the assertions on the split groups, since each orbit contributes $\ZZ[\tau,\tau^{-1}]$ to $P$.
+\end{proof}
+
+Write $K_1^\rd(\A)$ for the quotient of $K_1(\A)$ by automorphism classes. We recall the description
+\begin{equation}\label{at:edge}
+                 K_1^\rd(\A)=H_2\big(P(S_\bullet\A)\big).
+\end{equation}
+Here $S_\bullet$ is the Waldhausen construction. In degrees one and two its objects are objects and arrows respectively, with the arrow viewed as a cofiber sequence. Use normalized groups. Thus the identity arrows and the arrows out of zero are degenerate, and
+\[
+                \partial[f:A\to B]=[A]-[B]+[\cofib(f)] .
+\]
+The degree-three boundaries are the four faces of a composable pair.
+
+Indeed $\Sigma\Kcn(\A)=|\Ksp(S_\bullet\A)|$ by \cite[proof of Proposition 3.6, (3)]{LMMT}, with $\Ksp$ split connective $K$-theory. In total degree two only bidegrees $(1,1),(2,0)$ occur. The first is accounted for by the image of $\pi_1\Ksp(\A)$, generated by automorphisms by group completion under direct sum. The second survives from the second page since $S_0$ is zero and the spectra are connective. This gives \eqref{at:edge}, cf.\ \cite[Lemma 2.1]{Pa}. In particular a loop made of additivity paths has class the signed sum of the corresponding arrows. Paths of equivalences contribute zero here.
+
+Let $s:P(\A)\to P(S_2\A)_{\rm norm}$ take $M$ to the arrow $M\to0$. Then $\partial s=1+\tau$. For $f$ satisfying \eqref{at:balance} there is a unique $h_f\in P(\A)$ with $\partial[f]=(1+\tau)h_f$ by Lemma~\ref{at:ks}. Put
+\begin{equation}\label{at:J}
+            J(f)=\operatorname{cl}\big([f]-s(h_f)\big)\in K_1^\rd(\A).
+\end{equation}
+The expression in parentheses is a cycle. It is additive in $f$ and natural under postcomposition to another proper category by uniqueness of $h_f$. It vanishes on $M\to0$, $0\to M$ and identity arrows.
+
+In particular $J(f)$ is unchanged by putting $f:A\to B$ into the single off-diagonal slot
+\begin{equation}\label{at:double}
+        \widehat f=\begin{pmatrix}0&0\\ f&0\end{pmatrix}
+                             :A\oplus B\longrightarrow A\oplus B .
+\end{equation}
+As an arrow this is the sum of $f$, $B\to0$ and $0\to A$. The new cofiber is $\cofib(f)\oplus B[1]\oplus A$.
+\section{The endomorphism}\label{at:build}
+
+Let $G$ generate $\C\ne0$ and put $W=G\oplus G[1]$. Smooth proper categories have a generator, for example from the finite list of coefficients in an expression of the diagonal up to summands by pure tensors. Use \cite[\S3]{Sh} for the one-object list $W$. Thus $\D_m$ has a full exceptional collection $X_0,\ldots,X_m$ with
+\[
+                \Map_{\D_m}(X_i,X_j)=\End_\C(W)\qquad(i<j)
+\]
+and compositions inherited from $\C$. Write $p:\D_m\to\C$ for the functor taking each vertex to $W$ and using the given maps between distinct levels. Put
+\[
+ Q_i=\fib(X_i\xrightarrow{1_W}X_{i+1}),\quad
+ \E_m=\thick\{Q_i:0\le i<m\},\quad \cL_m=(\D_m/\E_m)^{\rm idem}.
+\]
+The functor $p$ descends to $\bar p:\cL_m\to\C$. In the filtered union of these quotients every successive copy is identified, and
+\[
+                           \colim_m\cL_m\simeq\C .
+\]
+Indeed localization on the infinite interval replaces each target by the telescope of its successors. The map into sufficiently late copies from any fixed vertex is $\End_\C(W)$ with identity transition maps \cite[Proposition 3.1]{Sh}.
+
+Since $\Fun(\C,-)=\C^\op\otimes-$, choose $m$ so that some
+$b\in K_0\Fun(\C,\cL_m)$ has $\bar p_*b=[\id_\C]$. Every sufficiently large $m$ works. Set $\E=\E_m$ and let $z=\partial b\in K_{-1}\Fun(\C,\E)$ be the localization boundary. The following filtration gives the other class explicitly.
+
+For $0\le i\le m+1$ write $p_i$ for the functor equal to $p$ on levels $\ge i$ and zero below $i$. The directions of the maps give a filtration
+\[
+                      0=p_{m+1}\longrightarrow p_m\longrightarrow\cdots
+                                      \longrightarrow p_0=p .
+\]
+Each cofiber of $p_{i+1}\to p_i$ is $W\otimes S_i$, with $S_i:\D_m\to\Perf(k)$ the functor supported at the vertex $i$ with value $k$. Restrict to $\E$ and put $F_i=p_i|_\E$, so $F_{m+1}=F_0=0$. Define
+\begin{equation}\label{at:nil}
+       F'=\bigoplus_{i=1}^{m} F_i,\qquad
+       t':F'\to F'\quad\text{by the arrows }F_i\to F_{i-1}.
+\end{equation}
+The last arrow has zero target. As a direct sum of arrows this includes the first arrow out of zero. Hence
+\[
+           (t')^m=0,\qquad
+           \cofib(t')\simeq H_0\oplus H_0[1],
+       \qquad H_0=G\otimes\bigoplus_{i=0}^m S_i|_\E .
+\]
+For $Q_j$ only $F_{j+1}(Q_j)$ can be nonzero. Thus $t'(Q_j)$ vanishes. Moreover $t'$ lifts through $\D_m$. Replace $p_i$ by the endofunctor of $\D_m$ keeping levels $\ge i$ and killing lower levels. Use their successive arrows for $i\ge2$ and the zero outgoing arrow for $i=1$, then restrict to $\E$ and postcompose with $p$. Finally use $t=\widehat{t'}$ in \eqref{at:double}. This proves (i) and (ii) of Theorem~\ref{at:test}, with $H=H_0\oplus F'$.
+
+\begin{proposition}\label{at:key}
+With the boundary sign fixed suitably, $J(t)=J(t')$ has a lift $r\in K_1\Fun(\E,\C)$ such that
+\[
+                             rz=[\id_\C]\quad\text{in }K_0\Fun(\C,\C).
+\]
+\end{proposition}
+\begin{proof}
+Use the additivity paths of the filtration of $p$ to write its class as the sum of the $W\otimes S_i$. Cancel each $G\otimes S_i$ against its shift using $G\otimes S_i\to0$. This specifies a path to zero in the $K$-theory of functors on $\D_m$. On $\E$ compare it with vanishing of $p|_\E$ from the quotient. The resulting loop has product with $z$ equal to $\bar p_*b$ up to the boundary sign, by \cite[Lemma 2.1]{Sh}. To recall the reason, composition maps $K\Fun(-,\C)$ to the spectrum of maps from $K\Fun(\C,-)$ to $K\Fun(\C,\C)$. The latter takes the localization to a fiber sequence in the reverse order. Comparing the two paths there gives a lift under precomposition by the suspended boundary.
+
+In \eqref{at:edge} the filtration contributes the sum of the arrows $F_{i+1}\to F_i$, which is $[t']$. The cancellations contribute $-s([H_0])$. The path of equivalences to zero gives no term. Orient the loop this way, fixing the sign of $z$ accordingly. This is exactly \eqref{at:J}.
+\end{proof}
+\section{Lifting and deformation}
+
+\begin{proof}[Proof of Theorem~\ref{at:test}(iii)]
+If $\C$ is geometric, lift the endomorphism along the admissible inclusion and use a projection back. The cofiber decomposition persists.
+
+Conversely let $f$ be a lift as in (iii). Choose any representative $v\in K_1\Fun(\E,\Perf(X))$ of $J(f)$. By naturality, $r-\Phi_*v$ is a sum of automorphism classes. By Corollary~\ref{at:auto} it has tensor nilpotent image in motives. Composing with $z$ gives
+\[
+                  \epsilon=1-[\Phi]\,(vz)\qquad\text{in } K_0\Fun(\C,\C).
+\]
+This class is tensor nilpotent in motives, hence nilpotent for composition there. The map $K_0\Fun(\C,\C)\to[U(\C),U(\C)]$ is an isomorphism by \eqref{at:maps}, duality and \cite[Theorem A]{PI}. Thus $\epsilon^N=0$ already in the integral ring. It follows that
+\[
+                  1=(1+\epsilon+\cdots+\epsilon^{N-1})[\Phi]\,(vz)
+\]
+is a diagonal factorization through $X$. Apply \cite[Theorem 2.1]{Int}. The proof uses only $J(t)$ and thus works for $t'$ as well.
+\end{proof}
+
+\begin{corollary}\label{at:cycles}
+Fix $d\ge0$. The diagonal of $\C$ factors through smooth projectives of dimension at most $d$ if and only if $J(t)$ is a sum of images of classes in $K_1^\rd\Fun(\E,\Perf(X))$ by postcomposition with functors $\Perf(X)\to\C$, with $\dim X\le d$.
+\end{corollary}
+\begin{proof}
+Sufficiency is the preceding proof with a finite sum. For necessity compose $r$ with a factorization of the identity and pass to the quotient by automorphisms. Each degree-zero correspondence is represented by a functor, using sums and shifts.
+\end{proof}
+
+One can allow a further variation in this test. For $\B$ smooth proper divide $K_1\Fun(\E,\B)$ by the subgroup generated by differences of evaluations of classes in
+\[
+                     K_1\Fun(\E,\B\otimes\Perf(V))
+\]
+at two $k$-points of a connected open $V\subset\bbP^1_k$. For $k$ algebraically closed allow arbitrary smooth connected affine curves. In particular these are families of functors \emph{with values in} $\B_V$.
+
+\begin{proposition}\label{at:variation}
+Corollary~\ref{at:cycles} holds in this further quotient. In Theorem~\ref{at:test}(iii) it suffices to connect $\Phi f$ to $t$ by a chain of families of arrows over these curves, provided \eqref{at:balance} holds for each family in the corresponding functor category over the curve.
+\end{proposition}
+\begin{proof}
+Automorphism classes die in the indicated quotient by the interpolation in Corollary~\ref{at:auto}. Every difference used to define it gives a tensor nilpotent map by Proposition~\ref{at:rat} or \cite[Theorem A]{Cu}. A finite sum is tensor nilpotent by expansion and symmetry. This proves the first statement.
+
+For a family of arrows, take any solution $h$ of $\partial[f]=(1+\tau)h$ in the split group over the parameter. The cycle $[f]-s(h)$ gives a class by \eqref{at:edge}, which applies to arbitrary small stable categories. Choose a lift to $K_1$. Both endpoint values have the required reduced class by uniqueness of the solutions over the field. This argument requires no uniqueness of $h$ over the curve.
+\end{proof}
+
+For instance a test just on the values at $Q_i$ would lose the class entirely. All those arrows are zero and hence have $J=0$. The relation in \eqref{at:balance} is imposed in the category of functors.
+\begin{thebibliography}{LMMT}
+\bibitem[Cu]{Cu} \emph{Points on open curves and the diagonal}, preliminary manuscript 147.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[LMMT]{LMMT} M. Land, A. Mathew, L. Meier and G. Tamme, \bibpaper{2001.10425}{Purity in chromatically localized algebraic $K$-theory}
+\bibitem[LT]{LT} M. Land and G. Tamme, \bibpaper{1808.05559}{On the $K$-theory of pullbacks}
+\bibitem[Pa]{Pa} \emph{The pairing in degrees one and minus one}, preliminary manuscript 45.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[Ro]{Ro} J. Rognes, \href{https://doi.org/10.1016/S0040-9383(99)00007-5}{\emph{$K_4(\ZZ)$ is the trivial group}}, Topology \textbf{39} (2000), 267--281.
+\bibitem[Sh]{Sh} \emph{Negative $K$-theory of modules of length two}, preliminary manuscript 146.
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\bibitem[We]{We} C. Weibel, \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf}{\emph{The $K$-book}}, Graduate Studies in Mathematics \textbf{145}, AMS, 2013.
+\end{thebibliography}
+\end{document}

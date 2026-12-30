@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=665pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Evaluation on an exceptional cycle}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\bA}{\bar A}
+\newcommand{\bR}{\bar R}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\one}{\mathbf 1}
+\title{Evaluation on an exceptional cycle}
+\hypersetup{pdftitle={Evaluation on an exceptional cycle}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Adjoining a line of exceptional objects changes the exponent of the simultaneous evaluation map in a particularly simple way. If the original exponent is $r$ and the cycle length is $l$, the new exponent is $rl$ or $(r+1)l-1$. We determine the choice by testing one shorter composite on the first syzygy. We also give an estimate for changing a list of generators by resolving its members with different costs. As an application we compute the limiting ratio of the exponent to the length for the enlargements with a single higher extension.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field. Work with small idempotent-complete $k$-linear stable $\infty$-categories, exact linear functors and their complexes of natural transformations. Let $G$ generate a nonzero smooth proper category $\C$ up to summands. Write
+\[
+ A=\End_{\C}(G),\quad \bA=\cofib(k\to A),\qquad
+ G\otimes_k\Map(G,-)\longrightarrow\one_\C\xrightarrow{\sigma}S.
+\]
+Let $r$ be the least positive integer with $\sigma^r\colon\one_\C\to S^r$ zero. Here and below powers insert the unit map on the left, so the transition at $S^a$ is $\sigma S^a$. All vanishings are in functor categories. Finiteness of $r$ follows from compactness of the diagonal, as recalled in \cite[Lemma 2.1]{Bar}.
+
+Let $s\ge2$, $l=s+1$. For the line $1\to\cdots\to s$ let $\B$ be its category of perfect representations, $U_b$ the projective on $[b,s]$ and $D_b$ the simple at $b$. Form the smooth proper gluing $\D$ of \cite[\S11]{Int}, consisting of triples
+\[
+                (x,y,f\colon x\to G\otimes_k y_1)
+                       \qquad (x\in\C,\ y\in\B).
+\]
+The gluing is geometric exactly when $\C$ is, by \cite{Orl} and admissibility. Take the exceptional generators
+\[
+                 P_0=(G,U_1,\id),\qquad P_b=(0,D_b,0)
+                        \quad(1\le b\le s).
+\]
+Let $\eta\colon\one_\D\to T$ be the cofiber map of simultaneous evaluation on this list, and let $g_l$ be its exponent. Shifting the individual objects does not change the evaluation.
+
+\begin{mainthm}\label{ce:main}
+One has $g_l\in\{rl,(r+1)l-1\}$. If $\dim_k H^*\bA\ge2$, then
+\[
+             g_l=rl\quad\Longleftrightarrow\quad
+                       S\longrightarrow S^r\text{ is zero}.
+\]
+The transition here is $\sigma^{r-1}S$, the identity if $r=1$. For $A=k$ the value is $l$. If $\dim_k H^*\bA=1$, then $A$ is quadratic \'etale, $r=1$, and the value is $l$ in characteristic two and $2l-1$ otherwise.
+\end{mainthm}
+
+The second construction of \cite[\S12]{Int} starts with $H^*A$ concentrated in $[0,d]$, for a fixed $d\ge1$. It replaces $P_1$ by $d+1$ objects in a further gluing. The resulting $N+1$ exceptional generators, where $N=s+d$, have maps only in degree zero apart from one return of degree $N$. Write $h_N$ for their exponent.
+\begin{mainthm}\label{ce:asym}
+For $s\ge d+2$ the exponents satisfy
+\[
+        g_l\ \le\ h_N\ \le\ g_l+d\left\lceil g_l/l\right\rceil+d .
+\]
+In particular $h_N/(N+1)$ converges to $r$ in the first case $g_l=rl$ and to $r+1$ in the other case.
+\end{mainthm}
+
+For example, take $G=k^{\oplus2}$ in $\Perf(k)$. Then $r=1$ and $S\ne0$, so $g_l=2l-1$. The same initial exponent for the single generator $k$ gives $g_l=l$. The normalized exponent depends on the input generator even for the category of a point.
+\section{One circuit}
+
+Write $i(x)=(x,0,0)$ and $j(y)=(0,y,0)$. There are adjunctions
+\[
+             p\dashv i\dashv i^R,\qquad j\dashv\pi\dashv j',
+\]
+where $p,\pi$ pick the first and second entries, $i^R=\fib(f)$ and $j'(y)=(G\otimes y_1,y,\id)$. We will use both triangles
+\begin{equation}\label{ce:decomp}
+             j\pi\to\one_\D\to ip,\qquad
+             ii^R\to\one_\D\to j'\pi .
+\end{equation}
+The mapping complex between two triples is the fiber of the difference of the two composites with the structure maps. In particular the only maps between distinct $P_a$ occur on the cyclic edges. With indices modulo $l$ write
+\begin{equation}\label{ce:arrows}
+ V_a=\Map(P_a,P_{a+1}),\qquad
+ V_0=\bA[-1],\quad V_1=\cdots=V_{s-1}=k[-1],\quad V_s=k.
+\end{equation}
+Applying $\Map(P_a,-)$ to evaluation splits off the identity summand. Thus, with $W_{a,n}=\bigotimes_{h=0}^{n-1}V_{a+h}[1]$, we have
+\begin{equation}\label{ce:shift}
+        \Map(P_a,T^n X)=W_{a,n}\otimes\Map(P_{a+n},X),
+        \qquad T P_a=P_{a-1}\otimes V_{a-1}[1].
+\end{equation}
+
+\begin{lemma}\label{ce:one}
+There are equivalences $T^l i\simeq i S$ carrying $\eta^l i$ to $i\sigma$. For $0\le t\le s$ one has $i^R T^{ql+t} i\simeq S^q$, compatibly with the maps for $t<s$.
+\end{lemma}
+\begin{proof}
+The image of $i$ consists exactly of the objects right orthogonal to $P_1,\ldots,P_s$. Hence $T^l i$ lies there by \eqref{ce:shift}. At each step on $i$ only the vertex $0,s,s-1,\ldots,1$ respectively can contribute to evaluation. The projection $p$ kills all except $P_0$, where it gives $G$. This proves the first assertion. The functor $i^R$ kills all except $P_1$, giving the second.
+\end{proof}
+
+In particular $\eta^{rl-1}$ is nonzero by applying $i^R(-)i$. The restriction $\eta^{rl}i$ vanishes and $\eta^s j$ vanishes by filtering the identity on the line by its $s$ simple projections. A power killing each of the two ends of a triangle gives a bound by the sum of the exponents on the middle, by factorization and naturality. The first triangle in \eqref{ce:decomp} gives
+\begin{equation}\label{ce:bounds}
+                             rl\le g_l\le rl+s .
+\end{equation}
+\section{The possible exponents}
+
+Put $H_n=\Nat(\one_\D,T^n)$. From the second triangle in \eqref{ce:decomp} and adjunction we get a fiber sequence
+\begin{equation}\label{ce:sequence}
+               \Nat(j',T^n j)\longrightarrow H_n
+                         \longrightarrow\Nat(i,T^n i).
+\end{equation}
+For example a map $j'\pi\to T^n$ is specified by its restriction to $j$, using $j\pi\to\one_\D$ to extend it. The map on the right is restriction along $i$.
+
+\begin{lemma}\label{ce:isoe}
+The transition $H_{ql+t}\to H_{ql+t+1}$ is an equivalence for $0\le t\le s-2$.
+\end{lemma}
+\begin{proof}
+For the right term of \eqref{ce:sequence} this follows from Lemma~\ref{ce:one}. For the left term the fiber of the transition is a sum over $a$ of
+\[
+      W_{a,ql+t}\otimes
+       \Nat\big(j',P_a\otimes\Map_\D(P_{a+t},j(-))\big).
+\]
+If $b=a+t$ is nonzero modulo $l$, the inner mapping functor is $\Map_\B(D_b,-)$. For $b=0$ it is $V_0\otimes\Map_\B(U_1,-)$. For $Z\in\B$, Serre duality and Yoneda give
+\[
+           \Nat(j',P_a\otimes\Map_\B(Z,-))=\Map_\D(j'\mathbb S_\B Z,P_a).
+\]
+On the line $\mathbb S_\B D_b=D_{b+1}[1]$ for $b<s$, $\mathbb S_\B D_s=U_1$ and $\mathbb S_\B U_1=D_1$. These follow from the projective resolutions and the corresponding injectives. In the last case $j'D_1=(G,D_1,\id)$ maps among the generators only to $P_1,P_2$, by the fiber formula and $s\ge2$. In every case a nonzero term requires $a=b+1$ or $a=b+2$ modulo $l$. This gives $t=s$ or $t=s-1$.
+\end{proof}
+
+Combining with \eqref{ce:bounds} leaves just $rl$ and $rl+s$. It remains to test the first endpoint.
+
+\begin{proposition}\label{ce:pull}
+For $n=ql$ there is a pullback of mapping complexes
+\[
+\begin{array}{ccc}
+ H_n &\longrightarrow&\Map_\D(P_0,T^nP_0)\\
+ \downarrow&&\downarrow\\
+ \Nat(\one_\C,S^q)&\longrightarrow&\Map_\C(G,S^q G).
+\end{array}
+\]
+The horizontal maps evaluate at $P_0,G$. The map on the right applies $p$ and then $pT^n$ of $\rho\colon P_0\to iG$.
+\end{proposition}
+\begin{proof}
+Commutativity is naturality at $\rho$. The fiber of the right vertical map is $\Map(P_0,T^n jU_1)$ by the triangle $jU_1\to P_0\to iG$ and adjunction. By \eqref{ce:sequence} we have to show that evaluation at $U_1$ gives an equivalence
+\[
+        \Nat(j',T^n j)\longrightarrow\Map(P_0,T^n jU_1).
+\]
+On the line of projectives $U_s\to\cdots\to U_1$, a natural transformation consists of maps at the vertices with homotopies along the generating arrows. This follows from freeness of the line and extension to its stable idempotent-complete envelope. Given the value at $U_{a-1}$, the choice at $U_a$ with the prescribed homotopy is contractible. Indeed
+\[
+ \Map(j'U_a,T^n jU_a)\longrightarrow\Map(j'U_a,T^n jU_{a-1})
+\]
+has cofiber $\Map(jU_a,T^n j D_{a-1})=0$ by \eqref{ce:shift} and projectivity at $a$. This proves the claim successively for $2\le a\le s$.
+\end{proof}
+\section{Testing the endpoint}
+
+Write $R=H^*A$, $\bR=R/k$. We use the relative forms $\Omega^q R$ over $k$. In path order they have the right-module description $\bR^{\otimes q}\otimes R$ via $da_1\cdots da_q\,a$. The universal differential has form degree one and internal degree zero. Its kernel on forms of degree $q$ consists of the pure differentials $\bR^{\otimes q}\otimes1$. With the shifts from simultaneous evaluation one has
+\begin{equation}\label{ce:forms}
+                       H^*\Map(G,S^q G)=\Omega^q R[q].
+\end{equation}
+Indeed taking the kernel of composition at each step gives the successive normalized syzygies, starting with $\ker(R\otimes R\to R)=\Omega^1R$. In another description, for any $Y$ the boundary of evaluation induces
+\begin{equation}\label{ce:splitting}
+     \Map(G,SY)\xrightarrow{\sim}\bA[1]\otimes\Map(G,Y)
+\end{equation}
+by projection off the identity in the first factor, since inserting that identity is a section. Iteration gives the same right-module description, up to the signs from suspension.
+
+\begin{lemma}\label{ce:image}
+On cohomology the image of the right vertical map of Proposition~\ref{ce:pull} consists of the pure differentials in \eqref{ce:forms}.
+\end{lemma}
+\begin{proof}
+We check that the identification from one circuit in \eqref{ce:shift} agrees with \eqref{ce:splitting}. For $1\le t\le s$, $T^t iY$ has first entry $SY$, second entry the constant representation on $[1,s+1-t]$ with value $\Map(G,Y)[1]$, and structure map the boundary of evaluation. Indeed the first step takes the cofiber of $P_0\otimes\Map(G,Y)\to iY$. Each subsequent step removes the last vertex of the remaining interval.
+
+At $t=s$ the last triangle is
+\[
+       P_1\otimes\Map(G,Y)[1]\longrightarrow T^s iY
+                         \longrightarrow iSY .
+\]
+Its boundary is adjoint, under $\Map(iZ,j D_1)=\Map(Z,G)[-1]$, to the structure map just described. Precomposition with $\rho$ passes from $A$ to $\bA$ on this factor, by $jU_1\to P_0\to iG$. This gives \eqref{ce:splitting}. The intermediate identifications use the successive short exact sequences removing the last vertex of the constant line. In particular $T^s\rho$ on the remaining simple is the inclusion $k[1]\to A[1]$ by the unit, as is also seen at the first step on $D_s$.
+
+Consequently $\Map(P_0,T^l\rho)$ has image $\bR[1]\otimes1$. For the induction use that every map from $P_0$ to $iY$ factors through $\rho$ by adjunction. Applying a further circuit tensors its image on the left by $\bR[1]$, by the naturality of \eqref{ce:shift} and \eqref{ce:splitting}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ce:main}]
+Let $M$ be the cone of evaluation at $P_0$ alone. The horizontal fibers of Proposition~\ref{ce:pull} identify
+\[
+                        \Nat(M,T^{ql})\simeq\Nat(S,S^q).
+\]
+The equivalence takes a transformation to its restriction along $i$ followed by $p$. Indeed $pMi=S$ and on the two evaluation terms this is exactly the square of the proposition. The canonical factorization of $\eta^{ql}$ through $M\to T$ corresponds to $S\to S^q$ by Lemma~\ref{ce:one}.
+
+Take $q=r$. Thus $\eta^{ql}=0$ precisely when $S\to S^q$ is a composite
+\begin{equation}\label{ce:boundary}
+      S\longrightarrow G\otimes\Map(G,-)[1]\xrightarrow{\alpha} S^q ,
+\end{equation}
+where the first arrow is the boundary and the class defining $\alpha$ by Yoneda lies in the image on $H^{-1}$ of the right vertical arrow in Proposition~\ref{ce:pull}. This is the boundary map on the horizontal fibers. By Lemma~\ref{ce:image} the class is a pure differential $w$ of form degree $q$ and internal degree $q-1$.
+
+On cohomology at $G$, the first map includes $\Omega^1R$ into $R\otimes R$, up to shift. The composite on $da$ gives, up to the suspension sign,
+\[
+                  w a-(-1)^{(q-1)|a|}a w
+\]
+for homogeneous $a$. For $q>1$ the transition on cohomology at $G$ is zero by split evaluation. For $q=1$ it is the identity, taking $da$ to $da$. In both cases applying the universal differential gives zero. Since $dw=0$, this says
+\[
+           (-1)^q w\otimes\bar a =
+                       (-1)^{(q-1)|a|}\bar a\otimes w
+                \quad\text{in }\bR^{\otimes(q+1)} .
+\]
+Two independent homogeneous letters force $w=0$, by looking at the first tensor factor. This proves the assertion when $\dim\bR\ge2$.
+
+If $R=k$, then $S=0$ and the same fiber calculation gives $g_l=l$. If $\dim\bR=1$, take a homogeneous lift $x$ of a basis. When $|x|\ne0$, $x^2=0$ and no higher product on $x$ can occur, since $n|x|+2-n$ is neither $0$ nor $|x|$ for $n\ge3$. This would contradict smoothness by the infinite reduced bar of the square-zero algebra. When $|x|=0$, the algebra is ordinary and smoothness implies it is quadratic \'etale. Thus $q=r=1$ by separability. Write $x^2=cx+b$. The composite in \eqref{ce:boundary} for $w=dx$ acts by
+\[
+                      (dx)x-x(dx)=(c-2x)\,dx .
+\]
+A scalar multiple gives the identity exactly in characteristic two, since then $c\ne0$ by separability. Here checking cohomology suffices because $R^e$ is semisimple. The two possible values were established in \S3.
+\end{proof}
+\section{Changing the generators}
+
+Fix a list $Q=(Q_a)$ in a proper category $\cH$. For a functor $K$ into $\cH$ write $e_Q(K)$ for the least $n\ge0$ killing $K$ by $n$ successive maps of simultaneous evaluation on $Q$. We need two comparisons.
+
+\begin{lemma}\label{ce:down}
+Let $p\colon\cH\to\D$ have a functorial section $i$. Suppose $p$ carries every $Q_a$ into the additive closure of shifts of a list $P$ in $\D$. Then $e_P(\one_\D)\le e_Q(\one_{\cH})$.
+\end{lemma}
+\begin{proof}
+The map from $p$ to $T_P p$ kills the evaluation terms on $pQ_a$, by the identity summands. Hence it factors through $p T_Q$. Iterating gives a factorization of $p\to T_P^n p$ through $p\to p T_Q^n$. Precompose with $i$.
+\end{proof}
+
+Let $P$ now be a list of exceptional generators of $\D$. For a path $u=(a_0,\ldots,a_j)$ require that consecutive indices be distinct and that
+$\Map(P_{a_{t-1}},P_{a_t})\ne0$. No condition is imposed on the composites. Include the paths with one vertex.
+
+\begin{proposition}\label{ce:weighted}
+Let $I\colon\D\to\cH$ be exact. Suppose $I P_a$ has a filtration of length $c_a\ge1$ by finite sums of shifts of the $Q$'s. If $g=e_P(\one_\D)$ is finite, then
+\begin{equation}\label{ce:cost}
+                e_Q(I)\le\max_{j<g,\ u=(a_0,\ldots,a_j)}
+                                          \sum_{t=0}^j c_{a_t}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The identity of $\D$ is a retract of the first $g$ lengths $0,\ldots,g-1$ of its normalized two-sided bar \cite[\S2]{Bar}. Call this interval $F$. Each path $u$ contributes a piece
+\[
+ P_{a_j}\otimes \Map(P_{a_0},-)\otimes
+                 \bigotimes_{t=1}^j\Map(P_{a_{t-1}},P_{a_t})[1].
+\]
+Use the minimal presentation on the graded mapping spaces as in \cite[\S2]{Bar}. Every face shortens the list by deleting vertices. A face retaining the final vertex acts as the identity on the output factor. These assertions also hold for the operations with external inputs. Indeed an operation entirely inside the word contracts a substring to one arrow. An operation at the input end removes an initial segment, and one at the output end removes a terminal segment. The fixed-length operations on the outer factors are the representable module structures. A scalar in an interior slot is discarded.
+
+For a word write $w$ for its total cost in \eqref{ce:cost} and $b=w-c_{a_j}$ for the cost before its final vertex. Both $w$ and $b$ strictly decrease under a shortening. Let $F_t$ be the part with $w\le t$ and $K_t$ the part with $b<t$. These give subobjects by the description of faces. We have
+\[
+                          F_{t-1}\ \subset\ F_t\ \subset\ K_t .
+\]
+In $K_t/F_{t-1}$ any shortening which removes the final vertex vanishes, since its new total cost is at most $b<t$. Hence
+\begin{equation}\label{ce:window}
+                 I(K_t/F_{t-1})=\bigoplus_a I P_a\otimes M_{a,t}
+\end{equation}
+where $M_{a,t}$ is the input functor with the remaining word factors. It is filtered by $b$ from $t-c_a$ to $t-1$. This is a decomposition of functors, since the surviving operations at the input end leave the output factor intact.
+
+Here are the details of refining the filtration. On each tensor product in \eqref{ce:window} take the tensor product filtration, with steps $1,\ldots,c_a$ on $I P_a$ and the indicated indices $b$ on $M_{a,t}$. For $z=t-1,t$ take the inverse image in $I K_t$ of step $z$ of this filtration. Step $t$ contains $I F_t$, since the pieces with $w=t$ have $b=t-c_a$. It agrees with the inverse image for step $t$ in the next window. Indeed, modulo $I F_t$ the old window loses exactly its first piece $b=t-c_a$ at each vertex. The next window adds $b=t$, which has no contribution to step $t$. On the overlap the filtrations coincide by restriction of the word filtration. This comparison uses the canonical tensor filtration
+\[
+               (U\otimes V)_{\le z}
+                =\operatorname*{colim}_{i+j\le z}
+                                U_{\le i}\otimes V_{\le j}.
+\]
+It is exact in each filtered argument, so the comparison also holds for the subquotients.
+
+These inverse images give a filtration of $IF$ from zero up to the maximum in \eqref{ce:cost}. The successive cofibers are sums of the products of the graded pieces with indices adding to $t$. This follows by taking the cofibers of the boundary squares in the displayed colimit. Each is killed by one evaluation on $Q$. Add the costs by the triangle rule, then use the retraction.
+\end{proof}
+\section{The list with one higher extension}
+
+\begin{proof}[Proof of Theorem~\ref{ce:asym}]
+We describe the features of the gluing used in \cite[\S12]{Int}. After shifts write the cyclic list as $Z_{s-1},\ldots,Z_0,Y_0$, where $Y_0=P_1[d+1]$ and the $Z$'s are the other generators. At step $j<d$ one adjoins a copy of $\Perf(k)$ by a gluing of triples as in \S1. Its new generator is $Y_{j+1}=(0,k,0)$. The replacement $B_j$ of $Y_j$ fits in a triangle
+\[
+                    Y_{j+1}\longrightarrow B_j\longrightarrow Y_j
+\]
+in which the old category is included by the first entry. At the end $B_d=Y_d$ and the new list $Q$ consists of the $Z$'s and $B_0,\ldots,B_d$. The choice of attaching maps in that construction gives the degree conditions and a directed exceptional list $B_d,\ldots,B_1$.
+
+Write $\cH$ for the resulting category, $I$ for the inclusion of $\D$ and $p$ for the composite of the first-entry projections. Then $pI=\one_\D$, $pB_0=Y_0$ and $pB_j=0$ for $j>0$. The lower bound follows from Lemma~\ref{ce:down}. For the upper bound, $IY_0$ has cost at most $d+1$ and the other $I P_a$ have cost one. Any path with at most $g_l$ vertices in the original list visits $Y_0$ at most $\lceil g_l/l\rceil$ times by \eqref{ce:arrows}. Thus Proposition~\ref{ce:weighted} gives
+\[
+                     e_Q(I)\le g_l+d\lceil g_l/l\rceil .
+\]
+Finally the fiber of $\one_{\cH}\to Ip$ takes values in the category generated by $Y_1,\ldots,Y_d$, equivalently by $B_d,\ldots,B_1$. A $d$-fold map vanishes on its inclusion by the exceptional projections. The triangle rule proves the estimate. Since $N+1=l+d$, the limits follow.
+\end{proof}
+
+For fixed $G$ the second sequence therefore recovers the same integer slope as the first one, even though their cohomology algebras can look quite different. All these tests can be performed on the towers after adjoining an even periodicity \cite[Lemma 2.1]{Bar}.
+\begin{thebibliography}{Bar}
+\bibitem[Bar]{Bar} \emph{Nilpotence and the sparse diagonal}, companion manuscript, preliminary version.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\end{thebibliography}
+\end{document}

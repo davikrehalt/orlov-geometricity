@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=668pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.01}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Excluding a periodic test}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\Uu}{\mathcal U}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\vr}{\operatorname{vr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\gc}{\mathsf A}
+\newcommand{\gd}{\mathsf D}
+\newcommand{\gi}{\mathsf I}
+\newcommand{\gq}{\mathsf Q}
+\newcommand{\gs}{\mathsf S}
+\newcommand{\gv}{\mathsf V}
+\newcommand{\gj}{\mathsf J}
+\newcommand{\gF}{\mathsf F}
+\title[Excluding a periodic test]{Excluding a periodic test in dimension one}
+\hypersetup{pdftitle={Excluding a periodic test in dimension one}}
+\date{}
+\thanks{Preliminary manuscript. The proof uses the three preceding papers \cite{VL,Cut,Rows}. The argument by two orders goes back to \cite{LP,SO}.}
+\begin{document}
+\begin{abstract}
+Let $\C$ be a smooth proper linear stable category with Serre functor the shift by one over an algebraically closed field of characteristic zero. We propose a proof that a degreewise finite object of its Ind-completion cannot have graded endomorphism ring a Laurent ring on one generator in nonzero even degree. The argument uses the smooth category obtained by cutting at such an object. We separate factors in a quotient by constructing natural endomorphisms with the help of a parameter at a single object. Two orders in graded matrix algebras lead to incompatible ranks.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic zero. Let $\C$ be a small idempotent-complete smooth proper $k$-linear stable $\infty$-category with Serre functor $[1]$. We use the formalism of \cite{HA} and cohomological degrees. Put
+\[
+    \Lf=\{M\in\Ind\C\mid \dim_k\Hom(X,M)<\infty
+                                      \text{ for all }X\in\C\}.
+\]
+Here $\Hom=\Ext^0$.
+\begin{mainthm}\label{np:main}
+For $m$ positive and even there is no $M\in\Lf$ with
+\[
+                       \Ext^*(M,M)\simeq k[u,u^{-1}],\qquad |u|=-m
+\]
+as a graded algebra.
+\end{mainthm}
+
+\begin{mainthm}\label{np:app}
+Suppose $\C$ is nonzero and indecomposable and contains no spherical object. Use the index and the size $\mu_m$ of \cite[Theorem A]{Gap} with any finite positive list of tests including a generator. Then for every $b\ge1$ there are arbitrarily large even periods $m$ with an object $P$ of index $\gamma$ attaining the minimum of normalized size and satisfying
+\[
+              \dim\Ext^j(P,P)={\bf1}_{j=0}+{\bf1}_{j=1}
+                             \qquad(-b\le j\le b+1).
+\]
+In the stationary distribution of \cite[Theorem B]{Gap} almost surely the graded endomorphism algebra of the degreewise finite object is its coefficient field in degree zero.
+\end{mainthm}
+\begin{proof}[Deduction from Theorem~\ref{np:main}]
+The first alternative of \cite[Theorem A]{Gap} would give $M$ as excluded above by \cite[Proposition 5.1]{OD}, on forgetting periodicity. The other assertion follows by applying Theorem~\ref{np:main} over the algebraically closed coefficient fields of the stationary distribution.
+\end{proof}
+
+Theorem~\ref{np:app} gives no uniform bound on the period in terms of the gap. In particular it does not settle existence of a spherical object in $\C$.
+
+\subsection{The category with two branches}
+Suppose $M$ exists. By \cite{VL,Cut} the category
+\[
+               \A=\{y\in\thick(\C,M)\subset\Lf\mid\Map(y,M)=0\}
+\]
+is smooth. We recall the results used from \cite{Cut}. It has a generator $g$ and a functor $V$ to two copies of perfect graded Laurent modules, indexed by $\alpha=+,-$. Use the parameters $s_\alpha$ of respective degrees $-m,m$. For $y,z\in\A$ put
+\[
+ \gc(y,z)=\Map_\A(y,z),\quad
+ \gv(y,z)=\Map(Vy,Vz),\quad
+ \gj(y,z)=\fib(\gc(y,z)\to\gv(y,z)).
+\]
+These complexes are degreewise finite and there is an identification, natural as bimodules,
+\begin{equation}\label{np:dual}
+                \gj(y,z)\simeq\gc(z,y)^\vee[-1]
+\end{equation}
+using $k$-duality. It is compatible with composition through compact objects by \cite[\S2]{DE}. Write $T$ for the kernel on graded cohomology of $\gc\to\gv$ and $\ell$ for its total dimension, which is finite.
+
+Each indecomposable meeting the branches has two lines in total, of opposite signs $\alpha(-1)^d$ in degrees $d$. We call it a boundary object. Representatives up to shift give a linear order of positions on each branch. From $a$ to $b$ the image of maps has entries
+\begin{equation}\label{np:first}
+             s_\alpha^{\nu(a,b)}k[s_\alpha],\qquad
+             \nu(a,b)=\begin{cases}0&a\le b,\\1&a>b.\end{cases}
+\end{equation}
+The only additional condition identifies the constant diagonal entries at the two positions of an object. Use the frames of \cite[Proposition 3.2]{Cut}. For two boundary objects distinct up to shift set
+\begin{equation}\label{np:count}
+             e(y,z)=\chi T(y,z)+
+              \sum_{\alpha}\sum_{\substack{a\ \mathrm{of}\ y,\ b\ \mathrm{of}\ z\\
+                            a<b\ \mathrm{on}\ \alpha}}
+                       (-1)^{d_b-d_a}
+\end{equation}
+where $\chi$ denotes signed dimension. On the diagonal use zero for two lines on one branch, one otherwise. The ranks of finite matrices of $e$ over $k$ are bounded by a constant $b$.
+
+For arbitrarily large $n$ take the collection $P$ of \cite[Theorem B]{Rows}. Thus $P$ is a sum of boundary objects distinct up to shift, $\ell(P,P)=0$, and $P$ meets both branches. On a single branch there are $n$ disjoint pairs $x_i$ of successive positions with
+\[
+                 w_i=1+d_{\rm first}-d_{\rm second}\ne0.
+\]
+We will work between the two positions of a single such pair, selected by the argument below.
+\section{Duality in the quotient}\label{np:q}
+Use the notation
+\[
+ \begin{split}
+ E&=\gc(P,P),\qquad N_y=\gc(P,y),\quad N_y^\flat=\gc(y,P),\\
+ \Q&=(\A/\thick(P))^\natural,\qquad
+ \Ss=\big(\Mod^{\rm fg}(E)/\Perf(E)\big)^\natural .
+ \end{split}
+\]
+The superscript $\natural$ means idempotent completion. The modules in the second quotient are right $E$-modules with finitely generated graded cohomology over $H^*E$. As in \cite{Rows} this includes $N_y$. Use the complexes
+\[
+ \begin{aligned}
+ \gi(y,z)&=N_z\otimes_E N_y^\flat,\qquad&
+ \gd(y,z)&=\Map_E(N_y,N_z),\\
+ \gq(y,z)&=\Map_\Q(y,z),&
+ \gs(y,z)&=\Map_\Ss(N_y,N_z).
+ \end{aligned}
+\]
+We write a superscript $j$ for cohomology in degree $j$.
+
+\begin{proposition}\label{np:diagram}
+There is a natural diagram of cofiber sequences
+\[
+ \begin{array}{ccccc}
+  \gi(y,z)&\longrightarrow&\gc(y,z)&\longrightarrow&\gq(y,z)\\
+  \Vert &&\downarrow&&\downarrow\\
+  \gi(y,z)&\longrightarrow&\gd(y,z)&\longrightarrow&\gs(y,z)
+ \end{array}
+\]
+and a triangle
+\begin{equation}\label{np:tri}
+             \gq(y,z)\longrightarrow\gs(y,z)
+                        \longrightarrow\gq(z,y)^\vee.
+\end{equation}
+In particular
+\begin{equation}\label{np:budget}
+           \dim_k\ker\big(\gq^*(g,g)\to\gs^*(g,g)\big)\le\ell(g,g).
+\end{equation}
+The category $\Q$ is smooth.
+\end{proposition}
+\begin{proof}
+First $N_z$ extended from $E$ to $L=\gv(P,P)$ is $\gv(P,z)$. On cohomology this extension is the sum of the two localizations of the order $H^*E$ by the central variables acting on their respective branches and by zero on the other. In particular $H^*L$ is graded flat on both sides. The corresponding assertion for $N_z$ follows from \eqref{np:first} as in \cite[Corollary 3.3]{Rows}. This computes the actual extension. Indeed the canonical comparison from the tensor product of graded cohomology to the cohomology of extension is an isomorphism on free modules, and flatness makes the assertion stable under cofibers and arbitrary sums. Since $VP$ generates the two Laurent categories,
+\[
+                 \Map_E(N_y,\gv(P,z))\simeq\gv(y,z).
+\]
+
+Apply $\Map_E(N_y,-)$ to \eqref{np:dual} at $(P,z)$ and compare with the original sequence at $(y,z)$. We obtain
+\[
+ \begin{array}{ccccc}
+ \gc(z,y)^\vee[-1]&\longrightarrow&\gc(y,z)&\longrightarrow&\gv(y,z)\\
+ \downarrow&&\downarrow&&\Vert\\
+ \gi(z,y)^\vee[-1]&\longrightarrow&\gd(y,z)&\longrightarrow&\gv(y,z).
+ \end{array}
+\]
+Here the first vertical map is the shifted dual of composition. Indeed it is restriction to $P$ of maps from the representable of $y$ to the dual of $\gc(z,-)$, followed by tensor--Hom adjunction. For $z=P$ this is an equivalence, so $N_y^\flat\simeq\Map_E(N_y,E)$ by composition. The cofiber of the middle vertical map is $\gq(z,y)^\vee$, using the coend formula for the quotient by $P$ on the first vertical map.
+
+The claimed diagram now follows by the coend formula for both quotients, using the last identification with $z=P$. For the lower row, maps through perfect modules are computed by the coend over the generator $E$, hence by $N_z\otimes_E\Map_E(N_y,E)$. Both formulas follow by projecting a representable in the Ind-completion onto the localizing subcategory of the indicated generator and taking the cofiber. Comparing vertical cofibers gives \eqref{np:tri}. The right square is cartesian. A class in the kernel in \eqref{np:budget} lifts to $\gc^*(g,g)$ with zero image in $\gd^*(g,g)$, hence zero image in $\gv^*(g,g)$ by the localization calculation. This proves the bound. Finally the diagonal of $\Q$ is the extension of the diagonal of $\A$ along the quotient, proving smoothness.
+\end{proof}
+\section{A parameter at one object}\label{np:par}
+
+Let $x$ be a member of the collection with both lines on the selected branch. Write $s$ for its parameter, $d=|s|$, $D=k[s]$ and $D'=k[s,s^{-1}]$. The scalar matrix $s$ on the two lines lifts to a homogeneous endomorphism of $x$. Choose the resulting $D$-action, using the free $E_1$-algebra on one generator. We use no action of $D$ on $\A$.
+
+\begin{lemma}\label{np:rel}
+There is an equivalence
+\begin{equation}\label{np:ev}
+              \gc(y,x)[d]\simeq\Map_D\big(\gc(x,y),D\big)
+\end{equation}
+of left $D$-modules natural in $y$. The complexes on which we take $D$-duals are perfect over $D$. On Laurent matrices the pairing is
+\[
+                            (b,a)\longmapsto\str(ba)/s.
+\]
+\end{lemma}
+\begin{proof}
+Use $A_y=\gc(x,y)$ and $B_y=\gc(y,x)$. Their cohomology is finitely generated over $D$ by \eqref{np:first}, since the kernel is finite-dimensional. They are perfect over $D$, as one sees by lifting a finite free presentation with free kernel. Localization gives the spaces of maps on the chosen branch.
+
+On $\gc^*(x,x)$ the supertrace is divisible by $s$, since the two diagonal constants agree and the lines have opposite parity. Lift $\str/s$ to a map
+\[
+                       \gc(x,x)\longrightarrow D[-d]
+\]
+of $D$-bimodules. Indeed the source on cohomology is finite free over $D$ with equal left and right scalar actions, using $\ell(x,x)=0$. As a graded bimodule this has a projective resolution of length one by the difference of the two variables. Lift the projectives and the differential, identifying its cofiber with the source by lifting the surjection and nullhomotoping the composite. A cohomology map to the target extends over this cofiber by the same reasoning. Composition followed by this trace gives
+\[
+                       B_y\longrightarrow\Map_D(A_y,D)[-d].
+\]
+
+Compare the maps from these two sides to their Laurent versions. On the right the fiber of localization is $A_y^\vee[-1]$, by
+\[
+                              D'/D\simeq D^\vee[d]
+\]
+using the coefficient of $s^{-1}$. On the left the fiber is the same functor by \eqref{np:dual}. The comparison on the Laurent versions is induced by the lifted trace over $D'$ and is an equivalence by the matrix pairing. For precision, the map on the right after localization is the $D'$-dual of maps from $Vx$ to $Vy$ on this branch, shifted by $[-d]$. Pair with maps in the other direction by the localized trace of composition. The square with source $B_y$ commutes naturally, since both composites from the representable of $x$ correspond under Yoneda to the same localized trace at $x$.
+
+The induced endomorphism of the fiber functor is a scalar. Indeed dualizing the degreewise finite complexes identifies its degree-zero endomorphisms with those of the representable $A_y$ in the variable $y$, and $\gc^0(x,x)=k$. This scalar is nonzero. At $y=x$ the map before localization is already an equivalence by the order. Explicitly its two diagonal coordinates form the lattice of pairs $(a,b)$ with $a-b\in sD$, self-dual for the difference pairing divided by $s$. The two off-diagonal entries $D$ and $sD$ are dual to one another. Thus the comparison is an equivalence also on the nonzero fiber at $x$. This proves \eqref{np:ev}.
+\end{proof}
+
+For $x=x_i$ put
+\[
+     I_i(y,z)=\gc(x_i,z)\otimes_k\gc(y,x_i),\qquad
+     \overline I_i(y,z)=\gc(x_i,z)\otimes_D\gc(y,x_i).
+\]
+Composition gives $b_i\colon I_i\to\Delta_\A$. By Lemma~\ref{np:rel} the action on maps out of $x_i$ gives
+\begin{equation}\label{np:coev}
+  C_i\colon\Delta_\A\longrightarrow\overline I_i[d],
+   \qquad
+   \overline I_i(y,z)[d]\simeq
+       \Map_D\big(\gc(x_i,y),\gc(x_i,z)\big).
+\end{equation}
+The difference of the parameters on the two factors gives a triangle
+\[
+                  I_i\xrightarrow{s_1-s_2}I_i[d]
+                    \longrightarrow\overline I_i[d]\longrightarrow I_i[1].
+\]
+In particular the last shift in this triangle is one for either sign of $d$.
+\section{Separating the intervals}\label{np:sep}
+
+Consider the indecomposables $y$ with $\ell(P,y)=0$, excluding shifts of members of $P$. Call this set of objects $\mathcal Y$ up to isomorphism. Every object of $\Q$ is a summand of a finite sum of their images. Indeed one may take cofibers of maps out of shifts of $P$ until the kernel dimension is zero, by \cite[(4.2)]{Rows}, without changing the image in $\Q$.
+
+Put $b_1=\dim_k\HH^1(\A/k)$. It is finite by smoothness and degreewise finiteness of maps. Indeed the diagonal is a summand of a finite construction from the exterior generator and maps from that generator to the diagonal are degreewise finite.
+
+\begin{proposition}\label{np:sepTh}
+There is a natural degree-zero endomorphism of the identity of $\Q$ and for each $y\in\mathcal Y$ a scalar $\lambda_y$ with the following properties.
+\begin{enumerate}
+\item The natural endomorphism acts on the image of $y$ by $\lambda_y$ plus a nilpotent. Distinct scalars imply $\ell(y,z)=0$.
+\item With at most $2b_1+1$ exceptions, the chosen intervals have distinct scalars $\lambda_i$ such that for a boundary object $y\in\mathcal Y$
+\[
+               \lambda_y=\lambda_i
+        \quad\Longleftrightarrow\quad
+               \text{one of its positions is inside interval $i$}
+        \quad\Longleftrightarrow\quad
+               \text{both are inside}.
+\]
+Each of these scalars gives a nonzero orthogonal factor of $\Q$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Take the pullback $\J$ of the direct sum of the middle arrows of the last triangles of Section~\ref{np:par} along $(C_i)_i$. Thus we have
+\[
+            \bigoplus_i I_i\longrightarrow\J\longrightarrow\Delta_\A
+                           \xrightarrow{\partial}\bigoplus_i I_i[1].
+\]
+Choose $(c_i)\in k^n$ satisfying $\sum_i c_i b_i[1]\partial_i=0$ in $\HH^1(\A/k)$. This costs at most $b_1$ linear equations. The map with entries $c_i b_i$ extends to a map $\phi\colon\J\to\Delta_\A$. Extension of scalars to $\Q$ kills $I_i$ and takes $\Delta_\A$ to $\Delta_\Q$, so $\phi$ induces the required type of natural endomorphism.
+
+For the computation on $y,z\in\mathcal Y$, all complexes of maps to and from the $x_i$ have free graded cohomology over $D$ by \eqref{np:first} and $\ell(P,y)=\ell(P,z)=0$. Thus $\J^*(y,z)$ is the ordinary pullback on cohomology, since reduction by $s_1-s_2$ on the free tensors is surjective there. For a line $h$ put $\eps_h=(-1)^{d_h}$. A lift of $C_i(1_y)$ to $I_i^d(y,y)$ is
+\begin{equation}\label{np:b}
+       B_{i,y}=\sum_{a,h}\eps_h
+           \big(s_1^{\nu(h,a)}E_{ah}\big)\otimes
+           \big(s_2^{\nu(a,h)}E_{ha}\big),
+\end{equation}
+where $h$ ranges over $x_i$ and $a$ over the lines of $y$ on its branch. The two exponents sum to one. Formula \eqref{np:b} represents the identity on maps out of $x_i$, as is checked on Laurent entries by Lemma~\ref{np:rel} and then by freeness. For an object missing this branch the sum is zero.
+
+Write $h_y=\phi(1_y,(B_{i,y})_i)\in\gc^0(y,y)$. Its image gives the value of the natural endomorphism in the quotient. For any homogeneous $f\in\gc^*(y,z)$ the bimodule action gives
+\begin{equation}\label{np:comm}
+         f h_y-h_z f
+               =\sum_i c_i b_i
+                     \left(\frac{fB_{i,y}-B_{i,z}f}{s_1-s_2}\right).
+\end{equation}
+Indeed the numerators vanish on reduction and division identifies the difference of the two lifts with a class in the first term of the pullback triangle. The degree $d$ is even. In particular there is no sign for the shifted lift as a whole. For $f\in T(y,z)$ both products on the right vanish by injectivity of restriction on maps to and from $P$.
+
+On the selected branch define
+\[
+                \rho(a)=\sum_i c_i\sum_{h\ \mathrm{of}\ x_i}
+                                         \eps_h\nu(h,a).
+\]
+For an entry from $a$ to $b$ the right side of \eqref{np:comm} has entry $f_{ba}(s)(\rho(a)-\rho(b))$. Indeed division followed by evaluation on the diagonal is differentiation in $s_1$ there. The derivative of $f_{ba}$ contributes the coefficient $s\sum_h\eps_h=0$ for each $i$. Differentiating the two remaining powers of $s_1$ gives the two indicated exponents.
+
+The entries of $h_y$ on the lines of $y$ are scalars. The two positions on a single branch have opposite parities and the parameter has nonzero even degree. Comparing all available entries in \eqref{np:comm} shows that these scalars are $r_1+\rho(a)$ on the selected branch and $r_2$ on the other, for constants independent of the lines present. This comparison also works between shifts of the same object by using the shifted identification. The scalars on a pair agree by \eqref{np:first}.
+
+Define $\lambda_y$ as the residue of $h_y$ in the local finite-dimensional degree-zero algebra of $y$. This gives the stated action up to a nilpotent, and agrees with either scalar on a boundary object. On $T(y,z)$ the two actions commute with the maps by \eqref{np:comm}. If the scalars differ, the difference of the two actions is invertible there, as a nonzero scalar plus a sum of commuting nilpotents. Hence $T(y,z)=0$. In the quotient the corresponding orthogonality of objects with distinct labels follows by naturality. The resulting factors exhaust the category up to finite sums and summands. In particular there are only finitely many nonzero factors since there is a generator.
+
+Outside the chosen intervals $\rho$ vanishes. Inside interval $i$ it is $c_i\eps_h$ for the later endpoint $h$. On the space of allowed coefficients, at most $2b_1$ of these linear forms vanish or coincide with another. A zero group of size $a$ imposes $a$ independent equations and an equality group of size $a\ge2$ imposes $a-1$. Take the coefficients outside the other coincidence hyperplanes. Discard also a possible value $r_2$ on the second branch. This proves the equivalences with $\lambda_i=r_1+c_i\eps_h$. For each retained index, \cite[Theorem A]{Rows} gives an object with a line in the interval and with nonzero image in $\Ss$. Its image in $\Q$ is nonzero. This proves the proposition.
+\end{proof}
+\section{A factor with injective restriction}\label{np:factor}
+
+\begin{corollary}\label{np:choose}
+For $n>2b_1+1+b+\ell(g,g)$ one of the retained intervals has the following properties. Denote its factor by $\Q_i$ and by $g_i$ the projection of $g$ in $\Q_i$.
+\begin{enumerate}
+\item The pairing $e$ vanishes in $k$ between boundary objects of $\mathcal Y$ of that label.
+\item The map from the graded endomorphisms of $g_i$ to those of its restriction in $\Ss$ is injective.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Across different retained labels the pairing is zero by disjointness in \eqref{np:count} and vanishing of $T$ by Proposition~\ref{np:sepTh}. Selecting one nonzero entry for each failure of \textup{(i)} would give a diagonal matrix of rank the number selected, at most $b$. The kernels in \textup{(ii)} are a direct sum inside the kernel of \eqref{np:budget}. This gives the assertion.
+\end{proof}
+
+Fix such an interval and let $j$ denote the earlier of its two positions. Use
+\[
+                    w=1+d_j-d_{j+1},\qquad K=k[\zeta,\zeta^{-1}],
+                    \qquad |\zeta|=w .
+\]
+The module $N$ of \cite[Propositions 2.2 and 3.2]{Rows} lifts row $W_j$ with entries $D$ up to position $j$ and $sD$ beyond it on this branch. Column $a$ starts in degree $-d_a$ before powers of $s$. In $\Ss$ its graded endomorphisms are $K$. Write $N\{a\}=N[-a]$.
+
+\begin{lemma}\label{np:two}
+For $y\in\mathcal Y$ of the chosen label the image of $N_y$ in $\Ss$ is zero or a sum of two shifts of $N$ of opposite parity. In the latter case the splitting holds already over $E$, in the frames given by the two lines of $y$, and the image of
+\[
+                   \gq^0(y,y)\longrightarrow\gs^0(y,y)=k^2
+\]
+is the scalar diagonal. Every object of $\Q_i$ therefore restricts in $\Ss$ to a sum of shifts of $N$ of virtual rank zero.
+\end{lemma}
+\begin{proof}
+If $y$ has no lines, $N_y=0$. Otherwise both lines lie strictly in the fixed interval. Write their degrees as $u,v$, ordered so that $v-u$ has the sign of $w$. Then
+\[
+                      H^*N_y=W_j\{u\}\oplus W_j\{v\}.
+\]
+For maps from $N\{u\}$ to $N_y$, the positive columns in \cite[Lemma 3.1]{Rows} have total degrees $pw$ and $pw+v-u$, $p\ge1$. None is one, so the inclusion of the first row lifts. The cofiber has cohomology $W_j\{v\}$, hence is $N\{v\}$ by uniqueness. In the resulting triangle the connecting map is either invertible or zero after passage to $\Ss$. In the latter case it was already zero over $E$. Indeed it acts by zero on cohomology while the kernel of restriction on maps between the two shifted rows is detected on cohomology by \cite[Proposition 3.2]{Rows}. The splitting can be chosen in the given frames since the rows have opposite parity and the degree-zero scalars of a row are $k$.
+
+Suppose the image is nonzero. We have $\gd^0(y,y)=k^2$ and the map to $\gs^0(y,y)$ is an isomorphism. Indeed the polynomial variable $s$ and the period $w$ both have nonzero even degree and the two lines have opposite parity. For any class in $\gq^0(y,y)$ lift its restriction to $\gd^0(y,y)$. The pair lifts to $\gc^0(y,y)$ by the cartesian square of Proposition~\ref{np:diagram}. The action there on the two rows is by the two equal diagonal constants from \eqref{np:first}. This proves the diagonal assertion.
+
+The thick closure of $N$ in $\Ss$ consists of finite sums of its shifts. This follows by reduction of homogeneous matrices over the graded field $K$ for maps and projectors. The functor $\Ext^*_{\Ss}(N,-)$ gives their graded matrices. Each object in $\Q_i$ is a summand of a finite sum of the indicated images of $y$. On the two lines of each nonzero image, the corresponding diagonal block of the projector is scalar by the assertion just proved. Its supertrace is zero. The total supertrace equals the virtual rank of the summand in $k$, and $k$ has characteristic zero.
+\end{proof}
+\section{The second order}\label{np:second}
+
+Express $g_i$ as a sum of images of members of $\mathcal Y$ of the retained label, using the cofibers of Section~\ref{np:sep} on $g$ and projection to the factor. Every nonzero summand in this expression has nonzero restriction by Corollary~\ref{np:choose} on identities. Lemma~\ref{np:two} and injectivity give degree-zero endomorphisms $k$ for each such summand in $\Q_i$. Keep one representative of each isomorphism class up to shift in $\Q_i$ and denote the sum by $Y$, also using this letter for the sum in $\A$. This gives a nonzero generator of $\Q_i$.
+
+In the frames of Lemma~\ref{np:two} write
+\[
+        H'=\gq^*(Y,Y)\subset S'=\gs^*(Y,Y)=\End_K^*(V'),\qquad
+        V'=\Ext^*_\Ss(N,N_Y).
+\]
+There are two basis vectors of opposite parity per summand and their degrees are the original $d_a$. Set $t=\zeta^{-1}$. By \cite[Proposition 3.2]{Rows} the image of $\gd^*(Y,Y)$ is
+\[
+                    D_+=\Mat(k[\zeta])\subset S' ,
+\]
+with shifts in all matrix spaces understood. Its kernel is identified by the action on cohomology with $s\Mat(k[s])$. Indeed the kernel on the lifted row acts by exactly these scalar multiples on each entry.
+
+\begin{lemma}\label{np:index}
+For each pair $y,z$ of the selected summands the intersection $H'_{yz}\cap D_{+,yz}$ and the quotient $S'_{yz}/(H'_{yz}+D_{+,yz})$ are finite-dimensional. We have
+\begin{equation}\label{np:idx}
+         e(y,z)=\chi(H'_{yz}\cap D_{+,yz})-
+                  \chi\big(S'_{yz}/(H'_{yz}+D_{+,yz})\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every entry of $s\Mat(k[s])$ for the pair lifts to $\gc^*(y,z)$ by actual maps through $P$. Indeed take a position of $P$ on the selected branch. It lies outside the interval containing all the lines of $y,z$. The two exponents for going to that position and then back sum to one. Use the pure entries in \eqref{np:first} and arbitrary higher powers. The composites vanish in $\Q$ and their actions on the rows are precisely the required entries. Here the action on row cohomology is ordinary matrix multiplication, since all rows come from the same interior gap and the splittings of Lemma~\ref{np:two} are in those frames.
+
+Choose a graded vector space of such lifts mapping isomorphically onto the kernel of $\gd^*(y,z)\to\gs^*(y,z)$. By Proposition~\ref{np:diagram}, after dividing $\gc^*(y,z)$ by this space there is a short exact sequence with the displayed quotient of $S'_{yz}$ shifted by $[-1]$ as subspace and the displayed intersection as quotient. Indeed the long exact sequence is that of
+\[
+              \gc(y,z)\longrightarrow\gq(y,z)\oplus\gd(y,z)
+                                      \longrightarrow\gs(y,z),
+\]
+and $\gq^*(y,z)$ injects into $\gs^*(y,z)$. By the first order, the remaining graded space has finite dimension and Euler characteristic $e(y,z)$. This proves the lemma, including for $y=z$ by the paired diagonal condition.
+\end{proof}
+
+\begin{proposition}\label{np:ord}
+In frames obtained by replacing the basis vector at $a$ by $t^{n_a}$ times that vector, there is an order $<'$ on the positions for which $H'$ consists of matrices over $k[t]$ with entries divisible by $t$ from later to earlier positions and with paired diagonal constants equal.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{np:index} in the original frames we have for some $c$
+\[
+          t^c\Mat(k[t])\subset H'\subset t^{-c}\Mat(k[t]).
+\]
+Indeed in sufficiently large degrees in the direction of $t$, $D_+$ has no entries, while in the other direction it contains every entry. By \eqref{np:tri} and injectivity,
+\[
+                   \dim H'^a+\dim H'^{-a}=\dim S'^a
+\]
+where superscripts denote degree. The subspace $H'$ is isotropic for the pairing
+\[
+                          (f,g)\mapsto [t^0]\str(fg).
+\]
+For a product of total degree zero each diagonal block on a summand of $Y$ has equal scalars on its two lines by Lemma~\ref{np:two}. Thus $H'$ is its own orthogonal complement.
+
+Take the $k[t]$-span of all translates of the chosen basis by $H'$. This is a graded lattice by the two inclusions, stable under $H'$. The individual summand projections and the different parities of the two lines of each summand split this lattice into lines. On each it is generated by $t^{n_a}$ times the original basis vector since $t$ has nonzero degree. Denote the full polynomial endomorphisms in this lattice by $\Lambda$. We have
+\[
+                        t\Lambda=\Lambda^\perp\subset H'\subset\Lambda .
+\]
+The reduction of $H'$ modulo $t\Lambda$ is self-orthogonal of half dimension for the supertrace pairing.
+
+For clarity, the reduction has both diagonal constants of each summand equal by Lemma~\ref{np:two}. For two distinct positions at most one direction can occur off the diagonal in the reduction. To see this, restrict to their summands by the projectors and take homogeneous maps with nonzero entries in opposite directions. The new degrees can be used here, since reduction is graded. The two maps have opposite degrees and their composite has nonzero diagonal entry on the first line modulo $t$. Indeed the two lines in the intermediate summand have different parities so there is only one intermediate coordinate. The two composites are then nonzero scalar identities by Lemma~\ref{np:two} and injectivity. For distinct summands this contradicts their choice up to shift. Within a single summand the two lines have different parity, and the maps would give an isomorphism with an odd shift. On reduction an isomorphism with a shift has to biject the finite set of graded degrees with its translate, so this too is impossible.
+
+For $l$ positions the bound on dimension is consequently $l/2+l(l-1)/2=l^2/2$, attained by self-duality. Every allowed off-diagonal entry is therefore independent and precisely one direction occurs for each pair. Composition forces transitivity. This proves the description.
+\end{proof}
+\section{The contradiction}\label{np:final}
+
+\begin{proof}[Proof of Theorem~\ref{np:main}]
+For two distinct chosen summands $y,z$, set $\nu'(a,b)=0$ for $a<'b$ and $1$ for $a>'b$. The two spaces entering \eqref{np:idx} on the entry from $a$ to $b$ in original coordinates are
+\[
+                    t^{\nu'(a,b)+n_b-n_a}k[t],
+                           \qquad k[t^{-1}].
+\]
+For exponent $r$ the dimension of the intersection minus the codimension of the sum is $1-r$. All powers have the same sign $(-1)^{d_b-d_a}$. The terms $n_b$ and $n_a$ cancel separately because each summand has lines of opposite parity. Thus
+\[
+               e(y,z)=\sum_{\substack{a\ \mathrm{of}\ y,\ b\ \mathrm{of}\ z\\
+                                          a<'b}}(-1)^{d_b-d_a}.
+\]
+For alternating pairs of positions this sum is $1$ or $-1$, contrary to Corollary~\ref{np:choose}. Therefore in this nonempty order there are two consecutive positions paired to each other. Indeed the interior of any pair is a union of pairs, so take a minimal one.
+
+Let the two consecutive positions be $j,j+1$. Put $A'=\Map_{\Q_i}(Y,Y)$, so $H^*A'=H'$. Write $d'_a$ for the new degrees and $\delta=d'_{j+1}-d'_j$, an odd integer. In the new order use the graded right row $W$ with entries $k[t]$ through $j$ and $tk[t]$ beyond it, the column degrees being $-d'_a$ before powers of $t$. With $p$ the diagonal projector of this summand, projection onto row $j$ gives
+\[
+        0\longrightarrow W\{\delta\}\longrightarrow
+                       p H'\{-d'_j\}\longrightarrow W\longrightarrow0 .
+\]
+The kernel is row $j+1$ with constant diagonal entry zero. Iteration gives the $r$-th kernel $W\{r\delta\}$. The scalar maps between the underlying rows are $k[t]$, and those extending to the preceding projective are $tk[t]$ by using column $j+1$. It follows that for $r>0$
+\[
+                   \Ext^{r,*}_{H'}(W,W)
+                           = k\ \text{in internal degree }-r\delta .
+\]
+There is no term of total degree two for $r\ge3$, since $r(1-\delta)=2$ is then impossible. The lifting criterion \cite[Lemma 6.1]{LP}, recalled in \cite[Proposition 2.2]{Rows}, realizes $W$ by an $A'$-module.
+
+The factor $\Q_i$ is smooth by Proposition~\ref{np:diagram} and the orthogonal decomposition. The graded algebra $H'$ is finite over the central polynomial ring $k[t]$, hence graded noetherian. The module just constructed is therefore perfect by \cite[Lemma 2.1]{LP}. Since $Y$ generates $\Q_i$, we obtain $Z\in\Q_i$ with $\gq^*(Y,Z)=W$.
+
+Restriction induces an isomorphism
+\[
+                    \gq^*(Y,Z)\otimes_{H'} S'
+                                \xrightarrow{\ \sim\ }\gs^*(Y,Z).
+\]
+Indeed $S'=H'[t^{-1}]$ is a flat graded localization by Proposition~\ref{np:ord}. Both sides thus have long exact cohomology sequences in $Z$. The comparison holds on $Y$ and hence on its thick closure. The left side is a single row of the full Laurent matrix algebra. The right side is the space of graded matrices from $V'$ to $\Ext^*_\Ss(N,N_Z)$, with $N_Z$ here denoting the image of $Z$ in $\Ss$. Thus this last graded $K$-space has rank one. This contradicts the virtual rank assertion of Lemma~\ref{np:two}, completing the proof.
+\end{proof}
+\begin{thebibliography}{Rows}
+\bibitem[Cut]{Cut} \emph{Cutting at a periodic object in dimension one}, preliminary manuscript 68.
+\bibitem[DE]{DE} \emph{Duality at the ends in Calabi--Yau dimension one}, preliminary manuscript 62.
+\bibitem[Gap]{Gap} \emph{Gaps in periodic self-extensions in dimension one}, preliminary manuscript 64.
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[LP]{LP} \emph{Excluding a logarithmic point}, preliminary manuscript 51.
+\bibitem[OD]{OD} \emph{One-dimensional tests in Calabi--Yau dimension one}, preliminary manuscript 65.
+\bibitem[Rows]{Rows} \emph{Rows on two graded branches}, preliminary manuscript 69.
+\bibitem[SO]{SO} \emph{Spherical objects in Calabi--Yau dimension one}, preliminary manuscript 52.
+\bibitem[VL]{VL} \emph{A graded Laurent localization in dimension one}, preliminary manuscript 67.
+\end{thebibliography}
+\end{document}

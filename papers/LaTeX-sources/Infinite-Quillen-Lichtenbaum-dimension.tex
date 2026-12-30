@@ -1,0 +1,424 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Infinite Quillen--Lichtenbaum dimension}
+\newcommand{\KU}{\mathrm{KU}}
+\newcommand{\ku}{\mathrm{ku}}
+\newcommand{\Kst}{K^{\mathrm{st}}}
+\newcommand{\Ktop}{K^{\mathrm{top}}}
+\newcommand{\QL}{\mathrm{QL}}
+\newcommand{\Bott}{\mathsf B}
+\newcommand{\Fell}{\mathbb F_\ell}
+\newcommand{\HP}{\mathrm{HP}}
+\newcommand{\Loc}{\mathcal L}
+\newcommand{\Kloc}{K_\ell^{(1)}}
+\newcommand{\Kring}{\mathsf R_\ell}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\sh}{\wedge}
+\title[Infinite Quillen--Lichtenbaum dimension]{A smooth linear category of infinite\\ Quillen--Lichtenbaum dimension}
+\hypersetup{pdftitle={A smooth linear category of infinite Quillen--Lichtenbaum dimension}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $X$ be the presentation complex of Baumslag's finitely presented metabelian group $G$. The category of perfect modules over the complex chains of $\Omega X$ is smooth. Its semi-topological $K$-theory is $\ku\sh BG_+$, and the homotopy of its Bott cofiber modulo any prime $\ell$ is infinite dimensional in every degree at least three. This gives a negative answer to two conjectures of Wei. A localization of the category of diagrams on a finite poset gives a proper example as well. Both categories have vanishing negative $K$-theory and satisfy the $K(1)$-local Künneth formula with one another and with themselves. Neither is smooth and proper.
+\end{abstract}
+\maketitle
+
+\section{The examples}
+
+All categories are small idempotent-complete $\CC$-linear stable $\infty$-categories. We use nonconnective algebraic $K$-theory, and write $M/m$ for the cofiber of multiplication by $m$ on a spectrum. For such a category $\D$, Wei \cite[Definitions 0.7 and 5.1]{Wei} defines $\dim_\QL\D$ as the least integer $d\ge0$ such that the map
+\begin{equation}\label{q:comparison}
+                 K_i(\D;\ZZ/m)\longrightarrow
+                        \Ktop_i(\D;\ZZ/m)
+\end{equation}
+is an isomorphism for $i\ge d-1$ and injective for $i=d-2$, for every $m>1$. We put $\dim_\QL\D=\infty$ if there is no such $d$. Here $\Ktop$ is Blanc's topological $K$-theory \cite{Bl}. The semi-topological version uses the same range for $\Kst_i(\D)\to\Ktop_i(\D)$ with integral coefficients. In \cite[Conjectures 0.8, 5.3 and 5.5]{Wei} both dimensions are conjectured to be finite for smooth categories.
+
+For the Bott element $\beta\in\pi_2\ku$ of connective complex $K$-theory, put
+\[
+ \Bott(\D)=\cofib\bigl(\Sigma^2\Kst(\D)
+                   \xrightarrow{\ \beta\ }\Kst(\D)\bigr).
+\]
+We write $M\sh Y_+$ for the smash product with the suspension spectrum of a space $Y$ with a disjoint base point.
+
+\begin{mainthm}\label{q:main}
+Let $X$ be any connected finite complex with fundamental group
+\begin{equation}\label{q:group}
+ G=\la a,s,t\mid [s,t]=1,\ [a,a^t]=1,\ a^s=aa^t\ra ,
+                         \qquad a^t=t^{-1}at .
+\end{equation}
+Put $\A=\Loc(X)=\Perf(C_*(\Omega X;\CC))$. Then $\A$ is smooth and
+\begin{equation}\label{q:kst}
+       \Kst(\A)\simeq\ku\sh BG_+,\qquad
+       \Ktop(\A)\simeq\KU\sh BG_+ .
+\end{equation}
+For every prime $\ell$ and every $n\ge3$,
+\begin{equation}\label{q:Bott}
+         \pi_n(\Bott(\A)/\ell)\simeq H_n(G;\Fell)
+                    \quad\text{is infinite dimensional}.
+\end{equation}
+In particular both Quillen--Lichtenbaum dimensions are infinite. Even for one fixed prime as coefficient modulus, \eqref{q:comparison} fails to be an isomorphism in arbitrarily high degrees.
+\end{mainthm}
+
+It suffices to take a finite two-dimensional presentation complex. The space $BG$ has homology in unbounded degrees, so $X$ cannot be aspherical. Smoothness uses the finite complex $X$. The two $K$-theories in \eqref{q:kst} depend only on its fundamental group.
+
+\begin{mainthm}\label{q:proper}
+There is an exact sequence of categories
+\[
+                           \mathcal P\longrightarrow\D
+                                    \longrightarrow\A
+\]
+in which $\D$ has a finite full exceptional collection and $\mathcal P$ is proper and generated by one object. For $n\ge2$ one has
+\begin{equation}\label{q:other}
+             \pi_n(\Bott(\mathcal P)/\ell)
+                    \simeq H_{n+1}(G;\Fell).
+\end{equation}
+Both $\mathcal P$ and $\A$ have zero $K_i$ for every $i<0$. For each prime $\ell$, the $K(1)$-local Künneth map is an equivalence for every pair from $\{\mathcal P,\A\}$.
+\end{mainthm}
+
+In particular the failure of finite Quillen--Lichtenbaum dimension here is compatible with both negative vanishing and those Künneth equivalences. The category $\A$ is nonproper, as its free generator has $\CC[G]$ as endomorphisms in degree zero. The category $\mathcal P$ is nonsmooth by \S\ref{q:ker}. The question about smooth proper categories, in particular Orlov's question, remains open in this argument.
+
+\subsection{The Bott test}
+The natural comparison $K(\D)/m\to\Kst(\D)/m$ is an equivalence for every $m>1$ by Antieau--Heller \cite[Theorem 3.3]{AH}. Moreover $\Kst(\D)$ is a $\ku$-module and $\Ktop(\D)=\Kst(\D)[1/\beta]$ \cite{Bl,AH}. If \eqref{q:comparison} is eventually an isomorphism for a fixed $m$, the commutative square with multiplication by $\beta$ implies that
+\[
+           \beta\colon\pi_{i-2}(\Kst(\D)/m)\longrightarrow
+                          \pi_i(\Kst(\D)/m)
+\]
+is eventually an isomorphism. Thus $\pi_i(\Bott(\D)/m)=0$ for $i\gg0$. Eventual comparison with integral semi-topological $K$-theory implies eventual comparison after reduction modulo every $m$, by the coefficient sequence. This proves the last assertions of Theorem~\ref{q:main} from \eqref{q:Bott}, and gives the same conclusions from \eqref{q:other}. We use Bott multiplication on the $\ku$-module, so no choice of a multiplication on a Moore spectrum is needed.
+
+\section{Homology of Baumslag's group}\label{q:homology}
+
+Write $M=\ZZ[u,u^{-1},(1+u)^{-1}]$, viewed as an additive group. The group in \eqref{q:group} is Baumslag's metabelian group \cite{KasR}. We recall its description
+\begin{equation}\label{q:semi}
+                   G=M\rtimes\ZZ^2 .
+\end{equation}
+The two right conjugations by $t,s$ on $M$ are multiplication by $u,1+u$.
+
+For completeness, put $a_i=a^{t^i}$. Adjacent terms commute. If terms at distance at most $r\ge1$ commute, conjugating $[a_i,a_{i+r}]=1$ by $s$ gives
+\[
+                       [a_i a_{i+1}, a_{i+r}a_{i+r+1}]=1 .
+\]
+All pairs except possibly $a_i,a_{i+r+1}$ already commute, so these two commute as well. Hence $N=\la a_i\mid i\in\ZZ\ra$ is abelian. The map of the presentation to the right side of \eqref{q:semi} sending $a$ to $1\in M$ identifies $N$ with $\ZZ[u,u^{-1}]$, since the images of the $a_i$ are independent. We have $s^{-1}Ns\subset N$, so the normal closure of $a$ is the union of $s^j N s^{-j}$ for $j\ge0$. This union maps isomorphically onto $M$. The quotient is freely generated as an abelian group by $t,s$ and the extension splits. This proves \eqref{q:semi}. In particular $G$ is torsion-free and solvable.
+
+\begin{lemma}\label{q:infinite}
+For $F=\QQ$ or $F=\Fell$ and $n\ge3$, the group $H_n(G;F)$ is infinite dimensional over $F$.
+\end{lemma}
+\begin{proof}
+Put $V=F[u,u^{-1},(1+u)^{-1}]$. The abelian group $M$ is a filtered union of free abelian groups of finite rank. Thus $H_j(M;F)=\bigwedge^j_F V$ naturally for the two actions.
+
+For $j>0$ there are no $t$-invariants in $\bigwedge^j V$. Indeed the alternating sum gives an injection into $V^{\otimes j}$ over every field, as seen on wedges of distinct basis vectors. In this tensor product $t$ acts by multiplication by $u_1\cdots u_j$ on the domain
+\[
+            F[u_i,u_i^{-1},(1+u_i)^{-1}\mid 1\le i\le j].
+\]
+Using the homology sequence for a semidirect product by $\ZZ$ gives, for $n\ge2$,
+\[
+   H_n(M\rtimes\la t\ra;F)
+            \simeq(\textstyle\bigwedge^n V)_{\la t\ra}.
+\]
+This is $s$-equivariant. The second such sequence gives an injection
+\begin{equation}\label{q:coinv}
+     (\textstyle\bigwedge^n V)_{\ZZ^2}\lhook\joinrel\longrightarrow H_n(G;F).
+\end{equation}
+Using inverse actions in either sequence gives the same invariants and coinvariants.
+
+Choose an indeterminate $w$ and in an algebraic closure of $F(w)$ take the $n$ roots $z_i$ of
+\[
+              P(Z)=Z^n+(-1)^n(1+Z)+wZ(Z+1).
+\]
+They are pairwise distinct. In fact $P$ is irreducible over $F(w)$ by primitivity and linearity in $w$, since its two coefficients in $F[Z]$ are coprime. Its formal derivative in $Z$ is nonzero even in characteristic two. Evaluating at zero and at $-1$ yields
+\[
+                    \prod_i z_i=\prod_i(1+z_i)=1 .
+\]
+Consequently the $F$-linear functional
+\[
+     f_1\wedge\cdots\wedge f_n\longmapsto
+                         \det(f_j(z_i))_{1\le i,j\le n}
+\]
+with values in the splitting field descends to the coinvariants. On $1\wedge u\wedge\cdots\wedge u^{n-1}$ its value is the nonzero Vandermonde determinant $D$.
+
+Its image contains $D$ times the value at the $z_i$ of every symmetric polynomial over $F$. Indeed the product of such a polynomial with the alternating tensor of the displayed wedge is again in the image of the alternating injection. In a monomial expansion terms with repeated exponents cancel in pairs by interchanging those positions, and the other orbits give alternating sums. This argument also works in characteristic two. The elementary symmetric function of degree $n-1$ of the $z_i$ equals $(-1)^{n-1}((-1)^n+w)$. Its nonnegative powers are independent over $F$, giving the assertion by \eqref{q:coinv}.
+\end{proof}
+
+\begin{remark}
+One can equivalently apply the symmetric polynomial in the commuting multiplication operators on the $n$ tensor factors. The argument only uses the image of the alternating tensor map before passing to coinvariants. There is no assertion of injectivity after taking coinvariants.
+\end{remark}
+
+\section{Smoothness and assembly}\label{q:assembly}
+
+Let $Y$ be a connected finite CW complex with base point $y$ and fundamental group $\Gamma$. We view $Y$ as an $\infty$-groupoid. With $\operatorname{Mod}_{\CC}$ the category of complexes, there is an equivalence
+\begin{equation}\label{q:loc}
+       \Loc(Y)=\Perf(C_*(\Omega_y Y;\CC))
+             \simeq \operatorname{Fun}(Y,\operatorname{Mod}_{\CC})^c .
+\end{equation}
+Indeed the left Kan extension of $\CC$ from the base point is a compact generator by evaluation at $y$. Its endomorphism algebra is the chains on the loop space, up to the opposite convention removed by inversion. The superscript $c$ denotes compact objects. These can have infinite dimensional fibers.
+
+\begin{lemma}\label{q:smooth}
+The category $\Loc(Y)$ is smooth over $\CC$.
+\end{lemma}
+\begin{proof}
+The constant local system $\CC_Y$ is compact, since mapping from it is the functor of sections. This functor preserves filtered colimits by finite cell induction. For a homotopy pushout attaching cells, sections form a pullback of the sections over the pieces, and filtered colimits commute with finite limits. Start with a point and use this assertion also for the attaching spheres.
+
+Under the analogue of \eqref{q:loc} for bimodules, with path reversal in the first variable, the diagonal is the left Kan extension of $\CC_Y$ along $Y\to Y\times Y$. Its fibers are the chains of the path spaces between the two arguments, with their two composition actions. This left Kan extension preserves compact objects because restriction preserves colimits. Thus the diagonal is perfect.
+\end{proof}
+
+\begin{proposition}\label{q:assemble}
+Suppose $\Gamma$ is torsion-free and virtually solvable. Then there are natural equivalences of $\ku$-modules
+\[
+     \Kst(\Loc(Y))\simeq\Kst(\CC[\Gamma])
+                  \simeq \ku\sh B\Gamma_+ .
+\]
+There is also an equivalence of spectra
+\[
+                  K(\CC[\Gamma])\simeq K(\CC)\sh B\Gamma_+ .
+\]
+Here and below, the invariants of an algebra are taken on perfect right modules.
+\end{proposition}
+\begin{proof}
+The map $C_*(\Omega Y;\CC)\to\CC[\Gamma]$ of connective associative algebras induces an isomorphism on $\pi_0$. Apply Konovalov's nilpotent invariance \cite[Theorem 5.5 and Corollary 6.15]{Kon}. The equivalence is induced by the map of algebras, so is $\ku$-linear.
+
+For every smooth commutative $\CC$-algebra $R$ of finite type, the assembly map
+\begin{equation}\label{q:FJ}
+                    K(R)\sh B\Gamma_+\longrightarrow K(R[\Gamma])
+\end{equation}
+is an equivalence by Wegner's theorem \cite[Theorem 1.1]{Weg}. To specify the reduction, that theorem gives assembly for virtually cyclic subgroups with coefficients in additive categories. Here the nontrivial virtually cyclic subgroups are infinite cyclic by torsion-freeness. For each of them assembly from the trivial subgroup is an equivalence by the fundamental theorem of $K$-theory for the regular ring $R$. Transitivity of assembly now gives \eqref{q:FJ}. Equivalently, replace the value at each virtually cyclic orbit by its assembly from the trivial subgroup before forming the colimit. Taking $R=\CC$ proves the last assertion.
+
+Apply semi-topological realization to \eqref{q:FJ}. The comparison of realization on smooth affines with realization on all affines is \cite[Theorem 3.18]{Bl}. Realization commutes with the indicated smash product, and the realization of $K(R)$ is $\ku$. This gives the second equivalence, as in the assembly argument of \cite[\S6.3]{Kon}. The maps are linear over $K(R)$ before realization, since they are induced by scalar extension with its $\Gamma$-action, and thus over $\ku$ afterwards.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{q:main}]
+Apply Lemma~\ref{q:smooth} and Proposition~\ref{q:assemble} to $X$. Inverting $\beta$ gives the second equivalence in \eqref{q:kst}. Since $\ku/\beta=H\ZZ$, taking the Bott cofiber and reducing modulo $\ell$ gives
+\[
+                   \Bott(\A)/\ell\simeq H\Fell\sh BG_+ .
+\]
+Lemma~\ref{q:infinite} and the Bott test of \S1 prove the result.
+\end{proof}
+
+\begin{corollary}\label{q:calabi}
+There is a smooth category with a left Calabi--Yau structure of dimension four and infinite Quillen--Lichtenbaum dimension.
+\end{corollary}
+\begin{proof}
+Start with the boundary connected sum of three copies of $S^1\times D^4$, an oriented five-dimensional handlebody. Attach two-handles along disjoint embedded circles in the boundary representing the three relators of \eqref{q:group}, choosing normal framings. These exist by general position and triviality of oriented bundles on the circle. The resulting handlebody has fundamental group $G$. Its boundary $Y$ has the same fundamental group by the dual handle decomposition, since all relative handles have index at least three. Theorem~\ref{q:main} applies to the closed oriented four-manifold $Y$, and \cite[Theorem 5.4]{BD} gives the left Calabi--Yau structure on $\Loc(Y)$.
+\end{proof}
+
+\section{A proper category inside a category with exceptional collection}\label{q:ker}
+
+Let $I$ be the face poset of a finite connected simplicial complex of homotopy type $X$. We can replace $X$ by such a complex since it has finite CW type. Denote the covariant $\CC$-linear representables by $P_i$, and let
+\[
+ \D=\operatorname{Fun}(I,\operatorname{Mod}_{\CC})^c,\qquad
+ \mathcal P=\thick_\D\{\cofib(P_j\to P_i)\mid i<j\}.
+\]
+One object suffices to generate $\mathcal P$, the direct sum of the indicated cones. The representables give a full exceptional collection of $\D$, ordered by a reverse linear extension of $I$. In particular $\D$ is smooth proper, and $\mathcal P$ is proper. Here one can take all $i<j$ or just the covers in the order.
+
+\begin{proposition}\label{q:quot}
+The quotient of $\D$ by $\mathcal P$, with idempotents split, is $\Loc(X)$.
+\end{proposition}
+\begin{proof}
+In the category of all diagrams the right orthogonal to the localizing subcategory generated by the cones consists of diagrams inverting every arrow. Indeed mapping out of the arrow of representables evaluates such an arrow on the diagram. By groupoid completion this right orthogonal is
+\[
+                  \operatorname{Fun}(|NI|,\operatorname{Mod}_{\CC})
+                       \simeq\operatorname{Fun}(X,\operatorname{Mod}_{\CC}).
+\]
+Here $NI$ denotes the nerve. The inclusion preserves colimits, so the left adjoint takes compact objects to compact objects. Compactly generated localization identifies the compacts in the target with the idempotent completion of the quotient by the thick subcategory generated by the cones. Now use \eqref{q:loc}. Each $P_i$ maps to a free generator by the evaluation description.
+\end{proof}
+
+\begin{proof}[Proof of the first assertions of Theorem~\ref{q:proper}]
+The exact sequence of Proposition~\ref{q:quot} gives a cofiber sequence for $\Kst$, by nonconnective localization \cite{BGT} followed by realization. It gives one also for $\Bott(-)/\ell$. Since $\Bott(\D)/\ell$ is a finite sum of copies of $H\Fell$, the boundary map gives \eqref{q:other}, in fact with the homology identification for all $n>0$.
+
+The map $C_*(\Omega X;\CC)\to\CC[G]$ is an isomorphism on nonpositive $K$-groups by the truncation theorem for connective rings \cite[Proposition 5.4]{Kon}. Proposition~\ref{q:assemble} gives $K_i(\A)=0$ for $i<0$ and $K_0(\A)=\ZZ$, generated by the free module, since $K(\CC)$ is connective and $BG$ is connected. Thus $K_0(\D)\to K_0(\A)$ is onto. Localization gives $K_i(\mathcal P)=0$ for all $i<0$.
+
+Finally if $\mathcal P$ were smooth, its inclusion would have both adjoints by properness of $\D$. Indeed every restricted representable and corepresentable has perfect values, so is perfect by smoothness of $\mathcal P$. In that case the quotient would be an admissible subcategory of $\D$, contradicting nonproperness of $\A$.
+\end{proof}
+
+\subsection{Changing the negative group}
+For comparison, replace $X$ by $X\times\mathbb{RP}^2$ and construct the two categories as before. The group algebra of its fundamental group is
+\[
+       \CC[G\times C_2]\simeq\CC[G]\times\CC[G].
+\]
+Consequently all Bott cofiber calculations have two copies of the indicated group in positive degrees on the smooth side, and on the proper side after the shift. The nonpositive calculation gives $K_0=\ZZ^2$ on the smooth side. Every representable maps to $(1,1)$, so on the proper side
+\[
+                         K_{-1}\simeq\ZZ^2/\ZZ(1,1)\simeq\ZZ .
+\]
+With any finite cyclic group $C_r$ in place of $C_2$, using a finite presentation complex for the product group, the same construction gives $K_{-1}\simeq\ZZ^{r-1}$. These are full thick subcategories of categories with a full exceptional collection. The inclusions have no right adjoint since the quotient is nonproper.
+
+\section{Künneth and finiteness}\label{q:height}
+
+Fix a prime $\ell$. Write $L_1=L_{K(1)}$ for Morava $K(1)$-localization at $\ell$, and set
+\[
+            \Kloc(\B)=L_1 K(\B),\qquad
+                      \Kring=\Kloc(\CC)\simeq\KU^\wedge_\ell .
+\]
+We use tensor products of modules in the $K(1)$-local category on the left of
+\begin{equation}\label{q:kun}
+     \Kloc(\B)\otimes_{\Kring}\Kloc(\C)
+                       \longrightarrow\Kloc(\B\otimes_\CC\C).
+\end{equation}
+The field here is $\CC$.
+
+\begin{proposition}\label{q:pairs}
+The maps \eqref{q:kun} and
+\begin{equation}\label{q:skun}
+     \Kst(\B)\otimes_{\ku}\Kst(\C)
+                       \longrightarrow\Kst(\B\otimes_\CC\C)
+\end{equation}
+are equivalences for all pairs from $\{\mathcal P,\D,\A\}$ and their finite tensor products.
+\end{proposition}
+\begin{proof}
+The assertion for \eqref{q:skun} on powers of $\A$ follows from Proposition~\ref{q:assemble} for $X^r$, since $\Loc(X^r)\simeq\A^{\otimes r}$ by the product formula for loops. More explicitly, the external product of the assembly maps for two groups agrees with assembly for the product via $B(\Gamma_1\times\Gamma_2)=B\Gamma_1\times B\Gamma_2$. On the free rank-one module the two group actions give exactly the regular action of the product. Equivalently, both maps on coefficients over $R$ are induced by sending two projectives to their external product extended to the product group ring, with the two commuting group actions. This compatibility passes to realization. Thus the comparison on semi-topological modules is identified with
+\[
+ (\ku\sh (B\Gamma_1)_+)\otimes_\ku(\ku\sh (B\Gamma_2)_+)
+                   \simeq\ku\sh (B\Gamma_1\times B\Gamma_2)_+.
+\]
+Tensor factors $\D$ cause only finite direct sums by the exceptional collection. The assertion with factors $\mathcal P$ now follows by exactness in either variable using Proposition~\ref{q:quot}, inducting on the total number of occurrences of $\mathcal P$.
+
+Apply symmetric monoidal localization into $K(1)$-local spectra. The map $K\to\Kst$ becomes an equivalence by \cite[Theorem 3.3]{AH}, since it is an equivalence modulo $\ell$. Also $L_1\ku\simeq L_1\KU$ since the Bott cofiber $H\ZZ$ is $K(1)$-acyclic. We recall the elementary localization facts being used. The Bousfield class of $K(1)$ is that of $\KU/\ell$, by the Adams summand decomposition at odd primes and the height-one identification at two. For a $\KU$-module $M$ its localization is its derived $\ell$-completion. Indeed $M/\ell$ is local, being a module over the associative quotient $\KU/\ell$ \cite{HWq}, and the same is true for all $M/\ell^r$ by extensions. The map to completion is an equivalence modulo $\ell$. In particular $L_1\ku=\KU^\wedge_\ell$. The comparison is multiplicative, so localization of \eqref{q:skun} gives \eqref{q:kun}. This finishes Theorem~\ref{q:proper}.
+\end{proof}
+
+For these examples the equivalences with tensor powers do not imply finiteness of the modules.
+
+\begin{proposition}\label{q:large}
+For $\B=\A,\mathcal P$, each of the two vector spaces
+\[
+             \pi_e(\Kloc(\B)/\ell),\qquad e=0,1,
+\]
+is infinite dimensional over $\Fell$. In particular $\Kloc(\B)$ is not dualizable over $\Kring$ in the local category.
+\end{proposition}
+\begin{proof}
+It suffices to prove the assertion for $\A$, by the exact sequence with $\D$ and finite dimensionality for $\D$. By \eqref{q:kst} we are computing $(\KU/\ell)_e(BG)$. For $M$ as in \S\ref{q:homology}, put $V=M/\ell$. There is a natural decomposition
+\begin{equation}\label{q:exterior}
+          (\KU/\ell)_e(BM)
+             \simeq\bigoplus_{\substack{j\ge0\\j\equiv e\bmod 2}}
+                           \bigwedge^j V .
+\end{equation}
+For finite rank free abelian groups this follows by the splitting of the suspension spectrum of a product of circles. It is natural for homomorphisms. In integral $\KU$-homology each group element gives the image of the reduced circle generator under the map from its classifying circle, and these classes are additive since the circle generator is primitive under the diagonal. Their Pontryagin products give the exterior basis, with squares zero already on one circle. Use Bott periodicity, reduce modulo $\ell$ and take filtered colimits.
+
+Use the homology sequence of the mapping torus first for $t$ and then for $s$. Equivalently, take homotopy orbits under each copy of $\ZZ$ by the cofiber of the generator minus one. The $t$-invariants in \eqref{q:exterior} are zero in odd parity and precisely the constants in even parity. Thus the $t$-coinvariants inject $s$-equivariantly into $(\KU/\ell)_e(B(M\rtimes\la t\ra))$ with cokernel of dimension at most one. Taking $s$-coinvariants can give a kernel of dimension at most one on this injection, by the homology sequence in degrees zero and one for $\ZZ$. These latter coinvariants of the middle group inject into $(\KU/\ell)_e(BG)$. The iterated coinvariants of \eqref{q:exterior} are infinite dimensional in both parities by the determinant construction in Lemma~\ref{q:infinite}. This proves the assertion on dimensions.
+
+Put $F=\KU/\ell$ with an associative $\Kring$-algebra structure \cite{HWq}. If $N$ has dual $N^\vee$ over $\Kring$, then $F\otimes_{\Kring}N$ is compact in left $F$-modules. Indeed its mapping spectrum into $Z$ is the underlying spectrum of $N^\vee\otimes_{\Kring}Z$ by adjunction. Filtered colimits of $F$-modules are ordinary filtered colimits on underlying spectra, since all such modules are already local. But $\pi_* F$ is a graded field and every $F$-module is a sum of shifts of $F$, by mapping in a homogeneous basis. Compactness forces a finite sum. This contradicts the calculation.
+\end{proof}
+
+\section{Periodic cyclic homology}\label{q:HP}
+
+There is a further consequence of the distinction between the finite complex $X$ and the classifying space $BG$.
+
+\begin{proposition}\label{q:lattice}
+For $\B=\mathcal P$ or $\A$, the complexified topological Chern character
+\[
+                        \Ktop(\B)\otimes\CC\longrightarrow\HP(\B/\CC)
+\]
+fails to be surjective on homotopy in both parities.
+\end{proposition}
+\begin{proof}
+By \eqref{q:kst} the source for $\A$ has in each parity at most countable dimension over $\CC$. Indeed the group $G$ is countable and the complexified periodic $K$-theory of a point has one copy of $\CC$ in each even degree. Smashing with $BG_+$ gives a direct sum of the ordinary homology groups in the given parity.
+
+On the other side, periodic cyclic homology is invariant under passage to $\CC[G]$ by Goodwillie's theorem \cite[Theorem 5.1]{Kon}. There is a circle-equivariant equivalence of the Hochschild complex of $\CC[G]$ with the chains on the free loops of $BG$. This is the cyclic bar description, cf.\ \cite[Proposition 5.3(2)]{BD}. Indeed the cyclic bar complex of the group is obtained by linearization from the cyclic space of strings of group elements on a subdivided circle. Its realization gives the free loop space with rotation, with components indexed by conjugacy classes. Equivalently apply the finite-complex loop calculation to finite subcomplexes of $BG$ and pass to the filtered colimit on Hochschild complexes before periodization. The loop circle is compact in spaces, and the based loop functor also preserves filtered colimits of connected pointed spaces.
+
+The component of the identity is a circle-equivariant retract on chains, by projection onto this component. It is equivariantly equivalent to $BG$ with trivial action. In fact inclusion of the constant loops is equivariant and an underlying equivalence, since the fiber of evaluation on that component is contractible. Its periodic cyclic homology in parity $e$ is
+\begin{equation}\label{q:product}
+                \prod_{\substack{j\ge0\\ j\equiv e\bmod 2}}
+                          H_j(G;\CC).
+\end{equation}
+To see the product, split the ordinary complex of vector spaces into its homology groups, with trivial action. The negative cyclic complex consists of power series in a parameter of degree $-2$. Inverting the parameter gives \eqref{q:product}, since the ordinary complex is connective. The projection onto the identity component splits before taking the circle construction, so this argument requires no commutation of periodization with infinite sums.
+
+By Lemma~\ref{q:infinite} over $\QQ$ and extension of scalars the product is uncountable dimensional. Indeed it contains $\prod_{m\ge0}\CC$, in which the vectors $(a^m)_{m\ge0}$ for $a\in\CC^\times$ are independent by Vandermonde. This proves the assertion for $\A$.
+
+For $\mathcal P$ use the exact sequence in Proposition~\ref{q:quot}. Both invariants preserve exact sequences, since Hochschild chains do and the circle construction is exact. For $\D$ both complex vector spaces are finite dimensional in either parity. The bounds of at most countable dimension on one side and uncountable dimension on the other therefore pass to $\mathcal P$.
+\end{proof}
+
+Blanc's lattice conjecture \cite{Bl} concerns smooth proper categories. The examples only obstruct extensions obtained by retaining either hypothesis separately. In particular the group in \eqref{q:semi} has infinite Hirsch length, outside the solvable case in \cite[Theorem 6.16]{Kon}.
+
+\begin{thebibliography}{AMMN}
+\bibitem[AH]{AH} B. Antieau and J. Heller, \href{https://arxiv.org/pdf/1709.01587\#page=5}{\emph{Some remarks on topological $K$-theory}}, Theorem 3.3, \arxiv{1709.01587}.
+\bibitem[BD]{BD} C. Brav and T. Dyckerhoff, \bibpaper{1606.00619}{Relative Calabi--Yau structures}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[Bl]{Bl} A. Blanc, \bibpaper{1211.7360}{Topological K-theory of complex noncommutative spaces}
+\bibitem[HW]{HWq} J. Hahn and D. Wilson, \bibpaper{1809.04723}{Quotients of even rings}
+\bibitem[KR]{KasR} M. Kassabov and T. Riley, \bibpaper{1008.1966}{The Dehn function of Baumslag's metabelian group}
+\bibitem[Ko]{Kon} A. Konovalov, \href{https://arxiv.org/pdf/2102.01566\#page=10}{\emph{Nilpotent invariance of semi-topological $K$-theory}}, Theorem 5.5 and Corollary 6.15, \arxiv{2102.01566}.
+\bibitem[We]{Wei} C. Wei, \bibpaper{2604.27373}{Noncommutative Quillen--Lichtenbaum conjecture}
+\bibitem[Wg]{Weg} C. Wegner, \bibpaper{1308.2432}{The Farrell--Jones conjecture for virtually solvable groups}
+\end{thebibliography}
+\end{document}

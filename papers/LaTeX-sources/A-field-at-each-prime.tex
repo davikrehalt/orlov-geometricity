@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A field at each prime}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\Mot}{\mathcal M}
+\newcommand{\triv}{\mathbf1}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\mc}{\operatorname{map}}
+\newcommand{\lh}{\widehat}
+\newcommand{\act}{\mathcal V}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\eff}{\mathcal P}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\QL}{\mathrm{QL}}
+\newcommand{\ku}{\mathrm{ku}}
+\newcommand{\KU}{\mathrm{KU}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\syl}{\mathcal S}
+\newcommand{\ZZl}{\ZZ_{(\ell)}}
+\title{A field at each prime}
+\hypersetup{pdftitle={A field at each prime}}
+\date{}
+\thanks{Preliminary manuscript. The support filtration and rational lifting refer to manuscript 134. The interpretation in integral algebraic $K$-theory uses manuscript 24 and the geometricity criterion uses manuscript 02.}
+\begin{document}
+\begin{abstract}
+In dimension $d$ over an algebraically closed field of characteristic zero, one field of transcendence degree $d$ suffices for the rational diagonal test, and one at each prime for the finite coefficient tests. At a prime the field is the fixed field of a pro-$\ell$ Sylow subgroup over a rational function field. Generation by its motive modulo $\ell$ in $d+1$ unshifted layers is equivalent to a retraction through smooth projective motives after derived $\ell$-completion. Equivalently one can allow arbitrary shifts and require connectivity over the same single field. A rational solution with denominator $N$ leaves only the primes dividing $N$ to check.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The tests}
+
+Let $k$ be algebraically closed of characteristic zero, $\C$ a smooth proper $k$-linear stable $\infty$-category and $d\ge0$. All categories are small and idempotent complete. Write $U$ for the finitary $\bbA^1$-localizing motive, $\Mot$ for its presentable stable target, $\triv=U(k)$ and $M=U(\C)$. We use $U(X)=U(\Perf(X))$ for schemes and fields. Define
+\[
+  K_d=k(t_1,\ldots,t_d),\qquad
+  \Omega_d=\overline{K_d},\qquad
+  L_{d,\ell}=\Omega_d^{P_\ell},
+\]
+where $P_\ell$ is a pro-$\ell$ Sylow subgroup of $\operatorname{Gal}(\Omega_d/K_d)$. All choices give isomorphic fields over $K_d$.
+
+Use the following rows in the indicated categories. A slash denotes the cofiber of multiplication.
+\[
+\begin{array}{c|c|c|c}
+ &\text{object } B &\text{test } S&\text{category}\\ \hline
+  0&M_\QQ & U(\Omega_d)_\QQ &\Mot_\QQ\\
+  \ell&M/\ell & U(L_{d,\ell})/\ell&\Mot
+\end{array}
+\]
+Starting at $B_0=B$, iterate
+\begin{equation}\label{sf:tower}
+              B_{i+1}=\cofib\left(\bigoplus_{a:S\to B_i}S
+                                          \xrightarrow{(a)}B_i\right)
+\end{equation}
+using representatives of all degree-zero maps. A row passes if $B_0\to B_{d+1}$ is zero. In particular the finite coefficient row uses maps of the underlying cofibers, without any multiplication on a Moore spectrum.
+
+\begin{mainthm}\label{sf:integral}
+The integral diagonal class $[\id_\C]\in K_0\Fun(\C,\C)$ is a sum of products of degree-zero correspondences through smooth projective schemes of dimension $\le d$ if and only if all rows pass. The rational row alone tests the same factorization over $\QQ$.
+
+If $N[\id_\C]$ has an integral factorization in this dimension for some $N\ge1$, it suffices to check the finite coefficient rows for the primes dividing $N$.
+\end{mainthm}
+
+The geometricity criterion of \cite[Theorem 2.1]{Int} asks for some finite $d$. The bound is on the dimension used in the diagonal factorization. In each row it suffices that the composite vanish after any finite number of steps. Moreover one may allow a different finite dimension for every row when testing geometricity, since only finitely many matter after the rational test.
+
+For an object $D$ write $\lh D=\lim_r D/\ell^r$. Use derived completion also for spectra. By $\Loc(S)$ we mean the stable subcategory generated under colimits, allowing shifts of both signs.
+
+\begin{mainthm}\label{sf:prime}
+For a prime $\ell$, put $L=L_{d,\ell}$. The following are equivalent.
+\begin{enumerate}
+\item The row at $\ell$ passes.
+\item $M/\ell$ is a retract of a finite sum of $U(X)/\ell$ with $X$ smooth projective of dimension $\le d$.
+\item $\lh M$ is a retract of a finite sum of $\lh{U(X)}$ for such schemes.
+\item One has
+\[
+                 M/\ell\in\Loc(U(L)/\ell),\qquad
+                           K(\C_L)/\ell\ \text{connective}.
+\]
+\end{enumerate}
+\end{mainthm}
+
+In (iii) maps between completed smooth proper motives are computed by the completed \emph{spectra} of correspondences. In particular $\pi_0$ may receive classes from torsion in degree $-1$. Section~\ref{sf:arith} treats this point. Section~\ref{sf:height} proves that just the localizing condition in (iv) gives the $K(1)$-local product formula at $\ell$ with every coefficient category. Theorem~\ref{sf:intervalC} gives the full interval of shifts needed after completion in terms of a lower vanishing bound at $L$. Section~\ref{sf:height} deduces a bound on the Bott cofiber, uniform in the coefficient exponent.
+\section{A common overfield}\label{sf:fields}
+
+\begin{lemma}\label{sf:transfer}
+For every finitely generated extension $F/k$ of transcendence degree $\le d$,
+\[
+ \begin{array}{rl}
+ U(F)_\QQ&\text{is a retract of }U(\Omega_d)_\QQ,\\
+ U(F)/\ell&\text{is a retract of }U(L_{d,\ell})/\ell.
+ \end{array}
+\]
+The second assertion holds with $\ZZl$ coefficients as well.
+\end{lemma}
+\begin{proof}
+First adjoin independent variables to $F$ to bring the transcendence degree up to $d$. The original motive splits off integrally by specialization along a flag at a rational point \cite[\S6]{FM}. For one variable this is multiplication by the unit $[t]$ followed by the residue at zero. The composite on constants is the identity by the divisor sequence.
+
+For the rational statement choose any transcendence basis and embed $F$ in $\Omega_d$ over the rational field it generates. For the second we choose the basis so that
+\begin{equation}\label{sf:degree}
+                             [F:K_d]\ \text{is prime to }\ell .
+\end{equation}
+There is nothing to choose in dimension zero. Otherwise take a smooth projective integral variety with function field $F$, an ample divisor $A$ and a $k$-point. On the blowup at the point with exceptional divisor $E$, the system $eA-E$ is very ample for all large $e$, with pullback understood. In dimension one take $E$ to be the point itself. Choose $e$ divisible by $\ell$. Intersecting $d$ general members gives degree
+\[
+                                  e^d A^d-1.
+\]
+Choose $d+1$ sections with no common zero, possible by successive dimension reduction over the infinite field $k$. Their map to $\bbP^d$ is finite since the divisor is ample and thus contracts no curve. Its degree gives \eqref{sf:degree}.
+
+The finite set of embeddings over $K_d$ therefore has a fixed point for $P_\ell$, since the sizes of its nontrivial orbits are divisible by $\ell$. Use this embedding to put $F$ inside $L_{d,\ell}$. Every intermediate field $J$ between them has absolute Galois group containing $P_\ell$ in the chosen closure. In particular if $x\in L_{d,\ell}$, the degree of $J(x)/J$ is prime to $\ell$. Indeed the stabilizer in $\operatorname{Gal}(\Omega_d/J)$ contains a pro-$\ell$ Sylow subgroup, as is seen in the finite quotients.
+
+For either assertion well-order the elements of the overfield and adjoin them one at a time. Each successor map admits a retraction by restriction of scalars divided by the degree. The composite before division is the degree by choosing a basis of the finite extension. Division is allowed on cofibers of $\ell$ since $\ell^2$ acts by zero there. At a successor extend the retraction to the original field by this retraction and its witnessing homotopy. At a limit ordinal the motive is the filtered colimit of the preceding motives and a compatible cone gives the desired map out. In this way one obtains a coherent retraction over the whole tower. This also handles uncountable fields.
+\end{proof}
+
+Let $\eff_d$ be the closure under colimits and extensions of the $U(X)$ for smooth projective $X$ of dimension at most $d$. It is closed under retracts and nonnegative suspensions. Use $\eff_{d,\ell}$ for the analogous closure of $U(X)/\ell$ in $\Mot$ and $\eff_{d,0}$ for the rational version.
+
+\begin{proposition}\label{sf:gen}
+In either row the corresponding $\eff_{d,*}$ is the closure under colimits and extensions of the single $S$. Each generator $U(X)/\ell$ or $U(X)_\QQ$ has a filtration of length at most $d+1$ with layers retracts of coproducts of $S$.
+\end{proposition}
+\begin{proof}
+The support filtration of \cite[\S3]{FM}, using the Gysin triangle \cite{TV}, has layers
+\[
+                  \bigoplus_{\dim\overline{\{x\}}=i} U(k(x))
+                        \qquad (0\le i\le d).
+\]
+Take the indicated coefficients and apply Lemma~\ref{sf:transfer}. Conversely all finitely generated fields of transcendence degree at most $d$ belong to $\eff_d$ on motives. Indeed choose a smooth projective compactification of the function field and use the same filtration. The top layer is obtained as a cofiber from the projective motive and the lower support terms, which are already in $\eff_d$ by induction. Both fields in the statement are filtered unions of such fields. Taking coefficients preserves colimits and extensions.
+\end{proof}
+
+We recall the elementary use of the tower \eqref{sf:tower}. Its $r$-fold composite vanishes precisely when $B$ is a retract of an object filtered in $r$ layers of retracts of sums of $S$. In one direction take the fibers of $B\to B_i$. In the other, each transition kills degree-zero maps from $S$, hence precomposition with the filtered object removes a layer at a time \cite[\S2]{FM}. In particular passing any finite length places $B$ in $\eff_{d,*}$.
+
+By \cite[\S4]{FM}, $M_\QQ\in\eff_{d,0}$ is equivalent to a rational retraction through a finite sum of $U(X)_\QQ$. The preceding proposition gives the converse to the tower criterion and thus the rational assertion of Theorem~\ref{sf:integral}. One also obtains the rational version of Theorem~\ref{sf:prime}(iv) by the argument below.
+\section{Lifting through completion}\label{sf:comp}
+
+Write $E_\A(D)=\mc(U(\A),D)$ for the mapping spectrum. For smooth proper $\A$ we use
+\begin{equation}\label{sf:map}
+             E_\A(U(\B))\simeq\KH(\A^\op\otimes_k\B)
+\end{equation}
+by \cite[Theorem 2.4]{Ta} and duality. This functor preserves colimits. In particular smooth proper motives and their finite cofibers are compact. For $X$ smooth projective put $P_X=U(X)$ and $E_X=E_{\Perf(X)}$. Duality on $X$ and invariance of $K$-theory under opposites give
+\begin{equation}\label{sf:both}
+                 E_X(M)\simeq E_\C(P_X),\qquad
+                 E_\C(U(L))\simeq\KH(\C_L).
+\end{equation}
+
+Here and in the two lemmas let $X,Y$ run over smooth projective schemes of dimension $\le d$. Write $\mathcal W$ for the closure of the $P_X/\ell$ under finite sums, nonnegative suspensions, extensions and retracts. We say a spectrum is $\ge m$ if its homotopy groups vanish in degrees $<m$.
+
+\begin{lemma}\label{sf:finite}
+Let $D\in\Loc(P_X/\ell\mid X)$ be compact in $\Mot$ and killed by a power of $\ell$. If $E_X(D)\ge0$ for all $X$, then $D\in\mathcal W$. There is a map from a finite sum of $P_X$ to $D$ inducing surjections on all $\pi_0 E_Y$.
+\end{lemma}
+\begin{proof}
+First $D$ belongs to $\eff_d$. In fact starting at $D$ kill all degree-zero maps from the $P_X$ by an evaluation cofiber. Next kill all degree-one classes by maps from $\Sigma P_X$ and continue. Regularity of products gives $E_Y(P_X)\ge0$, so after step $i$ the groups through degree $i$ vanish for every $E_Y$. At the colimit all the tests vanish by compactness. The colimit belongs to $\Loc(P_X\mid X)$, hence is zero. The successive fibers exhibit $D$ in $\eff_d$. If $\ell^s$ kills $D$, it is a retract of $D/\ell^s\in\eff_{d,\ell}$, since $P_X/\ell^s$ is an extension of $s$ copies of $P_X/\ell$.
+
+The filtered-colimit closure of $\mathcal W$ is $\eff_{d,\ell}$. Indeed all its objects before taking filtered colimits are compact. Thus the closure is fully faithfully the Ind-completion, closed under colimits since $\mathcal W$ is closed under finite colimits. It is also extension closed. Given a map $B\to\Sigma A$ between such filtered colimits, take its fiber first over the compact stages of $B$. From a fixed stage the map factors through a stage of $\Sigma A$. Its fiber into the full $\Sigma A$ is a filtered colimit of the fibers at subsequent stages, which are extensions in $\mathcal W$. Thus compactness of $D$ gives $D\in\mathcal W$.
+
+Finally on $P_X/\ell$ use the single reduction $P_X\to P_X/\ell$ by connectivity. On a positive suspension $\pi_0 E_Y$ vanishes. In an extension lift the finite list for the quotient by connectivity on the subobject and adjoin the list for the subobject. Finite sums and retracts preserve the assertion.
+\end{proof}
+
+We recall two properties of completion. The map $T\to\lh T$ is an equivalence modulo $\ell$, and maps into a complete object factor through completion of the source, by an equivalence of mapping spaces. Indeed the fiber is the limit of the tower of multiplication by $\ell$ on $T$ and is $\ell$-inverted. Mapping from an $\ell$-inverted object into any $T/\ell^r$ gives zero. In particular
+\[
+       \mc(\lh A,\lh B)\simeq\mc(A,B)^\wedge_\ell .
+\]
+If $R/\ell\ge m$ then $R^\wedge_\ell\ge m$. In fact all $R/\ell^r$ are $\ge m$ by extensions and the transitions on $\pi_m$ are surjective by the cofiber sequence with fiber $R/\ell$.
+
+\begin{lemma}\label{sf:interval}
+Let $T$ be complete and $T/\ell$ compact in $\Mot$, lying in $\Loc(P_X/\ell\mid X)$. Suppose $m\le n$ and
+\[
+                  E_X(T/\ell)\ge m,\qquad
+                  \mc(T,P_X/\ell)\ge -n
+                  \qquad\text{for every }X.
+\]
+Then $T$ has a filtration with one layer at each $j=m,\ldots,n$, a retract of a finite sum of $\Sigma^j\lh P_X$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{sf:finite} to $\Sigma^{-m}T/\ell$. The finite list lifts to a map
+\[
+          \Sigma^m\lh P\longrightarrow T\longrightarrow Z,
+                  \qquad P=\bigoplus_{i=1}^s P_{X_i},
+\]
+with cofiber $Z$, since $E_X(T)\ge m$ by completion. After reduction the first map surjects on $\pi_m E_Y$ for every $Y$, so $E_Y(Z/\ell)\ge m+1$. Also $Z/\ell$ is compact in the same localizing subcategory.
+
+If $m<n$, applying $\mc(-,P_X/\ell)$ gives the same lower bound $-n$ for $Z$, since $-m-1\ge-n$. This proves the induction step. If $m=n$, the first lemma gives $Z/\ell\in\Sigma^{m+1}\mathcal W$. By the second inequality $\mc(T,Z/\ell)\ge1$. Completion gives $\mc(T,Z)\ge1$, so $T\to Z$ is zero and $T$ splits off $\Sigma^m\lh P$.
+\end{proof}
+
+\begin{mainthm}\label{sf:intervalC}
+Assume $M/\ell\in\Loc(U(L)/\ell)$, where $L=L_{d,\ell}$. For $a\ge0$ the following are equivalent.
+\begin{enumerate}
+\item $K(\C_L)/\ell\ge-a$.
+\item $\lh M$ has a filtration with layers as in Lemma~\ref{sf:interval} for $-a\le j\le a$.
+\item $K(\C_F)/\ell^r\ge-a$ for every field extension $F/k$ and every $r\ge1$.
+\end{enumerate}
+Some finite $a$ always works under the stated localizing hypothesis.
+\end{mainthm}
+\begin{proof}
+By \cite[Theorem 1.2]{Fin} one may replace $K$ by $\KH$ here. Indeed $K$ with these coefficients is polynomially invariant, so its comparison with the singular construction is an equivalence. By Proposition~\ref{sf:gen} the localizing subcategory is $\Loc(P_X/\ell\mid X)$. From (i), \eqref{sf:both} and the same proposition we get $E_\C(P_X/\ell)\ge-a$ for all $X$. This verifies \emph{both} inequalities of Lemma~\ref{sf:interval} for $T=\lh M$ by \eqref{sf:both}. Thus (i) implies (ii). For (iii) reduce the filtration modulo $\ell^r$, tensor with $U(F)$ and apply $\KH$. Each $X_F$ is regular, giving the bound. Taking $F=L$ gives (i) back.
+
+Finally $M/\ell$ belongs to the thick subcategory generated by the $P_X/\ell$, since it is compact and their localizing subcategory is the Ind-completion of that thick subcategory. Thus some finite lower bound in (i) follows from regularity after base change.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sf:prime}]
+If the row passes, $M/\ell\in\eff_{d,\ell}$. This gives the stable generation in (iv). Further, $E_X(M/\ell)\ge0$ by regularity on products. Thus $E_\C$ is connective on $\eff_{d,\ell}$ by \eqref{sf:both}, proving connectivity at the field. Theorem~\ref{sf:intervalC} with $a=0$ gives (iii). Reduction gives (ii), and Proposition~\ref{sf:gen} with the tower observation gives (i). This also proves the assertion about any finite number of steps.
+\end{proof}
+
+For the rational version of (iv) the same evaluation argument as in Lemma~\ref{sf:finite} puts $M_\QQ$ in $\eff_{d,0}$, taking all tests rationally. Apply \cite[\S4]{FM}. Over the field $\Omega_d$ the comparison with ordinary $K$-theory follows from \cite[Theorem A]{PI} over that field.
+\section{The integral step}\label{sf:arith}
+
+\begin{proof}[Proof of Theorem~\ref{sf:integral}]
+Work first with homotopy $K$-theory in \eqref{sf:map}. Necessity follows by applying rationalization or reduction to a given retraction and using Proposition~\ref{sf:gen}. For sufficiency take the rational retraction and clear the denominators in the groups of maps and in the equality. This gives $N\ge1$ with $N\id_M$ factoring through a finite sum of the indicated projective motives. Fix a prime $\ell\mid N$.
+
+For every smooth projective $X$, the negative homotopy groups of the mapping spectra between $M$ and $U(X)$ in both directions are killed by $N$. Indeed multiplication by $N$ factors through the corresponding groups for products of smooth projective schemes and those groups vanish by regularity. If the row at $\ell$ passes, both mapping spectra are connective modulo $\ell$ by Theorem~\ref{sf:prime}(ii). Thus multiplication by $\ell$ on every negative group is surjective. A group killed by $N$ on which $\ell$ acts surjectively has zero $\ell$-primary part. In particular for each of these spectra $R$,
+\begin{equation}\label{sf:noB}
+                       \pi_0 R/\ell\xrightarrow{\sim}\pi_0(R/\ell).
+\end{equation}
+This is the point at which the rational solution enters.
+
+Use the completed retraction of Theorem~\ref{sf:prime}(iii). For each arrow choose an integral arrow with the same image in $\pi_0(R/\ell)$ by \eqref{sf:noB}. Its completion differs from the given arrow by an $\ell$-multiple. Hence the sum of the new integral composites is the identity modulo $\ell$ in $[M,M]$. Indeed $[M,M]/\ell$ injects into $\pi_0(\mc(M,M)/\ell)$, which is unchanged on completion.
+
+Let $I$ be the ideal of sums of maps through the indicated projective motives. In the quotient $[M,M]/I$ the unit is killed by $N$ and is an $\ell$-multiple for every prime $\ell\mid N$. Thus each such prime is a unit in this ring and the ring is zero. This proves the integral factorization. Finally \cite[Theorem A]{PI} identifies all degree-zero homotopy $K$-correspondences on these smooth proper categories with integral $K_0$-correspondences, preserving composition. This also proves the claim with different dimension bounds by taking the maximum over the rational row and the finitely many required primes.
+\end{proof}
+
+\subsection{Other base fields}
+
+For any characteristic-zero field $k$ use the same rational row. At $\ell$ use as tests the motives modulo $\ell$ of all \emph{finite} field extensions of $L_{d,\ell}$ in $\Omega_d$. Use a coproduct over all the tests and all maps from each in \eqref{sf:tower}. For (iv) take the localizing subcategory generated by these objects and require connectivity over each of these finite extensions. Then Theorems~\ref{sf:integral} and \ref{sf:prime} still hold.
+
+Indeed after adjoining independent variables embed $F$ into $\Omega_d$ over $K_d$ by any transcendence basis. Conjugate the embedding so that a pro-$\ell$ Sylow subgroup of $\operatorname{Gal}(\Omega_d/F)$ is contained in $P_\ell$. It then equals $P_\ell\cap\operatorname{Gal}(\Omega_d/F)$, which is open in $P_\ell$. Its fixed field is a finite extension of $L_{d,\ell}$ of $\ell$-power degree. The same transfer proof splits off $F$ there. The rest is unchanged.
+
+Over a perfect field of characteristic $p>0$ the version with the family of finite extensions holds with $p$ inverted and the row at $p$ omitted. Use a separating transcendence basis and allow the purely inseparable part of an algebraic closure in the transfer proof. The field-to-projective implication of Proposition~\ref{sf:gen} now uses prime-to-$\ell$ alterations as in \cite[Remark 3.3]{FM}, \cite[Theorem 4.4]{HKO}. For an algebraically closed base the single-field version also holds away from $p$. In the projection argument take a general linear projection which is separable, since one can additionally prescribe full rank of the differential at a smooth point. These are assertions about the diagonal with $p$ inverted.
+\section{Bott inversion and the choice of prime}\label{sf:height}
+
+Return to an algebraically closed field of characteristic zero and fix $\ell$. Write $R$ for $K(1)$-localization at $\ell$ applied to homotopy $K$-theory on motives. It preserves colimits with values in the local category and is lax symmetric monoidal. Use tensor products of modules in that category. On every $k$-linear category it computes $L_{K(1)}K$, by \cite[Theorem 1.2]{Fin}. We have $R(\triv)=\KU^\wedge_\ell$, and $R$ is computed by $\ell$-completion, Bott inversion and completion, as in \cite[\S5]{QL} and \cite[\S3]{IF}. Indeed $K(k)^\wedge_\ell\simeq\ku^\wedge_\ell$ by comparison and rigidity, the Bott cofiber of $\ku$ is $K(1)$-acyclic and localization of $\KU$-modules is derived completion.
+
+\begin{proposition}\label{sf:kun}
+Suppose merely that $M/\ell$ belongs to the localizing subcategory generated by motives of fields modulo $\ell$, with arbitrary transcendence degrees. Then for every $k$-linear category $\B$ the product map is an equivalence
+\[
+ L_{K(1)}K(\C)\otimes_{L_{K(1)}K(k)} L_{K(1)}K(\B)
+                  \xrightarrow{\sim} L_{K(1)}K(\C\otimes\B).
+\]
+\end{proposition}
+\begin{proof}
+The comparison $R(A)\otimes_{R(\triv)} R(B)\to R(A\otimes B)$ is an equivalence on pairs of fields by \cite[Lemma 3.2]{IF}. Recall that for smooth varieties this follows by descent of the input data to an algebraically closed subfield embeddable into $\CC$, rigidity, and Thomason's comparison over $\CC$ \cite{Ri,Th}. The complex varieties have finite CW type. Passage to filtered colimits in each variable gives the field assertion.
+
+The comparison is closed under colimits and cofiber sequences in both variables. The opposite-category involution on motives preserves field motives and sends $M$ to $M^\vee$. Hence the assertion holds for $(M/\ell,M^\vee/\ell)$. Removing one reduction at a time gives the assertion for $(M,M^\vee)$, since reduction modulo $\ell$ detects equivalences between $K(1)$-local objects.
+
+Here is why that pair suffices. Lift the coevaluation of $M$ by the comparison for $(M,M^\vee)$ and use evaluation after the comparison in reverse order. The triangle identities follow by associativity of the lax product and naturality for evaluation and coevaluation. For any $B$, insert this lifted coevaluation in front of $R(M\otimes B)$ and use
+\[
+      R(M^\vee)\otimes_{R(\triv)}R(M\otimes B)
+              \longrightarrow R(M^\vee\otimes M\otimes B)\longrightarrow R(B).
+\]
+This gives the inverse to the product map. The two composites are the triangle identities, respectively before and after applying $R$. Take $B=U(\B)$.
+\end{proof}
+
+\begin{proposition}\label{sf:bott}
+Assume the hypothesis of Theorem~\ref{sf:intervalC}, and take $a$ as there. For every $r\ge1$ the cofiber of Bott multiplication on $K(\C)/\ell^r$ has homotopy only in degrees $-a,\ldots,d+a$. Over $\CC$ this gives the Quillen--Lichtenbaum bound $d+a$ at $\ell$. If the row passes one may take $a=0$.
+
+Under just the hypothesis of Proposition~\ref{sf:kun} there is some finite interval at $\ell$, independent of $r$.
+\end{proposition}
+\begin{proof}
+For $r=1$ first consider $P_X/\ell$ with $\dim X\le d$. Apply the exact functor taking the Bott cofiber of completed homotopy $K$-theory to the filtration in Proposition~\ref{sf:gen}. At the field $L$ the reduction is already complete. The homotopy of the Bott cofiber in degree $i$ is $K_i^{\rm M}(L)/\ell$, by the motivic spectral sequence as in \cite[Lemma 2.1]{IF}. In detail the groups of the field with finite coefficients are freely generated over powers of the Bott element by the reduced Milnor symbols. Negative groups are zero and the symbols vanish above $d$ by the norm residue theorem and the cohomological dimension bound \cite[Chapter VI]{We}. For infinite algebraic $L/K_d$ one may take the union of the finite subextensions. The generators in the tower may occur in arbitrary sums. On objects killed by $\ell^2$ completion does nothing, so the same degree bound holds on sums. The bound $[0,d]$ is stable under extensions and retracts. Now reduce the filtration of Theorem~\ref{sf:intervalC}(ii) modulo $\ell$ to get the asserted interval. For higher $r$ apply the coefficient triangles inductively. Over $\CC$ the passage from the Bott cofiber to the comparison range is \cite[\S1.1]{AE}.
+
+Finally every field motive modulo $\ell$ belongs to the localizing subcategory generated by all the $P_X/\ell$ by taking filtered colimits over finitely generated fields and using Proposition~\ref{sf:gen}. By compactness $M/\ell$ is in the thick subcategory generated by these projective motives. Only finitely many are needed, so some $d$ suffices in Theorem~\ref{sf:intervalC}.
+\end{proof}
+
+\begin{example}\label{sf:different}
+For a prime $r\ne\ell$, $U(L_{d,r})/\ell\simeq\triv/\ell$. Indeed it maps by a split monomorphism to $U(\Omega_d)/\ell$ by the transfer argument, since the algebraic extension has pro-$r$ group. The composite from $\triv/\ell$ is an equivalence by \cite[Theorem C]{Cu}. Thus replacing $L_{d,\ell}$ by either of these fields loses the test already for a positive-genus smooth projective curve $X$ and $d\ge1$. In fact $\pi_1$ of homotopy $K$-theory is zero on $\triv/\ell$ by divisibility of $k^\times$ and torsion-freeness of $\ZZ$, hence also on any finite tower of unshifted sums and retracts of it. But $K_1(X;\ZZ/\ell)$ surjects onto $K_0(X)[\ell]$, which contains the nonzero $\ell$-torsion of the Jacobian.
+\end{example}
+\begin{thebibliography}{HK{\O}}
+\bibitem[AE]{AE} N. Addington and E. Elmanto, \bibpaper{2312.06930}{The Lichtenbaum--Quillen dimension of complex varieties}
+\bibitem[Cu]{Cu} \emph{Points on open curves and the diagonal}, preliminary manuscript 147.
+\bibitem[Fin]{Fin} G. Tabuada, \bibpaper{1502.05364}{$\bbA^1$-homotopy invariance of algebraic $K$-theory with coefficients and Kleinian singularities}
+\bibitem[FM]{FM} \emph{Field motives and the integral diagonal}, preliminary manuscript 134.
+\bibitem[HK{\O}]{HKO} M. Hoyois, S. Kelly and P. A. {\O}stv{\ae}r, \bibpaper{1305.5690}{The motivic Steenrod algebra in positive characteristic}
+\bibitem[IF]{IF} \emph{Integral composites through fields}, preliminary manuscript 137.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[QL]{QL} \emph{A smooth linear category of infinite Quillen--Lichtenbaum dimension}, preliminary manuscript 18.
+\bibitem[Ri]{Ri} G. Tabuada, \bibpaper{1703.10599}{Noncommutative rigidity}
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\bibitem[Th]{Th} R. W. Thomason, \href{https://www.numdam.org/articles/10.24033/asens.1495/}{\emph{Algebraic $K$-theory and etale cohomology}}, Ann. Sci. \'Ec. Norm. Sup\'er. 18 (1985), 437--552.
+\bibitem[TV]{TV} G. Tabuada and M. Van den Bergh, \bibpaper{1510.04677}{The Gysin triangle via localization and $\bbA^1$-homotopy invariance}
+\bibitem[We]{We} C. Weibel, \emph{The $K$-book}, \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.VI.pdf}{Chapter VI}, Grad. Stud. Math. 145 (2013).
+\end{thebibliography}
+\end{document}

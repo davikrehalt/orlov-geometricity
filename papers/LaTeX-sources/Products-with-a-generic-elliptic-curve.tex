@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Products with a generic elliptic curve}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\triv}{\mathbf{1}}
+\newcommand{\mc}{\operatorname{map}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\Kl}{\mathsf K}
+\newcommand{\bt}{\mathsf B}
+\newcommand{\per}{\mathsf P}
+\newcommand{\ku}{\mathrm{ku}}
+\newcommand{\KU}{\mathrm{KU}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Gcoh}{\mathrm G}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\pdim}{e_\ell}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\oo}{\mathfrak o}
+\newcommand{\sig}{\sigma}
+\title{Products with a generic elliptic curve}
+\hypersetup{pdftitle={Products with a generic elliptic curve}}
+\date{}
+\thanks{Preliminary manuscript. The proof uses rigidity from manuscript 147 and the Bott comparisons of manuscripts 149 and 150. The example detecting the extra summand uses Diaz's theorem.}
+\begin{document}
+\begin{abstract}
+Let $E/L$ be an elliptic curve over an algebraically closed extension of an algebraically closed field $k$ of characteristic zero. Suppose $j(E)$ is transcendental over $k$. With finite coefficients the exterior product in algebraic $K$-theory with $E$ is a split injection for every $k$-linear category. A single Bott multiplication kills the complement. In motives over $k$ the splitting exhibits two units and two suspended units. The complement is right orthogonal to the motives of curves and can be detected by a product of two elliptic curves. We compute the least Bott power needed for decomposing the diagonal of a product of independent elliptic curves.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The splitting}
+
+Fix $L/k,E$ as in the abstract and a prime $\ell$. Write $\C$ for any small idempotent-complete $k$-linear stable $\infty$-category. Put $\C_E=\C\otimes_k\Perf(E)$ and
+\[
+         \Kl(\C)=K(\C)/\ell,\qquad
+         \Kl_i(\C)=\pi_i\Kl(\C),\qquad
+         \bt(\C)=\Kl(\C)/\beta .
+\]
+Slash denotes cofiber. We use the conventions of \cite[\S1]{Eq}. Choose a Bott generator $\beta$ in degree two of $R=K(k)^\wedge_\ell\simeq\ku^\wedge_\ell$ and an associative $R$-algebra structure on $A=R/\ell$ \cite[Theorem A]{HW}. In particular $\pi_*A=\FF_\ell[\beta]$. Write $U=U_k$ for the finitary $\bbA^1$-localizing motive and $U_A(-)$ for the free left $A$-module on it. The unit before extension of scalars is $\triv=U(k)$, with $\End(\triv)=K(k)$ as a ring spectrum. Set $\triv_A=U_A(k)$.
+
+\begin{mainthm}\label{ge:split}
+In motives over $k$ there is a decomposition of left $A$-modules
+\begin{equation}\label{ge:four}
+             U_A(E)\simeq\triv_A^{\oplus2}\oplus
+                              (\Sigma\triv_A)^{\oplus2}\oplus T,
+                  \qquad \beta:\Sigma^2T\to T\ \text{zero}.
+\end{equation}
+The first four maps into $U_A(E)$ are given by the structure sheaf, the origin and any basis of $\Kl_1(E)$. We have
+\[
+    T\in\Loc\{U_A(X)\mid \dim X\le2\},\qquad
+              \mc_A(U_A(Y),T)=0\quad(\dim Y\le1)
+\]
+for smooth projective $X,Y$ over $k$. There are examples with $T\ne0$ at every prime.
+\end{mainthm}
+
+The field of linearity matters. After restriction to $k$, $E$ varies in a family of curves. Over $L$ the negative groups of $E$ vanish, so a map from $U_{L,A}(E)$ to the suspended unit over $L$ is zero.
+
+\begin{mainthm}\label{ge:k}
+The exterior product
+\begin{equation}\label{ge:map}
+      (K(\C)\otimes_{K(k)}K(E))/\ell\ \longrightarrow\ \Kl(\C_E)
+\end{equation}
+is split injective as a map of $A$-module spectra. Its source is $\Kl(\C)^{\oplus2}\oplus(\Sigma\Kl(\C))^{\oplus2}$. Its cofiber is a sum of shifts of $H\FF_\ell$. The splitting can be taken natural in $\C$.
+\end{mainthm}
+
+We make no assertion of canonicity. The main step constructs a functional of degree $-1$ using a nodal reduction. The class of a line bundle glued by a root of unity provides the required normalization. Specialization of torsion on a generic elliptic curve also occurs in Gabber's construction of unramified cohomology classes, described in \cite[Theorem 1.1]{CT}. Here we use the class in the negative $K$-group of the node.
+
+\begin{mainthm}\label{ge:sharp}
+If $X$ is a product of $d$ elliptic curves with algebraically independent $j$-invariants over $\QQ$, over an algebraically closed field of characteristic zero, the least $n\ge0$ for which
+\[
+              \beta^n[\OO_{\Delta_X}]\in\Kl_{2n}(X\times X)
+\]
+is a sum of exterior products of homogeneous classes is $d$. The same minimum holds if equality is required only after inverting $\beta$, keeping the factors in the images of the original groups.
+\end{mainthm}
+\section{A class on a nodal family}\label{ge:node}
+
+For any $\D$, $\mc(\triv,U(\D))\simeq\KH(\D)$ by \cite[Theorem 2.4]{Ta}. We have $\Kl(\D)\simeq\KH(\D)/\ell$ by \cite[Theorem 1.2]{Fin}. Thus
+\[
+           [\Sigma^i\triv_A,U_A(\D)]_A=\Kl_i(\D).
+\]
+We use brackets for degree-zero maps. For an algebraically closed extension $K'/K$ of fields containing $k$, one has
+\begin{equation}\label{ge:rigid}
+                  U_A(\B)\xrightarrow{\sim}U_A(\B_{K'})
+\end{equation}
+for every $K$-linear $\B$. Indeed \cite[Theorem C]{Cu} gives this for the point in $K$-linear motives modulo $\ell$. Tensor there with the motive of $\B$ and restrict to $k$. Restriction induces a functor on motives since it preserves exact sequences, filtered colimits and the polynomial extension. The equivalence on completed coefficient rings follows also from rigidity of $K$-theory.
+
+Over any such algebraically closed field and for every elliptic curve $D$ there, $\Kl_*(D)$ is free over $\FF_\ell[\beta]$ on the two stated classes in degree zero and two classes in degree one. Indeed Bott inversion is an isomorphism in degrees $\ge0$ by \cite[Proposition 5.2]{SF}, and the periodic calculation follows from comparison with the topological two-torus after descending to a smaller algebraically closed field \cite[\S3]{IF}. In degree zero use rank and degree. In degree one the Bockstein is an isomorphism
+\begin{equation}\label{ge:tors}
+                   \Kl_1(D)\xrightarrow{\sim}\Pic(D)[\ell],
+\end{equation}
+since it is surjective and both spaces have dimension two. If $p$ denotes projection to the point then
+\begin{equation}\label{ge:sym}
+            p_*(w v)=\beta\,\la w,v\ra,\qquad w,v\in\Kl_1(D),
+\end{equation}
+defines a perfect pairing. Indeed after Bott inversion the evaluation pairing is perfect by the product formula for smooth projective varieties and duality. The even and odd parts pair separately and the even part has the rank-degree pairing. Equivalently the odd part is the intersection pairing of the torus. We use $\Perf(D)^\op\simeq\Perf(D)$ by duality throughout.
+
+Let $S=k[[t]]$, $H=k((t))$ and $\Omega=\overline H$. Take the plane cubic $\mathcal X$ over $S$ with affine equation
+\[
+                           y^2=x^3+x^2+t .
+\]
+It has regular total space, irreducible nodal closed fiber $Z$ and smooth generic fiber with nonconstant $j$. These follow from the equation and the section at infinity. Write $D=\mathcal X_\Omega$.
+
+\begin{lemma}\label{ge:glue}
+There are $v\in\Kl_1(\mathcal X)$ and $\gamma\in\KH_{-1}(Z)$ such that $v_D\ne0$ and $v_Z=\beta\bar\gamma$ in $\Kl_1(Z)$, where the bar denotes reduction.
+\end{lemma}
+\begin{proof}
+Glue the trivial bundle on the normalization of $Z$ at the two branches by a primitive $\ell$th root of unity. The resulting line bundle has order $\ell$. It lifts to a line bundle $\cL$ on $\mathcal X$ with trivial $\ell$th power. Indeed on successive thickenings the restriction on Picard groups is onto by vanishing of $H^2$ of the additive ideal. Its kernel is a $k$-vector space by the units sequence, since global units lift, as seen from the equation of the plane cubic. Thus the lifts can be adjusted to be $\ell$-torsion, with compatible trivializations of the powers. Apply formal existence \cite{GE}. The generic bundle remains nontrivial. A generically trivial line bundle on $\mathcal X$ is defined by a divisor on the closed fiber, hence trivial since $Z$ is integral and principal. Triviality over a field is detected after field extension by base change of sections.
+
+The class $[\cL]-1$ is killed by $\ell$ in $K_0(\mathcal X)$. Indeed every closed point lies on $Z$ and has the class of the point at infinity by pushing forward from the normalization. The latter class is zero by the divisor sequence on the section. Thus the codimension-two filtration is zero and rank and determinant detect $K_0$ on this regular surface. Lift $[\cL]-1$ by the Bockstein to $v$. Its geometric generic restriction is nonzero by \eqref{ge:tors}.
+
+For the last assertion the normalization square gives
+\[
+  \KH(Z)\longrightarrow K(\bbP^1)\oplus K(k)
+                        \longrightarrow K(k)^{\oplus2}
+\]
+as a fiber sequence by descent \cite{Ci}. The second map takes the differences at the two branches. Its image on the point summands is the diagonal, and the reduced summand of $\bbP^1$ restricts to zero. In degree $-1$ this gives one copy of $\ZZ$. After reduction, degree one is the same cokernel in degree two, since $\Kl_1(k)=0$. Multiplication by $\beta$ identifies the two cokernels modulo $\ell$. This gives $\gamma$.
+\end{proof}
+\section{The functional}\label{ge:functional}
+
+For a noetherian scheme $W$ flat over a discrete valuation ring with parameter $u$, write $W_m$ for its closed subscheme defined by $u^m$. Use $\Gcoh(W)=D^b\Coh(W)$ for bounded coherent complexes and $\Gcoh_0(W)$ for those supported on the special fiber.
+
+\begin{lemma}\label{ge:thick}
+Pushforward gives an equivalence
+\[
+                      \colim_m\Gcoh(W_m)\simeq\Gcoh_0(W).
+\]
+\end{lemma}
+\begin{proof}
+Take coherent sheaves $B,C$ killed by $u^s$. For $m\ge s$ compare maps from $B$ to $C$ on $W_m$ and on $W$. By adjunction this uses the map
+\[
+                C\longrightarrow
+     R\mathcal Hom_W(\OO_{W_m},C)
+\]
+of complexes on $W_m$. Its cofiber has just $C$ in cohomological degree one by the two-term resolution. From $m$ to $m'\ge m$ the induced map of cofibers, after pushforward to $W_{m'}$, is multiplication by $u^{m'-m}$ on that sheaf. This follows by lifting the quotient of the structure sheaves to their two-term resolutions. Hence it is zero for $m'\ge m+s$. The comparison of mapping spectra is an equivalence in the filtered colimit, since the transition on the error factors through this map of cofibers. Bounded truncations give full faithfulness on all objects and generation, since every supported coherent sheaf is killed by some $u^s$.
+\end{proof}
+
+For $r\ge1$ set $u=t^{1/r}$ with compatible roots, $S_r=k[[u]]$, $H_r=k((u))$, $W=\mathcal X_{S_r}$ and $D_r=\mathcal X_{H_r}$. We take $r$ along the factorials. Their union of fields is $\Omega$ since every finite extension is totally ramified and a unit has an $r$th root by Hensel's lemma in characteristic zero. For each $r$ there is a specialization
+\begin{equation}\label{ge:sp}
+           U(D_r)\xrightarrow{\ \sig_u\ }U(\Gcoh_0(W)),\qquad
+                 \sig_u(z)=\partial\big([-u]\cdot z\big).
+\end{equation}
+Here $\partial$ is the localization boundary for coherent complexes and the generic fiber is regular. In fact the quotient of coherent complexes by the supported ones is computed by inverting $u$ on maps. Maps between the bounded coherent complexes restrict by localization, as follows by flat base change of the coherent Ext sheaves and a finite affine cover. The kernel consists of the supported complexes, and coherent sheaves on the generic fiber extend by clearing denominators, giving generation. Multiplication by the unit $-u$ has degree one and cancels the suspension of the boundary.
+
+On the target of \eqref{ge:sp}, $\gamma$ of Lemma~\ref{ge:glue} acts with degree $-1$. To see the compatibility at all stages, tensor a coherent complex on $W_m$ with a perfect complex there. The induced actions in motives are compatible with pushforward of coherent complexes and restriction of perfect complexes by the projection formula. The spectrum
+\[
+                   \lim_m\KH(W_m)\simeq\KH(Z)
+\]
+therefore acts on the colimit of Lemma~\ref{ge:thick}. The equivalence follows from nil-invariance \cite{Ci,LT}. For example the action is obtained by using $\mc(\triv,U(W_m))$ at each stage and passing to the colimit in the coherent input. This supplies all compatibilities for the action of $\gamma$.
+
+Define
+\begin{equation}\label{ge:h}
+       h_r:U(D_r)\xrightarrow{\sig_u}U(\Gcoh_0(W))
+                 \xrightarrow{\gamma}\Sigma U(\Gcoh_0(W))
+                 \xrightarrow{\int}\Sigma\triv .
+\end{equation}
+The last arrow takes derived sections over $k$, perfect by properness and support. For $r'=sr$ with $u=(u')^s$, use restriction from $D_r$ to $D_{r'}$ followed by pushforward on the two localization sequences. The norm of $-u'$ is $-u$, by its minimal polynomial. Thus the projection formula identifies the pushed-forward specialization of a pulled-back input with $\sig_u$. The graph class $\gamma$ pulls back compatibly on thickenings, and integration commutes with the finite pushforward. These give compatible $h_r$. As the diagram is sequential, choosing a witnessing homotopy at each consecutive pair suffices to define
+\[
+                            h:U(D)\longrightarrow\Sigma\triv .
+\]
+
+\begin{lemma}\label{ge:odd}
+The functional induced by $h$ on $\Kl_1(D)$ is, up to a sign, $w\mapsto\la w,v_D\ra$.
+\end{lemma}
+\begin{proof}
+Multiplying the operation \eqref{ge:h} by $\beta$ after reduction replaces $\gamma$ by the action of the extending class $v$. Indeed the equality on $Z$ in Lemma~\ref{ge:glue} holds on every thickening by nil-invariance. Thus $\beta h_r(w)$ is obtained by specializing $w v_{D_r}$ and integrating, up to the uniform sign for the boundary convention. Here we use linearity of the boundary for the action of perfect complexes on $W$, which acts on the whole localization sequence.
+
+By proper pushforward the result is the specialization on $S_r$ of $p_*(w v_{D_r})$ followed by sections on the supported complexes. For a class over $\Omega$ choose a stage of definition. By \eqref{ge:sym} and continuity, after increasing that stage the pushforward equals the restriction of $\beta\la w,v_D\ra$ from $k$. On constants this last specialization is the identity, up to sign, by the divisor sequence for $u$. Thus $\beta h(w)=\pm\beta\la w,v_D\ra$. Cancel $\beta$ on $\Kl_0(k)$.
+\end{proof}
+\section{Splitting and detection}
+
+\begin{proof}[Proof of the decomposition in Theorem~\ref{ge:split}]
+By \eqref{ge:rigid} we can work over an algebraic closure of $k(j(E))$. Identify $j(E)$ with $j(D)$ in $\Omega$, and choose an isomorphism over $\Omega$. Pulling back the functional in Lemma~\ref{ge:odd} gives a map $U_A(E)\to\Sigma\triv_A$ nonzero on $\Kl_1(E)$.
+
+The conjugates of this functional span the dual of $\Kl_1(E)$. Here conjugation allows changing both the embedding of the algebraic closure and the isomorphism of elliptic curves. Indeed the generic monodromy on symplectic bases of the $\ell$-torsion contains $\mathrm{SL}_2(\FF_\ell)$. One verification starts with the smooth family $y^2=x^3+a x+b$ over the open discriminant complement. The finite \'etale cover by bases with fixed Weil pairing is connected over $\CC$. A complex elliptic curve with a nonzero invariant differential gives unique short Weierstrass coefficients, and every symplectic basis modulo $\ell$ lifts to a basis of the lattice with its orientation, since $\mathrm{SL}_2(\ZZ)\to\mathrm{SL}_2(\FF_\ell)$ is onto. Thus the upper half-plane times $\CC^\times$ surjects continuously onto the cover. This establishes geometric connectedness in characteristic zero, also for $\ell=2$. At the generic point these Galois actions restrict, after identifying the curve over an algebraic closure, to automorphisms of the algebraic closure of $k(j)$ and isomorphisms of the curve with its conjugates. Indeed the isomorphisms between the two elliptic curves are defined over that algebraic closure since their scheme is finite. Now use \eqref{ge:tors} and irreducibility of the standard representation.
+
+Two linear combinations give dual projections for the chosen basis. They vanish on the degree-zero summands because $\pi_{-1}A=0$. The projections for the latter summands are evaluation at the origin and pushforward to $L$, using $U_A(L)\simeq\triv_A$. On the classes of the structure sheaf and the origin they give the identity matrix by rank and Euler characteristic. Their values on the suspended units vanish since $\pi_1 A=0$. This splits the displayed four summands.
+
+Over $L$ the class $\beta[\OO_{\Delta_E}]$ is a sum of exterior products through the point by \cite[Theorem A]{Eq} with $d=1$. This identity acts after restriction to $k$. Indeed a kernel operates by a $k$-linear functor and evaluation gives the induced action of its $K$-theory class in motives. Exterior products operate by composition through $U_A(L)$, with the chosen order of coefficients. The coefficient ring after completion is unchanged along $k\to L$. Each outgoing factor from $U_A(L)$ is a combination over $\FF_\ell[\beta]$ of the four chosen classes by the computation in Section~\ref{ge:node}. Hence $\beta:\Sigma^2 U_A(E)\to U_A(E)$ factors through their summand. Projecting to $T$ proves $\beta|_T=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ge:k}]
+Tensor the splitting with $U(\C)$ over $k$ and map out of $\triv$. This computes $\Kl$ by finite coefficient invariance. The four maps are exactly the exterior products in \eqref{ge:map}, since $\Kl(E)$ is free over $A$ on the given classes. To see the last assertion, map the four shifted free modules into $\Kl(E)$ and compare homotopy groups. For the complementary $A$-module $Q$, multiplication by $\beta$ is zero. Choose a homogeneous $\FF_\ell$-basis of $\pi_*Q$ and lift each class to a map from the corresponding shift of $A/\beta$ by the cofiber sequence. Their sum is an equivalence, and $A/\beta\simeq H\FF_\ell$ as left modules by truncation. Only the splitting in \eqref{ge:map}, before choosing bases for $Q$, is asserted to be natural.
+\end{proof}
+
+\begin{proof}[Proof of the remaining assertions of Theorem~\ref{ge:split}]
+Again reduce to $\overline{k(j)}$ by \eqref{ge:rigid}. Descend to a finite extension of $k(j)$, allowing all further finite extensions and using filtered colimits. Spreading the curve out over open subsets of the corresponding smooth curves expresses $U_A(E)$ as a filtered colimit of motives of smooth surfaces. These belong to the stated localizing subcategory by the support filtration and compactification \cite[\S3]{FM}.
+
+Mapping from $U_A(Y)$ gives $\Kl(Y_L\times_L E)$ by smooth proper duality. For a point the four summands exhaust this group in every degree. For a smooth projective connected curve $Y$ the product is an isomorphism in degrees $\ge1$. Indeed the target agrees with its Bott inversion in this range by \cite[Proposition 5.2]{SF}, and the periodic product is an isomorphism by \cite[\S3]{IF}. The source has a free basis over $\FF_\ell[\beta]$ in degrees $0,1,2$, so it also agrees with its periodic version in this range.
+
+In degree zero the target is $K_0(Y_L\times E)/\ell$. Its dimension is four. To see this use rank, determinant and zero-cycles on the smooth surface. Degree-zero zero-cycles are divisible, as is the connected Picard group on points. The N\'eron--Severi group has rank two and no torsion, since $\Hom(J(Y)_L,E)=0$. Indeed a nonzero map would make $E$ isogenous to a factor of the constant Jacobian. Its simple factors stay simple over an algebraically closed extension by rigidity of homomorphisms of abelian varieties, and every finite subgroup of a constant elliptic curve descends. This would put $j(E)$ in $k$. The formula for the Picard group also follows by normalizing a line bundle on the two axes and mapping to the Picard variety. Thus the four independent exterior products exhaust degree zero. Negative groups vanish by regularity.
+
+Finally take $L=\CC$ and three very general elliptic curves $E_1,E_2,E$. Take $k$ to be the algebraic closure in $\CC$ of the field generated over $\QQ$ by the first two $j$-invariants. We may take all three invariants algebraically independent and descend $Y=E_1\times E_2$ to $k$. By \cite[Theorem 1.1]{Di},
+\[
+                          \CH^2(Y_\CC\times E)/\ell
+                           \quad\text{is infinite}.
+\]
+The same is true of $K_0(Y_\CC\times E)/\ell$. Indeed on classes of rank zero and determinant zero the second Chern class is additive and maps onto $\CH^2$, by the formula for a structure sheaf in codimension two. If such a class equals $\ell z$ in the whole $K_0$, then $c_1(z)$ is torsion and lies in the divisible connected Picard group, since the variety is abelian. Hence
+\[
+                c_2(\ell z)=\ell c_2(z)+\binom{\ell}{2}c_1(z)^2
+                              \equiv0\pmod\ell
+\]
+even for $\ell=2$. Thus the image of these classes in $K_0/\ell$ surjects onto $\CH^2/\ell$. On the other hand $\Kl_0(Y)$ is finite by the same surface calculation and $\Kl_{-1}(Y)=0$. Consequently $\pi_0\mc_A(U_A(Y),T)$ is infinite.
+\end{proof}
+\section{Independent elliptic factors}\label{ge:ind}
+
+Write
+\[
+       \per_*(\C)=\Kl_*(\C)[\beta^{-1}],\qquad
+       V_i(\C)=\im\big(\Kl_i(\C)\longrightarrow\per_i(\C)\big).
+\]
+By Theorem~\ref{ge:k}, in the periodic Künneth decomposition one has the equality of subspaces
+\begin{equation}\label{ge:lat}
+       V_i(\C_E)= V_i(\C)^{\oplus2}\oplus V_{i-1}(\C)^{\oplus2}.
+\end{equation}
+These two pairs of spaces are attached respectively to the even and odd generators of $E$. In all the following periodic tensor products scalar extension between algebraically closed fields is understood via \eqref{ge:rigid}.
+
+Suppose $\C$ is smooth proper with $\Kl_i(\C)=0$ for $i<0$. Define $\pdim(\C)$ as the smallest $n\ge0$ for which $\beta^n\delta_\C$ in $\per_{2n}(\C^\op\otimes\C)$ belongs to the span of
+\begin{equation}\label{ge:defe}
+            V_i(\C^\op)\boxtimes V_{2n-i}(\C)
+                         \qquad (0\le i\le 2n),
+\end{equation}
+where $\delta_\C$ is the diagonal. Set the minimum to infinity for the empty set.
+
+\begin{proposition}\label{ge:shift}
+If the periodic diagonal of $\C$ is nonzero, then for $\C_E$ viewed over $L$,
+\[
+                          \pdim(\C_E)=\pdim(\C)+1.
+\]
+Here the minimum for $\C_E$ uses \eqref{ge:defe} in nonnegative bidegrees even if $\Kl_*(\C_E)$ has negative groups.
+\end{proposition}
+\begin{proof}
+With respect to the even and odd generators the periodic diagonal of $E$ is the sum of an even tensor with scalar coefficients and an odd tensor with coefficients in $\beta^{-1}\FF_\ell$. The latter is nonzero by \eqref{ge:sym} since the diagonal is inverse to the perfect pairing. This proves the upper bound by exterior multiplication, absorbing the extra $\beta$ in one factor of the even tensor.
+
+Conversely write a product decomposition for $\beta^n\delta_{\C_E}$ and extract a nonzero odd-odd matrix coefficient in the two copies of $E$. Indeed the two periodic $E$ factors separate from $\per_*(\C^\op\otimes\C)$ by the Künneth formula for a curve with any coefficients \cite[Theorem B]{Eq}. Under $\Perf(E)^\op\simeq\Perf(E)$ both odd bases are ordinary degree-one classes. Up to a nonzero scalar, the left side gives $\beta^{n-1}\delta_\C$. On the right \eqref{ge:lat} puts every resulting term in
+\[
+                     V_{i-1}(\C^\op)\boxtimes V_{2n-i-1}(\C).
+\]
+Any interchange with the elliptic factors introduces only the graded signs, since the periodic elliptic basis lifts to completed periodic classes before reduction by the torus calculation. As $\Kl_*(\C)$ and $\Kl_*(\C^\op)$ vanish in negative degrees, $n=0$ is impossible and all nonzero terms have both degrees nonnegative. This proves the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ge:sharp}]
+Start with the point and adjoin the elliptic curves one at a time, taking algebraic closures of the fields generated by the successive $j$-invariants. The minimum starts at zero. All intermediate products are regular, and their periodic diagonals are nonzero since the point is a summand. Proposition~\ref{ge:shift} gives the lower bound $d$ even for equality after Bott inversion. The upper bound before inversion is \cite[Theorem A]{Eq} with $X$ itself as the intermediate scheme.
+\end{proof}
+
+\begin{corollary}\label{ge:neg}
+Let $E_1,\ldots,E_d$ have algebraically independent $j$-invariants over $k$, and let $X$ be their product over an algebraically closed extension containing those invariants. For every $k$-linear $\C$, there is a split injection
+\[
+                        \Kl_{-d}(\C)^{\oplus 2^d}
+                             \longrightarrow \Kl_0(\C_X)
+\]
+by exterior multiplication by all choices of one of two basis classes on each elliptic factor. Moreover $\pi_d\bt(X)$ has dimension at least $2^d$.
+\end{corollary}
+\begin{proof}
+Iterate Theorem~\ref{ge:k} as in the proof above, using all the odd summands. For the second assertion take $\C=\Perf(k)$ and pass to the Bott cofiber of the split inclusion of spectra, using $\bt(k)=H\FF_\ell$.
+\end{proof}
+\begin{thebibliography}{Fin}
+\bibitem[CT]{CT} J.-L. Colliot-Th\'el\`ene, \bibpaper{1802.04372}{Cohomologie non ramifi\'ee dans le produit avec une courbe elliptique}
+\bibitem[Ci]{Ci} D.-C. Cisinski, \bibpaper{1003.1487}{Descente par \'eclatements en $K$-th\'eorie invariante par homotopie}
+\bibitem[Cu]{Cu} \emph{Points on open curves and the diagonal}, preliminary manuscript 147.
+\bibitem[Di]{Di} H. A. Diaz, \bibpaper{1806.09195}{Non-divisible cycles on products of very general Abelian varieties}
+\bibitem[Eq]{Eq} \emph{Two equations for the diagonal}, preliminary manuscript 150.
+\bibitem[FM]{FM} \emph{Field motives and the integral diagonal}, preliminary manuscript 134.
+\bibitem[Fin]{Fin} G. Tabuada, \bibpaper{1502.05364}{$\bbA^1$-homotopy invariance of algebraic $K$-theory with coefficients and Kleinian singularities}
+\bibitem[GE]{GE} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/088E}{\emph{Grothendieck's existence theorem}, Tag 088E}.
+\bibitem[HW]{HW} J. Hahn and D. Wilson, \bibpaper{1809.04723}{Quotients of even rings}
+\bibitem[IF]{IF} \emph{Integral composites through fields}, preliminary manuscript 137.
+\bibitem[LT]{LT} M. Land and G. Tamme, \bibpaper{1808.05559}{On the $K$-theory of pullbacks}
+\bibitem[SF]{SF} \emph{A field at each prime}, preliminary manuscript 149.
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,821 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Finite symplectic actions on K3 categories}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\num}{\mathrm{num}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sph}{\sharp}
+\title[Finite symplectic actions on K3 categories]{Finite symplectic actions on K3 categories\\ and integral equivariant duality}
+\hypersetup{pdftitle={Finite symplectic actions on K3 categories and integral equivariant duality}}
+\date{}
+\thanks{Preliminary manuscript. The arguments involving Kummer pairs and integral factorizations use the results proposed in the companion manuscript \cite{KG}.}
+\begin{document}
+\begin{abstract}
+We propose a proof of geometricity for the invariant category of a finite symplectic action on the category of a twisted projective K3 surface fixing a distinguished stability condition. For prime order and positive trace we obtain a twisted K3 surface. Trace zero is impossible. At order eleven a configuration of spherical objects yields a primitive isotropic class. A determinant line bundle on the stack of semistable objects gives a K3 surface. We transport fixed surfaces on moduli spaces by varying the hyperkähler metric. Induction identifies the integral invariant lattice for the character action with the rescaled dual of the original invariant lattice. Counting gluings with a fixed marking removes a divisibility condition. In negative trace we use the case of nonzero first Hochschild cohomology treated in the companion manuscript. An induction on nilpotent groups and Brauer's induction theorem give the general case.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $(S,\alpha)$ be a twisted projective K3 surface over $\CC$, and put
+\[
+ \D=\Perf(S,\alpha),\qquad \Lambda=\muk(S,\alpha,\ZZ).
+\]
+We call an action symplectic if it fixes the holomorphic two-form. Our principal application of integral factorizations is the following.
+
+\begin{mainthm}\label{th:finite}
+Let $H$ be finite with a coherent symplectic action on $\B$. Assume one of the following.
+\begin{enumerate}
+\item $\B=\Perf(S,\alpha)$ for a twisted projective K3 or abelian surface, and the action fixes a distinguished stability condition.
+\item $\B$ is the invariant category of a Kummer pair, and the action fixes pointwise a positive two-plane in $K_\num(\B)_\RR$.
+\end{enumerate}
+Then $\B^{hH}$ is geometric. If the action is faithful and $H$ is nilpotent, the invariant category is equivalent to the category of a twisted projective K3 surface or to the invariant category of a Kummer pair.
+\end{mainthm}
+
+Here geometric means admissible in perfect complexes on a smooth projective scheme. A Kummer pair consists of a projective K3 surface and a coherent involution fixing a distinguished stability condition, whose action on the oriented Mukai lattice is conjugate to the sign character in the McKay presentation of a Kummer surface. We use the definition and geometricity theorem of \cite{KG}. Faithfulness refers to the homomorphism to isomorphism classes of autoequivalences.
+
+\subsection{Prime order}
+Let $g$ be an autoequivalence of $\D$ of order $p$, a prime, fixing the holomorphic two-form and a stability condition in $\Stab^\dagger(S,\alpha)$. Write $\rho=g_*$ on the Mukai lattice, $L=\Lambda^\rho$, $N=L^\perp$, and $t=\Tr(\rho)$. We distinguish the assumption $g^p\simeq\id$ from the choice of a coherent action of $G=\ZZ/p$ with generator $g$. The latter requires the vanishing of a scalar obstruction.
+
+\begin{mainthm}\label{th:positive}
+If $t>0$, the action admits a coherent structure. The invariant category $\D'=\D^{hG}$ is equivalent to $\Perf(S',\alpha')$ for a twisted projective K3 surface. The equivalence may be chosen to take the stability condition induced by any specified $G$-fixed distinguished stability condition to the distinguished component.
+
+Let $\tau$ denote the dual action by a generating character. Induction induces a Hodge isometry
+\[
+ L^\vee(p)\ \xrightarrow{\ \sim\ }\ \muk(S',\alpha',\ZZ)^\tau.
+\]
+\end{mainthm}
+
+\begin{mainthm}\label{th:zero}
+If $t=0$, the action does not admit a coherent structure.
+\end{mainthm}
+
+\begin{mainthm}\label{th:negative}
+If $t<0$ and a coherent structure is given, the first Hochschild cohomology of $\D'$ is nonzero. Subject to Theorem~E of \cite{KG}, it has dimension four and $\D'$ is equivalent to the invariant category of a Kummer pair and is geometric.
+\end{mainthm}
+
+The argument for Theorem~\ref{th:positive} is independent of that manuscript. The proof of Theorem~\ref{th:zero} uses the local deformation argument there, independently of the geometricity results.
+
+The question of describing the category $\D'$ was raised by Beckmann and Oberdieck \cite[Question 1.5]{BO}. In particular they singled out order eleven in \cite[\S7.6]{BO}. In this case the invariant lattice is positive definite of rank four. With the integral action fixed, a connected family of these projective surfaces has constant period, since the invariant algebraic plane is rational and determines the period up to orientation. The following fixed locus assertion permits comparison between different periods.
+
+\begin{mainthm}\label{th:fixed}
+Suppose $t>0$. For every sufficiently large $v^2$ and every algebraic $v\in L$ with $\divi_L(v)=1$ of that square, a generic invariant distinguished stability condition $\sigma$ gives a two-dimensional connected component of $M_\sigma(v)^g$.
+\end{mainthm}
+
+Here $\divi_L(v)$ is the positive generator of $(v,L)$. Primitivity in $\Lambda$ alone would allow divisibility $p$ in $L$. The distinction persists for arbitrarily large squares.
+
+\subsection{Argument}
+A fixed surface gives an equivalence by \cite[Theorem 1.1]{BO}. Conversely, once one knows the equivalence with its stability assertion, the integral formula in Theorem~\ref{th:positive} permits lifting a large vector $v$ to an isotropic class on the second K3 surface. The only equation is a representation problem in a coset of a negative definite lattice. This gives Theorem~\ref{th:fixed} at the given period. The metric period theorem for hyperkähler manifolds then transports the fixed surface to any other period at which $v$ is algebraic.
+
+For $p\le7$ we start with a surface automorphism. At order eleven we start with a vector of square two or four. At an isolated fixed point the linearizations give a configuration of spherical objects indexed by characters. A cycle in their extension graph produces a fine surface of stable objects after variation of a determinant line bundle. A comparison via two large vectors now suffices.
+
+Finally some algebraic lattices contain no vector of divisibility one in $L$. In that case $L^\vee(p)$ has such a vector. The two sets of extensions of the marked invariant lattices to actions on the full Mukai lattice have equal finite cardinality. Duality gives an injection from the set where the moduli argument applies to the other set. This proves surjectivity without any uniqueness assumption on primitive embeddings, or on the isometry class of a definite invariant lattice in its genus.
+
+For a nilpotent group we pass to successive quotients by central subgroups of prime order. A Kummer category may occur before this process terminates. The key point is that an invariant positive plane on its numerical group suffices to choose an invariant stability condition compatible with its K3 presentation. Finally Brauer induction expresses the identity of the original invariant category, in the integral Grothendieck group of endofunctors, as a sum of classes factoring through invariant categories of nilpotent subgroups. We apply the integral diagonal criterion of \cite{KG}.
+
+\subsection{Conventions}
+We work in small idempotent-complete $\CC$-linear stable $\infty$-categories with exact linear functors. We set $(x,y)=-\chi(x,y)$ on the numerical group of a $2$-Calabi--Yau category. A stability condition is numerical and locally finite. On a twisted K3 surface we use the usual distinguished component with the support property. In a moduli space of objects of class $v$ we always fix a phase, with even shifts understood if the choice is changed. We fix a generator of $G$ and a primitive $p$th root of unity to specify the character generator.
+
+\section{Marked actions}\label{sec:marked}
+
+We recall the stability and lattice results in the form in which they will be used. We write $A=\Lambda_{\alg}$ for the algebraic part of the Mukai lattice. This is the numerical group, of signature $(2,\rk A-2)$. The period plane $\Pi$ is oriented by the holomorphic two-form. The central charge is written $(Z,-)$ for $Z\in A_\CC$. The oriented plane of $Z$ is spanned by its real and imaginary parts. Together with $\Pi$ it gives the natural orientation of the positive directions in $\Lambda$ for a distinguished condition.
+
+\subsection{Lifts and conjugacy}
+We use the covering theorem for $\Stab^\dagger$, the characterization of the geometric chamber and oriented derived Torelli, including the twisted versions \cite[Theorems 2.9, 2.10 and 2.12]{BM}. The base of the covering consists of the positive charges of the prescribed orientation avoiding the hyperplanes of algebraic vectors of square $-2$. We call these vectors roots. We also use the moduli theorem \cite[Theorem 3.6]{BM}. For a primitive algebraic $v$ of square at least $-2$, at a $v$-generic distinguished stability condition there is a nonempty smooth projective moduli space of stable objects of dimension $v^2+2$. It is of $\mathrm{K3}^{[n]}$ type for $n=1+v^2/2\ge1$. For $v^2=0$ the twisted universal family gives an equivalence from the resulting K3 surface with its Brauer class, as in \cite[Lemma 7.2]{BM1}. Indeed the point objects have mutually orthogonal images with the required self-Ext and Kodaira--Spencer isomorphism. This argument applies unchanged to twisted input.
+
+\begin{lemma}\label{lem:deck}
+An oriented Mukai Hodge isometry between two twisted K3 surfaces carrying the charge of a distinguished stability condition to that of another has a unique lift, up to isomorphism, to an equivalence carrying the first stability condition to the second.
+\end{lemma}
+
+\begin{proof}
+By \cite[Theorem 2.12]{BM} it suffices to prove simple transitivity of the cohomologically trivial equivalences preserving the component on a fiber of the charge map. We recall the proof of \cite[Theorem 13.3]{Br}, spelling out the point about twists. Transport the fiber to a large-volume geometric charge with very general parameters. We may assume that no algebraic class independent of the point class $e$ has charge on its real line. Normalize so that $Z(e)=-1$. The point class is primitive, hence has no strictly semistable objects at any lift of this charge.
+
+Given a lift, the moduli space of stable objects of class $e$ and phase one gives an equivalence $\Phi$ from a twisted K3 surface $(Y,\beta)$ taking point objects to these objects. The pulled back condition is geometric. The Hodge isometry of $\Phi$ preserves the point class and takes an ample class to an ample class on $e^\perp/\ZZ e$. Indeed the imaginary parts of the normalized geometric charges give such classes. By Torelli the induced isometry on $H^2$ comes from an isomorphism of surfaces.
+
+This isomorphism identifies the two Brauer classes. In integral coordinates with periods $\exp(B)\omega$, a lattice map fixing the point and inducing the identity on $H^2$ is $\exp(c)$ for an integral two-class $c$, as follows by evaluating it on the other isotropic generator of $H^0\oplus H^4$. Consequently the two rational lifts of the Brauer classes differ by an integral class and a rational divisor class. After identification of the twists, the remaining isometry fixing the point and inducing the identity on $H^2$ is multiplication by the exponential of an integral divisor class. We have therefore realized $\Phi_*$ by a geometric equivalence $\Psi$. Then $\Phi\Psi^{-1}$ carries the original geometric lift to the specified lift, by uniqueness for geometric conditions with the marked point phase.
+
+Finally an equivalence acting trivially on cohomology and fixing the geometric lift takes the family of simple points to itself. Its kernel is supported on the graph of an isomorphism and is an invertible twisted sheaf there, by flatness of families of length-one sheaves. The isomorphism is the identity by Torelli, and the line bundle is trivial by its first Chern class. This proves freeness.
+\end{proof}
+
+Let $\rho$ be a finite-order isometry acting trivially on $\Pi$ and on the charge plane. Then $N=L^\perp$ is algebraic, negative definite and rootless. The charge domain in
+\[
+ M_\CC,\qquad M=A\cap L
+\]
+is connected. In fact $M$ has positive index two, and we are removing a locally finite set of real codimension-two loci from the oriented space of positive frames. No root is perpendicular to $M$ since it would belong to $N$. Local finiteness follows by bounding the norm of roots perpendicular to planes in a compact subset using negative definiteness on the orthogonals in $A_\RR$.
+
+By Lemma~\ref{lem:deck} the isometry lifts uniquely to an autoequivalence fixing a chosen stability condition over such a charge. This lift has the same order as the isometry. Along a path of invariant charges the lifted stability conditions remain fixed by uniqueness of path lifting. Thus an oriented Hodge identification between two actions fixing possibly different distinguished stability conditions can be lifted to conjugate the generators. First transport one charge to the other by a path and then use Lemma~\ref{lem:deck}. For any finite group fixing a distinguished condition one may perturb the charge to an invariant rational one, by the local homeomorphism theorem.
+
+\begin{lemma}\label{lem:scalar}
+Let $\B$ be a linear category with $\HH^{<0}(\B)=0$, $\HH^0(\B)=\CC$, and $g^m\simeq\id_\B$. The obstruction to a coherent cyclic action with generator $g$ is the scalar comparing the two reductions of $g^{m+1}$. It is an $m$th root of unity. This scalar equals one if $g$ fixes the isomorphism class of a simple object. Any two coherent structures are isomorphic.
+\end{lemma}
+\begin{proof}
+Choose $\epsilon\colon g^m\xrightarrow{\sim}\id$. Commuting $\epsilon$ past $m$ copies of $g$ gives the identity by interchange. If $gx\simeq x$ for $x$ simple, the iteration of a chosen isomorphism agrees with $\epsilon_x$ up to a scalar. Rescale the isomorphism to get equality. Naturality then gives agreement of the two reductions at $x$. When the reductions agree, define multiplication of powers by reduction modulo $m$. All associations agree by the commutation, and isomorphism spaces between the powers are discrete. Rescaling a generator isomorphism by an $m$th root of a scalar identifies any two choices.
+\end{proof}
+
+\subsection{The lattice data}
+We use the Leech lattice description \cite[Proposition 2.2]{Hu} and the tables of fixed lattices \cite[Appendix C, Tables 1 and 3]{PV}. Here the positive four-plane used for the description is the direct sum of the period and charge planes. The representation is faithful by Lemma~\ref{lem:deck}. The possibilities at prime order are
+\begin{equation}\label{eq:data}
+\begin{array}{c|r|c|c}
+ p&t&\rk L & L\\ \hline
+ 2&8&16& U^{\oplus4}\oplus E_8(-2)\\
+ 3&6&12& U^{\oplus2}\oplus U(3)^{\oplus2}\oplus A_2(-1)^{\oplus2}\\
+ 5&4&8& U^{\oplus2}\oplus U(5)^{\oplus2}\\
+ 7&3&6& U\oplus U(7)\oplus\left(\begin{smallmatrix}4&1\\1&2\end{smallmatrix}\right)\\
+ 11&2&4&\text{positive definite of determinant }121\\ \hline
+ 2&0&12& \la 2\ra^{\oplus4}\oplus\la-2\ra^{\oplus8}\\
+ 3&0&8& U(3)^{\oplus4}\\ \hline
+ 2&-8&8& U(2)^{\oplus4}\\
+ 3&-3&6& U(3)^{\oplus2}\oplus A_2\\
+ 5&-1&4& A_4^\vee(5)
+\end{array}
+\end{equation}
+Here $U$ is the unimodular hyperbolic plane and the unscaled root lattices are positive definite. In the positive case
+\begin{equation}\label{eq:rank}
+ a=\frac{24}{p+1}=t,\qquad \rk L=2a,\qquad
+ L^\vee/L\simeq (\ZZ/p)^a.
+\end{equation}
+Indeed the discriminant group is killed by $p$ since projection to $L_\QQ$ is the norm divided by $p$, of image $L^\vee$ by unimodularity. When $p=2$ and $t=8$ one has $N=E_8(-2)$, cf. \cite[\S7.1]{BO}. The only composite order with $\rk N<16$ in \cite[Appendix C, Tables 1--3]{PV} is order four with $L=U^{\oplus2}\oplus U(4)^{\oplus2}\oplus\la-2\ra^{\oplus2}$.
+
+\begin{lemma}\label{lem:realize}
+Fix an even unimodular $\Lambda$ of signature $(4,20)$ with oriented positive directions and a prime-order isometry $\rho$ with rootless negative definite coinvariant lattice $N$ of rank at least eight. Let $\Pi$ be an oriented positive two-plane in $L_\RR$ such that $M=L\cap\Pi^\perp$ has positive index two. Then this marked Hodge lattice with its isometry is realized by a twisted projective K3 surface with an autoequivalence fixing a distinguished stability condition. If $\rk N\ge12$, one may take an untwisted surface.
+\end{lemma}
+\begin{proof}
+The algebraic lattice $A=\Pi^\perp\cap\Lambda$ has positive index two and contains $N$. By Meyer's theorem it contains a primitive isotropic $e$. Write $e$ as the point generator in a hyperbolic summand of $\Lambda$, using unimodularity. In these coordinates the period line is generated by $(0,\omega,z)$. Pairing with a rational algebraic vector of rank one gives $z=(B,\omega)$ for a rational two-class $B$. Use the K3 period theorem with period $\omega$ and the twist given by $B$. The surface is projective since the algebraic part of $e^\perp/\ZZ e$ contains a positive class. The positive orientation can be prescribed by the sign of the marking on $H^2$, changing the sign of the middle component of the rational lift as necessary. If $\rk N\ge12$, then $\rk A\ge14$ and the discriminant group of $A$ needs at most $24-\rk A$ generators. Thus $A$ itself contains a copy of $U$ by \cite[Corollary 1.13.5]{Ni}, and one may take $B=0$.
+
+In either case choose an invariant positive charge of the specified orientation avoiding the algebraic roots, possible by rootlessness of $N$. Apply Lemma~\ref{lem:deck}.
+\end{proof}
+
+By the last lemma and oriented derived Torelli, whenever $\rk N\ge12$ we can replace the given twisted surface by an untwisted surface, transporting the action and the distinguished component.
+
+\section{Equivariant moduli and duality}\label{sec:moduli}
+
+Let $H$ act coherently on a smooth proper category $\B$. Put $\B'=\B^{hH}$ and write
+\[
+ U\colon\B'\to\B,\qquad V\colon\B\to\B'
+\]
+for forgetting and induction. These are adjoint in both orders. The categories are over $\CC$, so invariants and coinvariants agree, and $\B'$ is smooth proper. One can see smoothness directly from the description of its diagonal below. For $H$ abelian one has
+\begin{equation}\label{eq:norm}
+ UV=\bigoplus_{h\in H}h,\qquad VU=\bigoplus_{\xi\in\widehat H}\xi,\qquad
+ (\B^{hH})^{h\widehat H}\simeq\B,
+\end{equation}
+with $\xi$ acting by changing the linearization. In the last equivalence the forgetful functor on the left corresponds to $V$, and induction on the left corresponds to $U$. We use the equivariant duality of \cite{El,BP}. These assertions follow also by decomposing a doubly linearized object into weights for $\widehat H$. The $H$-linearization identifies the weight spaces with translates of the weight-zero space.
+
+Suppose $\B$ is $2$-Calabi--Yau and the action preserves its Serre trace. Then the invariant category is $2$-Calabi--Yau by restriction of the trace. For a normal subgroup, the quotient group on its invariant category preserves the resulting trace. A fixed stability condition $\sigma$ gives a stability condition $\sigma^H$ by taking the charge and the slicing after forgetting. Indeed the Harder--Narasimhan filtration lifts by functoriality. Local finiteness follows by exact conservative forgetting on small phase intervals. The charge is numerical by adjunction, and on numerical groups we have
+\begin{equation}\label{eq:numeric}
+ (Vx,Vy)_{\B'}=|H|(x,y)_\B\qquad(x,y\in K_\num(\B)^H).
+\end{equation}
+An invariant charge vector $Z$ becomes $VZ$. These observations apply without any assumption on the support property of $\sigma^H$.
+
+\subsection{Hochschild cohomology}
+For $h\in H$ put
+\[
+ T_h^\bullet=\Ext^\bullet_{\Fun_\CC(\B,\B)}(\id,h).
+\]
+We use
+\begin{equation}\label{eq:sectors}
+ \HH^\bullet(\B')=\bigoplus_{[h]\subset H}(T_h^\bullet)^{C_H(h)} .
+\end{equation}
+Indeed the category of endofunctors of $\B'$ is the $H\times H$-invariant category of the endofunctors of $\B$, using duality. Its diagonal is the induction from the diagonal subgroup of the identity on $\B$, with underlying functor $UV$. This also exhibits it as a perfect kernel. Adjunction gives \eqref{eq:sectors}, with conjugation on each summand. For an abelian group the character action on a summand has weight $h$ up to simultaneous inversion.
+
+The element $h$ itself acts trivially on $T_h^\bullet$. Cap product with the invariant volume identifies this action with that of $(h,\id_{h^2})$ on the trace of $h$, which is homotopic to the identity by circle invariance \cite[Theorem 2.14 and the preceding paragraph]{HSS}. The Euler characteristic of $T_h^\bullet$ is the supertrace of $h$ on Hochschild homology \cite[Theorem 1.7]{Lef}, since the Calabi--Yau shift is even.
+
+Return to the twisted K3 category $\D$ and a coherent action of $G$ of prime order as in the introduction. The identity summand has dimension $\rk L$. The other summands have Euler characteristic $t$, since the nonidentity powers have equal traces. Here we use the equivariant comparison between the complex Mukai space and total Hochschild homology. To see the trace comparison also for twists, choose a twisted vector bundle $E$ of positive rank. Tensoring by $E$ from the ordinary surface and by $E^\vee$ in the reverse direction have composites acting by $\End(E)$ on both categories. These composites are invertible on rational topological $K$-theory and on Hochschild homology. Indeed $[\End(E)]$ is a unit in rational $K_0$ by nilpotence of the rank-zero ideal, which follows by the dimension filtration on coherent sheaves. Thus the trace comparison reduces by conjugation to the ordinary surface, using the inverse of this class as a rational correspondence. There it follows from the Chern character and Riemann--Roch for kernels \cite{Ra}. In particular
+\begin{equation}\label{eq:euler}
+ e(\D'):=\chi(\HH^\bullet(\D'))=\frac{24+(p^2-1)t}{p}.
+\end{equation}
+
+\begin{lemma}\label{lem:indec}
+The category $\D'$ is indecomposable.
+\end{lemma}
+\begin{proof}
+In a Calabi--Yau category a semiorthogonal decomposition is orthogonal. The finite set of indecomposable factors, given by primitive idempotents in degree-zero Hochschild cohomology, is permuted transitively by the characters, since their invariant category is $\D$. If there are $p$ factors, the action is simply transitive on them. Evaluation on one factor then identifies the double invariant category with that factor. Twisting the second linearization by any character is trivial under this equivalence. By \eqref{eq:norm} the original action would be trivial, a contradiction.
+\end{proof}
+
+\subsection{A surface of simple objects}
+
+We will use the following form of the construction of \cite[Theorems 1.1 and 5.4]{BO}. Suppose $X$ is a smooth connected projective surface with a twisted family $E$ of objects in $\D'$ satisfying the following properties.
+\begin{enumerate}
+\item The fibers have the same numerical class, are simple, have no negative self-Ext and have first self-Ext of dimension two.
+\item Distinct fibers have no morphisms of nonpositive degree in either direction.
+\item The Kodaira--Spencer maps $T_xX\to\Ext^1(E_x,E_x)$ are isomorphisms.
+\end{enumerate}
+Then the family gives an equivalence
+\begin{equation}\label{eq:surface}
+ \Perf(X,\beta)\xrightarrow{\sim}\D'
+\end{equation}
+for the appropriate Brauer class $\beta$. Indeed distinct fibers are orthogonal, by Serre duality and the vanishing of their Euler pairing. The transform induces isomorphisms on self-Ext of simple points, in degree two by nondegeneracy of the product of two first extensions. The unit for its right adjoint is an isomorphism on simple points by testing against all simple points. Its cone as a kernel on $X\times X$ vanishes on every fiber over the first factor, so the unit is an isomorphism. Lemma~\ref{lem:indec} gives essential surjectivity. The Serre functor gives $\omega_X\simeq\OO_X$. Thus $X$ is K3 or abelian, of Hochschild Euler characteristic $24$ or $0$, respectively. The twist does not change this characteristic.
+
+Suppose now that $v\in M$ is of positive square and $\divi_L(v)=1$. Write
+\[
+ \pi\colon\Lambda\to L^\vee
+\]
+for projection. For a general invariant charge the only algebraic classes with charge on the real line through $Z(v)$ project into $\QQ v$. Indeed $\pi(A)$ is contained in $M_\QQ$, where the form is nondegenerate, and the other collinearities are countably many proper real algebraic conditions. Thus all semistables of class $v$ are stable, since each stable factor projects to a positive \emph{integral} multiple of $v$. One can subsequently perturb to a rational invariant charge within the $v$-chamber. We use the same argument whenever $\pi(v)$ is primitive in $L^\vee$, with no invariance required of $v$.
+
+\begin{lemma}\label{lem:fixedcoh}
+For such an invariant $v$ and $\sigma$ the action of $g$ on $X=M_\sigma(v)$ has a fixed point. Thus $g$ admits a coherent structure. If $X^g$ has a two-dimensional connected component and $t>0$, then $\D'$ is equivalent to the category of a twisted projective K3 surface with $\sigma^G$ distinguished.
+\end{lemma}
+
+\begin{proof}
+The action is symplectic by the trace description of the symplectic form. Under the Mukai isometry $v^\perp\simeq H^2(X,\ZZ)$ it acts by $\rho$ (using pushforward by the automorphism). This follows by applying the transform to the universal family, whose line ambiguity disappears on $v^\perp$. The holomorphic Lefschetz number on $\OO_X$ equals $n+1$, where $\dim X=2n$, by the powers of the symplectic form. Thus there is a fixed stable object. Apply Lemma~\ref{lem:scalar}.
+
+The linearizations of the stable objects above a fixed component give a finite étale cover, a torsor for the characters. Indeed étale locally choose a family and an isomorphism with its translate, then take a $p$th root of an invertible function to normalize the isomorphism. The choices differ by $p$th roots of unity. This construction commutes with tensoring the family by a line and descends from the gerbe, giving a twisted family on the cover. Over a component of dimension two take a connected component of the cover. The family satisfies the three conditions above by stability after forgetting and the equality
+\[
+ \Ext^1_{\D'}(\widetilde x,\widetilde x)=\Ext^1_\D(x,x)^G=T_x(X^g).
+\]
+Thus \eqref{eq:surface} holds, and the surface giving that equivalence is K3 by \eqref{eq:euler}. Its simple points are stable of a common phase in the transported stability condition. The assertion about the component follows from the next observation.
+\end{proof}
+
+\begin{lemma}\label{lem:dist}
+Suppose an equivalence of $\D'$ with the category of a twisted K3 surface is given. Then $\sigma^G$ satisfies the support property on the full numerical group. If the simple point objects of that surface are stable of the same phase, then $\sigma^G$ is distinguished. The latter conclusion also holds if they are stable of the same phase after a sufficiently small deformation within the component of $\sigma^G$.
+
+If the equivalence gives the distinguished component for one invariant $\sigma$, the same holds along invariant paths. For any other fixed distinguished condition on $\D$ there exists a choice of equivalence giving the distinguished component.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:numeric} the induced charge spans a positive plane, so its kernel in the algebraic lattice is negative definite. Stable classes have square at least $-2$. Thus their norm divided by the absolute charge is bounded. Otherwise a sequence of unbounded norm gives a nonzero vector of nonnegative square in the kernel, and on bounded sets only finitely many classes occur. Sum over stable factors of equal phase to get the support property. Now apply \cite[Theorem 2.9]{BM}, cf. \cite[Proposition 6.1]{BO}.
+
+The induced conditions vary continuously along paths, since the phases of the extremal Harder--Narasimhan factors and the mass are computed after forgetting. For the last assertion, join the charges by an invariant path and lift from the first condition. A cohomologically trivial equivalence carries the endpoint to the specified condition and commutes with $g$ by Lemma~\ref{lem:deck}. The commutation can be normalized to respect the cyclic action by taking a scalar root, so the equivalence lifts to the invariant category.
+\end{proof}
+
+\section{A surface at order eleven}\label{sec:eleven}
+
+Suppose $p=11$. Then $L$ is positive definite of rank four. We first allow the period to vary, keeping the integral action on $\Lambda$ fixed. We will compare the resulting categories in \S\ref{sec:propagate}.
+
+\begin{proposition}\label{pr:eleven}
+For every integral action in the order-eleven row of \eqref{eq:data} there is an oriented rational period for which the conclusion of Theorem~\ref{th:positive} concerning categories and stability holds.
+\end{proposition}
+
+Choose $0\ne u\in L$ of least square. Minkowski's inequality gives $u^2<6$, since the volume of the four-ball of radius $\sqrt 6$ is $18\pi^2>16\cdot11$. Thus $u^2$ is two or four and $\divi_L(u)=1$ since this divisibility divides both $11$ and $u^2$. Choose a rational oriented positive two-plane $\Pi$ perpendicular to $u$ in $L_\RR$. Use Lemma~\ref{lem:realize} to obtain an untwisted K3 surface. The invariant algebraic lattice has rank two, so collinearity of charges of algebraic classes is precisely collinearity of their projections. Take a rational invariant condition $\sigma$ and set
+\[
+ X=M_\sigma(u),\qquad 2n=\dim X\in\{4,6\}.
+\]
+Lemma~\ref{lem:fixedcoh} provides a fixed point and a coherent action.
+
+\subsection{Tangent weights}
+Every fixed component has complex dimension at most $n$. In fact let $h$ be an invariant ample class, and choose $a$ in the complexified coinvariant part of $H^2(X)$ such that $q(h+a)=0$ for the Beauville--Bogomolov form. The restriction of $a$ to any fixed component is zero by averaging. By the Verbitsky relation $(h+a)^{n+1}=0$ \cite{Ve}, the restriction of $h^{n+1}$ is zero. This proves the bound.
+
+Fixed components are symplectic and hence even dimensional. If one has dimension two, Lemma~\ref{lem:fixedcoh} proves the proposition. We may therefore assume that all fixed points are isolated. At one of them, represented by $x\in\D$, write the nonzero weights of the tangent action as
+\[
+ \pm a_1,\ldots,\pm a_n\quad\text{in }\ZZ/11.
+\]
+At least two of the pairs are different. Otherwise take a generator making all the weights $\pm1$. The contribution of this point in the holomorphic Lefschetz formula for $\OO_X$ is
+\[
+ (2-2\cos(2\pi/11))^{-n}> n+1.
+\]
+Every other contribution is positive, a contradiction.
+
+Choose a linearization $x_0$ and write $x_b=\tau^b x_0$ for $b\in\ZZ/11$. These are distinct $\sigma^G$-stable objects of equal phase. Since the invariant tangent space is zero, they are spherical. Their numerical classes, denoted by the same letters, satisfy
+\[
+ (x_b,x_b)=-2,\qquad
+ (x_b,x_c)=\#\{i\mid b-c=\pm a_i\}\quad (b\ne c).
+\]
+Indeed equivariant first extensions select the corresponding weight in $\Ext^1(x,x)$.
+
+\begin{lemma}\label{lem:cycle}
+There are indices $I$ forming an induced cycle, with a double edge allowed as a cycle of length two, such that $\delta=\sum_{b\in I}x_b$ is isotropic of divisibility one. The $x_b$ for $b\in I$ are linearly independent in the numerical group.
+\end{lemma}
+\begin{proof}
+Here is the calculation, with $j\notin I$ satisfying $(\delta,x_j)=1$.
+\[
+\begin{array}{c|c|c}
+ \{a_i\}\text{ up to sign and a common unit}& I&j\\ \hline
+ 1,2&0,1,2&4\\
+ 1,3&0,1,2,3&5\\
+ 1,2,3&0,1,2&5\\
+ 1,2,4&0,1,2&5\\
+ 1,1,2&0,1&9\\
+ 1,1,b\quad (3\le b\le5)&0,1&b
+\end{array}
+\]
+For distinct pairs the list follows from the action of the cyclic group of order five on the five possible pairs, taking complements for triples. Each row has the asserted cycle since the multiplicities of edges are the multiplicities of the differences in the first column. The Gram matrix on the indicated vertices has radical generated by the vector of ones. Its image $\delta$ is nonzero, proving independence.
+\end{proof}
+
+\subsection{A determinant line bundle}
+Write $\PP$ for the finite length abelian category of the common phase in $\D'$. Let $m=|I|$ and $\M$ be the stack of objects in $\PP$ of numerical class $\delta$. Its objects have underlying class $mu$. By \cite[Proposition 3.9 and Theorem 3.22]{BO} this is an algebraic stack of finite type with a proper good moduli space. Only finitely many numerical classes of subobjects in $\PP$ of its objects occur. Indeed the underlying semistable classes of such subobjects have bounded mass and form a finite set by the support property on $\D$. For each of them the equivariant stack is of finite type by the fixed stack construction of \cite[\S3]{BO}. Equivalently on a finite type atlas for the underlying semistables one adds isomorphisms to the translates and imposes the cocycle equations. The numerical class is locally constant by the Euler pairing.
+
+Order the vertices of $I$ consecutively as $b_1,\ldots,b_m$. Choose an integral functional $\theta$ on the numerical group with
+\begin{equation}\label{eq:weight}
+ \theta(\delta)=0,\qquad
+ \theta(x_{b_k}+\cdots+x_{b_m})<0\quad(2\le k\le m)
+\end{equation}
+which is nonzero on every class of a nonzero proper subobject occurring above. Indeed the inequalities give a nonempty rational open cone in $\delta^\perp$ in the dual by Lemma~\ref{lem:cycle}. No proper subobject class in question is proportional to $\delta$, by primitivity and strict inequality of masses. We can therefore avoid the finitely many additional hyperplanes. After multiplication by a positive integer we may take $\theta=\chi(y,-)$ for some $y\in K_0(\D')$ by the definition of the numerical group.
+
+Call $E$ in $\M$ stable for $\theta$ if $\theta(F)<0$ for every proper nonzero subobject in $\PP$.
+
+\begin{lemma}\label{lem:theta}
+The stack of objects stable for $\theta$ is nonempty and is a $\GG_m$-gerbe over a smooth proper algebraic space of pure dimension two. The gerbe is neutral.
+\end{lemma}
+\begin{proof}
+Construct an iterated extension with successive factors from top to bottom $x_{b_1},\ldots,x_{b_m}$, requiring nonsplit extensions of each consecutive pair. This can be done starting at the bottom. The obstruction to lifting the chosen first extension through the previously constructed object lies in the second extensions from the new factor to the lower factors other than its immediate successor, and those groups vanish by Serre duality. Here first extensions in the phase category are first extensions in $\D'$ by extension closure. The lifting uses the exact sequence of mapping complexes in $\D'$. Any subobject meeting a factor also meets its immediate successor, by nonsplitting in the corresponding two-step quotient. Thus \eqref{eq:weight} proves stability.
+
+For the moduli assertion we give the details of the variation of stability since the original equivariant condition may a priori lack the support property on its full numerical group. On $\M$ take the determinant line of $\Map(y,-)$, with the sign for which semistability requires nonpositive weight on higher filtration terms. Its weight on a graded point with pieces $F_i$ of weights $i$ is, up to that common sign,
+\[
+ \sum_i i\,\theta(F_i).
+\]
+Filtrations in the sense of maps from $\Theta=[\bbA^1/\GG_m]$ are precisely finite weighted filtrations in $\PP$. Indeed a graded module over $\CC[t]$ with category coefficients is a sequence with the transition maps given by $t$. For a perfect family the sequence is zero at one end and eventually constant at the other, as one sees on generators by shifted free modules and then by cones and summands. The fiber over zero is the sum of successive cofibers with their weights. If it belongs to $\PP$, so do the individual cofibers and all the filtration terms by extension closure. Conversely the Rees construction gives such a family from a filtration. The description commutes with finite equivariance. Consequently the weight inequalities are precisely $\theta(F)\le0$ for subobjects, by summation by parts.
+
+Apply the variation theorem \cite[Theorem 5.6.1(2)]{HL} with projective map the identity of $\M$. The diagonal is affine, since the relative isomorphisms are pairs of inverse morphisms in the relative Hom spaces, which are affine by vanishing of negative Ext. A rational quadratic norm on graded points is
+\[
+ \sum_i i^2\, Z(UF_i)/Z(u),
+\]
+since the ratios are positive integers for nonzero pieces and are locally constant. This formula is positive definite on every torus of automorphisms by its weight decomposition. The theorem gives an open semistable locus with good moduli space projective over the original good moduli space. By construction semistability is stability.
+
+The stable objects have only scalar endomorphisms, and the stack is a gerbe over the space of isomorphism classes by rigidification. Equivalently the rigidity of the scalar stabilizer and the local quotient description identify this space with the good moduli space. The determinant of maps from $x_j$ has weight $-1$ for the $j$ in Lemma~\ref{lem:cycle}, so the gerbe splits. Finally this moduli problem is open locally at a stable point in the moduli of simple objects. Indeed semistability of the underlying object is open, and both numerical class and the phase choice are locally constant there. The tangent space on the rigidification is the first self-Ext, of dimension two by $\delta^2=0$. The space is smooth by the Calabi--Yau deformation theorem for simple objects, or directly by \cite[Corollary 4.9 and Proposition 5.10]{Da}. The formal equation is the Yoneda square, zero by the alternating Serre pairing since the second self-Ext is one-dimensional. The cyclic structure used here exists by degeneration in characteristic zero \cite{Ma}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:eleven}]
+Take one connected component $Y$ of the resulting proper smooth algebraic space. It is projective. Indeed for a projective smooth birational modification $f\colon \widetilde Y\to Y$ push down a general very ample divisor $D$. Its image $H$ is Cartier by smoothness. We have $f^*H=D+E$ for an effective exceptional divisor $E$. Thus $H^2=D\cdot(D+E)>0$ and $H$ has positive degree on every curve by taking strict transforms. Apply Nakai--Moishezon for algebraic spaces \cite[Theorem 5.8.4]{Al}.
+
+Two distinct objects parameterized by $Y$ have no morphisms in degree zero by stability for $\theta$. The universal family satisfies the criteria for \eqref{eq:surface} since the objects lie in $\PP$ and the moduli problem is open in the simple locus. We obtain an equivalence $\Perf(Y)\simeq\D'$ with $Y$ a K3 surface by \eqref{eq:euler}.
+
+It remains to determine the stability component. By Lemma~\ref{lem:dist} we have the full support property. Write $Z'=Z\circ U$ and deform the charge to
+\[
+ Z'_\epsilon=Z'+i\epsilon\,Z'(\delta)\theta,\qquad 0<\epsilon\ll1 .
+\]
+All the objects of $Y$ become stable simultaneously. For clarity, in a small deformation any destabilizing first factor of such an object and its quotient have original phases arbitrarily close to the given phase, by continuity of slicings. Their original masses are uniformly bounded by continuity in the stability metric and the common original mass of the objects. The support property gives finitely many possible numerical classes of the original stable factors under this bound. Thus for small enough $\epsilon$ both terms belong to the original phase category. The first term has strictly negative $\theta$ and therefore strictly smaller new phase than the total object, a contradiction. This proves the assertion by Lemma~\ref{lem:dist}.
+\end{proof}
+
+
+\section{Integral duality and large Mukai vectors}\label{sec:integral}
+
+Throughout this section assume $t>0$. For the moment suppose that we have a coherent action and have obtained
+\[
+ \D'\simeq\Perf(S',\alpha'),\qquad
+ \sigma^G\in\Stab^\dagger(S',\alpha')
+\]
+for some invariant distinguished $\sigma$. Let $\Lambda'$ be the second Mukai lattice, $L'=(\Lambda')^\tau$, $N'=(L')^\perp$.
+
+\begin{proposition}\label{pr:integral}
+Induction gives an oriented Hodge isometry $V\colon L^\vee(p)\to L'$. The corresponding isometry $(L')^\vee(p)\to L$ is given by forgetting.
+\end{proposition}
+\begin{proof}
+The transforms $U,V$ act on the integral Mukai lattices by topological $K$-theory, using rational lifts of the twists to describe the Hodge structures. They are adjoint by Riemann--Roch. Their composites are the norms by \eqref{eq:norm}. In particular $V$ kills $N$, maps the period line onto the period line and carries $L_\QQ$ isomorphically onto $L'_\QQ$, multiplying the form by $p$. This also shows that $\tau$ is symplectic and acts nontrivially on the Mukai lattice. It fixes $\sigma^G$. Since the fixed rank is $2a$, the dual action is in the positive row of \eqref{eq:data} for $p$.
+
+The image of $\Lambda$ in $L_\QQ$ by orthogonal projection is $L^\vee$. Thus $V(L^\vee)=V(\Lambda)\subseteq L'$. The discriminants have equal absolute value
+\[
+ \big|\det L^\vee(p)\big|=p^{2a}p^{-a}=p^a=|\det L'|.
+\]
+This proves equality integrally. The period and charge planes give the orientation assertion by \eqref{eq:numeric}. Apply the same argument to the dual action.
+\end{proof}
+
+\subsection{Representation in a discriminant class}
+For an even negative definite lattice $C$ write $A_C=C^\vee/C$. We use the following consequence of Tartakowsky's theorem.
+
+\begin{lemma}\label{lem:repr}
+Suppose the Gram matrix of $C$ has rank at least six modulo every prime. For any $c\in C^\vee$, every sufficiently negative rational number in $c^2+2\ZZ$ is the square of a vector of $c+C$. The same assertion holds for $C=E_8(-2)$ if $c\notin C$. The threshold can be chosen uniformly for given rank and determinant.
+\end{lemma}
+\begin{proof}
+Put $D=C\cap c^\perp$. Its rank is at least five. Its Gram matrix has rank at least four modulo every prime, since $D$ is primitive of corank at most one. At every prime $\ell$ the form $-x^2/2$ on $D$ represents all $\ell$-adic integers. Indeed split off a unimodular part of rank at least four. Over the residue field the quadratic form on this part has a nonzero nonsingular isotropic vector, also at two since the polar form is nondegenerate. Lifting and completing to a hyperbolic pair proves the assertion. Tartakowsky's theorem \cite[\S1]{TaQ} now represents every sufficiently large integer. Adding the representing vector to $c$ gives the result.
+
+For $E_8(-2)$ the nonzero coset has representatives with both possible squares modulo four. Indeed choose $t\in C$ with $(c,t)$ odd, possible by unimodularity of $E_8$, and use $c,c+t$. With the representative chosen to match the target modulo four, carry out the preceding orthogonal complement argument in the unscaled $E_8$. Finally there are finitely many definite lattices of given rank and determinant and finitely many cosets for each.
+\end{proof}
+
+\begin{proposition}\label{pr:isotropic}
+Under the assumptions of this section there is a bound depending only on $p$ such that for every $v\in M$ of square above this bound and $\divi_L(v)=1$ one has
+\[
+ \exists z\in \Lambda'_{\alg}\qquad z^2=0,\qquad Uz=v.
+\]
+For every invariant $v$-generic distinguished condition $\sigma_1$, the fixed locus $M_{\sigma_1}(v)^g$ has a surface component.
+\end{proposition}
+\begin{proof}
+Take $\lambda'=Vv/p\in(L')^\vee$, using Proposition~\ref{pr:integral}. It has square $v^2/p$ and is outside $L'$ since $v/p\notin L^\vee$. The unimodular gluing of $L'$ with $N'$ prescribes a coset $c+N'$ in $(N')^\vee$ with $c^2\equiv-(\lambda')^2\bmod 2\ZZ$, and the coset is nonzero. For $p=2$ we have $N'=E_8(-2)$. For $p>2$ the rank of its Gram matrix modulo every prime is at least $24-3a\ge6$, by \eqref{eq:rank} and unimodular gluing. Lemma~\ref{lem:repr} supplies $w$ in the prescribed coset with square $-(\lambda')^2$. Set
+\[
+ z=\lambda'+w.
+\]
+The class is algebraic since $N'$ is, and $Uz=v$ by the norm relations. It is primitive since $v$ is primitive.
+
+By Lemma~\ref{lem:dist} we may choose the equivalence in this section for $\sigma_1$, since the bound is uniform. For the resulting $z$ there exist $(\sigma_1)^G$-semistable objects of class $z$. This follows from the K3 moduli theorem at a generic point of an adjacent chamber and preservation of semistability on its closure \cite[Proposition 2.3 and Theorem 3.6]{BM}. Every such object has stable underlying object of class $v$. At a corresponding point $x$ of $M_{\sigma_1}(v)^g$ the invariant tangent space has dimension $2+z^2=2$, by the first-extension formula of Lemma~\ref{lem:fixedcoh}. The fixed locus is smooth, proving the last assertion.
+\end{proof}
+
+
+\section{Comparison of fixed loci}\label{sec:transport}
+
+Let two twisted K3 surfaces with automorphisms of their categories be marked by the same $(\Lambda,\rho)$ in a positive row of \eqref{eq:data}. Their periods may differ. Suppose that $v\in L$ is algebraic for both and satisfies
+\[
+ \divi_L(v)=1,\qquad v^2=2n-2,\qquad n\ge4.
+\]
+For invariant $v$-generic distinguished conditions write $X_i=M_{\sigma_i}(v)$ and let $g_i$ be the corresponding symplectic automorphisms. We prove that $X_1^{g_1}$ and $X_2^{g_2}$ are diffeomorphic.
+
+\begin{lemma}\label{lem:parallel}
+There is a parallel transport isometry $H^2(X_1,\ZZ)\to H^2(X_2,\ZZ)$ intertwining the actions.
+\end{lemma}
+\begin{proof}
+The Mukai morphisms identify the two lattices with $v^\perp\subset\Lambda$, compatibly with $\rho$. We must account for the monodromy restriction on the discriminant.
+
+First suppose $p>2$. We may take both surfaces untwisted by Lemma~\ref{lem:realize}. For the moduli of stable sheaves the inverse Mukai morphism followed by inclusion in the Mukai lattice represents Markman's canonical orbit of embeddings, by \cite[Theorem 1.14]{MkI} and \cite[(9.5)]{MkT}. The first reference uses a topological universal class also in the absence of an untwisted universal sheaf. The same assertion follows for the moduli spaces under consideration. Indeed one can send $v$ to a positive rank class by shifts, tensoring by a line bundle and a spherical twist in the structure sheaf. For rank zero, tensor first to make the degree-four coordinate nonzero, and use the twist to interchange the rank and last coordinate up to sign. These operations preserve the distinguished component. Apply the large-volume comparison at a generic polarization and \cite[Theorem 1.1(b)]{BM}. On the common open sets with complements of codimension at least two the families are related by an equivalence or antiequivalence. Thus the Mukai morphisms correspond by an integral Mukai isometry up to sign. Indeed their definition by the degree-two component commutes with transforming the family and class together, duality reversing the first Chern class, and the ambiguity of tensoring by a line from the base contributes zero on the perpendicular. Restriction to the open sets is injective on $H^2$, and birational identification on $H^2$ is parallel transport \cite[\S3]{MkT}. This proves the assertion on embeddings. By \cite[Theorem 9.8]{MkT} the comparison, multiplied by $-1$ if necessary to preserve the positive orientation in signature $(3,20)$, is a parallel transport operator.
+
+For $p=2$ we give a lattice argument which also handles twists. Put $S_0=L\cap v^\perp$. Then
+\[
+ A_{S_0}\simeq A_L\oplus A_{\ZZ v}(-1).
+\]
+Here $A$ denotes the finite discriminant form. In fact the gluing subgroup for $\ZZ v\oplus S_0\subset L$ projects isomorphically onto $A_{\ZZ v}$ by primitivity and divisibility one. Its image in $A_{S_0}$ is nondegenerate with complementary form $A_L$. In $v^\perp$ the $A_L$ part is glued to $A_N$ and the remaining summand gives $A_{v^\perp}$.
+
+The lattice $S_0$ is indefinite of rank fifteen with discriminant group generated by at most nine elements. By \cite[Theorem 1.14.2]{Ni} every isometry of $A_{v^\perp}$ lifts to an isometry of $S_0$ trivial on the $A_L$ summand. Extend by the identity on $N$. This gives an isometry of $v^\perp$ commuting with $\rho$. Correct the original comparison by such an isometry to agree on discriminants with any chosen parallel transport operator between the two manifolds. If necessary multiply by $-1$ for the orientation. The resulting comparison is parallel transport by \cite[Lemma 9.2]{MkT}, since its discrepancy with the chosen transport acts by $\pm1$ on the discriminant.
+\end{proof}
+
+\begin{proposition}\label{pr:metric}
+Let $g_i$ be symplectic automorphisms of finite order of manifolds $X_i$ of $\mathrm{K3}^{[n]}$ type. If a parallel transport isometry intertwines their actions on $H^2$, their fixed point sets are diffeomorphic.
+\end{proposition}
+
+\begin{proof}
+Use a deformation path realizing the transport to identify the differentiable manifolds and second cohomologies. Take unit-volume Ricci-flat metrics for invariant Kähler classes at the endpoints. They belong to the same component of the Teichmüller space of hyperkähler metrics. Indeed along a deformation path Kähler classes can be chosen locally continuously, and the cones on the individual fibers are connected. The automorphisms are isometries by uniqueness of the Ricci-flat metrics.
+
+By the metric period theorem \cite[Theorem 4.9]{AV}, \cite[Corollary 4.4]{Lo}, this component maps diffeomorphically to a component of the Grassmannian of positive three-planes with a locally finite collection of orthogonality loci removed. The endpoint three-planes lie in the fixed subspace of the common action on $H^2$. The locus of such planes in the Grassmannian component is connected. Each excluded locus intersects it in codimension three or is empty, since none can contain it by existence of the endpoints. Hence we may join the two metrics through this locus.
+
+The mapping class of $g_1$ preserves the chosen Teichmüller component and fixes every period on the path. Thus it is represented at each point by an isometry, and this isometry preserves every complex structure on the twistor sphere since it acts trivially on the three-plane. Such an isometry with the prescribed action on $H^2$ is unique by faithfulness of the representation on $H^2$ \cite[Lemma 1.2]{Mo}. Its order is constant and the last isometry is $g_2$.
+
+For completeness the fixed locus is locally constant up to diffeomorphism in this argument. Work in a local differentiable family of metrics as in \cite[Corollary 4.5]{Lo}. The isometries vary continuously in the smooth topology. Indeed for converging metrics on a compact manifold the isometries have a smoothly convergent subsequence, by compactness of frames and the exponential coordinate expression for an isometry. The limit induces the prescribed cohomological action and is unique. Two sufficiently close actions are conjugate by a diffeomorphism. With $a,b$ their generators and $d$ their order, send $x$ to the Riemannian center of mass of the points $a^{-i}b^ix$ for $0\le i<d$, using the metric preserved by $a$. In a small convex ball this center is uniquely defined and depends smoothly on the points, by the implicit function theorem at the diagonal. The map is $C^1$-close to the identity, hence a diffeomorphism, and intertwines $b$ and $a$. This proves the assertion along the path.
+\end{proof}
+
+When $p=11$ the fixed space in $v^\perp$ is already a positive three-plane. The two metrics in the proof then represent the same point of metric Teichmüller space.
+
+
+\section{Changing the period and the invariant lattice}\label{sec:propagate}
+
+\subsection{Divisibility one}
+Fix $(\Lambda,\rho)$ as in \S\ref{sec:transport}. Choose a bound in Proposition~\ref{pr:isotropic} large enough that $n\ge4$. Consider an admissible period in the sense of Lemma~\ref{lem:realize}.
+
+\begin{proposition}\label{pr:good}
+If $M$ contains a vector of divisibility one in $L$, then Theorem~\ref{th:positive} holds at this period.
+\end{proposition}
+
+\begin{proof}
+Start with a vector $v_0\in M$ of divisibility one. Take a rational plane through $v_0$ in $M_\QQ$ containing a positive vector. Choose a basis $v_0,w_0$ of its primitive lattice in $M$. The vectors
+\[
+ b v_0+p^k w_0,\qquad b\equiv1\bmod p,\quad k\ge1,
+\]
+are primitive in $L$. Their divisibility divides $p$ and is prime to $p$, so is one. Since $b/p^k$ can approximate any real number as $k$ increases, we obtain such vectors of arbitrarily large positive square in infinitely many directions.
+
+First let $p\le7$, and choose such a $v$ above the bound. Fix a summand $U\subset L$ of \eqref{eq:data}. Choose a rational oriented two-plane
+\[
+ \Pi_0\subset L_\RR\cap U^\perp\cap v^\perp
+\]
+which is positive definite. Indeed the positive index after removing $U$ is three and imposing the extra equation costs at most one. At this period, use $U$ as the standard hyperbolic plane of an untwisted K3 surface. The isometry $\rho$ is realized by a symplectic surface automorphism. To see this, the invariant algebraic part in $U^\perp$ contains a positive vector outside the root hyperplanes there, since the coinvariant lattice is rootless. Take the marking sending such a vector into the ample cone using the Weyl group and the choice of sign. Choose the orientation of the marking by the simultaneous sign on $U$ if necessary. Apply Torelli on $H^2$.
+
+The category action at this period can therefore be taken to be the pullback by a surface automorphism. It fixes an invariant large-volume condition for which ideal sheaves of length $p$ form the stable moduli space of class $(1,0,1-p)$. This class has divisibility one in $L$. The ideals of free orbits give fixed points with invariant tangent dimension two, since the tangent is the direct sum of the surface tangents on the orbit. Hence Lemma~\ref{lem:fixedcoh} applies. Proposition~\ref{pr:isotropic} gives a fixed surface for $v$ at $\Pi_0$. Lemma~\ref{lem:parallel} and Proposition~\ref{pr:metric} carry the existence of such a component to the given period. Lemma~\ref{lem:fixedcoh} gives the claimed equivalence and Proposition~\ref{pr:integral} gives its integral formula.
+
+Now let $p=11$. Take the period $\Pi_0$ of Proposition~\ref{pr:eleven}. Its invariant algebraic lattice contains $u$ of divisibility one. Choose large independent vectors $v,w$ of divisibility one at $\Pi_0$ and the given period respectively, both above the uniform bound. Use an intermediate period
+\[
+ \Pi_1=L_\RR\cap\la v,w\ra^\perp
+\]
+with either orientation. This is a rational positive two-plane, realized by Lemma~\ref{lem:realize}. Transfer the existence of a fixed surface for $v$ from $\Pi_0$ to $\Pi_1$ as above. Thus Lemma~\ref{lem:fixedcoh} applies at $\Pi_1$. Proposition~\ref{pr:isotropic} now supplies a fixed surface for $w$ there. Transfer it to the given period and apply Lemma~\ref{lem:fixedcoh} and Proposition~\ref{pr:integral} again.
+\end{proof}
+
+\subsection{Counting extensions of a marked action}
+For an even lattice $L$ as in a positive row of \eqref{eq:data} write
+\[
+ L^\sph=L^\vee(p)
+\]
+with the same real period and orientations. It is even and $p$-elementary. For odd $p$ evenness follows from $pL^\vee\subset L$ and evenness of $L$, and for $p=2$ it is immediate from the table. Both lattices have the same signature, rank and elementary discriminant order by \eqref{eq:rank}.
+
+\begin{lemma}\label{lem:count}
+The discriminant forms of $L$ and $L^\sph$ are isomorphic. Fix the orientation on the positive directions of $L$. The set $\mathscr X(L)$ of isomorphism classes of triples
+\[
+ (\Lambda,\rho,\iota\colon L\xrightarrow{\sim}\Lambda^\rho)
+\]
+with $\Lambda$ even unimodular of signature $(4,20)$, $\rho$ of order $p$, and $N$ negative definite and rootless, is finite. Isomorphisms must intertwine the specified generators and the full markings $\iota$. One has $|\mathscr X(L)|=|\mathscr X(L^\sph)|$.
+\end{lemma}
+
+\begin{proof}
+For odd $p$ the discriminant forms are nondegenerate quadratic forms over $\mathbb F_p$ after identifying $\tfrac1p\ZZ/\ZZ$ with $\mathbb F_p$ and using half squares. They have equal dimension and the same normalized Gauss sum by the signature formula \cite[\S1.11]{Ni}. This determines the determinant square class, hence the form. At two the discriminant forms are both split of dimension eight over $\mathbb F_2$ with integral squares, using the same formula and the table.
+
+The marking determines the positive orientation of $\Lambda$. For each possible isometry class of $(N,\rho_N)$ with $N$ definite of the required rank and determinant and $\rho_N$ fixed-point-free and trivial on its discriminant, one counts the anti-isometries
+\[
+ A_L\xrightarrow{\sim} A_N
+\]
+modulo postcomposition by the centralizer of $\rho_N$ in $O(N)$. This is precisely the unimodular gluing description \cite[Proposition 1.6.1]{Ni}. There is no quotient by $O(L)$ since the invariant lattice is marked. There are finitely many choices by definiteness, and the same count for either discriminant form. The argument only uses the genus data of the invariant lattice.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:positive} and \ref{th:fixed}]
+Suppose $M$ contains no vector of divisibility one in $L$. Since $M$ is primitive, $M\subset pL^\vee$. Thus for a primitive $x\in M$ the vector $x/p$ is algebraic in $L^\sph$ and has divisibility one there, since $(x,L^\vee)=\ZZ$. Use the original oriented period $\Pi$ in both spaces.
+
+For every element of $\mathscr X(L^\sph)$ realize the period by Lemma~\ref{lem:realize}. The invariant lattice $L^\sph$ is again of the kind required in Proposition~\ref{pr:good}, by \eqref{eq:data} applied to this realization. Proposition~\ref{pr:good} therefore applies. By equivariant duality we get a twisted K3 category with character action fixing a distinguished condition. Mark its invariant lattice by the isometry of Proposition~\ref{pr:integral}, using
+\[
+ L\xrightarrow{\sim}(L^\sph)^\sph,\qquad x\longmapsto x/p .
+\]
+Make one such choice for each element. This defines a map from $\mathscr X(L^\sph)$ into $\mathscr X(L)$.
+
+This map is injective. Indeed an identification of two outputs is an oriented Hodge isometry, since the periods on the marked lattices are specified and the orthogonals are algebraic. By Lemmas~\ref{lem:deck} and \ref{lem:scalar} and the path argument of \S\ref{sec:marked}, it lifts to a conjugacy of the coherent actions. Taking character invariants again identifies the inputs, with their markings. On the markings the two inductions compose to the norm, which acts by $p$ on the invariant lattice, canceling the factor $1/p$ above. The identification of double characters with the original generators is the same on both sides, even if one uses the inverse convention.
+
+By Lemma~\ref{lem:count} the map is surjective. Thus the given action with its Hodge marking is conjugate to such a character action and admits a coherent structure. Its equivariant category is the input twisted K3 category. Its induced stability condition for the charge coming from the construction is distinguished by \eqref{eq:norm}, since inducing stability twice multiplies the original charge by $p$ and leaves the slicing unchanged. Apply Lemma~\ref{lem:dist} to accommodate any prescribed invariant condition. Proposition~\ref{pr:integral} completes the integral assertion. This proves Theorem~\ref{th:positive}. Theorem~\ref{th:fixed} follows from Proposition~\ref{pr:isotropic}.
+\end{proof}
+
+\section{Nonpositive traces and connectedness}\label{sec:nonpositive}
+
+\subsection{The obstruction in trace zero}
+By Lemma~\ref{lem:realize} and \eqref{eq:data} we may work with untwisted K3 surfaces in both trace-zero cases.
+
+\begin{proof}[Proof of Theorem~\ref{th:zero}]
+For $p=2$ the parity argument of \cite[Lemma 9.1]{KG} applies. Indeed for an algebraic class $x$ the self-pairing of $Vx$ is even by the Calabi--Yau property, so $(x,\rho x)$ must be even. The cited lemma gives the assertion for all integral $x$ by local deformation. For a vector $u$ of square two in one of the displayed summands of $L$, choose $x\in\Lambda$ projecting to $u/2$. Then $\rho x=u-x$ and $(x,\rho x)=1-x^2$ is odd.
+
+Suppose $p=3$ and a coherent action exists. We first reduce to the existence of an algebraic primitive isotropic vector $v\in L$. Take an invariant rational charge $Z$ as in \S\ref{sec:marked}. Let $P$ be the saturation in $\Lambda$ of
+\[
+ N+U_0+\ZZ h+\ZZ\operatorname{Re}Z+\ZZ\operatorname{Im}Z,
+\]
+clearing denominators, with $U_0$ the standard hyperbolic plane and $h$ ample. Then $P$ has positive index two and rank at most $16+2+1+2=21$. It is invariant under $\rho$ since it contains $N$. Work in a local chart of the K3 surfaces polarized by $P\cap U_0^\perp$, with periods open locally in the domain for $P^\perp$.
+
+The action extends étale locally fixing distinguished stability conditions with the same charge, up to conjugacy on the initial fiber. Here we use the argument of \cite[Lemma 6.1 and Proposition 6.2]{KG}. To specify its use for order three, the isometry is a flat Hodge isometry since the periods lie in $L_\RR$. The kernel extends by semiregularity on the product \cite[Theorem 6.1]{PeS}. Its third power remains the identity locally by vanishing of first Hochschild cohomology, and the scalar in Lemma~\ref{lem:scalar} is locally constant with values in $\mu_3$. The fixed-charge argument in \cite[Proposition 6.2]{KG} lifts a path from a geometric charge to $Z$ and the inverse translate of its reverse by $\rho$ using relative stability conditions. Equality of the lifts after applying the kernel is open by testing the inverse images of skyscrapers at the geometric end. This argument uses only invariance of $P$ and $Z$, independently of the order.
+
+The lattice $L=U(3)^{\oplus4}$ has dense rational isotropic directions in its real quadric by projection from a rational point. Choose a negative vector in $P^\perp_\RR$ orthogonal to the given period, possible by the rank bound, and add a positive vector in $P_\RR\cap L_\RR$ of opposite square. Approximate the resulting isotropic direction by rational isotropic directions in $L$. Their projections to $P^\perp_\RR$ are negative and approach a direction perpendicular to the given period. Projecting the period to the orthogonal of such a projection gives arbitrarily close periods with the required algebraic $v$, taken primitive in $L$.
+
+Work at one such period. Choose a general invariant charge for which collinearity with $Z(v)$ implies projection to $\QQ v$. In particular $v$ is $(G,\sigma)$-generic in the sense of \cite[Definition 2.9]{BO}. If there are no strictly semistable objects of class $v$, the moduli space is a K3 surface and the induced symplectic automorphism acts on its second cohomology by $\rho$ on $v^\perp/\ZZ v$. Its total cohomological trace is $t=0$. This is impossible. The automorphism is nontrivial, its fixed points are isolated by symplecticity, and the holomorphic Lefschetz formula implies there is at least one. Their number is the topological Lefschetz number.
+
+In a strictly semistable object of class $v$, each stable factor projects to $qv$ with $q>0$ and $3q\in\ZZ$ since $\pi$ is the norm divided by three. One of the factors $x$ therefore projects to $v/3$. Induce it. The equivariant object $Vx$ has underlying class $v$ and is semistable. Every equivariant semistable object of underlying class $v$ is stable since a proper subobject of equal phase would have invariant class strictly between $0$ and $v$ on its ray. Moreover
+\[
+ (Vx,Vx)=(x,v)=0.
+\]
+Consequently the equivariant moduli space has a surface component by \cite[Proposition 5.3]{BO}, and \cite[Theorem 5.4]{BO} gives an equivalence with twisted perfect complexes on a K3 or abelian surface. This contradicts $e(\D')=8$ in \eqref{eq:euler}.
+\end{proof}
+
+\subsection{Nonidentity summands}
+
+\begin{proposition}\label{pr:connected}
+Let $h$ be a nonidentity symplectic autoequivalence of finite order of $\D$ fixing a distinguished stability condition. Then $T_h^i=0$ for $i\le0$, even without a coherent action. For a coherent faithful finite group $H$ of such symmetries,
+\[
+ \HH^{<0}(\D^{hH})=0,\qquad\HH^0(\D^{hH})=\CC .
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the first assertion by \eqref{eq:sectors}. Apply the notation $L,N,\pi$ to the action of $h$. If $h$ is an involution of positive trace the assertion follows from Theorem~\ref{th:positive}, including its assertion on coherence, since the entire nonidentity summand occurs by circle invariance.
+
+We construct an algebraic isotropic class $z$ with $hz\ne z$ and $\pi(z)$ primitive in $L^\vee$. First set aside the case of an involution of trace zero. In all remaining cases the Gram matrix of $N$ has rank at least six modulo every prime. Indeed for $\rk N\ge16$ its discriminant group needs at most $24-\rk N$ generators. The cases of smaller rank that remain are the positive order-three case of \eqref{eq:data} and the order-four case following it, with ranks $12,14$ and discriminant lengths six.
+
+The image $\pi(A)$ is primitive in $L^\vee$: it is the quotient by $N$ of the primitive sublattice $A$ containing $N$. Its positive index is two. Choose a primitive $\lambda\in\pi(A)$ of sufficiently large positive square. By Lemma~\ref{lem:repr} the gluing coset in $N^\vee$ contains a vector $w$ of square $-\lambda^2$. Thus
+\[
+ z=\lambda+w\in A,\qquad z^2=0,\qquad hz\ne z .
+\]
+The last assertion follows from $w\ne0$ and $N_\QQ^{h}=0$.
+
+For the excluded involution, a coherent action is impossible but we still need the assertion about $T_h$. One has $L=2L^\vee$, $N=2N^\vee$ by the order and exponent of the discriminant groups. We may use an untwisted K3 presentation. Here is the primitive vector argument of \cite[\S9]{KG}. Take a hyperbolic basis $e,f$ in the standard algebraic plane so that $\pi(e)$ is nonzero modulo two. This works after interchange since all pairings on $N$ are even. Put $q(x)=x^2/2$ and $f'=f+d-q(d)e$ with $d$ in the Néron--Severi lattice. Choose $d$ so that $\pi(f')$ is nonzero modulo every prime dividing $\pi(e)$, and so that $\pi(e),\pi(f')$ are rationally independent. The first conditions are possible by the Chinese remainder theorem since $\pi(A)$ is primitive of rank at least two. The second follows by varying within the resulting congruence class since the images of the $f'$ together with $\pi(e)$ span $\pi(A)_\QQ$.
+
+In $N\cap\la e,f'\ra^\perp$ choose $u$ with $q(u)$ nonzero modulo all primes dividing $\pi(e)$ and zero modulo all other primes where $\pi(e),\pi(f')$ become dependent. For the first conditions the primes are odd and the indicated primitive lattice has rank at least ten in a lattice of rank twelve nondegenerate modulo those primes. Thus its reduction cannot be totally isotropic. There are only finitely many conditions. Now $z=e+u-q(u)f'$ is isotropic and $\pi(z)=\pi(e)-q(u)\pi(f')$ is primitive. It cannot be invariant since $L=2L^\vee$.
+
+By primitivity of $\pi(z)$ a general $h$-invariant distinguished condition is $z$-generic, as in \S\ref{sec:moduli}. Use the equivalence from its twisted K3 moduli surface $Y$ to $\D$. Every simple point object $k_y$ and its image under $h$ correspond to distinct stable objects of equal phase. Thus $\Map(k_y,hk_y)$ is concentrated in degree one by Serre duality.
+
+Let $K_h$ be the kernel in this presentation and let $d\colon Y\to Y\times Y$ be the diagonal. The complex giving $T_h^\bullet$ is $R\Gamma(Y,d^!K_h)$. The fiber of $d^!K_h$ at $y$ identifies with $\Map(k_y,hk_y)$ by the regular immersion formula, which includes the determinant of the tangent space and shift by $-2$. Thus $d^!K_h$ has cohomology only in degree one, giving the desired vanishing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:negative}]
+In each negative row of \eqref{eq:data}, \eqref{eq:euler} gives $e(\D')=0$. By Proposition~\ref{pr:connected} and Calabi--Yau duality the cohomology is confined to degrees zero through four, with end dimensions one and symmetric ranks. Consequently $\HH^1(\D')\ne0$. The induced stability condition for a rational invariant charge is numerical with rational charge. Apply \cite[Theorem E]{KG} to obtain the dimension and the Kummer presentation.
+\end{proof}
+
+\section{Invariant stability on Kummer categories}\label{sec:kummer}
+
+Let $\B=\Perf(T)^{h\la j\ra}$ for a Kummer pair, and write $i$ for its character involution. Here and below an \emph{inversion} of $\B$ means a coherent involution inducing $-1$ by conjugation on $B=\Aut^0(\B)$. We record the results used from \cite[\S\S4, 12, 17 and 19]{KG}. One has
+\[
+ W=\Lie B=\HH^1(\B),\qquad \dim B=4,\qquad
+ \HH^\bullet(\B)=\textstyle\bigwedge^\bullet W.
+\]
+The commutator $f\colon B\to\widehat B$ is an isomorphism, and the associated symmetric form on $H_1(B,\ZZ)$ gives a Hermitian form of signature $(2,2)$ on $W$. An autoequivalence acting trivially on $B$ belongs to $B(\CC)\times\ZZ$, with the last factor given by shifts. The involution $i$ is an inversion. Every inversion is conjugate to $i$ by a member of $B$, and every $bi$ with $b\in B$ admits such a structure by conjugating by a half of $b$. Finally $\B^{h\la i\ra}\simeq\Perf(T)$.
+
+\subsection{A minimum in the dual lattice}
+Let $L_0,N_0$ denote the invariant and coinvariant lattices of $j$ on the Mukai lattice of $T$. Thus $L_0=U(2)^{\oplus4}$.
+
+\begin{lemma}\label{lem:minimum}
+Every nonzero vector of $N_0^\vee$ has square at most $-2$. No root of the full Mukai lattice is perpendicular to a positive four-plane in $(L_0)_\RR$.
+\end{lemma}
+\begin{proof}
+Compute in the McKay presentation $\Perf(A_0)^{h\la-1\ra}$ of the Kummer surface of an abelian surface $A_0$. For $y\in A_0[2]$ write $x_y^+,x_y^-$ for the two linearizations of its point class. The vectors
+\[
+ d_y=x_y^+-x_y^-
+\]
+are orthogonal of square $-8$ and span $(N_0)_\QQ$. Indeed the tangent weights at $y$ are both nontrivial, so each linearization is spherical and the two have Mukai pairing two. Also $(d_y-d_z)/2\in N_0$, since the sums of the two point classes are inductions of the same topological class.
+
+Write $w\in N_0^\vee$ as $\sum b_y d_y/8$. The $b_y$ are integral and have the same parity, and $-w^2=\sum b_y^2/8$. Odd coefficients give at least two. Moreover $w^2$ is integral, by the opposite discriminant form of $L_0=U(2)^{\oplus4}$, whose dual has integral squares. For even coefficients a nonzero value below two therefore requires precisely two nonzero coefficients, both $\pm2$. This is impossible. A degree-zero line bundle of order two with its normalized linearization has signs on $A_0[2]$ given by the corresponding character under the perfect torsion pairing. This follows also by realizing the bundle by a character of the period lattice modulo two. Subtract the trivial linearized bundle. The difference belongs to $N_0$ since it vanishes after forgetting, and its pairing with $d_y$ is zero at a positive sign and $\pm2$ at a negative sign, by equivariant Hom to the point. Choose the character separating the two positions. Its difference class pairs half-integrally with $w$, a contradiction.
+
+The components of a root perpendicular to the given plane belong to $L_0^\vee$ and $N_0^\vee$ and are negative whenever nonzero. If both are nonzero, the preceding bound rules out square $-2$. If only one is nonzero, the root belongs to $N_0$ or $L_0$. Neither contains a root.
+\end{proof}
+
+\subsection{Changing the K3 presentation}
+
+\begin{proposition}\label{pr:compatible}
+Let a finite group $R$ act symplectically on $\B$ and fix pointwise a rational positive two-plane in $K_\num(\B)_\QQ$. There is an $R$-invariant numerical stability condition $\sigma_\B$ with rational charge on this plane. Every inversion $i'$ preserves $\sigma_\B$, and the induced condition on $\B^{h\la i'\ra}$ is distinguished for a K3 presentation.
+\end{proposition}
+\begin{proof}
+The inversion $i$ acts trivially on even Hochschild homology by the exterior algebra description and invariance of the volume. Thus it acts trivially on $K_\num(\B)$ by the Euler formula. Induction $V_i$ identifies the rational numerical group with the invariant algebraic part of $L_0$ over $\QQ$, multiplying pairings by two. Choose the orientation of the given plane to give the distinguished orientation after this identification.
+
+Take a rational frame for the image plane. By Lemma~\ref{lem:minimum} the corresponding charge, together with the period, avoids every root hyperplane. The path argument in \S\ref{sec:marked} gives a $j$-fixed distinguished stability condition $\sigma_T$ with this charge. Set $\sigma_\B=\sigma_T^{\la j\ra}$. Its charge lies on the given plane by the norm identities. The entire group $B$ preserves $\sigma_\B$ by \cite[Lemma 15.2]{KG}. So does $i$, and inducing again gives $\sigma_T$ with charge multiplied by two. Conjugacy proves the assertion for every inversion.
+
+Fix $g\in R$. Since $gig^{-1}$ is an inversion, a translate $bg$, $b\in B$, commutes with $i$ on isomorphism classes. Choose a commutation compatible with $i^2\simeq\id$ by rescaling by a square root. We obtain a lift $F$ to $\Perf(T)$ commuting with $j$. Its cohomological action is an oriented Hodge isometry by \cite{HMS}. It fixes the chosen charge by naturality of $V_i$, since $B$ acts trivially on numerical classes. It is symplectic since the induced volume is invariant. Here $B$ acts trivially on all Hochschild groups, as its representation is algebraic and $B$ is proper.
+
+Use Lemma~\ref{lem:deck} to lift this same isometry to $F_0$ fixing $\sigma_T$. It commutes with $j$ up to isomorphism, since both composites fix $\sigma_T$ and act in the same way on cohomology. Normalize the commutation as above. Descending gives an autoequivalence $g_0$ of $\B$ fixing $\sigma_\B$.
+
+On even Hochschild homology, $g_0$ and $g$ agree. Indeed $V_i$ is injective there by $U_i V_i=1+i$, and the actions after applying $V_i$ are related by $F_0$ and $F$, which have identical action. Thus their ratio acts trivially on $\bigwedge^2 W$ by the volume identification. The kernel of the exterior square representation in dimension four is $\{\pm1\}$. Composing $g_0$ with $i$ if necessary gives equality on $W$ and therefore on $B$. By \cite[Theorem 12.3]{KG}, the ratio is a translate times a shift. Since $g$ has finite order and translates preserve $\sigma_\B$, this shift has to be zero. Indeed a nonzero shift has no periodic orbit on slicings. This proves $R$-invariance.
+\end{proof}
+
+The following additional vanishing permits starting the argument with a Kummer category as well.
+
+\begin{lemma}\label{lem:avan}
+Under the assumptions of Proposition~\ref{pr:compatible}, suppose that the action is faithful. For $1\ne g\in R$,
+\[
+ \Ext^k_{\Fun_\CC(\B,\B)}(\id,g)=0\qquad (k\le0).
+\]
+\end{lemma}
+\begin{proof}
+Write $a$ for the automorphism induced by $g$ on $B$. If $a=1$, then $g\in B$ by finite order and \cite[Theorem 12.3]{KG}. The vanishing in every degree follows from the identification of members of $B$ with distinct simple point objects under the equivalence of \cite[Proposition 4.1]{KG}.
+
+Suppose some cohomology of $T_g$ is nonzero and let $F=(B^a)^0$. The commutation line of $g$ with the lifts of elements of $F$ is trivial. Indeed it is a line bundle on $F$, independent of the choice of local lifts since scalar changes cancel. Conjugating by those lifts identifies the constant vector bundle with fiber a nonzero cohomology group of $T_g$ with its tensor by this line or its inverse. Thus the line and its inverse have nonzero sections, proving triviality. The same holds for $igi^{-1}$ since its trace groups are isomorphic and it acts on $B$ by $a$. Thus the element
+\[
+ c=gig^{-1}i^{-1}\in B
+\]
+has trivial commutator with $F$. By the perfect pairing $f$ its annihilator is $(1-a)B$. Indeed the annihilator is connected of dimension $\dim B-\dim F$ and contains this image by invariance of $f$. Choose $b$ with $(1-a)b=c$ in additive notation on $B$. Then $i'=bi$ commutes with $g$ on isomorphism classes.
+
+Choose $\sigma_\B$ as in Proposition~\ref{pr:compatible}. Lifting $g$ with a normalized commutation to the K3 category $\B^{h\la i'\ra}$ gives an autoequivalence $h$ fixing a distinguished stability condition and the volume. If $g$ has order $m$, its lift satisfies $h^m\simeq 1$ or $j'$, where $j'$ is the dual involution. This follows since the commutation on $g^m\simeq\id$ is a character of $\la i'\ra$. The lift descends back to $g$ with the canonical commutation with $j'$. The endofunctor description used for \eqref{eq:sectors} then gives an inclusion
+\[
+ T_g^\bullet(\B)\ \subseteq\
+ T_h^\bullet(\B^{h\la i'\ra})\oplus T_{hj'}^\bullet(\B^{h\la i'\ra}).
+\]
+Indeed the underlying kernel of the descended endofunctor is $h(1\oplus j')$, and adjunction for the induced diagonal takes invariants in its extensions from the identity.
+
+If $h$ or $hj'$ is the identity, $g$ is either trivial or $i'$ by double duality. In the latter case the assertion follows from \eqref{eq:sectors} for the inversion and its K3 quotient. Otherwise both $h$ and $hj'$ are nonidentity symplectic autoequivalences of finite order fixing a distinguished condition. Apply Proposition~\ref{pr:connected}, which did not require coherence for the individual vanishing.
+\end{proof}
+
+\section{Finite groups and the integral diagonal}\label{sec:finite}
+
+Call a smooth proper category connected if its Hochschild cohomology in nonpositive degrees consists of $\CC$ in degree zero. The two cases needed for the induction are
+\begin{enumerate}
+\item[(K)] a twisted projective K3 surface with an invariant distinguished stability condition,
+\item[(A)] the invariant category of a Kummer pair with a pointwise fixed positive plane in its real numerical group.
+\end{enumerate}
+In (A) one can take the plane rational, by approximation in the rational fixed space. The positivity is for the pairing $-\chi$. In (K) one can choose the invariant charge rational. In either case we have an invariant rational stability condition with positive charge plane, by Proposition~\ref{pr:compatible} in (A).
+
+A twisted projective abelian surface with the stability hypothesis of Theorem~\ref{th:finite} belongs to (A). Its distinguished charge is positive by \cite[\S3]{HMS1}, and its Hochschild cohomology is that of the abelian surface, of first rank four. Indeed use the mutually inverse maps up to a unit on Hochschild homology given by a twisted bundle and its dual in \S\ref{sec:moduli}, followed by Calabi--Yau duality. Apply \cite[Theorem E]{KG}.
+
+\subsection{Nilpotent actions}
+
+\begin{lemma}\label{lem:residual}
+Suppose a finite group $H$ acts faithfully and symplectically in (K) or (A). Every subgroup invariant category is connected and $2$-Calabi--Yau. If $J$ is normal, the residual action of $H/J$ on $\B^{hJ}$ is faithful and symplectic.
+\end{lemma}
+\begin{proof}
+Connectedness follows from \eqref{eq:sectors}, Proposition~\ref{pr:connected} and Lemma~\ref{lem:avan}. The Serre trace is invariant as observed in \S\ref{sec:moduli}. For faithfulness, if the image of $h$ acts trivially, compose with induction and forgetting for $J$. This gives
+\[
+ \bigoplus_{j\in J} hj\simeq\bigoplus_{j\in J} j
+\]
+as endofunctors of $\B$. These summands are indecomposable since the endomorphisms in degree zero of each equivalence are scalars. Krull--Schmidt gives $h\in J$.
+\end{proof}
+
+\begin{proposition}\label{pr:nil}
+For a faithful nilpotent action in Theorem~\ref{th:finite}, the invariant category is equivalent to the category of a twisted projective K3 surface or to the invariant category of a Kummer pair.
+\end{proposition}
+\begin{proof}
+Induct on the order of the acting group $R$ in (K) or (A). At each normal subgroup $P$ we use
+\[
+ \B^{hR}\simeq(\B^{hP})^{h(R/P)} .
+\]
+The trivial group presents no condition. By Lemma~\ref{lem:residual} the new action is faithful and symplectic. Also an invariant rational positive plane on $\B$ induces one on $\B^{hP}$ by \eqref{eq:numeric}, and the induced stability condition remains invariant.
+
+In (K) take any central subgroup $P$ of prime order. Theorems~\ref{th:positive}--\ref{th:negative} apply. The positive case gives (K) with the induced stability condition distinguished for a choice of equivalence. The negative case gives (A). Apply induction.
+
+In (A) put $W=\HH^1(\B)$ as in \S\ref{sec:kummer}. Suppose there is a central subgroup $P$ of prime order with $W^P\ne0$. Then $\HH^1(\B^{hP})\ne0$ by \eqref{eq:sectors}. By connectedness and the induced rational stability condition we can apply \cite[Theorem E]{KG}, giving (A) again. If $|R|$ is even, choose a central subgroup of order two. The only remaining possibility is that it acts by $-1$ on $W$, hence by inversion on $B$. By Proposition~\ref{pr:compatible} we obtain (K) with its residual action.
+
+It remains to consider odd $|R|$ in (A), assuming that every central subgroup of prime order has zero fixed space on $W$. The representation of $R$ on $W$ is faithful, since every nontrivial normal subgroup of a finite nilpotent group contains a central subgroup of prime order. As $R$ preserves the commutator, it preserves the Hermitian form of signature $(2,2)$ on $W$. Splitting its positive and negative directions with respect to an averaged positive definite metric expresses $W$ as the sum of two invariant planes. All irreducible representations of an odd order group have odd dimension. Thus $W$ is a sum of characters and $R$ is abelian. The kernel of each character must be trivial by the assumption on central subgroups. Consequently $R$ is cyclic, of order $d$, and all eigenvalues of a generator are primitive $d$th roots.
+
+The integral representation on $H_1(B,\ZZ)$ gives $\varphi(d)\mid8$ since its complexification is $W\oplus\overline W$. The only odd possibilities $d>1$ are $3,5,15$. For $d=15$ the primitive eigenvalues occur once each on the complexification. No two in $W$ can be inverse, so $(\bigwedge^2W)^R=0$. This contradicts the invariant numerical plane. Indeed Chern characters span a subrepresentation of $\HH_0(\B)$ surjecting onto the complex numerical group by the Euler formula, and $\HH_0(\B)\simeq\bigwedge^2W$ equivariantly by the volume. Taking invariants is exact.
+
+Thus $R$ has odd prime order. We can choose an inversion $i'$ commuting with the generator $g$ up to isomorphism. Write $gig^{-1}=ci$ with $c\in B$. Since $g$ has no fixed tangent, $1-g$ on $B$ is an isogeny. Solve $(1-g)b=c$ and use $i'=bi$. The two actions extend to a coherent action of the product. Indeed this product is cyclic and the obstruction in degree three with scalar coefficients vanishes on its two factors, hence vanishes by restriction and transfer of coprime indices. To recall the obstruction, choose multiplication isomorphisms for representatives of the group elements. Their associativity ratios form a scalar three-cocycle, and rescaling the multiplications changes it by a coboundary. There are no higher choices since negative Hochschild cohomology vanishes. The original structures agree up to equivalence by Lemma~\ref{lem:scalar}.
+
+Put $\T=\B^{h\la i'\ra}$. Proposition~\ref{pr:compatible} gives a K3 presentation with an $R$-invariant distinguished stability condition. The action of $R$ on $\T$ is faithful by the argument of Lemma~\ref{lem:residual}, since the product action on $\B$ is faithful by coprimality. If $j'$ denotes the character involution, equivariant duality gives
+\[
+ \B^{hR}\simeq(\T^{hR})^{h\la j'\ra}.
+\]
+Apply the prime-order theorems to $\T^{hR}$. If this is of type (K), $j'$ fixes its induced distinguished condition. The involution is nontrivial since the final category is connected by Lemma~\ref{lem:residual}. The prime-order theorems apply again. If $\T^{hR}$ is of type (A), either $j'$ acts by inversion, giving a K3 category, or it has a nonzero fixed first Hochschild class. In the latter case use this class in $\B^{hR}$, together with connectedness and its induced rational condition, to apply \cite[Theorem E]{KG}. This finishes the induction.
+\end{proof}
+
+\subsection{Brauer induction}
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+First assume faithfulness. For any subgroup $J\le H$, tensoring equivariant objects with finite-dimensional representations defines an additive map
+\[
+ R_\CC(H)\longrightarrow K_0\Fun_\CC(\B^{hH},\B^{hH}).
+\]
+For a representation $W_J$ of $J$ the image of the induced representation is the class of
+\[
+ \B^{hH}\xrightarrow{\operatorname{Res}}\B^{hJ}
+ \xrightarrow{\,W_J\otimes-\,}\B^{hJ}
+ \xrightarrow{\operatorname{Ind}}\B^{hH}.
+\]
+This is the projection formula, obtained by summing over cosets. Brauer's induction theorem \cite[Theorem 19]{Sr} writes the trivial character as an \emph{integral} linear combination of characters induced from elementary subgroups. Each such subgroup is a direct product of a cyclic group and a group of prime power order, in particular nilpotent. Proposition~\ref{pr:nil} and \cite[Theorem A]{KG} give geometricity for their invariant categories, using also the Brauer--Severi realization of twisted perfect complexes \cite[Lemma 4.3]{HP}. Thus the diagonal of $\B^{hH}$ is a sum of classes factoring through geometric categories. Apply the integral criterion \cite[Theorem 2.1]{KG}.
+
+Finally let $J$ be the kernel on isomorphism classes of autoequivalences. Choosing identifications of its elements with the identity leaves a scalar two-cocycle, since the original category is connected. The $J$-invariants are the tensor product with the category of perfect representations of the corresponding twisted group algebra, hence a finite direct sum of copies of $\B$. Indeed, under the chosen identifications the linearizations are exactly modules over that algebra with coefficients in $\B$, and matrix idempotents split. The residual $H/J$ permutes the factors. On each orbit the invariants identify with the invariants of one factor under its stabilizer, by restriction to that factor and induction back. On the chosen copy the underlying functors are the original functors for representatives of the stabilizer, up to isomorphism. This follows by applying the functor to an object tensored with the chosen simple projective representation and identifying the transported representation with it. Scalar choices are retained in the action coherences.
+
+The stabilizer action on this copy is therefore faithful, symplectic and preserves the required condition or plane. The faithful case gives geometricity for each orbit. Taking a disjoint union of the ambient schemes gives geometricity for the full category.
+\end{proof}
+
+\begin{thebibliography}{BLM$^+$}
+\bibitem[Al]{Al} J. Alper, \href{https://sites.math.washington.edu/~jarod/moduli-versions/moduli-2-23-23.pdf\#page=236}{\emph{Stacks and moduli}}, notes, February 2023.
+\bibitem[AV]{AV} E. Amerik and M. Verbitsky, \bibpaper{1503.01201}{Teichmüller space for hyperkähler and symplectic structures}
+\bibitem[BM]{BM} A. Bayer and E. Macrì, \bibpaper{1301.6968}{MMP for moduli of sheaves on K3s via wall-crossing}
+\bibitem[BM1]{BM1} A. Bayer and E. Macrì, \bibpaper{1203.4613}{Projectivity and birational geometry of Bridgeland moduli spaces}
+\bibitem[BO]{BO} T. Beckmann and G. Oberdieck, \bibpaper{2006.13899}{Equivariant categories of symplectic surfaces and fixed loci of Bridgeland moduli spaces}
+\bibitem[BP]{BP} A. Bayer and A. Perry, \bibpaper{2202.04195}{Kuznetsov's Fano threefold conjecture via K3 categories and enhanced group actions}
+\bibitem[Br]{Br} T. Bridgeland, \bibpaper{math/0307164}{Stability conditions on K3 surfaces}
+\bibitem[CT]{Lef} D.-C. Cisinski and G. Tabuada, \bibpaper{1111.0257}{Lefschetz and Hirzebruch--Riemann--Roch formulas via noncommutative motives}
+\bibitem[Da]{Da} B. Davison, \bibpaper{2106.07692}{Purity and $2$-Calabi--Yau categories}
+\bibitem[El]{El} A. Elagin, \bibpaper{1403.7027}{On equivariant triangulated categories}
+\bibitem[HL]{HL} D. Halpern-Leistner, \bibpaper{1411.0627}{On the structure of instability in moduli theory}
+\bibitem[HMS]{HMS} D. Huybrechts, E. Macrì and P. Stellari, \bibpaper{0710.1645}{Derived equivalences of K3 surfaces and orientation}
+\bibitem[HMS1]{HMS1} D. Huybrechts, E. Macrì and P. Stellari, \bibpaper{math/0608430}{Stability conditions for generic K3 categories}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Hu]{Hu} D. Huybrechts, \bibpaper{1309.6528}{On derived categories of K3 surfaces, symplectic automorphisms and the Conway group}
+\bibitem[KG]{KG} \emph{Geometricity of noncommutative abelian surfaces and equivariant K3 categories}, companion manuscript, preliminary version.
+\bibitem[Lo]{Lo} E. Looijenga, \bibpaper{1912.02550}{Teichmüller spaces and Torelli theorems for hyperkähler manifolds}
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[MkI]{MkI} E. Markman, \bibpaper{math/0601304}{Integral constraints on the monodromy group of the hyperkähler resolution of a symmetric product of a K3 surface}
+\bibitem[MkT]{MkT} E. Markman, \href{https://arxiv.org/abs/1101.4606}{\emph{A survey of Torelli and monodromy results for holomorphic-symplectic varieties}}, Springer Proceedings in Mathematics \textbf{8} (2011), 257--322, \arxiv{1101.4606}.
+\bibitem[Mo]{Mo} G. Mongardi, \bibpaper{1304.6630}{On natural deformations of symplectic automorphisms of manifolds of $\mathrm{K3}^{[n]}$ type}
+\bibitem[Ni]{Ni} V. V. Nikulin, \href{https://doi.org/10.1070/IM1980v014n01ABEH001060}{\emph{Integral symmetric bilinear forms and some of their applications}}, Math. USSR-Izv. \textbf{14} (1980), 103--167.
+\bibitem[PeS]{PeS} A. Perry, \bibpaper{2604.00511}{The semiregularity theorem for equivariant noncommutative varieties}
+\bibitem[PV]{PV} D. Persson and R. Volpato, \href{https://arxiv.org/pdf/1504.07260\#page=51}{J. High Energy Phys. \textbf{12} (2015), 156, Appendix C}, \arxiv{1504.07260}.
+\bibitem[Ra]{Ra} A. C. Ramadoss, \bibpaper{0805.1760}{The Mukai pairing and integral transforms in Hochschild homology}
+\bibitem[Sr]{Sr} J.-P. Serre, \href{https://doi.org/10.1007/978-1-4684-9458-7}{\emph{Linear representations of finite groups}}, Graduate Texts in Mathematics, vol. 42, Springer, 1977.
+\bibitem[TaQ]{TaQ} V. Kala, S. H. Man, R. Visser and P. Yatsyna, \bibpaper{2611.21117}{Explicit Tartakowsky theorem and universality criterion sets over totally real number fields}
+\bibitem[Ve]{Ve} M. Verbitsky, \bibpaper{alg-geom/9501001}{Cohomology of compact hyperkähler manifolds}
+\end{thebibliography}
+\end{document}

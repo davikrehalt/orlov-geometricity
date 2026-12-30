@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Lifting periodic decompositions}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\bk}{\overline{k}}
+\newcommand{\SOD}{\operatorname{SOD}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\opp}{\mathrm{op}}
+\title[Lifting periodic decompositions]{Lifting periodic semiorthogonal decompositions}
+\hypersetup{pdftitle={Lifting periodic semiorthogonal decompositions}}
+\date{}
+\thanks{Preliminary manuscript. The proofs are independent of the other manuscripts.}
+\begin{document}
+\begin{abstract}
+Adjoining a single even periodicity preserves and reflects finite ordered semiorthogonal decompositions of smooth proper categories over a field. Over a perfect field we also lift fully faithful functors with Calabi--Yau source and geometric target, up to a periodic automorphism of the source. The proof compares two actions of the multiplicative group on a periodic category. A bound on the dimension of families of invertible kernels puts both actions in one linear algebraic group. A commutator calculation gives descent of the conjugating automorphism.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field. We work with small idempotent-complete linear stable $\infty$-categories and exact linear functors. For $m>0$ even put
+\[
+ B_m=k[u,u^{-1}],\qquad |u|=-m,\qquad
+ \C_m=\C\otimes_k\Perf(B_m)
+\]
+in cohomological degrees. We write $\per_m$ for extension of scalars, using the same notation on objects and kernels. By a decomposition we mean a finite ordered semiorthogonal decomposition into admissible full subcategories, considered up to equality of the replete subcategories. Write $\SOD_r$ for decompositions with $r$ terms.
+
+\begin{mainthm}\label{li:sod}
+For a smooth proper $k$-linear category $\C$ extension of scalars induces a bijection
+\[
+             \SOD_r(\C)\xrightarrow{\ \sim\ }\SOD_r(\C_m)
+\]
+for every $r$. The decompositions on the right are $B_m$-linear.
+\end{mainthm}
+
+An individual embedding presents a further problem. Even two different integer gradings of a single space of arrows may give equivalent periodic categories. We call $\D$ geometric if it admits a fully faithful functor into $\Perf(X)$ for a smooth projective $X/k$.
+
+\begin{mainthm}\label{li:ff}
+Let $k$ be perfect and $\C,\D$ smooth proper. Assume either of the following.
+\begin{enumerate}
+\item $\HH^1(\C)=0$.
+\item The Serre functor of $\C$ is a shift and $\D$ is geometric.
+\end{enumerate}
+For any fully faithful $B_m$-linear functor $F\colon\C_m\to\D_m$ there exist a fully faithful $k$-linear functor $f\colon\C\to\D$ and a $B_m$-linear autoequivalence $V$ of $\C_m$ such that
+\[
+                         F\simeq (\per_m f)V .
+\]
+In particular the image of $f$ is the unique lift of the image of $F$.
+\end{mainthm}
+
+If $F$ is an equivalence then so is $f$. In case \textup{(ii)} one can take $\D=\Perf(X)$ and keep the specified scheme $X$. The theorem concerns a single period, including period two. It does not assert that the given kernel itself is gradable.
+
+Theorem~\ref{li:sod} uses the rigidity of the projection triangle and the lifting criterion of Section~\ref{li:lift}. For Theorem~\ref{li:ff} we compare rescaling on the source with rescaling on the lifted component. Even without either hypothesis, over an algebraically closed field one may conjugate the two rescalings to commute. The point is to bound families of periodic equivalences without assuming a representability theorem for their group. We use the theorems of Poizat and of van den Dries and Hrushovski on constructible sets and groups \cite[Theorems 7.1--7.2]{Ma}. Section~\ref{li:desc} deals with the difference between an invariant isomorphism class and an equivalence over $k$.
+
+\begin{example}\label{li:arr}
+Consider the categories generated by an exceptional pair with forward mapping complex the sum of two lines, in degrees $0,0$ and $0,m$ respectively. They are smooth proper by gluing and have equivalent periodizations. Their first Hochschild cohomology groups have dimensions $3$ and $1$. Indeed for a forward complex $W$ the Hochschild cochains are the fiber of
+\[
+           k\oplus k\longrightarrow \End_k(W),
+          \qquad (a,b)\longmapsto(a-b)\id_W .
+\]
+This follows by resolving the diagonal by the two vertex terms with the arrow term as the relation. Evaluation on the four pairs of vertices checks the resolution. Thus the equivalence assertion needs a restriction.
+\end{example}
+\section{Integer gradings}\label{li:lift}
+
+Let $\D$ be proper over $k$ and admit a generator $g$. Smooth proper categories have such a generator, by expressing the diagonal as a summand of a finite construction from exterior products. Write $\rho_a$ for rescaling $u\mapsto au$. It acts on objects and on kernels and respects composition of kernels. On a kernel it conjugates the functor by the two semilinear rescalings. An object of $\D_m$ is called gradable if it lies in the image of $\per_m$. We give the field version of the rescaling argument in \cite{IG}. Related grading criteria for algebras occur in \cite[Theorem 4.2]{AO}.
+
+\begin{lemma}\label{li:ks}
+Periodization preserves indecomposability. Two indecomposables with isomorphic periodizations are shifts of one another by a multiple of $m$. The image of periodization is closed under summands.
+\end{lemma}
+
+\begin{proof}
+Use
+\begin{equation}\label{li:sum}
+ \Ext^i_{\D_m}(\per_m x,\per_m y)
+       =\bigoplus_{j\in\ZZ}\Ext^{i+jm}_\D(x,y)
+\end{equation}
+with composition adding the indices. The formula holds by scalar extension on the generator and finite constructions. All map groups in a fixed degree are finite-dimensional in both categories, so finite decompositions into indecomposables exist and are unique up to permutation and equivalence.
+
+For indecomposable $x$ put $A=\End^0_{\D_m}(\per_m x)$ with grading $j$ from \eqref{li:sum}. The sum of $\rad A_0$ and all nonzero degrees is an ideal. A product through a nonzero shift of $x$ cannot be invertible in $A_0$, by indecomposability and properness. This ideal is nilpotent. Indeed in any nonzero product of homogeneous elements, the partial degree sums belong to the finite support $J$ of $A$. The corresponding path through the objects $x[jm]$, $j\in J$, consists of radical arrows, and the endomorphism ring of their finite direct sum has nilpotent radical. Thus $A$ is local.
+
+In the weight-zero component of a composite of inverse isomorphisms one summand must be a unit, by locality. It factors through a shift of the other indecomposable. This proves the shift assertion. The last claim follows by uniqueness of decompositions.
+\end{proof}
+
+\begin{proposition}\label{li:grad}
+An object $P$ of $\D_m$ is gradable over $k$ if and only if $P_{\bk}$ is fixed up to isomorphism by every rescaling over $\bk$.
+\end{proposition}
+
+\begin{proof}
+Necessity follows from scalar extension. First work over an algebraically closed field. Choose arbitrarily large $r$ prime to the characteristic and let $\zeta$ be a primitive $r$th root of unity. Put $N=mr$. Use restriction $q$ and extension $e$ for $B_N\to B_m$, $u_N\mapsto u^r$. A rescaling isomorphism gives an automorphism $b$ of $qP$ commuting with $u$ up to $\zeta$. Its $r$th power is the restriction of an automorphism of $P$. Take an $r$th root of the latter in the finite commutative algebra it generates, by lifting roots from its residue fields. Its restriction commutes with $b$ since it is polynomial in $b^r$. Dividing by this root gives $b^r=1$ on $qP$ in degree zero.
+
+Split the Fourier idempotents. If $Y$ is the summand of eigenvalue one, the powers of $u$ identify its shifts with the other summands. Hence the adjoint map $eY\to P$ is an equivalence, as seen on restriction. Only degree-zero isomorphisms and idempotents have been used.
+
+Write $g_j=\per_j g$. Choose $h$ so that $P$ is a summand of a successive extension in $h$ layers of finite sums of shifts of $g_m$. Restriction gives this same bound for $Y$ with $g_N$. Choose $c$ bounding $|i|$ for $\Ext^i(g,g)\ne0$. The number of occupied residues $i$ modulo $N$, those with $\Ext^i(g_N,Y)\ne0$, is bounded by
+\[
+                 \sum_{j=0}^{m-1}\dim_k\Ext^j(g_m,P)
+\]
+by $eY\simeq P$ and the decomposition of $B_m$ over $B_N$. Thus for large $r$ there is an arbitrarily long string of empty residues.
+
+Start with $Y_0=Y$ and form triangles $E_i\to Y_i\to Y_{i+1}$ for $0\le i<h$ by evaluating bases of maps from shifts of $g_N$, one shift per occupied residue. Each second arrow kills maps from all shifts of $g_N$. Their composite out of $Y$ vanishes, since the number needed to kill maps from an extension is at most the sum of the bounds for its two terms. Hence $Y$ is a summand of a successive extension of the $E_i$. Each step enlarges the set of occupied residues by at most $c+1$ on either side. Cutting in the original gap, take all shifts used in the $E_i$ in an integer interval of width less than $N-c-1$. For extensions of the corresponding shifts of $g$, formula \eqref{li:sum} with period $N$ is an isomorphism from the ordinary map group in degrees zero and one. Indeed their map groups vanish outside the range bounded in absolute degree by $c$ plus the width. Lift the extensions in order and then the idempotent. This lifts $Y$, hence $P$.
+
+Finally a lift and the isomorphism over $\bk$ are defined over some finite extension $L/k$, since perfect objects, maps and inverse identities descend to a finite stage. Restriction of scalars shows that $P^{\oplus[L:k]}$ is gradable. Apply Lemma~\ref{li:ks}.
+\end{proof}
+
+\begin{lemma}\label{li:eq}
+A lift of an equivalence kernel between periodizations of smooth proper categories is an equivalence.
+\end{lemma}
+\begin{proof}
+Adjoints exist and commute with scalar extension by duality for perfect kernels. Indeed the modules defining the adjoints are pointwise perfect and applying the perfect diagonal makes them representable. The cones of the unit and counit vanish by conservativity of periodization, which follows from \eqref{li:sum}.
+\end{proof}
+\section{The projection triangle}
+
+We use $\E_\C=\C^\op\otimes_k\C=\Fun_k(\C,\C)$, with diagonal $I$. Scalar extension identifies $(\E_\C)_m$ with the category of $B_m$-linear kernels on $\C_m$. The category of arrows in $\E_\C$ also commutes with scalar extension. It is obtained by tensoring with the perfect category of the quiver with one arrow, as is seen using the two embeddings $x\mapsto(x\to x)$ and $x\mapsto(0\to x)$.
+
+\begin{proof}[Proof of Theorem~\ref{li:sod}]
+First consider a pair $\la\A,\B\ra$ in $\C_m$. Its projection triangle is
+\[
+                   Q\longrightarrow I_m\longrightarrow P ,
+             \qquad Qx\in\B,\qquad Px\in\A .
+\]
+We have $\Map(Q,P)=0$ as a mapping complex of kernels. In fact $\Map(Qx,Py)=0$ for every $x,y$, so the end computing natural transformations vanishes. This vanishing persists after scalar extension.
+
+Over $\bk$ replace $Q,P$ by their translates $Q_t,P_t$. On an open neighborhood of $1$ in $\GG_m$ we have both
+\[
+                 \Map(Q,P_t)=0,\qquad\Map(Q_t,P)=0 .
+\]
+These are perfect periodic complexes over the parameter ring. Their cohomology in a period is finite, and over the smooth curve reduction to a point contains the reduction of cohomology by the cofiber sequence for a local parameter. The asserted openness follows. Both triangles have the same middle term. The two vanishings give unique compatible comparisons lifting its identity in both directions, inverse by the same uniqueness. The stabilizer of the arrow $Q\to I_m$ thus contains an open neighborhood and is the whole group.
+
+Suppose first that $\C$ is indecomposable over $k$. The diagonal $I$ is indecomposable, since a splitting gives an orthogonal splitting of the category by evaluation of the complementary central idempotents. Proposition~\ref{li:grad} applied to the arrow and Lemma~\ref{li:ks} give, after a simultaneous shift, a triangle over $k$
+\[
+                      q\longrightarrow I\longrightarrow p
+\]
+lifting the given one. The thick subcategories generated by the values of $p$ and $q$, in this order, are semiorthogonal by \eqref{li:sum} and generate by this triangle. Their periodizations are precisely $\A$ and $\B$, since the extended objects generate $\C_m$ and the projectors are exact. Membership of $x\in\C$ in either subcategory is detected by membership of $\per_m x$ in the corresponding periodic term, by vanishing of the other projector.
+
+For a decomposable $\C$ split into its finitely many orthogonal blocks over $k$ using the primitive idempotents of $\End^0(I)$. The periodic subcategories are closed under summands, so split along these blocks. Apply the same proof blockwise. Conversely an ordinary semiorthogonal pair extends to a periodic pair by extending its projection triangle, with the same test for membership. This proves uniqueness.
+
+The argument so far lifts semiorthogonal pairs, giving the indicated one-sided adjoints. For an admissible periodic term apply it also to the pair with that term on the other side, using its other orthogonal. The membership test identifies the two lifts, giving both adjoints. Admissible terms are smooth proper, by restriction of the diagonal using the two adjoints. Iteration proves the result for any finite length.
+\end{proof}
+\section{A bound for families of equivalences}\label{li:bound}
+
+In this section $k$ is algebraically closed. Families are perfect objects over the indicated parameter varieties. We allow ordinary and periodic coefficients. In the periodic case all map groups and dimensions in a given degree are taken over $k$, with one full period determining the other degrees.
+
+\begin{lemma}\label{li:codim}
+Let $P$ be a family in a proper category over a variety $X$. Let $x\in X(k)$ be a smooth point, $P_x=E$. If the locus of points with fiber isomorphic to $E$ is finite near $x$, then
+\[
+                           \dim_x X\le \dim_k\Ext^1(E,E).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $R=\widehat{\OO}_{X,x}$ with maximal ideal $\mathfrak m$. We construct an ideal generated by at most $d=\dim_k\Ext^1(E,E)$ elements over whose quotient the identity lifts to an isomorphism from the constant family $E$ to $P$.
+
+Start with $J_0=\mathfrak m$, $f_{i,0}=0$ for $1\le i\le d$ and $v_0=\id_E$. Suppose we have a map $v_n$ over $R/J_n$, where
+\[
+                 J_n=(f_{1,n},\ldots,f_{d,n})+\mathfrak m^{n+1}.
+\]
+The obstruction to lifting $v_n$ to $R/\mathfrak mJ_n$ belongs to
+\[
+             \Ext^1(E,E)\otimes_k J_n/\mathfrak m J_n .
+\]
+It is the connecting class on applying the relative mapping complex from $E$ to $P$ to the coefficient sequence. Choose $f_{i,n+1}$ lifting its coordinates in a fixed basis. We can require
+\begin{equation}\label{li:adjust}
+               f_{i,n+1}\equiv f_{i,n}\pmod{\mathfrak m^{n+1}} .
+\end{equation}
+Indeed for $n\ge1$ the coordinates map to those of the preceding obstruction modulo $\mathfrak mJ_{n-1}$ by compatibility of $v_n$ with $v_{n-1}$. By the preceding congruence,
+$\mathfrak m J_{n-1}=\mathfrak m J_n+\mathfrak m^{n+1}$, so the choices can be adjusted. At $n=0$ the congruence is automatic. We get $\mathfrak mJ_n\subset J_{n+1}\subset J_n$ and the obstruction dies over $R/J_{n+1}$. Choose the lift $v_{n+1}$.
+
+Let $f_i$ be the limits and $S=R/(f_1,\ldots,f_d)$. The compatible maps give a map over $S$ by completeness. Indeed the mapping complex is perfect over $S$ or $S[u,u^{-1}]$, and completeness holds on free modules degree by degree and then under finite constructions and retracts. The map is an isomorphism since it is so over every Artin quotient, by the filtration by residue vector spaces. Equivalently one can apply completeness to the cone of the map on all tests by constant objects.
+
+The isomorphism locus is constructible and compatible with algebraically closed field extension. To see this, stratify the base so that the cohomology of the relative map complexes is locally free and commutes with scalar extension. On a dense open this follows by generic freeness, using one period in the periodic case. There, locally chosen bases of cohomology give equivalences from sums of shifted free modules. Repeat on the complement. On each stratum use the equations for inverse degree-zero maps and take the image.
+
+If $\dim R>d$, the height theorem gives a positive-dimensional component of $\Spec S$. Its generic point maps away from $x$ since the maximal ideal at $x$ generates $\mathfrak m$ in $R$. After extending to an algebraically closed field its fiber is isomorphic to $E$, contradicting the hypothesis.
+\end{proof}
+
+A constructible map means a map on $k$-points whose graph is constructible. By Poizat's theorem \cite[Theorem 7.1]{Ma} the quotient of a constructible set by a constructible equivalence relation admits a constructible realization with constructible quotient map. Such realizations are unique up to constructible bijection and have a well-defined dimension, by the dimension of fibers.
+
+\begin{corollary}\label{li:dim}
+If every fiber in a family has $\dim\Ext^1(E,E)\le d$, the constructible set of its isomorphism classes has dimension at most $d$.
+\end{corollary}
+\begin{proof}
+The preceding constructibility argument applies on the product of the parameter variety with itself. Take a locally closed irreducible part of the graph of the quotient map dominant over a top-dimensional part of the quotient. A closed point of its generic fiber spreads to a generically finite multisection. Restricting to a smooth open on this multisection gives a family with finite fibers on isomorphism classes and dimension equal to that of the quotient. Apply Lemma~\ref{li:codim}.
+\end{proof}
+
+For the remainder let $\C$ be smooth proper. Form the group of pairs
+\[
+        (t,H),\qquad t\in k^\times,\quad
+             H\in\Aut_{B_m}(\C_m)\quad\text{up to isomorphism},
+\]
+with law $(t,H)(s,J)=(ts,H\,\rho_t(J))$. We call $t$ the scalar of the pair. An algebraic family of pairs consists of a regular unit and a family of invertible kernels. Products and inverses are families, using rescaling and adjoints. Finite unions of images have constructible realizations by the same quotient theorem, compatible with inclusions and group operations wherever the source and target are such images.
+
+\begin{proposition}\label{li:alg}
+Let $L$ be a subgroup generated by any collection of images of homomorphisms from $k^\times$ given by algebraic families of pairs. Then $L$ is a finite product of such images and admits a constructible isomorphism with the points of a connected linear algebraic group of dimension at most
+\[
+                  1+\sum_{j\in\ZZ}\dim_k\HH^{1+jm}(\C).
+\]
+The scalar homomorphism is constructible in this realization.
+\end{proposition}
+\begin{proof}
+For every finite product use the constructible realization of the image of its parameter torus. For fixed scalar, the first extension space of each invertible kernel is that of the periodic diagonal, by composing with an inverse. Its dimension is the indicated sum by \eqref{li:sum}. Corollary~\ref{li:dim} and projection to the scalar give the bound on each product.
+
+Choose a product of maximal dimension $b$ and a constructible subset $Z$ of it of dimension $b$ and degree one, that is, with irreducible closure in a constructible realization. Modulo sets of smaller dimension the class of $Z$ is an atom. This property is preserved by constructible bijections. For a generating subgroup $T$, all translates $tZ$ with $t\in T$ occur in a single product of dimension $b$. There are only finitely many distinct such atoms, by finiteness of the irreducible components of dimension $b$. The action of $T$ on them is trivial since $T$ is divisible abelian. Hence for every $g\in L$ the sets $gZ$ and $Z$ agree up to smaller dimension. Comparisons can always be made in a common product by inserting identity elements. In particular $L=ZZ^{-1}$, so a finite product suffices.
+
+The group law now has constructible graph. Apply the theorem of van den Dries and Hrushovski \cite[Theorem 7.2(i)]{Ma} to obtain an algebraic group. The generating images are constructible subgroups and therefore closed. Each is a torus or trivial. Indeed the graph of the homomorphism from $\GG_m$ is a closed subgroup, projecting bijectively on points to $\GG_m$. It is connected by divisibility, and this projection is an isogeny in the nontrivial one-dimensional case. In particular the graph is a torus, also in positive characteristic. The algebraic group is connected and its quotient by the maximal connected affine normal subgroup is trivial, since every map from a torus to an abelian variety is constant. This proves linearity. Constructibility of the scalar is inherited from the parameter varieties.
+\end{proof}
+\section{Comparing the two rescalings}\label{li:compare}
+
+Continue over an algebraically closed field. Let $F\colon\D_m\xrightarrow{\sim}\C_m$ be a periodic equivalence. In the group of pairs put
+\[
+            T(t)=(t,I_m),\qquad
+            T'(t)=(t,F\,\rho_t(F)^{-1}) .
+\]
+These are rescaling on $\C_m$ and the rescaling transported from $\D_m$. Both are homomorphisms given by algebraic families. Use Proposition~\ref{li:alg} on the group $L$ they generate. Write $U$ for the kernel of the scalar in $L$. It is a closed subgroup in the algebraic realization, since it is constructible. We use the same notation for algebraic groups and their groups of points when the latter are intended.
+
+\begin{proposition}\label{li:commute}
+For some $h\in U$ the rescalings $T$ and $hT'h^{-1}$ commute. For $J=hF$ the map
+\[
+                         t\longmapsto J\,\rho_t(J)^{-1}
+\]
+is then a homomorphism into the gradable autoequivalences of $\C_m$.
+\end{proposition}
+\begin{proof}
+Place the two tori in maximal tori of $L$ and conjugate the second maximal torus to the first \cite[Theorem 18.67]{Mi}. Multiply the conjugator on the left by an element of $T$ to make its scalar one. Commutation says precisely that the displayed kernels are fixed by every rescaling. Apply Proposition~\ref{li:grad}. The product law of pairs now gives the ordinary homomorphism law.
+\end{proof}
+
+We use the following conditions on an indecomposable nonzero ordinary category $\C$.
+\begin{enumerate}
+\item[(a)] $\HH^1(\C)=0$.
+\item[(b)] $\HH^i(\C)=0$ for $i<0$, $\HH^0(\C)=k$, and the reduced identity component of the group of autoequivalences up to isomorphism is an abelian variety.
+\end{enumerate}
+For \textup{(b)} the group means the flat sheaf of isomorphism classes. By \cite[Proposition 8.2]{HP} it is a group algebraic space locally of finite type, with a $\GG_m$-gerbe of kernel lifts. The Hochschild conditions here persist over all perfect base schemes by the base change formula for the diagonal.
+
+\begin{lemma}\label{li:central}
+If $\C$ satisfies \textup{(a)} or \textup{(b)}, the centralizer of $T$ in $L$ is $T$. The same conclusion holds for a finite orthogonal sum of such categories.
+\end{lemma}
+\begin{proof}
+The centralizer is connected by the centralizer theorem for tori \cite[\S18d]{Mi}. Multiplication identifies it on points with the product of $T$ and the scalar-one centralizer $V$. The latter is a closed subgroup. It is connected, since otherwise the products with its distinct components would be disjoint cosets of the closed subgroup $TV^0$ of finite index. If $V$ has positive dimension it contains a subgroup $W$ isomorphic to $\GG_a$ or $\GG_m$. We show that its image in the periodic equivalences is trivial.
+
+Every point of $W$ gives a gradable kernel. Moreover one can choose ordinary lifts in an algebraic family on an irreducible variety mapping dominantly to $W$, with the prescribed periodic classes on its points. Here are details. The finite product in Proposition~\ref{li:alg} gives a surjective parameterization with constructible graph. Over an algebraic closure of $k(W)$ choose parameters over the generic point using this graph. All the constructible identities persist there. In particular the generic kernel commutes with every rescaling, since the exceptional set in the product with $\GG_m$ is constructible and has no $k$-points. Apply Proposition~\ref{li:grad} over this field and spread the parameters, the lift and its periodic isomorphism over a variety finite over a dense open of $W$ after shrinking. The lifts are equivalences by Lemma~\ref{li:eq}.
+
+First take $\C$ indecomposable. Under \textup{(a)} this ordinary family has only finitely many isomorphism classes by Corollary~\ref{li:dim}. Under \textup{(b)} write $B$ for the abelian variety in the hypothesis. The family maps into a single component of the group of autoequivalences. Its pairwise differences give points of $B$ and cover $W$ after periodization, since the quotient of a dense open by itself in a connected group is the whole group.
+
+The map $B(k)\to\Aut_{B_m}(\C_m)$ on classes is injective. The only possible kernel consists of shifts by multiples of $m$, by Lemma~\ref{li:ks} on the diagonal. The kernels in $B$ have uniformly bounded degrees on a generator, as is seen on a finite type cover trivializing the gerbe. No nonzero shift can belong to $B$, by taking powers. Thus the unique lifts to $B$ define a homomorphism $W\to B$ on points. Its graph is constructible by the family of pairwise differences. Such a homomorphism is trivial. In fact it is rational on an open after a possible Frobenius substitution in the parameter, since the graph is generically one-to-one on geometric points. Every rational map from a rational curve to an abelian variety is constant. This proves the contradiction in either case.
+
+For an orthogonal sum the connected parameter group $W$ acts trivially on the finite set of blocks. Indeed the permutation has constructible fibers, as can be checked on the generators, and a constructible subgroup of finite index in $W$ is all of $W$. The lifted kernels preserve the blocks by conservativity. Applying the argument separately to each block proves triviality again.
+\end{proof}
+
+\begin{corollary}\label{li:unique}
+Under Lemma~\ref{li:central} there is a unique $h\in U$ satisfying $hT'(t)h^{-1}=T(t)$ for every $t$. In particular $hF$ is gradable.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{li:commute} and use the scalar to identify the parameters. The ratio of two solutions centralizes $T$ and has scalar one. The equation says $\rho_t(hF)\simeq hF$. Apply Proposition~\ref{li:grad}.
+\end{proof}
+\section{Fields of definition}\label{li:desc}
+
+Let $k$ be perfect. Suppose $F\colon\D_m\xrightarrow{\sim}\C_m$ is defined over $k$ and the blocks of $\C_{\bk}$ satisfy the hypotheses of Lemma~\ref{li:central}. Form $L,T,T',U$ over $\bk$ as in Section~\ref{li:compare}. The abstract groups of points have a Galois action compatible with the scalar, since their generators are defined by rescaling and $F$. We do not need the algebraic realization of $L$ to descend.
+
+\begin{lemma}\label{li:comm}
+If $k$ is infinite, the element $h$ of Corollary~\ref{li:unique} is of the form
+\[
+                         h=x\,\rho_a(x)^{-1}
+\]
+with $a\in k^\times$ and $x\in U$ Galois invariant as a class.
+\end{lemma}
+\begin{proof}
+Replace $L$ by the graph of the scalar in $L\times\GG_m$. This is a closed subgroup with the same points and the scalar is now a morphism. The preceding conclusions continue to hold. The torus $T$ is maximal by the centralizer calculation. Choose $a\in k^\times$ with $C_L(T(a))=T$ on points. In a faithful representation it suffices to avoid collisions of the distinct weights of $T$, which excludes only finitely many elements.
+
+Every element of scalar $a$ is conjugate to $T(a)$. Indeed its semisimple part is contained in a maximal torus of the connected linear group and has scalar $a$. It is thus conjugate to $T(a)$, by conjugacy of maximal tori. The unipotent part belongs to the same torus by the centralizer calculation and is trivial. It follows that
+\[
+            U\longrightarrow U,\qquad x\longmapsto xT(a)x^{-1}T(a)^{-1}
+\]
+is bijective. For surjectivity use the assertion on scalar $a$ and adjust the conjugator on the right by $T$. Injectivity uses $C_U(T(a))=1$. Corollary~\ref{li:unique} makes $h$ Galois invariant, and the displayed bijection is Galois equivariant. Its inverse at $h$ gives $x$.
+\end{proof}
+
+\begin{lemma}\label{li:actual}
+The class $h$ is represented by an autoequivalence over $k$.
+\end{lemma}
+
+\begin{proof}
+Assume first that $\C_{\bk}$ is indecomposable. For an invariant equivalence class $x$ over $\bk$ choose a finite extension on which a representing kernel exists and restrict scalars to obtain $R$ over $k$. Thus
+\[
+                           R_{\bk}\simeq x^{\oplus n}
+\]
+where $n$ is the extension degree. The ring $A=\End^0(R)$ has central simple quotient $D=A/\rad A$ of degree $n$. Indeed radicals commute with separable scalar extension and the geometric endomorphism algebra of $x$ is local with residue field $\bk$, by Lemma~\ref{li:ks} on the diagonal.
+
+If $k$ is finite take $x=h$. Then $D$ is split. A lift of a rank-one idempotent cuts out a summand representing $h$. For infinite $k$ take $a,x$ from Lemma~\ref{li:comm} and put
+\[
+                           M=R\circ(\rho_a R)^R
+\]
+where the superscript denotes right adjoint. Over $\bk$ this is $h^{\oplus n^2}$. Composition and taking mates give a homomorphism
+\[
+        A\otimes_k A^\op\longrightarrow
+                         \End^0(M)/\rad\End^0(M).
+\]
+After scalar extension it is the tensor action on two multiplicity spaces, the second dual to the first. Indeed on each simple multiplicity factor whiskering by an equivalence preserves the local radical, and mates identify the opposite local algebra with that of the adjoint. The induced map over $k$ therefore identifies the quotient on the right with
+\[
+                         D\otimes_k D^\op\simeq\End_k(D).
+\]
+Lift a rank-one idempotent and take its image. This represents $h$ over $k$ and is an equivalence, as can be checked on the unit and counit over $\bk$.
+
+In general $U$ preserves every geometric block. Ordinary rescaling fixes each block, and so does transported rescaling, since $F$ matches the blocks and periodization preserves their indecomposability by Lemma~\ref{li:ks}. For one representative of each orbit of geometric blocks take the fixed field of its stabilizer. The block is defined over this finite separable extension by descent of its central idempotent in $\End^0(I)$. Restrict the preceding argument to that block, using the corresponding restrictions of the invariant classes. Restrict scalars of the resulting kernel to $k$ and sum over orbit representatives. Over $\bk$ this gives exactly one copy on each block, as required.
+\end{proof}
+
+\begin{theorem}\label{li:equiv}
+Over a perfect field a periodic equivalence between two smooth proper categories lifts to an ordinary equivalence after composition with a periodic autoequivalence, provided the blocks of either category after algebraic closure satisfy \textup{(a)} or \textup{(b)} of Section~\ref{li:compare}.
+\end{theorem}
+\begin{proof}
+Taking inverses if necessary, place that category on the target side. Correct the equivalence by Lemma~\ref{li:actual}. It is gradable over $\bk$ by Corollary~\ref{li:unique}, hence over $k$ by Proposition~\ref{li:grad}. Apply Lemma~\ref{li:eq}.
+\end{proof}
+\section{Calabi--Yau components}
+
+We recall the geometric trace argument, to keep track of the characteristic in Theorem~\ref{li:ff}.
+
+\begin{lemma}\label{li:ab}
+Let $k$ be algebraically closed. A nonzero indecomposable smooth proper geometric $\A$ with Serre functor a shift satisfies \textup{(b)}.
+\end{lemma}
+\begin{proof}
+Let $S_\A\simeq[d]$ and $\E=\A^\op\otimes\A$. This category is geometric by taking the product of an embedding with its opposite and using perfect duality. The trace on the diagonal
+\[
+          \HH^i(\A)\longrightarrow\HH_{-i}(\E)
+                    =\End^{-i}_k(\HH_\bullet(\A))
+\]
+is injective. Indeed the trace of the identity of the diagonal corresponds to the identity operator by the two duality identities. Inserting an endomorphism of the diagonal gives cap product by that endomorphism, by the module action on the trace coend. Applied to the volume class of $\A$, cap product identifies $\HH^i(\A)$ with $\HH_{d-i}(\A)$, by the description of homology as maps from the inverse Serre kernel to the diagonal. No lift of the volume to cyclic homology is required.
+
+In a geometric category the Hochschild trace of $v\colon E\to E[i]$ vanishes for $i<0$ and also for a nilpotent $v$ in degree zero. Embed in a smooth projective scheme, which is injective on homology by an adjoint. The truncation filtration gives zero graded maps for $i<0$ since the term at $j$ maps to the shift of the term at $j+i$. For $i=0$ filter the cohomology sheaves further by images of powers. Use additivity of trace in a triangle, which follows by applying source, target and cofiber to the two terms of the decomposition of the arrow category. We obtain $\HH^{<0}(\A)=0$ and reduced $\HH^0(\A)$. The latter is $k$ by indecomposability.
+
+By \cite[Proposition 8.2]{HP} the reduced identity component $B$ is a connected algebraic group. If it has positive-dimensional affine part, take a closed subgroup $\GG_a$ or $\GG_m$. Over a nonempty open of this curve the gerbe of kernels has a section by Tsen's theorem at the generic point and spreading. Translating and composing with a constant inverse yields a family $P$ through the diagonal over an open $V$ of $\bbA^1$, with nonzero tangent class in $\HH^1(\A)$. Indeed the subgroup has injective tangent map. Vanishing of the connecting class of the first-order deformation would lift the identity from the constant diagonal by the exact sequence of maps, giving a trivialization over the dual numbers.
+
+The trace of that class is zero. To see this, embed $\E$ into $\Perf(Y)$ with $Y$ smooth projective. Taking the trace of the connecting map for restriction to the tangent vector is additive on $K_0(Y\times V)$, by naturality of the extension of the residue field by itself over the dual numbers and additivity for triangles. Every class comes from $K_0(Y)$ by localization and homotopy invariance for regular schemes. A constant family has zero connecting map. This contradicts injectivity on the diagonal. Thus $B$ is an abelian variety by Chevalley's theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{li:ff}]
+The functor $F$ has both adjoints by duality. Lift its image to an admissible $\A\subset\D$ by Theorem~\ref{li:sod}, obtaining an equivalence $\C_m\simeq\A_m$. In case \textup{(i)} apply Theorem~\ref{li:equiv} on the source side, using base change for Hochschild cohomology.
+
+In case \textup{(ii)} the category $\A$ is geometric. After algebraic closure let $\B$ be any nonzero indecomposable block of $\A_{\bk}$. The relative Serre kernel on $\B_m$ is the periodization of the Serre kernel on $\B$, by base change for perfect pairings. It is a shift of the diagonal, because the periodic equivalence transports relative Serre functors and $S_\C$ is a shift. Both ordinary kernels are indecomposable. Lemma~\ref{li:ks} therefore gives $S_\B\simeq[e]$ for some $e$ congruent to the given shift modulo $m$. Lemma~\ref{li:ab} applies to each block. Use Theorem~\ref{li:equiv} on the target side.
+
+In either case compose the lifted equivalence with $\A\subset\D$. A correction on the target side of an equivalence can be moved to the source by conjugation. This gives the stated factorization.
+\end{proof}
+\begin{thebibliography}{AO}
+\bibitem[AO]{AO} C. Amiot and S. Oppermann, \bibpaper{1010.1129}{The image of the derived category in the cluster category}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[IG]{IG} \emph{Integer gradings at a logarithmic point}, preliminary manuscript 42.
+\bibitem[Ma]{Ma} D. Marker, \href{https://library2.msri.org/books/Book39/files/marker.pdf\#page=19}{MSRI Publications \textbf{39} (2000), p. 33, Theorems 7.1--7.2}.
+\bibitem[Mi]{Mi} J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/iAG200.pdf}{\emph{Algebraic groups}}, version 2.00 (2015), Chapters 17--18.
+\end{thebibliography}
+\end{document}

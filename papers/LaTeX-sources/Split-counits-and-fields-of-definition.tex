@@ -1,0 +1,439 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Split counits and fields of definition}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\aq}{\overline{\QQ}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Db}{\mathcal H}
+\title[Split counits and fields of definition]{Split counits and fields of definition}
+\hypersetup{pdftitle={Split counits and fields of definition}}
+\date{}
+\thanks{Preliminary manuscript. The arithmetic input is Theorem A of \emph{Hochschild traces and fields of definition}.}
+\begin{document}
+\begin{abstract}
+Every smooth proper linear stable category in characteristic zero admits a functor from the perfect category of a finite-dimensional directed algebra for which the counit of adjunction is split. The algebra can be taken to be a twisted incidence algebra. Over an algebraically closed field we characterize when the twists can be omitted. More generally we characterize the categories that can supply the parameters, and bound the number of tensor factors needed in terms of the degrees of Hochschild cohomology.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field of characteristic zero. Categories are small idempotent-complete $k$-linear stable $\infty$-categories and functors are exact and $k$-linear unless otherwise specified. For a functor $F\colon\B\to\C$ between smooth proper categories write $F^R$ for the right adjoint. We ask that there exist a natural transformation
+\begin{equation}\label{sc:split}
+        s\colon\id_\C\longrightarrow FF^R,\qquad
+        \epsilon s\simeq 1_{\id_\C}
+\end{equation}
+where $\epsilon$ is the counit. In particular precomposition with $F$ detects every natural transformation between functors out of $\C$. The retraction is coherent in all objects of $\C$.
+
+\begin{mainthm}\label{sc:ordinary}
+Every smooth proper $\C$ over $k$ admits a functor $F\colon\Perf(A)\to\C$ satisfying \eqref{sc:split} for a finite-dimensional twisted incidence algebra $A$ over $k$. In particular $A$ has finite global dimension and a full exceptional collection of projectives.
+\end{mainthm}
+
+The twist is a system of nonzero scalars multiplying the compositions along strict chains of length two. The following characterization concerns when one can take every scalar equal to one. For a nonzero smooth proper $\C$, let $k_\C$ denote the least algebraically closed field of definition of $\C_{\bar k}$ inside a fixed algebraic closure $\bar k$, as in \cite[Theorem A]{AF}. We set $h_\C=\max\{j\mid\HH^j(\C/k)\ne0\}$.
+
+\begin{mainthm}\label{sc:power}
+Suppose $\C,\D$ are nonzero smooth proper, with $\HH^{<0}(\D/k)=0$ and $\HH^0(\D/k)=k$. The following are equivalent.
+\begin{enumerate}
+\item $k_\C\subset k_\D$.
+\item There is a functor satisfying \eqref{sc:split} from $\D^{\otimes m}\otimes_k\Perf(k[P])$ to $\C$ for a finite poset $P$ and some $m\ge0$.
+\item There is such a functor from $\D^{\otimes m}\otimes_k\Perf((\bbP^1)^n)$ for some $m,n\ge0$.
+\end{enumerate}
+In (ii) and (iii) one may take $m=\lfloor h_\C/2\rfloor$.
+\end{mainthm}
+
+For $\D=\Perf(k)$ this gives precisely descent over $\aq$ after passing to $\bar k$. For an arbitrary $\C$, take a transcendence basis of $k_\C$ and choose elliptic curves with those $j$-invariants over $\bar k$. Their product gives a possible $\D$ over $\bar k$ by \cite[Corollary 2.3 and Proposition 5.2]{AF}. A directed algebra depending on the same parameters gives Theorem~\ref{sc:ordinary}.
+
+A split counit makes the identity a summand of a functor through a geometric category. In the integral diagonal criterion for Orlov's question \cite{Int,Orl} one needs the class of the identity itself to be a sum of classes factoring through smooth projective schemes. If $FF^R=\id\oplus U$, the splitting gives only $[\id]=-[U]$ modulo those factorizations. We make no assertion of geometricity from \eqref{sc:split}.
+
+We first express the bimodule representing absolute natural transformations as a filtered colimit of counits for finite posets. The distinction between absolute and relative natural transformations is essential here. We then compare the two bimodules over the commutative algebra $\HH(k/\QQ)$. Tensor powers of $\D$ supply finite pieces of a free resolution of its augmentation module. The required length depends only on $h_\C$.
+\section{Resolution by diagrams}\label{sc:diagrams}
+
+\begin{lemma}\label{sc:poset}
+For every small $\infty$-category $\B$ there is a small poset $J$ and a diagram $x\colon J\to\B$ such that restriction
+\[
+          \operatorname{Fun}(\B,\T)\longrightarrow
+                        \operatorname{Fun}(J,\T)
+\]
+is fully faithful for every presentable $\infty$-category $\T$.
+\end{lemma}
+\begin{proof}
+The last vertex map from the ordinary category $A$ of all simplices of $\B$ exhibits $\B$ as a localization \cite[Theorem 11.9.11.4]{Ker}. Its restriction on functors is therefore fully faithful. We make two further restrictions.
+
+Let $I$ have objects $(a,i)$ for $a\in A$ and $i\in\mathbb N$. Besides identities, the only arrows are from level $i$ to level $j>i$ and are the arrows in $A$ between the indicated objects. The projection $p\colon I\to A$ induces a fully faithful restriction. Indeed in the indexing category for left Kan extension at $a$ the string of objects $((a,j),1_a)$ is final. From $((b,i),f\colon b\to a)$ the category of maps into that string is a tail of $\mathbb N$, with a unique map at every sufficiently large level. Thus the counit of Kan extension on any diagram pulled back from $A$ is an equivalence.
+
+Take $J$ to be the poset of nonempty strings of composable nonidentity arrows of $I$, including single vertices, ordered by face inclusion. Each inclusion is unique since levels strictly increase. Let $p'\colon J\to I$ take the last vertex. In the indexing category for left Kan extension at $a\in I$, an object is a string $\sigma$ with a map $u$ from its last vertex to $a$. Append $u$ if it is nonidentity. This gives a left adjoint to the inclusion of the strings ending at $a$ with structure map $1_a$. Indeed a face inclusion over $a$ into such a string extends uniquely over the appended arrow, by the strictly increasing levels. The subcategory is final and has initial object $(a)$. The counit is again an equivalence. Composing the three functors proves the lemma.
+\end{proof}
+
+For a finite poset $P$, write $\PP(P)=\Perf(k[P])$, with the convention that representables have a single basis arrow $p_i\to p_j$ for $i\le j$. We use the universal property
+\[
+          \Fun_k(\PP(P),\T)\simeq\operatorname{Fun}(P,\T)
+\]
+for any idempotent-complete stable $k$-linear $\T$. Indeed first extend by the free $k$-linear enrichment on the mapping spaces and then by finite constructions and retracts. The right side consists of coherent diagrams. In particular the maps between any two such diagrams of objects of a proper category form a perfect $k$-complex. The end computing them uses the finitely many strict chains of $P$.
+
+Suppose now that $\B$ is smooth proper. Put
+\[
+        \E_\B=\Fun_k(\B,\Ind(\B))=\Ind(\B^\op\otimes_k\B).
+\]
+The notation $\Delta_\B$ refers to the identity with target enlarged to $\Ind(\B)$. For each finite full subposet $P\subset J$ let $F_P\colon\PP(P)\to\B$ be given by $x|_P$. For $N\in\E_\B$ one has
+\begin{align}
+   \Map_{\E_\B}(F_PF_P^R,N)
+     &\simeq\Map_{\Fun_k(\PP(P),\Ind(\B))}(F_P,NF_P) \notag\\
+     &\simeq\Map_{\operatorname{Fun}(P,\Ind(\B))}(x|_P,Nx|_P).
+                                                        \label{sc:mate}
+\end{align}
+The first equivalence is adjunction. Yoneda applied to restriction on the last term defines the transition maps on the representing objects. The identities on the diagrams give the compatible counits to $\Delta_\B$.
+
+\begin{proposition}\label{sc:represent}
+The object $L_\B=\colim_{P\subset J} F_PF_P^R$ represents the functor
+\[
+             N\longmapsto\Map_{\Fun_{\QQ}(\B,\Ind(\B))}(\Delta_\B,N).
+\]
+Its map to $\Delta_\B$ represents forgetting $k$-linearity on transformations. For $N$ taking values in $\B$ the map
+\[
+       \pi_j\Map_{\E_\B}(L_\B,N)
+            \longrightarrow \prod_P\pi_j\Map(F_P,NF_P)
+\]
+is injective for all $j$.
+\end{proposition}
+\begin{proof}
+Taking the limit of \eqref{sc:mate} over the opposite index category computes the maps between $x$ and $Nx$ as diagrams on $J$. Indeed the nerve of $J$ is the filtered union of the nerves of its finite full subposets. Lemma~\ref{sc:poset} gives the ordinary space of coherent natural transformations between the indicated functors on $\B$, and the same holds for every shift. This computes the mapping spectrum between the exact functors. Exact functors between rational stable categories are automatically $\QQ$-linear with the same maps between them. This follows by extension to Ind-categories, since rational spectra are a smashing localization of spectra and a colimit-preserving functor commutes with the action of spectra. The identification preserves the $k$-complex structure given by the target.
+
+In the last assertion each complex in the inverse system is perfect. Its limit is the linear dual of the filtered colimit of the dual complexes. Homotopy groups commute with filtered colimits and linear duality over a field is exact. Thus a class mapping to zero on each finite diagram is zero.
+\end{proof}
+
+\begin{corollary}\label{sc:kill}
+Over an algebraically closed field, the map
+\[
+              \HH^2(\B/k)\longrightarrow\HH^2(\B/\QQ)
+\]
+kills $\im\kappa_\B$, where $\kappa$ is the Kodaira--Spencer map of scalar derivations.
+\end{corollary}
+\begin{proof}
+Each $\PP(P)$ is defined over $\QQ$, so $\kappa_\B(v) F_P=F_P\kappa_{\PP(P)}(v)=0$ for every derivation $v$ by \cite[Lemma 2.1]{AF}. Apply Proposition~\ref{sc:represent} with $N=\Delta_\B$.
+\end{proof}
+\section{The two linear structures on the diagonal}\label{sc:change}
+
+Put $R=\HH(k/\QQ)=k\otimes_{k\otimes_\QQ k}k$, with augmentation to $k$. All tensor products are derived. We write $\boxtimes_R$ for exterior product of bimodules with tensor product of coefficients over $R$.
+
+\begin{lemma}\label{sc:linear}
+The object $L_\B$ has a natural $R$-action. It is compact as an $R$-linear bimodule, and one has
+\[
+       L_\B\otimes_R k\simeq\Delta_\B,\qquad
+       L_{\C\otimes_k\B}\simeq L_\C\boxtimes_R L_\B .
+\]
+The first equivalence identifies the map of Proposition~\ref{sc:represent} with augmentation. The second respects the augmentations.
+\end{lemma}
+
+\begin{proof}
+Choose a generator with endomorphism $E_1$-algebra $A$. Put
+\[
+       B=k\otimes_\QQ k,\qquad U=A^\op\otimes_\QQ A,\qquad
+       V=A^\op\otimes_k A=U\otimes_B k.
+\]
+Use right modules over these enveloping algebras. Mapping out of the diagonal with $\QQ$-linear transformations amounts to taking maps out of $A$ over $U$. Hence $L_\B$ corresponds to $A\otimes_U V$, and its map to $A$ is multiplication. Write
+\[
+             A\otimes_U V=A\otimes_V(V\otimes_U V),\qquad
+             V\otimes_U V=U\otimes_B R .
+\]
+The two $V$-actions in this formula use the two maps $\ell,r\colon k\to R=k\otimes_B k$. In particular the middle bimodule is the identity on $U\otimes_B R$ written using the two presentations
+\[
+          V\otimes_{k,\ell}R\simeq U\otimes_B R
+                                  \simeq V\otimes_{k,r}R .
+\]
+Thus one extends the diagonal by $\ell$ and regards the result by the second presentation as an $R$-linear bimodule, using $r$ for the ground field structure. This proves compactness by smoothness. Under augmentation the two presentations agree. Replacing $A$ by $A\otimes_k A'$ replaces $U$ by $U\otimes_B U'$ and $V$ by $V\otimes_k V'$. Both extension and the change of presentation therefore commute with exterior products, proving the formulas.
+\end{proof}
+
+For $\B$ smooth proper let $\lambda_\B\colon\E_\B\to\Mod_k$ be left adjoint to $W\mapsto W\otimes_k\Delta_\B$. Explicitly on compact $Q$,
+\[
+                \lambda_\B(Q)=\Map_{\E_\B}(Q,\Delta_\B)^\vee,
+\]
+extended by colimits. The formula is adjunction because maps of compact kernels are perfect $k$-complexes. Write
+\[
+             T_\B=\lambda_\B(L_\B),\qquad
+             e_\B\colon T_\B\longrightarrow
+                \lambda_\B(\Delta_\B)\longrightarrow k ,
+\]
+the last map being evaluation at $1_{\Delta_\B}$. All these maps are $R$-linear with the augmentation action on the target. By the lemma $T_\B$ is perfect over $R$ and
+\begin{equation}\label{sc:T}
+   (\pi_i T_\B)^\vee=\HH^i(\B/\QQ),\qquad
+   \pi_i(T_\B\otimes_R k)=\HH^i(\B/k)^\vee .
+\end{equation}
+The dual of the comparison is the forgetful map of cohomology. Indeed the first equality follows by adjunction and Proposition~\ref{sc:represent}, and the second by the first formula in Lemma~\ref{sc:linear}. The evaluation in $e_\B$ uses the relative identification. Also $T_{\B\otimes\D}=T_\B\otimes_R T_\D$ with the tensor product augmentation, by the formula for $\lambda$ on exterior products. One can equally obtain $T_\B$ as absolute Hochschild homology with coefficients in the Serre functor, by dualizing the coend.
+
+\begin{proposition}\label{sc:contract}
+For $\B,\C$ smooth proper there is a small poset $J$ with functors
+\[
+           H_P\colon\B^\op\otimes_k\PP(P)\longrightarrow\C
+\]
+on its finite full subposets, such that
+\[
+     \colim_P H_P H_P^R\simeq L_\C\otimes_R T_\B
+\]
+over $\Delta_\C$. On the left use the counits and on the right use $e_\B$ and $L_\C\otimes_R k=\Delta_\C$.
+\end{proposition}
+\begin{proof}
+Apply Proposition~\ref{sc:represent} to $\C\otimes_k\B=\Fun_k(\B^\op,\C)$. Each diagram $F_P$ corresponds by adjunction to $H_P$. Apply $\id\otimes\lambda_\B$ to the resulting colimit. By Lemma~\ref{sc:linear} the output is $L_\C\otimes_R T_\B$. For each $P$ and $N\in\E_\C$ the maps from the corresponding term to $N$ are
+\[
+ \Map(F_P F_P^R,N\boxtimes\Delta_\B)
+     \simeq \Map(F_P,(N\boxtimes\Delta_\B)F_P)
+     \simeq \Map(H_P,N H_P)
+     \simeq \Map(H_P H_P^R,N).
+\]
+Here and below we extend functors by colimits when the target is enlarged. The element for $N=\Delta_\C$ given by the identity on $F_P$ corresponds to the identity on $H_P$. This gives the assertion over $\Delta_\C$.
+\end{proof}
+\section{Finitely many terms of a free resolution}\label{sc:resolution}
+
+In this section $k$ is algebraically closed of finite transcendence degree $t$ over $\QQ$. Write $\Omega=\Omega^1_{k/\QQ}$. We regard $R$ as an augmented $k$-algebra using the right inclusion of the preceding section. The Hochschild--Kostant--Rosenberg calculation gives
+\[
+                  R\simeq\Sym_k(\Omega[1]).
+\]
+Indeed one can use a transcendence basis, localization and étale base change, passing to the filtered union for the algebraic extension. Lifting a basis to degree-one cycles induces the equivalence from the free commutative algebra, since the homotopy algebra is exterior in characteristic zero. Fix generators $\eta_1,\ldots,\eta_t$ in this way.
+
+\begin{lemma}\label{sc:surj}
+Suppose $\HH^{<0}(\B/k)=0$, $\HH^0(\B/k)=k$ and $k_\B=k$. Then $T_\B$ is connective, $\pi_0(e_\B)$ is an isomorphism, and
+\[
+                      \Omega\cdot\pi_0 T_\B=0\quad\text{in }\pi_1 T_\B .
+\]
+\end{lemma}
+\begin{proof}
+The first two assertions follow from \eqref{sc:T}, since a perfect module over a connective algebra is bounded below and reduction to $\pi_0R$ preserves its lowest group. Let $J_R=\fib(R\to k)$. The triangle for augmentation gives
+\[
+  \pi_2 T_\B\longrightarrow\HH^2(\B/k)^\vee
+        \longrightarrow \pi_1(T_\B\otimes_R J_R)
+        \longrightarrow\pi_1 T_\B .
+\]
+The third term is $\pi_0 T_\B\otimes_k\Omega$. The last arrow is multiplication. By Corollary~\ref{sc:kill}, the dual of the first arrow kills $\im\kappa_\B$, which has dimension $t$ by \cite[Theorem A]{AF}. The middle arrow therefore has rank at least $t$. It is surjective, proving the claim.
+\end{proof}
+
+The following finite resolution will be used with $M=\Map_{\E_\C}(\Delta_\C,L_\C)$. Put
+\[
+     K_m=\bigoplus_{\alpha\in\mathbb N^t,\ |\alpha|\le m}
+                     R\,v_\alpha,\qquad
+     |v_\alpha|=2|\alpha|,\qquad
+     d v_\alpha=\sum_{i:\alpha_i>0}\eta_i v_{\alpha-e_i} .
+\]
+We use homological degrees. The augmentation sends $v_0$ to $1$ and the remaining generators to zero. The union $K_\infty$ resolves $k$. For a single exterior generator the differential pairs $v_{r+1}$ with $\eta v_r$ and leaves only $v_0$ in homology. Tensoring these resolutions gives the general assertion. The cofiber of $K_m\to k$ is $(2m+2)$-connective since the omitted generators start in degree $2m+2$.
+
+\begin{lemma}\label{sc:approx}
+Under the hypotheses of Lemma~\ref{sc:surj} there is a factorization
+\[
+                     K_m\longrightarrow T_\B^{\otimes_R m}
+                                     \xrightarrow{\ e_\B^{\otimes m}\ } k
+\]
+of the augmentation for every $m\ge0$. If $M$ is a perfect $R$-module with $M\otimes_R k$ $(-h)$-connective, the map
+\[
+      \pi_0(M\otimes_R T_\B^{\otimes_R m})\longrightarrow\pi_0(M\otimes_R k)
+\]
+is surjective for $2m+1\ge h$.
+\end{lemma}
+\begin{proof}
+Choose $v_0\mapsto u$ over $1$ in $T_\B$. The vanishing in Lemma~\ref{sc:surj} means precisely that $\eta_i u$ admit nullhomotopies, giving a map $K_1\to T_\B$ over $k$. Take the symmetric summand of its $m$th tensor power using the averaging idempotent. The source of this summand is $K_m$, by
+\[
+          v_\alpha\longmapsto
+          v_0^{\,m-|\alpha|}\prod_{i=1}^t\frac{v_{e_i}^{\,\alpha_i}}{\alpha_i!}
+                     \quad\text{in }\Sym_R^m K_1 .
+\]
+Indeed differentiation of a degree-two generator gives $\eta_i v_0$, and the factorials cancel the multiplicities. Compose with the inclusion into the full tensor power. The case $m=0$ uses $K_0=R$.
+
+The lower bound on $M\otimes_R k$ holds for $M$ itself. Thus the cofiber of $M\otimes_R K_m\to M\otimes_R k$ is $(2m+2-h)$-connective. Its zeroth group vanishes under the stated inequality. Use the factorization just proved.
+\end{proof}
+\section{Proof of Theorem~\ref{sc:power}}\label{sc:proof}
+
+\subsection{Necessity}
+After scalar extension to $\bar k$, suppose $F\colon\A\to\C$ satisfies \eqref{sc:split}. If $a\colon\id_\C\to\id_\C[j]$ has $aF=0$, then
+\[
+                 a=\epsilon[j]\circ (aFF^R)\circ s=0 .
+\]
+By \cite[Lemma 2.1]{AF} we obtain $\ker\kappa_\A\subset\ker\kappa_\C$, hence $k_\C\subset k_\A$. Both proposed sources are defined over $k_\D$, proving (i).
+
+\subsection{Sufficiency over the parameter field}
+Take $k=k_\D$ algebraically closed and $\C$ defined over this field. Set
+\[
+           m=\lfloor h_\C/2\rfloor,\qquad
+           M=\Map_{\E_\C}(\Delta_\C,L_\C).
+\]
+This is a perfect $R$-module by compactness of the two kernels over $R$ and properness of $\C^\op\otimes\C$. Its reduction is the endomorphism complex of $\Delta_\C$, hence is $(-h_\C)$-connective. We may apply Lemma~\ref{sc:approx} to $\B=\D^\op$, since taking opposites preserves both the field and Hochschild cohomology. We obtain a lift of the identity under
+\[
+   \pi_0\Map_{\E_\C}(\Delta_\C,L_\C\otimes_R T_{\D^\op}^{\otimes_R m})
+                \longrightarrow \pi_0\Map_{\E_\C}(\Delta_\C,\Delta_\C).
+\]
+Here taking maps from the compact diagonal commutes with tensoring the coefficient module. By Proposition~\ref{sc:contract} with $(\D^\op)^{\otimes m}$ in place of $\B$, the source is the filtered colimit of the corresponding groups for $H_PH_P^R$. Compactness gives a lift at a finite stage. This proves (ii).
+
+\subsection{Replacing a poset by projective lines}
+Embed a finite poset $P$ as a full subposet of the Boolean lattice $[1]^n$ by sending each element to its principal lower ideal, with $n$ the cardinality of $P$. The inclusion of perfect categories on the projectives is fully faithful and has a right adjoint. Thus there is a projection from the cube with a section. Also
+\[
+              \PP([1]^n)=\PP([1])^{\otimes n}.
+\]
+On $\bbP^1$ the pair $\OO,\OO(1)$ generates with two basis arrows and no further maps apart from the identities. The generation follows, for example, by resolving the diagonal by $\OO(-1,-1)\to\OO$ and twisting. Selecting the first arrow gives a functor from $\PP([1])$ to $\Perf(\bbP^1)$ with a retraction by sending the other arrow to zero. Tensoring these constructions gives a functor $Q$ from $\Perf((\bbP^1)^n)$ to $\PP(P)$ with a section $U$.
+
+In general $QU\simeq\id$ splits the counit $QQ^R\to\id$, by the mate $U\to Q^R$ of the chosen equivalence. The splitting property is closed under composition, by inserting one section between the two factors of the other, and under tensoring by an identity. This proves (iii) from (ii).
+
+\subsection{Extension and descent}
+Now let $k$ be arbitrary of characteristic zero and assume (i). Take forms of $\C_{\bar k}$ and $\D_{\bar k}$ over $k_\D$. The latter has least algebraically closed field of definition $k_\D$, since any smaller one would also define $\D_{\bar k}$. This field has finite transcendence degree by spreading. The cohomological hypotheses and $h_\C$ hold on these forms by base change. Apply the preceding construction and extend to $\bar k$.
+
+A kernel for the resulting functor descends to a finite extension $k'/k$ since it is perfect. Restrict this kernel to $k$. Over $\bar k$ it becomes the direct sum over the embeddings of $k'$ of the corresponding kernels, one of which is the given one. The direct sum functor has split counit there, since one may use the section for that single summand and include into the corresponding diagonal summand of the composite with the right adjoint. Finally existence of a section is membership of the identity in the image of a linear map of mapping groups. These groups commute with extension of scalars by smoothness and properness. Faithful flatness gives the section over $k$, completing the proof.
+\section{A directed algebra carrying one parameter}\label{sc:twist}
+
+Let $Q$ be the poset of proper nonempty subsets of $\{1,2,3,4\}$, and let $a\in k^\times$. There are fourteen vertices. For each comparison take a single basis arrow $u_{xy}$, with $u_{xx}$ the identity. Define $A_a$ by the composition law
+\[
+      u_{yz}u_{xy}=c_{xyz}u_{xz},\qquad
+      c_{xyz}=\begin{cases}
+       a & (x,y,z)=(\{1\},\{1,2\},\{1,2,3\}),\\
+       1 & \text{otherwise}.
+      \end{cases}
+\]
+There are no strict chains with four vertices, so associativity is automatic. The projectives along any linear extension form a full exceptional collection. Equivalently the bar resolution relative to the vertex idempotents uses only strict chains and terminates. The same argument applies to arbitrary twisted incidence algebras with associative multiplication.
+
+\begin{lemma}\label{sc:parameter}
+For $\D_a=\Perf(A_a)$ we have $\HH^{<0}(\D_a/k)=0$, $\HH^0(\D_a/k)=k$, and
+\[
+             k_{\D_a}=\text{the algebraic closure of $\QQ(a)$ in $\bar k$}.
+\]
+\end{lemma}
+\begin{proof}
+The first assertion holds for every ordinary algebra. For the second, commuting with vertex idempotents forces a central element to be diagonal, and commuting with the arrows makes its entries equal by connectedness.
+
+Work over $\bar k$. The first-order variation along $v\in\Der_\QQ(\bar k,\bar k)$ replaces $a$ by $a+\epsilon v(a)$. If $\kappa_{\D_a}(v)=0$, an equivalence reducing to the identity between the two categories gives an algebra isomorphism reducing to the identity between these two extensions of $A_a$. Indeed the regular module has a unique lift up to equivalence with its specified reduction. A map from the lifted free module lifting its identification on the fiber exists by freeness and concentration of the reduction in degree zero. Its cone vanishes by Nakayama. Taking endomorphisms gives the isomorphism.
+
+Conjugating by a unit equal to $1$ on the fiber, we may suppose the vertex idempotents fixed. Explicitly, for two such systems $e'_x,e_x$ take $\sum_x e'_x e_x$. The remaining change of basis rescales the arrows by units. Orient the boundary of the tetrahedron. Its barycentric subdivision is the order complex of $Q$. If $\delta_{xyz}\in\{1,-1\}$ records the orientation of each strict triangle in the increasing order, then
+\[
+                   \prod_{x<y<z} c_{xyz}^{\delta_{xyz}}
+\]
+is unchanged by rescaling the arrows, since every edge occurs with opposite signs in the two incident triangles. Its value is $a$ or $a^{-1}$. Invariance over the dual numbers forces $v(a)=0$. Conversely this condition gives the constant extension. The common constants formula \cite[(2.2)]{AF} proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sc:ordinary}]
+The zero category is immediate. By spreading choose a finitely generated subfield of $k$ defining $\C$ and let $a_1,\ldots,a_t$ be a transcendence basis of it. Take
+\[
+                  \D=\D_{a_1}\otimes_k\cdots\otimes_k\D_{a_t}
+\]
+with empty product $\Perf(k)$. The Künneth formula gives the required cohomological hypotheses. By Lemma~\ref{sc:parameter} and \cite[Corollary 2.3]{AF}, $k_\D$ contains $k_\C$. Apply Theorem~\ref{sc:power}(ii). Tensoring the algebras multiplies their structure constants on the product poset. Thus the source is the perfect category of a twisted incidence algebra on $Q^{tm}\times P$, as claimed.
+\end{proof}
+
+\begin{remark}
+For $k$ algebraically closed and $a$ transcendental, the category $\D_a$ itself has a full exceptional collection but cannot admit a functor with split counit from any untwisted finite poset. This gives a distinction between the two kinds of directed source even when the target is geometric.
+\end{remark}
+\section{Testing cohomology on coherent diagrams}\label{sc:testing}
+
+We record a consequence that needs no assumption on the Serre functor. For a finite poset $P$ and a diagram $x\colon P\to\C$ consider
+\[
+             a\longmapsto a_x\in
+       \Ext^j_{\operatorname{Fun}(P,\C)}(x,x),\qquad a\in\HH^j(\C/k).
+\]
+This evaluation remembers coherence along the diagram, including the homotopies on all chains. There is a distinction between such a map being zero and being zero after evaluation on every vertex.
+
+\begin{corollary}\label{sc:eval}
+Let $k$ be algebraically closed and suppose $\HH^{<0}(\C/k)=0$ and $\HH^0(\C/k)=k$. In degree two the following subspaces coincide.
+\begin{enumerate}
+\item The image of scalar derivations under $\kappa_\C$.
+\item The kernel of forgetting $k$-linearity in $\HH^2(\C/\QQ)$.
+\item The common kernel of evaluation on all diagrams indexed by finite posets.
+\end{enumerate}
+In (iii) it suffices to take a single cubical diagram $x\colon[1]^n\to\C$. Its kernel has dimension $\trdeg_\QQ k_\C$.
+\end{corollary}
+\begin{proof}
+The second and third subspaces coincide by Proposition~\ref{sc:represent}, since any diagram restriction factors through absolute natural transformations. They contain the first by Corollary~\ref{sc:kill}. First work over $k_\C$ itself. The proof of Lemma~\ref{sc:surj}, applied to $\C$, shows that the kernel in (ii) has dimension exactly $\trdeg_\QQ k_\C$. A finite number of the tests suffice by finite dimensionality. The tests on those same diagrams after scalar extension still give that upper bound on the common kernel, since the complexes of maps and the evaluation maps commute with extension of scalars. The lower bound is \cite[Theorem A]{AF}.
+
+Combine the finitely many diagrams by taking their disjoint union and embed the resulting poset in a Boolean lattice. Left Kan extension along the inclusion exists using finite colimits. On the original vertices it recovers the given diagram, so its evaluation kernel is contained in the intersection already computed. The reverse inclusion follows from (iii).
+\end{proof}
+
+For example a Picard rank one quartic over $\QQ$ has a $19$-dimensional kernel on individual objects over $\CC$, as in \cite[\S6]{AF}. A single finite cube of objects detects all of $\HH^2$. In general, if $\C$ descends to $\aq$, the splitting in Theorem~\ref{sc:power} gives a single finite diagram detecting all degrees simultaneously, even for transformations with coefficients in an arbitrary endofunctor. Indeed precompose with the functor from the poset, then use \eqref{sc:split} to recover the transformation.
+\begin{thebibliography}{Orl}
+\bibitem[AF]{AF} \emph{Hochschild traces and fields of definition}, companion manuscript, preliminary version.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Ker]{Ker} J. Lurie, \href{https://kerodon.net/tag/01N8}{\emph{Kerodon}, \S11.9.11, The category of simplices}, Theorem 11.9.11.4.
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\end{thebibliography}
+\end{document}

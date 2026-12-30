@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{An order on local objects}
+\newcommand{\tor}{\operatorname{tor}}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\Ox}{\mathcal O}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\wh}{\widehat}
+\newcommand{\ok}{\overline k}
+\newcommand{\ks}{\operatorname{KS}}
+\newcommand{\rkgen}{\operatorname{rk}}
+\title[An order on local objects]{An order on local objects\\ in Calabi--Yau dimension one}
+\hypersetup{pdftitle={An order on local objects in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. We use the gluing argument of \cite{GR} and the local duality and flag computations of \cite{RL}.}
+\begin{document}
+\begin{abstract}
+We study a hypothetical category on the affine line with smooth total category, split generic fiber and a logarithmic volume. At the completed local ring every indecomposable object with nonzero generic fiber has exactly two generic degrees. The isomorphism classes of these objects admit a total order preserved by extension of scalars. It follows that a finite type family contains only finitely many such classes. We deduce a bound on the first two torsion groups of a lift minimizing the dimension of its degree-zero endomorphism torsion.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic zero. Write
+\[
+           R=k[t],\qquad L=k[t,t^{-1}],\qquad
+           D=k[[t]],\qquad F=k((t)).
+\]
+Let $A$ be an $E_1$-algebra over $R$, perfect over $R$ and smooth over $k$. Assume an $L$-linear equivalence $\Perf(A_L)\simeq\Perf(L)$ and a nondegenerate class in $\HH_1(A/k)$ restricting to $\dt/t$. Thus the map from the inverse dualizing bimodule to $A[-1]$ is an equivalence. The category
+\[
+                                \B=\Perf(A_D)
+\]
+is a stable $D$-linear category. For $x\in\B$ let $V_x$ be the graded cohomology of its image in $\Perf(F)$. Write
+\[
+   H^j(x,y)=\Ext^j_\B(x,y),\qquad
+   b_j(x)=\dim_k\big(\tor_D H^j(x,x)\big).
+\]
+Dimensions here count lengths, with multiplicities. We use $(-)_E$ for scalar extension to an algebraically closed $E/k$, using $E[[t]]$ and $E((t))$ for the completed rings.
+
+\begin{mainthm}\label{or:order}
+For each indecomposable $x$ with $V_x\ne0$ there are precisely two nonzero graded pieces of $V_x$. Both have dimension one and their degrees have opposite parity. After a choice for one generator there is a total order on the isomorphism classes of these objects that is preserved by scalar extension and by field automorphisms over $k$.
+\end{mainthm}
+
+\begin{mainthm}\label{or:finite}
+Let $G$ be a fixed generator. Bound the two generic degrees in a fixed interval and bound
+\[
+              \sum_j \dim_k\big(\tor_D H^j(G,x)\big)
+\]
+with the torsion confined to a fixed interval of degrees. Then only finitely many isomorphism classes in Theorem~\ref{or:order} occur. The same finite list suffices over every algebraically closed extension. Without bounds all these classes descend to $k$.
+\end{mainthm}
+
+Our order separates the two copies of a general object in a family if they are nonisomorphic. Interchanging the copies then gives a contradiction. No assertion of finiteness is made for the objects with zero generic fiber.
+
+\begin{mainthm}\label{or:def}
+Fix generic degrees $a<b$ of opposite parity, with $b-a\ge3$. Among the indecomposable objects with those degrees let $x$ minimize $b_0$. Then
+\[
+                           b_0(x)\le b_{-1}(x).
+\]
+\end{mainthm}
+
+In particular if such a minimizer has no negative torsion, its entire graded endomorphism module is torsion-free. It cannot generate the completed category, by the row calculation of \cite{RL} and patching. We prove the bound by compactifying $x$ with only one exceptional chart. Minimality keeps the dimension of the endomorphism space constant along any formal deformation. The order forces the geometric generic member to be constant up to isomorphism. A dimension count for the deformation equations then gives Theorem~\ref{or:def}.
+
+These results are conditional restrictions. Existence of $A$ remains open. By \cite[Theorem C]{GR} over $\CC$ such an algebra would be equivalent as an existence problem to a smooth proper category with Serre functor $[1]$ and a spherical object of zero Hochschild character.
+\section{The order}
+
+The category $\B$ has the Krull--Schmidt property. Indeed the endomorphism ring in degree zero of any object is finite over the complete local ring $D$. It is complete for the $t$-adic topology, with $t$ in its radical. Idempotents lift modulo $t$, for instance by successive correction of the idempotent equation. The reduction is finite-dimensional and the category is idempotent-complete. Thus an indecomposable object has local endomorphism ring with residue field $k$. This property is preserved by completed extension of the coefficient field, by reduction modulo $t$. An isomorphism after such extension between indecomposables already implies one before extension. Indeed the inverse equations modulo $t$ are polynomial equations on finite-dimensional spaces, and inverses modulo $t$ give isomorphisms.
+
+By \cite[Lemma 2.1]{RL}, after completion the pairings on mapping complexes are perfect over $D$. They are given over $F$ by the supertrace divided by $t$, using the trivialization by $\dt$ before completion. In particular, writing $H(x,y)$ for the image of $H^*(x,y)$ in $\Hom_F^*(V_x,V_y)$, we have
+\begin{equation}\label{or:dual}
+ H(y,x)=\{u\mid\str(uv)\in tD\text{ for all }v\in H(x,y)\},
+ \qquad b_i(x)=b_{1-i}(x).
+\end{equation}
+Indeed the bimodule duality extends by base change, then applies to perfect modules by finite constructions and summands. The universal coefficient sequence over $D$ gives \eqref{or:dual}. We use this base change of the pairing throughout. No absolute smoothness of a completed algebra is needed.
+
+Choose a homogeneous lattice $W_G\subset V_G$ preserved by $H(G,G)$, for instance the $H(G,G)$-span of a basis. For all $x$ set
+\[
+                     W_x=H(G,x)W_G\subset V_x.
+\]
+It is a full lattice. These choices commute with extension of the coefficient field and with direct sums. Every morphism on graded cohomology preserves the chosen lattices, by composition. In particular an isomorphism identifies them. Applying \eqref{or:dual} to the opposite maps gives
+\begin{equation}\label{or:inclusion}
+     t\Hom_D^*(W_x,W_y)\ \subset\ H(x,y)\
+                          \subset\ \Hom_D^*(W_x,W_y).
+\end{equation}
+
+For any finite sum $z$ of the objects under consideration, reduce $H(z,z)$ inside the matrix algebra on $W_z/tW_z$. By \eqref{or:dual} and \eqref{or:inclusion} its image $P_z$ equals its own orthogonal complement for supertrace. We recall the description in \cite[Lemma 3.1]{RL}. In a graded composition series the algebra is block triangular, all strictly triangular entries are independent, and each simple type occurs exactly twice, in shifts of opposite parity. On paired diagonal blocks the matrices agree. Indeed for simple types of sizes $r_i$ and multiplicities $m_i$, vanishing of supertraces on diagonal units gives $m_i\ge2$. The strictly triangular part has dimension at most $(N^2-\sum_i m_i r_i^2)/2$ where $N=\dim_k W_z/tW_z$. The remaining dimension is at most $\sum_i r_i^2$. Equality with $N^2/2$ gives all assertions, including the freedom of the strictly triangular entries.
+
+\begin{lemma}\label{or:pair}
+If $x$ is indecomposable with $V_x\ne0$, the two diagonal blocks of $P_x$ are one-dimensional and paired.
+\end{lemma}
+\begin{proof}
+The degree-zero subalgebra of $P_x$ is a quotient of the local ring $H^0(x,x)$. A product of two or more diagonal types, or a single type of size greater than one, has a nontrivial degree-zero diagonal idempotent. For the second assertion choose homogeneous matrix coordinates in a paired type. Hence the description just given leaves a single pair of size one.
+\end{proof}
+
+Normalize each such object by shifting its lower nonzero generic degree to zero. For a normalized $x$ let $l_x$ be the line in $W_x/tW_x$ in degree zero. For nonisomorphic normalized objects declare $x<y$ if some degree-zero map from $x$ to $y$ is nonzero on the lower lines after reduction. Order all classes by the normalized class first and then by the original lower degree.
+
+\begin{proof}[Proof of Theorem~\ref{or:order}]
+Consider nonisomorphic normalized objects $x,y$. In the reduction for $x\oplus y$, use the idempotents of the two summands. Each of the two diagonal entries from $x$ is paired with the other entry from $x$, since the idempotent of $x$ must act alike in the two copies of any simple type. To see this explicitly, split a graded composition series compatibly with the two complementary projectors, possible by splitting the filtration separately in their images. In the paired simple blocks choose the same homogeneous basis adapted to the projectors. A coordinate in the image of either projector then occurs twice. Each projector has total rank two, hence selects exactly one paired coordinate.
+
+The two lines $l_x,l_y$ in this description are coordinates, since the degrees within each pair differ. If they are in distinct diagonal blocks, exactly one direction of maps between them is allowed. If they are in the same diagonal block, matrix units between the two paired coordinates act in both directions, with inverse composites on both copies. The shifts between the paired blocks are the same for both coordinates. Such maps lift in their given degrees and their composites are invertible, since their reductions give the identity in the local images. Indeed an element of a local ring with nonzero invertible image in a nonzero quotient is a unit. This gives an isomorphism in degree zero, a contradiction.
+
+The comparison of distinct normalized classes is transitive by composing maps, since the degree-zero maps on their lower lines compose nontrivially. This gives the claimed order. The construction is preserved by scalar extension, since the lattices, images of maps and comparisons are obtained by flat extension and reduction.
+\end{proof}
+\section{Families and scalar extension}\label{or:fam}
+
+Let $\C$ be the category on $P=\bbP^1$ obtained by using $\Perf(A)$ on the chart at zero and ordinary perfect complexes on the affine chart at infinity. It is smooth proper by \cite[Lemma 2.1]{GR}. We will use its description as perfect modules over a sheaf of algebras on $P$, with the usual action of $\Perf(P)$. In particular there are perfect complexes of maps on $P$ whose global sections compute maps in $\C$.
+
+\begin{lemma}\label{or:patch}
+An object in $\B$, a perfect complex on the ordinary affine chart, and an identification over $F$ glue to an object of $\C$, determined up to equivalence by these data.
+\end{lemma}
+\begin{proof}
+For the chart at zero the equivalence
+\[
+              \Perf(R)\simeq\Perf(D)\times_{\Perf(F)}\Perf(L)
+\]
+is symmetric monoidal. Full faithfulness follows from the exact sequence of scalars. Split perfect complexes over the principal ideal domains into their cohomology groups with shifts. Torsion away from the overlap extends by elementary divisors, and a free lattice over $D$ in $F^n$ between $t^mD^n$ and $t^{-m}D^n$ descends by taking the same submodule of $t^{-m}R^n/t^mR^n$. This proves essential surjectivity. The equivalence gives descent for actions of $A$ on perfect underlying complexes. Such modules over $R$ are perfect over $A$ by \cite[Lemma 6.1]{GR}. Restrict the specified ordinary complex to $L$, use the chosen equivalence to supply the action there, and then glue on $P$.
+\end{proof}
+
+We call a family on a finite type $k$-scheme $S$ an object of $\C\otimes_k\Perf(S)$. The restriction of a geometric fiber to the completed chart is taken over its algebraically closed residue field.
+
+\begin{proposition}\label{or:famt}
+Among the completed restrictions of geometric fibers of one family, the indecomposables with nonzero generic fiber belong to finitely many isomorphism classes defined over $k$. Here we count a fiber if its completed restriction is itself indecomposable.
+\end{proposition}
+\begin{proof}
+First, indecomposability of the restriction is constructible. Work on an affine open of $S$. Mapping complexes on the affine chart at zero are perfect over $\OO(S)[t]$. Stratify the reduced base so that their finitely many cohomology modules, and the reductions modulo $t$ of those modules, are flat over each stratum. This is generic flatness and noetherian induction, applying the construction anew to the family on each remaining closed set. Thus degree-zero maps modulo $t$ form vector bundles compatible with geometric fibers. Completion is flat and preserves this reduction. A nontrivial idempotent modulo $t$ exists on a constructible locus by the polynomial equations and inequalities in the endomorphism bundle. It lifts over the complete local ring. Existence of an isomorphism between two restrictions is constructible by the same argument with the two inverse equations. These arguments apply on products of parameter schemes. Generic graded dimensions are constructible by ranks over the rational function field on the chart, or by stratifying the coefficients of the minors of a finite complex.
+
+It therefore suffices by induction to treat an integral parameter scheme $S$ with indecomposable completed restriction of nonzero generic dimension. At the geometric generic point of $S\times_k S$ compare the two restrictions. The transposition extends to an automorphism of the algebraic closure of the function field. It exchanges their isomorphism classes and preserves the order of Theorem~\ref{or:order}. The two classes agree. In particular we do not need an extension of the transposition of order two.
+
+The isomorphism locus contains a dense open of the product. By choosing a $k$-point of the second factor for which the slice is nonempty, we obtain one fixed object to which the restrictions on a dense open of $S$ are isomorphic. Noetherian induction finishes the proof.
+\end{proof}
+
+In particular every indecomposable object meeting the generic point over an algebraically closed $E/k$ descends to $k$. Indeed Lemma~\ref{or:patch} gives a global object over $E$, using a sum of shifts of the ordinary structure sheaf. A perfect object spreads out over a finite type scheme over $k$, as is seen by finite constructions from a generator, including the idempotent equations. Proposition~\ref{or:famt} applies to its restriction.
+
+\begin{lemma}\label{or:glueclass}
+Fix two distinct generic degrees. The objects of $\C_E$ whose completed restriction is indecomposable with these degrees, and whose ordinary restriction has locally free cohomology, all descend to $k$ up to isomorphism.
+\end{lemma}
+\begin{proof}
+The completed restriction descends by the preceding result. The ordinary restriction is a sum of two shifted free modules. An identification on the overlap is therefore a pair of Laurent series units, after choosing bases over $k$ on the two generic lines of the descended object. The automorphisms of its completed restriction act by all pairs of units congruent to $1$ modulo $t$. Indeed \eqref{or:inclusion} lifts these diagonal entries after subtracting the identity. Their lifts are units by locality of the degree-zero ring and invertibility in its lattice quotient. Use bases of the lattices to compute the entries. Constant units can be removed independently by automorphisms of the ordinary complex. The two remaining integer powers of $t$ are defined over $k$, proving the claim by Lemma~\ref{or:patch}.
+\end{proof}
+\section{Finiteness under bounds on maps}
+
+\begin{lemma}\label{or:bound}
+In a smooth proper $k$-linear category with a generator $h$, objects $y$ with given bounds on the dimensions and the degree range of $\Map(h,y)$ are covered by finitely many finite type families. This holds simultaneously over all algebraically closed extensions.
+\end{lemma}
+\begin{proof}
+The diagonal is a summand of a finite iterated extension of shifts of finite sums of $h^\op\boxtimes h$. Apply this to $y$. Thus $y$ is a summand of an iterated extension of fixed length with layers taken from a finite list of sums of shifts of $h$, using the prescribed bounds to split the vector space complexes.
+
+These extensions are parametrized by finite type schemes in finitely many steps. At each step stratify so that the degree-zero maps in the relevant perfect mapping complexes form vector bundles with base change. On an affine cover of the total spaces lift the universal classes to maps and take cofibers. At the last step do the same with endomorphisms satisfying the idempotent equation. On affines the equations in degree-zero cohomology give actual idempotent classes, which split by idempotent completeness. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{or:finite}]
+Extend $G$ to an object $g$ on $P$ by Lemma~\ref{or:patch}, using as the ordinary complex the sum of shifts of the structure sheaf corresponding to a homogeneous basis of $W_G$. Use this same basis to glue. Then $h=g\oplus g(-1)$ generates $\C$. Indeed a quasi-coherent module right orthogonal to $h$ has vanishing sheaf of maps from $g$ since $\OO_P,\OO_P(-1)$ generate on $P$. This calculation commutes with flat restriction and completion, by perfectness of $g$. On the ordinary chart and the completed chart the respective restrictions of $g$ generate. These charts detect vanishing by faithful flatness of the cover consisting of the ordinary open and the completed local ring. This proves generation on ind-objects and hence the assertion for compacts. The same proof works after extension of scalars since $G$ continues to generate, by its finite construction of the free module.
+
+In exactly the same way extend each $x$ to $y$ using a homogeneous basis of $W_x$. On the ordinary chart the cohomology sheaves of maps from $g$ to $y$ are free in the specified bases. At zero the torsion is the one in the hypotheses. By \eqref{or:inclusion}, in each degree the quotient by torsion is between $\OO_P(-[0])^r$ and $\OO_P^r$ where $r$ is the corresponding graded dimension of maps from $V_G$ to $V_x$. This follows by completing at zero, since the ordinary bases were used for the gluing. Thus the dimensions and degree ranges of global maps from $g$ and $g(-1)$ to $y$ are bounded. Apply Lemma~\ref{or:bound} and Proposition~\ref{or:famt}. The unbounded descent assertion was proved after that proposition.
+\end{proof}
+\section{A bound for a minimal lift}
+
+We record a formal deformation argument for a smooth proper category. It does not require any truncation of the negative self-extensions.
+
+\begin{lemma}\label{or:deform}
+Let $y$ be an object of a smooth proper $k$-linear category $\D$ with
+$\dim\Ext^1(y,y)>\dim\Ext^2(y,y)$. There is a family $Y$ over $k[[s]]$ with special fiber $y$ for which the Kodaira--Spencer class in the direction $\partial_s$ is nonzero. More precisely it is represented by a cocycle divisible by $s^{n-1}$ whose quotient reduces to a nonzero class at the origin for some $n\ge1$. If $\dim\End^0$ is constant at the two fibers, then the geometric generic member does not descend to $k$.
+\end{lemma}
+\begin{proof}
+Here are details of the formal calculation. Use the algebra of a generator and a filtered free module resolution of $y$, writing $E$ for its endomorphism complex. Free cell resolutions of the algebra and module allow the calculation with associative multiplication on complexes, as in \cite[Proposition 6.3]{GR}. Choose linear splittings over $k$ into cohomology representatives, boundaries and a complement to the cycles. Denote by $i,p$ inclusion and projection for cohomology, and by $h$ the contracting operator on the remaining summands. Thus
+\[
+                     dh+hd=1-ip,\qquad h^2=hi=0 .
+\]
+Let $z$ be the universal element of $H^1(E)$ in the completed coordinate ring of this vector space at zero. Solve recursively in its maximal ideal for $u$ of degree one by
+\[
+                             u=i(z)-h(u^2).
+\]
+The equations $p(u^2)=0$ imply $du+u^2=0$. Indeed the error $B=du+u^2$ satisfies $B=h(Bu-uB)$ modulo these equations, and induction in the maximal ideal gives zero.
+
+There are fewer equations than variables. Their complete local zero locus contains a nonconstant formal arc through zero, by the height theorem followed by taking a one-dimensional integral quotient and its normalization. Substitute it in $u$, writing $s$ for the parameter. If $s^nz_0$ is the first nonzero term of $z(s)$, the first term of the perturbation is $s^ni(z_0)$. The perturbed differential gives compatible modules modulo all powers of $s$. They have underlying perfect complexes with compatible reductions. To check this, split the original vector space complex into contractible pairs and cohomology. Lift first vectors of the pairs and take their images under the new differential for the second vectors. Together with lifts of the cohomology basis these are graded bases modulo every power of $s$, by nilpotence. Quotient by the contractible pairs to compute the underlying complex. The quotients have a common bounded list of free terms of finite rank.
+
+The inverse limit is therefore perfect over $k[[s]]$, with the prescribed reductions. Smoothness of $\D$ makes it a perfect module over the extended generator algebra, by tensoring with a finite construction of the diagonal. The first order comparison along the maps $s\mapsto s$ and $s\mapsto s+\epsilon$ with $\epsilon^2=0$ is represented by $\partial_s u$. Its quotient by $s^{n-1}$ is a cocycle for the perturbed differential with reduction $n i(z_0)$. More explicitly, one may take the completed filtered free module used above, on which the quotient defines a continuous module map of degree one. Its reduction is the specified morphism of the original resolution. The computation of the comparison class follows by using the two copies in the extension over the dual numbers. Characteristic zero gives the asserted nonvanishing on reduction.
+
+Constancy of $\dim\End^0$ implies that $H^1$ of the perfect relative endomorphism complex is $s$-torsion-free, by the exact sequence for reduction. Thus the comparison class remains nonzero after inverting $s$. A constant object has zero comparison class. The derivation extends over the algebraic closure of $k((s))$ in characteristic zero, so geometric constancy is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{or:def}]
+The set in which the minimum is taken is nonempty. The object in degrees $a,b$ has virtual rank zero and lifts by density and the classification of dense stable subcategories \cite{Th}, first on the punctured line as in \cite[\S1]{GR}. After completion a decomposition has just one indecomposable meeting the generic point by Theorem~\ref{or:order}.
+
+Choose $x$ attaining the minimum and let $m=b-a$. We extend $x$ to an object $y$ on $P$ using Lemma~\ref{or:patch}. Use two lines on the ordinary chart. We specify the gluing up to powers of $t$ so that the cohomology sheaves of the endomorphism complex of $y$, modulo torsion, are
+\begin{equation}\label{or:sheaves}
+ \begin{array}{c|ccc}
+      \text{degree}&-m&0&m\\ \hline
+      \text{bundle}&\OO_P(-1)&\OO_P\oplus\OO_P(-1)&\OO_P .
+ \end{array}
+\end{equation}
+Indeed at zero the diagonal entries agree modulo $t$ and one off-diagonal entry is divisible by $t$, with no further restrictions, by the proof of Lemma~\ref{or:pair}. Changing the gluing of one line by a power of $t$ changes the degrees of the two off-diagonal bundles by opposite amounts. Their sum is $-1$, giving \eqref{or:sheaves}. The torsion at zero in degree $i$ has length $b_i(x)$.
+
+In particular, by taking global sections,
+\[
+ \dim\End^0(y)=1+b_0(x),\qquad
+ \dim\Ext^1(y,y)=b_0(x),\qquad
+ \dim\Ext^2(y,y)=b_{-1}(x).
+\]
+Suppose the asserted inequality fails and take the deformation of Lemma~\ref{or:deform}. Denote its geometric generic member by $z$. At the generic point of the ordinary chart its graded dimensions are still one in degrees $a,b$ and zero otherwise. Indeed pull the family back to $k(t)[[s]]$. The reduction has just two one-dimensional terms in a minimal free complex, with gap at least three. Lifting the contractible pairs as above leaves no possible differential. This computes the dimensions over the generic field, since $k((s))(t)$ embeds in $k(t)((s))$.
+
+On the completed chart of $z$ there is a unique indecomposable summand $x'$ meeting the generic point. It has the same two degrees, and $b_0(x')\ge b_0(x)$ by descent and minimality. The torsion in the degree-zero sheaf of endomorphisms of $z$ at zero has length at least $b_0(x')$. Each additional nonzero summand there with zero generic fiber would contribute at least its identity to this torsion. On the ordinary chart any torsion in the cohomology of $z$ likewise contributes an identity, by the splitting over a principal ideal domain. The global sections of the degree-zero endomorphism sheaf contain all these torsion sections and also the identity of nonzero generic image. The edge map from $\End^0(z)$ to those global sections is surjective on a curve. Therefore
+\[
+                   1+b_0(x)\le\dim\End^0(z)\le\dim\End^0(y)=1+b_0(x)
+\]
+by semicontinuity. Equality excludes all the additional summands just described. By Lemma~\ref{or:glueclass} the object $z$ descends to $k$, contradicting Lemma~\ref{or:deform}.
+\end{proof}
+
+If $b_i(x)=0$ for $i<0$, the bound and \eqref{or:dual} imply $b_i(x)=0$ for every $i$. If $x$ generated $\B$, Theorem B of \cite{RL}, whose row construction works over $D$, would give a module perfect over $D$ with generic image $F$. Indeed use Morita equivalence by $x$ and then evaluate the module on the original free generator. Such a module would glue to the ordinary line by the argument of Lemma~\ref{or:patch}, since that proof starts with perfectness of the underlying complex. Over $R$ it is perfect over $A$ by smoothness. Evaluation from this object would take the logarithmic volume to a regular differential on the affine line, a contradiction.
+
+When $m=1$ the generic differential of a deformation can couple the two adjacent degrees. Also, decreasing the degree-zero torsion in the absence of minimality could permit a new summand supported at the closed point. The argument gives no inequality in either of these circumstances.
+\begin{thebibliography}{GR}
+\bibitem[GR]{GR} \emph{Generic rank over the affine line and negative $K$-theory}, preliminary manuscript 39.
+\bibitem[RL]{RL} \emph{Row lattices and logarithmic volume}, preliminary manuscript 40.
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\end{thebibliography}
+\end{document}

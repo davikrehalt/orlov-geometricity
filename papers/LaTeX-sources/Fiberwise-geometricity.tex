@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Fiberwise geometricity}
+\newcommand{\mot}{\mathsf M}
+\newcommand{\clu}{\mathcal X}
+\newcommand{\kcat}{\mathcal K}
+\newcommand{\pos}{\mathcal W}
+\newcommand{\negw}{\mathcal W^-}
+\newcommand{\ZZl}{\ZZ_{(\ell)}}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\Endo}{\mathrm{end}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\bD}{\mathscr D}
+\newcommand{\bB}{\mathscr B}
+\newcommand{\bR}{\mathscr R}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Mapo}{\operatorname{map}}
+\title{Fiberwise geometricity}
+\hypersetup{pdftitle={Fiberwise geometricity}}
+\date{}
+\thanks{Preliminary manuscript. We use the integral diagonal criterion \cite{Int}, the comparison with homotopy $K$-theory \cite{PI} and the generation criterion of \cite{NS}.}
+\begin{document}
+\begin{abstract}
+Let a linear stable category be smooth proper over a smooth proper scheme in characteristic zero. If the category at every residue field is admissible in perfect complexes on a smooth projective variety over that field, the total category is geometric. The embeddings need only exist over the fields. We also show that a common lower vanishing bound on the $K$-groups of the fibers persists on the total category. In positive characteristic we obtain the corresponding results away from the characteristic over a perfect field. The proof factors the map from a category with support through the dual of the restriction to the reduced boundary.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+\section{Introduction}
+
+Let $S$ be a smooth proper scheme over a field $k$. Consider a small idempotent-complete $\Perf(S)$-linear stable $\infty$-category $\E$ smooth proper over $S$. For $T\to S$ put $\E_T=\E\otimes_{\Perf(S)}\Perf(T)$. Denote the total $k$-linear category by $\E$ and the fiber at a point $s$ by $\E_s$. A category over a field is \emph{geometric} if it is admissible in perfect complexes on a smooth projective scheme over that field.
+
+\begin{mainthm}\label{fi:main}
+Suppose $k$ has characteristic zero. If $\E_s$ is geometric over $k(s)$ for every $s\in S$, then $\E$ is geometric over $k$.
+\end{mainthm}
+
+This includes the generic points of all irreducible closed subschemes. The assertion makes no choice of a family of embeddings, stability conditions or $t$-structures. For a test at the closed points alone the hypothesis would have to be changed.
+
+Write $\OOo_\A$ for the class of the identity of a smooth proper category $\A$ over a field in $K_0$ of its endofunctors modulo composites through smooth projective schemes. By \cite[Theorem 2.1]{Int}, geometricity is equivalent to $\OOo_\A=0$.
+
+\begin{mainthm}\label{fi:prime}
+Let $k$ be perfect and let $\ell$ be any prime invertible in $k$. If $\OOo_{\E_s}$ vanishes over $\ZZl$ for every $s$, so does $\OOo_\E$. Thus in characteristic $p>0$, geometricity of every residue category implies $p^m\OOo_\E=0$ for some $m\ge0$.
+\end{mainthm}
+
+There is also a statement about negative $K$-groups independent of geometricity. Here the hypothesis is stable under further field extensions.
+\begin{mainthm}\label{fi:K}
+Let $k$ be perfect of exponential characteristic $p$, and $a$ an integer. Suppose for every $s\in S$ and finitely generated field extension $L/k(s)$ one has
+\[
+                  K_j((\E_s)_L)[1/p]=0\qquad (j<a).
+\]
+Then $K_j(\E)[1/p]=0$ for all $j<a$.
+\end{mainthm}
+
+We sketch the main point. Work at a prime $\ell$ as above. After an alteration take a smooth projective base with boundary $D$ a divisor with strict normal crossings, complement $U$, and a factorization of the diagonal over $U$. The restricted motive $\mot(\E_U)$ is built from smooth projective schemes using nonnegative suspensions. Write $T$ for the fiber of $\mot(\E)\to\mot(\E_U)$. By localization $T$ is a motive with support. It is compact since the other terms are compact. We obtain a commutative triangle
+\begin{equation}\label{fi:factor}
+\begin{gathered}
+        T\ \xrightarrow{\hspace{22pt}}\ \mot(\E_D^\op)^\vee
+                   \ \xrightarrow{\hspace{22pt}}\ \mot(\E) ,\\[-2pt]
+        \text{with composite the map from support.}
+\end{gathered}
+\end{equation}
+The second map is dual to restriction. To construct the first, compactness permits working with a single finitely presented category mapping to the support. On this category a power of the equation of $D$ acts by a nullhomotopic transformation. We adjoin that nullhomotopy freely and use truncation and nil-invariance to pass to $D$. Closed descent on $D$ introduces nonpositive suspensions. The dual in \eqref{fi:factor} reverses their signs. A pushout then gives the desired construction of $\mot(\E)$.
+
+This argument only factors the map from support. An identification of the category with support and the category on the closed fiber on $K$-theory with arbitrary varying coefficients would be a stronger assertion.
+\section{Restricted motives}\label{fi:secmod}
+
+Fix $\Lambda=\ZZl$ as in Theorem~\ref{fi:prime}. We recall the restricted Yoneda construction of \cite[\S2]{NS}, using homotopy $K$-theory on nonproper terms. Let $\kcat$ be the spectral category on the motives of smooth proper $k$-linear categories in localizing motives with coefficients in $\Lambda$. Its morphism spectra are
+\[
+         \kcat(\A,\B)=K(\A^\op\otimes_k\B)_\Lambda
+\]
+by duality and \cite[Theorem 5.25]{HSS}. Write $\Mod(\kcat)$ for the stable category of right spectral modules, with Day convolution. For any $k$-linear $\B$ put
+\[
+              \mot(\B)(\A)=\KH(\A^\op\otimes_k\B)_\Lambda.
+\]
+Explicitly, apply restricted Yoneda to the localizing motives of $\B$ tensored with perfect complexes on the algebraic simplices, then realize. This construction is lax symmetric monoidal. Indeed the restriction is along a symmetric monoidal inclusion, and products on the simplices use the diagonal. It preserves filtered colimits and takes localization sequences to exact triangles, as do the terms by \cite{BGT,HSS}.
+
+For smooth proper $\B$ the constant comparison identifies $\mot(\B)$ with its representable module by \cite[Theorem A]{PI} applied to $\A^\op\otimes_k\B$. In particular these images are compact and dualizable, with
+\begin{equation}\label{fi:dual}
+        \mot(\B)^\vee=\mot(\B^\op).
+\end{equation}
+The evaluation is induced by $(b,b')\mapsto\Map_\B(b',b)$ on $\B\otimes_k\B^\op$. We use the following consequence for an arbitrary $\D$ and a functor $F\colon\D\to\B$. The pairing induced by
+\begin{equation}\label{fi:adj}
+             \D\otimes_k\B^\op\longrightarrow\Perf(k),
+                  \qquad(d,b)\longmapsto\Map_\B(b,Fd)
+\end{equation}
+on the tensor product of the two modules is adjoint to $\mot(F)$. This follows from naturality of the exterior product and \eqref{fi:dual}.
+
+Let $\pos$ be generated by $\mot(\Perf(Y))$ for smooth projective $Y/k$ by finite sums, extensions, retracts and nonnegative suspensions. All its members are compact and dualizable. We use two results of \cite[Propositions 2.1 and 3.1]{NS}.
+\begin{enumerate}
+\item For smooth proper $\B$,
+\[
+                      \mot(\B)\in\pos
+                      \quad\Longleftrightarrow\quad
+                      \OOo_\B\otimes 1=0\ \text{over }\Lambda .
+\]
+\item For a smooth separated $k$-scheme $X$ of finite type, $\mot(\Perf(X))\in\pos$.
+\end{enumerate}
+For the second assertion the comparison with ordinary $K$-theory holds by \cite[Theorem A]{PI} over regular affines and by Zariski descent. The first assertion uses connectivity on products of smooth projective schemes. In an extension $L\to M\to N$, factorizations into $N$ through a projective generator $P$ lift to $M$ since $\pi_{-1}L(P)=0$. See \cite{NS} for the diagonal argument.
+
+\begin{lemma}\label{fi:push}
+In a stable category suppose $T\to E\to A$ is an exact triangle and $T\to E$ factors through $B$. Then $E$ is a retract of an extension of $A$ by $B$.
+\end{lemma}
+\begin{proof}
+Take $Q=B\amalg_T E$. The triangle $B\to Q\to A$ is exact. The maps $B\to E$ and $\id_E$, with the given homotopy on $T$, define a retraction $Q\to E$.
+\end{proof}
+\section{A finite presentation on a closed support}
+
+Let $X$ be smooth proper over $k$ and $\A$ smooth proper over $X$. The total category is smooth proper over $k$. Properness follows by global sections and smoothness by composing a construction of the relative diagonal with one of the diagonal of $X$. Let $i\colon D\hookrightarrow X$ be a reduced effective Cartier divisor. Put $\LL=\OO_X(D)$, let $s\colon\LL^{-1}\to\OO_X$ be its equation, and put $U=X\setminus D$. Write
+\[
+          \A_{X,D}=\A\otimes_{\Perf(X)}\Perf_D(X)
+                         =\ker(\A\to\A_U).
+\]
+We use localization as in \cite[\S3]{NS}. In particular $\A_{X,D}$ is a full subcategory.
+
+\begin{lemma}\label{fi:uniform}
+Write $\A_{X,D}$ as a filtered colimit of finitely presented $k$-linear categories $\D$. For each structure map $F\colon\D\to\A_{X,D}\to\A$ there exists $n>0$ and a nullhomotopy of
+\[
+                        s^n\colon F\otimes\LL^{-n}\longrightarrow F
+\]
+in $\Fun_k(\D,\A)$.
+\end{lemma}
+\begin{proof}
+Here one may take the finite colimit closure of the free idempotent-complete $k$-linear stable categories on the simplices $\Delta^m$. These form a small collection of compact generators under colimits. Indeed maps out of the free objects are spaces of diagrams of the given shape, which commute with filtered colimits and jointly detect equivalences. The free category on $\Delta^m$ can be obtained by taking the stable idempotent-complete envelope of the linearly enriched ordered set. Thus every category is a filtered colimit of finite presentations as indicated, also allowing retracts. Equivalently, use the filtered category of maps from finite colimits of the generators. The map from its colimit is an equivalence by testing on the generators.
+
+For $x,y\in\A_{X,D}$ one has
+\[
+                 \colim_{r\ge0}\Map_\A(x,y\otimes\LL^r)=0,
+\]
+with transitions multiplication by $s$. Indeed the relative mapping complex is perfect and supported on $D$. Tensoring it with the colimit of the $\LL^r$ restricts to $U$ and pushes forward, giving zero. Global sections commute with these filtered colimits.
+
+For a free presentation on $\Delta^m$ the mapping spectrum of transformations is a finite limit of mapping spectra between values, by the end formula on the finite ordered set. Passing to a finite colimit of presentations takes functor categories to a finite limit. Mapping spectra between fixed objects in this limit are limits of the component mapping spectra. Consequently
+\[
+                \colim_{r\ge0}\Map_{\Fun_k(\D,\A)}(F,F\otimes\LL^r)=0 .
+\]
+Here we used commutation of filtered colimits of spectra with finite limits. The identity becomes zero at a finite stage. Twisting back gives the assertion.
+\end{proof}
+
+We make the consequence of a \emph{natural} nullhomotopy explicit. Write $\mathbb T$ for the tensor algebra in quasi-coherent complexes on $X$ and form the pushout of associative algebras
+\begin{equation}\label{fi:alg}
+        \bB_n=\OO_X\amalg_{\mathbb T(\LL^{-n})}\OO_X,
+                      \qquad\text{using }s^n\text{ and }0 .
+\end{equation}
+This is connective with $\pi_0\bB_n=\OO_X/(s^n)$. We have a map $\bB_n\to i_*\OO_D$. For an algebra $\bR$ write $\Perf_X(\bR)$ for its perfect right modules, and
+\[
+             \B(\bR)=\A^\op\otimes_{\Perf(X)}\Perf_X(\bR).
+\]
+The linear action on $\A^\op$ uses duality on perfect complexes on $X$.
+
+\begin{lemma}\label{fi:pair}
+The pairing \eqref{fi:adj} for $F$ in Lemma~\ref{fi:uniform} factors by exact functors through
+\[
+                         \D\otimes_k\B(\bB_n)
+\]
+using extension of scalars in the second variable.
+\end{lemma}
+\begin{proof}
+A nullhomotopy as in Lemma~\ref{fi:uniform} is precisely the extra datum giving $F$ a left $\bB_n$-action by \eqref{fi:alg}. One can form the action in the Ind-category of $\Fun_k(\D,\A)$, with its quasi-coherent action. The free algebra adjunction identifies the two prescribed actions with the two maps $s^n,0$ from $\LL^{-n}\otimes F$ to $F$. A path between them is a point of the space of actions of the pushout with fixed underlying object.
+
+For a perfect right $\bB_n$-module $M$, the functor $M\otimes_{\bB_n}F$ belongs to $\Fun_k(\D,\A)$. This holds for $M=V\otimes\bB_n$ with $V\in\Perf(X)$, hence on their thick closure, which is all perfect modules by the free and forgetful adjunction. Use the pairing
+\[
+             (d,x^\op,M)\longmapsto
+                    \Map_\A\big(x,(M\otimes_{\bB_n}F)(d)\big).
+\]
+It is balanced over $\Perf(X)$ in the last two variables, by moving the dual of a perfect complex out of the first argument of $\Map_\A$. The values are perfect over $k$ by properness. At the free module $\bB_n$ this recovers \eqref{fi:adj}.
+\end{proof}
+
+In particular there is no assertion that the action above is perfect over $\bB_n$, or even that it descends to an action of its degree-zero truncation. The passage to that truncation takes place after forming the restricted motive.
+\section{The reduced boundary}\label{fi:secb}
+
+We explain the two excision statements needed with coefficients. Continue to write $\B(\bR)=\A^\op\otimes_{\Perf(X)}\Perf_X(\bR)$.
+
+\begin{lemma}\label{fi:red}
+\begin{enumerate}
+\item Extension of scalars induces an equivalence
+\[
+                  \mot(\B(\bB_n))\xrightarrow{\sim}
+                           \mot((\A_D)^\op).
+\]
+\item Suppose $Z=Z_1\cup Z_2$ is a scheme-theoretic union of closed subschemes of $X$. With $Z_{12}=Z_1\times_X Z_2$ the ordinary intersection, the square of restrictions of $\mot((\A_Z)^\op)$ to $Z_1,Z_2,Z_{12}$ is cartesian.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Evaluate at any smooth proper $\C/k$. The assertion is local on $X$ by Zariski descent. To spell this out, the categories of perfect modules on an open are obtained by restriction of the quasi-coherent algebra. Localization at the complementary support is exact. The same holds after tensoring with $\C^\op\otimes_k\A^\op$ over $X$, since the supported inclusion on Ind-objects has a colimit-preserving linear right adjoint. Excision for open neighborhoods of that support gives Zariski descent for $K$ and for its realization. This argument applies also to $\bB_n$, without any finiteness assumption on its homotopy sheaves.
+
+On $\Spec R\subset X$ the coefficient category $\F=\C^\op\otimes_k(\A_{\Spec R})^\op$ is smooth proper over $R$. In $R$-linear localizing motives there is an equivalence
+\begin{equation}\label{fi:LS}
+                      \Sigma^b U_R(\F)\simeq U_R(H)
+\end{equation}
+for some $b\ge0$ and a connective associative $R$-algebra $H$. Here we use the finite width statement of \cite[Lemma 2.1]{PI} and the resolution of \cite[Corollary 3.17 and Proposition 5.3]{LevS}. The linearity in \eqref{fi:LS} is important. The resolution uses full stable subcategories of Ind-categories, containing the scalar action of $\Perf(R)$ since $R$ generates that category by finite operations and retracts. The quotient steps inherit the action. The countable sums giving the swindles commute with this action, and the final endomorphism algebra of a generator is an $R$-algebra. This gives \eqref{fi:LS} before tensoring with the varying algebra. In particular the equivalence after applying $\KH$ is natural in that algebra, without a functorial choice of $H$.
+
+For (i) the resulting map, up to the common suspension, is induced by
+\[
+             H\otimes_R B_n\longrightarrow H\otimes_R R/(s)
+\]
+after trivializing the line. Both algebras are connective and the map on $\pi_0$ is a surjection with nilpotent kernel. Apply \cite[Corollary 3.5 and Proposition 3.14]{LTnil}. The target category identifies as stated by base change and duality on $\Perf(D)$.
+
+For (ii) use the usual pullback of the quotient rings for $Z_1,Z_2$ over the quotient ring for $Z_{12}$. The square is cartesian on underlying $R$-modules since the maps to the last ring are surjective. Derived tensor with $H$ preserves the square, including surjectivity on $\pi_0$. All four algebras are connective. Apply excision for truncating invariants \cite[Theorem 3.3, Remark 3.4 and Proposition 3.14]{LTnil}.
+\end{proof}
+
+Assume henceforth that $D=\bigcup_i D_i$ is a divisor with strict normal crossings. Write $D_J$ for the intersection of components indexed by a nonempty set $J$. These intersections are smooth and proper. Repeated application of Lemma~\ref{fi:red} gives
+\begin{equation}\label{fi:cube}
+       \mot((\A_D)^\op)
+            \simeq\lim_{\varnothing\ne J}\mot((\A_{D_J})^\op).
+\end{equation}
+Indeed the intersection of one component with a union of the others is the reduced union of their intersections with it, as is seen in normal crossing coordinates. In particular the left side is dualizable. Its dual is the finite colimit of the $\mot(\A_{D_J})$ with the opposite indexing order. If all these terms belong to $\pos$, so does the dual, since $\pos$ is closed under finite colimits.
+
+\begin{proposition}\label{fi:supp}
+Let $T=\mot(\A_{X,D})$. For every compact module $Q$ and every map $Q\to T$, the composite to $\mot(\A)$ factors as
+\[
+          Q\longrightarrow \mot((\A_D)^\op)^\vee
+                    \xrightarrow{\;\mot((i^*)^\op)^\vee\;} \mot(\A).
+\]
+If $\mot(\A_U)$ is compact, this holds with $Q=T$ and the identity.
+\end{proposition}
+\begin{proof}
+The given map factors through $\mot(\D)$ for a finite presentation as in Lemma~\ref{fi:uniform}, since $\mot$ preserves filtered colimits. Lemma~\ref{fi:pair} and the natural exterior product factor the pairing of $\mot(\D)$ with $\mot(\A^\op)$ through
+\[
+             \mot(\D)\otimes\mot(\B(\bB_n))
+                    \simeq\mot(\D)\otimes\mot((\A_D)^\op).
+\]
+Only the second tensor factor is being replaced by the equivalence in Lemma~\ref{fi:red}. In particular no Künneth assertion for $\D$ is used. The composite on the second factor is restriction to $D$. Adjunction as in \eqref{fi:adj} gives the result. For the last assertion, localization exhibits $T$ as the fiber of a map between compact modules.
+\end{proof}
+\section{From the generic point to a proper base}
+
+We recall the alteration and transfer used below. Suppose $S$ is integral, smooth proper over the perfect field $k$ and $V\subset S$ dense open. By Gabber's theorem \cite[Theorem 4.4]{HKO} there is a proper map $f\colon X\to S$ from a smooth projective scheme, generically finite of degree $d$ prime to $\ell$, with $D=(X\setminus f^{-1}V)_{\rm red}$ a divisor with strict normal crossings. Keep the component dominating $S$. For $V=S$ one allows $D$ empty.
+
+Pullback followed by pushforward on $\E$ acts by
+\begin{equation}\label{fi:unit}
+                u=[Rf_*\OO_X]\in K_0(S)_\Lambda^\times .
+\end{equation}
+Indeed $Rf_*$ preserves perfect complexes by properness and regularity of $S$ and is $S$-linear by the projection formula. Tensor by $\E$ over $\Perf(S)$. A class of perfect complexes acts on the restricted motive by additivity. The rank of $u$ is $d$ and the rank-zero ideal is nilpotent. To see the last assertion, identify $K_0(S)$ with $G_0(S)$. Multiplication by a rank-zero class lowers the dimension filtration on coherent sheaves by one, by restriction to the generic points of supports. Apply this to the unit. Thus $\mot(\E)$ is a retract of $\mot(\E_X)$ over $\Lambda$.
+
+\begin{lemma}\label{fi:generic}
+If $\OOo_{\E_\eta}$ vanishes over $\Lambda$ at the generic point of $S$, there is a dense open $V$ such that for every smooth separated $k$-scheme $U$ of finite type mapping to $V$, the module $\mot(\E_U)$ belongs to $\pos$.
+\end{lemma}
+\begin{proof}
+After clearing denominators, some multiple of the generic identity, prime to $\ell$, is a sum of composites of kernel classes through smooth projective schemes over $k(S)$. Spread these schemes to smooth projective $Y_j\to V$ after shrinking. The functor categories in the relation are relative tensor products by duality, since all categories are smooth proper over the base. They commute with restriction. We may therefore spread the classes and the equality to $V$. Explicitly, over a nonempty affine open the passage to the fraction field is a filtered colimit of principal open restrictions. Tensor products and nonconnective $K$-theory commute with this colimit.
+
+Pull back this relation to $U$, then forget linearity over $U$. By additivity the module $\mot(\E_U)$ is a retract of the sum of $\mot(\Perf(Y_j\times_V U))$. These total spaces are smooth over $k$, proving the lemma by \S\ref{fi:secmod}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{fi:main} and \ref{fi:prime}]
+Prove the localized assertion by induction on dimension, treating connected components separately. In dimension zero one uses restriction of scalars along finite separable extensions. In fact a smooth projective scheme over such an extension is smooth projective over $k$, and the kernel relation remains a relation upon forgetting linearity.
+
+Take $V$ as in Lemma~\ref{fi:generic}, choose the alteration above and write $\A=\E_X$, $U=f^{-1}V$. It suffices by \eqref{fi:unit} to show $\mot(\A)\in\pos$. We have $\mot(\A_U)\in\pos$, in particular this module is compact. Each $\A_{D_J}$ is a family of smaller base dimension satisfying the same fiber hypothesis. Indeed an extension of the residue field preserves the factorization of the diagonal by base change. The induction hypothesis and \eqref{fi:cube} show
+\[
+                         \mot((\A_D)^\op)^\vee\in\pos .
+\]
+Apply Proposition~\ref{fi:supp} to the left arrow of
+\[
+           T\longrightarrow\mot(\A)\longrightarrow\mot(\A_U).
+\]
+By Lemma~\ref{fi:push} the middle term is a retract of an extension of $\mot(\A_U)$ by $\mot((\A_D)^\op)^\vee$. This proves the assertion by closure under extensions and retracts.
+
+The result at all primes gives $\OOo_\E=0$ in characteristic zero, hence geometricity by \cite[Theorem 2.1]{Int}. In positive characteristic it gives the indicated primary bound.
+\end{proof}
+\section{Lower bounds and classes with support}
+
+The compact module $Q$ of Proposition~\ref{fi:supp} can be a shift of the unit. This permits an elementwise argument, with no compactness hypothesis on the open term.
+
+\begin{proof}[Proof of Theorem~\ref{fi:K}]
+Work over $\Lambda$ at a prime $\ell$ invertible in $k$. Induct on $\dim S$ and again suppose $S$ integral. The case of dimension zero is immediate since the $K$-theory of the underlying stable category does not depend on the ground field. Let $x\in K_j(\E)_\Lambda$ with $j<a$. It vanishes generically by hypothesis, hence vanishes on some dense open by continuity. Take an alteration as in \S5 for this open and let $\A=\E_X$. It suffices to prove $f^*x=0$ by \eqref{fi:unit}. By localization the map
+\[
+              f^*x\colon \Sigma^j\mathbf 1\longrightarrow\mot(\A)
+\]
+lifts to $T$. Proposition~\ref{fi:supp} factors it through $\mot((\A_D)^\op)^\vee$. On evaluation at the unit this module gives a finite colimit of the spectra $K(\A_{D_J})_\Lambda$, by \eqref{fi:cube}. All these spectra are $a$-connective by induction. Indeed the residue extensions arising over any point of a finite type $k$-scheme are finitely generated, as are their composites. Finite colimits preserve $a$-connectivity, so the factorization vanishes. This proves the result at each such $\ell$.
+\end{proof}
+
+\begin{corollary}\label{fi:image}
+Under the hypotheses of Theorem~\ref{fi:K}, suppose $S$ integral. Then over $\ZZ[1/p]$ the kernel of
+\[
+                    K_a(\E)\longrightarrow K_a(\E_\eta)
+\]
+is generated by the images of $g_*\colon K_a(\E_Y)\to K_a(\E)$, where $g\colon Y\to S$ is proper, $Y$ is smooth projective over $k$ of dimension less than $\dim S$, and $g$ is nondominant.
+\end{corollary}
+\begin{proof}
+Such pushforwards restrict to zero generically. Conversely repeat the proof for an element in the kernel, at $j=a$. For $a$-connective spectra, $\pi_a$ takes colimits within this range to colimits of abelian groups. Thus the lift through $\mot((\A_D)^\op)^\vee$ is a sum of images from individual $K_a(\A_{D_i})_\Lambda$. The maps to $K_a(\A)_\Lambda$ are pushforwards. Indeed the dual of restriction on opposite categories is pushforward by the adjunction
+\[
+               \Map_{\A_{D_i}}(i_i^*x,y)
+                          \simeq\Map_{\A}(x,i_{i*}y).
+\]
+Push forward by $f$ and divide by $u$ of \eqref{fi:unit}. This preserves the subgroup generated by the displayed maps by the projection formula. The quotient by that subgroup vanishes at all the indicated primes.
+\end{proof}
+
+\begin{remark}
+For $a=0$ the corollary concerns the image of the supported group in $K_0$ of the total category. The map out of the supported group can have a kernel even for perfect complexes on schemes. The argument does not require computing that kernel.
+\end{remark}
+\begin{thebibliography}{HSS}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[HK{\O}]{HKO} M. Hoyois, S. Kelly and P. A. {\O}stv{\ae}r, \bibpaper{1305.5690}{The motivic Steenrod algebra in positive characteristic}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[LS]{LevS} I. Levy and V. Sosnilo, \bibpaper{2509.14774}{$c$-structures and trace methods beyond connective rings}
+\bibitem[LT]{LTnil} M. Land and G. Tamme, \bibpaper{1808.05559}{On the $K$-theory of pullbacks}
+\bibitem[NS]{NS} \emph{Geometricity and Nisnevich covers}, companion manuscript, preliminary version.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

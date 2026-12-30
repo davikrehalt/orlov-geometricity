@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=669pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.005}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Field motives and the integral diagonal}
+\newcommand{\UU}{U}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\Mot}{\mathcal M}
+\newcommand{\fd}{\mathcal F}
+\newcommand{\gen}{\mathcal P}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\triv}{\mathbf 1}
+\newcommand{\suppdim}{\operatorname{dim}}
+\newcommand{\ef}{\mathcal E}
+\newcommand{\ZZl}{\mathbb Z_{(\ell)}}
+\newcommand{\eff}{\mathcal U}
+\newcommand{\Lan}{\Lambda}
+\title{Field motives and the integral diagonal}
+\hypersetup{pdftitle={Field motives and the integral diagonal}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $\C$ be a smooth proper linear category over a field of characteristic zero. In $\bbA^1$-localizing motives, repeatedly take the cofiber of the evaluation of all degree-zero maps from motives of fields of transcendence degree at most $d$. The composite of $d+1$ steps from $U(\C)$ vanishes exactly when the diagonal class factors through smooth projective schemes of dimension at most $d$. This is a bound on the length of composites of relative ghosts. One can test the fields in order of increasing transcendence degree. Over an algebraically closed field the unbounded test uses the motive of a single field independent of $\C$.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The evaluation test}
+
+Let $k$ have characteristic zero. Work with small idempotent-complete $k$-linear stable $\infty$-categories. Write $U$ for the universal finitary $\bbA^1$-invariant localizing motive and $\Mot(k)$ for its presentable stable target. For a scheme $X$ put $U(X)=U(\Perf(X))$, and similarly for fields. Write $\Hom$ for $\pi_0$ of a mapping spectrum.
+
+Fix $d\ge0$. Choose a set $\fd_d$ of representatives of the finitely generated field extensions $F/k$ of transcendence degree at most $d$. Given a smooth proper $\C$, form the sequence
+\begin{equation}\label{fm:tower}
+  M_0=U(\C),\qquad
+  M_{i+1}=\cofib\left(
+     \bigoplus_{\substack{F\in\fd_d\\ f\in\Hom(U(F),M_i)}}U(F)
+                                 \xrightarrow{\ (f)\ } M_i\right).
+\end{equation}
+Each summand uses a representative of the indicated map. Only degree zero is used. The vanishing condition below is independent of these choices.
+
+Say that the diagonal \emph{factors in dimension at most $d$} if there is an equality
+\begin{equation}\label{fm:fact}
+           [\id_\C]=\sum_{j=1}^m b_j a_j
+                     \quad\text{in }K_0(\C^\op\otimes_k\C),
+\end{equation}
+where $a_j\in K_0(\C^\op\otimes\Perf(X_j))$ and $b_j\in K_0(\Perf(X_j)^\op\otimes\C)$ for smooth projective $X_j/k$ of dimension at most $d$. The products are compositions of kernels.
+
+\begin{mainthm}\label{fm:main}
+For each $d\ge0$ one has
+\[
+ \boxed{\quad [\id_\C]\text{ factors in dimension at most }d
+        \quad\Longleftrightarrow\quad
+                M_0\longrightarrow M_{d+1}\text{ is zero}.\quad}
+\]
+Equivalently, the composite vanishes at some finite stage for this same family $\fd_d$.
+
+There is a sharper test. For a sequence
+\[
+       U(\C)=N_0\xrightarrow{g_0}N_1\longrightarrow\cdots
+                     \xrightarrow{g_d} N_{d+1}
+\]
+require $\Hom(U(F),g_i)=0$ only for $F\in\fd_d$ with $\td_k F=i$. The equivalent conditions above hold precisely when \emph{every} such composite is zero.
+\end{mainthm}
+
+In particular $\C$ is geometric if and only if the test succeeds for some $d$, by the integral diagonal criterion \cite[Theorem 2.1]{Int}. Geometricity means admissibility in $\Perf(Y)$ for a smooth projective $Y/k$. The bound here is on the intermediates $X_j$ in \eqref{fm:fact}. The construction of the embedding can increase the dimension.
+
+
+\begin{mainthm}\label{fm:one}
+Suppose $k$ is algebraically closed. Take one copy of each finitely generated field $F/k$ and set
+\[
+                     \Omega=\operatorname{Frac}
+                               \left(\bigotimes_{F/k} F\right),
+\]
+where the tensor product is over $k$. In \eqref{fm:tower} replace the family by the single field $\Omega$. Then $\C$ is geometric if and only if $M_0\to M_r$ vanishes for some $r\ge1$.
+\end{mainthm}
+
+In the language of \S2, the geometricity conjecture in characteristic zero asks whether every smooth proper motive has finite generation time by unshifted field motives, allowing arbitrary coproducts. The time may depend on the category.
+\section{The relative ghost lemma}
+
+For a set $\mathcal S$ in a stable category with coproducts, an \emph{$\mathcal S$-ghost} is a map $g$ with $\Hom(S,g)=0$ for each $S\in\mathcal S$. Write $\operatorname{Add}(\mathcal S)$ for retracts of coproducts of these objects. This is the degree-zero version of the projective class argument of Christensen \cite[\S3]{Ch}. Ordinary phantom maps use all compact tests. Our field tests need no compactness and use only degree zero.
+
+\begin{lemma}[Relative ghost lemma and converse]\label{fm:eval}
+Fix sets $\mathcal S_0,\ldots,\mathcal S_{r-1}$. Start at $M_0=M$ and use $\mathcal S_i$ at step $i$ of \eqref{fm:tower}. The following are equivalent.
+\begin{enumerate}
+\item $M\to M_r$ is zero.
+\item $M$ is a retract of a filtered object $0=Y_0\to Y_1\to\cdots\to Y_r=Y$ with $\cofib(Y_i\to Y_{i+1})\in\operatorname{Add}(\mathcal S_i)$.
+\item Every composite $g_{r-1}\cdots g_0$ starting at $M$, with $g_i$ an $\mathcal S_i$-ghost, is zero.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Put $B_i=\fib(M\to M_i)$. The fiber sequence for a composite gives $B_0=0$ and
+\[
+       \cofib(B_i\to B_{i+1})\simeq
+                    \bigoplus_{S\in\mathcal S_i,\ f\in\Hom(S,M_i)}S .
+\]
+Under (i) the identity lifts to $B_r$, giving (ii). Given (ii), the composite $Y\to M\xrightarrow{g_0}N$ vanishes on $Y_1$, hence factors through $Y/Y_1$. This removes the first layer. Iteration gives (iii) since $Y\to M$ is a split epimorphism. Each transition $M_i\to M_{i+1}$ is itself an $\mathcal S_i$-ghost, proving (i). It is universal in the sense that every such ghost out of $M_i$ factors through it, by the defining cofiber sequence.
+\end{proof}
+
+For a fixed test set $\mathcal S$, the least such $r$ is thus both the number of layers needed up to retract and the nilpotence index of the ghost ideal on maps out of $M$. We count one layer for a nonzero object of $\operatorname{Add}(\mathcal S)$.
+
+\section{Two descriptions of an aisle}\label{fm:aisle}
+
+For a set $\mathcal S$ let $\la\mathcal S\ra_+$ denote closure under colimits and extensions in $\Mot(k)$. This is the aisle of a $t$-structure \cite[Proposition 1.4.4.11]{HA}. It is closed under retracts and suspensions. Write
+\[
+ \eff_d=\la U(F)\mid F\in\fd_d\ra_+,\qquad
+ \gen_d=\la U(X)\mid X/k\text{ smooth projective},\ \dim X\le d\ra_+ .
+\]
+We use the Gysin theorem \cite[Theorems 1.8 and 6.3]{TV}. For $Z$ a smooth closed subscheme of a smooth scheme $X$, pushforward identifies $U(Z)$ with $U(\Perf_Z(X))$. Here $\Perf_Z(X)$ is the category of perfect complexes vanishing away from $Z$.
+
+\begin{proposition}\label{fm:support}
+For $X$ smooth separated of finite type of dimension at most $d$, the motive $U(X)$ has a filtration with the $d+1$ layers
+\begin{equation}\label{fm:layer}
+                        \bigoplus_{\dim\overline{\{x\}}=q} U(k(x)),
+                                \qquad q=0,\ldots,d .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take at level $q$ the filtered colimit of $U(\Perf_Z(X))$ over closed $Z$ of dimension at most $q$, starting with zero at $q=-1$. Compute two successive levels on pairs $Z'\subset Z$ with bounds $q-1,q$. Each projection gives the same colimit as the corresponding single index, by taking unions. By localization the layer is the colimit of
+\[
+                   U(\Perf_{Z\setminus Z'}(X\setminus Z')).
+\]
+For fixed $Z$ one can enlarge $Z'$ to remove all lower dimensional components, the intersections of the remaining components and their singular loci, taking reduced structures. The remaining support is a disjoint union of smooth dense opens of the $q$-dimensional components. Gysin identifies its contribution with their motives. Shrinking these opens gives the fields of the generic points by continuity. Enlarging $Z$ then gives the direct sum in \eqref{fm:layer}, since each finite set of such points occurs and the old components are retained.
+\end{proof}
+\begin{proposition}\label{fm:aisles}
+One has $\eff_d=\gen_d$.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{fm:support} gives $\gen_d\subset\eff_d$. Conversely fix $F\in\fd_d$ of transcendence degree $q$. Choose a smooth projective integral $X$ with $k(X)=F$, by resolution of singularities. By induction on $q$, the term of the support filtration in dimensions below $q$ belongs to $\gen_d$. Since $U(F)$ is the cofiber of its map to $U(X)$, it belongs to $\gen_d$ as well. This includes the start $q=0$.
+\end{proof}
+
+\begin{remark}\label{fm:poschar}
+Over a perfect field of characteristic $p>0$ the same proof works integrally up to any $d$ for which the required smooth projective compactifications of fields exist. In general use coefficients $\ZZ[1/p]$. For each $\ell\ne p$, Gabber's alteration theorem \cite[Theorem 4.4]{HKO} gives a smooth projective integral $Y$ with function field $L$ finite over $F$ of degree prime to $\ell$, by applying it to a projective closure. Choose finitely many such extensions of degrees with greatest common divisor a power of $p$. By the induction just given each $U(L)$ belongs to $\gen_d$ with these coefficients. Extension and restriction on perfect complexes have composite multiplication by $[L:F]$. A linear combination of the transfers therefore splits $U(F)$ off a finite sum of $U(L)$. No separability of $L/F$ is required.
+\end{remark}
+
+\section{From the aisle to the diagonal}\label{fm:diagonal}
+
+Write $\KH$ for homotopy $K$-theory and $U_{\rm loc}$ for the finitary localizing motive before imposing $\bbA^1$-invariance. The mapping formulas for smooth proper $\A$ are
+\begin{align*}
+    \Map(U_{\rm loc}(\A),U_{\rm loc}(\B))&
+                      \simeq K(\A^\op\otimes_k\B),\\
+    \Map(U(\A),U(\B))&\simeq\KH(\A^\op\otimes_k\B).
+\end{align*}
+We use \cite[Theorem 5.25]{HSS} and \cite[Theorem 2.4]{Ta}. Composition is the pairing by tensor product of kernels. The functor from the first motive category to the second induces $K\to\KH$.
+
+For any smooth proper $\A$ write
+\[
+           E_\A(M)=\KH\big(U(\A^\op)\otimes M\big).
+\]
+On the right we use the colimit-preserving extension of the finitary $\bbA^1$-invariant localizing functor $\KH$ to $\Mot(k)$. In particular $E_\A(U(\B))=\KH(\A^\op\otimes_k\B)$. A map $a\colon U(\A)\to U(\B)$ between smooth proper motives acts by precomposition $E_\B(M)\to E_\A(M)$, using its dual. This is natural in $M$.
+\begin{proposition}\label{fm:lift}
+For $\C$ smooth proper the following are equivalent.
+\begin{enumerate}
+\item $U(\C)\in\gen_d$.
+\item $U(\C)$ is a retract of a finite sum of $U(X)$ for smooth projective $X$ of dimension at most $d$.
+\item Equation~\eqref{fm:fact} holds with $\KH_0$ in place of $K_0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By the mapping formula (ii) and (iii) are equivalent, and (ii) gives (i). Suppose (i). Write $X$ for any of the allowed schemes and use $E_X$ for $E_{\Perf(X)}$. The spectra $E_X(M)$ are connective for all $M\in\gen_d$. Indeed this holds on the generators by regularity of the products and is preserved by extensions and colimits. In particular $E_X(U(\C))$ is connective. Taking opposites and using perfect duality on $X$ shows that $E_\C(U(X))$ is connective as well. Thus $E_\C$ is connective on the entire aisle.
+
+Consider the map
+\begin{equation}\label{fm:surj}
+     \bigoplus_{X,\ a:U(\C)\to U(X)}\pi_0 E_X(M)
+                               \longrightarrow\pi_0 E_\C(M)
+\end{equation}
+given by precomposition, with the maps $a$ taken in degree zero. It is surjective for $M=U(X)$ by using the identity of $U(X)$. Surjectivity is preserved under colimits inside the aisle, since $\pi_0$ preserves colimits of connective spectra. For a triangle $L\to M\to N$ in the aisle, assume surjectivity for $L,N$. Express the image in $\pi_0 E_\C(N)$ of a given class for $M$ by \eqref{fm:surj}. Each coefficient in $\pi_0 E_X(N)$ lifts to $M$, since $\pi_{-1}E_X(L)=0$. Subtract the resulting expression. The difference comes from $L$, so the same argument there finishes the proof of surjectivity. Apply \eqref{fm:surj} to the identity for $M=U(\C)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fm:main}]
+If the diagonal factors in $\KH_0$, Proposition~\ref{fm:lift} and the support filtration \eqref{fm:layer} exhibit $U(\C)$ as a retract of an object with $d+1$ layers of field motives. Layer $i$ uses only fields of transcendence degree $i$. Lemma~\ref{fm:eval} gives the ordered ghost assertion and hence the vanishing in \eqref{fm:tower}. Conversely, vanishing at any finite stage puts $U(\C)$ in $\eff_d$ by the same lemma. Propositions~\ref{fm:aisles} and \ref{fm:lift} give the factorization in $\KH_0$.
+
+Finally all three groups in \eqref{fm:fact} are for smooth proper categories. By \cite[Theorem A]{PI} their $K_0\to\KH_0$ maps are isomorphisms. The comparison preserves composition and identities, proving the statement integrally. The same proof gives the equivalence with the coefficients in Remark~\ref{fm:poschar}.
+\end{proof}
+
+\begin{corollary}\label{fm:infinite}
+Write $I_d$ for the ideal of ghosts for $\{U(F)\mid F\in\fd_d\}$. Either $I_d^{d+1}(U(\C),-)=0$, or there is a nonzero map $a\colon U(\C)\to N$ with $\id_N\in I_d$. In particular
+\[
+          I_d^{d+1}(U(\C),-)=0
+                     \quad\Longleftrightarrow\quad
+          \bigcap_{r\ge1} I_d^r(U(\C),-)=0 .
+\]
+\end{corollary}
+\begin{proof}
+If $U(\C)\in\eff_d$, use Theorem~\ref{fm:main}. Otherwise take the truncation triangle $L\to U(\C)\xrightarrow{a}N$ with $L\in\eff_d$ and $N$ right orthogonal to $\eff_d$. Then $a\ne0$, since otherwise $U(\C)$ would be a retract of $L$. Every map to $N$ is a ghost. Append copies of $\id_N$ to $a$.
+\end{proof}
+
+With all finitely generated fields allowed the same alternative holds with some finite exponent in place of $d+1$. Indeed Proposition~\ref{fm:lift} for all smooth projectives still produces a finite list from the identity class. Take the maximum of their dimensions.
+\section{Maps out of function fields}\label{fm:curve}
+
+Maps \emph{to} $U(F)$ from a smooth proper motive are computed over $F$. The test \eqref{fm:tower} uses maps \emph{from} $U(F)$.
+
+\begin{proposition}\label{fm:curveformula}
+Let $X$ be a smooth projective integral curve, $F=k(X)$ and $\C$ smooth proper. There is a fiber sequence
+\[
+ \Map(U(F),U(\C))\longrightarrow\KH(\C_X)
+             \xrightarrow{\ (\mathrm{res}_x)\ }
+                 \prod_{x\in X^{(1)}}\KH(\C_{k(x)}) .
+\]
+Here $\C_X=\C\otimes_k\Perf(X)$ and $X^{(1)}$ denotes the closed points. In degree zero the image in $K_0(\C_X)$ is exactly the kernel of restriction to all closed points. The ambiguity of a lift is the cokernel of
+\[
+           K_1(\C_X)\longrightarrow\prod_{x\in X^{(1)}}K_1(\C_{k(x)}) .
+\]
+\end{proposition}
+\begin{proof}
+Proposition~\ref{fm:support} gives the triangle
+\[
+        \bigoplus_{x\in X^{(1)}}U(k(x))\xrightarrow{\sum i_{x*}}U(X)
+                    \longrightarrow U(F).
+\]
+Thus a ghost for finite extensions out of $U(X)$ factors through $U(F)$, and a ghost for $F$ kills the result. Now map into $U(\C)$, using the tensor pairing on perfect complexes given by the derived global sections of their tensor product. For this pairing the transpose of $i_{x*}$ is pullback by the projection formula. This gives the indicated restriction maps. Take the long exact sequence and apply \cite{PI} on the smooth proper terms.
+\end{proof}
+
+\begin{corollary}\label{fm:comp}
+Let $\A,\C$ be smooth proper, and suppose $K_{-1}(\A_{k(x)})=0$ at all closed points of $X$. The composites $U(\A)\to U(F)\to U(\C)$ in degree zero are precisely the contractions
+\[
+        b\,a,\qquad a\in K_0(\A^\op_X),\quad b\in K_0(\C_X),
+                            \quad b|_x=0\text{ for every }x\in X^{(1)} .
+\]
+\end{corollary}
+\begin{proof}
+Apply $E_\A$ to the triangle. Since $K_{-1}(\A^\op_{k(x)})\simeq K_{-1}(\A_{k(x)})=0$, the first arrow lifts to $U(X)$. For the second, apply Proposition~\ref{fm:curveformula}. The ambiguity disappears on precomposing with $U(X)\to U(F)$.
+\end{proof}
+
+For $X=\bbP^1$ and algebraically closed $k$, the class $b$ is a multiple of the class of a point with coefficients in $K_0(\C)$ by the projective bundle formula. Thus the above composites already factor through $U(k)$. In fact $U(k(t))$ is a sum of $U(k)$ and suspensions of copies of $U(k)$. This follows by using the affine line, since every closed point pushforward to the affine line is zero by its two-term resolution.
+\section{One field}
+
+\begin{lemma}\label{fm:place}
+Let $L$ be a field of characteristic zero and $Y/L$ a smooth integral variety with an $L$-rational point. Then $U(L)\to U(L(Y))$ has a retraction in $\bbA^1$-localizing motives over $L$, hence over every subfield of $L$.
+\end{lemma}
+\begin{proof}
+For a discrete valuation ring $R$ essentially of finite type over $L$ with fraction field $K$, residue field $l$ and uniformizer $t$, the Gysin triangle gives a boundary $\partial\colon U(K)\to\Sigma U(l)$. One may take the colimit over neighborhoods of the generic point of the divisor, shrinking it to be smooth. Use the class of $t$ to form the map $s_t$ whose suspension is
+\[
+       \Sigma U(K)\xrightarrow{[t]\cdot}U(K)
+                                   \xrightarrow{\partial}\Sigma U(l).
+\]
+The first arrow is multiplication by the class $\Sigma U(L)\to U(K)$ of the unit $t\in K_1(K)$. Choose the boundary sign for which $t$ has residue $1$. The composite $U(L)\to U(K)\to U(l)$ is the structure map. Indeed maps out of $U(L)$ here are computed by $\KH_0(l)=\ZZ$, and the boundary of $[t]$ is the residue module by the sequence for multiplication by $t$.
+
+At the rational point choose a regular system of parameters. Successive initial segments give, after shrinking, a flag of smooth integral subvarieties down to the point. Composing the $s_t$ along the flag gives the retraction. Restriction of scalars induces a functor on motives since it preserves filtered colimits and exact sequences and commutes with adjoining a variable.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fm:one}]
+Every finite tensor product defining $\Omega$ is a domain by geometric integrality. Fix $F$. Well-order the factors beginning with $F$, taking fraction fields of the initial products and unions at limit ordinals. Each successor adjoins the function field of a smooth integral $k$-variety after base change to the preceding field. The variety has a $k$-point, so Lemma~\ref{fm:place} applies.
+
+Construct a coherent retraction to $U(F)$ by transfinite induction. At a successor compose with the new splitting, using the path witnessing that splitting for compatibility. At a limit ordinal the mapping space into $U(F)$ is the limit of the preceding mapping spaces by continuity. Thus the cone extends, and $U(F)$ splits off $U(\Omega)$.
+
+For geometric $\C$ the layers \eqref{fm:layer} for an ambient variety now belong to $\operatorname{Add}(\{U(\Omega)\})$. Apply Lemma~\ref{fm:eval}. Conversely $U(\Omega)$ belongs to the aisle generated by all finitely generated fields by continuity. Finite length puts $U(\C)$ in the same aisle, giving geometricity by \S\ref{fm:diagonal}.
+\end{proof}
+
+\begin{proposition}\label{fm:arith}
+If $k$ has a nontrivial finite separable extension, no single field $K/k$ generates an aisle containing $U(k)$ and $U(L)$ for every finite separable $L/k$, integrally.
+\end{proposition}
+\begin{proof}
+For such an $L$ the spectra $E_k$ and $E_L$ on $U(K)$ are connective, since $K\otimes_k L$ is a product of fields. Thus they are connective throughout the aisle generated by $U(K)$. For any fixed natural transformation between the two functors, surjectivity on $\pi_0$ passes from the generator to its aisle by the colimit and extension argument of Proposition~\ref{fm:lift}.
+
+If $K$ contains a nontrivial finite separable extension $L/k$, transfer from $L$ to $k$ is surjective on $U(K)$ in degree zero, using the $K$ factor of $K\otimes_k L$. On $U(k)$ it is multiplication by $[L:k]$. Otherwise take any nontrivial finite separable $L/k$. Then $K\otimes_k L$ is a field, by linear disjointness from a finite Galois closure. Extension of scalars from $k$ to $L$ is surjective on $U(K)$ in degree zero. It fails to be surjective on $U(L)$, since $L\otimes_k L$ has at least two factors. 
+\end{proof}
+
+One can always use a single commutative algebra for a prescribed family $\fd_d$. Take the unitization over $k$ of the direct sum of the fields with componentwise multiplication. It is the filtered union of the finite unitizations $k\times\prod_{F\in J}F$. The augmentation splits, and the fiber of the augmentation on motives is the direct sum of the $U(F)$ by additivity and continuity. Its motive thus gives the same evaluation test by Lemma~\ref{fm:eval}.
+\begin{thebibliography}{HSS}
+\bibitem[Ch]{Ch} J. D. Christensen, \bibpaper{math/9807071}{Ideals in triangulated categories, phantoms, ghosts and skeleta}
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[HK{\O}]{HKO} M. Hoyois, S. Kelly and P. A. {\O}stv{\ae}r, \bibpaper{1305.5690}{The motivic Steenrod algebra in positive characteristic}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\bibitem[TV]{TV} G. Tabuada and M. Van den Bergh, \bibpaper{1510.04677}{The Gysin triangle via localization and $\bbA^1$-homotopy invariance}
+\end{thebibliography}
+\end{document}

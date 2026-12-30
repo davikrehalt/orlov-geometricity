@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Weights from the first bar section}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ecEuler}{\mathsf E}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Weights from the first bar section}
+\hypersetup{pdftitle={Weights from the first bar section}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+In diagonal dimension one a section on a suitable list defines a derivation of the graded category of all indecomposables. We compute its action on minimal relations, compare it with the Euler derivation and determine the weights paired by Serre duality. The calculations work on every finite enlargement and in arbitrary characteristic.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The three formulas}
+
+Let $\C$ be a smooth proper idempotent-complete $k$-linear stable $\infty$-category of diagonal dimension at most one over an algebraically closed field. Choose the section on a finite generating list $P$ of \cite[\S2]{Orbit}. Enlarge $P$ to any finite list $Q$ of indecomposables, taken without repetitions up to shift. The $E_1$-algebra of maps of their sum has cohomology $R$, with vertex algebra $S$ and radical $J$. Multiplication is in path order. Write $R(X,Y)$ for the graded maps and $\bS$ for the Serre functor. References to shifted vertices use the corresponding homogeneous components.
+
+Use strictly unital minimal transfer \cite[\S3]{Ke}. Write $m=\pm m_3$ with the sign of the length-one part of bar augmentation. The last projection of the section, on the identity of $X$, is
+\[
+        Z_X=\sum x|a|y,\qquad X\xrightarrow{x}P_i
+                    \xrightarrow{a}P_j\xrightarrow{y}X ,
+               \qquad |x|+|a|+|y|=1 .
+\]
+All three entries are radical. Set
+\[
+ c_X=m(Z_X),\qquad \gamma_X=\res c_X,\qquad e_X=1-\gamma_X,\qquad
+ d(f)=c_X f-m(Z_X f)\quad(f\colon X\to Y).
+\]
+Here $\res$ is reduction modulo $J$. In particular $e_X=0$ off $P$. By \cite[Proposition~2.1]{Orbit}, $d$ is a degree-zero derivation, preserves $J$, and acts by $\gamma_X$ on the almost vanishing map from $X$ to $\bS X$.
+
+\begin{mainthm}\label{wd:main}
+For the above data the following assertions hold.
+\begin{enumerate}
+\item The derivation induced by $d$ on the minimal relations
+$\Tor_2^R(S,S)(X,Y)$ is $e_Y\id$.
+\item Put $\ecEuler(f)=|f|f$. Then $\ecEuler-d$ is the linear part of a Hochschild $1$-cocycle with zero constant term. In particular one may choose the ternary operation in the given transfer class to lower the sum of $d$-weights by one.
+\item There are perfect pairings between
+\[
+                       R_w(X,Y)\quad\text{and}\quad
+                       R_{\gamma_X-w}(Y,\bS X)
+\]
+in opposite degrees. Here $R_w$ denotes the generalized eigenspace of $d$ with eigenvalue $w\in k$.
+\end{enumerate}
+\end{mainthm}
+
+For (iii) enlarge the list to include $\bS X$. The pairing is allowed a change of Serre trace by a unit. The assertion about the ternary operation in (ii) uses the original derivation, held fixed under the change of transfer. The weights are additive under multiplication, by the binomial formula. No ordering or lifting of the weights to integers is assumed.
+
+\begin{proof}[Proof of (iii)]
+On $R^0(X,\bS X)$ take the Serre trace after projecting to weight $\gamma_X$. The new functional still takes value one on the almost vanishing map normalized by the old trace. Hence it is obtained from the old one by multiplication by an element of $\End^0(X)$ of residue one, by Serre duality. Such an element is invertible. This gives a perfect pairing which vanishes unless the weights add to $\gamma_X$.
+\end{proof}
+\section{The homotopy and its first components}
+
+We record the ingredients of the two calculations. With shifts on whole lengths the equations are
+\begin{equation}\label{wd:cycle}
+        \sum xa|y=\sum x|ay,\qquad
+                 Z_X f=(-1)^{|f|} f Z_Y .
+\end{equation}
+For homogeneous $u,v,w,t$ the cocycle identity is
+\begin{align}
+ (-1)^{|u|}u m(v,w,t)-m(uv,w,t)+m(u,vw,t) \nonumber\\
+                     {}-m(u,v,wt)+m(u,v,w)t=0 . \label{wd:coc}
+\end{align}
+In particular, setting $d'(f)=f c_Y-m(Z_X f)$, we have
+\begin{equation}\label{wd:derive}
+  d(f)=-\sum_{Z_X}(-1)^{|x|}x\,m(a,y,f),\qquad
+  d'(f)=-(-1)^{|f|}\sum_{Z_Y}m(f,x,a)y .
+\end{equation}
+This follows by applying \eqref{wd:coc} on $Z_X,f$ and $f,Z_Y$.
+
+Use the normalized two-sided bar $B$ with terms $R\otimes_S J^{\otimes_S l}\otimes_S R[l]$. Its first two lengths form $F$. Use cochains with values in $B$, with differential $\partial$ given by the operations on inputs and the bimodule operations on the value with exterior inputs. As recalled in \cite[Lemma~2.1]{Mono}, the identity of $B$ is represented by $\iota(w)=1|w|1$ on a word $w$. Since $B$ augments by an equivalence, we have
+\[
+                             s=\iota-\partial h
+\]
+for a representative $s$ of the section with values in $F$, and a degree $-1$ cochain $h$ with values in $B$. The section on $Q$ is obtained by including the bar on $P$, so the top coefficient is the same $Z$.
+
+We use the following normalization of \cite[Lemma~2.1]{Mono}, applied before any subdivision of slots. For $0\le j\le 2$ the component of $h$ on $j$ inputs has output length at most $j+2$, with top term
+\begin{equation}\label{wd:top}
+                  \pm\, 1|w|x|a|y,\qquad x|a|y\text{ from }Z_{\rm end(w)} .
+\end{equation}
+The slots of $w$ are separate. In unsuspended tensors the rule inside the leading unit is $\id^{\otimes j}\otimes Z$, with the Koszul sign of the degree-one insertion. The remaining sign depends only on $j$. Indeed remove excess highest lengths by ordinary bar exactness, successively in input arities $0,1,2$. At zero inputs the ordinary boundary of the length-two part is $\pm Z$. Apply the left bar contraction which moves the radical first factor inside and prepends the unit. At each subsequent top length the same contraction kills every summand except the left action of the first input. This gives \eqref{wd:top}. Cycles in the choice of primitive are ordinary boundaries, so the changes can be made by cochain boundaries. Equivalently one may do the contraction with degree-zero maps between shifts and move the shifts back by tensor interchange.
+
+We will determine universal signs by the following test. Take the two projectives of the quiver $1\to 2$ and the cone of their nonzero arrow. Call these $A,B,C$ in triangle order. Besides identities their graded maps consist of
+\begin{equation}\label{wd:test}
+                 A\xrightarrow{u} B\xrightarrow{v} C\xrightarrow{w} A[1]
+\end{equation}
+with zero successive products. Any two of the vertices generate and have graded algebra a path algebra on one arrow. The first two bar lengths on such a pair already give the diagonal, since there are no composable inner radical pairs. They give a section with the required radical property on all three vertices. Indeed $Z$ can be nonzero only at the omitted vertex, by the shapes of the three slots with middle arrow on the pair. There $\gamma=1$, since the length-zero term factors through the pair. The product $m$ on the corresponding rotation is therefore a nonzero scalar identity. The derivation is one on the arrow leaving the omitted vertex and zero on the other two, by $J^2=0$.
+\section{Comparison with the Euler operator}
+
+We describe the cochain operation we need. Write $b$ for the bar differential, including the operations with exterior inputs. For a normalized Hochschild cochain $f$ of positive arities, insert $f$ in consecutive inner slots, then perform a single operation consuming the first outer factor and a prefix containing the inserted value. Allow left exterior inputs to this operation. Leave the other inner slots and the last outer factor alone. Denote the resulting endomorphism of the underlying bar by $L_f$. It has cochain degree equal to the Hochschild degree of $f$. Put $f^\#=\varepsilon L_f$, where $\varepsilon$ is bar augmentation. Compositions with a cochain use all decompositions into a middle word and exterior inputs.
+
+\begin{lemma}\label{wd:cap}
+Up to the common sign of the degree conventions,
+\[
+             \partial(f^\#)=(\partial f)^\# .
+\]
+The operation on the right uses at least $r$ inner slots if $\partial f$ has no terms below arity $r$. For $f=\ecEuler$, one has $\ecEuler^\#\iota=\ecEuler$ after fixing the common sign.
+\end{lemma}
+\begin{proof}
+For the differential identity temporarily suspend all entries, marking the two outer factors. Thus $b$ is the sum of the contractions of blocks containing at most one mark, retaining any mark. Exterior strings are included on the corresponding sides. Let $M_f$ be insertion in the interval strictly between the marks. In the graded commutator $[b,M_f]$ the disjoint terms cancel, leaving $M_{\partial f}$ and the two terms $L_f,R_f$ in which the contraction uses the inserted value and one mark, on the left or right respectively. Here $\partial f$ is the commutator with the operations on an unmarked string. The signs are precisely the tensor interchange signs of the suspended maps.
+
+Apply $[b,-]$ again and use $b^2=0$. The terms involving the left mark alone give $[b,L_f]=-L_{\partial f}$ in this convention. Indeed operations at the opposite mark in this commutator are disjoint and cancel. This separation may also be made by keeping only one mark and an unrestricted string to its right, where there is only the left term. These identities descend from unnormalized words since the cochains are normalized and the operations strictly unital. Composing with the closed augmentation proves the first assertion. The length assertion follows from the rule for insertion.
+
+On $\iota$ the first outer unit forces the operation consuming the inserted value to be binary. The last outer unit similarly forces binary augmentation. Thus the only contribution uses $f$ on the entire input. On removing the suspensions this is $f$ up to the common sign, giving the normalization for $\ecEuler$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{wd:main}(ii)]
+The first possible term of $\partial\ecEuler$ has arity three and equals $\pm m$, since $m$ has degree $-1$. Hence $\ecEuler^\#$ is closed on $F$. We get a Hochschild $1$-cocycle $q=\ecEuler^\#s$ and
+\begin{equation}\label{wd:comp}
+          \ecEuler-q=\pm\partial(\ecEuler^\# h)\ \pm(\partial\ecEuler)^\# h .
+\end{equation}
+At zero inputs the last term vanishes by \eqref{wd:top}, and a boundary is zero in that arity by minimality. Thus $q_0=0$.
+
+At one input $f$ the last term can use only the top length of $h_1(f)$. It contracts $f,x,a$, multiplies by the leading unit and augments against $y$. It gives
+\[
+                \pm(-1)^{|f|}\sum_{Z_Y}m(f,x,a)y=\pm d'(f).
+\]
+Indeed the degree-one tensor $Z$ passes $f$ in \eqref{wd:top}, and the ternary contraction is on the prefix, with no preceding nonunit slots. The overall sign is independent of the input. The boundary in \eqref{wd:comp} gives an inner derivation in arity one, as does $d'-d$. Thus $q_1=\ecEuler\pm d$ modulo inner derivations.
+
+In \eqref{wd:test} the sum of the three scalars of $q_1$ on the arrows is zero. Apply the cocycle equation in arity three to the cycle with nonzero scalar product. Its binary terms have zero residue because consecutive products vanish and the two outside arrows are radical. The linear term kills the identity. The scalars of $\ecEuler$ sum to one, as do those of $d$, and an inner derivation contributes zero to the sum. This gives $q_1=\ecEuler-d$ modulo inner derivations in all characteristics. Adding a Hochschild boundary removes the inner derivation.
+
+Finally the arity-three equation says that $[d,m]$ and $[\ecEuler,m]=-m$ agree modulo the ordinary Hochschild boundaries for the binary product. On ordinary cochains of fixed arity and degree the operator $[d,-]$ acts by the output weight minus the sum of the input weights, up to a nilpotent operator on each block. This follows by separating the commuting nilpotent parts on the individual factors. The ordinary differential preserves the generalized weights. Projecting $m$ to weight $-1$ therefore changes it by a normalized boundary. A change of transfer with identity linear part and the corresponding quadratic term realizes this change, by the arity-three morphism equation.
+\end{proof}
+\section{The action on relations}
+
+Identify the minimal relations with
+\[
+                \ker\bigl(J\otimes_R J\xrightarrow{\rm mult}J\bigr)
+\]
+by the ordinary bar resolution. Write $\mu=\res m$. For $t=\sum u\otimes v$ in $J\otimes_S J$ from $i$ to $k$ with $\sum uv=0$, define the following expressions in $J\otimes_R J$. In the second line $j$ is the intermediate vertex for each summand.
+\begin{align*}
+ T_0&=\gamma_k t ,\\
+ T_1&=\sum_{u,v;\,Z_j}(-1)^{|x|}u\otimes x\,\mu(a,y,v),\\
+ T_2&=\sum_{u,v;\,Z_i}(-1)^{|x|+|a|}x\otimes a\,\mu(y,u,v).
+\end{align*}
+We work on representatives until the combination of terms is determined.
+
+\begin{lemma}\label{wd:diff}
+In $J\otimes_R J$ we have
+\[
+                T_2-T_1=\sum d(u)\otimes v+u\otimes d(v).
+\]
+\end{lemma}
+\begin{proof}
+Write $\bar m=m-\mu$. By \eqref{wd:derive}, balancing and then moving $u$ through $Z_j$ by \eqref{wd:cycle}, we have
+\[
+       T_1=-\sum u\otimes d(v)
+                -\sum_{u,v;\,Z_i}(-1)^{|x|}x\otimes\bar m(a,yu,v).
+\]
+The sign in moving $u$ cancels the change in the degree of the first slot. For $T_2$ move the $a$ in the $\bar m$ term to the first factor and use the two faces of \eqref{wd:cycle}. This gives
+\[
+ T_2=\sum_{u,v;\,Z_i}(-1)^{|x|}x\otimes
+        \bigl((-1)^{|a|}a\,m(y,u,v)-\bar m(ay,u,v)\bigr).
+\]
+In the difference the second factors combine by the radical part of \eqref{wd:coc}, since $\sum uv=0$. The additional term besides $\sum u\otimes d(v)$ is
+\[
+                    -\sum(-1)^{|x|}x\otimes m(a,y,u)v
+                         =\sum d(u)\otimes v .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{wd:main}(i)]
+Evaluate $\iota-s=\partial h$ on $t$ in output length two and take residues on the outer factors, working modulo the inner boundaries on pairs. The left side gives $t$. On the right the ordinary faces of a length-three output are zero in this quotient. Binary exterior actions of $u$ or $v$ disappear on taking outer residues, and the input face is zero by $\sum uv=0$. Only one ternary operation on each of the top terms \eqref{wd:top} remains possible. It must include the radical last slot $y$. These are the contractions of $(x,a,y)$, $(a,y,v)$ and $(y,u,v)$ respectively. Thus
+\[
+                         t=\pm T_0\ \pm T_1\ \pm T_2 .
+\]
+In detail, apply $\id\otimes\id\otimes\mu$ after inserting $Z$ after both, between, or before the two inputs. The tensor signs of these three insertions followed by contraction are $1,(-1)^{|x|},(-1)^{|x|+|a|}$, respectively. The remaining signs concern whole lengths as in \eqref{wd:top}.
+
+To determine them use the nonzero relation $u\otimes v$ of \eqref{wd:test}. Omit the end vertex from the generating pair. Then only $T_0=t$ contributes. Omit the initial vertex. Then only $T_2$ contributes, equal to $t$ by Lemma~\ref{wd:diff}. Omitting the middle vertex gives only $T_1=-t$ by the same lemma. Consequently
+\[
+              t=T_0-T_1+T_2=\gamma_k t+(d\otimes1+1\otimes d)t .
+\]
+This proves the scalar formula.
+\end{proof}
+\begin{thebibliography}{Or}
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[Mo]{Mono} \emph{Monomial relations and the diagonal}, companion manuscript, preliminary version.
+\bibitem[Or]{Orbit} \emph{An orbit condition in diagonal dimension one}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

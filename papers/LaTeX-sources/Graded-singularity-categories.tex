@@ -1,0 +1,786 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Cuts in graded singularity categories}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\QQq}{\mathcal Q}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\fd}{\mathrm{fd}}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\QL}{\mathrm{QL}}
+\newcommand{\suppw}{\operatorname{supp}}
+\newcommand{\CCat}{\mathcal C}
+\newcommand{\Sy}{\operatorname{\Omega}}
+\newcommand{\stab}{\underline}
+\newcommand{\KA}{\mathsf K}
+\newcommand{\db}{\mathrm b}
+\newcommand{\ku}{\mathrm{ku}}
+\title[Cuts in graded singularity categories]{Two cuts in a graded singularity category}
+\hypersetup{pdftitle={Two cuts in a graded singularity category}}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $R$ be a finite-dimensional Iwanaga--Gorenstein algebra with an arbitrary $\ZZ$-grading. Assume its semisimple quotient is split. We prove that properness of the graded singularity category implies smoothness. Its Euler lattice is unimodular. At every prime invertible in the field its algebraic $K$-theory with finite coefficients is a finite sum of copies of that of the field, without suspensions. In characteristic zero the category is geometric and its additive motive is a sum of points. Over an arbitrary field it is geometric if and only if its positive Hochschild homology vanishes. The argument uses a comparison of complete resolutions at two different cuts, the resolution of Levy--Sosnilo and the cyclotomic trace.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $k$ be a field. We work with small idempotent-complete $k$-linear stable $\infty$-categories. A category is \emph{proper} if its mapping complexes are perfect over $k$. It is \emph{smooth} if its diagonal bimodule is perfect. Following Orlov \cite[Question 4.4]{Orl} we call a smooth proper category geometric if it is admissible in $\Perf(X)$ for some smooth projective $X/k$.
+
+Let $R=\bigoplus_{a\in\ZZ} R_a$ be a finite-dimensional $k$-algebra of finite left and right injective dimensions over itself. We assume the semisimple quotient split. Write
+\[
+ \D=D^{\db}(\gr R),\qquad \PP=\Perf^{\gr}(R),\qquad
+ q\colon\D\longrightarrow\SSS=\D/\PP .
+\]
+Here $\gr R$ consists of finite-dimensional graded right modules with degree-zero maps. In particular the test for properness includes \emph{all} homological shifts and holds the internal degrees fixed. It can be made on all pairs of graded simples by summing the dimensions of their ordinary graded extensions, as proved in \S\ref{y:res}.
+
+\begin{mainthm}\label{y:main}
+If $\SSS$ is proper, it is smooth. Its Grothendieck group is finite free abelian, and the possibly nonsymmetric Euler form gives an isomorphism
+\[
+                      K_0(\SSS)\xrightarrow{\sim}K_0(\SSS)^\vee.
+\]
+\end{mainthm}
+
+\begin{mainthm}\label{y:kth}
+Under the same assumption $K_i(\SSS)=0$ for $i<0$. Put $r=\rk K_0(\SSS)$. For $m\ge2$ invertible in $k$ a basis of $K_0(\SSS)$ induces an equivalence
+\[
+                        (K(k)/m)^{\oplus r}\xrightarrow{\sim} K(\SSS)/m .
+\]
+Thus over $\CC$ the Bott cofiber with these coefficients is $(H\ZZ/m)^{\oplus r}$ and the Quillen--Lichtenbaum dimension is zero if $r>0$.
+\end{mainthm}
+
+Choose one indecomposable projective cover of each graded simple, indexed by $(a,i)$, where $1\le a\le d$ runs over a set of representatives up to internal translation and $i\in\ZZ$ is the translation. Let $B$ be the ordinary category of these projectives. A module on $B$ will mean a functor on $B^{\op}$. For a region of the grading let $e$ stand for the corresponding collection of vertices. Thus $eBe$ denotes the full subcategory there. For a vertex $u$ we write $B(u,-)$ for a row with first variable held fixed in the bimodule convention, so $B(u,v)=\Hom_B(v,u)$.
+
+For the low half-line $e=\{i<0\}$ consider the condition
+\begin{equation}\label{y:one}
+     B(u,e)\otimes_{eBe}^{\mathbb L} B(e,v)\in\Perf(k)
+                \qquad (u,v\notin e).
+\end{equation}
+Only finitely many tests are required, since $B(u,v)$ has bounded width in the grading. The high half-line condition uses $e=\{i\ge0\}$.
+
+\begin{mainthm}\label{y:geo}
+If $\SSS$ is proper and \eqref{y:one} holds for either half-line, then $\SSS$ is geometric. More precisely,
+\[
+ K_0(\SSS^\op)\otimes_\ZZ K_0(\SSS)\longrightarrow K_0(\SSS^\op\otimes\SSS)
+\]
+is surjective. In this case every additive invariant of $\SSS$ is a sum of $r$ copies of its value on $k$.
+\end{mainthm}
+
+For instance one may use a half-line across which all degree-zero arrows of projectives go in the same direction. The indices can be chosen independently for the different projectives, so this includes gradings which become nonnegative by translating them. The singularity category of a self-injective algebra is the stable category of its finite graded modules. No hypothesis concerning a tilting object in that category enters any of the results.
+
+We can remove \eqref{y:one} in characteristic zero. In positive characteristic we give a criterion involving only the ordinary graded projectives.
+
+\begin{mainthm}\label{y:all}
+Assume $\SSS$ proper. Then the following are equivalent.
+\begin{enumerate}
+ \item $\SSS$ is geometric.
+ \item $\HH_i(\SSS/k)=0$ for $i>0$, with homological indexing.
+ \item Reduction modulo the radical induces an equivalence
+                $\HH(\PP/k)\xrightarrow{\sim}\bigoplus_u k$.
+ \item $K_{-1}(\PP^\op\otimes\D)=0$.
+\end{enumerate}
+In characteristic zero all four conditions hold. In characteristic $p>0$ the cokernel of the exterior product in Theorem~\ref{y:geo} is annihilated by a power of $p$.
+\end{mainthm}
+
+In particular, in characteristic zero $\SSS$ has the additive invariants of $r$ points integrally, including after tensoring with any linear category. In positive characteristic this holds with $p$ inverted. This gives the full height-one Künneth formula at every auxiliary prime, with arbitrary coefficients in linear categories (Corollary~\ref{y:aux}).
+
+\subsection{Outline}
+A complete resolution of an indecomposable object has two ends. Properness forces them to leave each finite interval in opposite directions. Cut the grading at an integer $n$ and retain a finite band of projectives around $n$. There are two ways of doing this. On the derived category we have the subcategory $\D_n$ of complexes with cohomology in the band. On the projectives we have the Verdier quotient $\QQq_n$ killing all other projectives. The former has a length heart. The latter is generated by an object whose endomorphism algebra is connective.
+
+On one orthogonal summand of $\SSS$ we construct a triangle of functors
+\[
+                          q_+ A_n\longrightarrow\id
+                              \longrightarrow G_n T_n .
+\]
+The first term factors through $\D_n$, the last through $\QQq_n$. The other summand has a triangle with the grading reversed. The assertion on $K_0$ as a group already follows. For smoothness, the central calculation is the perfectness of the bimodule of $T_mG_n$ when $m$ is sufficiently far above $n$. We deduce that $G_m T_m G_n T_n$ is represented by a perfect kernel. Expanding the two triangles then proves smoothness. Under \eqref{y:one} the calculation also gives an equality of integral classes. The distinction is explained in \S\ref{y:final}.
+
+There is a second route to the integral equality. Localization on the two factors of the diagonal identifies its obstruction with mixed negative $K$-groups. The reduced Hochschild complex of the graded projectives occurs, up to suspension, as a summand of that of $\SSS$. In characteristic zero Goodwillie's nil-invariance theorem and Kaledin's degeneration theorem force this summand to vanish. To pass back to integral $K$-theory we prove that every smooth proper category has a $c$-structure in the sense of Levy--Sosnilo \cite{LevS}. Their resolution then permits us to apply the Dundas--Goodwillie--McCarthy theorem with coefficients in $\SSS$ itself.
+
+\section{Complete resolutions}\label{y:res}
+
+Finite modules on $B$ are the graded finite modules on $R$ by restricted Yoneda. We use the analogous convention for left modules. The radical of a finite-dimensional $\ZZ$-graded algebra is homogeneous. Indeed the grading action preserves the radical after extension to an infinite purely transcendental field. The radical commutes with that extension by the nilpotence of the radical and semisimplicity of the extended quotient. One may read off the graded pieces by interpolation. The graded simple modules are the translates of finitely many simples with endomorphism field $k$. For clarity, a graded simple over the split semisimple quotient has a graded division algebra of endomorphisms in all internal degrees. It is finite dimensional and hence concentrated in degree zero. The underlying module is thus simple, as its ordinary endomorphisms are the sum of the homogeneous ones. Conversely the semisimple quotient splits as a graded module into graded simples by taking the degree-zero part of any splitting. Lifting homogeneous primitive idempotents in degree zero gives the projectives used above. Fix $w\ge1$ such that
+\begin{equation}\label{y:width}
+                 B((a,i),(b,j))=0\quad\text{for } |i-j|> w .
+\end{equation}
+
+We write $X^*=\RHom_B(X,B)$ for projective duality, with all vertices retained, and $D_k$ for vector space duality. All tensor products and mapping complexes in what follows are derived unless an ordinary construction is specified. Projective duality is an anti-equivalence on bounded derived categories of finite modules on the two sides. We recall the argument. The injective dimension bound gives finite cohomology of the dual, supported at finitely many vertices by a finite initial segment of a projective resolution. Double duality holds on perfect complexes. Approximate any $X$ by a perfect complex with cofiber supported in arbitrarily negative cohomological degrees. The two injective dimension bounds keep its double dual in arbitrarily negative degrees, proving biduality. Both dualities descend to singularity categories. For $D_k$ this uses finite projective dimension of injectives.
+
+We use the graded Buchweitz equivalences \cite[Theorems 2.8 and 2.9]{MY}. In particular the homotopy category of $\SSS$ is the stable category of finite graded Cohen--Macaulay modules, or equivalently the homotopy category of acyclic complexes of finitely generated projectives. These complexes remain acyclic under projective duality. The stable category is already idempotent-complete, by the Krull--Schmidt decomposition of finite modules and locality of the surviving endomorphism rings. Every object has a complete resolution, which we take minimal by removing contractible pairs. In either direction the argument is ordinary projective covering, using the dual for the other direction.
+
+\begin{lemma}\label{y:tate}
+For $X,Y\in\D$ there is a natural cofiber sequence
+\begin{equation}\label{y:cof}
+         Y\otimes_B X^*\longrightarrow\Map_\D(X,Y)
+                             \longrightarrow\Map_{\SSS}(qX,qY).
+\end{equation}
+The first map is evaluation. If $P_X$ is a minimal complete resolution with $\coker(P_X^{-1}\to P_X^0)$ representing $qX$, the last term is computed by the total mapping complex from $P_X$ to a bounded complex representing $Y$.
+\end{lemma}
+\begin{proof}
+For the cofiber sequence one can localize the representable module $\Map_\D(-,Y)$ away from the projectives. The left Kan extension of its restriction to $B$ has value $Y\otimes_B X^*$ at $X$. Its map to the representable is an equivalence on the projectives. The cofiber vanishes there, and the first term as a functor of $X$ is generated under colimits by the represented projectives. Thus the cofiber is the localized representable. This also proves naturality in the stable categories.
+
+For a Cohen--Macaulay module $X$, take the projective resolution ending at $P_X^0$ and the resolution of $X^*$ given by the dual of the other half. The map in \eqref{y:cof} joins the two complexes along the middle differential. Its cone gives the asserted calculation. This suffices for all objects by the equivalence above.
+\end{proof}
+
+\begin{corollary}\label{y:proper}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\SSS$ is proper.
+\item $\D$ is proper.
+\item For each pair of graded simples the sum of the dimensions of their graded extension groups in all degrees is finite.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In \eqref{y:cof} the first complex is bounded above and the second is bounded below, with finite-dimensional terms in cohomology. Thus (i) implies (ii). Under (ii) the first complex is perfect by duality with $\Map_\D(Y,D_k X^*)$. This gives (i). The simples generate $\D$.
+\end{proof}
+
+From now on assume properness. The terms of any minimal bounded-above resolution escape every fixed finite band of vertices as the resolution progresses. Indeed the multiplicities are detected by maps to the simples. The same holds on the left and at both ends of a minimal complete resolution.
+
+\begin{lemma}\label{y:ends}
+For any nonzero indecomposable object of $\SSS$ each end of a minimal complete resolution goes to one of $+\infty,-\infty$ in the internal grading. The two signs are opposite. There is an orthogonal decomposition
+\[
+                           \SSS=\SSS_+\oplus\SSS_- ,
+\]
+the sign indicating the direction of the projectives in cohomological degrees tending to $-\infty$. Projective duality exchanges the two signs on passing to the opposite side.
+\end{lemma}
+\begin{proof}
+Every cycle of a minimal complete resolution is indecomposable. Indeed it represents a shift of the same stable indecomposable. A projective summand of a cycle would split off a contractible pair, since the short exact sequences of cycles are sequences of Cohen--Macaulay modules and the projectives are injective in that exact category. Once a band of width greater than $4w$ is avoided, the projectives on its two sides give disjoint supports. A projective cover of an indecomposable cycle cannot use both, as the cycle would decompose. Two consecutive terms cannot switch sides, by \eqref{y:width} and exactness with minimality. Apply the same argument to the dual.
+
+If two indecomposables have different signs at the negative cohomological end, there are no maps in either direction, even after suspension. Take enough syzygies of both to separate their supports. Duality gives the same assertion if the signs at the other end differ.
+
+Suppose now that both ends go to $+\infty$. There are maps from this object $x$ to homological shifts of simples at arbitrarily high vertices, by minimality and Lemma~\ref{y:tate}. Some summand of the image of each such simple has both signs positive and receives a nonzero map. Up to internal translation there are only finitely many such summands. Their projective duals have complete resolutions bounded below in the internal grading, with the lower bound tending to $+\infty$ under the indicated translations. Here the left vertices are labelled by the same indices as the right vertices, and duality takes the projective at a vertex to the left projective there. Lemma~\ref{y:tate} now rules out the dual maps to $x^*$, which has a fixed finite module representative. Reversing the grading excludes two negative signs.
+
+Orthogonality and decomposition into indecomposables give the assertion. The components are stable since the orthogonal of a collection of objects and all their shifts is stable.
+\end{proof}
+
+Write $q_+$ for projection after $q$. Put $\D_+=q^{-1}(\SSS_+)$. Its quotient by $\PP$ is $\SSS_+$ by full faithfulness of restriction of the Verdier quotient to this full subcategory containing its kernel. In particular a minimal projective resolution of any $X\in\D_+$ eventually uses only arbitrarily high vertices. This follows also by taking a sufficiently high syzygy, which is Cohen--Macaulay. The corresponding resolution of $X^*$ uses only arbitrarily low vertices.
+
+\section{The two categories at a cut}\label{y:window}
+Put $U_n=\{n-w\le i\le n+w\}$ and let $e$ denote its complement. Define
+\[
+ \D_n=\thick_\D\{S_u:u\in U_n\},\qquad
+ \QQq_n=\PP/\thick_\PP\{P_u:u\notin U_n\}
+\]
+using the simple and projective at a vertex $u$. Thus $\D_n$ comprises the objects with cohomology supported in $U_n$. Denote by $Q_n$ the category on the images of the vertices in $\QQq_n$, allowing zero objects. Its category of perfect right modules is $\QQq_n$. Write $u_n\colon B\to Q_n$ for the quotient on the vertices.
+
+We recall some facts about this quotient. There is a natural formula of $B$-bimodules
+\begin{equation}\label{y:qbar}
+ Q_n=\cofib\big(B(-,e)\otimes_{eBe}B(e,-)\longrightarrow B\big),
+\end{equation}
+by the same left Kan extension argument as in Lemma~\ref{y:tate}. Restriction on modules is fully faithful with image the modules zero off the band. In particular left Kan extension back is inverse on that image. The formula shows that $Q_n$ is connective, in the convention $\pi_j=H^{-j}$. It has finite-dimensional homotopy groups in each degree. Indeed the ordinary bar resolution in each degree has only finitely many paths of the given length from any given vertex, by \eqref{y:width}. Its degree-zero category is the ordinary quotient by maps factoring through $e$. The surviving vertices are still indecomposable with the original simple tops. We may work with the single connective algebra on their sum.
+
+\begin{lemma}\label{y:kos}
+Let $L$ be a connective algebra with $\pi_0 L$ finite dimensional. A right module $M$ bounded below in homotopy is perfect if and only if $M\otimes_L V$ is perfect over $k$ for each simple left $\pi_0 L$-module $V$. Moreover $K_0(L)$ is freely generated by the indecomposable projectives lifting those of $\pi_0 L$.
+\end{lemma}
+\begin{proof}
+The semisimple quotient detects the lowest nonzero homotopy group, by ordinary Nakayama with nilpotent radical. In this degree choose projective covers and lift the maps by splitting idempotents on finite free $L$-modules. Finiteness of the tops gives finiteness of the covers. The map from the sum of shifted projectives induces an isomorphism in this lowest degree after tensoring with the semisimple quotient. Taking the cofiber removes that degree without changing the higher groups after this tensor product. Induction on the total dimension proves perfectness. The converse follows on free modules and their thick closure. For $K_0$ the construction gives generation and reduction to the semisimple quotient gives independence.
+\end{proof}
+
+Define functors on $\D$ by
+\[
+       a_n(X)=X\otimes_B Q_n,\qquad
+       b_n(X)=(Q_n\otimes_B X^*)^*_{Q_n},
+\]
+where the outside star is perfect duality on $Q_n$. Both are perfect. In fact in either projective resolution only finitely many terms survive after extension. This argument uses the filtered colimit of the finite brutal truncations of a bounded-above resolution. Evaluation gives $a_n\to b_n$, an equivalence on projectives. We obtain
+\begin{equation}\label{y:tdef}
+     T_n\colon\SSS\to\QQq_n,\qquad T_n qX=\fib(a_n(X)\to b_n(X)).
+\end{equation}
+For any finite left module $V$ supported in the band, regarded also as a left $Q_n$-module, we have
+\begin{equation}\label{y:tc}
+      D_k\big(T_n q X\otimes_{Q_n} V\big)
+                       \simeq \Map_{\SSS}(qX,q D_k V).
+\end{equation}
+Indeed tensor the fiber with $V$ and use perfect duality on the left extension of $X^*$, followed by Lemma~\ref{y:tate}. For the duality in the last step one can compute $\RHom_{B^\op}(X^*,V)$ with the bounded-above resolution of $X^*$, whose terms are finitely generated.
+
+\subsection{Full faithfulness on one summand}
+\begin{proposition}\label{y:ff}
+The restriction $T_n\colon\SSS_+\to\QQq_n$ is fully faithful. As a right $B$-module its value on any object of $\SSS_+$ is supported in the low edge of the band, within $w$ of the omitted low half-line.
+\end{proposition}
+\begin{proof}
+Represent the source by $qX$, where $X$ is a shifted Cohen--Macaulay module taken from sufficiently far in the high tail of a complete resolution. Then $X$ and the terms in its projective resolution are supported above the band, and $X^*$ is likewise supported above the band. For the target $qY$ do the reverse, taking a representative supported below the band with the terms of the resolution of $Y^*$ supported there. Arbitrary internal separation from the band is possible by Lemma~\ref{y:ends}. In particular $a_n X=0$, $b_n Y=0$, and $\Map_\D(X,Y)=0$.
+
+The map on mapping complexes is the map on cofibers in
+\[
+\begin{array}{ccc}
+   Y\otimes_B X^*&\longrightarrow&\Map_\D(X,Y)\\
+   \downarrow &&\downarrow\\
+   Y\otimes_B Q_n\otimes_B X^*&\longrightarrow&
+                       \Map_{\QQq_n}(a_n X,a_n Y).
+\end{array}
+\]
+Indeed the lower left is $\Map_{\QQq_n}(b_n X,a_n Y)$ and the map to the lower right uses evaluation. For general $X$ and fixed $Y$ as chosen, the lower cofiber is $\Map_{\QQq_n}(T_n qX,T_n qY)$. The induced map agrees with that of $T_n$ after precomposition with the representable $\Map_\D(-,Y)$, hence agrees on the localized representable by its universal property.
+
+Both terms on the right vanish for our chosen $X$. The left arrow is an equivalence by \eqref{y:qbar}, since $eBe$ is a disjoint union of two half-lines and the restrictions of $Y,X^*$ use different halves. Finally apply \eqref{y:qbar} to $Y\otimes_B Q_n$. Within the band only the columns meeting the omitted low half-line can contribute.
+\end{proof}
+
+\begin{remark}\label{y:pp}
+Under \eqref{y:one} for the low half-line every value of $T_n$ on $\SSS_+$ is perfect over $k$. Indeed only its evaluations at the low edge can be nonzero. At these vertices evaluation on every representable of $Q_n$ is perfect by \eqref{y:qbar}, \eqref{y:width} and translation of the half-line, so the same holds on every perfect $Q_n$-module.
+\end{remark}
+
+\section{The comparison triangle}\label{y:tri}
+
+Let $I_n$ be the ordinary two-sided ideal of $B$ generated by the vertices with $i\ge n$, and $J_n=B/I_n$. Thus $J_n(u,-)$ is zero high up and representable sufficiently far down. The nontrivial transition is inside $U_n$. The analogous assertions hold for columns.
+On $\D_+$ consider the three functors
+\[
+ L^J(X)=X\otimes_B J_n,\qquad L^I(X)=X\otimes_B I_n,\qquad
+ R^I(X)=\RHom_{B^\op}(X^*,I_n).
+\]
+Their values are in $\D$. A resolution of $X$ eventually uses only projectives annihilated by $J_n$. Apply the triangle $L^I\to\id\to L^J$ for the second functor. For the third use the low tail of the left resolution of $X^*$, on which the columns contributing to $I_n$ vanish.
+
+Evaluation $L^I\to R^I$ is an equivalence on perfect complexes. Its fiber defines
+\[
+       A_n\colon\SSS_+\to\D_n,\qquad A_n q X=\fib(L^I(X)\to R^I(X)).
+\]
+Indeed at a vertex $v$ off the band the column $I_n(-,v)$ is zero or left representable, and evaluation is invertible by biduality. At any vertex one has
+\begin{equation}\label{y:Av}
+        D_k\big((A_n qX)(v)\big)\simeq
+                   \Map_{\SSS}\big(qX,q D_k I_n(-,v)\big).
+\end{equation}
+This is the computation of \eqref{y:tc} with the column in place of $V$.
+
+There is an exact functor $G_n\colon\QQq_n\to\SSS_+$ induced on perfect $B$-modules by
+\[
+               P\longmapsto q_+(P\otimes_B J_n).
+\]
+It kills every omitted vertex. On $\PP$ the boundary for $I_n\to B\to J_n$ also identifies the displayed functor with $q_+(P\otimes_B I_n)[1]$.
+
+\begin{proposition}\label{y:triangle}
+There is a natural cofiber sequence of endofunctors of $\SSS_+$
+\begin{equation}\label{y:triangles}
+            q_+ A_n \longrightarrow\id\longrightarrow B_n,
+                  \qquad B_n=G_nT_n|_{\SSS_+}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+On $\D_+$ there are natural identifications
+\begin{equation}\label{y:ext}
+        q_+ L^J=G_n a_n,\qquad q_+ R^I[1]=G_n b_n .
+\end{equation}
+Here is a verification with the naturality included. Regard values first in $\Ind\SSS_+$. Both sides of the first equality are exact left Kan extensions from the perfect complexes. Indeed the canonical extension at $X$ uses the restricted Yoneda module $X$ on $B$, tensored with the values on the vertices. Resolve $X$ and take the colimit over finite brutal truncations. For $L^J$ and $a_n$ these values stabilize after finitely many terms, since the remaining projectives lie strictly above the band. Thus the colimit computes the indicated functor even after application of the exact functors on compact values. This proves the first equality. Apply the same argument in the opposite category to the projective dual $X^*$, using the low tail. Now the comparison on the perfect terms is the boundary identification for $I_n\to B\to J_n$. This gives the second equality.
+
+Under \eqref{y:ext} the map $G_n(a_n\to b_n)$ is the composite
+\[
+           q_+ L^J\longrightarrow q_+ L^I[1]
+                                   \longrightarrow q_+ R^I[1].
+\]
+To see this it suffices to restrict to $\PP$ by the left Kan extension property of the source. There the map is exactly the boundary identification used for the second equality. Taking fibers of the composite gives
+\[
+           (q_+A_n)q\longrightarrow q_+\longrightarrow B_n q
+                          \qquad\text{on }\D_+ .
+\]
+All terms vanish on $\PP$, so the triangle descends by the universal property of the quotient.
+\end{proof}
+
+At this point $K_0(\SSS_+)$ is a direct summand of
+$K_0(\D_n)\oplus K_0(\QQq_n)$. These groups are finite free by the length heart and Lemma~\ref{y:kos}. Reversing the grading proves the finite freeness in Theorem~\ref{y:main}.
+
+\section{Two separated cuts}\label{y:separate}
+
+\begin{proposition}\label{y:sep}
+Fix $n$. For $m$ sufficiently large the bimodule of $T_m G_n\colon\QQq_n\to\QQq_m$ is
+\begin{equation}\label{y:knm}
+                  K_{nm}=Q_n\otimes_B J_n\otimes_B Q_m .
+\end{equation}
+It is perfect over $Q_n^\op\otimes_k Q_m$.
+\end{proposition}
+\begin{proof}
+For each fixed $Y\in\D$ consider the natural comparison
+\begin{equation}\label{y:compare}
+           T_m q_+Y\longrightarrow T_m qY\longrightarrow a_m(Y).
+\end{equation}
+In this formula use the inclusion of the positive summand in $\SSS$. The comparison is an equivalence for $m$ sufficiently large, depending on $Y$. To prove this, represent the inclusion of the positive summand by a roof in the Verdier quotient. This gives a map $Y'\to Y$ in $\D$ with $Y'\in\D_+$ and $\cofib(Y'\to Y)\in\D_-$. Here $\D_-$ is defined as for the positive sign. The resolutions of $(Y')^*$ and of the cofiber are bounded above in \emph{internal} degree by Lemma~\ref{y:ends}. Thus $b_m(Y')=0$ and $a_m(Y')\to a_m(Y)$ is invertible for all large $m$. Naturality proves the claim.
+
+Use \eqref{y:compare} on the rows of $J_n$. Only finitely many rows are neither projective nor zero. The projective rows are all below the band of $m$ for $m$ large. Thus \eqref{y:compare} gives an equivalence on the entire family for one $m$ and all larger $m$. The restriction of the desired bimodule to $B$ on the left is therefore $J_n\otimes_B Q_m$. Extend back along the quotient, using full faithfulness of restriction, to get \eqref{y:knm}.
+
+This bimodule is connective. Apply Lemma~\ref{y:kos} on the product. As the semisimple quotients are split, the tests are
+\begin{equation}\label{y:tests}
+                     U\otimes_B J_n\otimes_B V
+\end{equation}
+for a simple right module in the band of $n$ and a simple left module in the band of $m$. We claim that $U\otimes_B J_n\in\D$, without any condition on the signs occurring in $qU$. In a minimal projective resolution of $U$ all sufficiently late terms lie outside the band and indeed outside any fixed enlargement of it. There the complex splits termwise into two subcomplexes on opposite sides by \eqref{y:width}. Tensoring with $J_n$ retains the low one and kills the high one. Hence exactness in all sufficiently negative degrees persists. The individual terms have finite support and finite dimension. The claim follows. Now \eqref{y:tests} is perfect over $k$ by duality with the mapping complex to $D_kV$ in the proper category $\D$.
+\end{proof}
+
+We call a bimodule on a proper category $\C$ \emph{elementary} if it has the form
+\[
+              (x,y)\longmapsto\Map_\C(x,a)\otimes_k\Map_\C(b,y).
+\]
+Perfect bimodules are exactly their thick closure. For $F\colon\C\to\C$ use the kernel $(x,y)\mapsto\Map_\C(x,Fy)$.
+
+\begin{proposition}\label{y:w}
+For the same $m,n$ the kernel of $W=B_m B_n$ on $\SSS_+$ is perfect. If $T_n$ takes $\SSS_+$ to perfect complexes over $k$ on every vertex, its kernel calculation also gives
+\[
+                   [W]\in\la[\text{elementary bimodules}]\ra
+\]
+in the Grothendieck group of perfect bimodules.
+\end{proposition}
+\begin{proof}
+The left action of $Q_n$ on $K_{nm}$ factors through a proper connective truncation $R_n=\tau_{\le d} Q_n$ in homotopy degrees, for $d$ sufficiently large. Indeed that action is induced by $G_n$ followed by $T_m$. The endomorphisms of the sum of the images of the vertices under $G_n$ are bounded in homotopy degrees by properness. A map from a connective algebra factors through the connective cover of the target and then, on the source side, through the indicated Postnikov truncation. One may work with matrices on the sum, or retain the vertex idempotents throughout. The truncation is proper by \eqref{y:qbar}.
+
+Consequently there is a retraction of bimodules
+\begin{equation}\label{y:spl}
+             K_{nm}\longrightarrow R_n\otimes_{Q_n}K_{nm}
+                              \longrightarrow K_{nm}
+\end{equation}
+by the unit and the action. Compose with $T_n$ on the input and $G_m$ on the output, allowing arbitrary modules in the intermediate calculation. On the middle term this operation uses
+\[
+       x\longmapsto T_n(x)\otimes_{Q_n}R_n
+\]
+on the input. Each of its vertex evaluations is a covariant representable functor on $\SSS_+$. Indeed each column of $R_n$ is a finite left $Q_n$-module. By the bounded Postnikov filtration and ordinary composition series it is built from simple left modules, for which we have \eqref{y:tc}. In the covariant convention, writing $q^\ell$ for the quotient on left modules, Lemma~\ref{y:tate} and biduality give directly
+\begin{equation}\label{y:repr}
+ \begin{aligned}
+  T_n qX\otimes_{Q_n} V
+     &=\fib\big(X\otimes_B V\to\RHom_{B^\op}(X^*,V)\big)\\
+     &\simeq\Map_{\SSS^\ell}(q^\ell X^*,q^\ell V)[-1]
+       \simeq \Map_{\SSS}(q(V^*),qX)[-1]
+ \end{aligned}
+\end{equation}
+for each finite left module $V$ supported in the band. Restricting to an orthogonal summand preserves representability. The same calculation applies to $(A_n qX)(v)$ with $I_n(-,v)$ in place of $V$, using its fiber formula before \eqref{y:Av}.
+
+Apply now a finite perfect construction of $K_{nm}$ from exterior products of representables. With the preceding input and output, each such product gives an elementary bimodule. Thus the middle term in \eqref{y:spl} gives a perfect kernel, and the retraction proves perfectness for $W$.
+
+For the last assertion one can omit $R_n$ if the input evaluations $T_n(x)(v)$ are perfect over $k$ and representable as covariant functors. We will apply this after proving smoothness, which implies this representability. The representability needed here follows at the end of \S\ref{y:smooth}. The class of $K_{nm}$ is an integral sum of classes of exterior products by Lemma~\ref{y:kos} on the product. With those input evaluations, this equality gives the assertion directly.
+\end{proof}
+
+\section{Smoothness}\label{y:smooth}
+We give a finite dévissage for the terms involving $\D_n$.
+
+\begin{lemma}\label{y:pos}
+Let $E$ be an $E_1$-algebra in $\operatorname{Mod}_k$ with $H^{<0}(E)=0$ and $H^0(E)=k^s$. Any right $E$-module with perfect underlying complex is obtained by finitely many extensions of shifts of the modules concentrated in degree zero with cohomology simple over $H^0(E)$. Each such simple module exists and is unique up to equivalence.
+\end{lemma}
+\begin{proof}
+Lift the vertex idempotents by taking summands of the free module. Start with the summand for one vertex. Iteratively take the cofiber of the following map from a sum of shifted projectives. For each basis element in $H^j$ at a vertex, $j>0$, take the corresponding projective shifted by $-j$. These maps are jointly surjective in positive degrees and an isomorphism in degree one. Each cofiber leaves degrees $\le0$ unchanged and kills the transition on positive cohomology. The colimit is concentrated in degree zero.
+
+For a module with cohomology in degrees $\le0$, any chosen element of its zeroth cohomology at the vertex extends to a map from the colimit. At each stage the composite from the added projectives is null by vanishing in positive degrees, so one can choose successive extensions. This proves uniqueness for the simple, and, by lifting a basis in the highest nonvanishing degree of a finite module, removes that degree by taking a cofiber. Descend by induction.
+\end{proof}
+
+Apply the lemma to the endomorphism algebra of the sum of the simples in $\D_n$, or to its opposite. The vertex evaluations on $\D_n$ and their vector space duals give the simple modules of the lemma. One can also take a tensor product of two such categories, since the endomorphism algebra on the exterior products satisfies the same conditions by Künneth. We obtain two consequences.
+\begin{enumerate}
+\item A perfect-complex-valued exact functor on $\D_n$, in either variance, is built by finite extensions and shifts from vertex evaluations in that variance.
+\item A perfect-complex-valued biexact functor on two such categories is built in the same manner from exterior products of evaluations.
+\end{enumerate}
+Here opposite algebras have the same cohomological bounds. The two categories may also come from opposite sides of $B$. Pullback by $A_n$ in any variable takes the corresponding evaluations to representables, by \eqref{y:Av} and \eqref{y:repr}.
+
+\begin{theorem}\label{y:sm}
+The diagonal of $\SSS$ is perfect.
+\end{theorem}
+\begin{proof}
+It suffices to treat $\C=\SSS_+$. By \eqref{y:triangles} the identity is obtained by extensions from endofunctors of the form
+\begin{equation}\label{y:pieces}
+                      W,\qquad F A_j
+\end{equation}
+for two indices $j$, where $F\colon\D_j\to\C$ is exact. Indeed compose the two maps $\id\to B_n\to B_m B_n$ and take fibers. The kernel of $W$ is perfect by Proposition~\ref{y:w}.
+
+For the source variable apply the very same construction to $\C^\op$, identified by projective duality with the negative summand on the left. Reverse the grading on that side. Thus we have pieces $W'$ and $F'A'_i$ on $\C^\op$. Expand $\Map_\C(x,y)$ in the two variables. The term with two pieces of the second type is the pullback of the perfect-complex-valued pairing
+\[
+                  (p,q')\longmapsto\Map_\C(F'p,Fq')
+\]
+on the two band categories, interpreting the first value in $\C^\op$. It is perfect by the lemma and the representability of the evaluations after pullback.
+
+For clarity one can first insert the two types of pieces in the target alone. The $W$ term is already perfect. In the remaining terms insert the pieces on the source side. For a source piece $W'$ we restrict the perfect kernel $\Map_\C(W'x,y)$ in $y$ along $F A_j$. For an elementary bimodule this uses the finite-valued functor $\Map_\C(b,F(-))$ on $\D_j$. After pullback by $A_j$ it is representable by the one-variable calculation. Restriction therefore preserves perfectness here, proving the theorem.
+\end{proof}
+
+In particular every finite-valued module on $\SSS$ is perfect, by tensoring it with a finite perfect presentation of the diagonal. This is representability since $\SSS$ is idempotent-complete. This observation completes the last assertion of Proposition~\ref{y:w} whenever its additional hypothesis holds.
+
+\section{The Euler pairing and the graded Cartan matrix}\label{y:euler}
+
+Let $V$ be the direct sum of one copy of $\ZZ$ for every vertex and let $t$ translate the indices upward by one. Use bases of indecomposable projectives and simples, respectively, to write
+\[
+ K_0(\PP)=V,\qquad K_0(\D)=V,\qquad
+ C\colon V\longrightarrow V
+\]
+for the map induced by inclusion. It is the graded Cartan matrix over $\Lambda=\ZZ[t,t^{-1}]$ on $\Lambda^d$. Its cokernel is $M=K_0(\SSS)$, since the quotient was already idempotent-complete. Let $V_+$ and $V_-$ be the groups of integer tuples indexed by vertices with support bounded below and bounded above, respectively. Let $\widehat V$ be the group of all tuples. The same matrix acts on all three groups by finite sums in each row.
+
+\begin{lemma}\label{y:cartan}
+The map $C$ is injective and is invertible on $V_+$ and on $V_-$. The formula
+\begin{equation}\label{y:diff}
+       [v]\longmapsto C_+^{-1}v-C_-^{-1}v
+\end{equation}
+gives an isomorphism from $M$ to $\ker(C\colon\widehat V\to\widehat V)$.
+\end{lemma}
+\begin{proof}
+Translation acts by an integral automorphism of the finite free group $M$. Its characteristic polynomial $p$ is monic with unit constant term. Hence $p V\subset C V$. Lifting the images of a basis gives $C D=p\,\id$ for a matrix $D$ over $\Lambda$. In particular $C$ is injective, by the fraction field calculation. The polynomial is invertible in both rings of one-sided Laurent series, so $C$ is invertible on both groups. Apply the kernel and cokernel sequence to
+\[
+              0\longrightarrow V\longrightarrow V_+\oplus V_-
+                        \longrightarrow\widehat V\longrightarrow0 ,
+\]
+with difference as the last arrow.
+\end{proof}
+
+For $v$ the class of $X\in\D_+$, its projective resolution gives $C_+^{-1}v$ by the alternating multiplicities of projectives. Indeed the complex escapes to high vertices and its class can be computed one vertex at a time by exactness. The dual of the left resolution of $X^*$ gives $C_-^{-1}v$, by biduality. Evaluating the two series at the vertex of a simple $S_u$ gives
+\begin{equation}\label{y:entries}
+        (C_+^{-1}v)_u=\chi\Map_\D(X,S_u),\qquad
+        (C_-^{-1}v)_u=\chi(S_u\otimes_B X^*).
+\end{equation}
+The difference is $\chi_{\SSS}(qX,q S_u)$ by \eqref{y:cof}. For $X\in\D_-$ the two expansions are interchanged. This uses the sign of the surviving object, with no assumption that a simple has just one sign after passage to the quotient.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{y:main}]
+Let $\sigma$ be $+1$ on the positive summand of $M$ and $-1$ on the negative. The map $\lambda\colon M\to\widehat V$ given by the Euler pairings against $q S_u$ is \eqref{y:diff} composed with $\sigma$. Its image lies in $\ker C^{\mathsf t}$, where transposition here uses the infinite integer matrix. This latter kernel is $M^\vee$. By Lemma~\ref{y:cartan}, the image has the same rank as $M^\vee$ and is saturated in $\widehat V$, being the kernel of a map to a torsion-free group. It therefore equals $M^\vee$. Smoothness is Theorem~\ref{y:sm}.
+\end{proof}
+
+One can in particular read the rank $r$ as the difference between the highest and lowest powers of $t$ occurring in $\det C(t)$. This follows by the elementary divisor theorem over $\QQ[t,t^{-1}]$. The two extreme coefficients of the determinant are units since it divides $p^d$ in $\Lambda$.
+
+\section{Algebraic \texorpdfstring{$K$}{K}-theory}\label{y:K}
+
+Use nonconnective algebraic $K$-theory. The map
+\[
+                 \bigoplus_{u}K(k)\longrightarrow K(\D)
+\]
+from the simples is an equivalence. This follows from the theorem of the heart and dévissage \cite{BaK,Qu}, with negative vanishing for the noetherian heart \cite{AGH}. Also $K_{<0}(\PP)=0$. Indeed $\PP$ is the filtered union indexed by finite collections of projectives, each giving the perfect category of a finite-dimensional ordinary algebra. Use nil-invariance of negative $K$-theory and vanishing for the semisimple quotient.
+
+There is a split inclusion
+\[
+             \iota\colon\bigoplus_u K(k)\longrightarrow K(\PP)
+\]
+given by the projectives, split by reduction modulo the radical. Write $N$ for the complementary summand. The composite to $K(\D)$ is $C$ on the first summand and zero on $N$. For the latter assertion filter each projective by its ordinary radical powers, functorially for all maps of projectives. On associated graded the source action factors through reduction modulo the radical. The resulting exact functors out of the split exact category compute the map on $K$-theory by additivity. Equivalently one may apply the filtration to the bimodule $B$ on all vertices, with its rows regarded as objects of $\D$.
+
+\begin{proposition}\label{y:split}
+Choose any integral basis of $M$ and lifts to $V$. There is an equivalence of $K(k)$-modules
+\begin{equation}\label{y:kspl}
+                  K(\SSS)\simeq K(k)^{\oplus r}\oplus\Sigma N
+\end{equation}
+with the first inclusion given by the basis. Here $N$ is connective with $\pi_0N=0$.
+\end{proposition}
+\begin{proof}
+Use localization and the split exact sequence of abelian groups
+$0\to V\xrightarrow{C}V\to M\to0$. All maps of free groups used in the splitting give the same matrices of maps of $K(k)$-modules, since each column has finite support. The assertion on $\pi_0$ follows from the projective basis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{y:kth}]
+The negative vanishing follows at once. For each prime $\ell$ invertible in $k$ reduction modulo the radical on each finite collection of projectives gives an equivalence in $K$-theory modulo $\ell$. For example the automorphism groups surject with kernels filtered by additive $k$-spaces, acyclic in reduced mod $\ell$ homology. Lifting idempotents gives the bijection on isomorphism classes. Apply group completion to these split exact categories, and use negative vanishing. Hence $N/m=0$ by the filtered colimit and primary decomposition, proving the assertion. Over $\CC$, $K(\CC)/m\simeq\ku/m$ compatibly with Bott periodicity by finite-coefficient comparison \cite{AH,Bl}. This yields the last claim with the convention of \cite{Wei}.
+\end{proof}
+
+In particular at any auxiliary prime $\ell$ the height-one localization of $K(\SSS)$ is free of rank $r$ over the localized $K$-theory of the field. Moreover the basis map and its Euler-dual retraction exhibit the tensor product comparison at height one as a split inclusion for $\SSS$ and any linear category, since the composite on each summand is the identity by the Euler calculation. Surjectivity will follow in Corollary~\ref{y:aux}.
+
+\section{The integral diagonal}\label{y:final}
+
+For a smooth proper $\C$ define
+\[
+    \mathfrak R_\C=
+    K_0\Fun_k(\C,\C)\big/\la [x\mapsto \Map_\C(a,x)\otimes_k b]\ra .
+\]
+This is a quotient ring, since precomposition and postcomposition preserve the subgroup by representability on $\C$. Kernel duality identifies the denominator with the image of the exterior product. Adjoint functors give an anti-automorphism denoted by $\dagger$, using right adjoints. Its square is conjugation by the Serre functor.
+
+\begin{proposition}\label{y:e}
+Let $\C=\SSS_+$. In $\mathfrak R_\C$ there are two complementary central idempotents
+\[
+                      e=[q_+ A_n],\qquad f=[G_n T_n],
+                 \qquad e^\dagger=f .
+\]
+They are independent of $n$. In particular $[W]=f$ for any two cuts as in Proposition~\ref{y:sep}.
+\end{proposition}
+\begin{proof}
+Let $I$ be the two-sided ideal generated by the $[q_+ A_n]$ and $J$ the one generated by the $[G_n T_n]$. We have
+\begin{equation}\label{y:ann}
+                I^\dagger I=0,\qquad J^\dagger J=0 .
+\end{equation}
+Indeed for two factors $P,Q$ of the first type, allowing arbitrary compositions on either side, the kernel of $P^\dagger Q$ is $(x,y)\mapsto\Map_\C(Px,Qy)$. Its class is elementary up to sums and differences by the two-variable dévissage in \S\ref{y:smooth}, with arbitrary precompositions allowed by smoothness. This gives $I^\dagger I=0$.
+
+For the second type the pairing to restrict is $\Map_\C(G_n(-),G_m(-))$, allowing postcompositions on the two functors. This is a finite-valued module on a product of two connective categories, a perfect complex at the sum of the vertices. Its bounded Postnikov filtration followed by ordinary dévissage gives the classes of pairs of simples. Restrict along $T_n,T_m$ and use \eqref{y:tc} and \eqref{y:repr}. This proves $J^\dagger J=0$.
+
+Since $1=e+f$, we have $I+J=I^\dagger+J^\dagger=\mathfrak R_\C$. The intersection $I\cap J$ is killed on the left by the entire ring, so it is zero. Thus $I,J$ are complementary ring factors with identities $e,f$, which are central and independent of the cut. Moreover $I^\dagger\subset J$ and $J^\dagger\subset I$ by the displayed annihilations in the order just proved. Equality follows by the sum statement, giving both orders of \eqref{y:ann} and the assertion on adjoints. Now $[W]=f^2=f$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{y:geo}]
+Assume first the low half-line condition. Proposition~\ref{y:ff} and Remark~\ref{y:pp} give the extra hypothesis in Proposition~\ref{y:w}. Hence $f=0$, so also $e=0$. We conclude that $\mathfrak R_{\SSS_+}=0$. The same argument on the left with the same indices applies to the projective dual of $\SSS_-$. The low half-line condition for $B^\op$ is precisely that for $B$, by symmetry of the two variables of \eqref{y:one}. The argument for the high half-line just reverses the grading.
+
+Thus on the sum the identity is an integral combination of functors through $\Perf(k)$. The assertion on all kernels follows by composition. Apply the integral criterion \cite[Theorem 2.1]{Int} to obtain geometricity.
+
+For the assertion on additive invariants choose an integral basis and its dual under the Euler form. They define inverse maps between $\SSS$ and $r$ copies of $\Perf(k)$ with morphisms given by classes of kernels. Indeed the composite on the sum of points is the identity matrix. The composite on $\SSS$ induces the identity on $K_0$, and classes of elementary kernels are distinguished as sums by their action on $K_0$, by unimodularity. Additivity sends these equalities to equalities of maps.
+\end{proof}
+
+\begin{remark}\label{y:gap}
+For a general cut the first assertion of Proposition~\ref{y:w} uses a retraction. The two occurrences of the connective algebra $Q_n$ in the middle term of \eqref{y:spl} have been separated by a proper truncation. Without the extra hypothesis the raw evaluations of $T_n$ at the vertices may be unbounded. A relation in $K_0(Q_n^\op\otimes Q_m)$ therefore need not give a relation in the Grothendieck group of perfect kernels after the substitution. Thus the preceding direct argument gives no general exterior product statement. We next show that in this problem the exterior product assertion is actually necessary for geometricity.
+\end{remark}
+
+\section{A single negative group}\label{y:mixed}
+
+The distinction between factorization through points and factorization through schemes can in fact be removed in this problem. For a category $\T$ admitting a bounded $t$-structure one has
+\begin{equation}\label{y:dev}
+  K_0(\T)\otimes_\ZZ K_0(\D)\longrightarrow K_0(\T\otimes\D)
+                         \quad\text{is surjective}.
+\end{equation}
+To see this, induce from the sum over the vertices of copies of $\T$, using exterior product with the simples. Its restriction to the heart is fully faithful on mapping spaces by the absence of negative extensions and the split simple endomorphism fields. Its image generates up to summands. Apply \cite[Theorem 1.3]{BLco}. This also gives $K_{-1}(\T\otimes\D)=0$. If the original heart is noetherian, this is an equivalence on all $K$-groups with the indicated sum. Indeed the new heart is noetherian by its finite extension description, and one applies \cite{AGH}.
+
+For the last noetherian assertion, a finite extension of objects obeying the ascending chain condition does so again. It suffices to check the condition on the objects $T\boxtimes S_i$. Given a nonzero quotient of $T\boxtimes S_i$, any last constituent $U\boxtimes S_j$ gives an epimorphism $T\boxtimes S_i\to U\boxtimes S_j$. Then $j=i$, and the map is induced by an epimorphism $T\to U$ in the old heart. Its kernel is the exterior product of the old kernel with $S_i$. Continuing through the filtration shows that every subobject is such an exterior product, compatibly with inclusion.
+
+\begin{theorem}\label{y:criterion}
+Under the hypotheses of Theorem~\ref{y:main} the following conditions are equivalent.
+\begin{enumerate}
+\item $\SSS$ is geometric.
+\item There are exact linear functors $\SSS\to\T\to\SSS$ whose composite is the identity, with $\T$ admitting a bounded $t$-structure.
+\item $K_{-1}(\PP^\op\otimes\D)=0$.
+\item $\mathfrak R_{\SSS}=0$.
+\end{enumerate}
+In fact there is an isomorphism of abelian groups
+\begin{equation}\label{y:pair}
+       \mathfrak R_{\SSS}\simeq
+        K_{-1}(\PP^\op\otimes\D)\oplus K_{-1}(\D^\op\otimes\PP).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use localization in the first variable and \eqref{y:dev} for $\T=\D^\op$. It gives
+\begin{equation}\label{y:boundary}
+ K_0(\SSS^\op\otimes\D)/\la\text{exterior products}\ra
+                       \simeq K_{-1}(\PP^\op\otimes\D).
+\end{equation}
+Indeed every exterior product lifts from $\D^\op\otimes\D$ by surjectivity on $K_0$ for the quotient. Thus (ii) implies (iii) by \eqref{y:dev} applied to the opposite of $\T$. For (iii) implies (iv) use
+$\Fun_k(\SSS,\D)\simeq\SSS^\op\otimes\D$. It follows that every endofunctor factoring through $\D$ has class a sum of elementary classes. This kills $e$ on each sign summand in Proposition~\ref{y:e}, hence also $f$. Here for the negative summand one simply reverses the grading on $B$. The identity on the sum is therefore elementary up to integral linear combinations. This proves (iv). Apply \cite[Theorem 2.1]{Int} to obtain (i), which gives (ii) by admissibility.
+
+For the group formula, both boundaries of $K_0(\SSS^\op\otimes\SSS)$ kill exterior products. The targets are
+\[
+ K_{-1}(\PP^\op\otimes\SSS)\simeq K_{-1}(\PP^\op\otimes\D),
+ \qquad
+ K_{-1}(\SSS^\op\otimes\PP)\simeq K_{-1}(\D^\op\otimes\PP).
+\]
+These identifications use $K_{-1}=K_{-2}=0$ on $\PP^\op\otimes\PP$, a filtered union of perfect categories of finite-dimensional algebras. On the image of $K_0(\SSS^\op\otimes\D)$ the second boundary is zero and the first is precisely \eqref{y:boundary} after taking the quotient by exterior products. Use the reversed assertion on $K_0(\D^\op\otimes\SSS)$ for surjectivity of the pair. A class with both boundaries zero lifts to $K_0(\SSS^\op\otimes\D)$ by the second vanishing, and its lift is a sum of exterior products by the first. This proves \eqref{y:pair}.
+\end{proof}
+
+Thus a nonzero element of the mixed negative group would obstruct geometricity even though $K_{-1}(\SSS)$ itself vanishes. The group in (iii) is formed using the full category of graded projectives, with all translates, and the full bounded category of graded modules.
+
+\section{Smooth categories and connective algebras}\label{y:conn}
+
+We include a general observation. Here \emph{bounded below} refers to homotopy groups. For a linear category $\T$ and a class $V$ of its objects, let $\Ind(V)$ denote the full subcategory of $\Ind(\T)$ consisting of filtered colimits of objects of $V$.
+
+\begin{proposition}\label{y:ls}
+Let $\T$ be smooth and let it admit a generator $g$ with $\End(g)$ bounded below. Then $\T$ admits a $c$-structure of finite width in the sense of Levy--Sosnilo \cite{LevS}. In particular, if a localizing invariant of $k$-linear categories vanishes on perfect categories of connective $k$-algebras, it vanishes on $\T$.
+\end{proposition}
+
+\begin{proof}
+Let $\T_{\le0}$ be the closure of $g$ under finite limits, extensions and retracts. In the weight structure it generates on $\Ind(\T)$ the condition $x\in\Ind(\T)_{w\ge0}$ is
+\[
+                       \Map(g,x)\text{ is connective}.
+\]
+Indeed one tests orthogonality against the negative suspensions of $g$. This is a pre-$c$-structure. To see boundedness on the compacts it suffices to check the generator, where the lower bound is the hypothesis.
+
+There is an integer $a\ge0$ for which the identity bimodule is obtained by finite sums, extensions and retracts from
+\[
+               \big(\Map(g,-)\otimes_k g\big)[j],\qquad j\ge-a .
+\]
+In fact the exterior product of the generator with its opposite generates all perfect bimodules. In a finite construction one moves suspensions to the generators, writing a cofiber as an extension. For the indicated $a$, let $V\subset\T$ be the closure of the $g[j]$, $j\ge-a$, under finite sums, extensions and retracts.
+
+We claim that
+\[
+                \Ind(\T)_{w\ge0}\subset\Ind(V).
+\]
+The right side is closed under extensions and retracts. For extensions, a map from a compact term of a filtered presentation to a suspension of a filtered colimit factors through a finite stage. Consequently an extension of such a compact term by an object of $\Ind(V)$ is a filtered colimit of extensions in $V$. Pulling back an extension along a filtered presentation of its quotient proves the general assertion. Closure under retracts follows from closure under filtered colimits, by splitting an idempotent by its telescope.
+
+Now evaluate the finite construction of the diagonal at $x\in\Ind(\T)_{w\ge0}$. A connective complex over a field is a sum of nonnegative suspensions of $k$. Each term $\Map(g,x)\otimes_k g[j]$ therefore belongs to $\Ind(V)$, proving the claim. If $\End(g)$ is $(-b)$-connective, $b\ge0$, then
+\[
+                         V\subset\Ind(\T)_{w\ge-a-b}.
+\]
+In particular all transitions in these filtered presentations kill weights $\le-a-b-1$. This is \cite[Definition 3.4]{LevS}.
+
+By \cite[Theorem 3.11 and Corollary 3.17]{LevS} one can now pass by finitely many localization sequences to bounded weighted categories. We spell out why one may use linear invariants here. Each step includes the category in the full subcategory of weight-bounded, $\kappa$-compact objects of its Ind-category, for a sufficiently large uncountable regular cardinal $\kappa$, and takes the Verdier quotient. The middle category is a stable full subcategory closed under the action of $\Perf(k)$. The inclusion and quotient are $k$-linear. The middle terms and the final term have bounded weight structures and generators in their weight hearts, hence are perfect categories of connective $k$-algebras. Alternatively for an invariant commuting with filtered colimits one can take all finite sums of objects of each weight heart. Applying localization successively proves the result.
+\end{proof}
+
+In particular the proposition applies to all smooth proper categories. The existence of a generator in that case follows by taking the sum of the finitely many output objects in a construction of the diagonal.
+
+\begin{corollary}\label{y:dgm}
+Let $A\to A'$ be a map of connective $k$-algebras, surjective on $\pi_0$ with nilpotent kernel there. For $\T$ as in Proposition~\ref{y:ls}, cyclotomic trace induces an equivalence
+\[
+ \fib\big(K(A\otimes_k\T)\to K(A'\otimes_k\T)\big)
+   \xrightarrow{\ \sim\ }
+ \fib\big(\mathrm{TC}(A\otimes_k\T)\to\mathrm{TC}(A'\otimes_k\T)\big).
+\]
+Here tensoring with an algebra means tensoring with its perfect category. When $\operatorname{char}(k)=p>0$ the left side vanishes after inverting $p$.
+\end{corollary}
+
+\begin{proof}
+Take the fiber of the displayed transformation. It is localizing, since both nonconnective $K$-theory and topological cyclic homology are exact for localization sequences. For $\T=\Perf(L)$ with $L$ connective, $A\otimes_k L\to A'\otimes_k L$ has the same surjectivity and nilpotence properties on $\pi_0$. Apply the Dundas--Goodwillie--McCarthy theorem \cite[Theorem 1.1.1]{Rask}, with nil-invariance of negative $K$-groups of ordinary rings and their computation on $\pi_0$ for connective algebras. Now apply Proposition~\ref{y:ls}. No commutation of $\mathrm{TC}$ with filtered colimits is needed.
+
+In positive characteristic apply the proposition also to relative $K$-theory with $p$ inverted. For a connective algebra $U$ over $k$, passage to $\pi_0 U$ has no effect on $K[1/p]$. Indeed the higher homotopy groups of $\mathrm{GL}_n(U)$ at the identity are $k$-vector spaces, so its connected component is acyclic in reduced homology with coefficients $\ZZ[1/p]$, by the Postnikov tower. For a nilpotent extension on $\pi_0$ the kernels on general linear groups have filtrations with additive $k$-spaces as quotients. Thus both comparisons induce homology isomorphisms with these coefficients on the stable classifying spaces. The plus construction and the unchanged $K_0$ give the assertion on connective $K$-theory. To justify the passage to spectra, a homology equivalence on the infinite loop spaces with isomorphic components gives one on their iterated deloopings by the bar construction. Homology detects equivalences of bounded below spectra after inverting $p$. The negative groups compare integrally as above.
+\end{proof}
+
+\section{A Hochschild criterion}\label{y:hoch}
+
+Write $\overline B$ for the category on the same vertices obtained by quotienting out the radical. Put
+\[
+       H=\fib\big(\HH(\PP/k)\to\HH(\Perf(\overline B)/k)\big),
+       \qquad \HH_i=\pi_i\HH .
+\]
+It is important here that one takes all the vertices before computing the obstruction. In particular vanishing for each finite corner is not required.
+
+\begin{lemma}\label{y:sus}
+There is a splitting of complexes with circle action exhibiting $\Sigma H$ as a summand of $\HH(\SSS/k)$. On homotopy groups
+\[
+                     \pi_{i-1} H\xrightarrow{\sim}\HH_i(\SSS/k)
+                                         \qquad (i>0).
+\]
+\end{lemma}
+\begin{proof}
+The map $\HH(\PP/k)\to\HH(\D/k)$ kills $H$ as a morphism of complexes with circle action. Indeed filter the functor on the projectives by the radical powers, as in \S\ref{y:K}. The filtration is finite even on the entire category, since it comes from $R$. Every successive quotient factors through $\Perf(\overline B)$, and additivity applies with the circle action retained. Reduction onto $\overline B$ is split by the vertices. Hochschild localization gives the desired summand.
+
+To check the second statement, $\HH(\D/k)$ has no positive homotopy. For a finite collection of simples compute the Hochschild complex of the subcategory they generate using the algebra on their sum. Its cohomology is in nonnegative cohomological degrees and in degree zero is the product $L$ of the vertex fields. Use the normalized cyclic bar relative to $L$, which computes the ordinary Hochschild complex over $k$ since $L$ is split semisimple. With $s$ bars the $s$ reduced factors are in homotopy degrees $\le-1$, so even after suspension by $s$ the contribution is in degrees $\le0$. Take the filtered colimit. On the vertex summand $\bigoplus k$ of $\HH(\PP/k)$ the map to $\HH_0(\D/k)$ is injective. Composing with all evaluations gives the Cartan matrix over $k$, injective by the split exact sequence of \S\ref{y:K}. This proves the assertion by the localization sequence.
+\end{proof}
+
+\subsection{An ordinary nilpotent extension}
+
+Let $B_{\rm f}$ denote the nonunital algebra of finite matrices of morphisms of $B$, with the usual composition product. Use the unitizations
+\[
+                A=k\oplus B_{\rm f},\qquad
+                A'=k\oplus\overline B_{\rm f}.
+\]
+The kernel of $A\to A'$ is nilpotent. There is a split localization sequence
+\begin{equation}\label{y:unit}
+                \PP\longrightarrow\Perf(A)\longrightarrow\Perf(k)
+\end{equation}
+and the analogous sequence for $A'$. Indeed the kernel is generated by the projectives of the vertices. One may first verify the sequence on each finite full subcategory, where the unitization is a product of its matrix algebra and $k$, and then take the filtered colimit. The splittings by the scalar unit are compatible. In particular $H$ is the relative Hochschild complex of $A\to A'$ with its circle action.
+
+\begin{proposition}\label{y:van}
+In characteristic zero $H=0$.
+\end{proposition}
+\begin{proof}
+Goodwillie's nil-invariance theorem \cite[Theorem II.5.1]{GoodPer} applied to $A\to A'$ gives $H^{tS^1}=0$. The unitization avoids any passage of periodic cyclic homology through a filtered colimit. On the other hand $\Sigma H$ is a summand of the Hochschild complex of a smooth proper category by Lemma~\ref{y:sus}. Its Tate spectral sequence therefore degenerates by the degeneration theorem of Kaledin \cite[Theorem 1.1]{Ma}. It converges in this case since the Hochschild complex is bounded. Thus $H=0$.
+\end{proof}
+
+\begin{proposition}\label{y:trace}
+If $H=0$, then for any $\T$ as in Proposition~\ref{y:ls} reduction induces an equivalence
+\[
+                    K(\PP\otimes\T)\xrightarrow{\sim}
+                                \bigoplus_u K(\T).
+\]
+The same holds for $\PP^\op$. In characteristic $p>0$, without any condition on $H$, both assertions hold after inverting $p$.
+\end{proposition}
+\begin{proof}
+By \eqref{y:unit} the relative $K$-theory is the relative $K$-theory for $A\to A'$ tensored with $\T$. In positive characteristic the last assertion now follows from Corollary~\ref{y:dgm}.
+
+Suppose $H=0$. Then $\mathrm{THH}(A)\to\mathrm{THH}(A')$ is an equivalence. Indeed its fiber is a connective module over the connective ring $\mathrm{THH}(k)$, and base change along $\mathrm{THH}(k)\to k$ gives $H$. Here one uses
+\[
+          \mathrm{THH}(A)\otimes_{\mathrm{THH}(k)}k\simeq\HH(A/k),
+\]
+as is seen by doing the base change levelwise in the simplicial circle construction. The ring map is an isomorphism on $\pi_0$, so the first nonzero homotopy group of the fiber would survive this base change. The same reasoning works on the opposite side, since reversal of Hochschild chains preserves the underlying complex.
+
+The equivalence on topological Hochschild homology persists after tensoring with $\T$ over $k$. For this use the relative tensor product formula over $\mathrm{THH}(k)$, obtained by applying the absolute symmetric monoidal functor $\mathrm{THH}$ to the two-sided bar for scalar extension and commuting realizations. The map is consequently an equivalence on cyclotomic spectra, hence on $\mathrm{TC}$. Corollary~\ref{y:dgm} proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{y:all}]
+The complex $H$ is connective. By Lemma~\ref{y:sus} its vanishing is equivalent to vanishing of positive Hochschild homology of $\SSS$. If $\SSS$ is geometric, Theorem~\ref{y:criterion} makes its diagonal an integral sum of elementary kernels. The argument at the end of the proof of Theorem~\ref{y:geo} then gives $\HH(\SSS/k)\simeq k^r$.
+
+Conversely if $H=0$, apply Proposition~\ref{y:trace} with $\T=\SSS$ to obtain
+\[
+               K_{-1}(\PP^\op\otimes\SSS)
+                  =\bigoplus_u K_{-1}(\SSS)=0 .
+\]
+As in \S\ref{y:mixed} this is precisely the negative group in Theorem~\ref{y:criterion}. This proves geometricity. Proposition~\ref{y:van} gives the unconditional assertion in characteristic zero.
+
+In positive characteristic the same calculation with $p$ inverted and \eqref{y:pair} give $\mathfrak R_{\SSS}[1/p]=0$. To be explicit, the second group in \eqref{y:pair} is also computed using $\SSS^\op\otimes\PP$, and $\SSS^\op$ has vanishing negative $K$-groups by the opposite presentation. Thus a power of $p$ annihilates the class of the identity. Being the unit in the quotient ring, it gives the same bound on the entire group.
+\end{proof}
+
+\begin{corollary}\label{y:aux}
+Let $\T$ be any $k$-linear category. Let $c=1$ in characteristic zero and $c=p$ in characteristic $p>0$. A choice of integral basis of $K_0(\SSS)$ gives an equivalence
+\[
+             K(\T)[1/c]^{\oplus r}
+                   \xrightarrow{\sim} K(\SSS\otimes\T)[1/c].
+\]
+In particular the tensor product comparison in $K(1)$-local algebraic $K$-theory at any prime invertible in $k$ is an equivalence for $\SSS$ and $\T$, with tensor product over the $K(1)$-local $K$-theory of $k$.
+\end{corollary}
+\begin{proof}
+As in the proof of Theorem~\ref{y:geo}, use the basis and the Euler-dual basis to give inverse morphisms, now with coefficients $\ZZ[1/c]$. Tensor the kernels with the identity of $\T$ before applying algebraic $K$-theory. After height-one localization at the indicated prime the integer $c$ is already invertible. The comparison is the sum of $r$ unit comparisons by naturality in the basis classes.
+\end{proof}
+
+\begin{thebibliography}{AMMN}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[AH]{AH} B. Antieau and J. Heller, \href{https://arxiv.org/pdf/1709.01587\#page=5}{\emph{Some remarks on topological $K$-theory}}, Theorem 3.3, \arxiv{1709.01587}.
+\bibitem[BL]{BLco} R. Burklund and I. Levy, \bibpaper{2112.14723}{On the $K$-theory of regular coconnective rings}
+\bibitem[Bl]{Bl} A. Blanc, \bibpaper{1211.7360}{Topological K-theory of complex noncommutative spaces}
+\bibitem[Bw]{BaK} C. Barwick, \bibpaper{1212.5232}{On exact infinity-categories and the Theorem of the Heart}
+\bibitem[Go]{GoodPer} T. G. Goodwillie, \href{https://people.math.rochester.edu/faculty/doug/otherpapers/goodwillie-free.pdf}{\emph{Cyclic homology, derivations, and the free loopspace}}, Topology \textbf{24} (1985), 187--215.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[LS]{LevS} I. Levy and V. Sosnilo, \bibpaper{2509.14774}{$c$-structures and trace methods beyond connective rings}
+\bibitem[MY]{MY} H. Minamoto and K. Yamaura, \bibpaper{1812.03746}{On finitely graded Iwanaga--Gorenstein algebras and the stable categories of their (graded) Cohen--Macaulay modules}
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\bibitem[Qu]{Qu} D. Quillen, \href{https://doi.org/10.1007/BFb0067053}{\emph{Higher algebraic $K$-theory I}}, Lecture Notes in Math. \textbf{341} (1973), 85--147.
+\bibitem[Ra]{Rask} S. Raskin, \href{https://arxiv.org/pdf/1807.06709\#page=1}{\emph{On the Dundas--Goodwillie--McCarthy theorem}}, Theorem 1.1.1, \arxiv{1807.06709}.
+\bibitem[We]{Wei} C. Wei, \bibpaper{2604.27373}{Noncommutative Quillen--Lichtenbaum conjecture}
+\end{thebibliography}
+\end{document}

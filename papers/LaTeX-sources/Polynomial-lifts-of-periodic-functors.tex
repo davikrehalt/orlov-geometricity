@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Polynomial lifts of periodic functors}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\aut}{\operatorname{Aut}}
+\newcommand{\elll}{\mathcal L}
+\newcommand{\bk}{\overline k}
+\newcommand{\HHlow}{\HH^{\le 1-m}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gr}{\operatorname{gr}}
+\title[Polynomial lifts of periodic functors]{Polynomial lifts of periodic functors}
+\hypersetup{pdftitle={Polynomial lifts of periodic functors}}
+\date{}
+\thanks{Preliminary manuscript. We use the decomposition and conjugacy results of \cite{Li}.}
+\begin{document}
+\begin{abstract}
+A fully faithful periodic functor from a smooth proper Calabi--Yau category to a geometric category extends across the origin of the graded affine line. The special fiber gives an ordinary fully faithful functor, with the prescribed periodic image. This holds over any field. For a sufficiently long period the original functor itself has an integer grading. In the next range we calculate the ambiguity by one Hochschild cohomology group. The main step extends a family near a graded fiber by lifting a polynomial lattice through successive infinitesimal neighborhoods.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Work over an arbitrary field $k$ with small idempotent-complete $k$-linear stable $\infty$-categories. All functors are exact and linear over the stated base. For an even integer $m>0$ put
+\[
+             A=k[u],\qquad B=k[u,u^{-1}],\qquad |u|=-m
+\]
+in cohomological notation. For a coefficient algebra $R$ write $\C_R=\C\otimes_k\Perf(R)$ and $\C_m=\C_B$. The special fiber of an $A$-linear kernel means its reduction along $A\to k$ at $u=0$. A category is geometric if it admits a fully faithful functor to $\Perf(X)$ for a smooth projective $X/k$.
+
+\begin{mainthm}\label{pl:ff}
+Let $\C,\D$ be smooth proper, with $S_\C\simeq[d]$ and $\D$ geometric. Every fully faithful $B$-linear functor $F\colon\C_m\to\D_m$ extends to a fully faithful $A$-linear functor
+\[
+                        \widetilde F\colon\C_A\longrightarrow\D_A .
+\]
+Its special fiber $f$ is fully faithful and can be chosen with $(f\C)_m=F\C_m$. If $\HH^{1+rm}(\C)=0$ for $r\ge1$, then $F\simeq f_B$. The latter holds in particular for $m\ge 2d$.
+\end{mainthm}
+
+Here an extension includes an identification on inverting $u$. For an equivalence we have a more precise assertion. A block means an indecomposable orthogonal summand. We will use the following hypotheses on $\C$.
+\begin{enumerate}
+\item[(H1)] $\HHlow(\C)=0$.
+\item[(H2)] Each nonzero block $\E$ after algebraic closure satisfies one of the following conditions. Either $\HH^1(\E)=0$, or $\HH^{<0}(\E)=0$, $\HH^0(\E)=\bk$ and the reduced identity component of its group of autoequivalences up to isomorphism is an abelian variety.
+\end{enumerate}
+
+\begin{mainthm}\label{pl:eq}
+Suppose $\C,\D$ are smooth proper and one of them satisfies \textup{(H1)} and \textup{(H2)}. Every equivalence $\C_m\simeq\D_m$ extends to an equivalence $\C_A\simeq\D_A$. The space of such extensions, with fixed periodic identification, is a disjoint union of contractible spaces. Its components form a torsor under the shifts by multiples of $m$ on the blocks over $k$.
+\end{mainthm}
+
+In particular the group of classes of periodic autoequivalences is the group of classes over $A$ modulo the indicated shifts. Specialization modulo these shifts gives a split projection to ordinary autoequivalences modulo shifts by whole periods. The distinction between the special fiber and the given periodic functor is essential even for smooth projective varieties.
+
+\begin{mainthm}\label{pl:weight}
+Assume \textup{(H1)} and \textup{(H2)} for $\C$ and $\HH^i(\C)=0$ for $i>2m$. The kernel of the split projection is canonically the additive group of $\HH^{m+1}(\C)$ for the chosen coordinate $u$.
+\end{mainthm}
+
+For an abelian surface over a field of characteristic zero this gives a four-dimensional additive group in period two. In particular there are periodic equivalence kernels without integer gradings. The proof uses a connecting class for the special fiber, with no choice of splitting of a Hochschild filtration.
+\section{Extending a lattice over a formal curve}\label{pl:family}
+
+Let $\E$ be smooth proper. A lattice of $P\in\E_B$ means an object of $\E_A$ identified with $P$ over $B$. We use subscript $0$ for the special fiber with respect to $u$. In particular if $L$ is a lattice its reduction is $L_0$, and
+\[
+                        L[m]\xrightarrow{u}L\longrightarrow L_0
+\]
+is a triangle. If $R$ is an ordinary algebra write $A_R=R[u]$, $B_R=R[u,u^{-1}]$.
+
+\begin{proposition}\label{pl:curve}
+Let $R=k[[t]]$, and let $P\in\E_{B_R}$ have reduction $X_B$ at $t=0$, with $X\in\E$. Suppose
+\begin{equation}\label{pl:gap}
+                 \Ext^i(X,X)=0\quad(i\le 1-m).
+\end{equation}
+There is a lattice $L\in\E_{A_R}$ of $P$ reducing to $X_A$ at $t=0$, compatibly with the given identification.
+\end{proposition}
+
+\begin{proof}
+Work in the categories of all modules, taking perfect objects at the end. Write $R_n=R/t^n$, $P_n=P\otimes_R R_n$. Starting with $L_1=X_A$, we construct compatible lattices $L_n$ over $A_{R_n}$. Here the index $n\ge1$ refers only to the order in $t$. Put $Q=\cofib(X_A\to X_B)$, regarded as an $A$-module in $\Ind\E$. Then
+\begin{equation}\label{pl:orth}
+          \Ext_A^i(X_A,Q)=\bigoplus_{r>0}\Ext^{i-rm}(X,X)=0
+                           \qquad(i\le1).
+\end{equation}
+Throughout a single step set $S=R_{n+1}$, $T=R_n$. On restriction to $A_S$ we have a triangle
+\[
+                    X_B\longrightarrow P_{n+1}\longrightarrow P_n
+\]
+from the coefficient sequence $k\to S\to T$ with first arrow $1\mapsto t^n$. The composite $L_n\to P_n\to X_B[1]$ lifts uniquely up to contractible choice to $X_A[1]$. Indeed $L_n$ is filtered by copies of $X_A$ as an $A_S$-module, by the $t$-filtration. For $X_A$ with $S$ acting through $k$ one has
+\[
+               \Ext^i_{A_S}(X_A,Q)=0\qquad(i\le1).
+\]
+Use adjunction to $k$ and the splitting of $k\otimes_S k$ as a sum of copies of $k[j]$, $j\ge0$, then \eqref{pl:orth}. Taking the fiber of the lift gives a triangle
+\[
+                    X_A\longrightarrow L_{n+1}\longrightarrow L_n
+\]
+over the preceding triangle. Inverting $u$ identifies the middle term with $P_{n+1}$.
+
+We verify the derived reduction $L_{n+1}\otimes_S T\simeq L_n$. Write $M=L_{n+1}$. There is a comparison
+\begin{equation}\label{pl:square}
+\begin{array}{ccccc}
+ M\otimes_S k &\longrightarrow&M&\longrightarrow&M\otimes_S T\\
+ \downarrow&&\Vert&&\downarrow v\\
+ X_A&\longrightarrow&M&\longrightarrow&L_n .
+\end{array}
+\end{equation}
+The top row comes from the coefficient sequence. The right arrow is adjoint to $M\to L_n$ and the left is induced on fibers. The left arrow is the reduction of $v$ to $k$, after forgetting to $S$. Indeed these maps agree after composition with $X_A\to X_B$ by the original coefficient triangle for $P_{n+1}$. Maps to $X_A$ from $M\otimes_S k$ are detected there by \eqref{pl:orth}, since this source is filtered by copies of $X_A$ tensored with $k\otimes_S k$. Thus $Z=\cofib(v)$ satisfies $Z\simeq(Z\otimes_T k)[1]$ on restriction. Its values on a generator are bounded below in homotopy, by the finite filtration and connectivity of the coefficient rings. The displayed relation raises the lower bound by one, so $Z=0$.
+
+We include the finiteness argument. Evaluating on an ordinary generator gives a bounded-below $A_S$-module with finite homotopy in each degree, by the filtration. Its reduction at $t=u=0$ is perfect by \eqref{pl:square}. Such a module is perfect. In fact, for $S$ any of the local rings here, lift a residue basis in the bottom homotopy group to a map from a sum of shifts of $A_S$. This is possible by connectivity. Its cofiber removes this bottom degree on the residue field, and reduces the total residue dimension. Iterate and use ordinary Nakayama on the first possible nonzero homotopy group. The perfect diagonal of $\E$ now implies compactness of the lattice itself. In detail, applying a finite construction of the diagonal out of exterior products expresses any module perfect on a generator as a summand of a finite construction of perfect objects.
+
+Take $L=\lim_n L_n$ over $A_R$. For fixed $b$ the map $L\otimes_R R_b\to L_b$ is an equivalence. Tensoring with $R_b$ commutes with the limit. For $n\ge b$ the fiber of $R_n\otimes_R R_b\to R_b$ is $R_b[1]$ over $R_n$, with transition multiplication by $t$ under the identification of the kernel of $t^b$ with $t^{n-b}R_n$. After tensoring over $R_n$ with $L_n$, the fibers remain a system with zero composites of length $b$. This proves the claim.
+
+On the generator the limit is bounded below, since the tower has a common lower bound. Its homotopy groups are finite over $R$. Indeed the finite-length groups at each order give the Mittag--Leffler property. Each homotopy group of the limit is complete in its $t$-adic topology since the kernel of reduction to order $b$ is its multiple by $t^b$. Its reduction modulo $t$ is finite-dimensional. The same residue basis argument therefore applies over $R$. Finally the periodic comparison maps at all orders give the desired equivalence $L[1/u]\simeq P$. Mapping complexes between perfect periodic families are $t$-complete, as is checked degreewise on the coefficient algebra and then on finite constructions and retracts. Apply this also to the inverse maps.
+\end{proof}
+\section{From a formal curve to an equivalence}
+
+For smooth proper categories we identify linear functors with kernels in the tensor product with the opposite of the source. Base change is compatible with composition and with both adjoints. We will repeatedly use that a kernel over $A$ giving an equivalence at $u=0$ is itself an equivalence. Indeed the cones of the unit and counit are perfect on the generator, and on these bounded-below modules reduction modulo $u$ is conservative. Over $A_{k[[t]]}$ the same holds with reduction modulo $(u,t)$ by the finiteness argument in Section~\ref{pl:family}.
+
+\begin{proposition}\label{pl:generic}
+Suppose $k$ is algebraically closed and $\C$ satisfies \textup{(H1)}. For any periodic equivalence $F\colon\D_m\to\C_m$ and $s\in k^\times$ put
+\[
+              G_s=F\,\rho_s(F)^{-1},
+\]
+where $\rho_s$ rescales $u$ by $s$. Each $G_s$ extends to an autoequivalence over $A$.
+\end{proposition}
+
+\begin{proof}
+This is a family in $(\C^\op\otimes\C)_B$ with value the periodic diagonal at $1$. Complete at $s=1$ and apply Proposition~\ref{pl:curve} to the ordinary diagonal, using \textup{(H1)}. The lattice is an equivalence by the preceding observation. Thus a lift exists over an extension of $k(s)$. The property holds on $k$-points of a nonempty open. Indeed a perfect kernel, its inverse, inverse identities and the isomorphism over $B$ spread over a finite type parameter variety dominant over the curve. Take the image and use algebraic closedness. The elements admitting lifts form a subgroup by
+\[
+                   G_{st}=G_s\,\rho_s(G_t),
+\]
+since rescaling respects $A$ and its invertible kernels. This proves the proposition.
+\end{proof}
+
+\begin{corollary}\label{pl:closed}
+The existence assertion of Theorem~\ref{pl:eq} holds over algebraically closed fields.
+\end{corollary}
+\begin{proof}
+Place $\C$ satisfying the hypotheses on the target side. We use \cite[Sections 4--5, Corollary 5.3]{Li}. In the group of pairs with law
+\[
+                    (s,H)(t,J)=(st,H\rho_s(J))
+\]
+consider the subgroup generated by $(s,I_B)$ and $(s,G_s)$. The conjugacy result under \textup{(H2)} supplies an element $(1,h)$ of this subgroup such that $hF$ is the periodization of an ordinary equivalence. The periodic kernel in every word has an $A$-linear lift by Proposition~\ref{pl:generic}. Thus $F=h^{-1}(hF)$ extends as claimed.
+\end{proof}
+\section{Uniqueness and descent}\label{pl:desc}
+
+We first record a separation property. It applies to arbitrary perfect families of kernels of equivalences.
+
+\begin{lemma}\label{pl:sep}
+Over an algebraically closed field let $\Phi_t$ be a family of equivalences of $\C_m$ parametrized by $\bbA^1$. If all fibers away from $0$ are isomorphic to the identity, then so is $\Phi_0$.
+\end{lemma}
+\begin{proof}
+Over the local ring of the origin of $\bbA^2$ consider the complex of maps from $\Phi_s$ to $\Phi_t$. The dimensions of its cohomology in each residue at the origin and at the geometric generic point agree, since in both cases they are the dimensions for the identity.
+
+For clarity, a perfect periodic complex $M$ over a local domain with this equality has surjective reduction on cohomology. We can replace $M$ by $M\oplus M[1]$, since this is the cofiber of the complementary idempotent on a finite cell object. Thus we can use a finite free periodic complex, obtained by successive cones of maps from shifted free modules and the cone of a map between such constructions. Split off contractible pairs using any unit entries in its differentials. At the closed point all remaining differentials vanish. The equality of dimensions forces them to vanish over the fraction field and hence over the ring. This proves the assertion, including for the original summand.
+
+Consequently the identity of $\Phi_0$ extends to a map near the origin. The cone vanishes on an open neighborhood by the same local argument for a perfect complex with zero reduction, applied on the generator. The open meets $s=0$, $t\ne0$, proving the lemma.
+\end{proof}
+
+\begin{lemma}\label{pl:kernel}
+Let $H$ be an $A$-linear autoequivalence of $\C_A$ isomorphic to the identity after inverting $u$. Its special fiber over $\bk$ is a shift by a multiple of $m$ on each block.
+\end{lemma}
+\begin{proof}
+Base change along $A\to B[t]$, $u\mapsto tu$. This gives a family as in Lemma~\ref{pl:sep} with value $(H_0)_B$ at $0$. The lemma gives $(H_0)_B\simeq I_B$. Decompose the ordinary diagonal into its block diagonals and use \cite[Lemma 2.1]{Li} on indecomposables and their periodizations.
+\end{proof}
+
+\begin{lemma}\label{pl:maps}
+Let $S$ be a finite-dimensional commutative $k$-algebra. Let $L,J$ be equivalences from $\D$ to $\C$ over $A_S$, and suppose \textup{(H1)} holds on the target. Assume that on each geometric fiber over $S$ their special fibers at $u=0$ are isomorphic. Then the map of spaces
+\[
+                 \Map_{A_S}(L,J)\longrightarrow
+                        \Map_{B_S}(L[1/u],J[1/u])
+\]
+is an equivalence. It identifies the subspaces of isomorphisms.
+\end{lemma}
+\begin{proof}
+Let $M$ be the relative map complex over $A_S$. The complex $M/u$ in every geometric fiber is the ordinary endomorphism complex of the diagonal. Thus $H^i(M/u)=0$ for $i\le1-m$, by a composition series for $S$ and exactness of tensoring with $M/u$. The cofiber of $M\to M[1/u]$ is the increasing union with successive quotients $(M/u)[-rm]$, $r\ge1$. It has vanishing cohomology for $i\le1$. The assertion on spaces follows. Apply it also to the reverse pair and the two endomorphism spaces to lift inverses.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pl:eq}]
+Take $\C$ satisfying the hypotheses on the target side. Over $\bk$, any two extensions differ on their special fibers by shifts of blocks by multiples of $m$, by Lemma~\ref{pl:kernel} applied to the ratio. Once these shifts are fixed, Lemma~\ref{pl:maps} lifts the given periodic comparison uniquely up to contractible choice.
+
+Fix generators $c,d$ over $k$ of $\C,\D$ respectively. Normalize an extension over $\bk$ by requiring, on each nonzero target block $\B$, that the least $i$ with
+\[
+                 \Ext^i_\B(c_\B,(L_0d)_\B)\ne0
+\]
+belongs to $[0,m-1]$. Here subscripts $\B$ denote orthogonal projections. Such $i$ exist since $L_0$ is an equivalence and the projections of both generators generate. Exactly one collection of shifts gives this normalization, which is invariant under field automorphisms over $k$. The required periodic identifications of shifted kernels use powers of $u$.
+
+By Corollary~\ref{pl:closed} choose a normalized extension over $\bk$. It descends with its periodic identification to a finite extension $K/k$ by finite presentation of the perfect data. Over each tensor power of $K$ over $k$ the various pullbacks have isomorphic special fibers at every geometric point by the normalization and Lemma~\ref{pl:kernel}. Thus all comparisons including their coherences descend from the given periodic kernel by Lemma~\ref{pl:maps}. This argument includes nonreduced tensor powers.
+
+Faithfully flat descent of modules gives a kernel over $A$. One can apply descent on the values of a kernel on ordinary generators, with their actions, since $k\to K$ is finite free and split as a map of $k$-modules. Perfectness descends by restriction and passage to a summand, and the unit and counit are detected after extension. This proves existence.
+
+The comparison of two arbitrary extensions over $k$ gives shifts constant on Galois orbits of blocks over $\bk$. These orbits are the blocks over $k$, since idempotents of a finite commutative algebra are unchanged by purely inseparable extension and descend under separable extension. Each such shift is possible. For the given periodic identification each normalized comparison space is contractible by Lemma~\ref{pl:maps}. This proves the assertion on the space of extensions.
+\end{proof}
+\section{Fully faithful kernels}
+
+\begin{lemma}\label{pl:constant}
+Let $L$ be an $A$-linear kernel with special fiber $X$. If
+\[
+                \Ext^{1+rm}(X,X)=0\qquad(r\ge1)
+\]
+then $L\simeq X_A$.
+\end{lemma}
+\begin{proof}
+Lift the identity $X\to X$ successively to maps $X\to L/u^{r+1}$. The new layer over $L/u^r$ is $X[rm]$, giving the asserted obstruction group. The tower converges since $L$ on generators is bounded below in homotopy and $m>0$. Adjunction gives a map $X_A\to L$ invertible by reduction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pl:ff}]
+Lift the periodic image to an admissible $\E\subset\D$ by \cite[Theorem A]{Li}. The periodic functor identifies $\C_m$ with $\E_m$. Each nonzero block of $\E_{\bk}$ is geometric and has Serre functor a shift. Indeed the Serre equivalence periodizes to a shift on each block. Its kernel and the diagonal are indecomposable, so their shifts agree up to multiples of $m$ by \cite[Lemma 2.1]{Li}. Now \cite[Lemma 7.1]{Li} gives \textup{(H1)} and \textup{(H2)} for $\E$. Apply Theorem~\ref{pl:eq} to get an equivalence over $A$, and compose with the given inclusion extended to $A$. This proves also the image assertion.
+
+The endomorphism complex of the special fiber $f$ is the Hochschild cochain complex of $\C$, by full faithfulness. Lemma~\ref{pl:constant} gives the integer grading under the indicated vanishing. We have proved $\C\simeq\E$, so the trace argument of \cite[Lemma 7.1]{Li} gives $\HH^{<0}(\C)=0$. The endofunctor category has Serre functor $[2d]$, hence $\HH^{>2d}(\C)=0$ by duality. This proves the bound.
+\end{proof}
+
+\begin{corollary}
+Let $\C,\D$ be smooth proper over $k$, with $\HH^1(\C)=0$ and $\HHlow(\C)=0$. Every fully faithful periodic functor $\C_m\to\D_m$ extends over $A$ with the same image property as in Theorem~\ref{pl:ff}. If also $\HH^{1+rm}(\C)=0$ for all $r\ge1$, the functor is the periodization of an ordinary fully faithful functor.
+\end{corollary}
+\begin{proof}
+Use the preceding argument with \textup{(H1)} and \textup{(H2)} on the source, then Lemma~\ref{pl:constant}.
+\end{proof}
+\section{The first positive weight}
+
+Let $M$ be a module over $A$ in the category of kernels, with $X=M/u$. Denote by $\beta_M$ the composite
+\begin{equation}\label{pl:beta}
+                X\longrightarrow M[m+1]\longrightarrow X[m+1]
+\end{equation}
+of the connecting map with reduction. This class is natural in $M$ and satisfies the Leibniz identity for tensor products. Indeed the reduction is naturally a comodule over
+\[
+                        k\otimes_A k=k\oplus k[m+1].
+\]
+Its component in the second summand is \eqref{pl:beta}, by applying the cofiber sequence of $u$ to the reduction map. The coaction on a tensor product is the product of the coactions, and the positive summand has square zero. This proves the assertion, including for composition of kernels, by functoriality with respect to evaluation.
+
+\begin{lemma}\label{pl:first}
+Let $X$ be an object of a smooth proper category with $\Ext^i(X,X)=0$ for $i>2m$. Every $\alpha\in\Ext^{m+1}(X,X)$ is $\beta_M$ for a perfect $A$-family with $M/u$ identified with $X$. Two such families with the same class are isomorphic inducing the given identification at the origin.
+\end{lemma}
+\begin{proof}
+For existence put $M_1=X$ and take
+\[
+                   M_1[m]\longrightarrow M_2\longrightarrow X
+                                  \xrightarrow{\alpha}M_1[m+1].
+\]
+Inductively construct triangles
+\[
+                    M_r[m]\longrightarrow M_{r+1}\longrightarrow X
+                                         \xrightarrow{\delta_{r+1}}M_r[m+1]
+\]
+mapping to the preceding triangle by the identity on $X$ and the transition on the left. The fiber of $M_r\to M_{r-1}$ is $X[(r-1)m]$ by induction. Thus the obstruction to lifting $\delta_r$ for $r\ge2$ is in $\Ext^{rm+2}(X,X)$ and vanishes. Choose the lifts including the comparison homotopies, and take fibers. Taking limits gives $M[m]\to M\to X$. The first arrow defines an $A$-module structure, since $A$ as an associative algebra is free on $k[m]$ \cite[Section 4.1]{HA}. The limit has bounded-below values on a generator with finite homotopy in each degree by the formula for the fibers. It is perfect by the residue basis argument of Section~\ref{pl:family}. The connecting map projects to $\alpha$ on $M_1[m+1]$.
+
+For uniqueness let $N$ be the other family and put $V=\Map_A(M,N)$, here the relative mapping complex. Its reduction is $\End(X)$. By the Leibniz identity applied to evaluation we have
+\[
+                    \beta_V(1)=\beta_N-\beta_M=0 .
+\]
+The obstruction to lifting $1$ is in $H^{m+1}(V)$ and reduces to this class. Reduction on $H^{m+1}(V)$ is injective, since $H^{2m+1}(V)=0$ by the filtration with layers $\End(X)[rm]$, $r\ge0$. The filtration converges degreewise by boundedness below in homotopy. A lift of the identity is an isomorphism, as desired.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pl:weight}]
+By Theorem~\ref{pl:eq} the kernel consists of the periodic restrictions of polynomial autoequivalences reducing to the diagonal. Each class has a unique such polynomial class. Indeed two choices differ by block shifts by multiples of $m$ and a nonzero shift cannot preserve a nonzero ordinary block diagonal. A change of identification with the diagonal acts trivially on the connecting class, by graded commutativity of Hochschild cohomology.
+
+Apply Lemma~\ref{pl:first} to the diagonal. All families obtained are equivalences by the unit and counit test. The resulting bijection is additive under composition by the Leibniz identity. This proves the claim.
+\end{proof}
+
+\begin{example}
+For a smooth projective K3 surface or an abelian surface $Y$ in characteristic zero, take $\C=\Perf(Y)$ and $m=2$. The hypotheses hold by \cite[Lemma 7.1]{Li} and Serre duality. In both cases $\HH^3(\C)$ is dual to $\HH^1(\C)$. For the K3 surface the latter vanishes by the local-to-global sequence on the diagonal, since $H^1(Y,\OO_Y)=H^0(Y,T_Y)=0$. For the abelian surface the automorphism $(x,y)\mapsto(x,y-x)$ takes the diagonal to $Y\times\{0\}$. Thus
+\[
+                    \HH^1(\C)\simeq H^1(Y,\OO_Y)\oplus T_0Y
+\]
+has dimension four. A nonzero class in the latter case gives a periodic equivalence which cannot be the periodization of any ordinary equivalence. Indeed the split projection is injective on the subgroup coming from ordinary equivalences modulo the shifts.
+\end{example}
+\begin{thebibliography}{HKR}
+\bibitem[Li]{Li} \emph{Lifting periodic semiorthogonal decompositions}, preliminary manuscript 77.
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher algebra}}, September 2017.
+\end{thebibliography}
+\end{document}

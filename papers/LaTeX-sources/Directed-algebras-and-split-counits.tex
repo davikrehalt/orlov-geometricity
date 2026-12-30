@@ -1,0 +1,369 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Directed algebras and split counits}
+\newcommand{\kk}{\mathbb F_p}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\THH}{\mathrm{THH}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\title[Directed algebras and split counits]{Directed algebras and split counits\\ in positive characteristic}
+\hypersetup{pdftitle={Directed algebras and split counits in positive characteristic}}
+\date{}
+\thanks{Preliminary manuscript. We use the finite diagrams and bimodule arguments of \emph{Split counits and fields of definition}, Sections 2 and 3.}
+\begin{document}
+\begin{abstract}
+Every smooth proper linear stable category over a field of positive characteristic admits a functor from a finite-dimensional directed algebra with a split counit of adjunction. One can bound the dimensions of the spaces of arrows between the indecomposable projectives by three. The construction uses the configuration of points and lines over the prime field and the first Bökstedt class. Over imperfect fields a twisted incidence algebra of a triangulation of complex projective space supplies each additional parameter. Twisted incidence algebras alone do not suffice, even over the prime field.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Fix a prime $p$. Let $k$ be a field of characteristic $p$ and let $\C$ be a smooth proper $k$-linear stable $\infty$-category. All categories are small and idempotent-complete and functors are exact and linear over the given field. A directed algebra here is the algebra of a finite $k$-linear category whose objects can be ordered so that only forward arrows and scalar endomorphisms occur. Its representables form a full exceptional collection. A twisted incidence algebra has one basis arrow for each comparison in a finite poset and composition by nonzero scalars satisfying associativity.
+
+Write $F^R$ for a right adjoint of a functor $F$ between smooth proper categories. We require a coherent section of the counit
+\begin{equation}\label{da:split}
+                   FF^R\longrightarrow\id_\C .
+\end{equation}
+
+\begin{mainthm}\label{da:main}
+For every $\C$ there is a finite-dimensional directed algebra $A$ and a functor $F\colon\Perf(A)\to\C$ with split counit. The spaces of maps between indecomposable projectives of $A$ have dimension at most three.
+
+There is a fixed directed $\kk$-algebra $B_p$, with $2(p^2+p+1)+2$ vertices, such that $A$ can be taken to be the tensor product of $(B_p^\op)_k$ with a twisted incidence algebra. Over a perfect field the incidence algebra can be taken untwisted.
+\end{mainthm}
+
+\begin{mainthm}\label{da:counter}
+Over $\kk$ no functor from the perfect category of a twisted incidence algebra to $\Perf(B_p)$ has split counit.
+\end{mainthm}
+
+In characteristic zero twisted incidence algebras suffice \cite[Theorem A]{SC}. In positive characteristic the additional factor $B_p$ accounts for a lifting obstruction. We prove Theorem~\ref{da:counter} by showing that a split counit in this example would transfer liftability modulo $p^2$. Like its characteristic-zero analogue, Theorem~\ref{da:main} gives a retraction in the category of endofunctors. The class of the complementary summand remains an issue in the integral diagonal problem for geometricity.
+\section{The comparison object}\label{da:comp}
+
+Let $b=\Sp$ or $\kk$ and set
+\[
+       R_b(k)=k\otimes_{k\otimes_b k}k,\qquad
+       R=R_{\Sp}(k)=\THH(k),\qquad R'=R_{\kk}(k)=\HH(k/\kk).
+\]
+Tensors are derived. For smooth proper $\D$ set
+$\E_\D=\Fun_k(\D,\Ind(\D))$, and let $\Delta_\D$ denote its diagonal. Write $L^b_\D\in\E_\D$ for the object representing maps from the diagonal after forgetting to $b$-linear functors. Let $\lambda_\D\colon\E_\D\to\Mod_k$ be left adjoint to $W\mapsto W\otimes_k\Delta_\D$ and put
+\[
+           T^b_\D=\lambda_\D(L^b_\D),\qquad e^b_\D\colon T^b_\D\to k
+\]
+using the identity transformation. We omit the superscript for $b=\Sp$. In this case natural transformations are those of exact functors of stable categories, with all coherences.
+
+Here are the formulas from \cite[\S\S2--3]{SC} that we need. We specify their justification with the sphere as base. The objects $L^b_\D$ and $T^b_\D$ have $R_b(k)$-actions, are perfect over this base in their respective categories, and
+\begin{align}
+      L^b_\D\otimes_{R_b(k)}k&=\Delta_\D, \notag\\
+   (\pi_i T^b_\D)^\vee&=\HH^i(\D/b),\qquad
+     \pi_i(T^b_\D\otimes_{R_b(k)}k)=\HH^i(\D/k)^\vee . \label{da:dual}
+\end{align}
+The map on homology to the last group is dual to forgetting linearity, using the natural pairing. For the sphere, $\HH^i(\D/\Sp)$ means topological Hochschild cohomology. In the case of an infinite-dimensional group we use only the dual of $T^b_\D$ in the first equality. The map $e^b_\D$ corresponds on reduction to evaluation at the identity. Tensoring categories tensors the modules and their augmentations over $R_b(k)$. Under change of ground field or base these constructions extend scalars along the corresponding map of the $R_b(k)$.
+
+Indeed for a generator with endomorphism $E_1$-algebra $A$, put $U=A^\op\otimes_b A$ and $V=A^\op\otimes_k A$. Then
+\[
+ L^b_\D=A\otimes_U V
+       =A\otimes_V\big(U\otimes_{k\otimes_b k} R_b(k)\big).
+\]
+The two $V$-actions inside the parentheses use the two inclusions of $k$ into $R_b(k)$. This is the base change of the perfect diagonal by the first inclusion, read as a bimodule by the second. The description immediately commutes with further scalar extension, tensor product and augmentation. The assertions on $T^b$ follow by applying $\lambda_\D$, given on compact kernels $Q$ by $\Map(Q,\Delta_\D)^\vee$ and extended by colimits. In particular
+\[
+                      T_\D\otimes_R R'=T_\D^{\kk}.
+\]
+
+\begin{proposition}\label{da:diagram}
+Let $\B$ be smooth proper and write $\PP(P)=\Perf(k[P])$ for an untwisted finite poset. The following are equivalent.
+\begin{enumerate}
+\item Some functor $\B^\op\otimes_k\PP(P)\to\C$ has split counit.
+\item The map $L_\C\otimes_R T_\B\to\Delta_\C$ induced by $e_\B$ has a section in $\E_\C$.
+\end{enumerate}
+Moreover a functor $\B^\op\to\C$ with split counit implies (ii).
+\end{proposition}
+\begin{proof}
+Let $\D=\C\otimes_k\B$. The last vertex construction of \cite[Lemma 2.1]{SC} gives a poset $J$ mapping to $\D$, inducing a fully faithful restriction on diagrams into presentable categories. One can use the poset of strings of arrows in the category of all simplices with a strictly increasing extra integer index, as there. In particular every object occurs. Let $F_P\colon\PP(P)\to\D$ be the restrictions to finite full subposets. Then
+\[
+          L_\D=\colim_{P\subset J} F_P F_P^R .
+\]
+Indeed mapping each term to $N$ gives the maps of diagrams $F_P\to NF_P$ by adjunction. Taking the limit gives the maps of unrestricted diagrams on $\D$ from the identity to $N$. These compute maps of exact functors over the sphere. This is the sphere version of \cite[Proposition 2.2]{SC}. Applying $\id\otimes\lambda_\B$ now gives the map in (ii) as a filtered colimit of counits for the corresponding functors $H_P\colon\B^\op\otimes\PP(P)\to\C$, as in \cite[Proposition 3.2]{SC}. The compact diagonal therefore gives (ii) $\Rightarrow$ (i).
+
+Conversely any such $H$ corresponds to a diagram $F\colon\PP(P)\to\D$. Restricting absolute transformations to its underlying poset diagram gives a map $FF^R\to L_\D$ over $\Delta_\D$ by the same adjunction. Applying $\id\otimes\lambda_\B$ gives a map $HH^R\to L_\C\otimes_R T_\B$ respecting counits, proving the converse. Take a one-point poset for the last assertion.
+\end{proof}
+\section{One Bökstedt class}\label{da:obs}
+
+For this section take $k=\kk$. By Bökstedt's computation \cite[Theorem IV.4.4]{NS},
+\[
+                \pi_*R=k[\sigma],\qquad |\sigma|=2,\qquad
+                  R[2]\xrightarrow{\ \sigma\ } R\longrightarrow k
+\]
+where the last display denotes a cofiber sequence of $R$-modules. For an ordinary finite-dimensional algebra $A$ of finite global dimension write $T_A=T_{\Perf(A)}$. It is connective by \eqref{da:dual}, since reduction to $k$ preserves the bottom group of a perfect $R$-module. If $Z(A)=k$, the identity gives $\pi_0 T_A=k$ by $e_A$. Let $u_A$ denote its element over $1$.
+
+\begin{lemma}\label{da:square}
+Assume $Z(A)=k$. Then $\sigma u_A\ne0$ if and only if $A$ admits a flat algebra lift to $\ZZ/p^2$.
+\end{lemma}
+\begin{proof}
+The exact sequence for $\sigma$ gives
+\[
+            \pi_0 T_A\longrightarrow\pi_2 T_A
+                  \longrightarrow\HH^2(A/k)^\vee\longrightarrow0 .
+\]
+Thus $\sigma u_A=0$ precisely when $\HH^2(A/k)\to\HH^2(A/\Sp)$ is surjective.
+
+We recall the extension interpretation, keeping the bimodule identification of the ideal fixed. For $b=k$ or $\Sp$, $\HH^2(A/b)$ classifies square-zero extensions of $A$ by its regular bimodule over $b$. Indeed the associative cotangent complex is the fiber of multiplication $A\otimes_b A\to A$ as a bimodule \cite[Theorem 7.3.5.1]{HA}. Maps from it to $A[1]$ give $\HH^2(A/b)$, by freeness of the middle term and discreteness of $A$. Apply \cite[Theorem 7.4.1.26]{HA} for $E_1$ and $n=0$. The fiber and quotient are discrete, hence so is the extension. For the sphere one obtains ordinary unital ring extensions. The comparison forgets $k$-linearity, by the pullback description of the square-zero extension.
+
+Let $\widetilde A$ be such a ring extension. The element $p1_{\widetilde A}$ belongs to the kernel and is central for the regular bimodule, so is a scalar. If zero, the extension is an algebra over $\kk$. Otherwise multiplication by $p$ gives an isomorphism of the quotient with the ideal, so $\widetilde A$ is free over $\ZZ/p^2$. Indeed the lifts of a basis of the quotient form a basis. Conversely every flat lift gives such an extension by identifying the ideal via multiplication by $p$. This proves the equivalence.
+\end{proof}
+
+\begin{corollary}\label{da:maps}
+When no flat lift exists, $e_A\colon T_A\to k$ admits an $R$-linear section. When a flat lift exists, $e_A$ factors $R$-linearly through $R_2=\tau_{\le2}R$ with its augmentation.
+\end{corollary}
+\begin{proof}
+In the first case a map from $R$ selecting $u_A$ extends across the cofiber of $\sigma$ since $\sigma u_A=0$. Its composite to $k$ is the identity, as detected on $\pi_0$ for maps of discrete $R$-modules.
+
+In the second case $R_2$ has underlying $R$-module the cofiber of $\sigma^2\colon R[4]\to R$. Thus $\pi_2(T_A\otimes_R R_2)$ still contains the nonzero class $\sigma u_A$. Multiplication and projection to degree two give an equivalence of $R_2$-modules
+\[
+                      R_2\simeq\Hom_k(R_2,k)[2],
+\]
+since the pairing is perfect on $1,\sigma$. Choose a linear functional on $\pi_2(T_A\otimes_R R_2)$ sending $\sigma u_A$ to $1$. By this duality and coinduction it gives an $R$-linear map $T_A\to R_2$ taking $u_A$ to $1$ on $\pi_0$. This is the desired lift since $T_A$ is connective.
+\end{proof}
+
+\begin{proposition}\label{da:transfer}
+Let $A,D$ be ordinary finite-dimensional algebras of finite global dimension over $\kk$ with $Z(A)=k$ and $Z(D)$ a product of copies of $k$. If $D$ lifts flatly to $\ZZ/p^2$ and some functor
+\[
+                        \Perf(D)\longrightarrow\Perf(A)
+\]
+has split counit, then $A$ lifts flatly to $\ZZ/p^2$.
+\end{proposition}
+\begin{proof}
+A product decomposition of $D$ reduces the assertion about lifting $e_{D^\op}$ to the connected factors. Indeed the central idempotents lift centrally. Lift an orthogonal system through the square-zero ideal and note that the off-diagonal blocks vanish by Nakayama. Thus $e_{D^\op}$ factors through $R_2$ by Corollary~\ref{da:maps}, applied on the summands. By Proposition~\ref{da:diagram}, $L_{\Perf(A)}\otimes_R R_2\to\Delta_{\Perf(A)}$ must have a section. Applying $\lambda_{\Perf(A)}$, we get a split map
+\[
+              T_A\otimes_R R_2\longrightarrow T_A\otimes_R k .
+\]
+
+If $A$ had no lift, $\sigma u_A=0$. The exact sequence for $\sigma$ would then give a class in $\pi_3(T_A\otimes_R k)$ with boundary $u_A\ne0$ in $\pi_0 T_A$. But every class coming from $\pi_3(T_A\otimes_R R_2)$ has zero boundary there. Indeed its boundary for $\sigma^2$ is in $\pi_{-2}T_A=0$, and the two sequences compare by multiplication by $\sigma$ on the fibers. This contradicts the splitting.
+\end{proof}
+\section{The finite projective plane}\label{da:plane}
+
+Let $V=\kk^3$. Start with the incidence category of all nonzero subspaces of $V$, including $V$ itself. Adjoin an initial vertex in the ordering, denoted by $*$, with
+\[
+               \Hom(*,U)=U,\qquad \End(*)=\kk .
+\]
+Composition along $U\subset W$ is the inclusion $U\to W$. Let $B_p$ be its algebra. This is directed. It has $p^2+p+1$ vertices each for the points and lines of the projective plane and two additional vertices. Its center is $\kk$ since a central element is diagonal and must be constant on the connected graph of nonzero maps.
+
+\begin{lemma}\label{da:nolift}
+The algebra $B_p$ has no flat lift to $\ZZ/p^2$.
+\end{lemma}
+\begin{proof}
+Put $W=\ZZ/p^2$. Lift the orthogonal vertex idempotents in a putative flat lift. Each block is free over $W$ of its original dimension, being a summand. In particular the block from $*$ to $V$ is free of rank three. For each proper nonzero subspace $U\subset V$, postcompose the block from $*$ to $U$ with a generator of the rank-one block from $U$ to $V$. This is a split injection over $W$ by its reduction. Its image in $W^3$ is independent of the generator. The images respect all inclusions since composition of arrows along a flag reduces to a nonzero arrow, hence is a generator. We have obtained simultaneous lifts of all points and lines preserving incidence.
+
+Two lifted points that are distinct in the plane determine a unique lifted line, by spanning their two rank-one submodules. Dually, two lifted lines with distinct reductions have a unique intersection point. Choose a basis and rescale its vectors to normalize the four lifted points
+\[
+      X=[1:0:0],\quad Y=[0:1:0],\quad O=[0:0:1],\quad P=[1:1:1]
+\]
+to those same coordinates over $W$. This is possible since the first three reduce to a basis and each coordinate of the fourth is a unit. Take $XY$ as the line at infinity. In affine coordinates the line $OX$ is $y=0$, the line $PX$ is $y=1$, and $OP$ meets infinity at $Z=[1:1:0]$.
+
+For $n=0,\ldots,p-1$ let $A_n$ denote the point $(n,0)$ of the original plane. Starting with $A_0=O$, draw the line $A_n Z$, intersect it with $PX$, then project this intersection along $Y$ to $OX$. Over the prime field this constructs $A_{n+1}$ with indices modulo $p$. Over $W$ it sends $(n,0)$ to $(n+1,1)$ and then to $(n+1,0)$. All operations use distinct reductions of the two points or two lines involved, also for $p=2$. Thus the last step gives $(p,0)$ for the lift of $O$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{da:counter}]
+A twisted incidence algebra over $\kk$ lifts to $W$ by lifting the composition constants with the multiplicative section $\kk^\times\to W^\times$. Its center is a product of copies of $\kk$, one for each connected component of the poset. Apply Proposition~\ref{da:transfer} and Lemma~\ref{da:nolift}.
+\end{proof}
+
+\begin{corollary}\label{da:remove}
+For any extension field $k/\kk$, there is a factorization in $R$-modules
+\[
+              R'\longrightarrow T_{(B_p)_k}\xrightarrow{\ e\ } k
+\]
+of the augmentation $R'\to k$.
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{da:maps} the module $T_{B_p}$ admits a section from $\kk$ over $\THH(\kk)$. Extend scalars to $R$. The change of base formula for Hochschild homology gives
+\[
+                R\otimes_{\THH(\kk)}\kk=\HH(k/\kk)=R' .
+\]
+This follows also by imposing $\kk$-linearity in the cyclic bar. The composite to $k$ is augmentation by construction.
+\end{proof}
+\section{A parameter of arbitrary order}\label{da:parameter}
+
+Now use base $b=\kk$. Let $K=\kk(t)$ be rational of transcendence degree one. The bimodule resolution of $K$ by the equation $t\otimes1-1\otimes t$ gives
+\[
+           H=\HH(K/\kk),\qquad
+           \pi_*H=K\oplus K\,dt,\qquad |dt|=1.
+\]
+In particular the fiber of $H\to K$ is $K[1]$ as an $H$-module.
+
+Let $m\ge1$ and take a finite triangulation of $\CP^m$. Its face poset $P_m$ has order complex the barycentric subdivision. Choose an integral simplicial cocycle $w$ representing a generator of $H^2(\CP^m,\ZZ)$. On comparisons of $P_m$ take one basis arrow and set
+\[
+                      u_{yz}u_{xy}=t^{w(x,y,z)}u_{xz}
+                          \qquad(x<y<z).
+\]
+We denote this algebra by $D_m(t)$. The cocycle identity makes composition associative.
+
+\begin{proposition}\label{da:onevar}
+For $D=D_m(t)$, the augmentation $T_D^{\kk}\to K$ over $H$ induces an isomorphism on homotopy groups in degrees $\le 2m$.
+\end{proposition}
+\begin{proof}
+We compute the relative cohomology algebra
+\begin{equation}\label{da:ring}
+                 \HH^*(D/K)=K[c]/(c^{m+1}),\qquad |c|=2 .
+\end{equation}
+Indeed take normalized Hochschild cochains relative to the separable subalgebra of vertex idempotents. Their bar resolution computes ordinary Hochschild cochains because the relative tensor terms are induced from this separable subalgebra on both sides. A cochain on a strict chain returns a scalar multiple of the \emph{product} of the given arrows. In this normalization its differential is the simplicial differential and its cup product is the ordinary cup product, by associativity. This proves \eqref{da:ring} from the cohomology of complex projective space. The class of the integral cocycle generates in degree two after reduction at every prime.
+
+We claim $\HH^1(D/\kk)=0$. An $\kk$-derivation restricts on the center to a derivation $v$ of $K$. Subtracting an inner derivation, we may arrange that it kills the vertex idempotents, using the commutator with $\sum_x\delta(e_x)e_x$. Then it sends $u_{xy}$ to $b_{xy}u_{xy}$. Differentiating the composition law gives
+\[
+                b_{xy}+b_{yz}-b_{xz}=w(x,y,z)\,v(t)/t .
+\]
+Since the cocycle has nonzero class, $v(t)=0$. Thus the derivation is $K$-linear and is inner by \eqref{da:ring}.
+
+Set $T=T_D^{\kk}$ and $N=T\otimes_H K$. The fiber of $H\to K$ gives the triangle
+\begin{equation}\label{da:one}
+                   N[1]\longrightarrow T\longrightarrow N
+                                     \xrightarrow{\partial}N[2].
+\end{equation}
+The map $\pi_2 N\to\pi_0 N$ is surjective because $\pi_1 T=0$, by the calculation of absolute degree one over $\kk$. The transposes of the maps $\pi_{i+2}N\to\pi_i N$ commute with the action of $\HH^*(D/K)$ by multiplication. To see the compatibility, postcompose a map from $L_D^{\kk}$ to $\Delta_D$ by a transformation of $\Delta_D$. On duals this is the action on $\lambda_D$ induced by the same transformation of its representing object. It commutes with scalar multiplication by $H$, and therefore acts on all of \eqref{da:one}. On reduction it is dual to composition on the endomorphisms of $\Delta_D$. Only even degrees occur, so there is no sign. Thus $\partial^\vee$ on \eqref{da:ring} is multiplication by a nonzero multiple of $c$. All the maps
+\[
+                        \pi_{2i} N\longrightarrow\pi_{2i-2}N
+                            \qquad(1\le i\le m)
+\]
+are isomorphisms. The long exact sequence of \eqref{da:one} now gives $\pi_0 T=K$, $\pi_{2m+1}T=K$, and zero in every other degree, proving the claim.
+\end{proof}
+
+\begin{remark}
+The powers $c^i$ avoid division by factorials. Tensoring $m$ copies of the two-dimensional sphere construction and taking the averaging projector, as in characteristic zero, would not give this argument when $m\ge p$.
+\end{remark}
+\section{Proof of Theorem~\ref{da:main}}\label{da:end}
+
+The zero category is immediate. Write
+\[
+   h=\max\{j\mid\HH^j(\C/k)\ne0\},\qquad
+   M=\Map_{\E_\C}(\Delta_\C,L_\C).
+\]
+This is a perfect $R$-module since both kernels are perfect over $R$ and $\C^\op\otimes_k\C$ is proper. Its reduction to $k$ is the endomorphism complex of the diagonal, with lowest group in degree $-h$. Thus $M$ itself is $(-h)$-connective. For a smooth proper $\B$, Proposition~\ref{da:diagram} applies once the identity lifts under
+\begin{equation}\label{da:goal}
+             \pi_0(M\otimes_R T_\B)\longrightarrow\pi_0(M\otimes_R k).
+\end{equation}
+Here the compact diagonal permits tensoring coefficients inside the mapping complex.
+
+If $k$ is perfect, $\HH(k/\kk)=k$. Indeed on a finitely generated field over the prime field the homotopy algebra is the exterior algebra on the differentials, by smoothness up to localization and Hochschild--Kostant--Rosenberg. Passage to the filtered union gives the same assertion for arbitrary fields and $\Omega^1_{k/\kk}=0$ in the perfect case. Corollary~\ref{da:remove} therefore splits the map in \eqref{da:goal} for $\B=\Perf((B_p)_k)$.
+
+In general we may descend $\C$ to a finitely generated subfield over $\kk$. Apply the spreading theorem \cite[Corollary 8]{To} to the endomorphism algebra of a generator and take the fraction field of the resulting subring. The conclusion extends to $k$ by scalar extension, so we assume $k$ finitely generated. Take a separating transcendence basis $t_1,\ldots,t_a$ and put $K_i=\kk(t_i)$, $R_i=\HH(K_i/\kk)$. By the exterior algebra calculation the canonical map
+\[
+                  \bigotimes_{i,k} (R_i\otimes_{K_i}k)
+                               \longrightarrow R'
+\]
+is an equivalence. The differentials $dt_i$ give a basis.
+
+Choose $m=\max(1,\lfloor h/2\rfloor)$. Set $D_i=D_m(t_i)$ over $K_i$, and
+\[
+ D=\bigotimes_{i,k} (D_i\otimes_{K_i}k),\qquad
+ \B=\Perf\big((B_p)_k\otimes_k D\big).
+\]
+By change of base and the tensor product formula,
+\[
+  T_D^{\kk}
+     \simeq\bigotimes_{i,R'}(T_{D_i}^{\kk}\otimes_{R_i}R')
+     \simeq\bigotimes_{i,k}(T_{D_i}^{\kk}\otimes_{K_i} k).
+\]
+The second equivalence uses the tensor decomposition of $R'$ just proved. Thus the fiber of $T_D^{\kk}\to k$ is $(2m+1)$-connective by Proposition~\ref{da:onevar}. The same assertion holds for the empty tensor product when $a=0$.
+
+Tensor the map of Corollary~\ref{da:remove} with $T_D$. It gives a factorization over $k$ of the augmentation
+\[
+               T_D^{\kk}=R'\otimes_R T_D\longrightarrow
+                            T_\B\longrightarrow k .
+\]
+After tensoring with $M$ over $R$ the fiber of the composite is $(2m+1-h)$-connective, which is at least zero. This proves surjectivity in \eqref{da:goal}. Proposition~\ref{da:diagram} gives the functor from $\B^\op\otimes_k\PP(P)$ for a finite poset $P$. Taking opposites and tensoring twisted incidence algebras again gives a twisted incidence algebra. Each nonzero comparison space in that factor has dimension one. The additional factor $(B_p^\op)_k$ has spaces of dimension at most three, as asserted.
+\begin{thebibliography}{SC}
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher algebra}}, Theorems 7.3.5.1 and 7.4.1.26.
+\bibitem[NS]{NS} T. Nikolaus and P. Scholze, \bibpaper{1707.01799}{On topological cyclic homology}
+\bibitem[SC]{SC} \emph{Split counits and fields of definition}, companion manuscript, preliminary version.
+\bibitem[To]{To} B. Toën, \href{https://www.math.univ-toulouse.fr/~btoen/defdgalg.pdf}{Bull. Lond. Math. Soc. \textbf{40} (2008), 642--650}, doi 10.1112/blms/bdn043.
+\end{thebibliography}
+\end{document}

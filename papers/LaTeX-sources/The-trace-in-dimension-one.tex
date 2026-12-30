@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{The trace in dimension one}
+\newcommand{\vol}{\eta}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\trS}{\operatorname{tr}^{S}}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\Dtr}{\operatorname{Dtr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\et}{\mathrm{\acute et}}
+\title[The trace in dimension one]{The first negative trace and geometricity\\ in Calabi--Yau dimension one}
+\hypersetup{pdftitle={The first negative trace and geometricity in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. The determinant argument uses \cite{FI,TF,CM}. For the application to geometry we indicate separately the dependence on the classification with a spherical object.}
+\begin{document}
+\begin{abstract}
+We study a smooth proper linear category with Serre functor the shift by one over an algebraically closed field of characteristic zero. We show that in the absence of a spherical object the Dennis trace from the first negative group is nonzero. The argument compares the determinants of two families of mapping complexes on a curve, separately in each cohomological degree. Together with the proposed classification in the presence of a spherical object, it would characterize geometricity in dimension one by the vanishing of a single trace.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic zero. Let $\C$ be a nonzero smooth proper $k$-linear stable $\infty$-category, small and idempotent-complete, with a fixed identification of the Serre functor with $[1]$. Write $K$ for nonconnective algebraic $K$-theory and $\HH$ for Hochschild homology over $k$. A spherical object has endomorphism cohomology of dimension one in each of degrees zero and one, and zero in all other degrees.
+
+\begin{mainthm}\label{nt:trace}
+If $\C$ contains no spherical object, then
+\[
+                     \Dtr\colon K_{-1}(\C)\longrightarrow
+                                   \HH_{-1}(\C)
+\]
+is nonzero. More precisely there is an algebraic family of indecomposable objects over a smooth integral curve whose Serre trace form has a nonzero residue.
+\end{mainthm}
+
+The existence of an example as in the hypothesis is open in this argument. The proof uses no classification of categories containing spherical objects. It also does not assume that the Euler form is nonzero. In particular the implication from vanishing of the negative trace to existence of a spherical object applies when $\HH^1(\C)=0$.
+
+\begin{mainthm}\label{nt:class}
+For indecomposable $\C$, subject to the classification with a spherical object in \cite{SO}, the following are equivalent.
+\begin{enumerate}
+\item $\C\simeq\Perf(E)$ for an elliptic curve $E$ over $k$.
+\item $\C$ is geometric.
+\item $K_{-1}(\C)=0$.
+\item $K_{-1}(\C)$ is torsion.
+\item The map $\Dtr\colon K_{-1}(\C)\to\HH_{-1}(\C)$ is zero.
+\item $\C$ contains a spherical object.
+\end{enumerate}
+\end{mainthm}
+
+Here geometricity means that $\C$ occurs as a semiorthogonal component of perfect complexes on a smooth projective scheme. In the complex case, the implications from \textup{(v)} to \textup{(i)} and from \textup{(ii)} to \textup{(i)} use only the earlier classification with a spherical object and vanishing trace in \cite{EC}, in addition to Theorem~\ref{nt:trace}.
+
+We outline the argument for Theorem~\ref{nt:trace}. Take a minimal curve $X$ in the sense of \cite{CM}. We compare sheaves of maps from $X$ into the terms of two kinds of exact triangles. In a family of triangles with two moving endpoints, the third term can be held fixed while varying both endpoints dominantly. A map in the bottom degree first shows that the determinants of the torsion-free quotients of all the positive Hom sheaves are constant. A second map of positive degree, annihilating all generic incoming maps, then forces constancy of the divisor class of the points representing a fixed member. This is incompatible with a nonzero regular trace form.
+\section{Two moving endpoints}\label{nt:fam}
+
+Assume that $\C$ has no spherical object. Use a smooth integral affine curve $U$ of minimal mouths from \cite[Theorem B]{CM} and \cite[Theorem 7.1]{TF}. Write $X$ for its family, $X_a$ for a member, and $\omega$ for the nowhere vanishing one-form obtained by taking the Serre trace of the Kodaira--Spencer map. Write $\bar U$ for the smooth projective completion. We may shrink $U$ at any stage. The members are indecomposable and generically pairwise nonisomorphic even up to shifts, in the sense that members at two independent generic points are distinct up to shift. The fibers on isomorphism classes are finite.
+
+Put
+\begin{equation}\label{nt:generic}
+          c_i=\dim\Ext^i(X_a,X_b)
+             =\dim\Ext^i(X_a,X_a)-\delta_{i0}-\delta_{i1}
+\end{equation}
+for independent generic $a,b$. These are the generic dimensions in either variable by \cite[Theorem 7.1]{TF}. Serre duality gives $c_i=c_{1-i}$. By \cite[Theorem D]{FI}, every nonzero object has some negative self-extension. Consequently for an integer $d\ge1$ the minimum index with $c_i\ne0$ is $-d$, and the maximum is $d+1$.
+
+For any nonzero rational family of maps
+\begin{equation}\label{nt:fmap}
+                        f\colon X_a\to X_b[j]
+\end{equation}
+over the square, its fiber $Y=\fib(f)$ is generically indecomposable by \cite[Theorem B]{CM}. Its trace form is
+\begin{equation}\label{nt:form}
+                 \omega_Y=\operatorname{pr}_1^*\omega-
+                                    (-1)^j\operatorname{pr}_2^*\omega.
+\end{equation}
+Indeed the character is additive and contraction along the base gives the Serre trace form, as recalled in \cite[Section 2]{FI}.
+
+\begin{lemma}\label{nt:freeze}
+Given a dense open of the square on which \eqref{nt:fmap} is defined and nonzero, there is an integral curve in this open, after further restriction to a locally closed subset, on which $Y$ is generically isomorphic to a fixed object over $k$. Both coordinate projections are dominant.
+\end{lemma}
+\begin{proof}
+By \cite[Theorem A]{FI} the classes of the fibers of $Y$ on a dense open are covered by a family on a curve. We can take the latter with finite fibers on isomorphism classes since \eqref{nt:form} is nonzero. The constructible incidence of isomorphic fibers in the product of the surface and this curve has a two-dimensional stratum dominant over the surface. The projection of this stratum to the curve is nonconstant, since otherwise $Y$ would be generically constant, contradicting \eqref{nt:form}. Here generically constant on classes gives an actual local isomorphism after shrinking, by lifting a fiber isomorphism on the locus of Hom base change. Take an integral component of a general closed fiber of the projection to the curve. Its image in the surface is one-dimensional since fibers over the surface were finite. On the resulting curve of parameters the trace form of $Y$ vanishes. If either projection to $U$ were constant, \eqref{nt:form} and separability would force both to be constant.
+\end{proof}
+
+We need two special choices of \eqref{nt:fmap}. Statements about a third parameter $z$ are imposed at the generic point of $U^3$.
+
+\begin{lemma}\label{nt:two}
+There exist rational families as follows.
+\begin{enumerate}
+\item A nonzero $f\colon X_a\to X_b[-d]$ killed by postcomposition with every degree-zero map from $X_b[-d]$ to $X_z[-d]$.
+\item A nonzero $f\colon X_a\to X_b[j]$ with $1\le j\le d+1$ killed by precomposition with every homogeneous map from $X_z$ to $X_a$, with the appropriate shift of $f$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All members have bounded total dimension of maps from a generator after shrinking. Hence \cite[Theorem C]{FI} uniformly bounds lengths of nonzero composites of nonisomorphisms between shifts of members at independent parameters, also after extension to an algebraically closed field.
+
+For \textup{(i)} start with a nonzero map in degree $-d$ and allow degree-zero arrows after it between successive independent generic members. Take a longest string with nonzero composite. For \textup{(ii)} start with a nonzero map in degree $d+1$ and allow arbitrary homogeneous arrows before it, again at independent parameters, taking a longest string with nonzero composite. The entire part before the last map must have nonzero composite, so its degree is at least $-d$ by \eqref{nt:generic}. The asserted degree bounds follow.
+
+These choices are over the function field of the product of all the parameter curves involved. Indeed composition is multilinear and nonvanishing can be witnessed on a tuple of basis elements. The required annihilations hold by maximality even with an additional parameter. Spread over a dense open, using the vector bundles of Hom cohomology there. Fix the intermediate parameters at general closed points. This leaves a nonzero rational map over the square with the required vanishing over the triple product.
+\end{proof}
+\section{Determinants on the test curve}\label{nt:bundles}
+
+We use the letter $z$ for the parameter on the curve used to test the triangles. For an object $A$ over $k$ or an extension field write
+\[
+                 F_i(A)=\cH^i\Map_U(X_z,A),
+\]
+with base change of the curve understood. These are cohomology sheaves of a perfect relative mapping complex. If $A=X_a$ write $F_i(a)=F_i(X_a)$ and let $D_i(a)$ be the determinant of its torsion-free quotient. We write the Picard group additively. Put
+\[
+           I_a=\sum_{z\in U,\,X_z\simeq X_a} [z]
+\]
+over an algebraically closed extension containing the parameter. This is a finite reduced divisor.
+
+\begin{lemma}\label{nt:sheaves}
+After shrinking $U$, the following hold for all geometric $a$.
+\begin{enumerate}
+\item The only torsion of the $F_i(a)$ is the torsion of $F_1(a)$. At each point of $I_a$ it has length one, and elsewhere it vanishes.
+\item Let $a,b$ have nonisomorphic members and $f\colon X_a\to X_b[j]$ be nonzero. If
+\[
+                       F_{1-j}(a)\longrightarrow F_1(b)
+\]
+is generically zero on the test curve, its image is the full torsion subsheaf of $F_1(b)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Shrink so the degree range of maps from a fixed generator is constant. This excludes two members being nontrivial shifts of one another. Since they are mouths, two members in the same component are isomorphic. The calculation of \cite[Theorem 7.1]{TF} gives the first assertion for maps to the family. Relative Serre duality gives the same conclusion for maps from it. Over a discrete valuation ring the dual of a torsion module in degree one, shifted as prescribed by the Serre pairing, has torsion of the same length in degree one. Explicitly the dual complex is shifted by $[-1]$.
+
+For the second assertion the image is supported at $I_b$. There, $F_{1-j}(a)$ commutes with specialization since $I_a$ and $I_b$ are disjoint and all cohomology sheaves for $a$ are locally free near $I_b$. At a point $z$ of $I_b$ the specialized map
+\[
+                \Ext^{1-j}(X_z,X_a)\longrightarrow \Ext^1(X_z,X_b)
+\]
+is nonzero by the perfect Serre pairing with $f$. It follows that the image fills the length-one torsion module at that point.
+\end{proof}
+
+For a family of line classes $D(a)$ on $U$ we say that its generic value is constant if, at a geometric generic $a$, the class is pulled back from $\Pic(U)$ over $k$. Equality with such a class can be checked over any further algebraically closed extension in the circumstances below. We record the justification.
+
+\begin{lemma}\label{nt:pic}
+Let $L\subset L'$ be algebraically closed extensions of $k$. The map $\Pic(U_L)\to\Pic(U_{L'})$ is injective. If the generic class of $I_a$ is constant, $\omega$ cannot extend to a regular differential on $\bar U$.
+\end{lemma}
+\begin{proof}
+Extend a line bundle to $\bar U_L$. If the original line bundle becomes trivial over $L'$, the extension differs there from the trivial bundle by a divisor on the boundary. This divisor is defined over $k$ since all boundary points are rational over $k$. Subtract it. Triviality on the complete curve then descends by base change of sections, proving injectivity.
+
+Suppose the class of $I_a$ is constant. On $\bar U$ over the algebraic closure of $k(a)$ it follows that
+\[
+                         I_a-H=\operatorname{div}(g)
+\]
+for a divisor $H$ defined over $k$, allowing terms at the boundary. All data descend to a finite extension $L$ of $k(a)$, with the points of $I_a$ rational over $L$. Each such point $z=z(a)$ varies nontrivially, since $X_a$ has nonzero Kodaira--Spencer class. The isomorphism $X_z\simeq X_a$ gives
+\begin{equation}\label{nt:pull}
+                                 z^*\omega=a^*\omega
+                      \quad\text{in }\Omega^1_{L/k}
+\end{equation}
+by naturality of the trace form.
+
+Assume $\omega$ regular on $\bar U$. Choose a nonzero $k$-derivation $\partial$ of $L$ and apply it in the parameter only, keeping the test curve over $k$ fixed. The meromorphic differential
+\[
+                                 \frac{\partial g}{g}\,\omega
+\]
+on $\bar U_L$ has no poles except possibly at the moving points of $I_a$, and at such a point $z$ its residue is $-(z^*\omega)(\partial)$. Indeed in a local coordinate $w$ defined over $k$ the moving factor is $w-w(z)$ and the logarithmic derivative contributes $-\partial(w(z))/(w-w(z))$. Fixed divisor factors contribute no pole. By \eqref{nt:pull} the residue theorem \cite{Ta} gives
+\[
+                               0=-\deg(I_a)\,(a^*\omega)(\partial).
+\]
+This contradicts $\deg(I_a)\ge1$, nonvanishing of $\omega$ and characteristic zero.
+\end{proof}
+\section{The two degree calculations}\label{nt:degree}
+
+For $Y=\fib(X_a\xrightarrow{f} X_b[j])$, testing by $X_z$ gives the exact sequence
+\begin{equation}\label{nt:long}
+       F_{i-1}(a)\longrightarrow F_{i+j-1}(b)
+       \longrightarrow F_i(Y)\longrightarrow F_i(a)
+       \longrightarrow F_{i+j}(b).
+\end{equation}
+We take the parameters $a,b$ in the open of the square where the conclusions on maps with a third generic parameter in Lemma~\ref{nt:two} hold, and with $I_a,I_b$ disjoint. These conditions hold on a dense open by constructibility and the generic statements. When we restrict to a curve as in Lemma~\ref{nt:freeze} the letter $z$ remains a free variable on the entire test curve.
+
+\begin{proposition}\label{nt:pos}
+The generic line classes $D_r(b)$ are constant for all $r\ge1$.
+\end{proposition}
+\begin{proof}
+Take $j=-d$ and the map of Lemma~\ref{nt:two}(i). Put $i=d+1+r$ for $r\ge1$. Then \eqref{nt:long} gives
+\[
+                         F_{d+r}(a)\longrightarrow F_r(b)
+                                  \longrightarrow F_{d+1+r}(Y)\to0.
+\]
+Indeed all $F_i(a)$ with $i>d+1$ vanish by \eqref{nt:generic} and Lemma~\ref{nt:sheaves}. For $r>1$ the left term is zero as well. For $r=1$ the first map vanishes at the generic $z$ by the Serre pairing with $\Hom(X_b,X_z)$ and the postcomposition condition of Lemma~\ref{nt:two}(i). Its image is precisely the torsion by Lemma~\ref{nt:sheaves}(ii). Therefore for every $r\ge1$
+\begin{equation}\label{nt:d}
+                              D_r(b)=\Det F_{d+1+r}(Y).
+\end{equation}
+Now use Lemma~\ref{nt:freeze}. At the geometric generic point of the curve found there, $b$ is generic and $Y$ is isomorphic to a fixed object over $k$. The right side of \eqref{nt:d} thus comes from $k$. This proves the assertion, using Lemma~\ref{nt:pic}.
+\end{proof}
+
+\begin{proposition}\label{nt:div}
+The generic line class of $I_a$ is constant.
+\end{proposition}
+\begin{proof}
+Choose the map of Lemma~\ref{nt:two}(ii), so $j\ge1$. Take $i=1$ in \eqref{nt:long} to obtain
+\[
+             F_0(a)\longrightarrow F_j(b)\longrightarrow F_1(Y)
+                 \longrightarrow F_1(a)\longrightarrow F_{1+j}(b).
+\]
+Both outer maps vanish generically in $z$ by the precomposition condition. The last target is torsion-free, so the last map vanishes. The image of the first map is exactly the torsion of $F_j(b)$. For $j>1$ this is zero and for $j=1$ use Lemma~\ref{nt:sheaves}(ii). Taking determinants on the smooth curve gives
+\begin{equation}\label{nt:divisor}
+                      \Det F_1(Y)=D_j(b)+D_1(a)+[I_a].
+\end{equation}
+Here the determinant of a torsion sheaf is the class of its length divisor, by the resolution of the skyscraper at each point. Again pass to a curve given by Lemma~\ref{nt:freeze}. The left side is then constant at its geometric generic point. The first two terms on the right are constant by Proposition~\ref{nt:pos}, since both projections are dominant. Lemma~\ref{nt:pic} proves the assertion.
+\end{proof}
+
+Only ordinary coherent sheaves on the smooth test curve occur in these two calculations. Taking the alternating determinant of the whole mapping complex would lose the distinction between the two degrees used in \eqref{nt:d} and \eqref{nt:divisor}.
+\section{The negative trace}\label{nt:zero}
+
+\begin{proof}[Proof of Theorem~\ref{nt:trace}]
+By Proposition~\ref{nt:div} and Lemma~\ref{nt:pic}, $\omega$ has a pole on $\bar U$. The form is the pairing of the degree-one differential component of the Hochschild character of $X$ with the opposite volume. This follows by contraction of the character with derivations and the definition of the Serre trace as in \cite[Section 2]{FI}. By \cite[Theorem C]{RE}, the form has only simple poles and for each boundary point $p$ one has, up to the convention for the boundary,
+\[
+                \Res_p\omega
+                   =\big\langle\Dtr(\partial_p[X]),\vol^\op\big\rangle .
+\]
+Here $\vol^\op$ denotes the chosen opposite volume and $\partial_p$ is the localization boundary followed by the purity isomorphism on $K$-theory. Thus a pole gives a nonzero Dennis trace.
+\end{proof}
+
+The determinant argument by itself excludes regularity. The residue step uses polynomial invariance, as explained in \cite{RE}. The description of the form in \cite[Theorem 4.1]{CM} now shows that in the absence of a spherical object one has $\omega=c\,dq/q$ for some $c\in k^\times$ and some nonconstant $q\in k(U)^\times$.
+
+\begin{proof}[Proof of Theorem~\ref{nt:class}]
+An elliptic curve gives geometricity, and an admissible embedding splits $K$-theory off the $K$-theory of a regular scheme, which has no negative groups. Vanishing implies torsion and torsion implies zero trace since the target is a vector space in characteristic zero. Theorem~\ref{nt:trace} gives the spherical object. The implication from \textup{(vi)} to \textup{(i)} is \cite[Theorem A and Lemma 10.1]{SO}. For the stated shorter implication over $\CC$ one can use \cite[Theorem A]{EC}, since the trace already vanishes.
+\end{proof}
+
+\begin{corollary}\label{nt:formscor}
+Let $F$ be any characteristic-zero field and let $\D$ be smooth proper over $F$. Suppose that every indecomposable factor of $\D_{\bar F}$ has Serre functor $[1]$. Subject to \cite[Theorem C]{SO}, $\D$ is geometric if and only if the Dennis trace
+\[
+                K_{-1}(\D_{\bar F})\longrightarrow \HH_{-1}(\D_{\bar F}/\bar F)
+\]
+is zero. Under this condition the invariants for any finite group acting $F$-linearly are geometric as well.
+\end{corollary}
+\begin{proof}
+An admissible embedding base changes, giving necessity. For sufficiency, the trace vanishes separately on each factor by additivity. Theorem~\ref{nt:trace} gives the hypothesis of the cited descent result.
+\end{proof}
+
+These results leave the existence of a category with nonzero negative trace undecided. In dimension one a counterexample without a spherical object would simultaneously give nonvanishing in negative $K$-theory and failure of geometricity.
+\begin{thebibliography}{CM}
+\bibitem[Ta]{Ta} J. Tate, \href{https://www.numdam.org/articles/10.24033/asens.1162/}{\emph{Residues of differentials on curves}}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{1} (1968), 149--169.
+\bibitem[RE]{RE} \emph{Residues, extension of objects and negative $K$-theory}, preliminary manuscript 26.
+\bibitem[EC]{EC} \emph{Elliptic curves and Calabi--Yau categories of dimension one}, preliminary manuscript 28.
+\bibitem[SO]{SO} \emph{Spherical objects in Calabi--Yau dimension one}, preliminary manuscript 52.
+\bibitem[FI]{FI} \emph{Families of indecomposable objects in Calabi--Yau dimension one}, preliminary manuscript 53.
+\bibitem[TF]{TF} \emph{Formal families in Calabi--Yau dimension one}, preliminary manuscript 54.
+\bibitem[CM]{CM} \emph{Cones at a minimum in Calabi--Yau dimension one}, preliminary manuscript 55.
+\end{thebibliography}
+\end{document}

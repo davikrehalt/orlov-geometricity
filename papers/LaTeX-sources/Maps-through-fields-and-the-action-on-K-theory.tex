@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Maps through fields and the action on K-theory}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kk}{\mathbf{1}}
+\newcommand{\ee}{\mathcal I}
+\newcommand{\geoI}{\mathcal J}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\lengthF}{\ell}
+\newcommand{\opm}{\operatorname{op}}
+\title{Maps through fields and the action on $K$-theory}
+\hypersetup{pdftitle={Maps through fields and the action on K-theory}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Over an uncountable algebraically closed field, a correspondence with image of dimension less than the cardinality of the field on rational $K_0$ kills all rational negative $K$-groups after arbitrary field extension. Between smooth proper motives we bound the nilpotence exponent of these correspondences modulo maps through points by the number of layers of field motives needed to build the source. The argument distinguishes the effect of a single field from that of an extension of field motives.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic zero, $\kappa=|k|>\aleph_0$. We use small idempotent-complete $k$-linear stable $\infty$-categories. Unless otherwise stated the categories are smooth proper and \emph{all groups and motives have rational coefficients}. A correspondence
+\[
+                f\colon\A\longrightarrow\B
+          \quad\text{is a class in } K_0(\A^\op\otimes_k\B)_\QQ .
+\]
+Composition is convolution. We suppress the subscript $\QQ$ from now on. For $F/k$ write $\A_F=\A\otimes_k\Perf(F)$. The action of $f$ on $K_i(\A_F)$ is denoted by $f_{F*}$, or just $f_*$ for $F=k$.
+
+\begin{mainthm}\label{pm:neg}
+Suppose $\dim_\QQ\im(f_*\colon K_0(\A)\to K_0(\B))<\kappa$. Then
+\[
+                  f_{F*}\colon K_{-j}(\A_F)\longrightarrow K_{-j}(\B_F)
+                      \quad\text{is zero for every }F/k\text{ and }j>0 .
+\]
+\end{mainthm}
+
+No geometricity hypothesis is used here. It extends the case of the identity in \cite[Theorem B]{RN}. In particular any correspondence detected on a negative group already has image of dimension $\kappa$ on $K_0$ over the ground field.
+
+Let $U$ be the rational $\bbA^1$-invariant finitary localizing motive. Write $\lengthF(\A)$ for the least $r$ such that $U(\A)$ is a retract of an object filtered in $r$ layers, each an arbitrary coproduct of unshifted $U(F)$ for finitely generated fields $F/k$. Set $\lengthF=\infty$ if necessary. A factorization of the diagonal through smooth projectives of dimension at most $d$ gives $\lengthF\le d+1$ by \cite[Proposition 3.1]{FM}.
+
+\begin{mainthm}\label{pm:main}
+Suppose $\lengthF(\A)\le r$ with $r\ge1$. Consider a sequence of correspondences
+\[
+           \A=\B_0\xrightarrow{f_1}\B_1\longrightarrow\cdots
+                                  \xrightarrow{f_r}\B_r .
+\]
+If each $f_i$ has image of dimension $<\kappa$ on $K_0$, then $f_r\cdots f_1$ factors through a finite sum of copies of $U(k)$. If, in addition, $f_r$ acts by zero on $K_0$, the composite is zero.
+\end{mainthm}
+
+In particular Theorem~\ref{pm:main} applies if each arrow factors through a field motive, since $\KH_0(F)=\QQ$. The test here concerns just the action on $K_0$ over $k$. The ghosts of \cite[Lemma 2.1]{FM} instead use maps from all the field motives, with arbitrary targets along the sequence. We will prove a relative version allowing other correspondences in place of points. For the case of Chow motives compare Vial's splitting theorem \cite[Theorem 3.18]{Vi}.
+\section{Extension of the image condition}
+
+Fix correspondences $\gamma_\lambda\colon\PP_\lambda\to\B$ for $\lambda\in\Lambda$ with $|\Lambda|<\kappa$, and put
+\[
+      W(F)=\sum_{\lambda\in\Lambda}
+                \gamma_{\lambda,F*} K_0((\PP_\lambda)_F)
+                          \subset K_0(\B_F).
+\]
+We say that $f\colon\A\to\B$ satisfies the image condition for this list if
+\begin{equation}\label{pm:inc}
+                          f_*K_0(\A)\subset W(k).
+\end{equation}
+For the small image in Theorem~\ref{pm:neg}, take $\PP_\lambda=\Perf(k)$ and a basis of the image as the list. For the zero image take the empty list.
+
+\begin{lemma}\label{pm:spread}
+If \eqref{pm:inc} holds then $f_{F*}K_0(\A_F)\subset W(F)$ for every extension $F/k$.
+\end{lemma}
+\begin{proof}
+Fix $z\in K_0(\A_F)$. Descend the categories, $f$ and the entire list to a subfield $k_0\subset k$ of cardinality $<\kappa$, and descend $z$ to a finitely generated extension $F_0/k_0$ inside $F$. Indeed a single smooth proper category descends to a countable field by \cite[\S4]{RN}. One may use a generator, the countably many coefficients for its algebra structure, and a splitting of a finite construction of the diagonal. Classes descend by continuity. The required cardinal is at most $\max(\aleph_0,|\Lambda|)$, even for singular $\kappa$.
+
+Embed $F_0$ in $k$ over $k_0$ using algebraic independence and algebraic closedness. Apply \eqref{pm:inc} to the resulting class over $k$. The expression of its image is finite. The classes on the right and their equality with the image descend to a finitely generated $F_0$-subalgebra of $k$, by continuity again. A closed point gives the equality over a finite extension $L/F_0$. Restrict scalars to $F_0$. The projections commute with the actions of the descended kernels by the projection formula, and the original image is multiplied by $[L:F_0]$. Divide by this degree and extend along the original inclusion $F_0\subset F$.
+\end{proof}
+\begin{proposition}\label{pm:mapneg}
+Assume \eqref{pm:inc}. For $j>0$ and every $F/k$ one has
+\[
+             f_{F*}K_{-j}(\A_F)
+                 \ \subset\ \sum_{\lambda\in\Lambda}
+                   \gamma_{\lambda,F*}K_{-j}((\PP_\lambda)_F).
+\]
+\end{proposition}
+\begin{proof}
+Put $L=F(t_1,\ldots,t_j)$. For any smooth proper coefficient category $\D$ there are natural maps
+\[
+       K_{-j}(\D_F)\xrightarrow{\ [t_1]\cdots[t_j]\ }
+                 K_0(\D_L)\xrightarrow{\ \partial\ } K_{-j}(\D_F)
+\]
+with composite the identity. Apply successively the splitting by the coordinate unit and the boundary at zero, in reverse order for the boundaries, as in \cite[\S3]{RN}. Naturality for kernels follows from compatibility with multiplication by scalar classes and with localization. Apply Lemma~\ref{pm:spread} over $L$ and then $\partial$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pm:neg}]
+Take the indicated list of points and use $K_{-j}(F)=0$. The dimension of $K_0(\B)$ is at most $\kappa$, since each object is obtained by finitely many sums, shifts, cones and retracts from a generator, with finite-dimensional spaces of maps at each step.
+\end{proof}
+
+\section{Lifting through a filtration}\label{pm:lifting}
+
+We give the argument with arbitrary field tests, without a cardinality assumption once the inclusions over those fields have been verified. The point is that the classes used to correct a map on a layer have to lift through all the preceding layers.
+
+\begin{theorem}\label{pm:relative}
+Suppose $U(\A)$ is a retract of an object with $r$ layers as in \S1. Use the sequence of Theorem~\ref{pm:main}. For each $i$ fix a list $\gamma_{i\lambda}\colon\PP_{i\lambda}\to\B_i$ and let $W_i(F)$ be its image sum. Suppose for every field $F$ in the filtration that
+\begin{align}
+        f_{i,F*}K_0((\B_{i-1})_F)&\subset W_i(F),\label{pm:layerhyp}\\
+                    K_{-1}((\PP_{i\lambda})_F)&=0
+                              \qquad\text{for all }i,\lambda .\label{pm:lift}
+\end{align}
+Then the composite is a finite sum
+\begin{equation}\label{pm:shape}
+       f_r\cdots f_1=\sum_{i,\lambda} f_r\cdots f_{i+1}\gamma_{i\lambda}a_{i\lambda},
+              \qquad a_{i\lambda}\colon\A\to\PP_{i\lambda}.
+\end{equation}
+\end{theorem}
+
+The assertion and proof work integrally over any field for a given filtration and inclusions \eqref{pm:layerhyp}--\eqref{pm:lift} with those coefficients. The rational descent in Lemma~\ref{pm:spread} is separate.
+\begin{proof}
+For a motive $Z$ set
+\[
+              H_j(\D,Z)=\pi_j\KH\big(U(\D)\otimes Z\big),
+\]
+using the colimit-preserving extension of homotopy $K$-theory to motives. For smooth proper $\D$ we have
+\[
+        H_j(\D,U(F))=K_j(\D_F),\qquad
+        H_0(\D,U(\A^\op))=\Hom(U(\A),U(\D)) .
+\]
+Indeed apply the mapping formula \cite[Theorem 2.4]{Ta} and \cite[Theorem A]{PI} over $F$ and $k$. On the second group a correspondence in $\D$ acts by postcomposition. On the first it acts by the scalar extension of its kernel.
+
+Taking opposites preserves the filtration hypothesis. This operation on linear categories is covariant on functors, preserves exact sequences and filtered colimits, and commutes with adjoining a variable. It therefore induces a colimit-preserving involution on motives fixing each $U(F)$ by perfect duality. Choose a retraction
+\[
+ U(\A^\op)\xrightarrow{s} L_r\xrightarrow{p}U(\A^\op),\qquad
+        0=L_0\to L_1\to\cdots\to L_r ,
+\]
+and put $Q_m=\cofib(L_{m-1}\to L_m)$. For $\PP=\PP_{i\lambda}$, hypothesis \eqref{pm:lift} implies $H_{-1}(\PP,Q_m)=0$ by the coproduct formula. Induction gives $H_{-1}(\PP,L_m)=0$, so
+\begin{equation}\label{pm:surj}
+                    H_0(\PP,L_m)\longrightarrow H_0(\PP,Q_m)
+                               \quad\text{is surjective}.
+\end{equation}
+
+Start with $z_0=s_*[\id_\A]\in H_0(\A,L_r)$. At step $i$ set $m=r-i+1$. Given $z_{i-1}\in H_0(\B_{i-1},L_m)$, map $f_{i*}z_{i-1}$ to $H_0(\B_i,Q_m)$. By \eqref{pm:layerhyp} its image is a finite sum of images under the $\gamma_{i\lambda}$. Lift the coefficients by \eqref{pm:surj} to classes $y_{i\lambda}\in H_0(\PP_{i\lambda},L_m)$. Then
+\[
+         f_{i*}z_{i-1}-\sum_\lambda\gamma_{i\lambda*} y_{i\lambda}
+                \ \in\ \im\big(H_0(\B_i,L_{m-1})\to H_0(\B_i,L_m)\big).
+\]
+Choose $z_i$ mapping to this difference. At the end $z_r=0$ since $L_0=0$. Send every equality to $U(\A^\op)$ along $L_m\to L_r\xrightarrow{p}U(\A^\op)$ and compose with the remaining arrows. The terms involving $z_i$ cancel, giving \eqref{pm:shape} with $a_{i\lambda}$ the image of $y_{i\lambda}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pm:main}]
+Use the lists in \S2. Lemma~\ref{pm:spread} gives \eqref{pm:layerhyp}, and \eqref{pm:lift} holds for the point. If $f_r$ acts by zero, choose its list empty. Every earlier term of \eqref{pm:shape} factors through a map from a point to $\B_{r-1}$ followed by $f_r$, so it vanishes.
+\end{proof}
+\section{Lowering the dimension}
+
+Say that a correspondence \emph{factors in dimension $\le e$} if it factors through a finite sum of motives of smooth projective schemes of dimension $\le e$. For the diagonal write $\delta(\A)$ for the least such nonnegative integer, with value $\infty$ allowed. These are bounds on rational correspondences.
+
+\begin{theorem}\label{pm:drop}
+Suppose $\delta(\A)\le d$ and $0\le e<d$. Set $s=d-e$. Consider $s$ successive correspondences $f_i\colon\B_{i-1}\to\B_i$ with $\B_0=\A$. Suppose each satisfies \eqref{pm:inc} for a list of smooth projectives of dimension $\le e$. If
+\begin{equation}\label{pm:target}
+       K_{-1}((\B_s)_F)=0\qquad
+       \text{for every finitely generated }F/k\text{ with }
+                                      \operatorname{trdeg}_k F< e ,
+\end{equation}
+then $f_s\cdots f_1$ factors in dimension $\le e$.
+\end{theorem}
+
+For $e=0$ condition \eqref{pm:target} is empty. Thus $d$ successive correspondences with small image on $K_0$ suffice for factorization through points. For instance, over a curve every single such correspondence factors through points, with no hypothesis on the target beyond smoothness and properness.
+
+\begin{proof}
+Use the retraction of $U(\A^\op)$ from a sum of smooth projective motives of dimension $\le d$ given by $\delta(\A)\le d$ and passage to opposites. Give that sum the support filtration of \cite[Proposition 3.1]{FM}. Its layer $Q_{q+1}$ is a sum of field motives of transcendence degree $q$, for $0\le q\le d$.
+
+Apply the proof of Theorem~\ref{pm:relative} to the top $s$ layers. Lemma~\ref{pm:spread} applies and the auxiliary projectives have connective $K$-theory over every field. Modulo maps factoring in dimension $\le e$, we are left with the image of
+\[
+                     z_s\in H_0(\B_s,L_{e+1}).
+\]
+Here the remaining fields have transcendence degree $\le e$.
+
+For each such field $F$ choose a smooth projective integral $Y$ with $k(Y)=F$. Then
+\[
+                        K_0((\B_s)_Y)\longrightarrow K_0((\B_s)_F)
+\]
+is surjective. Indeed the term below the generic point in the support filtration of $Y$ has vanishing $H_{-1}(\B_s,-)$ by \eqref{pm:target}. Under perfect duality on $Y$, a lift is a correspondence $\gamma\colon\Perf(Y)\to\B_s$. It sends the class of the $F$-point $\Spec F\to Y_F$ given by the generic point to the prescribed class, by the projection formula.
+
+Take as auxiliary list all these $\gamma$ for all remaining fields and classes. The list need no longer have cardinality $<\kappa$, since the inclusions over the fields have just been proved directly. Apply the remaining $e+1$ steps to $z_s$ using identity maps on $\B_s$ and this list. Formula \eqref{pm:shape} finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{pm:small}
+Suppose $\delta(\A)<\infty$. Then $\delta(\A)\le e$ if and only if there are fewer than $\kappa$ correspondences $\gamma_\lambda\colon\Perf(Y_\lambda)\to\A$ from smooth projective schemes of dimension $\le e$ such that
+\[
+                      K_0(\A)=\sum_\lambda\gamma_{\lambda*}K_0(Y_\lambda).
+\]
+In that case finitely many of the given correspondences suffice and their direct sum has a right inverse in rational motives.
+\end{corollary}
+\begin{proof}
+One implication follows from a retraction. For the other take $r=\lengthF(\A)$ and all $f_i=\id$ in Theorem~\ref{pm:relative}, using Lemma~\ref{pm:spread} for the given list. The zero motive is immediate.
+\end{proof}
+
+\begin{corollary}\label{pm:visible}
+If $\dim_\QQ K_0(\B)<\kappa$, then every correspondence to $\B$ from a source with finite $\delta$ factors through points. For the same $\B$ the subgroup of endomorphisms factoring through smooth projectives is exactly the subgroup factoring through points.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{pm:relative} to the given arrow followed by identities of $\B$, using a basis of $K_0(\B)$ as the list, and then apply this to the return arrow of a factorization.
+\end{proof}
+
+In particular the assertion about the subgroup makes no assumption on the geometricity of $\B$. For such a target it would be enough, and necessary, for rational factorization of its diagonal to prove surjectivity of
+\[
+             K_0(\B^\op)\otimes_\QQ K_0(\B)
+                         \longrightarrow K_0(\B^\op\otimes_k\B).
+\]
+Indeed the image is the ideal of maps through points. We draw no integral conclusion from this rational assertion.
+
+\section{One layer}
+
+\begin{proposition}\label{pm:one}
+For a smooth proper $\A$, the condition $\lengthF(\A)\le1$ holds if and only if $U(\A)$ is a finite sum of copies of $U(k)$.
+\end{proposition}
+\begin{proof}
+Suppose $U(\A)$ splits off a coproduct of field motives. The retraction can be reduced to a finite subcoproduct. Indeed apply $H_0(\A,-)$ to the opposite retraction. The image of the identity is supported on finitely many summands. Projecting the section onto these summands and restricting the retraction to them thus preserves the identity, by the mapping formula of \S\ref{pm:lifting}. Now $\dim_\QQ K_0(\A)$ is finite since each field contributes one dimension. Theorem~\ref{pm:main} for $r=1$ expresses the identity through finitely many points. Idempotents there are rational matrices, so the assertion follows. The converse is immediate.
+\end{proof}
+
+For a smooth projective connected curve $X$ of positive genus the length is exactly two. Indeed the support filtration gives the upper bound. The determinant maps $K_0(X)$ onto $\Pic(X)\otimes_\ZZ\QQ$. The Jacobian has $\kappa$ points and countable torsion, so the latter space has dimension $\kappa$. Thus the extension of field motives occurring for $X$ cannot be replaced, even up to retract, by a sum of field motives.
+\begin{thebibliography}{FM}
+\bibitem[FM]{FM} \emph{Field motives and the integral diagonal}, preliminary manuscript 134.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[RN]{RN} \emph{Residues, extension of objects and negative $K$-theory}, preliminary manuscript 26.
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\bibitem[Vi]{Vi} C. Vial, \bibpaper{1112.1080}{Remarks on motives of abelian type}
+\end{thebibliography}
+\end{document}

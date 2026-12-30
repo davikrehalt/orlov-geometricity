@@ -1,0 +1,618 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A division ring at a rational phase}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Qq}{\mathcal Q}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\precis}{\mathscr P}
+\newcommand{\Vect}{\operatorname{vect}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\obs}{\mathscr Q}
+\newcommand{\de}{D^{\mathrm e}}
+\newcommand{\gr}{\operatorname{gr}}
+\title[A division ring at a rational phase]{A division ring at a rational phase\\ of a Calabi--Yau category}
+\hypersetup{pdftitle={A division ring at a rational phase of a Calabi--Yau category}}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $\C$ be a nonzero indecomposable smooth proper $2$-Calabi--Yau category over an uncountable algebraically closed field $k$. Suppose a bounded noetherian heart has finite length modulo its objects of finite length. We prove that the stable quotient by the latter objects is the category of perfect complexes over an ordinary division ring $D$ with center $k$. The diagonal of $D$ is perfect of projective dimension two and is self-dual up to shift. We also show that $D\otimes_k K$ is hereditary for every field extension $K/k$. In particular this construction applies at every rational ray of a stability condition of rational charge. The quotient preserves the Grothendieck group of kernels modulo exterior products. The diagonal class is nonzero in this reduced group and has infinite order in characteristic zero. Geometricity is equivalent to an integral factorization of the bimodule class through smooth projective schemes.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $k$ be an uncountable algebraically closed field of arbitrary characteristic. We work with small idempotent-complete $k$-linear stable $\infty$-categories. Assume that $\C$ is smooth and proper and has Serre functor $[2]$. A rational charge will mean one with finitely generated image in $\QQ+i\QQ$. This includes every numerical charge with values there. Fix a bounded $t$-structure with noetherian heart $\Hh$. Let $\cS\subset\Hh$ be a Serre subcategory whose objects have finite length and suppose that
+\begin{equation}\label{g:kg}
+                      \B=\Hh/\cS\quad\text{has finite length},
+\end{equation}
+meaning that each of its objects has finite length. We will see that $\cS$ must contain every simple of $\Hh$. Denote by $\C_\cS$ the thick subcategory on objects with all cohomology in $\cS$, and put
+\[
+            \Qq=\C/\C_\cS,\qquad q\colon\C\longrightarrow\Qq .
+\]
+
+\begin{mainthm}\label{g:main}
+Suppose $\C$ is nonzero and indecomposable. There is an ordinary division ring $D$ with center $k$ and a $t$-exact equivalence
+\[
+                   \Qq\simeq\Perf(D).
+\]
+In particular $\B$ is the category of finite dimensional right $D$-vector spaces. The ring $D$ is infinite dimensional over $k$, is finitely generated as a division ring over $k$, and satisfies
+\begin{equation}\label{g:CY}
+       D\in\Perf(\de),\qquad
+       \Map_{\de}(D,\de)\simeq D[-2],
+            \qquad \de=D^{\op}\otimes_k D ,
+\end{equation}
+where the dual exchanges the two actions. The left and right global dimensions of $\de$ are two.
+\end{mainthm}
+
+For a commutative subfield $k\subsetneq L\subset D$ the results of \cite[\S\S9--10]{GL} imply that $L$ is a function field in one variable, with centralizer finite over $L$. Its normalizer acts on $L$ through a finite group. In characteristic zero every inner derivation preserving $L$ acts trivially on it. The conclusion \eqref{g:CY} places $D$ in the class of division algebras studied in \cite{LTdiv}. For every field extension $K/k$ the ring $D\otimes_k K$ is a noetherian hereditary domain (Theorem~\ref{g:Ded}). Thus the upper bound of two for the global dimension of $D\otimes_k E$ for division rings $E$ is attained at $D^\op$ and drops by at least one for all commutative $E$.
+
+\begin{mainthm}\label{g:stab}
+Let $\C$ be as in Theorem~\ref{g:main}, replacing the assumption on the heart by a locally finite stability condition with rational charge. Rotate and rescale a rational ray to the negative real axis, retaining rational charge. Then Theorem~\ref{g:main} applies to
+\[
+            \Hh=\PP((0,1]),\qquad \cS=\PP(1).
+\]
+Normalize $\operatorname{Im} Z$ to have image $\ZZ$. For $X\in\Hh$ one has
+\[
+                  \dim_D qX=\operatorname{Im}Z(X).
+\]
+There exist stable objects of imaginary charge one. Every such object maps to a basis object of $\Perf(D)$. All elements of $\ker(\operatorname{Im}Z)$ in $K_0(\C)$ are integral linear combinations of classes of stable objects on the ray.
+\end{mainthm}
+
+For a linear stable category $\A$ let
+\[
+ \overline K(\A)=
+ \frac{K_0(\A^\op\otimes\A)}
+      {\im\big(K_0(\A^\op)\otimes_\ZZ K_0(\A)\big)} .
+\]
+In particular $\overline K(\Perf(D))=K_0(\de)/\ZZ[\de]$.
+
+\begin{mainthm}\label{g:K}
+Under the hypotheses of Theorem~\ref{g:main} the quotient induces an isomorphism
+\begin{equation}\label{g:reduced}
+              \overline K(\C)\ \xrightarrow{\ \sim\ }\
+                           K_0(\de)/\ZZ[\de].
+\end{equation}
+It sends $[\Delta_\C]$ to the nonzero class $[D]$ on the right, of infinite order if $\operatorname{char}k=0$. The category $\C$ is admissible in $\Perf(X)$ for a smooth projective $k$-scheme $X$ if and only if in $K_0(\de)$ one has an integral expression
+\begin{equation}\label{g:factor}
+           [D]=\sum_i n_i\big[R\Gamma(X_i,M_i\otimes_{\OO_{X_i}}N_i)\big].
+\end{equation}
+Here $X_i$ are smooth projective $k$-schemes, $M_i$ are perfect with coefficients in $\OO_{X_i}\otimes_k D^\op$ and $N_i$ are perfect with coefficients in $\OO_{X_i}\otimes_k D$.
+\end{mainthm}
+
+In \eqref{g:factor} one cannot restrict to schemes of dimension at most one. These results leave the existence of \eqref{g:factor} open in general.
+
+\subsection{The argument}
+The quotient has a bounded $t$-structure with heart $\B$. The problem is to exclude positive maps between its simples. For a simple $u$ of $\B$ the ordinary section functor gives an object $I_u\in\Ind\Hh$. We first prove that this object already computes the stable right adjoint at $u$. The obstruction is the possible existence of a simple quotient of $I_u$ in $\Hh$.
+
+A transcendental endomorphism of $u$ determines a simple object over a rational function field. On forgetting the field it embeds in $I_u$ with cokernel injective in $\Ind\cS$. Neither term admits a simple quotient in $\Hh$. For the cokernel this uses a consequence of saturation, namely that $\cS$ has no nonzero projective object.
+
+For a pair $s,u$ one then chooses transcendental endomorphisms with \emph{independent} parameters. The second extensions from the cokernel of the pencil for $s$ to the scalar extension of $I_u$ are finite over the parameter field for $u$. They form a vector space over the division ring of $u$, which we show has infinite left dimension over the parameter field. Consequently these extensions vanish. They contain a copy of the first extensions from $s$ to $u$ in the stable quotient. This proves the vanishing, including when $s=u$.
+
+\section{Length quotients and injectives}\label{g:inj}
+
+We use the filtered-colimit extension of the bounded $t$-structure to $\Ind\C$. Its heart is $\Ind\Hh$, a locally noetherian Grothendieck category. In particular its objects are unions of noetherian subobjects, and its noetherian objects are exactly the objects of $\Hh$. We write $\Ext^j(X,Y)$ for $\Hom(X,Y[j])$ in the ambient stable category, also for objects in the large heart. We only identify these groups with abelian extensions in degree one. For $X\in\Hh$ and $Y\in\Ind\Hh$ we have
+\begin{equation}\label{g:bound}
+   \Ext^j(X,Y)=0\quad(j>2),\qquad
+           \Hom(Y,X)=\Ext^2(X,Y)^\vee.
+\end{equation}
+For $Y\in\Hh$ this is Serre duality. In general use compactness of $X$ and dualize the filtered colimit of the second extension groups.
+
+\begin{lemma}\label{g:BV}
+If $\Hh/\T$ is a length category for a Serre subcategory $\T$, each simple there has infinite dimensional endomorphism ring over $k$.
+\end{lemma}
+\begin{proof}
+Denote the quotient functor by $p$. If $s$ is a counterexample, take its injective envelope $J$ in $\Ind(\Hh/\T)$. The functor
+\[
+                   A\longmapsto\Hom(pH^0 A,J)
+\]
+is cohomological on $\C^\op$ and of finite type. Indeed, on a simple in the quotient the value of $\Hom(-,J)$ is zero or $\End(s)$, and one applies boundedness and finite length. By saturation \cite[Theorem 1.3]{BV} it is represented by $P\in\C$. Here smoothness and properness imply strong generation, by applying a finite construction of the diagonal from exterior products to each object. By orthogonality $P\in\C^{\ge0}$. Hence
+\[
+          \Hom(P,P[2])=\Hom(pH^0(P[-2]),J)=0 .
+\]
+Serre duality implies $P=0$, contradicting the value on a lift of $s$.
+\end{proof}
+
+In particular all simples of $\Hh$ belong to $\cS$, since a surviving simple retains its endomorphism ring. This proves that $\cS$ is exactly the finite length subcategory. If $\C\ne0$, then $\B\ne0$, by the same lemma applied to $\Hh$ itself.
+
+\begin{lemma}\label{g:noinj}
+There is no nonzero injective or projective object in $\cS$.
+\end{lemma}
+\begin{proof}
+By symmetry of first extensions, in $\cS$ these two conditions agree. Suppose $J$ is a nonzero injective there and fix a simple subobject $T$ of $J$. Let $\T\subset\cS$ consist of those objects having no factor $T$. We claim that $\Hh/\T$ has finite length.
+
+This quotient is noetherian. A descending chain in it lifts to a descending chain in $\Hh$ by successive subobject lifting. Eventually its image in $\B$ is constant. For the first remaining term $Y$ and any later term $Y'\subset Y$, we thus have $Y/Y'\in\cS$. The number of occurrences of $T$ in $Y/Y'$ is at most
+\[
+         \dim_k\Hom(Y/Y',J)\le\dim_k\Hom(Y,J),
+\]
+by injectivity in $\cS$ and properness. Each strict step in $\Hh/\T$ requires at least one such occurrence. This proves the claim. Now $T$ survives in the length quotient with finite dimensional endomorphism ring, contrary to Lemma~\ref{g:BV}.
+\end{proof}
+
+\begin{lemma}\label{g:indinj}
+An injective $W$ in $\Ind\cS$ has no nonzero map to a simple $T$ of $\Hh$.
+\end{lemma}
+\begin{proof}
+Suppose a map to $T$ restricts nontrivially to $f\colon V\to T$ for a finite length subobject $V\subset W$. For each $R\in\cS$ the pushforward
+\[
+            \Ext^1(R,V)\longrightarrow\Ext^1(R,T)
+\]
+vanishes, since it factors through $\Ext^1(R,W)=0$. Here $\Ind\cS$ is Serre in $\Ind\Hh$, as is seen by testing noetherian subobjects. By Serre duality the pullback $\Ext^1(T,R)\to\Ext^1(V,R)$ vanishes as well. Consequently $f$ lifts through every epimorphism $A\to T$ in $\cS$.
+
+There are objects $A$ of arbitrarily large length with simple top $T$. Starting at $T$, each such $A$ is nonprojective by Lemma~\ref{g:noinj}, so there exists a nonsplit extension of $A$ by a simple $R$. Indeed vanishing of first extensions by all simples would imply vanishing by all finite length objects. Each simple quotient of the extension kills $R$, for otherwise the extension would split. Thus the top remains $T$. A lift of $f$ to $A$ must surject, since a proper subobject of $A$ lies in a maximal one and has zero image in the simple top. This contradicts the fixed length of $V$.
+\end{proof}
+
+\begin{corollary}\label{g:W}
+For such a $W$ one has $\Hom(W,Y)=0$ for every $Y\in\Hh$.
+\end{corollary}
+\begin{proof}
+A nonzero image is noetherian and admits a simple quotient.
+\end{proof}
+
+\section{Simple objects over a rational function field}\label{g:field}
+
+Write $\qq\colon\Ind\Hh\to\Ind\B$ for the exact quotient on large hearts. It has kernel $\Ind\cS$ and fully faithful right adjoint $r$. Explicitly $rU$ represents the left exact functor $V\mapsto\Hom(\qq V,U)$ on $\Hh^\op$. For a field $L/k$ use the heart $\Hh_L$ on $\C_L=\C\otimes_k\Perf(L)$ detected on the underlying ind-objects. We recall the following facts from \cite[Theorems D and E and \S9]{GL}.
+\begin{enumerate}
+\item $\Hh_L$ is noetherian and $\Ind\Hh_L=(\Ind\Hh)[L]$, the large heart with $L$-action. Each object of $\Hh_L$ has finite length modulo the finite length subcategory.
+\item Adding $L$-actions to $\qq$ gives a Serre quotient on noetherian objects
+\[
+               \qq_L\colon \Hh_L\to ((\Ind\B)[L])_{\rm noeth}.
+\]
+An object killed by $\qq_L$ has underlying object in $\Ind\cS$ and is a quotient of a finite sum of objects $T_L$ with $T\in\cS$.
+\end{enumerate}
+The length assertion uses uncountability in the specialization theorem of \cite[\S8]{GL}. We will only need one transcendental variable at a time. The last assertion follows by writing the underlying object as the union of finite length subobjects and applying the free module adjunction and noetherianity. The construction is compatible with further extensions of fields by the exactness and colimit preservation of $\qq$.
+
+Let $s$ be simple in $\B$, write $D_s=\End(s)$, and choose $a\in D_s\setminus k$ by Lemma~\ref{g:BV}. It is transcendental, since $k$ is algebraically closed. Put $L=k(t)$ with embedding into $D_s$ sending $t$ to $a$. Objects of $(\Ind\B)[L]$ that are sums of $s$ after forgetting $L$ identify with right $D_s\otimes_k L$-modules by $\Hom(s,-)$. In this notation consider
+\begin{equation}\label{g:ms}
+       M_a=D_s,\qquad t\cdot d=ad.
+\end{equation}
+It is simple since its restriction to $D_s$ is simple. We have a free resolution in this module category
+\begin{equation}\label{g:free}
+       0\longrightarrow D_s\otimes_k L
+         \xrightarrow{a-t}D_s\otimes_k L
+            \longrightarrow M_a\longrightarrow0 .
+\end{equation}
+Indeed this is the relation identifying the parameter with left multiplication by $a$, obtained by extension of scalars from $k(a)$. The same argument gives injectivity before passing to the cokernel.
+
+\begin{lemma}\label{g:lift}
+There is a unique simple $P_a$ of $\Hh_L$ up to isomorphism with $\qq_LP_a=M_a$. For an independent variable $z$, $(P_a)_{L(z)}$ is simple in $\Hh_{L(z)}$ as well.
+\end{lemma}
+\begin{proof}
+For existence we recall the argument of \cite[\S9]{GL}. The image of the finite length subcategory under $\qq_L$ is Serre, by lifting subobjects and using exactness. Modulo this image the first two terms of \eqref{g:free} have finite length, since they are images of a scalar extension of a lift of $s$. Their injective endomorphism becomes an isomorphism. Hence $M_a$ has a finite length lift, and one takes its surviving simple factor. Full faithfulness of the quotient on surviving simples gives uniqueness.
+
+A proper nonzero subobject after adjoining $z$ would spread, with its nonzero quotient, to a short exact sequence over an open of the affine line over $L$. Indeed one spreads the three objects and the triangle, then shrinks to make the heart condition hold by compactness of truncations. Reduction at $z=c$ retains the heart condition for all but finitely many $c\in L$. For each of the three objects the kernels of $z-c$ for distinct $c$ form a direct sum by interpolation, so only finitely many are nonzero by noetherianity over the localized polynomial ring. Nonvanishing persists on a dense open by evaluation on a generator. Specialization contradicts simplicity since $L$ is infinite.
+\end{proof}
+
+\subsection{Two parameters}
+
+Take also a simple $u$ of $\B$ and $b\in D_u\setminus k$, using now the parameter $z$ and $F=k(z)$. Write $K=k(t,z)$. We use the following separation of the two simple lifts.
+\begin{lemma}\label{g:sep}
+Suppose $V\in\Hh_L$ and $\qq_L V\simeq M_a$. Then
+\[
+             \Hom_{\Hh_K}((P_b)_K,V_K)=0.
+\]
+\end{lemma}
+\begin{proof}
+A nonzero map is monic by Lemma~\ref{g:lift}. Its image under $\qq_K$ would yield a monomorphism
+\[
+           K\otimes_{F}D_u\ \longrightarrow\ K\otimes_L D_s,
+\]
+where $F$ acts through $b$ and $L$ through $a$, in the category with $K$-action. If $s\not\simeq u$ there are no such maps even on underlying objects. Otherwise identify the division rings. The image $w\ne0$ of $1\otimes1$ satisfies
+\[
+                     wb=zw \quad\text{in }K\otimes_L D_s.
+\]
+Right multiplication by $b$ on $D_s$ is left $L$-linear. After clearing denominators in $z$ the highest power of $z$ on the right cannot occur on the left. This uses no relation between $a$ and $b$ in the division ring, and permits $a=b$.
+\end{proof}
+
+\section{The section functor}\label{g:section}
+
+For a simple $u$ of $\B$ put $I_u=ru\in\Ind\Hh$. Then
+\begin{equation}\label{g:loc}
+         \Hom(T,I_u)=\Ext^1(T,I_u)=0\qquad(T\in\Ind\cS).
+\end{equation}
+The first equality is adjunction. Given an extension of $T$ by $I_u$, the quotient of its middle term is $u$, so the unit of the adjunction splits the extension.
+
+Choose $b,F,P_b$ as in \S\ref{g:field} and write $J_b$ for $P_b$ with the $F$-action forgotten. Thus $\qq J_b=u$.
+\begin{proposition}\label{g:injseq}
+There is an exact sequence in $\Ind\Hh$
+\begin{equation}\label{g:J}
+              0\longrightarrow J_b\longrightarrow I_u
+                         \longrightarrow W\longrightarrow0
+\end{equation}
+with $W$ injective in $\Ind\cS$. In addition,
+\begin{equation}\label{g:top}
+                   \Ext^2(Y,I_u)=0\qquad(Y\in\Hh).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $T\in\cS$ the two spaces
+\[
+         \Hom(T_F,P_b),\qquad \Hom(P_b,T_F)
+\]
+vanish since $P_b$ is simple and survives the quotient while $T_F$ is killed. By adjunction and Serre duality over $F$ we obtain
+\begin{equation}\label{g:forg}
+               \Hom(T,J_b)=0,\qquad
+               \Ext^2(T,J_b)=\Ext^2_{\C_F}(T_F,P_b)=0 .
+\end{equation}
+The Serre identification extends to $\C_F$ by scalar extension on pairs of original objects and passage to the thick closure.
+
+The unit $J_b\to I_u$ has kernel and cokernel in $\Ind\cS$. The first vanishing in \eqref{g:forg} kills the kernel. For the cokernel $W$ the second vanishing and \eqref{g:loc} give $\Ext^1(T,W)=0$ for all $T\in\cS$. This implies injectivity in $\Ind\cS$. Indeed a maximal extension of a map from a subobject into $W$ extends further if the remaining quotient is nonzero, by pulling back a nonzero finite length subobject of the quotient.
+
+By \eqref{g:forg} and \eqref{g:bound} there are no maps from $J_b$ to a simple of $\Hh$. There are none from $W$ either by Lemma~\ref{g:indinj}. Thus $I_u$ has no such maps and therefore has no maps to any object of $\Hh$. Use \eqref{g:bound} again.
+\end{proof}
+
+\subsection{Stable localization}
+The quotient $\Qq$ has its bounded $t$-structure with heart $\B$, as in \cite[\S2]{GL}. For clarity, the maps inverted by $q$ are detected by isomorphisms on cohomology modulo $\cS$. Thus truncations descend, and orthogonality follows by truncating the source of a roof. The heart is the Serre quotient by the same roof description. A stable category with a bounded $t$-structure is idempotent complete \cite[Corollary 2.14]{AGH}.
+
+\begin{corollary}\label{g:local}
+For every $X\in\C$ there is a natural equivalence
+\[
+               \Map_{\Qq}(qX,u)=\Map_{\Ind\C}(X,I_u).
+\]
+In particular for $X\in\Hh$ this complex has cohomology only in $[0,1]$.
+\end{corollary}
+\begin{proof}
+The extension of $q$ by colimits is a localization with kernel generated under colimits and shifts by $\C_\cS$. This follows by the universal property of the Verdier quotient and ind-completion. It carries $I_u$ to $u$, since it induces $\qq$ on large hearts. For $T\in\cS$ we have $\Map(T,I_u)=0$ by \eqref{g:loc}, \eqref{g:top}, \eqref{g:bound} and orthogonality. These objects generate $\C_\cS$ as a stable category by truncation. Thus $I_u$ is right orthogonal to the kernel and computes the right adjoint. The last assertion follows from \eqref{g:top} and \eqref{g:bound}.
+\end{proof}
+
+\begin{corollary}\label{g:largeI}
+Let $J$ be injective in $\Ind\B$. Then $rJ$ lies in the essential image of the stable right adjoint and, for $Y\in\Hh$, we have
+\[
+       \Map_{\Ind\C}(Y,rJ)\simeq \Hom_{\Ind\B}(\qq Y,J)[0].
+\]
+\end{corollary}
+\begin{proof}
+Write $j$ for the stable right adjoint. It commutes with filtered colimits, since the localization preserves compact objects. By Corollary~\ref{g:local} and extension closure, $j$ carries $\B$ into $\Ind\Hh$. Hence it carries $\Ind\B$ into $\Ind\Hh$ and there equals $r$ by adjunction. For $X,U\in\B$ the complex $\Map_{\Qq}(X,U)$ is concentrated in $[0,1]$, by Corollary~\ref{g:local} and a composition series of $U$. Passing to filtered colimits in $U$ preserves this bound. For $U=J$ the first extension group vanishes by injectivity in the heart. Apply adjunction.
+\end{proof}
+
+\subsection{Infinite index}
+\begin{proposition}\label{g:index}
+For any $b\in D_u\setminus k$, the left dimension of $D_u$ over $F=k(b)$ is infinite.
+\end{proposition}
+\begin{proof}
+Take the injective envelope $J$ of $u$ in $\Ind\B$. Extend $b$ to an endomorphism $B$ of $J$ by injectivity. Each nonzero polynomial in $B$ acts invertibly on the essential socle $u$, hence is a monomorphism. This monomorphism splits by injectivity, and its image contains $u$, so it is an isomorphism. This gives $J$ and $rJ$ an $F$-action. Denote the resulting object of $\Ind\C_F$ by $P$. The underlying object belongs to the heart, where actions are ordinary algebra actions.
+
+Suppose the left dimension is finite. For each $Y\in\Hh$, Corollary~\ref{g:largeI} identifies
+\[
+              \Map_{\Ind\C_F}(Y_F,P)=\Hom_{\Ind\B}(\qq Y,J)[0].
+\]
+This is finite dimensional over $F$ by a composition series, since $\Hom(u,J)=D_u$ with left action by $b$ and the other simple values vanish. It follows that $P$ is compact. In fact $\C_F$ is smooth, and a module with perfect values on generators has perfect values everywhere and is compact by applying a finite construction of the diagonal to it.
+
+For $U\in\Ind\Hh$ we have $\Ext^i(U,rJ)=0$ for $i>0$. More explicitly $rJ$ is injective in $\Ind\Hh$ by exactness of $\qq$. Express $U$ as a filtered union of objects of $\Hh$. Corollary~\ref{g:largeI} computes the mapping complex as the derived inverse limit of their Hom spaces. This limit is concentrated in degree zero. Indeed the augmented simplicial replacement of the filtered diagram is an exact resolution of $U$ in $\Ind\Hh$, since filtered colimits are exact. Applying $\Hom(-,rJ)$ computes the limit and preserves exactness.
+
+The field $F=k(z)$ has a length-one free bimodule resolution with arrow $z\otimes1-1\otimes z$. Applying it to $P$ yields a triangle
+\[
+           (rJ)_F\xrightarrow{z-B}(rJ)_F\longrightarrow P
+                       \longrightarrow (rJ)_F[1].
+\]
+By the vanishing just proved and adjunction, $\Ext^2_{\C_F}(P,P)=0$. This contradicts Serre duality on $\C_F$ since $P$ is nonzero.
+\end{proof}
+
+\section{Vanishing of the first extensions}\label{g:van}
+
+Keep $L=k(t)$ and $F=k(z)$, with the two endomorphisms $a,b$ as in \S\ref{g:field}. The map $J_b\to I_u$ of \eqref{g:J} is $F$-linear for the action on $I_u$ induced by $F\subset D_u$, by naturality of the unit.
+
+\begin{proposition}\label{g:gensect}
+For $V\in\Hh_L$ satisfying $\qq_L V=M_a$, one has
+\[
+                      \Ext^2_{\Ind\C_L}(V,(I_u)_L)=0 .
+\]
+\end{proposition}
+\begin{proof}
+First the whole mapping complex to $(I_u)_L$ vanishes on objects killed by $\qq_L$. Indeed each such object has underlying object in $\Ind\cS$. The underlying object of $(I_u)_L$ is a sum of copies of $I_u$, hence right orthogonal to $\Ind\cS$ by compactness of objects of $\cS$ and Corollary~\ref{g:local}. The vanishing with $L$-action follows by the free resolution with arrow the difference of the two $t$-actions, as in Proposition~\ref{g:index}. Thus a roof inducing the isomorphism $\qq_L V\simeq\qq_L P_a$ identifies the two mapping complexes, compatibly with the action of $D_u$ on the target. It suffices to take $V=P_a$.
+
+Since $W$ in \eqref{g:J} is a filtered union of objects $T\in\cS$, we have
+\[
+                \Ext^2(P_a,W_L)=0
+\]
+by compactness and $\Ext^2(P_a,T_L)=\Hom(T_L,P_a)^\vee=0$. Thus there is a surjection of left $F$-spaces
+\begin{equation}\label{g:surj}
+ \Ext^2_{\Ind\C_L}(P_a,(J_b)_L)
+           \longrightarrow \Ext^2_{\Ind\C_L}(P_a,(I_u)_L).
+\end{equation}
+
+Set $R=L\otimes_k F$. The source of \eqref{g:surj} is
+\begin{equation}\label{g:localize}
+                  H^2\Map_{\C_R}((P_a)_R,(P_b)_R).
+\end{equation}
+In fact $(J_b)_L$ is obtained from $(P_b)_R$ by forgetting the $F$-action, and we apply adjunction. The complex in \eqref{g:localize} is perfect over $R$ and commutes with base change, by properness and a check on generators. Over $K=k(t,z)$ its second cohomology vanishes by Serre duality and Lemma~\ref{g:sep}. Consequently \eqref{g:localize} is a finitely generated torsion module over $R$, a localization of $F[t]$. It is finite dimensional over $F$. The torsion itself may survive, for instance along the diagonal of the two parameter spaces.
+
+The target of \eqref{g:surj} is a left $D_u$-vector space by functoriality of $r$. By Proposition~\ref{g:index} its finite dimension over $F$ forces it to vanish.
+\end{proof}
+
+\begin{theorem}\label{g:semi}
+For arbitrary simples $s,u$ of $\B$ one has
+\[
+                   \Hom_{\Qq}(s,u[j])=0\qquad(j\ne0).
+\]
+\end{theorem}
+\begin{proof}
+Only $j=1$ remains by Corollary~\ref{g:local}. Take $X\in\Hh$ representing $s$ and an endomorphism $a\in D_s\setminus k$. Mod out by the maximal subobject of $X$ in $\cS$, which exists by noetherianity. We may thus represent $a$ by
+\[
+                 X\xleftarrow{\ i\ }Y\xrightarrow{\ f\ }X,
+\]
+where $i$ is a subobject with quotient in $\cS$. All maps $f-\lambda i$ for $\lambda\in k$ are monic, since their kernels belong to $\cS$ and $Y$ has no such subobject. Over $L$ we obtain an exact sequence
+\begin{equation}\label{g:pen}
+          0\longrightarrow Y_L\xrightarrow{f-ti}X_L
+              \longrightarrow V\longrightarrow0
+                       \qquad\text{in }\Hh_L.
+\end{equation}
+Indeed a nonzero kernel would specialize to a nonzero kernel for general $\lambda$ by spreading the kernel, image and cokernel sequences and arguing as in Lemma~\ref{g:lift}. By \eqref{g:free}, $\qq_L V=M_a$.
+
+Let $E=\Hom_{\Qq}(s,u[1])$, a right $D_s$-vector space by precomposition. Apply maps to $(I_u)_L$ to \eqref{g:pen}. By Proposition~\ref{g:gensect} the map on first extensions is surjective. Under the identifications of Corollary~\ref{g:local}, using $qi$ to identify $qY$ with $s$, it is
+\begin{equation}\label{g:eval}
+ E\otimes_k L\longrightarrow E\otimes_k L,\qquad
+                e\otimes h\longmapsto ea\otimes h-e\otimes th .
+\end{equation}
+Scalar extension in this formula uses compactness of $X,Y$, even though $I_u$ may be noncompact. The cokernel is $E$ with $t$ acting by $a$, by evaluating rational functions at $a$ on the right. Indeed this is the tensor product over $k[t]$ of $E$ with $L$, and all nonzero polynomials in $a$ act invertibly. Thus $E=0$.
+\end{proof}
+
+The bounded $t$-structure of $\Qq$ now has semisimple heart, and the thick subcategory generated by the simples is all of $\Qq$. There are only finitely many simples up to isomorphism. Indeed a generator of $\C$ gives a generator of $\Qq$, whose cohomology has only finitely many simple factors. These factors generate a Serre subcategory, so the thick closure cannot have any other factors. It follows that
+\begin{equation}\label{g:prod}
+                       \Qq\simeq\prod_s\Perf(D_s)
+\end{equation}
+by the endomorphism calculation on the sum of the simples. The equivalence is $t$-exact since it identifies the respective hearts.
+
+\section{The center and the diagonal}\label{g:HH}
+
+For a smooth category $\A$ write $\Delta_\A^!$ for the bimodule dual of its diagonal, exchanging the two sides. Recall the following compatibility.
+\begin{lemma}\label{g:HHloc}
+For a Verdier quotient $p\colon\A\to\E$ of a smooth category the target is smooth and extension of scalars on both sides carries
+\[
+              \Delta_\A\longmapsto\Delta_\E,\qquad
+              \Delta_\A^!\longmapsto\Delta_\E^!.
+\]
+Under $\HH_i(\A)=\Hom(\Delta_\A^![i],\Delta_\A)$ the map on Hochschild homology is extension on both sides.
+\end{lemma}
+\begin{proof}
+The assertion on the diagonal is the multiplication equivalence
+$\E\otimes_\A\E\simeq\E$ of bimodules. Indeed restriction of modules is fully faithful by localization, and the counit on the representables gives this equivalence. Extension carries perfect bimodules to perfect bimodules, and commutes with duality on them, by checking the assertion on exterior products of representables. For the assertion on homology write the trace as the tensor of the right and left diagonals over the enveloping category and use tensor--Hom duality for a perfect module. In this description the map on traces is extension followed by multiplication on both diagonals. Equivalently the map takes a cyclic string of arrows to its image under $p$.
+\end{proof}
+
+\begin{lemma}\label{g:HH0}
+One has $\HH_i(\C_\cS)=0$ for $i>0$.
+\end{lemma}
+\begin{proof}
+Compute on the simple objects of $\cS$, since they generate $\C_\cS$ under shifts, cofibers and retracts. The mapping complexes have no negative cohomology and in degree zero consist of scalars on the identities. In the normalized cyclic bar construction the summand of simplicial degree $n$ has $n$ reduced factors and one ordinary factor around the cycle. The reduced factors, obtained by removing the units, have cohomology in degrees at least one. The skeletal cofiber, including its shift $[n]$, is thus in cohomological degrees at least zero. This bound is preserved by extensions and filtered colimits, proving the assertion in homological indexing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{g:main}]
+By localization of Hochschild homology \cite{HSS} and Lemma~\ref{g:HH0},
+\begin{equation}\label{g:HH2}
+              \HH_i(\C)\longrightarrow\HH_i(\Qq)
+                         \quad\text{is an isomorphism for }i\ge2 .
+\end{equation}
+The inverse dualizing bimodule of a smooth proper category gives the inverse Serre functor, by perfect duality on pairs of representables. Thus $\Delta_\C^!\simeq\Delta_\C[-2]$, and this identification extends to $\Qq$ by Lemma~\ref{g:HHloc}. Under these identifications \eqref{g:HH2} in degree two is the ring isomorphism
+\[
+                 \HH^0(\C)\xrightarrow{\ \sim\ }
+                     \HH^0(\Qq)=\prod_s Z(D_s).
+\]
+The left hand side is finite dimensional by smoothness and properness. It has no nontrivial idempotents, since an idempotent natural endomorphism splits the identity into two orthogonal functors. More precisely it splits in the idempotent-complete category of endofunctors, and naturality gives orthogonality in all degrees between the two images. Since $\C$ is nonzero and indecomposable, there is exactly one $s$ and $Z(D_s)=k$. Put $D=D_s$. This proves the equivalence by \eqref{g:prod}, and Lemma~\ref{g:HHloc} gives \eqref{g:CY}. It also follows from \eqref{g:HH2} that $\HH^{<0}(\C)=0$.
+
+Lemma~\ref{g:BV} gives infinite dimension. Since $D$ is a perfect module over $\de$, it is finitely presented. Thus the kernel of multiplication $D\otimes_k D\to D$ is generated as a bimodule by finitely many differences $d_i\otimes1-1\otimes d_i$. Indeed all such differences generate, so a finite subset suffices. Let $D'$ be the division subring generated by the $d_i$ and $k$. Multiplication $D\otimes_{D'}D\to D$ is injective, forcing $D'=D$ by linear independence over a division ring.
+
+The projective dimension of $D$ over $\de$ is two. Indeed a finite resolution by finitely generated projectives shortens at the last term if the top dual cohomology vanishes, since the last dual surjection splits, and \eqref{g:CY} gives exactly the last nonzero degree. For any division ring $E$ over $k$ and any right $D\otimes_k E$-module $M$ tensor the length-two bimodule resolution with $M$ over $D$. This is a projective resolution of $M$, since $M$ is free over $E$ and a free bimodule gives sums of $M\otimes_k D$. The left hand argument is identical. Taking $E=D^\op$ and using the projective dimension of the diagonal proves the assertion on global dimensions.
+\end{proof}
+
+\begin{remark}
+For a decomposable $\C$, \eqref{g:prod} and the same argument identify $\HH^0(\C)$ with one copy of $k$ per factor. In particular neither the vanishing of negative Hochschild cohomology nor reducedness of the center has to be assumed.
+\end{remark}
+
+\section{The rational ray}
+
+\begin{proof}[Proof of Theorem~\ref{g:stab}]
+Multiply the charge by a nonzero Gaussian rational taking the chosen ray to the negative real axis, and rotate the slicing accordingly. Clear denominators. Write $h=\operatorname{Im}Z$. This takes nonnegative integral values on $\Hh$, with zero locus $\cS$. Local finiteness gives finite length there, also clear from the negative integral charge. The positive value of $h$ on every nonzero object of the quotient gives finite length in $\B$.
+
+For an increasing chain of subobjects of a fixed $E$ the imaginary charges stabilize. Each further strict step increases the real charge of the corresponding quotient of $E$ by at least one. This is impossible since those quotients have bounded imaginary charge and all phases at least the smallest phase of $E$. Thus $\Hh$ is noetherian. Theorem~\ref{g:main} applies. In particular $\B\ne0$, and we may normalize $h$ to have image $\ZZ$ on $K_0(\C)$. Since $K_0(\B)=\ZZ$ and $h$ factors through this group, $h$ is the length function on $\B$. This gives the dimension formula.
+
+Take a representative of its simple object and remove the largest subobject in $\cS$. The result $X$ has $h(X)=1$ and no nonzero subobject in $\cS$. Every proper nonzero subobject $Y\subset X$ therefore has $h(Y)=1$ and $X/Y$ has negative real charge. Thus $\arg Z(Y)<\arg Z(X)$, proving stability. Finally the exact sequence
+\[
+        K_0(\cS)\longrightarrow K_0(\Hh)\longrightarrow K_0(\B)
+              \longrightarrow0
+\]
+and $K_0(\Hh)=K_0(\C)$ give the kernel assertion since the simples of $\cS$ are precisely the stable objects on the ray.
+\end{proof}
+
+\subsection{Filtrations of rank one}
+Write rank for the normalized $h$. A rank-one object with no nonzero subobject of rank zero will be called torsion-free. The preceding proof shows that it is stable, and the converse is immediate at rank one.
+\begin{corollary}\label{g:rank}
+Every $X\in\Hh$ has a filtration by stable objects of ranks zero and one. Fix a rank-one torsion-free $X$ and a stable object $T$ on the ray. Then the multiplicities of $T$ in $X/Y$ for $0\ne Y\subset X$ are unbounded.
+\end{corollary}
+\begin{proof}
+For the first assertion remove the largest subobject of rank zero, and, in the remaining object of positive rank, lift a simple subobject of its image in $\B$. This gives a torsion-free subobject of rank one. Induct on rank.
+
+Suppose the multiplicities were bounded. Write $\T$ for the subcategory of $\cS$ omitting the factor $T$. The image of $X$ in $\Hh/\T$ then has finite length. Indeed, a descending chain lifts to subobjects of $X$, and while these are nonzero each strict step in $\Hh/\T$ contributes an occurrence of $T$. This proves the descending chain condition, and the quotient is noetherian.
+
+Any two torsion-free objects of rank one have a common subobject with cokernels in $\cS$. Represent an isomorphism in $\B$ by a roof as in \eqref{g:pen} before adjoining the parameter. Both arrows are injective by torsion-freeness. Thus every such object has finite length in $\Hh/\T$. By the first assertion the quotient is a length category, contradicting Lemma~\ref{g:BV} at its surviving simple $T$.
+\end{proof}
+
+\section{The integral class}\label{g:diag}
+
+We give the $K$-theoretic argument also with auxiliary coefficients. For any small stable category $\A$ with a bounded $t$-structure one has
+\begin{align}
+ K_0(\C_\cS\otimes\A)&=\bigoplus_{T}K_0(\A),\label{g:dev}\\
+ K_{-1}(\C_\cS\otimes\A)&=0,\notag
+\end{align}
+where $T$ ranges over the simple objects in $\cS$ up to isomorphism and the maps from the summands are $T\boxtimes-$. The same holds with $\C_\cS^\op$ in place of $\C_\cS$.
+
+Indeed take the direct sum of copies of $\A$, one for each $T$, and the indicated functor into the tensor product. Its image generates up to summands. On the heart it is fully faithful since between simples there are no negative maps and the degree-zero maps are given by the scalars on each simple. Apply the dévissage theorem of Burklund--Levy \cite[Theorem 1.3]{BLco}. In particular localization gives
+\begin{equation}\label{g:kright}
+ \bigoplus_T K_0(\A)\longrightarrow K_0(\C\otimes\A)
+      \longrightarrow K_0(\Qq\otimes\A)\longrightarrow0 .
+\end{equation}
+Tensoring carries the exact sequence of stable categories to an exact sequence, by full faithfulness on exterior products and the universal property of the quotient. We use nonconnective $K$-theory in this argument \cite{BGT}.
+
+\begin{proof}[Proof of Theorem~\ref{g:K}]
+Apply \eqref{g:kright} on one side with $\A=\C^\op$, then its opposite-side variant with $\A=\Qq$. At both steps the kernel is generated by exterior products. All exterior products lift since $K_0(\C)\to K_0(\Qq)$ is onto. This proves \eqref{g:reduced}. The image of the diagonal is the diagonal by Lemma~\ref{g:HHloc}.
+
+A class in $K_0(\C^\op\otimes\C)$ acts on Hochschild homology by the corresponding endofunctor and additivity \cite{HSS}. Each exterior product acts through $\HH_*(k)$. On $\HH_2(\C)=k$ the diagonal acts by the identity. This proves infinite order in characteristic zero.
+
+In positive characteristic it proves that every annihilator is divisible by the characteristic.
+
+For a smooth projective scheme $X$, \eqref{g:kright} with $\A=\Perf(X)$ gives surjectivity on both spaces of families entering a contraction. We use $\Perf(D)\otimes\Perf(X)=\Perf(X,\OO_X\otimes_k D)$ as in \cite[Lemma 3.2]{GL}. Thus, if \eqref{g:factor} holds, lift its two families for each term as classes. Their contractions give the diagonal upstairs modulo exterior products. The latter are contractions over a point. Conversely any expression upstairs passes to one downstairs by functoriality. The equivalence with geometricity is therefore the integral criterion \cite[Theorem 2.1]{Int}. If all schemes in an expression have dimension at most one, then the lifted expression acts by zero on $\HH_2(\C)$ because the same group of any such scheme vanishes. This is impossible in every characteristic.
+\end{proof}
+
+\section{Extension to an arbitrary field}\label{g:her}
+
+Let $D$ be the division ring of Theorem~\ref{g:main}. Although $\de$ has global dimension two, the dimension drops on tensoring with any commutative field over $k$.
+
+\begin{mainthm}\label{g:Ded}
+For every field extension $K/k$, the ring
+\[
+                            R=D\otimes_k K
+\]
+is a simple left and right noetherian hereditary domain. For $K\ne k$ the left and right global dimensions are exactly one. On either side all finitely generated torsion modules have finite length, and the division rings of the simple torsion modules are finite dimensional over $K$.
+\end{mainthm}
+
+\begin{proof}
+The algebra $R$ is simple by the usual minimal tensor length argument. Normalize the first $D$-coefficient of a nonzero element of least tensor length in an ideal to be one. Commuting with $D$ gives shorter elements, so all the $D$-coefficients in an expansion with independent $K$-coefficients are central. The ideal contains a unit. It is a domain by specialization. Indeed two nonzero elements with zero product would specialize to such a pair in $D$ by taking a $k$-point on a suitable open in the spectrum of a finite type $k$-subalgebra of $K$. Here one uses algebraic closedness. The ring is left and right Ore, since this is true over every finitely generated subextension by the Hilbert basis theorem with central variables and central localization. Denote its division ring of fractions by $D(K)$.
+
+\emph{Finite length.} The quotient $\qq_K$ of \S\ref{g:field} now has target the noetherian right $R$-modules, by Theorem~\ref{g:main}. In particular $R$ itself is right noetherian as the image of $X_K$ for a lift $X$ of $s$. The image of the finite length subcategory is Serre. Modulo this image $R$ has finite length by \cite[Theorem D]{GL}. For each $0\ne f\in R$, left multiplication by $f$ is injective, hence becomes invertible modulo this image. Thus $R/fR$ is the image of a finite length object, so has finite length. The same holds for all finitely generated torsion modules. In particular any simple torsion right module $M$ lifts to a simple $P\in\Hh_K$, with
+\[
+                       \End_R(M)=\End_{\Hh_K}(P)
+\]
+finite dimensional over $K$. If $K\ne k$ there are nonzero such modules. Indeed choose $t\in K\setminus k$ and extend \eqref{g:free} along $k(t)\subset K$. Its cokernel remains nonzero.
+
+\emph{The second extension.} We claim that
+\begin{equation}\label{g:2R}
+                         \Ext_R^2(M,R)=0
+\end{equation}
+for every simple torsion right module $M$. The scalar extension of the localization $q$ takes $P$ to $M$. Indeed in the large categories it applies the original localization with $K$-action, hence gives $\qq_K$ on hearts. Its right adjoint takes $R$ to $(I_s)_K$, since the right adjoint in Corollary~\ref{g:local} commutes with colimits and therefore with free scalar extension. Thus the group in \eqref{g:2R} is $\Ext^2(P,(I_s)_K)$.
+
+Fix $b\in D\setminus k$, write $F=k(z)$ acting via $b$, and take $P_b,J_b$ as before. Exactly as in \eqref{g:surj}, using simplicity of $P$ and survival under $\qq_K$, there is a surjection
+\[
+      H^2\Map_{\C_{R'}}(P_{R'},(P_b)_{R'})
+                    \longrightarrow \Ext^2(P,(I_s)_K),
+               \qquad R'=K\otimes_k F .
+\]
+The group on the left is finite dimensional over $K$. To see this we prove vanishing over $K(z)$. The object $P_{K(z)}$ is simple by the specialization argument of Lemma~\ref{g:lift}, applied over $K$. A nonzero morphism
+\[
+                    (P_b)_{K(z)}\longrightarrow P_{K(z)}
+\]
+would be surjective. Applying $\qq_{K(z)}$ would give a surjection
+\[
+                K(z)\otimes_F D\longrightarrow K(z)\otimes_K M .
+\]
+The image of the generator would satisfy $wb=zw$, impossible by comparison of polynomial degrees since right multiplication by $b$ is $K$-linear on $M$. Serre duality now gives the required generic vanishing. This time $R'$ is a localization of $K[z]$, so the finite torsion module is finite dimensional over $K$.
+
+The right side of the surjection is a left $R$-module by the target action. A nonzero finite dimensional module would give a faithful representation of the simple algebra $R$ in a finite dimensional $K$-algebra, whereas $\dim_K R=\dim_k D$ is infinite. This proves \eqref{g:2R}.
+
+\emph{Heredity.} Every right $R$-module has projective dimension at most two by the last paragraph of the proof of Theorem~\ref{g:main}. By right noetherianity a simple torsion module has a resolution of length at most two by finite projectives. Now \eqref{g:2R} shortens it to length at most one by splitting the last dual surjection. For any nonzero right ideal $I$, $R/I$ has finite length with torsion factors and thus has projective dimension at most one. Hence $I$ is projective.
+
+Every finitely generated left ideal is projective as well. Its generators descend to a finitely generated subextension, over which the ring is noetherian on both sides and right hereditary by the preceding argument. There the left ideal is flat by the vanishing of second Tor and consequently projective by finite presentation. Extend scalars to $K$. To conclude left noetherianity fix a nonzero $x\in R$ and dualize finitely generated left ideals between $Rx$ and $R$ into $R$. Their duals identify with right submodules between $R$ and $x^{-1}R$ in $D(K)$ by extension to fractions. Strict inclusions are reversed strictly by double duality. The interval on the right has finite length since $x^{-1}R/R\simeq R/xR$. Thus all left ideals are finitely generated and all finitely generated torsion left modules have finite length.
+
+Finally $\Ext^1_R(-,R)$ is an opposite equivalence on the two categories of finitely generated torsion modules. Dualize their finite projective resolutions of length one, using vanishing of the zeroth dual and localization to fractions to see that the first dual is torsion, and then apply double duality. This gives the endomorphism assertion on the left. For $K\ne k$ a nonzero finitely generated torsion module cannot be projective since the ring is a domain. This proves both dimension assertions.
+\end{proof}
+
+\begin{corollary}\label{g:fieldK}
+If $K\ne k$, the category $\Hh_K$ modulo its finite length objects is equivalent to the finite dimensional right vector spaces over $D(K)$. There is an isomorphism
+\[
+       K_0(\C_K)/\im K_0(\C)
+             \ \simeq\ K_0(D\otimes_k K)/\ZZ[R] .
+\]
+The latter group is generated by the classes of the simple torsion right modules.
+\end{corollary}
+\begin{proof}
+The kernel of $\qq_K$ is contained in the finite length subcategory. Indeed every $T_K$ for $T\in\cS$ has finite length by \cite[Theorem D]{GL}, and these objects generate the kernel by quotients and finite sums. The image of the finite length subcategory is exactly the torsion subcategory. One inclusion follows from the proof of Theorem~\ref{g:Ded}. For the other, $R$ has infinite length by the strictly decreasing chain of powers of a nonzero nonunit. A nontorsion module contains a copy of $R$. Thus quotienting further gives vector spaces by Ore localization. Explicitly a basis in the localization gives a free submodule with torsion quotient after clearing denominators, and the endomorphism ring of the image of $R$ consists of left multiplications by fractions.
+
+Apply \eqref{g:kright} with $\A=\Perf(K)$, and use that $K_0(\C)$ surjects onto $K_0(D)$. The last assertion follows from the same free submodule argument and heredity.
+\end{proof}
+
+\begin{thebibliography}{AMMN}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[BL]{BLco} R. Burklund and I. Levy, \bibpaper{2112.14723}{On the $K$-theory of regular coconnective rings}
+\bibitem[BV]{BV} A. Bondal and M. Van den Bergh, \bibpaper{math/0204218}{Generators and representability of functors in commutative and noncommutative geometry}
+\bibitem[GL]{GL} \emph{Geometricity by localization at simple objects}, companion manuscript, preliminary version.
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[LT]{LTdiv} N. Lauritzen and J. F. Thomsen, \bibpaper{2610.15469}{Bimodule duality and Artin's problem for skew field extensions}
+\end{thebibliography}
+\end{document}

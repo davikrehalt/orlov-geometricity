@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Geometricity and Nisnevich covers}
+\newcommand{\mot}{\mathsf M}
+\newcommand{\clu}{\mathcal X}
+\newcommand{\kcat}{\mathcal K}
+\newcommand{\ccat}{\mathcal P}
+\newcommand{\pos}{\mathcal W}
+\newcommand{\SmPr}{\mathrm{sm,pr}}
+\newcommand{\ZZl}{\ZZ_{(\ell)}}
+\newcommand{\odp}{\mathfrak o}
+\newcommand{\cor}{\mathsf K}
+\newcommand{\trf}{\operatorname{tr}}
+\title{Geometricity and Nisnevich covers}
+\hypersetup{pdftitle={Geometricity and Nisnevich covers}}
+\thanks{Preliminary manuscript. The argument uses the integral criterion of \cite{Int} and polynomial invariance from \cite{PI}.}
+\date{}
+\begin{document}
+\begin{abstract}
+Let a category linear over a scheme of finite type be smooth proper over the ground field. In characteristic zero, it is geometric if Nisnevich locally it is a linear retract of perfect complexes on a smooth scheme. The smooth schemes can be nonproper. No compatibility of the local retractions is needed. The conclusion persists for étale neighborhoods of relatively prime residue degrees. Over a perfect field of positive characteristic the corresponding diagonal obstruction is primary for that characteristic. The argument gives a criterion using nonnegative suspensions of localizing motives.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+\section{Local retractions}
+
+We use small idempotent-complete linear stable $\infty$-categories and exact functors. Schemes are separated of finite type over a field $k$ unless otherwise specified. Let $S$ be a scheme and $\E$ a $\Perf(S)$-linear category. Write
+\[
+             \E_V=\E\otimes_{\Perf(S)}\Perf(V)
+\]
+for $V\to S$. We call $\E$ \emph{geometric over $k$} if its underlying $k$-linear category is admissible in $\Perf(Y)$ for a smooth projective $k$-scheme $Y$.
+
+\begin{mainthm}\label{ns:main}
+Suppose $k$ has characteristic zero and $\E$ is smooth proper over $k$. Assume that for each $s\in S$ there are
+\begin{enumerate}
+\item an étale map $V\to S$ and $v\mapsto s$ with $k(v)=k(s)$,
+\item a scheme $X$ smooth over $k$, a morphism $X\to V$, and $V$-linear functors
+\[
+        \E_V\xrightarrow{a}\Perf(X)\xrightarrow{b}\E_V,
+                             \qquad ba\simeq\id .
+\]
+\end{enumerate}
+Then $\E$ is geometric over $k$.
+\end{mainthm}
+
+Both $S$ and the map $X\to V$ can be singular. The local data can change with $s$. In particular there is no requirement on the comparison of the functors on a double intersection. The hypothesis at a nonclosed point is essential to the argument.
+
+For a smooth proper $\E$ over $k$, let $\odp_\E$ be the identity class in
+\[
+    K_0(\Fun_k(\E,\E))
+     \ \big/\ \langle [g f]\mid \E\xrightarrow{f}
+           \Perf(Y)\xrightarrow{g}\E,\ Y/k\ \text{smooth projective}\rangle .
+\]
+The equivalence between $\odp_\E=0$ and geometricity is \cite[Theorem 2.1]{Int}.
+
+\begin{mainthm}\label{ns:prime}
+Let $k$ be perfect and $\ell$ a prime invertible in $k$. With the same hypotheses on $\E$ and the functors, it suffices that $[k(v):k(s)]$ be prime to $\ell$ at each $s$ to obtain
+\[
+                         \odp_\E\otimes 1=0
+                                  \qquad\text{over }\ZZl.
+\]
+If the degrees available at each $s$ have greatest common divisor one, the conclusion is geometricity in characteristic zero and $p^m\odp_\E=0$ for some $m\ge0$ in characteristic $p>0$.
+\end{mainthm}
+
+The neighborhoods in Theorem~\ref{ns:prime} are still étale. In fact flat finitely presented maps with an isolated point of fiber length prime to $\ell$ over $k(s)$ will do. By length here we mean the dimension of the local fiber algebra over $k(s)$, including the residue degree. The key is a transfer on supports. No trace splitting on the whole neighborhood is needed.
+\section{A criterion by nonnegative suspensions}
+
+We record the exact amount of stability needed to pass from local data to the diagonal. Here $k$ is arbitrary. Let $\Lambda$ be a localization of $\ZZ$. In localizing motives over $k$ with these coefficients take the full spectral subcategory $\kcat$ on the smooth proper categories. Thus by \cite[Theorem 5.25]{HSS} and duality its mapping spectra are
+\[
+        \cor(\A,\B)=K(\A^\op\otimes_k\B)_\Lambda .
+\]
+We use nonconnective $K$-theory. For any $\B$ define the right $\kcat$-module $\mot(\B)$ by the same formula in the first variable. This is restricted Yoneda applied to its localizing motive. In particular $\mot$ takes localization sequences to exact triangles, and
+\begin{equation}\label{ns:ev}
+       \Map(\mot(\A),\mot(\B))=\cor(\A,\B)
+                                   \qquad(\A\ \text{smooth proper}).
+\end{equation}
+Restriction keeps precisely the tests used for purity below.
+
+Let $\pos_\Lambda$ be the smallest full subcategory of modules containing $\mot(\Perf(Y))$ for $Y$ smooth projective over $k$ and closed under finite sums, retracts, nonnegative suspensions and extensions. The last operation includes $M$ when $L\to M\to N$ is an exact triangle and $L,N$ belong. In particular the subcategory is closed under cofibers.
+
+\begin{proposition}\label{ns:criterion}
+For $\E$ smooth proper over $k$,
+\[
+                \mot(\E)\in\pos_\Lambda
+                     \quad\Longleftrightarrow\quad
+                \odp_\E\otimes1=0\ \text{ over }\Lambda .
+\]
+\end{proposition}
+\begin{proof}
+A factorization of the identity over $\Lambda$ gives a retraction by \eqref{ns:ev}. Conversely suppose $\mot(\E)\in\pos_\Lambda$. Write $P$ for any $\Perf(Y)$ in the generating family. Evaluation at $P$ is connective throughout $\pos_\Lambda$, by regularity of products of smooth schemes and closure of connective spectra under the listed operations. Hence
+\[
+           \cor(\E,P)\simeq\cor(P,\E)
+                       \quad\text{is connective}
+\]
+by invariance under opposites. This is an equivalence of spectra. We do not identify their module structures.
+
+For $M\in\pos_\Lambda$ we claim that $M(\E)$ is connective and every class in $\pi_0M(\E)$ factors, as a map $\mot(\E)\to M$, through a finite sum of the generators. The connectivity follows as before. The factorization holds for a generator and passes to sums and retracts. On a positive suspension it follows from connectivity. For a triangle $L\to M\to N$ as above, factor the image in $N$ using the assertion for $N$. Every arrow $\mot(P)\to N$ lifts to $M$ since $\pi_{-1}L(P)=0$. Subtract the lifted factorization. The difference comes from $L$, so the assertion for $L$ finishes the induction. Apply this to the identity for $M=\mot(\E)$ and use \eqref{ns:ev}.
+\end{proof}
+
+In particular, the conclusion over $\ZZ$ requires no hypothesis about a $t$-structure. The restriction on signs enters twice, for evaluating at $P$ and for evaluating at $\E$. A thick generation statement by itself gives neither connectivity assertion.
+
+\begin{corollary}\label{ns:retract}
+Let $\E$ and $\B$ be smooth proper over $k$. Suppose $\mot(\E)$ can be formed from $\mot(\B)$ by the four operations above. Then $\odp_\B\otimes 1=0$ implies $\odp_\E\otimes 1=0$. For every smooth proper $\D$ and every integer $a$, vanishing of $K_j(\D\otimes_k\B)_\Lambda$ for all $j<a$ implies the same vanishing with $\E$.
+\end{corollary}
+\begin{proof}
+Use the proposition and evaluate at $\D^\op$.
+\end{proof}
+\section{Perfect complexes with support}
+
+We return to a perfect field $k$ and use $\Lambda=\ZZl$ with $\ell$ invertible in $k$. For a closed subset $Z$ of $X$ let $\Perf_Z(X)$ denote the perfect complexes acyclic on $X\setminus Z$.
+
+\begin{proposition}\label{ns:schemes}
+If $X$ is smooth over $k$, then
+\[
+                    \mot(\Perf_Z(X))\in\pos_\Lambda
+                        \qquad\text{for every closed }Z\subset X .
+\]
+\end{proposition}
+\begin{proof}
+For a smooth closed $T\subset W$ in a smooth scheme, pushforward gives
+\begin{equation}\label{ns:purity}
+        \mot(\Perf(T))\xrightarrow{\sim}\mot(\Perf_T(W)).
+\end{equation}
+Indeed, evaluation at $\D$ gives precisely purity with the smooth proper coefficients $\D^\op$ in \cite[Lemma 2.1]{Re}. The argument there reduces étale locally to a zero section, where polynomial invariance \cite[Theorem A]{PI} and the projective bundle formula compute the fiber. This is the one use of polynomial invariance.
+
+Localization for nested closed subsets $Z'\subset Z$ gives an exact triangle
+\begin{equation}\label{ns:nest}
+ \mot(\Perf_{Z'}(X))\to\mot(\Perf_Z(X))\to
+                  \mot(\Perf_{Z\setminus Z'}(X\setminus Z')).
+\end{equation}
+Use localization for perfect complexes \cite{TT}, exactness of tensor product and \cite{BGT,HSS}. Stratifying the reduced support by smooth affine pieces is possible by perfection. By \eqref{ns:purity} and \eqref{ns:nest} we need only treat smooth quasi-projective schemes, with full support.
+
+Proceed by induction on dimension, for integral $X$ of dimension $n$. By Gabber's alteration theorem \cite[Theorem 4.4]{HKO} for a projective closure, there is a smooth projective $Y$ mapping to the closure, generically finite of degree $d$ prime to $\ell$. Keep the component dominating $X$. Over some dense open $U\subset X$ the morphism $f\colon Y_U\to U$ is finite with $f_*\OO_{Y_U}$ free of rank $d$. Both $Y\setminus Y_U$ and $X\setminus U$ have dimension less than $n$. The preceding stratification and the induction hypothesis treat the corresponding supports. Thus $\mot(\Perf(Y_U))$ belongs to $\pos_\Lambda$ by closure under cofibers. Since $f_*f^*$ gives multiplication by $d$ on motives, $\mot(\Perf(U))$ is a retract. Localization on $X$ and closure under extensions finish the induction, starting with the empty support.
+\end{proof}
+
+For an $S$-linear category $\E$ put
+\[
+              \E_{S,Z}=\E\otimes_{\Perf(S)}\Perf_Z(S).
+\]
+We will use \eqref{ns:nest} with $\E$ coefficients. Tensoring a localization sequence of $\Perf(S)$-linear categories by $\E$ gives a localization sequence. Indeed, after tensoring, the quotient is computed by the same universal property of killing the first term, and full faithfulness on the left follows by tensoring the fully faithful inclusion on Ind-objects with its colimit-preserving linear right adjoint. For the sequences here this adjoint is local cohomology, linear by the projection formula. Equivalently use the localization idempotent for the complementary open and its fiber. The sequence so obtained restricts to compacts with idempotent completion on the quotient. This also proves open excision for these supports.
+
+\begin{lemma}\label{ns:base}
+For $f\colon X\to V$ and $Z\subset V$ closed, there is a natural equivalence
+\[
+   \Perf(X)\otimes_{\Perf(V)}\Perf_Z(V)\simeq\Perf_{f^{-1}Z}(X).
+\]
+\end{lemma}
+\begin{proof}
+Tensor the localization sequence for $V\setminus Z$ by $\Perf(X)$. Its open term is perfect complexes on $X\setminus f^{-1}Z$ by base change for an open immersion. This follows also from localization of quasi-coherent complexes and compact generation \cite{TT,BFN}. The left term identifies with the kernel.
+\end{proof}
+\section{The transfer on a stratum}
+
+\begin{lemma}\label{ns:transfer}
+Let $A\to B$ be flat between noetherian commutative rings, $I\subset A$ an ideal and $Z=V(I)$. Suppose $B/IB$ is free of finite rank $d$ over $A/I$. Then extension and restriction of scalars on perfect complexes with support give $A$-linear functors
+\[
+        \Perf_Z(A)\xrightarrow{u}\Perf_{V(IB)}(B)
+                           \xrightarrow{v}\Perf_Z(A),
+               \qquad vu\simeq\id^{\oplus d}.
+\]
+\end{lemma}
+\begin{proof}
+Lift a basis to obtain $A^d\to B$. Tensoring with a module killed by $I$ gives an isomorphism. By flatness and the ideal filtration the same holds for modules killed by a power of $I$. Applying this to cohomology proves that the natural arrow $M^{\oplus d}\to vu(M)$ is an equivalence in $A$-complexes for $M\in\Perf_Z(A)$.
+
+To see that $v$ always takes values in perfect complexes, the cohomology of a supported perfect $B$-complex is bounded and finitely generated over $B$, killed by a power of $I$. The same filtration makes it finite over $A$. Its underlying complex has finite Tor amplitude over $A$ by flatness, hence is perfect. Linearity follows by the projection formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{ns:main} and \ref{ns:prime}]
+Use $\Lambda=\ZZl$ and fix the neighborhoods of degrees prime to $\ell$. We prove $\mot(\E_{S,Z})\in\pos_\Lambda$ by noetherian induction on the closed subsets $Z\subset S$. The empty case is clear. Choose the generic point $s$ of a component of $Z$ and take the neighborhood at $s$. Shrinking around $s$ and $v$, arrange the following.
+\begin{enumerate}
+\item $U=\Spec A$ is an open of $S$ meeting just that component of $Z$, and $T=(Z\cap U)_{\rm red}$ is cut out in $U$ by $I$.
+\item An affine $V'=\Spec B$ open in $V\times_S U$ contains $v$. Its inverse image of $T$ is finite free over $T$ with module rank $d$ prime to $\ell$.
+\end{enumerate}
+Indeed first isolate $v$ in the fiber over $s$. The algebra over the generic point of $T$ now has dimension $d$. Lift a basis and invert one nonzero function on $T$ so that the span contains the unit and a finite set of algebra generators and is closed under multiplication. The basis is independent by restriction to the generic point, since $T$ is integral. Lift the function to $A$ and shrink to its principal open.
+
+After tensoring Lemma~\ref{ns:transfer} with $\E_U$ over $A$, we have a retraction
+\[
+              \mot(\E_{U,T})\ \mid\ 
+                      \mot((\E_{V'})_{V',T\times_U V'}).
+\]
+Here the return map is divided by $d$. Restrict the given $V$-linear retraction to $V'$, then tensor with the supported perfect complexes. By Lemma~\ref{ns:base} the right side is a retract of
+\[
+                 \mot(\Perf_{X'\times_U T}(X')),
+                       \qquad X'=X\times_V V'.
+\]
+The scheme $X'$ is open in $X$, so Proposition~\ref{ns:schemes} applies.
+
+Set $Z'=Z\setminus U$. Excision identifies the last term of \eqref{ns:nest} with $\E$ coefficients with $\mot(\E_{U,T})$. The first term belongs to $\pos_\Lambda$ by induction. Closure under extensions proves the assertion. Put $Z=S$ and apply Proposition~\ref{ns:criterion}.
+
+If the degrees at each point have greatest common divisor one, this holds for every prime invertible in $k$. An element of an abelian group vanishing at all prime localizations is zero. If only the prime $p$ has been omitted, the element dies upon inverting $p$. Apply this to $\odp_\E$ and use \cite[Theorem 2.1]{Int} in the integral case.
+\end{proof}
+\section{Consequences}
+
+\begin{corollary}
+Over a characteristic-zero field a smooth proper category is geometric if it is a functorial retract of $\Perf_Z(X)$ for a closed subset $Z$ of a smooth scheme $X$. It suffices that its identity be an integral sum of composites through such categories in $K_0$ of endofunctors.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{ns:schemes} at every prime and Proposition~\ref{ns:criterion}. Both functorial maps and sums of their composites act on the restricted motives. For a relation in $K_0$ this follows from additivity applied to cofiber sequences of functors, or \eqref{ns:ev} at the two ends of the composite.
+\end{proof}
+
+\begin{corollary}
+Suppose $S$ is smooth projective in characteristic zero, $\E$ smooth proper over $S$, and Nisnevich locally
+\[
+                        \E_V\simeq\C\otimes_k\Perf(V)
+\]
+for a geometric $\C$ over $k$ which may depend on the chart. Then $\E$ is geometric over $k$. One may replace $\Perf(V)$ by perfect modules over any Azumaya algebra on $V$.
+\end{corollary}
+\begin{proof}
+The total category is smooth proper over $k$ by composition of smoothness and properness. Indeed the relative mapping objects are perfect on $S$ and their global sections are perfect. A finite construction of the relative diagonal from exterior products and retracts, combined with such a construction of the diagonal of $S$, gives smoothness.
+
+For a retraction through $\Perf(Y)$ giving geometricity of $\C$, take $X=Y\times_k V$. In the Azumaya case replace $V$ in this product by the associated Brauer--Severi scheme, using its relative admissible component \cite{Be}. This gives the required linear retractions. Apply Theorem~\ref{ns:main}.
+\end{proof}
+
+\begin{remark}
+In Theorem~\ref{ns:prime} it also suffices on each chart to have a relation
+\[
+                m[\id]=\sum_j[b_ja_j]
+             \quad\text{in }K_0\Fun_V(\E_V,\E_V)
+\]
+with $m$ prime to $\ell$ and linear functors through possibly different smooth $X_j$. Restriction and tensoring with a supported category preserve this relation. A cofiber sequence of functors gives a sum of the two outer maps on motives by additivity. After dividing by $m$ we therefore have precisely the retraction used in the proof. The hypothesis concerns families on neighborhoods. Passing from residue categories alone to such retractions would require a separate extension argument.
+\end{remark}
+\begin{thebibliography}{HSS}
+\bibitem[Be]{Be} M. Bernardara, \bibpaper{math/0511497}{A semiorthogonal decomposition for Brauer--Severi schemes}
+\bibitem[BFN]{BFN} D. Ben-Zvi, J. Francis and D. Nadler, \bibpaper{0805.0157}{Integral transforms and Drinfeld centers in derived algebraic geometry}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[HK{\O}]{HKO} M. Hoyois, S. Kelly and P. A. {\O}stv{\ae}r, \bibpaper{1305.5690}{The motivic Steenrod algebra in positive characteristic}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[Re]{Re} \emph{Residues, extension of objects and negative $K$-theory}, companion manuscript, preliminary version.
+\bibitem[TT]{TT} R. W. Thomason and T. Trobaugh, \href{https://www.preschema.com/teaching/2020-ss/kdescent/refs/Thomason-Trobaugh\%20-\%20Higher\%20algebraic\%20K-theory\%20of\%20schemes.pdf}{\emph{Higher algebraic $K$-theory of schemes and of derived categories}}, The Grothendieck Festschrift III, Progr. Math. \textbf{88} (1990), 247--435.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Slices and weights of irreducible maps}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\title{Slices and weights of irreducible maps}
+\hypersetup{pdftitle={Slices and weights of irreducible maps}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We give a dimension argument for the existence of acyclic slices on components with finitely many free translation orbits up to shift. In diagonal dimension at most one, a derivation from the first bar section has a particularly simple form on the arrows of any sufficiently large finite list. Its nonzero weights occur only on arrows entering a finite collection of slices. The weight of every minimal relation is determined by its last vertex.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Statements}
+
+Let $\C$ be a smooth proper idempotent-complete $k$-linear stable $\infty$-category over an algebraically closed field. Use representatives of indecomposables up to shift with their graded maps. Put $\tau=\bS[-1]$ for the Auslander--Reiten translation, where $\bS$ is Serre duality. Denote the full radical by $J$ and its intersection of powers by $J^\infty$. Use path order for composition. Form the graph $\Gamma$ of $\tau$-orbits, joined by irreducible maps in either direction. Degrees of arrows are retained, but shifts of the objects have already been identified.
+
+\begin{mainthm}\label{sl:slice}
+Let $D$ be a finite connected component of $\Gamma$ in which all the orbits are infinite. There is a set $\Sigma_D$ of vertices, one in each orbit, with the following properties.
+\begin{enumerate}
+\item Each irreducible arrow is, up to translation, of the form $X\to Y$ or $\tau Y\to X$ with $X,Y\in\Sigma_D$. These two types occur in pairs.
+\item The internal arrows $X\to Y$ give an acyclic graded quiver. Its path algebra $H_D$ maps isomorphically onto the graded maps on $\Sigma_D$ modulo $J^\infty$ under any homogeneous choice of irreducible representatives.
+\end{enumerate}
+\end{mainthm}
+
+Here and below a pair in (i) refers to the multiplicities in the two halves of an Auslander--Reiten triangle. We call such a set a slice. For different components all intervening maps belong to $J^\infty$. The assertion about the path algebra does not require this ideal to vanish.
+
+Now suppose that $\C$ is nonzero, indecomposable as an orthogonal product and of diagonal dimension at most one in the sense of \cite{EL}. Exclude the case of finitely many indecomposables up to shift, treated in \cite[Theorem~B]{Orbit}. For a finite list $Q$ let $R_Q$ be the graded algebra of its maps, $S_Q$ the vertex algebra and $J_Q$ its radical. In particular $J_Q^2$ is formed using only intermediates on $Q$. Write $R_w$ for the generalized weight spaces of a derivation on graded maps.
+
+\begin{mainthm}\label{sl:weights}
+There are finitely many pairwise distinct components $D$ as in Theorem~\ref{sl:slice}, at least one, with slices $\Sigma_D$ and nonzero numbers $E_D\in k$. Set
+\[
+          \Sigma=\coprod_D\Sigma_D,\qquad
+          e_X=\begin{cases}E_D& X\in\Sigma_D,\\ 0& X\notin\Sigma.\end{cases}
+\]
+There is a degree-zero derivation $d$ on the graded maps and a finite list $Q_0$ containing $\Sigma$ such that for every finite $Q\supset Q_0$ the following hold.
+\begin{enumerate}
+\item On $(J_Q/J_Q^2)(X,Y)$ the operator is $e_Y\id$ except on the internal arrows of a slice, where it is zero. Between slice vertices the relative arrows are exactly the full irreducibles.
+\item On $\Tor_2^{R_Q}(S_Q,S_Q)(X,Y)$ it is $e_Y\id$.
+\item The weights paired by Serre duality on maps $X\to Y\to\bS X$ sum to $1-e_X$. One may choose the ternary operation on $Q$ of weight $-1$.
+\end{enumerate}
+\end{mainthm}
+
+The lists are taken without repetitions up to shift, and may be enlarged to include the vertices needed in a Serre pairing. The weights in the statement are elements of the field, including in positive characteristic.
+\section{Acyclic slices}
+
+For each indecomposable $Y$ use the triangle
+\[
+          \tau Y\xrightarrow{(u_j)}\bigoplus_j B_j
+                       \xrightarrow{(v_j)}Y\xrightarrow{\delta_Y}\bS Y .
+\]
+The last map is dual to the residue on the endomorphism ring. It kills the radical on both sides. In particular every radical map to $Y$ factors through $(v_j)$, minimally, and dually for the first map. The two families give bases of the spaces of irreducibles, with multiplicities. See \cite[\S3]{Orbit}. Unless all middle terms in the component are zero, the corresponding orbit graph has no isolated vertex without an incident edge. A zero middle term gives $\tau Y\simeq Y[-1]$, which is excluded on $D$.
+
+Choose representatives $X_i$ for the orbits on $D$. A family of irreducibles
+\[
+                  X_i\longrightarrow \tau^\ell X_j
+\]
+has a partner $X_j\to \tau^{-\ell-1}X_i$, by the triangle at $\tau^\ell X_j$. Here a family includes all simultaneous translations. The integer $\ell$ will be called its displacement. In counting families we include multiplicity. The two displacements of a pair sum to $-1$, so even for a loop the partners are distinct.
+
+\begin{lemma}\label{sl:cycle}
+The total displacement on every nonempty directed closed walk of families is strictly negative.
+\end{lemma}
+\begin{proof}
+By splitting at repeated vertices it suffices to use a simple cycle. A cycle of length two consisting of partners already satisfies the assertion. Index the successive vertices of any prospective counterexample cyclically by $i=0,\dots,n-1$, with displacements $\ell_i$ and sum $L\ge0$. Set
+\[
+             h_i(t)=\dim_k H^*\Map(X_0,\tau^t X_i),
+                       \qquad t\in\ZZ .
+\]
+On applying maps from $X_0$ to the triangle at $\tau^t X_i$ and summing dimensions we get
+\begin{equation}\label{sl:ineq}
+      h_i(t)+h_i(t+1)\ \ge\
+                 h_{i-1}(t-\ell_{i-1})+h_{i+1}(t+\ell_i+1).
+\end{equation}
+Indeed the right side counts two middle summands, one from the preceding family and one from the partner of the following family. They are distinct occurrences. For a loop the two translates are distinct since $2\ell_i\ne-1$, and for length two coincidence would give $L=-1$. At $i=t=0$ the inequality is strict, since the identity has nonzero connecting map.
+
+Put $p_0=0$, $p_{i+1}=p_i+\ell_i$, and
+\[
+                 a_i(t)=h_{i+1}(t+p_{i+1})-h_i(t+p_i).
+\]
+Equation \eqref{sl:ineq} says $a_i(t+1)\le a_{i-1}(t)$ for $1\le i<n$ and $a_0(t+1)\le a_{n-1}(t-L)$ at the join. Thus each $a_i$ is nonincreasing under the positive step $N=n+L$, with strict inequality somewhere. Summing gives the same assertion for
+\[
+                  A(t)=h_0(t+L)-h_0(t).
+\]
+This is impossible if $L=0$. If $L>0$ put
+\[
+                 F(t)=\sum_{r=0}^{N-1}\sum_{s=0}^{L-1}h_0(t+r+s).
+\]
+Its second forward difference is $A(t+N)-A(t)$. A nonnegative concave function on all of $\ZZ$ is constant, since a nonzero first difference would force negative values at one end. This contradicts strictness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sl:slice}]
+Choose integers $q_i$ satisfying $q_j\ge q_i+\ell$ for each family $i\to j$. One can take the largest displacement of a walk to $j$ from any initial vertex, allowing the empty walk. By Lemma~\ref{sl:cycle} it suffices to take simple paths. Replace $X_i$ by $\tau^{q_i}X_i$. All displacements are now nonpositive. The partner rule leaves only $0,-1$, and the zero-displacement quiver is acyclic by the lemma.
+
+For each $l$ the quotient $J^l/J^{l+1}$ is spanned by products of $l$ irreducibles. In particular maps $X\to\tau Y$ from a slice vertex to a positively translated slice vertex lie in $J^\infty$. Between vertices of the slice all possible paths stay in the slice, so their images span modulo $J^\infty$. Here the filtration on each space stabilizes by finite dimensionality.
+
+To prove independence group a putative relation ending at $Y$ by its final arrows. Its scalar term is zero on reduction modulo $J$. The chosen representatives of the incoming irreducibles, completed over all predecessors, can be used as $(v_j)$ in the triangle. Indeed they factor through the original right almost split map by a matrix invertible modulo the radical and hence invertible. If their combination with path coefficients belongs to $J^\infty$, the same value has an expression $\sum b_jv_j$ with $b_j\in J^\infty$. To see this, take arbitrarily long products, factor their last arrow through $(v_j)$ and use stabilization for the finitely many spaces of preceding maps. Subtracting, exactness shows that the difference of the coefficient tuples is $(a u_j)_j$ with $a$ a map to $\tau Y$. This belongs to $J^\infty$ by the displacement observation. All the path coefficients therefore belong to $J^\infty$ and induction on length proves independence.
+\end{proof}
+\section{Concentrating the coefficients on the slices}
+
+Retain the assumptions of Theorem~\ref{sl:weights}. We use the section on $P$ of \cite[\S2]{Orbit} and its derivation, temporarily denoted $d_1$. Write $e_X=1-\gamma_X$ in the notation there. Thus $e$ is supported on the finite list $P$. We recall the properties used below.
+\begin{enumerate}
+\item On irreducibles $X\to Y$ the operator is zero when $Y\notin P$, and $e_Y\id$ when $X\notin P$. Simultaneous translation changes the operator by $(e_X-e_Y)\id$ upon identifying the spaces by $\tau$.
+\item The neighbors of periodic orbits are periodic. On an infinite component of $\Gamma$ the sum of $e_X$ along each orbit is zero. An infinite component of periodic orbits is a ray with one arrow family in each direction along every edge, each of multiplicity one, and with constant period.
+\item The sum along an orbit in a finite component of free orbits is the same for every vertex of that component. Indeed sum the translation formula on any incident arrow over all translations, observing that both tails of the operators vanish.
+\end{enumerate}
+These are \cite[Lemmas~3.1--3.2 and Corollary~3.3]{Orbit} and the same telescoping calculation. A finite component of periodic orbits would split off an orthogonal factor by \cite[proof of Theorem~B]{Orbit}, contrary to the hypotheses.
+
+Write $E_D$ for the common sum on a finite component of free orbits. Keep just the components where $E_D\ne0$. There are only finitely many, and one may choose slices there by Theorem~\ref{sl:slice}. We first allow this family to be empty.
+
+\begin{lemma}\label{sl:move}
+After changing the section on a finite enlargement we may suppose that $e_X=E_D$ on each chosen slice and $e_X=0$ elsewhere.
+\end{lemma}
+\begin{proof}
+It suffices to change $e$ by multiples of consecutive differences of point masses on a single orbit. On infinite components this is \cite[Lemma~4.1]{Orbit}. The construction applies unchanged on a finite component of free orbits. In fact, for the triangle at $Y$ the sum of bar words $u_j|v_j$ with coefficient $\id_{\tau Y}$ gives a change of section by the length-two attaching map. Both outside entries of the last projection stay radical. Its effect on $e$ is supported on $\tau Y,Y$ and the value at $Y$ is nonzero by the bracket of the triangle, as in that lemma. The sum is unchanged by (iii) since there is a distinct neighboring orbit. Indeed a loop is impossible by applying Lemma~\ref{sl:cycle} in both directions, and the middle is nonzero. Thus the two changes are opposite. Only finitely many differences are needed.
+\end{proof}
+
+On the free orbits the translation formula now determines the operator on all irreducibles. On simultaneous translates of an internal arrow $X\to Y$ it is identically zero, since the differences $e_{\tau^t X}-e_{\tau^t Y}$ vanish and one tail is zero. On
+\[
+                   \tau^{t+1}Y\longrightarrow\tau^t X
+\]
+the change going from $t$ to $t+1$ is $E_D$ at $t=-1$, $-E_D$ at $t=0$, and zero otherwise. Thus the operator is $E_D\id$ precisely at $t=0$ and zero elsewhere. It is identically zero on arrows in all other components of free orbits.
+
+On each periodic ray, $e$ vanishes. As in \cite[\S5]{Orbit}, the scalars on arrows are translation invariant, finitely supported, and opposite on the two directions of each edge. For the last assertion, apply the derivation to the mesh relation at an interior vertex. Modulo $J^3$ the two terms have a unique relation up to scalar, by exactness of the triangle. Hence the sums on opposite directions agree on consecutive edges and are zero far along the ray. Integrating these differences from the zero tail gives scalars $b_X$, constant along each orbit, with operator $(b_Y-b_X)\id$ on the irreducibles $X\to Y$. Extend by zero elsewhere and set
+\[
+                            d(f)=d_1(f)-(b_Y-b_X)f .
+\]
+The support of $b$ is finite modulo shift. Since $b_{\bS X}=b_X$, the correction preserves the weights on almost vanishing maps, and the Serre formula holds for $d$ by \cite[Theorem~A]{Weights}. The correction is inner, so the statement on the ternary operation in that theorem also holds for $d$.
+\section{Finite lists}
+
+\begin{proof}[Proof of Theorem~\ref{sl:weights}]
+Include in $Q_0$ the list $P$ after the changes of section, the slices, the support of $b$ and one pair $X,\bS X$. For each vertex in the support of $b$ include both Auslander--Reiten triangles starting or ending there, up to shift, with their middle summands. For each pair of vertices of $P$ include intermediates for products of two radical maps spanning the full radical square between them. These choices require only finitely many vertices.
+
+On any $Q\supset Q_0$, the relative irreducibles at a vertex of the support of $b$ are the full ones, by the left and right almost split maps. The same is true for pairs in $P$ by construction. This treats all internal arrows. At the remaining pairs the correction vanishes, and we use \cite[Proposition~2.1]{Orbit}. If the target is outside $P$, every value of $d_1$ on radical arrows lies in $J_Q^2$, since it factors through $P$ with first factor radical. If the source is outside $P$, the analogous factorization with radical last arrow applies to $d'_1$, which differs from $d_1$ on these arrows by $-e_Y\id$ modulo $J_Q^2$. This proves (i).
+
+For (ii) the formula holds for $d_1$ by \cite[Theorem~A]{Weights}. At an endpoint in the support of $b$ every minimal relation is necessarily a mesh relation, if nonzero. Indeed if the endpoint is the target $Y$, express a relation in $J_Q\otimes_{R_Q}J_Q$ as $\sum a_j\otimes v_j$, by factoring all last arrows through the almost split map. The triangle gives $a_j=a u_j$ for a single map $a$ to $\tau Y$. When $a$ is radical the tensor vanishes by balancing and $\sum u_j v_j=0$. Thus the source must be $\tau Y$ up to shift. The dual argument applies when the source lies in the support of $b$. In either case the two values of $b$ agree, proving (ii). Assertion (iii) was proved in the previous section.
+
+Finally the family of slices cannot be empty. Otherwise (i) implies $d(J_{Q_0})\subset J_{Q_0}^2$, hence $d$ is nilpotent there. The radical on a finite list is nilpotent by properness, as in \cite[\S2]{Orbit}. But $d$ kills identities and acts as the identity on the nonzero almost vanishing map from $X$ to $\bS X$, a contradiction.
+\end{proof}
+
+Call an arrow of a finite enlargement an entrance if it ends on $\Sigma$ and is not an internal arrow. This definition includes arrows which cease to be irreducible on further enlargement.
+
+\begin{corollary}\label{sl:cost}
+For each $X$, $1-e_X$ is a sum, with nonnegative integral multiplicities, of the $E_D$. If there is just one chosen component and the characteristic is zero, its value is $1/m$ for some integer $m\ge1$.
+\end{corollary}
+\begin{proof}
+Include $X,\bS X$. Lift a basis of the relative arrows in their generalized weights. Products of these lifts and the identities span the graded algebra by nilpotence. Thus the weight of the almost vanishing map is the sum of the weights along some path. By (i) these are the entrance weights and zeros. For one component take $X$ in its slice and add $e_X$.
+\end{proof}
+\begin{thebibliography}{Or}
+\bibitem[EL]{EL} A. Elagin and V. A. Lunts, \bibpaper{1901.09461}{Three notions of dimension for triangulated categories}
+\bibitem[Or]{Orbit} \emph{An orbit condition in diagonal dimension one}, companion manuscript, preliminary version.
+\bibitem[We]{Weights} \emph{Weights from the first bar section}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

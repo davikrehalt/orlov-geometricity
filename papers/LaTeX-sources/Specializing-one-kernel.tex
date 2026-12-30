@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=668pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.00}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Specializing one kernel}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\rg}{\mathrm R\Gamma}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\pos}{\mathcal W^+}
+\newcommand{\negw}{\mathcal W^-}
+\newcommand{\mot}{\mathsf M}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\ZZl}{\ZZ_{(\ell)}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\title{Specializing one kernel}
+\hypersetup{pdftitle={Specializing one kernel}}
+\date{}
+\thanks{Preliminary manuscript. We use the purity argument of \cite{Pu}, the restricted motives of \cite{NS,Fi} and the diagonal criterion of \cite{Int}.}
+\begin{document}
+\begin{abstract}
+Suppose a smooth proper family over an equicharacteristic discrete valuation ring has a generic retraction by integral correspondences through smooth projective schemes. In characteristic zero the special fiber is geometric if the outgoing classes extend to perfect-complex classes on proper schemes over the ring. Only one direction has to extend, and homotopy $K$-classes suffice. The return maps are treated by residues with bounded coherent coefficients. A descent calculation for singular proper schemes controls the signs of the resulting suspensions.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+\section{Introduction}
+
+Let $R$ be an equicharacteristic discrete valuation ring with fraction field $K$, perfect residue field $k$ and uniformizer $t$. Let $\A$ be a smooth proper $R$-linear stable $\infty$-category. We use small idempotent-complete categories and exact functors. Write $\A_T=\A\otimes_R\Perf(T)$ and $\B=\A_k$. Fix a finite collection of proper $R$-schemes $Y$ with smooth projective generic fibers $V=Y_K$. Denote by $D$ the ordinary special fiber of each $Y$.
+
+A retraction of the generic category through these intermediates in integral $K_0$-motives is a relation
+\begin{equation}\label{os:relation}
+                 [\id_{\A_K}]=\sum_V Q_V P_V
+                    \quad\text{in }K_0\Fun_K(\A_K,\A_K)
+\end{equation}
+with $P_V\in K_0((\A^\op)_V)$ and $Q_V\in K_0(\A_V)$. The product contracts the two kernels on $V$ by tensor product and global sections. The first kernel gives the arrow out of $\A_K$. Say $P_V$ extends if its image in $\KH_0((\A^\op)_V)$ comes from $\KH_0((\A^\op)_Y)$, and likewise for $Q_V$.
+
+\begin{mainthm}\label{os:main}
+Assume $\operatorname{char}k=0$. If every $P_V$ extends, then $\B$ is admissible in perfect complexes on a smooth projective $k$-scheme. The same holds if every $Q_V$ extends.
+\end{mainthm}
+
+There is no regularity assumption on the compactifications or their closed fibers. For each given $P_V$ the extension test is the vanishing of the single localization boundary in degree $-1$ for perfect complexes with support. No boundary test for the other class is required. For a regular total space the condition is also necessary by Corollary~\ref{os:test}. For a smooth projective $Y/R$ both conditions can be dispensed with by multiplicative specialization \cite{MS}.
+
+\begin{mainthm}\label{os:prime}
+For any prime $\ell$ invertible in $k$, impose \eqref{os:relation} and the extension condition in one direction with $\ZZl$ coefficients. Then the special diagonal factors over $\ZZl$ through smooth projective $k$-schemes. In particular, in characteristic $p>0$ the integral hypotheses kill the diagonal obstruction by a power of $p$.
+\end{mainthm}
+
+The two operations on the singular fiber have opposite variance. The first kernel restricts to a class with perfect coefficients. The residue of $[-t]Q_V$ has bounded coherent coefficients. Pairing them will give a retraction through the motive of $\Perf(D)$, which is built from projective generators by extensions and nonpositive suspensions. We pass to the dual retraction to apply the criterion of \cite{NS}.
+\section{Coherent coefficients on thickenings}
+
+Pass to the completion of $R$ and choose a coefficient field so $R=k[[t]]$. The hypotheses persist under this flat base change and the special category is unchanged. Put $R_n=R/(t^n)$, $Y_n=Y\times_R\Spec R_n$ and $\Lambda=\ZZl$. We use $\Coh(T)$ for the stable category of bounded coherent complexes on a noetherian scheme $T$.
+
+\begin{lemma}\label{os:colim}
+For a noetherian separated scheme $Y$ as above, pushforward induces an equivalence of $R$-linear categories
+\[
+                   \colim_n\Coh(Y_n)\xrightarrow{\sim}\Coh_D(Y)
+\]
+where the target consists of bounded coherent complexes with cohomology supported on $D$.
+\end{lemma}
+\begin{proof}
+Truncation shows that the image generates once full faithfulness is proved, since each coherent sheaf with this support is killed by a power of $t$. To compare maps between objects from a finite stage, use a finite affine cover. The mapping spectra are computed by the finite limit over nonempty intersections, and this commutes with filtered colimits. Truncating in both variables, it suffices to compare extensions between finite $t$-power torsion modules over a noetherian ring $A$.
+
+For clarity let $\mathcal H$ be the abelian category of such modules. Its Yoneda extensions are the filtered colimit of those over $A/(t^n)$, since a Yoneda sequence and a finite diagram comparing such sequences involve only finitely many objects. They also agree with extensions over $A$. Here are details of the latter assertion. An injective envelope $I$ of a $t$-power torsion finite module $N$ is $t$-power torsion elementwise. For a cyclic submodule $L\subset I$, the intersection $N\cap L$ is essential in $L$. Artin--Rees gives $t^rL\cap N=0$ for $r$ large since $N$ is killed by a power of $t$, so $t^rL=0$. Thus $I$ is a filtered union of finite torsion submodules containing $N$. For finite $M$, $\Ext_A^j(M,-)$ commutes with this union by a resolution with degreewise finite free modules. Each class for $j>0$ therefore dies under some monomorphism in $\mathcal H$. This proves effaceability of the restricted extension functors and the claimed identification. On affines these groups compute the maps in every shift between coherent sheaves, proving the lemma.
+\end{proof}
+
+There is a localization sequence
+\[
+                    \Coh_D(Y)\longrightarrow\Coh(Y)
+                                  \longrightarrow\Coh(V).
+\]
+For this open one can check the quotient directly. Coherent complexes on $V$ are generated under extensions and shifts by coherent sheaves, which extend to $Y$. On bounded coherent complexes of $Y$ the maps after inverting $t$ are the maps on $V$, by a finite affine cover and finite free resolutions in each degree locally. An object restricting to zero is killed by some power of $t$ on its identity. This proves the sequence. Tensor it with $\A$ over $R$ and use $\Coh(V)=\Perf(V)$.
+
+Let
+\[
+          q=\partial_Y([-t]Q_V)
+                \in\KH_0(\A\otimes_R\Coh_D(Y))_\Lambda .
+\]
+Here we use $\KH$ and the given class mapped to $\KH$ throughout. By Lemma~\ref{os:colim} this class comes from a class $q_n$ in
+\[
+              \KH_0(\A_{R_n}\otimes_{R_n}\Coh(Y_n))_\Lambda
+\]
+for some $n$. Choose an extension $P$ of $P_V$ and let $P_n$ be its restriction to $Y_n$. The coefficient for $P_n$ is $\Perf(Y_n)$, even for a nonflat $Y$. Restriction here means pullback of perfect complexes to the ordinary closed subscheme.
+
+\begin{lemma}\label{os:evaluation}
+Pair $P_n$ with $q_n$ by tensor on $Y_n$ and global sections over $R_n$, obtaining a class with coefficient $\Coh(R_n)$ in the kernel category of $\A_{R_n}$. Its pushforward to support in $\Fun_R(\A,\A)$ is
+\[
+                         \partial_R([-t]Q_V P_V).
+\]
+\end{lemma}
+\begin{proof}
+Pairing with $P$ and proper pushforward give a map of localization sequences from the coherent sequence on $Y$ with $\A$ coefficients to the one on $\Spec R$ with kernel coefficients. Indeed tensor with a perfect complex preserves bounded coherence and support. Global sections preserve bounded coherence by properness. Pairing on the right by a degree-zero class commutes with the boundary. On a class pushed forward from $Y_n$, the projection formula replaces $P$ by $P_n$, and global sections compose with restriction of scalars. This proves the formula. The target supported category uses $\Coh_\m(R)=\Perf_\m(R)$ by regularity.
+\end{proof}
+\section{The specialized contraction}
+
+For any $k$-linear category $\T$ let $\mot(\T)$ be the right module on smooth proper categories with value
+\[
+                     \KH(\C^\op\otimes_k\T)_\Lambda
+\]
+at $\C$, as in \cite[\S2]{Fi}. It is lax symmetric monoidal and agrees with restricted Yoneda for smooth proper terms by \cite[Theorem A]{PI}. Thus for $\C$ smooth proper a class in $\KH_0(\C^\op\otimes_k\T)_\Lambda$ gives a map $\mot(\C)\to\mot(\T)$.
+
+\begin{proposition}\label{os:mot}
+The class of the specialized composite $\spc_t(Q_V P_V)$ induces a map $\mot(\B)\to\mot(\B)$ factoring through $\mot(\Perf(Y_n))$ for some $n$.
+\end{proposition}
+\begin{proof}
+As in \cite[\S4]{Pu} there are unique invertible $\KH_0$-correspondences
+\[
+                 \alpha_n\colon\A_{R_n}\longrightarrow\B_{R_n}
+\]
+lifting the identity of $\B$. Invertibility and uniqueness apply to the constant and varying families over the same $R_n$. The classes commute with restriction in $n$. Move $P_n$ by precomposition with $\alpha_n^{-1}$ and move $q_n$ by postcomposition with $\alpha_n$. Denote their images by $p'_n,q'_n$. By associativity of the action of correspondences \cite[Lemma 2.3]{Pu}, the paired class is moved by conjugation. This conjugation commutes with pushforward through the thickenings because restriction of $\alpha_m$ is $\alpha_n$ for $m\ge n$. It is the identity at the first stage.
+
+By purity the supported group for $\Fun_R(\A,\A)$ is identified by closed pushforward with the group on $\Fun_k(\B,\B)$. By the preceding compatibility, the same identification is obtained by conjugating at the finite stage and then forgetting $R_n$ on the coherent coefficient. Indeed for the constant family forgetting is a left inverse to closed pushforward on support, which is an isomorphism by \cite[Proposition 4.1]{Pu}. Equivalently use the colimit in that proposition for the two families of kernel categories. By Lemma~\ref{os:evaluation}, the specialized composite is therefore the pairing over $k$ of
+\[
+  p'_n\in\KH_0(\B^\op\otimes_k\Perf(Y_n))_\Lambda,
+         \qquad
+  q'_n\in\KH_0(\B\otimes_k\Coh(Y_n))_\Lambda
+\]
+using $(E,F)\mapsto\rg(Y_n,E\otimes F)$. These coefficients make sense since $Y_n$ is proper over $k$.
+
+The first class gives a map from $\mot(\B)$ to $\mot(\Perf(Y_n))$. The second gives the return map by exterior product and the displayed evaluation pairing. Their composite corresponds by Yoneda to the contraction just computed. Finally the target group of kernel classes over $k$ agrees with its ordinary $K_0$ by \cite{PI}. This proves the proposition.
+\end{proof}
+
+\begin{remark}
+Only the perfect argument in the pairing needs a lift. The coherent argument comes from localization on the total space, without choosing a lift of $Q_V$. The finite stage cannot in general be replaced at the categorical level by the reduced fiber.
+\end{remark}
+\section{Perfect complexes on proper schemes}
+
+Let $\negw$ be generated by the restricted motives of smooth projective $k$-schemes under finite sums, extensions, retracts and nonpositive suspensions. The dual of every member lies in the class $\pos$ with nonnegative suspensions \cite[\S2]{NS}. Both classes consist of dualizable modules since their generators are dualizable. The class $\negw$ is closed under fibers and finite limits.
+
+\begin{lemma}\label{os:negative}
+For any proper $k$-scheme $Z$ one has $\mot(\Perf(Z))\in\negw$.
+\end{lemma}
+\begin{proof}
+Write $N(Z)=\mot(\Perf(Z))$. This invariant is insensitive to nilpotent thickenings and carries abstract blowup squares to cartesian squares. Indeed on evaluation at $\C$ smooth proper, the invariant with $\C^\op$ coefficients is truncating by \cite[Lemma 2.1]{Pu}. Apply \cite[Corollary 3.5 and Theorem A.2]{LTnil}. It therefore suffices to treat reduced schemes. Induct on dimension, reducing to the integral case by the closed union squares of the components.
+
+By \cite[Theorems 4.4 and 4.5]{HKO} take a smooth projective alteration $W\to Z$ of degree prime to $\ell$, keeping a dominating component, and a blowup $Z'\to Z$ such that the strict transform $W'\to Z'$ is finite flat. To see finiteness, flatten the projective map over a dense open of generic finiteness. Flatness and constancy of the Hilbert polynomial give zero-dimensional fibers. Both modifications $Z'\to Z$ and $W'\to W$ are isomorphisms outside nowhere dense closed subsets, with inverse images of those subsets again nowhere dense.
+
+First use the square for $W'\to W$, with center $C$ and inverse image $C'$. The fiber of $N(W')\to N(C')$ equals that of $N(W)\to N(C)$. This puts $N(W')$ in $\negw$ by induction and closure under extensions. For the finite flat map $h\colon W'\to Z'$ the class $[h_*\OO_{W'}]$ acts invertibly after localization. Its rank is a unit and its difference from the rank is nilpotent in $K_0(Z')$. Indeed on a finite trivializing cover this difference is zero on each open. Lift the respective copies of the class to the complementary supports by localization. Their product has empty support. Pullback and pushforward therefore exhibit $N(Z')$ as a retract of $N(W')$. Now the square for $Z'\to Z$ gives the assertion for $Z$ by induction and closure under finite limits.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{os:main} and \ref{os:prime}]
+The generic identity specializes to the special identity. By additivity and Proposition~\ref{os:mot} we get a retraction of $\mot(\B)$ through a finite sum of modules in $\negw$ when all $P_V$ extend. Duality gives $\mot(\B^\op)\in\pos$. By \cite[Proposition 2.1]{NS} the diagonal of $\B^\op$ factors over $\Lambda$. Taking opposites preserves such factorizations by perfect duality on smooth projective schemes. If the $Q_V$ extend, start with the opposite relation. More explicitly, interchange the two kernel factors in the contraction, using the symmetry and the canonical duality between a smooth proper category and its opposite. This gives the identity for $\A_K^\op$ with outgoing classes $Q_V$.
+
+Varying $\ell$ gives integral vanishing of the obstruction in characteristic zero and vanishing after inverting the characteristic otherwise. Apply \cite[Theorem 2.1]{Int} for the first assertion.
+\end{proof}
+\section{A single obstruction class}
+
+Here is a consequence which gives necessity as well. Use characteristic zero, integral coefficients and a single retraction as in \eqref{os:relation}. We can arrange a single intermediate by disjoint union. Suppose a regular proper $Y$ as above has been chosen and let $j\colon V\hookrightarrow Y$ be the generic open. Put
+\[
+   b(P)=\partial[P]\in K_{-1}\big(\A^\op\otimes_R\Perf_D(Y)\big),
+       \qquad P=P_V ,
+\]
+where the brackets mean the given generic class. There is no multiplication by a parameter in this definition.
+
+\begin{corollary}\label{os:test}
+The following assertions are equivalent.
+\begin{enumerate}
+\item $\B$ is geometric over $k$.
+\item $b(P)=0$.
+\item $P$ is represented by a kernel extending to $Y$.
+\item For every regular noetherian separated finite dimensional $R$-scheme $W$, every object of $\A_{W_K}$ extends to $\A_W$, and likewise with opposite coefficients.
+\end{enumerate}
+In particular, vanishing of $b(P)$ is independent of the choice of the retraction and of the regular proper compactification whenever these exist.
+\end{corollary}
+\begin{proof}
+Under (i), for any $w\in W$ over the closed point, $\A_w$ is geometric after extension of scalars. Its $K$-theory is a retract of the $K$-theory of a regular scheme, hence connective, as is the $K$-theory of the opposite. Apply \cite[Corollary 5.2]{Pu} to get (iv). Assertion (iv) implies (iii) since each Grothendieck class is represented by an object, using shifts to absorb signs. Assertion (iii) gives (ii) by localization. Finally (ii) gives a lift in ordinary $K_0$, thus a lift in $\KH_0$, and Theorem~\ref{os:main} gives (i).
+\end{proof}
+
+There is a direct explanation for the simultaneous extension in the regular case. Suppose $P$ lifts in $K_0$ on $Y$. For a regular $W$ as in (iv), a class $T$ in $K_0((\A^\op)_{W_K})$ is a functor class from $\A_K$ to $\Perf(W_K)$. Write $T=(TQ_V)P$. The middle kernel $TQ_V$ on $V\times_K W_K$ is ordinary and perfect. Its coherent class extends to $Y\times_R W$ by localization for coherent sheaves. Contract this coherent class against the lifted perfect kernel on $Y$ and push to $W$. Properness of the projection and regularity of $W$ give a perfect coefficient, so this produces a class extending $T$. The contraction is defined by tensoring the corresponding $R$-linear transform on perfect complexes with the coefficients. Taking opposites and perfect duality on $W$ gives the other direction. This calculation explains the strength of testing just one arrow of the retraction.
+\begin{thebibliography}{HKO}
+\bibitem[Fi]{Fi} \emph{Fiberwise geometricity}, companion manuscript, preliminary version.
+\bibitem[HK{\O}]{HKO} M. Hoyois, S. Kelly and P. A. {\O}stv{\ae}r, \bibpaper{1305.5690}{The motivic Steenrod algebra in positive characteristic}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[LT]{LTnil} M. Land and G. Tamme, \bibpaper{1808.05559}{On the $K$-theory of pullbacks}
+\bibitem[MS]{MS} \emph{Multiplicative specialization for smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[NS]{NS} \emph{Geometricity and Nisnevich covers}, companion manuscript, preliminary version.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[Pu]{Pu} \emph{Purity for smooth proper coefficients}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

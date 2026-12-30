@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Cones at a minimum}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\trS}{\operatorname{tr}^{S}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Ord}{\operatorname{ord}}
+\newcommand{\vol}{\omega}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Kbar}{\overline K}
+\title[Cones at a minimum]{Cones at a minimum in Calabi--Yau dimension one}
+\hypersetup{pdftitle={Cones at a minimum in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. This argument uses the results on families and their jets in \cite{FI,TF}.}
+\begin{document}
+\begin{abstract}
+In a smooth proper category with Serre functor $[1]$, we study the ranks of maps on the generic fibers of the families arising from Auslander--Reiten triangles. Between mouths of tubes, the only nonzero maps of generic rank zero for all such tests are the almost vanishing maps. Minimizing the resulting dimension functions gives a curve of mouths for which all cones of nonzero noninvertible maps are indecomposable. We study the variation of these cones.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a nonzero smooth proper $k$-linear stable $\infty$-category with Serre functor identified with $[1]$, small and idempotent-complete. The field $k$ is algebraically closed of characteristic zero. All Hom spaces are in degree zero and all dimensions are over the relevant field. We use \cite{TF} throughout. Each Auslander--Reiten component has indecomposable vertices $x_1,x_2,\ldots$, with $x=x_1$ called the mouth. For each mouth $a$ choose a smooth integral curve of mouths $A$ through $a$ as in \cite[Theorem 7.1]{TF}. Write $a'$ for the geometric generic member. For an object $z$ put
+\[
+            b_j(a,z)=\dim\Ext^j(a',z),\quad
+            b(a,z)=\sum_j b_j(a,z).
+\]
+Here $z$ is extended to the generic field. These numbers are independent of the curve. For a morphism $f$ put $r_j(a,f)=\rk\Ext^j(a',f)$ and $r(a,f)=\sum_j r_j(a,f)$. They too are independent of the choice.
+
+\begin{mainthm}\label{le:detect}
+Let $f\colon x\to y$ be a nonzero map between mouths. Suppose $r(a,f)=0$ for every mouth $a$. Then $y\simeq x[1]$ and $f$ is a nonzero multiple of the almost vanishing map $\theta_x$ under this identification. Conversely these maps have all generic ranks zero.
+\end{mainthm}
+
+The map $\theta_x$ corresponds by Serre duality to the residue functional on $\End^0(x)$. The quantifier over the mouths in Theorem~\ref{le:detect} is essential to the argument. Each test varies the source of a Hom space while holding the map itself fixed.
+
+\begin{mainthm}\label{le:min}
+There exists a mouth $x$ lying on a smooth integral curve of mouths with the following property. For any two members of the curve and arbitrary shifts of them, every nonzero nonisomorphism between these shifts has an indecomposable cone. Unless the map is almost vanishing the cone is itself a mouth.
+\end{mainthm}
+
+More generally all mouths with the same values $b(a,-)$ as $x$, up to arbitrary shifts, may be used in this assertion. The result follows from taking a minimum among finitely many such functions. In the known case of an elliptic curve the chosen mouths have no nonzero maps between distinct members up to shift. The issue here is to control the possible additional maps without a prior description of $\C$.
+\section{The rank formula}\label{le:form}
+
+For a mouth $a$ and an object $z$, denote by $d_a(z)$ the number of indecomposable summands of $z$ in the component of $a$, counted with multiplicity. Thus each $a_r$ contributes one irrespective of $r$. Put $h_j(a,z)=\dim\Ext^j(a,z)$. By the jump assertion of \cite[Theorem 7.1]{TF} and Serre duality we have
+\begin{equation}\label{le:jump}
+                 h_j(a,z)=b_j(a,z)+d_a(z[j])+d_a(z[j-1]).
+\end{equation}
+In particular for mouths $a,x$ we have $b_j(a,x)=b_{1-j}(x,a)$. We also have $b_j(a,x_n)=n b_j(a,x)$ by \cite[Proposition 2.2]{TF}. Indeed the generic member of the family of $a$ lies outside the shifts of the component of a fixed object. This follows from the nonzero Kodaira--Spencer class and the fact that all such shifts are defined over $k$.
+
+\begin{proposition}\label{le:diff}
+For any cofiber sequence $x\xrightarrow{f}y\to z$ in $\C$ one has
+\begin{align}
+ b_j(a,z)&=b_j(a,y)+b_{j+1}(a,x)-r_j(a,f)-r_{j+1}(a,f),\label{le:generic}\\
+ \rk\Ext^j(a,f)&=r_j(a,f)+d_a(x[j])+d_a(y[j-1])-d_a(z[j-1]).\label{le:defect}
+\end{align}
+\end{proposition}
+\begin{proof}
+The first identity is exactness on maps from $a'$. Apply the same calculation with $a$ in place of $a'$ and subtract. Substitution of \eqref{le:jump} gives the sum of \eqref{le:defect} in two consecutive degrees. All sequences are finitely supported, so equality of the sums implies equality of the sequences.
+\end{proof}
+
+Equations \eqref{le:jump} and \eqref{le:defect} prove both assertions of independence in the introduction. Moreover
+\begin{equation}\label{le:size}
+                        b(a,z)=b(a,y)+b(a,x)-2r(a,f).
+\end{equation}
+For a fixed generator $G$ write $G$ as the sum of shifts of vertices $a_n$, where $a$ varies over mouths. Define
+\[
+                     b_G(z)=\sum_{a_n[i]\ \mathrm{in}\ G} n b(a,z)
+\]
+with multiplicities. This is positive for every nonzero $z$. Indeed for a mouth $x$ it is the generic total dimension of maps \emph{from} $G$ to the family of $x$, by the formulas above. This dimension is positive since a generator remains a generator after base change. Additivity, invariance by shifts and linearity in the index of a vertex give the general case.
+
+\begin{proof}[Proof of Theorem~\ref{le:detect}]
+Use \eqref{le:defect} in degree zero, writing $z=\cofib(f)$. Since $r(a,f)=0$, we have for every mouth $a$
+\[
+     \rk\Hom(a,f)+d_a(z[-1])=
+               {\bf1}_{a\simeq x}+{\bf1}_{a\simeq y[-1]} .
+\]
+The rank is at least one at $a=x$ by evaluation on the identity. It is also at least one at $a=y[-1]$ by the perfect Serre pairing of $f$ with $\Hom(y[-1],x)$. If the two mouths are distinct this forces $z=0$. Then $f$ is an isomorphism, contrary to $b_G(x)>0$ and the assumed ranks.
+
+Thus $y=x[1]$ up to isomorphism, and $z[-1]$ has at most one summand, necessarily in the component of $x$. By \eqref{le:size} it has size $2b_G(x)$, so $z[-1]\simeq x_2$. Test the map $f$ on $x_2$. Its rank in degree zero is zero. Indeed the same subtraction proving \eqref{le:defect} applies with source $x_2$, generic terms doubled and each summand $x_n$ counted with weight $\min(2,n)$ by \cite[Proposition 2.2]{TF}. Here the correction is $1+1-2=0$. Hence $f$ kills the right almost split map $x_2\to x$. It factors through $\theta_x$, and all such composites to $x[1]$ are scalar multiples since the radical annihilates $\theta_x$. Conversely every generic test on $\theta_x$ vanishes by almost splitness.
+\end{proof}
+\section{Minimizing total dimensions}\label{le:least}
+
+Associate to $z$ the tuple $\beta(z)=(b(a,z))_a$ indexed by isomorphism classes of mouths. It is additive on sums and unchanged by shifts. By \eqref{le:jump}, symmetry and \cite[Theorem 7.1]{TF}, it is also unchanged along the distinguished curve through a mouth. In detail, for each fixed $a$ the jumps in either variable are exactly the two terms subtracted in \eqref{le:jump}, so the remaining dimensions are constant. This holds simultaneously for all $a$.
+
+\begin{lemma}\label{le:finite}
+For each $B$ there are only finitely many tuples $\beta(x)$ for mouths $x$ with $b_G(x)\le B$.
+\end{lemma}
+\begin{proof}
+The actual total dimension of maps from $G$ to such an $x$ is at most $B+2q$, where $q$ is the number of indecomposable summands of $G$. This is the jump formula, since the second index in $\min(n,1)$ is one. The bound holds along the entire distinguished curve through $x$. All these objects are covered up to shifts by finitely many objects and finitely many families on smooth integral curves by \cite[Theorem B]{FI}.
+
+For a given distinguished curve shrink to an affine open with constant degree range of maps from $G$, and do the same for each curve of the finite covering, adding finitely many individual objects as needed. In comparing these two lists only finitely many relative shifts can occur, by the degree ranges and generation. The distinguished curve has infinitely many distinct classes even up to shift by its nonzero Kodaira--Spencer map and constructibility of the isomorphism relation. Thus at least one covering curve contains infinitely many of these classes after a fixed shift. The set of its parameters is constructible by projection of the isomorphism relation between the two families, so contains a dense open. If two distinguished curves use the same covering curve, these opens intersect and their tuples coincide. This proves finiteness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{le:min}]
+Minimize $b_G$ over nonzero objects, with minimum $m>0$. A minimizer is a mouth by additivity and linearity in the position on a ray. By Lemma~\ref{le:finite} only finitely many tuples occur among minimizers. Take finitely many mouths $a_1,\ldots,a_p$ distinguishing these tuples and minimize
+\[
+                  \big(b_G(x),b(a_1,x),\ldots,b(a_p,x)\big)
+\]
+lexicographically over nonzero objects. Call the tuple of all dimensions of a minimizer $\beta_0$. Every mouth on its distinguished curve has this same tuple.
+
+Suppose that $x,y$ have tuple $\beta_0$ and $f\colon x\to y$ is a nonzero nonisomorphism. Write $z=\cofib(f)$. If $z$ is decomposable or is a vertex of index at least two, then $\beta(z)$ is a sum of at least two tuples of nonzero objects. On the other hand
+\[
+                        b(a,z)=2b(a,x)-2r(a,f)
+\]
+for each $a$. Thus $b_G(z)\le 2m$. Exactly two terms occur in the sum, both of size $m$. Each next coordinate of the minimum, in order, forces equality in both terms, since their sum is bounded above by twice that coordinate. Hence both have tuple $\beta_0$, so $r(a,f)=0$ for \emph{every} $a$. By Theorem~\ref{le:detect} the map is almost vanishing and $z$ is the shift of the second vertex, which is indecomposable.
+\end{proof}
+
+We call mouths with tuple $\beta_0$ minimal for this choice. The construction can be made independently of a field extension in the following sense. Minimality of the specified mouths and the cone conclusion persist after algebraically closed extension. To see this for the lexicographic minimum, all the dimensions with fixed tests are constructible on families of indecomposables. For a test $a$ one only needs to recognize the finitely many possible shifts and positions in its component, by \eqref{le:jump}. The shifts are bounded on a finite type parameter scheme by degrees of maps from $G$, and the positions by $b_G$ and the bound on actual total dimension. Equivalently, a counterexample in a family can be specialized to a closed point. For the cone conclusion for members of the chosen curve, one can also use constructibility directly, recognizing a mouth by its almost split triangle as in \cite[Theorem 7.1]{TF}.
+\section{The trace form at a minimum}\label{le:operation}
+
+Let $U$ be a smooth integral curve of minimal mouths as in \cite[Theorem 7.1]{TF}, with family $X$ and nowhere vanishing form $\omega=\trS_X(\KS_X)$. Write $\overline U$ for its smooth projective completion. We use the logarithmic pole bound of \cite[Theorem D]{Tr}. It applies to $\omega$ by contraction of the Hochschild character as in \cite[Section 2]{FI}.
+
+\begin{theorem}\label{le:law}
+Suppose a member of $U$ is not spherical. There are a one-dimensional connected algebraic group $T$ isomorphic to $\GG_m$ or an elliptic curve, a nonzero invariant differential $\eta$ on $T$ and a nonconstant rational map $q\colon\overline U\dashrightarrow T$ with
+\[
+                                     \omega=q^*\eta.
+\]
+For each $j$ with $b_j(x,x)>0$ for $x$ on $U$, there is such a choice for which the generic isomorphism classes of the cones of a rational nonzero family of maps $X_u\to X_v[j]$ depend only on $q(u)-(-1)^j q(v)$. This last assertion is on a dense open where the family is defined.
+\end{theorem}
+
+\begin{proof}
+For mouths the numbers $b_j(x,x)$ are constant along $U$, by applying \eqref{le:jump} first in one variable then in the other. Their sum is positive by nonsphericality. Choose $j$ as stated and take a nonzero map at the generic point of $U\times U$ between the indicated families, which exists by the definition of $b_j$. Spread it to an affine dense open. The two members are generically distinct even up to shifts, since each has nonzero variation in its own variable. The cones form a family $Z$ of generically indecomposable objects by Theorem~\ref{le:min}. Additivity of the character gives, with $\sigma=(-1)^j$,
+\begin{equation}\label{le:formdiff}
+                \omega_Z=\sigma\operatorname{pr}_2^*\omega-
+                                      \operatorname{pr}_1^*\omega.
+\end{equation}
+This is nonzero.
+
+Let $v$ be the rational vector field dual to $\omega$. Write $v_i$ for its action in the $i$th variable on $F=k(U\times U)$, and put $\partial=v_1+\sigma v_2$. The field $F^\partial$ of rational first integrals has transcendence degree one over $k$. For the lower bound, by \cite[Theorem A]{FI} the general cones are isomorphic to members of a family on a curve with nonzero trace form and finite fibers on isomorphism classes. The geometric generic cone can thus be matched with a point of this curve over a finite extension of $F$, using constructibility. The point is nonconstant by \eqref{le:formdiff}. The function field of the curve is killed by the extended derivation $\partial$, since its trace form pulls back to \eqref{le:formdiff}. Differentiating the minimal polynomial of any such constant over $F$ shows that all its coefficients belong to $F^\partial$. Hence $F^\partial$ has a nonconstant element. The upper bound follows from $\partial\ne0$ and separability.
+
+The field $F^\partial$ is relatively algebraically closed in $F$. It is the function field of a smooth projective curve $T^+$ by \cite{SP}, since the relative algebraic closure of a rational function field of transcendence degree one in $F$ is finite over it. Write $p\colon\overline U\times\overline U\dashrightarrow T^+$ for the induced map. As $v_1,v_2$ commute, they descend to derivations $w,-\sigma w$ on $T^+$, with $w\ne0$. For the rational differential $\eta$ dual to $w$, we get
+\[
+                      p^*\eta=\operatorname{pr}_1^*\omega-
+                                      \sigma\operatorname{pr}_2^*\omega.
+\]
+In particular $p$ is dominant in each variable.
+
+The vector field $w$ is regular. Indeed $p$ is regular away from finitely many points by properness of the target and normality of the surface. Fix a general first coordinate at which $v$ is regular. Differentiation in that direction gives a regular section of the pullback of the tangent bundle of $T^+$ along the whole projective second curve. This is the pullback of $w$. Since the map of the second curve is surjective, $w$ has no poles. Thus $T^+$ has genus zero or one. In genus one take $T=T^+$ with any origin. In genus zero a double zero of $w$ is excluded, since the dual form would have a double pole and so a pullback pole of order at least two, contrary to the logarithmic bound on $\omega$. Removing two simple zeros gives $T=\GG_m$ with $\eta$ invariant.
+
+Fix the second coordinate at a general point to obtain $q$ with $q^*\eta=\omega$. The map $p$ differs from $q(u)-\sigma q(v)$ by a translation, since the difference in the group has zero differential. Here we write the group law additively also for $\GG_m$.
+
+Finally the geometric generic fiber of $p$ is integral because $F^\partial$ is relatively algebraically closed in $F$ and the characteristic is zero. On this fiber the trace form of $Z$ vanishes. On a dense open of the fiber the objects are isomorphic by \cite[Theorem A]{FI}. Thus the constructible isomorphism relation for $Z$ contains a dense open of the dominant component of the fiber square over $T^+$. After shrinking the parameter surface the classes are constant on fibers there. Indeed the bad locus in the fiber square has smaller dimension. For a general pair over the same point of $T^+$ one can compare both entries to a common general third entry. More precisely shrink the base to have geometrically integral one-dimensional fibers and remove the locus of entries for which the bad pairs in that fiber have positive dimension. This removes no generic point, and leaves just finite exceptional sets of partners, so transitivity gives the assertion.
+\end{proof}
+
+In particular any minimal curve of nonspherical mouths with a pole of the trace form has a trace form proportional to $d\log q$ for a rational function $q$. This restriction does not itself rule out such a curve.
+\begin{thebibliography}{FI}
+\bibitem[SP]{SP} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/0BY1}{\emph{Curves and function fields}}, Theorem 53.2.6, Tag 0BY1.
+\bibitem[Tr]{Tr} \emph{Traces in smooth proper categories}, preliminary manuscript 10.
+\bibitem[FI]{FI} \emph{Families of indecomposable objects in Calabi--Yau dimension one}, preliminary manuscript 53.
+\bibitem[TF]{TF} \emph{Formal families in Calabi--Yau dimension one}, preliminary manuscript 54.
+\end{thebibliography}
+\end{document}

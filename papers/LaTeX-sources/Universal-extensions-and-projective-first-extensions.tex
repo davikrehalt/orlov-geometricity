@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Universal extensions and projective first extensions}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\sS}{\mathbb S}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Dlim}{\operatorname*{lim}}
+\newcommand{\dual}{\mathbb D}
+\title{Universal extensions and projective first extensions}
+\hypersetup{pdftitle={Universal extensions and projective first extensions}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $G$ generate a smooth proper category over a field and have no self-extensions above one. If first extensions are projective as a right module over the ordinary endomorphism algebra, their minimal right generators form an acyclic quiver. In particular the category admits a silting object and is geometric. The semisimple quotient of the ordinary endomorphism algebra is then separable. We give an intrinsic construction of the bounded $t$-structure detected by $G$. The main step is a compactness test for an infinite sequence of universal extensions. Finiteness in degree zero suffices.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Statements}
+
+Let $\C$ be an idempotent-complete smooth proper $k$-linear stable $\infty$-category over a field. Write $\Hom$ for degree-zero maps and $\Ext^q(X,Y)=H^q\Map(X,Y)$. Let $G=\bigoplus_{i=1}^sG_i$ be a generator with
+\[
+            \Ext^{>1}(G,G)=0,\qquad R=\Hom(G,G),\qquad V=\Ext^1(G,G).
+\]
+There is no lower bound imposed on the self-extensions. We take one representative of each indecomposable summand. This entails no loss for projectivity by the equivalence on module categories induced by removing repetitions. Write $e_i$ for the corresponding idempotents of $R$.
+
+Choose a projective cover of each right module $e_jV$. With one arrow $a\colon i\to j$ per summand $e_iR$ of its source, this takes the form
+\begin{equation}\label{ua:cover}
+        \bigoplus_{a:i\to j}\Hom(G,G_i)\longrightarrow\Ext^1(G,G_j),
+                      \qquad (f_a)\longmapsto\sum_a\alpha_a f_a .
+\end{equation}
+Here $\alpha_a\colon G_i\to G_j[1]$. The resulting quiver $Q$ depends only on the right module generators at each target. In particular a nonzero extension obtained by precomposition with a radical map need not give an arrow.
+
+\begin{mainthm}\label{ua:projective}
+If $V_R$ is projective, then $Q$ is acyclic and $R/\rad R$ is separable over $k$. If $Q$ is acyclic, even without projectivity, $\C$ has a silting object and is geometric.
+\end{mainthm}
+
+Here a silting object is a generator $P$ with $\Ext^{>0}(P,P)=0$. Geometricity means admissibility in $\Perf(X)$ for a smooth projective $k$-scheme $X$. We use the length theorem of \cite[Theorem 5.3]{Int} for this last conclusion. The left module version follows by passage to the opposite category.
+
+\begin{corollary}\label{ua:semisimple}
+If $R$ is semisimple, it is separable and the graph with an edge $i\to j$ for each pair with $\Ext^1(G_i,G_j)\ne0$ is acyclic. In particular, if $G$ is indecomposable and $V_R$ is projective, then $V=0$.
+\end{corollary}
+\begin{proof}
+Over a semisimple algebra every module is projective, and \eqref{ua:cover} sees exactly the nonzero pairs. At a single vertex any arrow is a loop.
+\end{proof}
+
+One can test projectivity on a smaller set of vertices. In a directed graph an ancestor of a vertex is any vertex with a directed path to it, including the vertex itself.
+\begin{mainthm}\label{ua:local}
+Every directed cycle in $Q$ has an ancestor $j$ for which $e_jV$ is a nonprojective right $R$-module.
+\end{mainthm}
+
+The proof gives a short construction of the $t$-structure of \cite{One} using triangles of objects in $\Ind(\C)$ throughout. For any surjections \eqref{ua:cover} we construct $P_j\in\Ind(\C)$ fitting in triangles
+\[
+            G_j\longrightarrow P_j\longrightarrow
+                       \bigoplus_{a:i\to j}P_i\longrightarrow G_j[1].
+\]
+The following test also applies to choices with redundant arrows.
+\begin{mainthm}\label{ua:test}
+For each $j$ the object $P_j$ is compact if and only if $\Hom(G,P_j)$ is finite dimensional. If all $P_j$ are compact, their sum is silting and the heart with aisle $\Ext^{>0}(G,-)=0$ has finite length.
+\end{mainthm}
+\section{A tower of extensions}
+
+In this section we need only surjectivity in \eqref{ua:cover}. On lists write $(DZ)_j=\bigoplus_{a:i\to j}Z_i$. We use the same letter for a list and its direct sum when taking maps. Thus the arrows give $\alpha\colon DG\to G[1]$.
+
+\begin{lemma}\label{ua:tower}
+There are compatible triangles of lists
+\begin{equation}\label{ua:finite}
+            G\longrightarrow P^{n+1}\longrightarrow DP^n
+                                  \xrightarrow{\partial_{n+1}}G[1],
+                     \qquad n\ge0,
+\end{equation}
+with $P^0=0$, $P^1=G$, $\partial_2=\alpha$ and
+$\cofib(P^n\to P^{n+1})\simeq D^nG$. For $P=\colim_nP^n$ one has
+\begin{equation}\label{ua:triangle}
+                  G\xrightarrow{u}P\xrightarrow{w}DP
+                                 \xrightarrow{\partial}G[1],
+                    \qquad \Ext^{>0}(G,P)=0 .
+\end{equation}
+The composite $\partial\circ Du$ is $\alpha$.
+\end{lemma}
+
+\begin{proof}
+Use the stated maps at the first two steps. Having constructed $P^n$, extend $\partial_n$ from $DP^{n-1}$ to $DP^n$. The obstruction is in the degree-two maps from $D^nG$ to $G$, hence vanishes. Take the fiber of the chosen extension. The comparison between the two fiber sequences is the identity on the left in \eqref{ua:finite}, so the successive cofiber is $D^nG$ as asserted. This constructs the sequence and its colimit triangle. We make no uniqueness assertion about the extensions.
+
+By compactness of $G$ the bound in degrees above one passes from the finite stages to $P$. Surjectivity in \eqref{ua:cover} shows that
+\[
+        \Hom(G,DP)\xrightarrow{\partial_*}\Ext^1(G,G)
+\]
+is onto. Hence $w_*$ is injective on $\Ext^1(G,P)$. The same is true for all $D^rw$ at their respective sources. But the composite $P\to D^rP$ obtained in $r$ steps vanishes on $P^r$ by \eqref{ua:finite}. Every class in $\Ext^1(G,P)$ comes from a finite stage, so all such classes vanish.
+\end{proof}
+
+\begin{proposition}\label{ua:t}
+The aisle generated by the $P_j$ in $\Ind(\C)$ defines a $t$-structure with
+\[
+       X\in\Ind(\C)^{\le0}\ \Longleftrightarrow\ \Ext^{>0}(G,X)=0,
+       \qquad X\in\Ind(\C)^{\ge0}\ \Longleftrightarrow\
+                                                  \Ext^{<0}(P,X)=0 .
+\]
+It restricts to a bounded $t$-structure on $\C$. On the truncation triangle at any $m$, the graded maps from $G$ give a short exact sequence.
+\end{proposition}
+\begin{proof}
+Use the aisle generated under colimits and extensions \cite[Proposition 1.4.4.11]{HA}. Orthogonality gives the stated right half. Compactness of $G$ and \eqref{ua:triangle} imply $\Ext^{>0}(G,X)=0$ for $X$ in the aisle.
+
+If $\Ext^{>0}(G,X)=0$, then $\Ext^{>0}(P,X)=0$. Indeed this holds first for $P^n$ by extensions. The restriction maps on $\Hom(P^n,X)$ are surjective since $\Ext^1(D^nG,X)=0$. Passing to the inverse limit therefore gives the assertion also in degree one. Consequently $\Map(P,-)$ is $t$-exact. It is conservative by \eqref{ua:triangle} and generation by $G$, so it detects both bounds. This proves the converse for the aisle.
+
+For a truncation $Y\to X\to Z$ with $Y$ in degrees at most $m$ and $Z$ in degrees above $m$ one now has
+\[
+                 \Ext^{>m}(G,Y)=0,\qquad\Ext^{<m}(G,Z)=0,
+\]
+the second bound by \eqref{ua:triangle}. Thus the connecting maps vanish in every degree. If $X$ is compact, both outer terms have finite total dimension of graded maps from $G$. They are compact by smoothness. Indeed in modules over the $E_1$-algebra $\End(G)$ one can tensor a finite construction of its diagonal by any module perfect over $k$. This expresses that module as a perfect module. The upper bound for $X\in\C$ follows from properness, and the lower bound from the finite lower bound for $\Map(G,X)$ applied to the stages $P^n$ and then to their colimit.
+\end{proof}
+
+In particular the $t$-structure is independent of the chosen surjections and extensions. Its heart $\cH$ on $\C$ has conservative exact functor $\Hom(P,-)$ to vector spaces, possibly infinite dimensional. For $X\in\cH$ we have
+\begin{equation}\label{ua:interval}
+          \Ext^*(G,X)=\Ext^{[-1,0]}(G,X),\qquad
+                       \Hom(G,X)=0\ \Longrightarrow\ X=0.
+\end{equation}
+Indeed the degree bound follows from \eqref{ua:triangle}, and the vanishing would place $X$ in the aisle shifted by one.
+\section{Compactness in degree zero}
+
+Let $\sS$ be the Serre functor of $\C$ and $\dual$ the $k$-linear dual. For any $Z\in\Ind(\C)$ there is an equivalence
+\[
+               \Map(Z,\sS G)\simeq\dual\Map(G,Z)
+\]
+by writing $Z$ as a filtered colimit of compact objects. Thus $\sS G$ lies in $\C^{\ge0}$ by Lemma~\ref{ua:tower}. Put $N=H^0_t(\sS G)$. We have
+\begin{equation}\label{ua:represent}
+       \Hom(X,N)=\dual\Hom(G,X)\quad (X\in\cH),
+          \qquad\Hom(P_j,N)=\dual\Hom(G,P_j).
+\end{equation}
+In both cases the source belongs to the aisle, so one may replace $N$ by $\sS G$.
+
+\begin{lemma}\label{ua:filtration}
+Every object of $\cH$ admits a finite filtration by subobjects of finite sums of $N$.
+\end{lemma}
+\begin{proof}
+For $X\in\cH$ put $Y_0=X$. Let $Y_{i+1}\subset Y_i$ be the kernel in $\cH$ of the map to a finite sum of $N$ given by a basis of $\Hom(Y_i,N)$. By \eqref{ua:represent} each transition induces zero on $\Hom(G,-)$. We claim
+\[
+                             \Dlim_iY_i=0
+                       \qquad\text{in }\Ind(\C).
+\]
+
+For each $n\ge1$ the composite $Y_{i+n}\to Y_i$ induces zero on $\Hom(P^n,-)$. Indeed after $n-1$ steps the restriction to $P^{n-1}$ is zero by induction, hence the map from $P^n$ factors through $D^{n-1}G$. The last step kills it. For fixed $i$, passage from $P^n$ to $P$ identifies $\Hom(P,Y_i)$ with the inverse limit of the vector spaces $\Hom(P^n,Y_i)$, since the degree minus one groups of the tower are finite dimensional. Interchanging ordinary limits now gives
+\[
+                          \Dlim_i\Hom(P,Y_i)=0 .
+\]
+The injection $\Ext^{-1}(G,Y_i)\hookrightarrow\Hom(DP,Y_i)$ from \eqref{ua:triangle} gives the same vanishing in degree minus one for $G$. By \eqref{ua:interval} these are all the degrees to check. The groups at each level for $G$ are finite dimensional, so there is no derived limit term. This proves the claim by generation.
+
+Finally the maps $\Hom(\sS^{-1}X,Y_i)$ form a tower of finite dimensional vector spaces with zero limit. The images at every fixed level stabilize at zero. By Serre duality the inclusion $Y_0\to X$ therefore restricts to zero on some $Y_i$. This is a monomorphism in the heart, so $Y_i=0$. The successive quotients give the required filtration.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ua:test}]
+Necessity follows by properness. If $\Hom(G,P_j)$ is finite dimensional, so is $\Hom(P_j,N)$ by \eqref{ua:represent}. Exactness on the heart and Lemma~\ref{ua:filtration} imply finite dimensionality of $\Hom(P_j,X)$ for every $X\in\cH$. Apply boundedness and $t$-exactness to $\sS G$. The complex
+\[
+                  \Map(P_j,\sS G)\simeq\dual\Map(G,P_j)
+\]
+is perfect over the field. Thus $\Map(G,P_j)$ is perfect, and $P_j$ is compact by smoothness as in Proposition~\ref{ua:t}.
+
+If this holds for all $j$, the exact conservative functor on the heart takes values in finite dimensional vector spaces. This gives both chain conditions. The triangles \eqref{ua:triangle} show that $P$ generates, and $P$ belongs to the aisle, giving $\Ext^{>0}(P,P)=0$.
+\end{proof}
+\section{Excluding cycles}
+
+We return to projective covers. Fix a set $J$ of vertices containing all its ancestors, and assume that $e_jV$ is projective for each $j\in J$. Then \eqref{ua:cover} is an isomorphism at those targets.
+
+\begin{lemma}\label{ua:surj}
+For $j\in J$ the map
+\[
+                   \Hom(G,G_j)\longrightarrow\Hom(G,P_j)
+\]
+is surjective. It is bijective whenever $j$ has an arrow to a vertex of $J$. All $P_j$ for $j\in J$ are compact.
+\end{lemma}
+\begin{proof}
+Prove surjectivity first at stages $P_j^n$ by induction, starting with $P_j^1=G_j$. The composite
+\[
+      \Hom(G,(DG)_j)\longrightarrow\Hom(G,(DP^n)_j)
+                       \longrightarrow\Ext^1(G,G_j)
+\]
+is \eqref{ua:cover}. The first arrow is surjective by induction on the predecessors. Since the composite is bijective, both arrows are bijective. The exact sequence of \eqref{ua:finite} gives surjectivity at $P_j^{n+1}$, and bijectivity at stage $n$ for each predecessor. Take the colimit and apply Theorem~\ref{ua:test}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ua:local}]
+Suppose a cycle has only ancestors with projective rows $e_jV$, and take $J$ to be the set of those ancestors including the cycle. Every vertex of $J$ has an arrow to a vertex of $J$. Thus all the maps in Lemma~\ref{ua:surj} are bijective.
+
+Write $w_a\colon P_j\to P_i$ for the component of $w$ associated to $a\colon i\to j$. All sufficiently long composites of these maps along paths in $J$ vanish. Indeed by compactness the identity of each $P_j$ factors through a finite stage $P_j^n$. The composite of $n$ steps is zero there by the construction of $w$.
+
+By the triangles \eqref{ua:triangle} the maps
+\[
+      \Ext^{-1}(G,P_j)\longrightarrow
+                      \bigoplus_{a:i\to j}\Ext^{-1}(G,P_i)
+\]
+are surjective since the next connecting map is zero. Following the cycle backwards arbitrarily often therefore gives
+\[
+                       \Ext^{-1}(G,P_j)=0
+                           \qquad (j\text{ on the cycle}).
+\]
+For such a $j$ apply $\Hom(-,P_j)$ to the triangle at any vertex $h$ on the cycle. We obtain injections
+\[
+       \bigoplus_{a:i\to h}\Hom(P_i,P_j)
+                   \ \lhook\joinrel\longrightarrow\ \Hom(P_h,P_j),
+                   \qquad (f_a)\longmapsto\sum_a f_aw_a .
+\]
+Precomposition along a path going repeatedly around the cycle must thus be injective on $\Hom(P_j,P_j)$. A sufficiently long such composite is zero. This would give $P_j=0$, contradicting bijectivity in Lemma~\ref{ua:surj} since $G_j\ne0$.
+\end{proof}
+
+If $V_R$ is projective, Theorem~\ref{ua:local} excludes every cycle. Whenever $Q$ is acyclic the operator $D$ is nilpotent on lists. Consequently \eqref{ua:finite} stabilizes after finitely many stages. Theorem~\ref{ua:test} gives the silting object and finite length, and \cite[Theorem 5.3]{Int} gives geometricity. This proves all but the separability assertion of Theorem~\ref{ua:projective}.
+\section{The residue division algebras}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{ua:projective}]
+Assume $V_R$ projective and set $\Lambda=\Hom(P,P)$. Since $P$ is silting, the semisimple quotient of $\Lambda$ is separable over $k$ by \cite[Lemma 5.5]{Int} applied to the connective $E_1$-algebra $\End(P)$. We compare the division algebras for $G$ with those for $P$.
+
+Both maps
+\[
+          R\longrightarrow\Hom(G,P)\longleftarrow\Lambda,
+                              \qquad r\mapsto ur,\quad h\mapsto hu
+\]
+are surjective. The first is Lemma~\ref{ua:surj} for the entire quiver. For the second apply $\Hom(-,P)$ to \eqref{ua:triangle} and use $\Ext^1(DP,P)=0$. The kernel $K$ on the left is a two-sided ideal, since for every $r$ we may write $ur=hu$. Moreover $h\mapsto r\bmod K$ for $hu=ur$ is a surjective algebra homomorphism $\Lambda\to R/K$. Thus the semisimple quotient of $R/K$ is separable.
+
+Set $\Delta_i=e_iRe_i/\rad(e_iRe_i)$. If $e_i\notin K$, the image of $K$ in $R/\rad R$ misses the factor $\Delta_i$. Indeed a nonzero image there would, by multiplying on both sides by $e_i$, give a unit in the local ring $e_iRe_i$ belonging to $K$. Hence these $\Delta_i$ are separable. If $e_i\in K$, the component $G_i\to P_i$ vanishes. The triangle at $i$ then exhibits $G_i[1]$ as a direct summand of $(DP)_i$. Its residue division algebra occurs among those for $P$ and is separable as well. This proves the assertion for all vertices.
+\end{proof}
+
+\begin{remark}
+Over a field where some residue division algebra of $R$ has inseparable center, neither side of $V$ can be projective under the hypotheses of the theorem.
+\end{remark}
+\begin{thebibliography}{One}
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[One]{One} \emph{A generator with no self-extensions above one}, preliminary manuscript 126.
+\end{thebibliography}
+\end{document}

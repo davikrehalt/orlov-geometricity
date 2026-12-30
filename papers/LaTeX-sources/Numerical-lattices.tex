@@ -1,0 +1,920 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Numerical lattices of Calabi--Yau categories}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\ex}{\operatorname{ext}}
+\newcommand{\num}{\mathrm{num}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\fM}{\mathfrak M}
+\newcommand{\zd}{Z^\vee}
+\title[Numerical lattices of Calabi--Yau categories]{Numerical lattices of two-dimensional\\ Calabi--Yau categories}
+\hypersetup{pdftitle={Numerical lattices of two-dimensional Calabi--Yau categories}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $\C$ be an indecomposable smooth proper complex $2$-Calabi--Yau category with $\HH^1(\C)=0$. Suppose $\C$ admits a locally finite numerical stability condition with the support property or with rational charge. We prove that the negative Euler pairing on the numerical group has positive index two and that the real and imaginary parts of the charge span a positive plane. A rational charge automatically has the support property. We show that $\C$ is equivalent to the category of a twisted projective K3 surface if and only if its numerical lattice contains a nonzero isotropic vector. In particular this holds in numerical rank at least five. We prove that every root and every class of positive square has a semistable representative. For classes of positive square we obtain stable objects for generic charges, including for divisible classes. Finally we identify algebraic and numerical equivalence on the integral Grothendieck group.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\C$ be a nonzero indecomposable small idempotent-complete smooth proper $\CC$-linear stable $\infty$-category. Assume
+\begin{equation}\label{n:CY}
+           S_\C\simeq[2],\qquad \HH^1(\C)=0 .
+\end{equation}
+Write
+\[
+       N=K_0(\C)/\rad\chi,\qquad (x,y)=-\chi(x,y),
+             \qquad \rho=\rk N .
+\]
+We identify real linear forms on $N$ with vectors by this pairing. The group $N$ is free of finite rank, since the Euler pairing factors through finite dimensional Hochschild homology and finitely many of its columns detect its radical. The pairing is symmetric by the Serre identification and even by the alternating form on first self-extensions and duality in the other degrees. Denote the numerical class of $X$ by $v(X)$.
+
+All stability conditions $\sigma=(Z,\PP)$ are locally finite and numerical. We say the charge is rational if $Z(N)\subset\QQ+i\QQ$. The support property is taken with respect to $N$.
+
+\begin{mainthm}\label{n:pos}
+Suppose $\sigma$ has the support property or rational charge. Then
+\begin{equation}\label{n:sig}
+ \operatorname{sign}(N)=(2,\rho-2),\qquad
+             \la\Re Z,\Im Z\ra_\RR\subset N_\RR
+                  \text{ is a positive definite two-plane}.
+\end{equation}
+In particular $\sigma$ has the support property in either case.
+\end{mainthm}
+
+\begin{mainthm}\label{n:iso}
+Suppose $\C$ admits such a stability condition. The following are equivalent.
+\begin{enumerate}
+ \item $N$ contains a nonzero isotropic vector.
+ \item There is a stable object with two first self-extensions for some numerical stability condition.
+ \item $\C\simeq\Perf(S,\alpha)$ for a smooth projective K3 surface $S$ and a Brauer class $\alpha$.
+\end{enumerate}
+Consequently, if $\rho\ge5$ then $\C$ is equivalent to such a twisted K3 category.
+\end{mainthm}
+
+The assertion on rank is Meyer's theorem \cite[Corollary 3.3.4]{Meyer} applied to \eqref{n:sig}. We do not assume a deformation from a surface, a Hodge structure on the category or an admissible embedding into the category of a variety.
+
+\begin{corollary}\label{n:orlov}
+Let $\C$ be a nonzero indecomposable smooth proper complex $2$-Calabi--Yau category admitting a numerical stability condition with the support property or rational charge. If $\C$ fails to be admissible in $\Perf(X)$ for every smooth projective $X$, then
+\[
+   \HH^1(\C)=0,\qquad 2\le\rho\le4,\qquad
+   N_\QQ\ \text{is anisotropic of signature }(2,\rho-2).
+\]
+\end{corollary}
+\begin{proof}
+If $\HH^1(\C)\ne0$, use \cite[Theorem E]{KG}. Otherwise apply Theorems~\ref{n:pos} and \ref{n:iso}. A twisted projective surface category is admissible by the Brauer--Severi construction, e.g.\ \cite[Lemma 4.3]{HP}.
+\end{proof}
+
+Write $\PP_0(N)$ for the open set of charges spanning a positive two-plane and vanishing on no vector of square $-2$. A class of square $-2$ is called a root. For a root we call a charge generic if the classes with charge on the same real line as the root are proportional to it.
+
+\begin{mainthm}\label{n:cover}
+Every connected component of the space of numerical stability conditions with the support property covers a connected component of $\PP_0(N)$ by the charge map. Every root has a semistable representative at every compatible phase. For a generic charge this representative is stable and unique up to isomorphism at the given phase.
+\end{mainthm}
+
+For algebraic equivalence we take the subgroup generated by differences of fibers of families over smooth connected projective curves.
+
+\begin{mainthm}\label{n:algin}
+If $\C$ admits a stability condition as in Theorem~\ref{n:pos}, the kernel of $K_0(\C)\to N$ consists of the classes algebraically equivalent to zero. It is divisible.
+\end{mainthm}
+
+This is Proposition~\ref{n:alg}. The determinant divisors of a sequence of moduli spaces of stable objects of rank one identify the rational orthogonal complement of the class with the rational Néron--Severi space, including the pairing for the normalization of Proposition~\ref{n:BBF}.
+
+We also obtain the following existence theorem. A generic charge for $v$ here means that no class not rationally proportional to $v$ has charge on its ray.
+
+\begin{mainthm}\label{n:exist}
+Under the hypotheses of Theorem~\ref{n:pos}, let $v\in N$ have $v^2>0$. Then $v$ has a semistable representative of any prescribed compatible phase. For a generic charge it has a stable representative of that phase, whether or not $v$ is primitive.
+\end{mainthm}
+
+\subsection{The argument}
+We use three results proved in companion manuscripts. The first is the calculation of the quotient by one rational phase \cite{Div}. This gives both the integral span of the classes on the ray and the existence of stable objects of rank one for the associated rank function. The second is the diagonal calculation of \cite[\S4]{Boun}. We give the extension of its inequality to rational charges without assuming the support property. The last is the reconstruction of a surface from a semirigid object \cite{Semi}.
+
+At a rational cut write $h=\Im Z$ normalized to be primitive integral, and $V=h^\perp$. We find a positive integral combination $w$ of classes of stable objects of phase one, pairing strictly positively with every such object. For one $x$ of rank one and every $u\in N\cap V$ we construct stable objects of class
+\[
+                         x-nw+u\qquad(n\gg0).
+\]
+Comparing pairs with the same charge after changing the real part gives the bound of one on the positive index of $V$. A separate deformation argument gives stable objects \emph{on} the ray in all classes $nw+u$ for large $n$. Applied to a putative radical vector of $V$, the same comparison now proves nondegeneracy.
+
+It follows that any rational functional strictly positive on the stable objects on the ray, when used as the negative real part, must give a positive plane with $h$. An isotropic vector in $V$ would contradict this if it had strictly positive pairing with all such objects. We arrange nonnegativity by finitely many reflections, having chosen $h$ to exclude perpendicular roots. Equality therefore gives the required semirigid object.
+
+For the assertion on roots, the numerical inequality just misses the case of divisibility two. We use the component of the penultimate Chern class of the universal mapping complex with antiholomorphic degree one on the target. Comparing it for two different sources forces a determinant class to vanish. Pencils of elementary modifications detect this class and give a contradiction.
+
+For positive square we choose the rank functional proportional to pairing with $v$. For a large class $t$ of rank zero a top-form calculation forces nonsplit extensions of a stable object of class $t$ by a general stable object of class $v-t$. If all such extensions were unstable, truncation at slope zero would induce a filtration of the general object of class $v-t$. The sum of the ranks of the trace forms of its factors is too small. A duality on the extension closure of finitely many stable objects then allows passage through the walls.
+
+\section{The rank at a rational cut}\label{n:phase}
+
+Until \S\ref{n:arbitrary} we fix a rational charge. A rational ray is a ray containing a nonzero Gaussian rational. Rotate and rescale by a Gaussian rational to take such a ray to the negative real axis. Put
+\[
+  \Hh=\PP((0,1]),\quad \cS=\PP(1),\quad
+  Z=-a+i h,\qquad V=h^\perp\subset N_\RR,\qquad V_\ZZ=V\cap N .
+\]
+We include zero in the subcategories of a fixed phase. The heart is noetherian, $\cS$ is its finite length subcategory and $\Hh/\cS$ is equivalent to finite dimensional right vector spaces over a division ring \cite[Theorems A and B]{Div}. In particular $h\ne0$ and after positive rational rescaling we assume $h(N)=\ZZ$. We write $h(v)$ also as $(h,v)$.
+
+\begin{proposition}\label{n:input}
+The following assertions hold for this cut.
+\begin{enumerate}
+ \item $\HH^0(\C)=\CC$ and $\HH^i(\C)=0$ for $i<0$.
+ \item The classes of the stable objects of phase one generate $V_\ZZ$ over $\ZZ$.
+ \item There is a rank-one object $X\in\Hh$ having no nonzero subobject in $\cS$, where rank is $h$. For each such $X$ and each simple $T\in\cS$, the multiplicity of $T$ in $X/Y$ for $0\ne Y\subset X$ is unbounded.
+ \item There are no nonzero injective objects of $\cS$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+These are respectively \cite[\S6, Theorem B, Corollary 7.1 and Lemma 2.2]{Div}. For (ii), the kernel statement there applies on $K_0(\C)$, and taking the numerical quotient gives the assertion since $h$ is numerical.
+\end{proof}
+
+We call objects with no nonzero subobject of rank zero torsion-free. For an object of rank one this condition is equivalent to stability. In fact every nonzero subobject of a rank-one torsion-free object has the same rank, so its proper inclusion has quotient of negative real charge. Every nonzero subobject is again torsion-free of rank one.
+
+\begin{lemma}\label{n:change}
+Let $b\in N_\QQ$ satisfy $(b,v(T))>0$ for every simple $T\in\cS$. Then
+\begin{equation}\label{n:charge}
+                         Z_b=-b+i h
+\end{equation}
+is the charge of a locally finite stability condition with heart $\Hh$ and phase-one category $\cS$. The rank-one torsion-free objects are stable for this condition.
+\end{lemma}
+\begin{proof}
+The formula defines a stability function. In a strict descending chain of subobjects, $h$ eventually stabilizes. Every subsequent step increases the real part of the charge of the subobject. Thus phases cannot strictly increase along the chain. There is no infinite chain of proper quotients by noetherianity. Apply \cite[Propositions 2.4 and 5.3]{Brid}. Local finiteness follows from discreteness. In a closed sector of angle less than $\pi$, projection onto its bisector is bounded below by a positive constant on all nonzero charges in that sector. This bounds lengths of strict filtrations with factors there. The remaining assertions follow from the rank function.
+\end{proof}
+
+It is important here that the only positivity test in Lemma~\ref{n:change} is on $\cS$. We do not yet know a support inequality for \eqref{n:charge}.
+
+\subsection{Forms on simple objects}
+
+We call an object \emph{simple} without reference to an abelian category if it has scalar endomorphisms in degree zero. For $T$ stable write $t=v(T)$, so that
+\[
+           \ex^1(T,T)=2+t^2,\qquad t^2\in\{-2,0,2,4,\ldots\}.
+\]
+Here $\ex^i$ denotes the dimension of $\Ext^i$. We use the term spherical for square $-2$, semirigid for square zero and nonrigid for nonnegative square.
+
+We recall the local facts in \cite[\S\S2--3]{Semi}, using Proposition~\ref{n:input}(i). The rigidified moduli of simple objects with vanishing negative self-extensions is a smooth algebraic space locally of finite type, with a scalar gerbe carrying the universal object. It has tangent space $\Ext^1(X,X)$ at $X$. For smoothness one uses the formality theorem \cite[Corollary 4.9 and Proposition 5.10]{Da}, since the quadratic equation is zero by the alternating pairing and $\Ext^2(X,X)=\CC$. On a smooth chart $U$ carrying a family $P$ the symplectic form is, up to a fixed nonzero scalar, the component of $\ch(P)$ in
+\[
+              \HH_{-2}(\C)\otimes H^0(U,\Omega_U^2)
+\]
+paired against the Calabi--Yau trace. We denote it by $\theta_P$. At every point it is the pullback of the Serre pairing by the Kodaira--Spencer map. In particular this formula is additive for filtrations of the family. On a smooth projective compactification the form extends by extending the class of $P$ in $K_0$ with coefficients in $\C$ \cite[Lemmas 2.2 and 3.1]{Semi}.
+
+\begin{lemma}\label{n:mass}
+Let $A\in\cS$ have scalar endomorphisms and write $v=v(A)$. There are stable objects $E_j$ of phase one, with classes $e_j$, such that
+\begin{equation}\label{n:massineq}
+              v=\sum_j e_j,\qquad
+              2+v^2\ \le\ \sum_j(2+e_j^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a smooth integral étale chart at $A$ carrying a family. Restrict to the nonempty open where it lies in the heart \cite[Proposition 2.4]{Semi}. All its objects have the same class and so belong to $\cS$. There are countably many finite type families of filtrations which include all Jordan--Hölder filtrations on complex points. Indeed starting with a generator one can parametrize finite sums, shifts, cofibers and summands, stratifying the bases for maps to make degree-zero maps form vector bundles and imposing the idempotent and isomorphism conditions. This applies also to diagrams with the given total object, as in \cite[Lemma 3.2]{Semi}.
+
+Stratify those bases by smooth strata on which the map to the chart is smooth or has nondense image. This uses generic smoothness in characteristic zero. Some actual Jordan--Hölder filtration occurs on a stratum smooth over the chart, by uncountability. At that point the pullback of the trace form has rank $2+v^2$, and is the sum of forms of ranks at most $2+e_j^2$. This proves the claim. Stability of the factors in a neighborhood is unnecessary.
+\end{proof}
+
+\section{An inequality for classes on one ray}\label{n:gap}
+
+We will need the following version of \cite[Theorem C]{Boun}. The support property is omitted.
+
+\begin{proposition}\label{n:pair}
+Suppose $v\ne w$ are classes of stable objects of the same phase for a rational charge and that both have nonnegative square. Then
+\begin{equation}\label{n:ineq}
+                     (v,w)\ \ge\ 2+\min(v^2,w^2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Rotate the common phase to one. Put $m=2+v^2\le2+w^2$ after interchanging the classes. Choose smooth integral étale charts of the rigidified space through the two stable objects, with families. We explain how to use the diagonal calculation even though we have not assumed boundedness or openness of the stable locus.
+
+\emph{The generic pairs.} For each chart, pass to a dense open scheme of the component of the rigidified space and a finite étale Galois cover of that open mapping to the chart and carrying the family. This is possible by taking a Galois closure at the generic point and shrinking, since the chart is étale and quasi-finite after restriction to a finite type neighborhood. Denote the two covers by $U_i$ with families $P_i$, $i=1,2$, in the order $v,w$. Write $\Gamma_i$ for their groups and $R_i$ for the disjoint union of the graphs on $U_i^2$.
+
+After shrinking the opens we may assume that the mapping complexes for pairs on $U_1^2$ and on $U_1\times U_2$ lie in $[0,2]$ on all fibers. The degree-zero and degree-two maps vanish on all pairs except $R_1$, where each of these two spaces is one dimensional. Here is the shrinking argument, cf.\ \cite[Lemma 4.2]{Semi}. The bad loci off the graphs are constructible by perfectness. A locus with nondense projection on one side can be removed by shrinking and taking translates. Suppose some integral locus dominates both sides. Map it to the product of the original charts, using the generic maps from the covers. The generic pair is bad and consists of distinct objects, since points on a cover give isomorphic objects precisely on the graphs. This is a constructible condition also on the original charts, by parametrizing inverse maps.
+
+Take the closure of the image in a product of projective compactifications of the charts. Both projections are surjective, and a dense open consists of bad pairs of distinct objects in the charts. Take an integral curve meeting that open and passing through two points, one above each of the specified stable points. Here one can use successive general hyperplane sections through the two points on a projective modification, or Bertini with finite base locus. On its normalization the two families are defined on possibly different opens, each with a stable fiber. On each open all but countably many fibers are stable of phase one \cite[Lemma 4.1]{Semi}. Thus some bad pair consists of two distinct stable objects of phase one. This is impossible by stability, orthogonality in the heart and Serre duality. This proves the shrinking assertion.
+
+\emph{The diagonal.} Choose smooth projective compactifications $X_i$ of the $U_i$ and extend the classes to $\bar P_i$ with coefficients in $\C$. Put
+\[
+          K_{ij}=\Map_\C(\bar P_{i,s},\bar P_{j,t})
+                          \in K_0(X_i\times X_j)
+\]
+using bilinearity. On $U_1^2$ the local diagonal calculation of \cite{Mk}, in the form of \cite[Lemma 4.1]{Boun}, gives, after further shrinking,
+\[
+                      c_m(-K_{11})=[R_1].
+\]
+For clarity, the complex is represented by bundles in degrees $0,1,2$. Along each graph the two end cohomology lines may be made trivial by shrinking. On blowing up the graphs, allow the kernel line a simple pole along the exceptional divisor $E$ and shrink the final term by the cokernel line there. The differentials now have full rank at the ends. Indeed on the normal bundle the first variation is the difference of the two Kodaira--Spencer maps applied to an isomorphism, and the last variation is dual to it. The middle bundle $L$ has rank $m-2$, and $c(-K_{11})$ pulls back to $c(L)(1-E^2)$. On a fiber of $E$ the class of $L$ equals $m[\OO]-[\OO(-1)]-[\OO(1)]$. Hence $-E^2c_{m-2}(L)$ pushes forward to the graphs with coefficient one.
+
+Write $\eta_1=\theta_{\bar P_1}^{m/2}$. Then
+\begin{equation}\label{n:diag}
+                c_m(-K_{11})_*(\eta_1)=|\Gamma_1|\eta_1 .
+\end{equation}
+Indeed graph closures preserve this volume form since the families differ only by line twists. By localization in Chow groups any remaining term is supported over the boundary on one side, hence acts trivially. For a boundary on the source restrict the top form to a resolution of that boundary. For a boundary on the target restrict the resulting holomorphic form to the open. The same vanishing holds for $X_1\times X_2$. Thus if $(v,w)<m$, the degree-one bundle on $U_1\times U_2$ has rank less than $m$, and we get
+\begin{equation}\label{n:zero}
+                      c_m(-K_{12})_*(\eta_1)=0 .
+\end{equation}
+
+\emph{The extreme component.} Under Hochschild--Kostant--Rosenberg the character of $K_{1j}$ is obtained by contraction over $\C$, with dualization on the first family. Only components of type $(0,a)$ on the first factor and $(a,0)$ on the second can enter the action on $\eta_1$ by $c_m$. There is no cancellation of opposite Hodge indices in a product. By Proposition~\ref{n:input}(i) and Calabi--Yau duality, the positive Hochschild groups of $\C$ vanish except in degree two, where the dimension is one. Thus only the component
+\[
+           \ch_2(K_{1j})_{(0,2),(2,0)}
+                        =t_1\otimes\theta_{\bar P_j}
+\]
+can enter, with one common $t_1\in H^2(X_1,\OO_{X_1})$. This uses $\HH^1(\C)=0$. With normalization absorbed into $t_1$, the component of $c_m(-K_{1j})$ in question is
+\[
+               \frac{t_1^{m/2}\otimes\theta_{\bar P_j}^{m/2}}{(m/2)!}
+\]
+by the formula for the logarithm of the total Chern class. Equation~\eqref{n:diag} implies $\int_{X_1}\eta_1\, t_1^{m/2}\ne0$. Since $\theta_{\bar P_2}^{m/2}$ is nonzero on the second chart, \eqref{n:zero} is impossible.
+\end{proof}
+
+\section{Positive classes on the ray}\label{n:list}
+
+For the rest of the proof a letter $T$ will usually denote a stable object of phase one and $t=v(T)$. For distinct such objects $T,T'$ one has
+\begin{equation}\label{n:graph}
+                  (t,t')=\ex^1(T,T')\ge0 .
+\end{equation}
+The graph below has these objects as vertices up to isomorphism and this many edges between distinct vertices.
+
+\begin{lemma}\label{n:positive}
+There is a stable object $U$ of phase one with $u^2>0$.
+\end{lemma}
+\begin{proof}
+By \cite[Corollary 11.2]{GL} there is a $T$ with uncountably many neighbors. Indeed otherwise the integral diagonal would factor through points and curves, contradicting $\HH_2(\C)=\CC$. Since $N$ is countable there are arbitrarily many distinct neighbors $U_i$ with the same class $p$. By \eqref{n:graph} one has $p^2\ge0$.
+
+Suppose every stable object of phase one has square at most zero. In particular $p^2=0$. Take $2n$ of the neighbors, and an extension
+\[
+          0\longrightarrow\bigoplus_{i=1}^{2n}U_i
+             \longrightarrow A\longrightarrow T^{\oplus n}
+                       \longrightarrow0 .
+\]
+In each $\Ext^1(T,U_i)$ take a nonzero element and tensor it with a linear form on $\CC^n$. Choose the forms to include the coordinate functions and their sum, with all forms nonzero. Then $A$ has scalar endomorphisms. In fact any endomorphism preserves the subobject by orthogonality and is determined by its actions on the two ends. The matrix on the last term preserves the indicated lines in the dual, hence is scalar, and the scalars on the first term agree with it.
+
+The class of $A$ has square at least $-2n^2+4n^2=2n^2$. But each factor in \eqref{n:massineq} contributes at most two on the right, and the number of factors is $O(n)$ by the fixed positive lower bound on masses in $\cS$. This contradiction proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{n:connected}
+Every vertex is connected to $U$ by a finite path.
+\end{lemma}
+\begin{proof}
+Every nonrigid vertex distinct from $U$ is adjacent to it, by \eqref{n:ineq} or by equality of the two classes and $u^2>0$. Suppose a component consists solely of spherical vertices. Every finite set in this component has positive definite Euler matrix. Otherwise the graph contains an affine Dynkin diagram as a subgraph, allowing extra edges. Indeed one may use a double edge, a cycle, a star with four arms or a path between two branch vertices together with two short arms at either end. For a tree with a single trivalent vertex and arms of lengths $p_i-1$, nonpositivity of the Schur complement at the vertex means $\sum 1/p_i\le1$. Shortening arms gives $(3,3,3)$, $(2,4,4)$ or $(2,3,6)$.
+
+On the affine subgraph take the multiplicities of its least positive null vector. There is a simple iterated extension $A$ with these multiplicities. Use a Schur representation for an acyclic orientation of the affine diagram and one extension direction for each arrow, as in \cite[Lemma 4.3]{Semi}. The graded extension category of the distinct stable vertices is formal \cite[Corollary 4.9]{Da}. The strictly triangular matrix of degree-one arrows squares to zero since only opposite directions pair, and its degree-zero endomorphisms are precisely the endomorphisms of the representation. Unused extra edges do not affect this construction. They can only increase the square of $v(A)$, so $v(A)^2\ge0$. But $(v(A),u)=0$. By Lemma~\ref{n:mass} some nonrigid vertex occurs in a decomposition of this class at phase one. It pairs positively with $u$ while all other terms pair nonnegatively, a contradiction.
+
+Positive definiteness on every finite set bounds the number of vertices of the component by $\rho$. The subcategory on its vertices has a nonzero finite length injective. To see this, fix a simple socle and consider objects $M$ having exactly that socle. Then $\dim\End M\le\ell(M)$ by filtration of the source, whereas
+\[
+              c\ell(M)^2\le\chi(M,M)\le2\dim\End M
+\]
+for some $c>0$. An object of maximal length with this socle is injective, since a nonsplit extension by a simple quotient preserves the socle. It is also injective in $\cS$ because the other components have no first extensions to it. This contradicts Proposition~\ref{n:input}(iv).
+\end{proof}
+
+\begin{proposition}\label{n:ordered}
+There are distinct vertices $T_0=U,T_1,\ldots,T_r$ and positive integers $c_i$ such that
+\begin{align}
+       &\sum_i\ZZ t_i=V_\ZZ,\qquad
+         \left(\sum_{j<i}c_j t_j,t_i\right)>2c_i
+                                          &&(1\le i\le r),\label{n:weights}\\
+       &w=\sum_i c_i t_i,\qquad w^2>0,\qquad
+                    (w,t)>0 &&(T\text{ any vertex}).\label{n:strict}
+\end{align}
+\end{proposition}
+\begin{proof}
+Take a finite set generating the lattice by Proposition~\ref{n:input}(ii). Add finitely many paths from $U$ and order so each vertex after $U$ has an earlier neighbor. Choose the coefficients in reverse order with each $c_i$ more than twice the next one. This gives \eqref{n:weights}, and $(w,t_i)>0$ since $t_i^2\ge-2$. Thus $w^2>0$. For every other vertex all summands of the pairing are nonnegative. If the pairing vanished the class would be orthogonal to $V$, hence have square zero, contradicting \eqref{n:ineq} with $u$.
+\end{proof}
+
+\section{The positive index}\label{n:index}
+
+Keep the ordered list of Proposition~\ref{n:ordered}. The next two constructions take place respectively off and on the ray.
+
+\begin{proposition}\label{n:off}
+There is an integral class $x$ of rank one such that for each fixed $d\in V_\ZZ$ the classes
+\begin{equation}\label{n:offform}
+                             x-nw+d
+\end{equation}
+have rank-one torsion-free representatives for all sufficiently large $n$.
+\end{proposition}
+\begin{proof}
+Start with any rank-one torsion-free object. By Proposition~\ref{n:input}(iii) it has a nonzero subobject $X$ with $(x,u)<0$, where $x=v(X)$. Indeed the quotient can contain arbitrarily many copies of $U$ among its factors, and $u^2>0$ while $u$ pairs nonnegatively with all the other factors.
+
+Write $nw-d=\sum_i a_i t_i$ with $a_i=nc_i+O(1)$, using a fixed integral expression for $d$. Starting with $X$, successively take kernels of quotients by $T_0$, then $T_1$, and so on, with $a_i$ quotients by $T_i$. If the current object $Y$ has $(v(Y),t_i)<0$ then $\chi(Y,T_i)>0$, and $\Ext^2(Y,T_i)=0$ by torsion-freeness. Hence it maps nontrivially to $T_i$ and surjects, and the kernel remains torsion-free of rank one.
+
+The pairing stays negative throughout the first block since $t_0^2>0$. In block $i>0$, after $0\le b<a_i$ quotients, the pairing is at most
+\[
+             (x,t_i)-\sum_{j<i}a_j(t_j,t_i)+2a_i .
+\]
+This is negative for large $n$ by \eqref{n:weights}. Thus the procedure gives \eqref{n:offform}.
+\end{proof}
+
+\begin{proposition}\label{n:upper}
+The positive index of $V$ is one. The positive index of $N_\RR$ is two.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{n:change} use $Z_w=-w+i h$. If $V$ had positive index at least two there would be an integral $d\in V\cap w^\perp$ with $d^2>0$, by rationality. Replace $d$ by a positive multiple so that $d^2>|(x,d)|$. For large $n$ take the two classes
+\[
+                       v_\pm=x-nw\pm d .
+\]
+By Proposition~\ref{n:off} these have stable representatives for $Z_w$. Their charges are equal and their squares are positive. But
+\[
+      (v_+,v_-)-\min(v_+^2,v_-^2)=2|(x,d)|-2d^2<0 ,
+\]
+contrary to Proposition~\ref{n:pair}. This proves the first assertion, since $w^2>0$.
+
+As $V$ is a hyperplane, the positive index of $N_\RR$ is at most two. Rotate the rational stability condition with charge $Z_w$ to take a ray with imaginary component functional $w$ up to scale. Lemma~\ref{n:positive} for this cut gives a positive vector orthogonal to $w$. This proves the lower bound.
+\end{proof}
+
+\subsection{Nondegeneracy of the hyperplane}
+
+\begin{proposition}\label{n:on}
+For every fixed $d\in V_\ZZ$ and all sufficiently large $n$, the class
+\begin{equation}\label{n:onform}
+                             p=nw+d
+\end{equation}
+has a stable representative of phase one.
+\end{proposition}
+\begin{proof}
+Write $p=\sum_i a_i t_i$ with $a_i=nc_i+O(1)$. First we construct an object of $\cS$ of this class with scalar endomorphisms. Take $a_0$ pairwise nonisomorphic stable objects of class $u$, avoiding the remaining $T_i$. They exist by moving on a curve through $U$ in an étale chart of its positive dimensional space of simple objects and applying \cite[Lemma 4.1]{Semi}. The chart is quasi-finite over the rigidified space, so one obtains infinitely many distinct objects. Take successive nonsplit extensions starting with one of these objects. At each step the two terms have no maps in either direction by their disjoint factors, and their first extension space is nonzero by $u^2>0$. Each successive object thus has scalar endomorphisms.
+
+If $A$ is the object after the first $i$ blocks, of class $\sum_{j<i}a_jt_j$, it has no maps to or from $T_i$. By \eqref{n:weights},
+\[
+                     \ex^1(A,T_i)=(v(A),t_i)\ge a_i
+\]
+for $n$ large. Take an extension of $A$ by $T_i^{\oplus a_i}$ given by $a_i$ independent classes. Every endomorphism preserves the first term and is determined on the two ends. Independence forces the matrix on the first term to be the same scalar as on $A$. This proves the construction.
+
+We now use \eqref{n:massineq} on the resulting object. For one constant $\epsilon>0$ independent of $T$, and all $n$ sufficiently large,
+\begin{equation}\label{n:uniform}
+                           (p,t)\ge\epsilon n
+                      \qquad(T\text{ stable of phase one}).
+\end{equation}
+This follows directly from \eqref{n:strict} for the finite list. For all other $T$ every pairing with the list is nonnegative and $a_i\ge nc_i/2$, so $(p,t)\ge n(w,t)/2\ge n/2$.
+
+Suppose there were at least two terms in \eqref{n:massineq} for $p$. For each factor put $b=(p,e_j)$, so that
+\[
+        \epsilon n\le b\le p^2-\epsilon n,\qquad
+                         e_j^2\le b^2/p^2 .
+\]
+The second inequality follows from Proposition~\ref{n:upper} applied to the orthogonal complement of $p$ in $V$, since $p^2>0$ for large $n$. Thus
+\[
+       b-e_j^2\ \ge\ \frac{b(p^2-b)}{p^2}
+                     \ \ge\ \tfrac12\epsilon n .
+\]
+For large $n$ this gives $2+e_j^2<b$ for every term. Summing contradicts \eqref{n:massineq}. The decomposition there must consist of a single stable object.
+\end{proof}
+
+\begin{corollary}\label{n:nondeg}
+The hyperplane $V$ is nondegenerate and $h^2>0$.
+\end{corollary}
+\begin{proof}
+If $V$ were degenerate, take a nonzero integral $d$ in its radical. By Proposition~\ref{n:on} both $nw$ and $nw+d$ have stable representatives of phase one for large $n$. Their squares and mutual pairing are equal and positive, contrary to \eqref{n:ineq}. Now use Proposition~\ref{n:upper} and $V=h^\perp$.
+\end{proof}
+
+\section{The plane of the charge}\label{n:arbitrary}
+
+\begin{proof}[Proof of Theorem~\ref{n:pos}]
+For a rational charge every nonzero rational linear combination of the two coordinate functionals is, up to positive rescaling, the imaginary coordinate of a rotated rational condition. The functionals are independent, since otherwise such a rotation would have zero imaginary coordinate, contrary to \S\ref{n:phase}. By Corollary~\ref{n:nondeg} each such linear combination has positive square. This proves positive definiteness on the entire real plane, since a degenerate rational form has a rational radical. The signature follows from Proposition~\ref{n:upper}.
+
+It also follows that the support property holds. Fix a Euclidean norm on $N_\RR$. If $\|v\|/|Z(v)|$ were unbounded for stable classes $v$, their norms along a subsequence would tend to infinity by discreteness of the charge. A limit of the normalized vectors would be a unit vector in $\ker Z$ with nonnegative square since $v^2\ge-2$. This contradicts negative definiteness of the kernel. The resulting norm bound extends to semistable objects by additivity on a ray.
+
+Finally, for any condition with the support property, the possible charges fill an open neighborhood in $\Hom(N,\CC)$ by deformation \cite[Theorem 1.2]{Ba}. The rational charges in this neighborhood give the signature and have positive definite planes. Thus every pair in the neighborhood has positive semidefinite Gram matrix. The original pair must be positive definite. Indeed a nonzero linear combination of the two entries giving a nonzero null vector can be perturbed to have negative square. If a linear combination is zero one can likewise perturb it to a negative vector when $\rho>2$. For $\rho=2$ a charge of real rank one could be rotated to have real values, giving a length heart by local finiteness. Such a heart is excluded by \cite[Lemma 2.1]{Div}.
+\end{proof}
+
+\subsection{A cone of classes at the cut}
+
+Return to a rational charge $Z=-a+i h$ and write
+\[
+               a_0=a-\frac{(a,h)}{h^2}h\in V .
+\]
+Let $P$ be the component of the positive cone of the space $V$ of signature $(1,\rho-2)$ containing $a_0$. It contains $w$ by $(a_0,w)>0$. Let $C$ be the closed convex cone generated in $V$ by the classes $t$ of stable objects on the ray, and take duals for the pairing on $V$.
+
+\begin{corollary}\label{n:dual}
+One has
+\begin{equation}\label{n:incl}
+                      C^\vee\subset\overline P\subset C.
+\end{equation}
+Every rational $b\in V$ pairing strictly positively with the stable objects on the ray belongs to $P$.
+\end{corollary}
+\begin{proof}
+For the last assertion, use Lemma~\ref{n:change} and Theorem~\ref{n:pos}. The sign follows from $(b,w)>0$. By the support property $(a_0,t)$ is bounded below by a positive multiple of $\|t\|$, so $a_0$ lies in the interior of the dual cone. Approximation by rational interior vectors gives the first inclusion. The second follows by dualizing since the closed positive cone of a form of signature $(1,r)$ is self-dual.
+\end{proof}
+
+\section{Isotropic classes}\label{n:special}
+
+\begin{proof}[Proof of Theorem~\ref{n:iso}]
+Suppose $0\ne l\in N$ has $l^2=0$. By Theorem~\ref{n:pos} and deformation we may assume the charge rational. Then $Z(l)\ne0$, and after rotating we have $(h,l)=0$ and $(a,l)>0$.
+
+We first arrange
+\begin{equation}\label{n:avoid}
+     \{\delta\in N:\delta^2=-2,\;(\delta,h)=(\delta,l)=0\}
+                             =\varnothing .
+\end{equation}
+Indeed take $l$ primitive. The lattice $(N\cap l^\perp)/\ZZ l$ has signature $(1,\rho-3)$ and the image of $h$ has positive square. Hyperplanes perpendicular to its vectors of square $-2$ are locally finite on the positive cone. In fact on the orthogonal complements to positive vectors varying in a compact neighborhood, the negative form bounds a fixed Euclidean norm uniformly. Hence only finitely many lattice vectors of the prescribed square occur. Perturb $h$ rationally within $l^\perp$ to avoid all these hyperplanes. This is a permitted perturbation of the stability condition by the support property and \cite{Ba}. Renormalize $h$ as before and use the new heart and its phase-one category.
+
+We have $l\in\overline P$. If $(l,t)<0$ for some stable $T$ on the ray, then $t$ has negative square. Indeed a nonzero vector of nonnegative square pairing positively with $a_0$ lies in $\overline P$. Thus $t^2=-2$. Replace $l$ by
+\[
+                              l+(l,t)t .
+\]
+This integral reflection fixes $h$ and preserves the component of the positive cone in $V$, since it fixes a positive vector there. It preserves \eqref{n:avoid} with the new $l$ in place of the old, since it permutes the roots perpendicular to $h$. The number $(a_0,l)$ decreases strictly and remains positive. This number lies in a fixed discrete subgroup of $\QQ$, so only finitely many replacements are possible.
+
+Now $(l,t)\ge0$ for all stable objects of phase one. By Corollary~\ref{n:dual} equality occurs for some $T$, since $l$ is rational and has square zero. By \eqref{n:avoid} this $T$ has nonnegative square. The orthogonal complement to a nonzero null vector in $V$ is negative semidefinite. Thus $t^2=0$, proving (ii).
+
+By Proposition~\ref{n:input}(i), the reconstruction theorem \cite[Theorem A]{Semi} applies to give a twisted projective K3 or abelian surface. The abelian case is excluded by $\HH^1(\C)=0$, since $H^1(S,\OO_S)$ injects into the first self-extension group of the twisted diagonal. Indeed extension by zero from the diagonal, with its canonical trivialization of the difference of twists, is fully faithful on coherent sheaves. It therefore preserves nonsplit extensions. Conversely the class of a simple twisted point on a surface is isotropic and pairs nontrivially with a twisted bundle of positive rank. This proves (iii) $\Rightarrow$ (i) and completes the proof.
+\end{proof}
+
+\begin{remark}
+The proof gives a class proportional to an image of $l$ under a product of reflections in classes of stable spherical objects. If $l$ is primitive the proportionality is one, by primitivity of a stable semirigid class \cite[Theorem B]{Semi}. The reflections are induced by spherical twists. In particular the initial primitive class itself has a stable representative after acting on the stability condition by autoequivalences.
+\end{remark}
+
+\section{Stable objects and algebraic equivalence}\label{n:deep}
+
+Return to the notation of \S\ref{n:phase}. Let $b\in V_\ZZ\cap P$ satisfy
+\begin{equation}\label{n:strictb}
+                     (b,t)>0\qquad(T\text{ stable of phase one}).
+\end{equation}
+For example one can take a suitable positive multiple of $a_0$. The following statement removes the dependence of \S\ref{n:index} on the choice of the ordered list.
+
+\begin{proposition}\label{n:deepv}
+For fixed $d\in V_\ZZ$ and $y\in N$ with $h(y)=1$, the classes
+\[
+                      nb+d,\qquad y-nb
+\]
+have stable representatives for all sufficiently large integers $n$. The first are of phase one. The second are torsion-free of rank one.
+\end{proposition}
+\begin{proof}
+The open cone $P$ lies in the interior of the cone generated by the stable classes, even before taking its closure, by \eqref{n:incl}. Indeed a simplex with a given interior point in its interior can be approximated on all vertices without losing the given point. Subtract a small positive multiple of $w$ of Proposition~\ref{n:ordered} from $b$, express the result as a finite positive combination and use rationality of solutions of rational linear equations with strict inequalities whenever real solutions exist. After multiplying $b$ by a positive integer we may thus assume
+\[
+              b=\sum_{i=0}^s b_i t_i,\qquad b_i\in\ZZ_{>0},
+\]
+where the list includes the one for $w$ and may have more terms. This reduction is legitimate by changing $d,y$ for each residue of $n$. Put $c_i=0$ on the additional terms in the expression for $w$.
+
+Fix a large integer $l$. Starting at $lw$, reach $nb$ by adding $t_i$ exactly $nb_i-lc_i$ times for each $i$, for $n$ sufficiently large compared to $l$. The partial sums $p$ may be kept within bounded distance of the segment $[lw,nb]$, with bound independent of $n,l$. Indeed order the additions by the jump times of
+$\lfloor u(nb_i-lc_i)\rfloor$ for $0\le u\le1$, resolving ties arbitrarily.
+
+There are constants $A,\epsilon>0$ such that for every such $p$, $n\ge l$ and every stable class $t$ at phase one,
+\begin{equation}\label{n:tube}
+       (p,t)\ \ge\ (\epsilon l-A)\|t\| .
+\end{equation}
+For $w$ and $b$ separately there is a strictly positive lower bound on the ratio of the pairing to $\|t\|$. Indeed any limit of normalized stable classes with unbounded norm is a future nonzero vector of nonnegative square since $t^2\ge-2$ and $(a_0,t)>0$. The bound follows by compactness and discreteness for the remaining classes. Interpolate linearly and use bounded distance. Also $p+d$ is positive with square tending uniformly to infinity as $l$ increases, since the directions of the segment belong to a compact subset of the positive directions.
+
+Start with a stable representative of $y-lw$ by Proposition~\ref{n:off}. The pairings $(y-p,t_i)$ are negative for $l$ large. At each addition take the kernel of a surjection onto $T_i$ as in that proposition. This proves the assertion off the ray.
+
+For the assertion on the ray start with a stable representative of $lw+d$ by Proposition~\ref{n:on}. A stable representative of $p+d$ is distinct from each $T_i$ by its square. There is a nonsplit extension by the next $T_i$ by \eqref{n:tube}, and it has scalar endomorphisms by orthogonality in degree zero. For its class $p+t_i+d$ the estimate \eqref{n:tube} at the next step gives pairing greater than five with every stable class for $l$ sufficiently large. The last argument of Proposition~\ref{n:on} gives a stable representative of this class. Induction proves the result.
+\end{proof}
+
+\subsection{Determinants}
+Write $M(v)$ for the moduli space of stable objects of class $v$ in the heart. For a class of rank one with a stable representative, all semistable objects of that class in the heart are stable. Indeed positive imaginary coordinates in a Jordan--Hölder filtration must add to one. Hence for $v^2>0$ the space $M(v)$ is a projective irreducible holomorphic symplectic variety by \cite[Theorems A and B]{Boun}. There is a scalar gerbe with universal object $P_v$. For $z\in v^\perp\cap N$ let
+\[
+                \lambda_v(z)=c_1\bigl(\det\Map_\C(z,P_v)\bigr).
+\]
+Here we use any lift of $z$ to $K_0(\C)$. The line descends by weight zero, and its rational cohomology class depends only on the numerical class $z$ by Riemann--Roch on curves, as in \cite[\S7]{Boun}. The same statements hold for any $M(v)$ with all semistable objects stable.
+
+\begin{proposition}\label{n:det}
+For $v=y-nb$ as in Proposition~\ref{n:deepv} and all sufficiently large $n$,
+\begin{equation}\label{n:detmap}
+           \lambda_v\colon v^\perp_\QQ\xrightarrow{\ \sim\ }\NS(M(v))_\QQ .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Surjectivity is \cite[Theorem B]{Boun}. For the finite list of Proposition~\ref{n:ordered} choose torsion-free objects $A_i$ of class $v+t_i$ by Proposition~\ref{n:deepv}. We have $\Hom(T_i,A_i)=0$ and
+\[
+       \dim\Hom(A_i,T_i)\ge -(v+t_i,t_i)\ge2
+\]
+for $n$ large. Take a pencil of quotients in the heart and its family of kernels $P$,
+\[
+              P\longrightarrow A_i\boxtimes\OO_{\bbP^1}
+                      \longrightarrow T_i\boxtimes\OO_{\bbP^1}(1).
+\]
+Each fiber is torsion-free of rank one. The resulting map $f_i\colon\bbP^1\to M(v)$ satisfies
+\begin{equation}\label{n:test}
+                     \deg f_i^*\lambda_v(z)=-\chi(z,t_i)=(z,t_i).
+\end{equation}
+An element of the kernel is perpendicular to every $t_i$, hence belongs to $\QQ h$. Since $(h,v)=1$, it vanishes.
+\end{proof}
+
+\subsection{The integral group}
+
+Let $K_0(\C)_{\mathrm{alg}}$ be the subgroup generated by differences of the fibers at two complex points of a family over a smooth connected projective curve. Write $K_0(\C)_{\mathrm{hom}}$ for the kernel of the Hochschild Chern character. 
+
+\begin{proposition}\label{n:alg}
+One has
+\begin{equation}\label{n:ak}
+           K_0(\C)_{\mathrm{alg}}=K_0(\C)_{\mathrm{hom}}=\rad\chi .
+\end{equation}
+The common subgroup is divisible.
+\end{proposition}
+\begin{proof}
+The character is constant along each curve, by restriction under the Künneth isomorphism. The second inclusion follows by the Euler pairing formula. Let $\xi$ be numerically trivial. Since $h(\xi)=0$, Theorem B of \cite{Div} writes
+\[
+               \xi=\sum_i[T_i']-\sum_j[T_j'']
+\]
+with all terms stable of phase one. In particular the two sums have the same numerical class. Start with a single torsion-free object of rank one and class $y-nw$ for large $n$. In either list successively take kernels of quotients by the indicated terms, with repetitions. This is possible by \eqref{n:strict} and the calculation of Proposition~\ref{n:off}, since the lists are fixed. The two resulting objects have the same numerical class $v$ with $v^2>0$, and the difference of their classes in the appropriate order is $\xi$.
+
+The two objects give points of the same smooth irreducible projective variety $M(v)$. Join them by a smooth connected projective curve mapping to $M(v)$, using an integral curve and its normalization if necessary. The scalar gerbe on the curve splits by Tsen's theorem and regularity, giving a family with the two required fibers. Thus $\xi$ belongs to $K_0(\C)_{\mathrm{alg}}$. Finally each difference is the transform of a degree-zero divisor on the curve. Such classes form a divisible group by the description of $K_0$ of a smooth curve and divisibility of the complex points of its Jacobian.
+\end{proof}
+
+In particular, if a numerical class is divisible by an integer $l>0$, every lift to $K_0(\C)$ is divisible by $l$.
+
+\section{Two components of the Chern class}\label{n:next}
+
+We work with a projective moduli space $Y=M(v)$ for which all semistable objects of the class and fixed phase are stable, where $v^2=2n-2>0$. Write $\theta_Y$ for its symplectic form. Pass to a finite cyclic band on the scalar gerbe, as in \cite[\S7]{Boun}. Its rational cohomology is the cohomology of $Y$. For another such space $X=M(x)$, set
+\[
+            K_{XY}=\Map_\C(P_{x,s},P_{v,t}).
+\]
+Use $K_{YY}$ on the square. The conventions of Proposition~\ref{n:pair} give
+\begin{equation}\label{n:glob}
+      c_{2n}(-K_{YY})=[\Delta_Y],\qquad c_{2n-1}(-K_{YY})=0 .
+\end{equation}
+The first equality is the global diagonal calculation \cite[\S7]{Boun}. The second holds by support in codimension $2n$, since $-K_{YY}$ is the class of a bundle of rank $2n-2$ off the diagonal.
+
+Here and below we can compute the characters of twisted families by contraction in ordinary cohomology. In detail, take a weight-one bundle of rank $r$ on each gerbe and form the rational weight-one class $z$ obtained by dividing by $r$ and multiplying by $\exp(-c_1/r)$, with $c_1$ the first Chern class of the bundle. Its character has rank one and no divisor term. Descend $P\otimes z^\vee$ and divide the character of the result by $\ch(z^\vee)$ to obtain the family character on the ordinary base. Contraction after dualizing the first factor gives $\ch(K_{XY})$, by the projection formula for the weight-zero classes. The corrections are rational algebraic classes. This is the calculation in \cite[\S7]{Boun}.
+
+\begin{lemma}\label{n:between}
+Let $\dim X=2n-2$, $\dim Y=2n$. If $x$ and $v$ have the same phase and
+\[
+                       (x,v)=v^2=2n-2 ,
+\]
+then $\lambda_v(x-v)=0$.
+\end{lemma}
+\begin{proof}
+The relative mapping complex from $X$ to $Y$ is a bundle of rank $2n-2$ in degree one because the objects are stable and their classes differ. Thus for $W=X,Y$ one has
+\[
+                     c_{2n-1}(-K_{WY})=0 .
+\]
+Keep the component of Hodge types $(0,2n-2)$ and $(2n-1,1)$ on the two factors. As in the proof of Proposition~\ref{n:pair}, all terms of the character with source component of type $(0,i)$ have $i=0,2$. In the second case they come from a single line of Hochschild homology. Write
+\[
+ \ch_2(K_{WY})_{(0,2),(2,0)}=t_W\otimes\theta_Y,\qquad
+ \ch_3(K_{WY})_{(0,2),(3,1)}=t_W\otimes B_Y .
+\]
+The same source factor occurs, with $B_Y$ independent of $W$. Put $D_Y(w)=c_1(\Map_\C(w,P_v))$, using a member of $W$ for $w$. These classes on the gerbe need not be independent of its reduction to a finite band. Their difference for the two sources is $\lambda_v(x-v)$.
+
+The desired component of the vanishing, using
+$\log c(-K)=\sum_{j\ge1}(-1)^j(j-1)!\ch_j(K)$, is
+\begin{equation}\label{n:pen}
+ 0=t_W^{n-1}\otimes
+ \left(\frac{-D_Y(w)\theta_Y^{n-1}}{(n-1)!}
+                -\frac{2 B_Y\theta_Y^{n-2}}{(n-2)!}\right).
+\end{equation}
+Indeed precisely one factor has antiholomorphic target index one. The self-diagonal of $W$ gives $t_W^{\dim W/2}\ne0$ by its action on a volume form. Cancel the source factors and subtract. This yields
+\[
+                   \lambda_v(x-v)\,\theta_Y^{n-1}=0 .
+\]
+Exterior multiplication by $\theta_Y^{n-1}$ identifies $\Omega^1_Y$ with $\Omega^{2n-1}_Y$. Taking first cohomology proves the claim.
+\end{proof}
+
+\subsection{The form on divisors}
+
+We give also the normalization of the determinant map. Let $q_Y$ be the positive rescaling of the Beauville--Bogomolov form for which
+\[
+       \int_Y a^{2n}=(2n-1)!!\,q_Y(a,a)^n
+                      \qquad (a\in H^2(Y,\CC)).
+\]
+This uses the Fujiki relation \cite[\S1.11]{HuB}. We make no primitivity assertion about this normalization.
+
+\begin{proposition}\label{n:BBF}
+In the situation of Proposition~\ref{n:det}, the map \eqref{n:detmap} is an isometry for the given form on $v^\perp$ and $q_Y$ on the target.
+\end{proposition}
+\begin{proof}
+Put $H=\HH_0(\C)$ with the negative of its Euler pairing $g$, i.e.\ $g(\ch(a),\ch(b))=-\chi(a,b)$. It is perfect by smoothness and properness and symmetric by Serre duality. Indeed the two evaluation kernels with reversed arguments are dual up to the shift by two, which gives the symmetry on degree zero. By \eqref{n:ak} the lattice $N$ maps into this space. Write $u=\ch(v)$. Normalize the family character by multiplying by an exponential of a rational divisor so that the coefficient
+\[
+                        L\in H\otimes H^{1,1}(Y)
+\]
+in degree two and type $(1,1)$ is perpendicular to $u$. This is possible since $g(u,u)=v^2>0$, and the pairing with $u$ is a rational divisor. In \eqref{n:glob} this amounts to a formal line twist on the product. The equalities persist by the splitting formula for Chern classes under a line twist, since the rank is $2n-2$ and $c_{2n-1}=0$. Write $D(a)=-g(a,L)$. It agrees with $\lambda_v$ on $v^\perp$ and $D(u)=0$.
+
+Set $\theta=\theta_Y$ and $t=t_Y$. The extreme component of the diagonal and \eqref{n:pen} give
+\begin{equation}\label{n:normal}
+        \int_Y\theta^n t^n=n!,\qquad
+                      B_Y\theta^{n-2}=0 .
+\end{equation}
+The second identity uses the normalized character. In the first one we used the action of $[\Delta_Y]$ on $\theta^n$. Write $L=\sum_i a_i\otimes l_i$ in a basis $a_i$ of $H$. The component of the diagonal of types $(1,2n-1)$ and $(2n-1,1)$ is
+\begin{equation}\label{n:middle}
+       \frac1{(n-1)!}\sum_{i,j}g(a_i,a_j)
+                 \big(t^{n-1}l_i\big)\otimes\big(\theta^{n-1}l_j\big).
+\end{equation}
+To check this, a factor with both exceptional indices one is either the $(1,1),(1,1)$ part of $\ch_2(K_{YY})$, or has types $(1,3),(3,1)$. In the former the sign of dualization on divisors changes the Euler pairing to $g$. In the latter the target factor is proportional to $B_Y$, and multiplication by $\theta^{n-2}$ kills it. If the exceptional indices occur on different factors, the pure divisor terms vanish by normalization. The only possibility left is a pair of types $(1,3),(2,0)$ and $(0,2),(3,1)$, which again contains $B_Y\theta^{n-2}$, or cannot occur for lack of degree. The remaining factors have types $(0,2),(2,0)$. This gives \eqref{n:middle}.
+
+For $c,d\in H^{1,1}(Y)$ set
+\[
+        B(c,d)=\frac1{(n-1)!}\int_Y c\,d\,\theta^{n-1}t^{n-1}.
+\]
+Polarizing the Fujiki relation gives $B=q_Y(\theta,t)^{n-1}q_Y$ on this space and $q_Y(\theta,t)^n=1$, by \eqref{n:normal}. The adjoint $D^*$ for $B$ and $g$ satisfies $DD^*=\id$. Indeed apply \eqref{n:middle} to $\theta^{n-1}c$ and cancel $\theta^{n-1}$ by the same bundle isomorphism as in Lemma~\ref{n:between}.
+
+For $c$ a divisor, $D^*c$ lies in $(N\otimes\CC)\cap u^\perp$. For the first assertion, the functional $B(c,-)$ on $H^{1,1}$ is integration against a complex linear combination of algebraic classes. To see this take an ample class $A$ and polarize the Fujiki formula with $A^{2n-2}c$ and $A^{2n-1}$. The two resulting functionals span $q_Y(c,-)$ and $q_Y(A,-)$. Integrating the family character with such a class is a linear combination of characters of objects of $\C$ by Riemann--Roch, taking the inverse Todd class in the integrand. The corrections for the gerbe and normalization are algebraic as well. Perpendicularity follows from $D(u)=0$. Thus by \eqref{n:detmap} the inverse of $\lambda_v$ on divisor classes is given by $D^*$, and $B(\lambda_v(a),\lambda_v(b))=g(a,b)$.
+
+Finally rotate the rational charge of $v$ to the negative real axis. The new imaginary coordinate is positive as a vector and perpendicular to $v$. Its image under the determinant map is ample up to sign by \cite[\S7]{Boun}. Hence $q_Y(\theta,t)^{n-1}$ is positive real, forcing it to be one. This proves the proposition.
+\end{proof}
+
+\section{Roots and the period map}\label{n:roots}
+
+A root is a vector $\delta\in N$ with $\delta^2=-2$. Define
+\[
+ \PP_0(N)=
+ \{Z\in\Hom(N,\CC)\mid
+        \Re Z,\Im Z\text{ span a positive two-plane},\
+          Z(\delta)\ne0\text{ for all roots }\delta\}.
+\]
+
+\begin{proposition}\label{n:avoidroot}
+Every stability condition in Theorem~\ref{n:pos} has charge in $\PP_0(N)$.
+\end{proposition}
+\begin{proof}
+If a root is killed by a charge, it is killed also for arbitrarily close rational charges by deformation in the rational subspace $Z(\delta)=0$. Use Theorem~\ref{n:pos} and fix such a rational charge. At the cut of \S\ref{n:phase} we have $\delta\in V$ and $(\delta,a_0)=0$. Take $b$ a positive integral multiple of $a_0$. It satisfies \eqref{n:strictb}.
+
+Choose $y\in N$ of rank one. By adding a multiple of $\delta$ we can suppose $(y,\delta)$ equals zero or one. Put $v=y-nb$ for $n$ very large. Then both $v$ and $x=v+\delta$ have stable representatives by Proposition~\ref{n:deepv}, with the same charge and positive squares. If $(y,\delta)=1$, then $x^2=v^2$ and $(x,v)=v^2+1$, violating Proposition~\ref{n:pair}.
+
+If $(y,\delta)=0$, then
+\[
+            x^2=v^2-2,\qquad (x,v)=v^2 .
+\]
+This time the inequality of Proposition~\ref{n:pair} is an equality. Since the rank is one, all semistable objects in either class and phase are stable. Thus Lemma~\ref{n:between} gives $\lambda_v(\delta)=0$, contradicting Proposition~\ref{n:det}. This treats in particular every root of divisibility two.
+\end{proof}
+
+\begin{corollary}\label{n:rootcover}
+On each connected component of the space of numerical stability conditions with the support property the charge map is a covering of a connected component of $\PP_0(N)$.
+\end{corollary}
+\begin{proof}
+Apply \cite[Corollary 1.3]{Ba} and Proposition~\ref{n:avoidroot}. The target is open, by local finiteness of the root hyperplanes on positive planes. This follows from the same compactness argument as in \S\ref{n:special}. The spaces are locally path connected, so each connected component covers a full connected component of the target.
+\end{proof}
+
+\subsection{Existence in root classes}
+
+\begin{lemma}\label{n:rootmonoid}
+Let $\delta$ be a root in $V_\ZZ$ with $(a_0,\delta)>0$. Then $\delta$ is a nonnegative integral combination of classes of stable spherical objects of phase one. It is a product of reflections in these classes applied to a single such class.
+\end{lemma}
+\begin{proof}
+Let $t$ be a stable spherical class at that phase. Reflection $s_t$ in $t$ preserves the positive cone component $P$. For any other stable class $t'$ of that phase, the segment from $a_0$ to $s_t a_0$ pairs strictly positively with $t'$, since
+\[
+                 (s_t a_0,t')=(a_0,t')+(a_0,t)(t,t')>0 .
+\]
+Here two distinct stable objects cannot have the same spherical class. The segment meets $t^\perp$ only at its midpoint. Its open first half avoids every root hyperplane. In fact an intersection with a rational hyperplane would have rational parameter, and at that point $z$ the charge $-z+i h$ of Lemma~\ref{n:change} would kill a root, contrary to Proposition~\ref{n:avoidroot}. Reflection gives the same conclusion for the second half.
+
+The only roots through the midpoint are $\pm t$. To see this, the same argument applies with $a_0$ replaced by a nearby rational point pairing strictly positively with the stable classes, a condition open at $a_0$ by the support property. If a different root changes sign on the original segment then it changes sign on all sufficiently close segments. At a general rational choice the midpoint avoids this root, since the midpoint map is projection onto $t^\perp$. This is impossible.
+
+If $\delta$ itself is not a stable spherical class, the preceding argument shows that $(a_0,s_t\delta)>0$ for every such $t$. There is one with $(t,\delta)<0$. To see this, use the positive vector
+\[
+                         z=a_0+\tfrac12(a_0,\delta)\delta\in P .
+\]
+It is perpendicular to $\delta$. It pairs positively with all nonrigid vertices since they lie in $\overline P$, and positively with every spherical vertex if $(t,\delta)\ge0$ for all of them. Lemma~\ref{n:change} and Proposition~\ref{n:avoidroot} exclude this. Thus choose $t$ with $(t,\delta)<0$. Replacing $\delta$ by $s_t\delta$ strictly decreases the positive number $(a_0,\delta)$ in a discrete subgroup of $\QQ$. This terminates at a stable spherical class. At each step the old class is the new one plus a positive multiple of $t$, proving both assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{n:cover}]
+The covering assertion is Corollary~\ref{n:rootcover}. For a rational charge and any root rotate its charge to the negative real axis. The direct sum given by Lemma~\ref{n:rootmonoid} is semistable of that class. Shifts by even integers give any prescribed phase compatible with the charge.
+
+For an arbitrary condition with the support property, approximate it by rational ones and take the semistable objects of that class at phases tending to the prescribed phase. Their masses in the original condition are uniformly bounded by continuity in the stability metric. The support property gives only finitely many numerical classes for their original stable factors. All the phases of those factors are arbitrarily close to the desired phase, so for a sufficiently close approximation they are equal to it. This gives semistability for the original condition.
+
+For a generic charge with respect to the root, there is no other nonproportional class on its ray. Hence the constructed object is stable, since the root is primitive. Such charges occur in every component by the local deformation theorem and the Baire property. Two distinct stable objects of the given class and phase would have nonnegative pairing by \eqref{n:graph}, proving uniqueness.
+\end{proof}
+
+\section{Existence in every primitive positive class}\label{n:allpos}
+
+We first construct a stability condition depending on the class. The key step is to take a quotient of large positive square at the cut. An extreme Hodge component forces extensions by this quotient. Instability would impose a filtration on the kernel whose factors have too few deformation parameters.
+
+\begin{proposition}\label{n:onepos}
+Let $v\in N$ be primitive with $v^2>0$. In each component of the stability space in Theorem~\ref{n:cover} some rational charge admits a stable object of class $v$.
+\end{proposition}
+
+\subsection{Choice of charge}
+Set
+\[
+       d=\divi(v),\qquad h(z)=(v,z)/d,\qquad r=h(v)=v^2/d,\qquad
+       V=v^\perp_\RR .
+\]
+Thus $h$ is integral and primitive. We will need an integral class $b$ in the positive cone of $V$ such that the charge
+\begin{equation}\label{n:slopecharge}
+             Z(z)=-(b,z)+i h(z)
+\end{equation}
+belongs to the chosen component of $\PP_0(N)$ and
+\begin{equation}\label{n:cop}
+        (b,z)\ne0\quad\text{for }0<h(z)<r.
+\end{equation}
+Choose an integral functional $p$ with $p(v)=1$. Its representative for the pairing has projection $p^\sharp-v/v^2$ to $V$. We may add to $p^\sharp$ an arbitrarily large integral multiple of a vector $u\in V_\ZZ$ in the required positive cone component and perpendicular to no root in $V$. Indeed the root hyperplanes are locally finite there and rational directions are dense. The projection then has positive square, the required orientation and is perpendicular to no such root. Take $b$ a positive integral multiple of this projection, clearing denominators. The identity
+\[
+        (p^\sharp-v/v^2,z)=p(z)-h(z)/r
+\]
+gives \eqref{n:cop}. The two components of positive frames are distinguished by orientation, and removing the locally finite root loci of real codimension two does not disconnect either one. Corollary~\ref{n:rootcover} supplies a stability condition with \eqref{n:slopecharge}.
+
+Use its heart and phase-one category as in \S\ref{n:phase}. Rank means $h$, and positive-rank slopes are ordered by
+\[
+                     \mu(z)=(b,z)/h(z).
+\]
+Rank zero has slope $+\infty$. Fix $z_0$ with $h(z_0)=1$ and let $e>0$ generate the subgroup $(b,V_\ZZ)$. Define
+\[
+        p_1(z)=\big((b,z)-h(z)(b,z_0)\big)/e .
+\]
+Then $(h,p_1)\colon N\to\ZZ^2$ is surjective, and the same slope order is given by $p_1/h$. Also $\gcd(r,p_1(v))=1$, since otherwise surjectivity would give a vector contradicting \eqref{n:cop}.
+
+\begin{lemma}\label{n:farey}
+If $z$ has positive rank $l$ with $\gcd(l,p_1(z))=1$, then
+\[
+                        z-l k b
+\]
+has a stable representative for all sufficiently large integers $k$.
+\end{lemma}
+\begin{proof}
+For $l=1$ this is Proposition~\ref{n:deepv}. Suppose $l>1$. Choose $0<l_1<l$ and $p'_1$ with $l_1p_1(z)-lp'_1=1$. Write $z=z_1+z_2$ with $h(z_i)=l_i$, $l_2=l-l_1$ and $p_1(z_1)=p'_1$. Both pairs are primitive. By induction take stable objects $Z_i$ of classes $z_i-l_i k b$. Their $p_1/h$ slopes are strictly increasing, with determinant one, and the total slope lies strictly between them. The pairing of their classes is positive for large $k$ by the leading term $l_1l_2 k^2 b^2$. Thus there is a nonsplit extension
+\[
+                      0\to Z_1\to Z\to Z_2\to0 .
+\]
+It is torsion-free. A destabilizing subobject of smaller positive rank must have slope at least the total slope and at most the second slope. Every fraction strictly between the two original fractions has denominator at least $l$ by determinant one. Thus the second slope is necessary. The intersection with $Z_1$ must vanish, and the image in $Z_2$ must be all of $Z_2$ by stability. This would split the extension. Proper subobjects of full rank have strictly smaller slope by the rank-zero quotient. This proves stability.
+\end{proof}
+
+\subsection{The forced extension}
+
+For large $k$ set
+\[
+                 n=r k,\qquad t=n b,\qquad x=v-t .
+\]
+There are stable objects $X,T$ of classes $x,t$, with $T$ of phase one, by Lemma~\ref{n:farey} and Proposition~\ref{n:deepv}. We have
+\begin{equation}\label{n:nums}
+        x^2=v^2+t^2,\qquad (x,t)=-t^2,\qquad
+       \Hom(T,X)=0 .
+\end{equation}
+
+\begin{lemma}\label{n:force}
+For $X$ in a dense open of its stable moduli space there exists a stable $T$ of class $t$ at phase one with $\Ext^1(T,X)\ne0$.
+\end{lemma}
+\begin{proof}
+We use \S\ref{n:gap} with the sign of the mapping class reversed. The stable loci are open of finite type by \cite[Theorem A]{Boun}, hence the desired locus is constructible. If it is not dense, take an open in the stable $x$-space on which all these extensions vanish. By \eqref{n:nums} and duality the relative complex $\Map(X,T)$ on the product of the two open charts is then an ordinary bundle of rank $t^2$. We may pass to finite étale charts of dense opens carrying families.
+
+Set $m=t^2+2$. Compactify the chart for $T$ and the one for $X$ smoothly, and extend the two classes as in Proposition~\ref{n:pair}. Take the extended mapping class from $X$ to $T$, transposed so that the first variable is $T$. Its $m$th Chern class is supported over the boundary on one side or the other. Hence as a correspondence it sends the top holomorphic form of the $T$-space to zero on the $X$-space.
+
+On the other hand the component of Hodge types $(0,m),(m,0)$ is a nonzero scalar multiple of
+\[
+              t_T^{\,m/2}\otimes\theta_X^{\,m/2}.
+\]
+Indeed only the degree-two character of types $(0,2),(2,0)$ can contribute, as in \S\ref{n:gap}. Dualizing the mapping complex or changing its class to its negative only changes the nonzero coefficient. The first factor pairs nontrivially with the volume form by the self-diagonal of the $T$-space. The second is nonzero since $\dim M(x)=2+x^2>m$ and the form is symplectic. This contradiction proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{n:onepos}]
+For a general $X$ choose $T$ as in Lemma~\ref{n:force} and a nonsplit extension
+\begin{equation}\label{n:bigext}
+                         0\to X\to E\to T\to0 .
+\end{equation}
+It is torsion-free. Indeed a nonzero rank-zero subobject would map injectively to the simple $T$ and split the extension. If $r=1$ we are done. Otherwise suppose no such extension is stable. Since $\mu(E)=0$, condition \eqref{n:cop} excludes strict semistability. The positive-slope truncation of the Harder--Narasimhan filtration gives
+\[
+                  0\to A\to E\to B\to0
+\]
+with $A,B$ of positive rank, all slopes in $A$ positive and all slopes in $B$ negative. The map $A\to T$ is nonzero since $X$ has negative slope and is stable. It is surjective since $T$ is simple at the cut. Thus
+\[
+             0\to A'\to X\to B\to0,\qquad A'=A\cap X .
+\]
+All slopes of $A'$ are strictly negative by stability of $X$. Refine both $A'$ and $B$ by their stable factors. We obtain a filtration of $X$ with stable factors $Z_i$ of positive ranks $r_i$ and strictly negative slopes. There are at least two factors and at most $r$.
+
+Write $z_i=v(Z_i)$ and $a_i=-(b,z_i)$. The $a_i$ are positive integers of sum $n b^2$. The orthogonal complement of the positive plane spanned by $v,b$ is negative definite. Hence
+\begin{align*}
+   \sum_i(2+z_i^2)
+      &\le 2r+\sum_i \frac{r_i^2}{r^2}v^2+\frac1{b^2}\sum_i a_i^2\\
+      &\le 2r+v^2+n^2 b^2-\frac{2(n b^2-1)}{b^2}
+       < 2+x^2
+\end{align*}
+for large $n$. In the second inequality use the largest sum of squares of at least two positive integers of fixed sum.
+
+This is impossible for a general $X$. More precisely, take a smooth étale chart of the stable $x$-space carrying a family. Parametrize the indicated filtrations by countably many finite type families and stratify as in Lemma~\ref{n:mass}. The set of filtered points contains a dense open, so some such filtration occurs at a point where the map of the stratum to the chart is smooth. The pulled-back symplectic form has rank $2+x^2$. By additivity for the filtration its rank is at most $\sum_i(2+z_i^2)$, a contradiction. Thus some extension \eqref{n:bigext} is stable.
+\end{proof}
+
+\section{Crossing walls}\label{n:wall}
+
+We include the argument for transferring existence. The duality used here is local to the extension category of finitely many stable objects. It requires no duality of $\C$.
+
+\begin{lemma}\label{n:localdual}
+Fix a phase and finitely many pairwise nonisomorphic stable objects $S_i$ in it. Their extension closure at that phase has an exact contravariant equivalence to itself fixing each $S_i$ up to isomorphism.
+\end{lemma}
+\begin{proof}
+The Calabi--Yau volume admits a negative cyclic lift by degeneration \cite{Ma}. By the formality theorem \cite[Corollary 4.9]{Da}, the full enriched subcategory on these objects is equivalent to the graded category of their extensions. Its degree-zero part consists of the scalar identities. Its degree-two part is generated by the trace-dual identities. The remaining products are the perfect degree-one pairings between opposite directions, skew under interchange.
+
+This graded category is equivalent to its opposite by a map fixing the vertices. To see this with the graded opposite convention, send the trace-dual identities to their negatives. On each pair of distinct vertices choose dual bases in degree one and exchange them. On the loops use an anti-symplectic involution. Then the sign for opposite multiplication of degree-one arrows gives exactly the required product identities. Extend by the stable envelope and summands. The equivalence restricts to the extension closures since it fixes the generators and reverses extensions. This is the desired exact duality.
+\end{proof}
+
+Call a charge generic for $v$ if every integral class with charge on the same ray as $v$ is rationally proportional to $v$. In the statements below one can weaken this by testing only the possible factors with bounded mass in a neighborhood.
+
+\begin{proposition}\label{n:cross}
+Fix $v^2>0$. If a stable object of class $v$ occurs at some stability condition in a component with the support property, such an object occurs at every generic charge in the component. A semistable object occurs at every charge there.
+\end{proposition}
+\begin{proof}
+A small deformation preserves stability of a fixed stable object. Join a nearby generic condition to the given generic endpoint. On the compact path the phases of $v$ can be followed continuously since $Z(v)\ne0$ by Theorem~\ref{n:pos}. Only finitely many walls need be considered, by the support property and continuity of mass. More explicitly, near any condition $\sigma_0$ the sum of the $\sigma_0$-masses of the factors of a nearby semistable object of class $v$ is uniformly bounded. This bounds their numerical classes, including the classes of further $\sigma_0$-stable factors. The alignment equations are real hypersurfaces
+\[
+                   \Im\big(Z(w)/Z(v)\big)=0 .
+\]
+Distinct equations indexed by independent directions modulo $v$ meet in codimension two, as is seen by varying the charge freely. We may perturb the path so that it meets these finitely many hypersurfaces transversely, one at a time, treating proportional equations as a single hypersurface.
+
+At a wall point $\sigma_0$ let $\phi$ be the phase in question. For nearby $\sigma$ every $\sigma$-semistable object of the given class and phase branch belongs to $\PP_0(\phi)$, where $\PP_0$ here denotes the slicing at the wall. Indeed the phases at $\sigma_0$ of its stable factors approach $\phi$ and their classes range over a fixed finite set. Conversely for an object in $\PP_0(\phi)$ of class $v$, all factors of its nearby Harder--Narasimhan filtration belong to $\PP_0(\phi)$ for the same reason. The triangles are then exact sequences in this length category. Consequently stability near the wall is precisely the strict inequality
+\[
+              \Im(Z_\sigma(w)/Z_\sigma(v))<0
+\]
+for every proper nonzero subobject in $\PP_0(\phi)$, with $w$ its class. Necessity follows by placing the whole short exact sequence in a common interval of phases of length less than one. For sufficiency take a destabilizing first term, using a Jordan--Hölder subobject in case of strict semistability. All comparisons are uniform by the same mass bound.
+
+For the finitely many classes at the wall, crossing reverses all nonzero signs and preserves the zero comparisons for proportional classes. Apply Lemma~\ref{n:localdual} to the stable factors of the object at the wall. Proper subobjects of the dual correspond to proper quotients of the original object, and the duality preserves their classes. Thus the dual object is stable on the other side. The local description also gives constancy of stability within the chambers. This proves the generic assertion. At an arbitrary endpoint use a sufficiently close generic condition and the preceding finite-class argument to obtain semistability. Shifting by an even integer adjusts the phase branch.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{n:exist}]
+For primitive $v$ combine Propositions~\ref{n:onepos} and~\ref{n:cross}. Write $v=m v_0$ with $v_0$ primitive and $m>1$. Begin with the rational charge of Proposition~\ref{n:onepos} for $v_0$. Perturb it slightly to another rational charge avoiding alignment of $v$ with all nonproportional classes of possible stable factors of a semistable object of class $v$. This is possible by the finite local bound in the preceding proof. A stable representative of $v_0$ persists. Rotate the phase to one, retaining rationality after rescaling.
+
+Take $m$ distinct stable objects of class $v_0$ at that phase, possible by smoothness and openness of the stable locus of positive dimension. Successive nonsplit extensions of these objects give an object of class $v$ with scalar endomorphisms. Indeed at each stage the two ends have no maps either way by disjointness of the stable factors, and their first extension group is nonzero by positivity of $v_0^2$. Endomorphisms of the middle preserve the subobject, and the two scalar actions agree by nonsplitting.
+
+Lemma~\ref{n:mass} now gives stable factors of classes $m_i v_0$ with $\sum m_i=m$, $m_i>0$, and
+\[
+                2+m^2 v_0^2\le\sum_i(2+m_i^2 v_0^2).
+\]
+For two or more terms the inequality fails, since $v_0^2\ge2$ and $\sum_{i<j}m_i m_j$ is at least the number of terms minus one. Thus there is a stable object of class $v$. Proposition~\ref{n:cross} finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{n:positiveM}
+For every primitive $v$ of positive square there is a projective irreducible holomorphic symplectic moduli space of stable objects of class $v$ and dimension $v^2+2$, with scalar gerbe and universal family.
+\end{corollary}
+\begin{proof}
+Use a generic stability condition and \cite[Theorems A and B]{Boun}. The phase is fixed throughout.
+\end{proof}
+
+
+\begin{thebibliography}{AMMN}
+\bibitem[Ba]{Ba} A. Bayer, \bibpaper{1606.02169}{A short proof of the deformation property of Bridgeland stability conditions}
+\bibitem[BoP]{Boun} \emph{Boundedness and projectivity of moduli in two-dimensional Calabi--Yau categories}, companion manuscript, preliminary version.
+\bibitem[Br]{Brid} T. Bridgeland, \bibpaper{math/0212237}{Stability conditions on triangulated categories}
+\bibitem[Da]{Da} B. Davison, \bibpaper{2106.07692}{Purity and $2$-Calabi--Yau categories}
+\bibitem[Div]{Div} \emph{A division ring at a rational phase of a Calabi--Yau category}, companion manuscript, preliminary version.
+\bibitem[GL]{GL} \emph{Geometricity by localization at simple objects}, companion manuscript, preliminary version.
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[HuB]{HuB} D. Huybrechts, \bibpaper{alg-geom/9705025}{Compact hyperkähler manifolds, basic results}
+\bibitem[KG]{KG} \emph{Geometricity of noncommutative abelian surfaces and equivariant K3 categories}, companion manuscript, preliminary version.
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[Mk]{Mk} E. Markman, \bibpaper{math/0009109}{Generators of the cohomology ring of moduli spaces of sheaves on symplectic surfaces}
+\bibitem[PS]{Meyer} C. Peters and H. Sterk, \href{https://cpeters1.win.tue.nl/Books/QuadraticForms/QuadForms.pdf\#page=84}{\emph{Symmetric and Quadratic Forms, with Applications to Coding Theory, Algebraic Geometry and Topology}}, June 2024.
+\bibitem[SRi]{Semi} \emph{Semirigid objects in two-dimensional Calabi--Yau categories}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A t-structure from two functors}
+\newcommand{\Sc}{\mathbb S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sG}{\mathcal G}
+\newcommand{\ob}{\mathfrak o}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heart}{\heartsuit}
+\title{A $t$-structure from two functors}
+\hypersetup{pdftitle={A t-structure from two functors}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $F\colon\C\to\B$ and $G\colon\B\to\C$ be functors between smooth proper categories, with a map $GF\to\id$ nonzero on every nonzero Ind-object. A bounded $t$-structure on $\B$ induces one on $\C$ making both functors right $t$-exact if and only if $FG$ is right $t$-exact. We give a finite test for the hypothesis on Ind-objects. For $\B=\Perf(T)$ with the usual $t$-structure this gives geometricity in characteristic zero and bounds rational field length by the dimension of the support of the functor on sheaves, plus one.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The composite}
+
+Work with small idempotent-complete $k$-linear stable $\infty$-categories over a field. Functors are exact and linear. Right $t$-exact means preserving degrees $\le0$. Let $\B,\C$ be smooth proper. Fix functors and a natural transformation
+\[
+          \C\xrightarrow{F}\B\xrightarrow{G}\C,\qquad
+                 \eps\colon GF\longrightarrow\id_\C .
+\]
+Write $G^L,G^R$ for the left and right adjoints, and similarly for $F$. Use the same notation for extensions by filtered colimits. Our hypothesis is
+\begin{equation}\label{tc:detect}
+       M\in\Ind(\C),\quad \eps_M=0\text{ in }\pi_0\Map(GFM,M)
+                         \quad\Longrightarrow\quad M=0 .
+\end{equation}
+A section of $\eps$ suffices. The functors need not be adjoints. A finite test for \eqref{tc:detect} is given in Theorem~\ref{tc:finite}.
+
+\begin{mainthm}\label{tc:main}
+Assume \eqref{tc:detect}. Given a bounded $t$-structure on $\B$, there is a bounded $t$-structure on $\C$ for which $F$ and $G$ are right $t$-exact if and only if $FG$ is right $t$-exact on $\B$. It is unique, with
+\[
+  \boxed{\qquad
+       \C^{\le0}=F^{-1}(\B^{\le0}),\qquad
+       \C^{\ge0}=(G^R)^{-1}(\B^{\ge0}).
+         \qquad}
+\]
+Its heart is a Serre quotient of an abelian category with an exact faithful functor to $\B^\heart$. In particular noetherianity or finite length passes from the heart of $\B$ to that of $\C$.
+\end{mainthm}
+
+For $G\dashv F$ and the counit, \eqref{tc:detect} is conservativity of the extended $F$. In general the two halves can be detected by different functors. The proof passes to a gluing where a single right adjoint detects both halves.
+
+\begin{mainthm}\label{tc:geo}
+Let $\B=\Perf(T)$ for a smooth projective variety $T$, with the ordinary $t$-structure. Suppose \eqref{tc:detect} holds and $FG$ is right $t$-exact. Let $d$ bound the dimensions of the supports of all sheaves
+\[
+                          H^0(FG(V)),\qquad V\in\Coh(T).
+\]
+In characteristic zero $\C$ is geometric, and its rational diagonal factors through smooth projective varieties of dimension at most $d$. Thus its rational field length is at most $d+1$. Over a perfect field of characteristic $p>0$ the integral diagonal obstruction is killed by a power of $p$.
+\end{mainthm}
+
+Geometricity means admissibility in perfect complexes on a smooth projective scheme. The obstruction is the class of the diagonal in $K_0(\C^\op\otimes_k\C)$ modulo factorizations through such schemes \cite{Int}. The dimension bound is on the rational correspondences. In \S\ref{tc:pairs} we apply the result to a map of two families of objects of $\C$.
+\section{The gluing}
+
+Let $H=F^L$. The mate $c\colon G\to H$ of $\eps$ is the composite
+\[
+          G\longrightarrow GFH\xrightarrow{\eps H}H .
+\]
+Set $P=\cofib(c)$, with quotient map $u\colon H\to P$. Form the smooth proper gluing $\D$ of triples
+\[
+               (X,V,w\colon X\to PV),\qquad X\in\C,\quad V\in\B .
+\]
+Indeed the two components are smooth proper and the gluing bimodule is perfect. See \cite[\S2]{Int} for the mapping formula. Use the functors
+\[
+ \begin{array}{ll}
+ iX=(X,0,0),& q(X,V,w)=\fib(w),\\
+ jV=(PV,V,\id),& ZV=(HV,V,u_V).
+ \end{array}
+\]
+One has $i\dashv q$, and $\D/j\B\simeq\C$ by $q$, since the fiber of the projection $(X,V,w)\to jV$ is $i\fib(w)$. Put $R=Z^R$ and $A=FG$.
+
+\begin{lemma}\label{tc:glue}
+There are natural identifications
+\[
+          qZ=G,\qquad Ri=F,\qquad Rj=\id,\qquad
+                        RZ=\id\oplus A .
+\]
+The unit is the inclusion of the first summand. Condition~\eqref{tc:detect} is equivalent to $Z(\B)$ generating $\D$ up to summands.
+\end{lemma}
+\begin{proof}
+The first three formulas follow by taking fibers or mapping out of $ZV$. Apply $R$ to $iG\to Z\to j$. The unit splits $RZ\to Rj$, giving the last formula.
+
+In the Ind-completion put $M=\fib(w)$ and write $\partial\colon PV\to M[1]$ for the boundary. The triangle with terms $iM,(X,V,w),jV$ gives
+\[
+ R(X,V,w)\longrightarrow V
+        \xrightarrow{\ \lambda\ } FM[1],\qquad
+   \lambda\text{ adjoint to } HV\xrightarrow{u_V} PV\xrightarrow{\partial} M[1].
+\]
+The formula follows by precomposing the boundary $jV\to iM[1]$ with $ZV\to jV$.
+
+If $\lambda$ is invertible, identify $V$ with $FM[1]$ via $\lambda$. Then the counit $HFM[1]\to M[1]$ factors through $u_{FM[1]}$. Equivalently its composite with $c_{FM[1]}$ is zero. This composite is $\eps_{M[1]}$ by adjunction. Under \eqref{tc:detect} we get $M=V=0$.
+
+Conversely if $\eps_M=0$, choose the indicated factorization with $V=FM[1]$. Its second arrow $\partial$ gives a triple by putting $X=\fib(\partial)$. This triple is killed by $R$ and has image $M$ under $q$. Thus \eqref{tc:detect} is equivalent to conservativity of $R$ on $\Ind(\D)$, hence to generation by the compact objects $ZV$.
+\end{proof}
+\section{A finite test}
+
+Take a generator $E$ of $\C$ up to summands. Define in $\D$
+\begin{equation}\label{tc:sequence}
+       Y_0=iE,\qquad
+       Y_{n+1}=\cofib(ZRY_n\longrightarrow Y_n).
+\end{equation}
+The arrows inside the cofibers are the counits. Write $\Sc_\B$ for the Serre functor of $\B$.
+
+\begin{mainthm}\label{tc:finite}
+Suppose $A=FG$ preserves $\B^{\le0}$. Choose integers $a,b$ with
+\[
+                 FE\in\B^{\le b},\qquad
+                 \Sc_\B G^L E\in\B^{\ge a}.
+\]
+Put $m=\max(0,b-a+1)$. Then
+\[
+           \eqref{tc:detect}\qquad\Longleftrightarrow\qquad
+                     Y_0\longrightarrow Y_m\text{ is zero}.
+\]
+One may equivalently test $E\to qY_m$ in $\C$.
+\end{mainthm}
+\begin{proof}
+Applying $R$ to \eqref{tc:sequence} gives the cofiber of a split projection with kernel isomorphic to $A RY_n$, by Lemma~\ref{tc:glue} and the triangular identity. Thus the transitions become zero under $R$ and
+\[
+                         RY_n\simeq A^nFE[n].
+\]
+For $n\ge m$ we have
+\[
+ \Hom_\D(iE,ZRY_n)
+     =\Hom_\B(G^L E,A^nFE[n])
+     =\Hom_\B(A^nFE[n],\Sc_\B G^L E)^\vee=0 ,
+\]
+since $b-n<a$. Here $\Hom$ denotes $\pi_0$ of the mapping complex. Hence $\Hom(iE,Y_n)\to\Hom(iE,Y_{n+1})$ is injective from $m$ onwards.
+
+Under \eqref{tc:detect} the colimit of the $Y_n$ is zero by conservativity. Compactness of $iE$ gives vanishing of the composite at some stage, so injectivity gives it at $m$. Conversely if this composite is zero, $iE$ is a retract of its fiber, built by successive extensions of the $ZRY_n$. Hence $Z(\B)$ generates $i\C$, and also $j\B$ by the triangle $iG\to Z\to j$. Apply Lemma~\ref{tc:glue} and $i\dashv q$.
+\end{proof}
+
+At $m=1$ the test is just that $\eps_E\colon GFE\to E$ be a split epimorphism. Indeed $q$ applied to the counit on $iE$ gives $\eps_E$, directly from the mate formula. For larger $m$ the successive terms mapped into $qY_n$ are $G(FG)^nFE[n]$. Their attaching maps are supplied by \eqref{tc:sequence}.
+\section{The quotient heart}
+
+\begin{proof}[Proof of Theorem~\ref{tc:main}]
+The necessity is immediate. Assume \eqref{tc:detect} and that $A$ preserves the aisle. We first give $\D$ the bounded $t$-structure detected by $R$.
+
+Extend the $t$-structure of $\B$ to $\Ind(\B)$ by generating the aisle under colimits and extensions from $\B^{\le0}$. It restricts to the original one by orthogonality. On $\Ind(\D)$ generate the aisle in the same manner from $Z(\B^{\le0})$ \cite[Proposition 1.4.4.11]{HA}. Since $RZ=\id\oplus A$, $R$ preserves the aisle. The strictly positive half is detected by $R$ by adjunction. Thus $R$ is $t$-exact and detects both halves by Lemma~\ref{tc:glue}.
+
+If $RY$ is compact then $\Map(ZV,Y)$ is perfect over $k$ for $V\in\B$. Generation gives this for all compact sources in $\D$. Smoothness of $\D$ implies compactness of $Y$ by applying a finite construction of the diagonal from exterior products. Thus truncations in $\Ind(\D)$ preserve $\D$ and the restricted $t$-structure is bounded. On its heart $R$ is faithful and exact.
+
+The functor $j$ is fully faithful and $t$-exact since $Rj=\id$. We claim that $j(\B^\heart)$ is Serre in $\D^\heart$. For a monomorphism $Y\hookrightarrow jV$ in the heart, put $W=RY$. Consider
+\[
+                          iGW\longrightarrow ZW\longrightarrow jW .
+\]
+The composite $iGW\to ZW\to Y$ with the counit is zero after mapping into $jV$, by $qj=0$. It is already zero in $Y$, since $iGW$ lies in degrees $\le0$ by $RiG=A$, so maps from it to the heart factor uniquely on $\pi_0$ through its zeroth cohomology. Thus the counit factors through $jW\to Y$. Applying $R$ shows this last map is invertible, by the unit splitting. Closure under quotients now follows by full faithfulness and exactness. Closure under extensions follows from full faithfulness on degree-one maps.
+
+Consequently the quotient by $j\B$ carries a bounded $t$-structure with $q$ exact for it and with heart $\D^\heart/j(\B^\heart)$ \cite[\S2]{Loc}. In particular $i$, as the left adjoint of $q$, is right $t$-exact. So are $F=Ri$ and $G=qZ$. Chain conditions on $\B^\heart$ pass to $\D^\heart$ via $R$ and then to the quotient.
+
+For uniqueness take any such $t$-structure on $\C$. If $FX\in\B^{\le0}$, put $Y=\tau^{\ge1}X$. Right $t$-exactness gives $FY\in\B^{\le0}$ and $G^R Y\in\B^{\ge1}$. Thus the mate $FY\to G^R Y$ of $\eps_Y$ vanishes and $Y=0$. If $G^RX\in\B^{\ge0}$, take $Y=\tau^{\le-1}X$ instead. Then $FY\in\B^{\le-1}$ and $G^RY\in\B^{\ge0}$, giving the same conclusion. This proves both formulas.
+\end{proof}
+\section{Dimension of the intermediates}
+
+\begin{proof}[Proof of Theorem~\ref{tc:geo}]
+Set $\cH=\D^\heart$ and let $\cH_e$ consist of $Y$ with $\dim\supp RY\le e$. The quotient $\cH\to\C^\heart$ is essentially surjective on $\cH_d$. In fact take $W=RY$ and the map
+\[
+                     H^0(iGW)\longrightarrow Y
+\]
+from the proof of Theorem~\ref{tc:main}. Its source belongs to $\cH_d$ by the hypothesis on $H^0(AW)$. Its cokernel is a quotient of $jW$, since $H^0(ZW)\to Y$ is epic by the unit splitting. Thus the image is in $\cH_d$ and has the same image as $Y$ in $\C^\heart$. By the description of morphisms in a Serre quotient this identifies
+\[
+                 \C^\heart\simeq\cH_d/(\cH_d\cap j(\B^\heart)).
+\]
+
+For $0\le e\le d$, taking the stalks of $RY$ at the points $\eta$ with $\dim\overline{\{\eta\}}=e$ gives an exact faithful functor from $\cH_e/\cH_{e-1}$ to the direct sum of the categories of finite length $\OO_{T,\eta}$-modules. Indeed only the generic points of the $e$-dimensional components contribute, the common kernel upstairs is $\cH_{e-1}$, and one tests faithfulness on images. Each layer has finite length objects.
+
+For a simple in a layer its endomorphism division ring $D$ acts on a nonzero residue vector space at some $\eta$. It is finite over its center $K$, with $\trd_k K\le e$. To see this, take a minimal nonzero invariant subspace over an algebraic closure of $k(\eta)$. The center acts by scalars, embedding $K$ in this field. Scalar extension of $D$ along the embedding is simple and hence acts faithfully \cite[Lemma 2.1]{PV}. The same division rings suffice after passing to $\C^\heart$, since a Serre quotient of a length category retains the surviving simples with unchanged endomorphism rings.
+
+Refine the filtration by its simples and apply \cite[Theorem B]{Loc} to $\C^\op$ and $\C$. This proves the integral assertion after inverting the exponential characteristic, by \cite[Theorem 2.1]{Int}. We give the dimension check rationally in characteristic zero.
+
+The proof of \cite[\S2]{Loc} permits a dimension bound on all the intermediates. At a localization it lifts the two classes on each fixed smooth projective variety using vanishing of the preceding $K_{-1}$ with its coefficients. It therefore suffices to check the bound for pairs of division rings $D,E$ of the layers, with $D$ as above. By continuity descend $D$ and the given class in $K_0(D\otimes_k E)$ to a central division algebra $D_0$ over a finitely generated subfield $K_0\subset K$, using structure constants in a basis. We have $\trd_k K_0\le d$.
+
+Choose a finite splitting field $L/K_0$. Extending scalars and restricting back multiplies the class by $[L:K_0]$. Over $L$ use the matrix equivalence to reduce to $K_0(L\otimes_k E)$. The commutative case of \cite[\S3]{Loc} uses just a smooth projective variety with function field $L$. The first coefficient is the graph of the generic point, and the second extends the given module with $E$-action from that point. Return by the matrix equivalence and restriction of scalars on the first coefficient, then divide by $[L:K_0]$. This keeps the dimension at most $d$. The field length bound follows by the support filtration of \cite[Proposition 3.1]{FM}.
+\end{proof}
+
+If $H^0(FG)$ vanishes on the whole heart, the preceding argument gives $\C=0$. For a closed immersion of smooth projective varieties $h\colon X\to T$, take $F=h_*$ and $G=h^*$. The counit satisfies \eqref{tc:detect}, and $H^0(FG)$ is ordinary restriction to $X$ followed by pushforward. The bound uses $\dim X$ even if the codimension in $T$ is large.
+\newpage
+\section{A map of families}\label{tc:pairs}
+
+Let $\sG\to\sH$ be a morphism between two families of objects of $\C$ over $T$, that is, a map in $\C_T=\C\otimes_k\Perf(T)$. Write
+\[
+          F_{\sH}(X)=\Map_{\C_T}(\sH,X_T)
+\]
+for the relative mapping complex on $T$, and similarly for $\sG$.
+
+\begin{corollary}\label{tc:pair}
+Suppose the map $F_{\sH}(M)\to F_{\sG}(M)$ is nonzero for every nonzero $M\in\Ind(\C)$. If
+\begin{equation}\label{tc:codim}
+       \codim_{T_{\kappa(x)}} \{y\mid\Ext^i(\sH_x,\sG_y)\ne0\}\ge i
+                           \qquad (i>0)
+\end{equation}
+for every closed $x\in T$, the conclusions of Theorems~\ref{tc:main} and~\ref{tc:geo} hold with $F=F_{\sH}$ and $G^R=F_{\sG}$. In Theorem~\ref{tc:finite} one may take
+\[
+       b=\max\{i\mid\Ext^i(\sH_x,E)\ne0\},\qquad
+      -a=\max\{i\mid\Ext^i(E,\sG_x)\ne0\}
+\]
+over closed $x$, with the objects extended to $\kappa(x)$. Any upper bound works for an empty set.
+\end{corollary}
+\begin{proof}
+Take $G(V)=R\Gamma(T,\sG\otimes V\otimes\omega_T^\bullet)$, with $\omega_T^\bullet$ the dualizing complex, and the same formula with $\sH$ for $H$. The given map induces $c\colon G\to H$ and hence $\eps$. The nonvanishing assertion is \eqref{tc:detect} by adjunction.
+
+The right adjoint of $F_{\sH}G$ has kernel on $T\times T$ given by
+\[
+                     \Map(p_1^*\sH,p_2^*\sG)^\vee ,
+\]
+using relative maps. By \eqref{tc:codim} its restriction to each fiber of $p_1$ has no negative cohomology, by the codimension criterion on the regular fiber. Tensoring with any $p_1^*V$ for $V$ coherent retains the bound by the fiberwise argument of \cite[\S4]{PV}. Pushforward by $p_2$ then preserves the bound. This proves right $t$-exactness of $F_{\sH}G$.
+
+Finally $\Sc_\B G^L E=G^R\Sc_\C E$, whose fibers are the duals of $\Map(E,\sG_x)$. Use the fiber bounds for perfect complexes.
+\end{proof}
+
+\begin{example}
+The second step of Theorem~\ref{tc:finite} can be necessary. Take $\C$ to be the bounded derived category of finite dimensional representations of $1\to2$, with $P$ the sum of the two indecomposable projectives. Use $T=\Spec k$ and the inclusion $P\to P\oplus P[-1]$. The induced projection on complexes of maps is nonzero on every nonzero Ind-object since $P$ generates. Condition~\eqref{tc:codim} holds. For $E$ the sum of the two simples one has $b=0$ and $a=-1$. The map $\eps_E$ is projective evaluation with an additional zero summand. It has no section since one of the simples is nonprojective. Thus the first transition is nonzero and the twofold composite is zero.
+\end{example}
+\begin{thebibliography}{Loc}
+\bibitem[FM]{FM} \emph{Field motives and the integral diagonal}, preliminary manuscript 134.
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[Loc]{Loc} \emph{Geometricity by localization at simple objects}, preliminary manuscript 11.
+\bibitem[PV]{PV} \emph{Generic vanishing for a spanning family}, preliminary manuscript 131.
+\end{thebibliography}
+\end{document}

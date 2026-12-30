@@ -1,0 +1,861 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Excluding a logarithmic point}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\tor}{\operatorname{tor}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sq}{\mathsf{S}}
+\newcommand{\gd}{\mathsf{D}}
+\newcommand{\gq}{\mathsf{Q}}
+\newcommand{\gc}{\mathsf{C}}
+\newcommand{\gi}{\mathsf{I}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\cl}{\operatorname{cl}}
+\title[Excluding a logarithmic point]{Excluding a logarithmic point}
+\hypersetup{pdftitle={Excluding a logarithmic point}}
+\date{}
+\thanks{Preliminary manuscript. The proof of the local assertion is given in full here. The application to spherical objects also uses the companion papers on pencils and gluing.}
+\begin{document}
+\begin{abstract}
+We propose a proof that a smooth linear category proper over the affine line, with split generic fiber and relative Serre pairing, cannot have the supertrace divided by the coordinate as its pairing on the punctured line. We assume the characteristic is different from two. A periodic row resolution forces arbitrarily large collections of objects with torsion-free maps. We separate parts of a Verdier quotient by natural endomorphisms and use the original generator to bound the total kernel of the maps to a singularity category. On a part where the kernel vanishes, a second matrix order gives incompatible parity conditions. Over the complex numbers the result, together with the pencil construction, would imply that a spherical object in Calabi--Yau dimension one has nonzero Hochschild character.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field of characteristic different from two. Set
+\[
+            R=k[t],\qquad L=k[t,t^{-1}],\qquad
+                  D=k[[t]],\qquad F=k((t)).
+\]
+We work with small idempotent-complete stable $\infty$-categories, exact functors, and $E_1$-algebras in modules. For the formalism of modules and exact functors see \cite{HA}. We use cohomological grading and write $\HH_i=\pi_i\HH$. Tensor products and operations on complexes are derived, with ordinary graded module calculations indicated explicitly. A subscript denotes extension of scalars.
+
+\begin{mainthm}\label{nl:main}
+There is no $R$-algebra $A$ satisfying all three conditions below.
+\begin{enumerate}
+\item $A$ is perfect over $R$ and smooth over $k$.
+\item There is an $L$-linear equivalence $\Perf(A_L)\simeq\Perf(L)$.
+\item There is an equivalence $A\simeq\Map_R(A,R)$ of $A^\op\otimes_k A$-modules which gives the pairing
+\[
+                          (f,g)\longmapsto\str(fg)/t
+\]
+on graded maps under the equivalence in \textup{(ii)}.
+\end{enumerate}
+\end{mainthm}
+
+Smoothness here means perfection of the diagonal over $A^\op\otimes_k A$. The duality in (iii) is required on $k$-linear bimodules. In particular the theorem rules out a nondegenerate class in $\HH_1(A/k)$ restricting to $\dt/t$. We give the deduction in Section~\ref{nl:local}. Using the companion results \cite{Pen,GR} this gives the following application.
+
+\begin{mainthm}\label{nl:app}
+Let $\C$ be smooth proper over $\CC$ with Serre functor $[1]$. If $\Map_\C(x,x)\simeq\CC\oplus\CC[-1]$, then
+\[
+                           \ch(x)\ne0\quad\text{in }\HH_0(\C).
+\]
+\end{mainthm}
+
+Indeed one can work in the indecomposable factor containing $x$. If the character vanished, \cite[Theorem C]{GR}, using \cite{Pen}, would give an algebra as in Theorem~\ref{nl:main} with a nondegenerate class as above. The application excludes one possible source of nonzero negative $K$-theory. It does not give vanishing of negative $K$-theory in general.
+
+\subsection{The two matrix orders}
+For the rest of the proof of Theorem~\ref{nl:main} we assume the algebra exists and extend the ground field to its algebraic closure. Smoothness, the pairing and the equivalence persist, so $k$ is now algebraically closed. In the completion at zero, every indecomposable meeting the generic fiber has just two generic lines of opposite parity. The lines in a finite collection of such objects are ordered. The image of the maps on generic fibers is a matrix order given by this ordering with the two diagonal entries of each object identified modulo $t$. The whole space of maps can also contain torsion.
+
+First we construct arbitrarily large finite collections $P$ with no such torsion between any two members. A row of the order for $P$ gives an object in a singularity category, with a nonzero even period. This object tests the whole completed category and kills $P$. An even torsion self-map acts by zero if the test has rank at most one in each parity. The cofiber then allows a minimization argument. We can arrange that the pairs of lines of different members of $P$ lie in disjoint intervals.
+
+Consider the Verdier quotient by $P$. Certain natural endomorphisms distinguish all but a bounded number of these intervals. We compare the quotient with the singularity category by restricting maps to $P$. The kernel on the endomorphisms of a fixed generator is bounded independently of $P$. This leaves a nonzero factor on which the endomorphisms of the image of the generator inject into matrices over a graded Laurent algebra. A dimension identity gives a second matrix order. Finite rank of an Euler pairing permits choosing the factor so that no two pairs of lines in this second order alternate. A row now gives an object of rank one in the singularity category, although all objects of the factor have even rank.
+
+Several ingredients were obtained separately in \cite{RL,Ord,Co,Ne,Pr}. We include their proofs in the form needed below. The periodic test here is defined directly in a quotient of a module category.
+\section{The local setting and a compactification}\label{nl:local}
+
+Write $\A=\Perf(A)$, $\B=\Perf(A_D)$ and
+\[
+         H(x,y)=\Ext^\bullet_\B(x,y),\qquad
+         l(x,y)=\length_D\big(\tor_D H(x,y)\big),\qquad
+         V_x=H^\bullet(x_F).
+\]
+We use the given equivalence on the generic fiber. For $R$-modules write $(-)^\vee=\Map_R(-,R)$. We will also use the corresponding duality over $D$. Condition~(iii), by finite constructions in the two variables, gives an equivalence of $k$-linear bimodules on $\A$
+\begin{equation}\label{nl:pairs}
+              \Map_A(y,z)\simeq\Map_A(z,y)^\vee .
+\end{equation}
+At a fixed object in one variable this equivalence respects the action of its endomorphism algebra, in particular the action of $R$ from that variable. This gives an equivalence of $R$-modules on each pair. For a completed pair one can apply this to affine extensions and then tensor the individual mapping complexes with $D$, as explained below. We need no simultaneous identification of bimodules over the relative enveloping algebra.
+
+For the implication from an absolute class used in the introduction, let $A^!$ be the bimodule dual over $A^\op\otimes_k A$. Suppose given $A^!\simeq A[-1]$ by a class restricting to $\dt/t$. For a right $A$-module $M$ with a commuting $R$-action, perfect for this $R$-action, one has
+\[
+       \Map_{R\otimes_k A}(M,R\otimes_k A)
+                         \simeq A^!\otimes_A M^\vee .
+\]
+Indeed tensor a perfect resolution of the diagonal with $M$ and apply adjunction. The comparison on the free bimodule is duality for the perfect $R$-module $M$. Take $M=A$ with the extra action given by the coordinate. The left side is $A[-1]$ as a bimodule, by the resolution using the difference of the two coordinates. This proves \eqref{nl:pairs} for the generator, with both $A$-actions over $k$. The comparison is natural for the diagonal and thus can be computed on the free line under the equivalence over $L$. Pairing $\dt$ with the dual of the difference of coordinates gives $1$, up to the sign of that difference. Hence the pairing is multiplication divided by $t$ and on graded matrices is the supertrace divided by $t$. Absorb the common sign in the choice of the equivalence.
+
+\begin{lemma}\label{nl:ghost}
+Let $B$ be smooth over $k$ and suppose $H^*B$ is graded right noetherian. A module with finitely generated graded cohomology over $H^*B$ is perfect. There is a uniform bound on the number of layers of sums of shifts of $B$ needed, up to summands, to construct such a module.
+\end{lemma}
+\begin{proof}
+A map inducing zero on cohomology kills maps from any sum of shifts of $B$. A bound on the length of vanishing composites of such maps adds under extensions by the exact sequence of maps, and passes to summands. Tensor a finite construction of the diagonal with an arbitrary module. Since vector space complexes split, this gives one such bound $h$ for all modules, allowing arbitrary sums.
+
+For a module $X=X_0$ as in the statement take triangles
+\[
+             T_i\to X_i\to X_{i+1}\qquad(0\le i<h)
+\]
+with $T_i$ finite sums of shifts of $B$ mapping onto the cohomology. Noetherianity permits iteration. Then $X\to X_h$ is zero and its fiber contains $X$ as a summand. This fiber is built in $h$ layers using the $T_i$.
+\end{proof}
+
+The ring $H^*A$ is finite over $R$, so the lemma applies. We use the symmetric monoidal equivalence
+\begin{equation}\label{nl:patch}
+                 \Perf(R)\simeq\Perf(D)\times_{\Perf(F)}\Perf(L).
+\end{equation}
+Full faithfulness follows from the exact sequence for the scalars applied to maps. For essential surjectivity, split perfect complexes over the principal ideal domains into their graded cohomology. The two torsion parts extend by elementary divisors. A free lattice in a generic space with a chosen $L$-basis lies between $t^dD^r$ and $t^{-d}D^r$ for some $d$ and descends by using the same submodule of the finite quotient over $R$. This proves \eqref{nl:patch}. It gives gluing of $A$-actions on perfect underlying complexes, and the result over $R$ is perfect over $A$ by Lemma~\ref{nl:ghost}.
+
+In particular every object of $\B$ comes from $\A$. We choose free graded terms on the open in the given equivalence, identified on the generic fiber by a specified homogeneous basis. This extension will be denoted by $x_R$. A choice on the ordinary chart at infinity extending these free terms also gives an object $\widetilde x$ on a compactification $\C_+$ over the projective line.
+
+\begin{lemma}\label{nl:plus}
+The gluing $\C_+$ of $\A$ and $\Perf(k[t^{-1}])$ over $\Perf(L)$ is smooth proper over $k$. There is a uniform bound $b$ on the rank over $k$ of all finite matrices of Euler pairings in $\C_+$, using the image of the integer pairing in $k$.
+\end{lemma}
+\begin{proof}
+Choose a generator on the first chart whose restriction is a sum of free shifts containing a line. Use the completed free module extended with free generic terms. It generates, since vanishing of maps from it to a module can be tested on the faithfully flat cover by $D$ and $L$ where it generates. Use the same free terms on the ordinary chart. The two endomorphism algebras glue to a sheaf of algebras $\cR$ perfect over $\bbP^1$. Perfect modules glue by descent. In the category of quasi-coherent modules, $\cR$ and $\cR(-1)$ are compact generators by applying the same assertion for $\OO,\OO(-1)$ to the underlying complexes. A module perfect on each chart is compact by the finite gluing formula for maps. Thus the small gluing is $\Perf(\bbP^1,\cR)$.
+
+The global mapping complexes are perfect over $k$. The tensor product with the opposite is described by the sheaf $\cR^\op\boxtimes\cR$ on the square, by the four exterior generators and the formula for their maps. The diagonal is represented by the diagonal pushforward of $\cR$. It is perfect on each chart square by smoothness there and zero off the diagonal. This proves smoothness.
+
+Hochschild homology is finite-dimensional by smoothness and properness. The Euler form factors through the pairing on Hochschild homology induced by evaluation. Indeed the two identity classes map to the trace of the identity on the mapping complex, which is the Euler characteristic in $k$. This gives the bound.
+\end{proof}
+
+We use also the finite number
+\begin{equation}\label{nl:b1}
+      b_1=\dim_k\ker\big(\HH^1(\A/k)\to\HH^1(\Perf(L)/k)\big).
+\end{equation}
+The complex of maps from the diagonal to itself has finite cohomology over $R$ by the finite construction of the diagonal. Its localization is the corresponding complex over the open, by the same construction and extension of the diagonal under localization. This proves finiteness.
+\section{The order of the generic lines}\label{nl:order}
+
+The category $\B$ is Krull--Schmidt. Its degree-zero endomorphism rings are finite over $D$, hence complete with $t$ in the radical. Idempotents lift modulo $t$, and the reduction is finite-dimensional. Since idempotents split, each object is a finite sum of objects with local degree-zero rings, with uniqueness up to order and isomorphism.
+
+For all $x,y$ let $J(x,y)$ be the image of $H(x,y)$ on the generic fiber. Duality and the universal coefficient sequence over $D$ give
+\begin{align}
+     J(y,x)&=\{u\in\Hom_F^*(V_y,V_x)\mid
+                      \str(uv)\in tD\text{ for every }v\in J(x,y)\},\label{nl:J}\\
+  \tor_D H^i(y,x)&\simeq
+                   \Hom_D(\tor_D H^{1-i}(x,y),F/D).\label{nl:T}
+\end{align}
+In particular $l(x,y)=l(y,x)$. Fix the completed free generator $g$. Choose a graded lattice $L_g\subset V_g$ stable under $J(g,g)$ by taking the span of a homogeneous basis under this algebra. Put $L_x=J(g,x)L_g$. These are full lattices, preserved by maps, compatible with direct sums and scalar extension. By \eqref{nl:J},
+\begin{equation}\label{nl:sand}
+           t\Hom^*_D(L_x,L_y)\subset J(x,y)\subset\Hom_D^*(L_x,L_y).
+\end{equation}
+
+Here is a linear algebra fact we will use twice.
+\begin{lemma}\label{nl:flag}
+Let $V$ be a finite-dimensional graded vector space over $k$, and let $B$ be a graded subalgebra of $\End_k^*(V)$ containing the identity and equal to its own orthogonal complement for supertrace. In suitable homogeneous coordinates $B$ is block lower triangular with arbitrary entries strictly below the block diagonal. The diagonal blocks occur in pairs, identified up to shifts of odd degree, with equal matrices in a pair and independent matrices for different pairs.
+\end{lemma}
+\begin{proof}
+The radical is graded since it is stable under the grading torus. Each matrix algebra in the semisimple quotient has a homogeneous system of matrix units. For instance the grading torus acts on the factor by a cocharacter of the projective linear group, which lifts to a diagonal cocharacter after conjugation. In a graded composition series of $V$, a simple type $\alpha$ of dimension $r_\alpha$ therefore occurs $m_\alpha$ times up to shifts. Every type occurs by faithfulness, since an element acting by zero on the successive quotients acts strictly triangularly. Use a homogeneous splitting of the series and compatible coordinates.
+
+For a diagonal matrix unit the sum of its supertraces in these copies vanishes by pairing with the identity. In particular $m_\alpha\ge2$. With $m=\dim V$ we get
+\[
+ \frac{m^2}2=\dim B\le
+ \frac{m^2-\sum_\alpha m_\alpha r_\alpha^2}2+\sum_\alpha r_\alpha^2
+ \le\frac{m^2}2.
+\]
+All multiplicities are two, and the triangular bound is attained. The shifts in the two copies differ by an odd integer since $2\ne0$ in $k$.
+\end{proof}
+
+\begin{proposition}\label{nl:lines}
+Every indecomposable $x$ with nonzero generic fiber has exactly two generic lines, in degrees of opposite parity. The individual lines of a set of such indecomposables, distinct up to isomorphism and shift, admit a linear ordering with the following property. In their lattice frames the matrices of $J$ between the objects have arbitrary entries in $D$ from earlier to later positions and in $tD$ in the other direction. In each object the two diagonal entries agree modulo $t$. These are all the conditions.
+\end{proposition}
+\begin{proof}
+Reduce $J(x,x)$ in $\End_k^*(L_x/tL_x)$. Equations \eqref{nl:J} and \eqref{nl:sand} give the hypothesis of Lemma~\ref{nl:flag}. For an indecomposable the degree-zero part is local, so the diagonal has only one pair of blocks of size one. Indeed any further type or larger size gives a nontrivial homogeneous diagonal projector of degree zero.
+
+Apply the same calculation to a finite sum. Split the composition series compatibly with the projectors onto the summands. On paired blocks choose matching homogeneous bases adapted to the projectors. Each summand selects one coordinate in both copies of a simple type, since it has total dimension two. If two summands shared a type, simultaneous matrix units between those coordinates would lift to maps in opposite degrees giving inverse composites on the diagonal coordinates. These composites are units by locality. This gives an isomorphism up to shift, contrary to the assumption.
+
+Thus all positions are distinct and each comparison is intrinsic to the two positions, by the given lattices. Since the two degrees within one object are distinct, the lines are homogeneous coordinates without mixing. The orders on finite sums are compatible, proving the assertion.
+\end{proof}
+
+Write $\nu(a,b)=0$ for $a<b$ and $1$ for $a>b$, at distinct positions. We also use the cyclic order obtained by returning from the last to the first position. Going from $a$ to $b$ by the entry $t^{\nu(a,b)}$ will be called using the primitive entry. Use the lattice frames for all patching as in Section~\ref{nl:local}. The Euler pairing on two distinct objects as in Proposition~\ref{nl:lines} then satisfies
+\begin{equation}\label{nl:euler}
+ \chi(\widetilde x,\widetilde y)
+ = \sum_{\substack{a\ \mathrm{of}\ x,\ b\ \mathrm{of}\ y\\ a<b}}
+               (-1)^{d_b-d_a}
+      +\sum_j(-1)^j\length_D(\tor_D H^j(x,y)),
+\end{equation}
+where $d_a$ denotes the degree at $a$. Indeed the torsion-free quotients of the sheaves of maps have terms $\OO(-\nu(a,b))$ in the indicated degrees. The two signs within one object are opposite. If $l(x,y)=0$, the value is consequently zero for nonalternating pairs and $1$ or $-1$ for alternating pairs.
+\section{Finiteness at bounded torsion length}\label{nl:bounded}
+
+\begin{proposition}\label{nl:finite}
+For the completed free generator $g$ and any integer $c$, only finitely many indecomposables $x$ with $V_x\ne0$ and $l(g,x)\le c$ occur up to isomorphism and shift.
+\end{proposition}
+\begin{proof}
+We first bound degrees. By patching and Lemma~\ref{nl:ghost} every object of $\B$ is a summand of an extension of at most $h$ layers of finite sums of shifts of $g$, with $h$ independent of the object. Choose $d\ge1$ bounding the absolute degrees of $H(g,g)$. For $x=x_0$ choose triangles
+\[
+                   T_j\to x_j\to x_{j+1},\qquad 0\le j<h,
+\]
+where the first map uses finite $D$-generators of $H(g,x_j)$. Thus the composite $x\to x_h$ vanishes by the layer bound. The indices $a$ of summands $g[-a]$ in $T_j$ are within $j(d+1)$ of the support of $H(g,x)$ by the cohomology sequences.
+
+A gap larger than $(2h+3)(d+1)$ between consecutive occupied degrees separates all the layers into two parts with no maps in degree zero or one between parts in either direction. The iterated extension giving the fiber of $x\to x_h$ splits by parts, and so does the projector onto $x$. The bounds on degrees imply that maps from $g$ into either part miss the occupied degrees on the opposite side. This contradicts indecomposability. Since at most $2\dim_F V_g+c$ degrees are occupied, the whole range of $H(g,x)$ is bounded up to translation. So are the two generic degrees by base change.
+
+Use the compactification of Lemma~\ref{nl:plus} and let $p=\widetilde g\oplus\widetilde g(-1)$. This is a generator, as can be checked by taking the sheaf of maps out of $\widetilde g$, then restricting to the ordinary and completed charts. For $\widetilde x$ the torsion-free quotients of the cohomology sheaves of maps from $\widetilde g$ lie between $\OO(-1)^r$ and $\OO^r$ in each degree by \eqref{nl:sand}, where $r$ is the corresponding generic rank. The quotient between these bounds has length $r$. Thus both the dimensions and the degree range of maps from $p$ to $\widetilde x$ are bounded.
+
+Such objects in a smooth proper category are covered by finitely many finite type families. Indeed a finite construction of the diagonal from $p^\op\boxtimes p$ exhibits each as a summand of an iterated extension of bounded length with layers taken from a fixed finite list of sums of shifts of $p$. Parametrize successive maps by stratifying the base so the cohomology of the perfect complexes of maps consists of vector bundles commuting with base change. On affine pieces of the total spaces lift universal cohomology classes and take cofibers. At the last step impose the idempotent equation on degree-zero endomorphisms and split the resulting projector on affine pieces.
+
+To finish, one family has only finitely many indecomposable completed restrictions meeting the generic point. Here we count a member only if its restriction is itself indecomposable. We recall the argument. On each affine piece the affine-chart complexes of maps are perfect over the polynomial ring over the base. Stratify by generic flatness and noetherian induction, forming the complexes anew on each remaining closed part, so their cohomology and its reduction modulo $t$ are flat over the stratum. The degree-zero rings of maps modulo $t$ now form finite-dimensional families compatible with geometric fibers. Indecomposability and isomorphism on completion are constructible by the idempotent and inverse equations modulo $t$ and lifting over the complete local ring. For isomorphisms use the same argument over the product of parameter spaces. Generic graded dimensions are constructible by taking ranks of polynomial matrices over the function field in $t$.
+
+On an integral stratum of fixed generic degrees compare the two objects at the geometric generic point of the product of the stratum with itself. The transposition extends to the algebraic closure of its function field. It interchanges the two isomorphism classes and preserves the comparison of their lower lines from Proposition~\ref{nl:lines}. Indeed the lattice of $g$ is fixed and all other lattices were defined by images of maps. Extension of the coefficient field to an algebraic closure preserves the computations by flatness and reduction modulo $t$. If the two classes were different the strict comparison would be reversed. Thus the isomorphism locus contains a dense open. Slicing at a suitable $k$-point of one factor gives one fixed restriction on a dense open of the other. Noetherian induction proves finiteness.
+\end{proof}
+
+We also record a length estimate. For a cofiber sequence
+$x\xrightarrow{f}y\to c$ in $\B$ with $f$ zero generically, one has
+\begin{equation}\label{nl:length}
+ l(p,c)\le l(p,x)+l(p,y)-\length_D\im H(p,f).
+\end{equation}
+Indeed the image is torsion. Use subadditivity on the exact sequence with the cokernel and shifted kernel on either side of $H(p,c)$. In particular, if $l(P,P)=0$, any object becomes one with $l(P,-)=0$ by successively taking cofibers of torsion maps from shifts of $P$. At each step choose a nonzero such map, so that $l(P,-)$ decreases by testing on the identity. These operations do not change the object in the Verdier quotient by $P$.
+\section{The quotient and the singularity category}\label{nl:quotient}
+
+Let $P$ be a nonempty finite sum of indecomposables meeting the generic fiber, distinct up to shift, with $l(P,P)=0$. Denote by $P_R$ its fixed extension. Set
+\[
+ E=\End_A(P_R),\qquad
+ \cQ=(\A/\thick(P_R))^\natural,\qquad
+ \cS=\big(\Mod_R^{\rm perf}(E)/\Perf(E)\big)^\natural .
+\]
+The superscript in $\Mod_R^{\rm perf}(E)$ means perfect over $R$. The superscript $\natural$ means idempotent completion. Restriction $N_y=\Map_A(P_R,y)$ induces an exact functor $\cQ\to\cS$. Here and below we write $y,z$ for the affine objects in formulas over $A$, and use their completed names when the extensions are understood.
+
+For each pair introduce the mapping complexes
+\[
+\begin{array}{ll}
+ \gc(y,z)=\Map_A(y,z), & \gd(y,z)=\Map_E(N_y,N_z),\\
+ \gq(y,z)=\Map_{\cQ}(y,z), & \sq(y,z)=\Map_{\cS}(N_y,N_z),\\
+ \gi(y,z)=N_z\otimes_E\Map_A(y,P_R).
+\end{array}
+\]
+We write superscripts for cohomology. We use the following diagram of cofiber sequences.
+\begin{equation}\label{nl:diagram}
+\begin{array}{ccccc}
+ \gi(y,z)&\longrightarrow&\gc(y,z)&\longrightarrow&\gq(y,z)\\
+ \big\Vert&&\big\downarrow&&\big\downarrow\\
+ \gi(y,z)&\longrightarrow&\gd(y,z)&\longrightarrow&\sq(y,z).
+\end{array}
+\end{equation}
+
+\begin{proposition}\label{nl:quot}
+The diagram \eqref{nl:diagram} is natural. The category $\cQ$ is smooth over $k$ and is also the idempotent-completed quotient of $\B$ by $P$. There is an exact triangle of $k$-complexes
+\begin{equation}\label{nl:dualq}
+      \gq(y,z)\longrightarrow\sq(y,z)
+                    \longrightarrow\gq(z,y)^\vee[1].
+\end{equation}
+For each fixed $G\in\A$ one has
+\begin{equation}\label{nl:budget}
+ \dim_k\ker\big(\gq^\bullet(G,G)\to\sq^\bullet(G,G)\big)
+                             \le l(G_D,G_D).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For the first row pass to ind-objects. The projection onto the localizing subcategory generated by $P_R$ is $N_z\otimes_E P_R$, by adjunction and compactness. Its cofiber in $z$ is local. Applying maps from $y$ gives the row. This argument computes the small quotient since maps to a presentable stable category killing $P_R$ extend uniquely to colimit-preserving functors killing its localizing subcategory. For the second row apply the same argument to the small category of modules perfect over $R$ with the object $E$. The relative duality gives
+\[
+       \Map_E(N_y,E)\simeq N_y^\vee\simeq \Map_A(y,P_R).
+\]
+In detail, the first identification uses $E\simeq E^\vee$ as a $k$-linear bimodule by restriction, followed by tensor--Hom adjunction. The comparison from $\Map_A(y,P_R)$ to $\Map_E(N_y,E)$ is composition. After the first identification it is \eqref{nl:pairs} with target $P_R$. This follows by naturality in the source, or by evaluating the natural transformation at $P_R$ on the identity. In particular the comparison is an equivalence. Applied in the first terms of the two localization sequences this gives the diagram.
+
+Restriction from $\gc(y,z)$ to $\gd(y,z)$ is dual over $R$ to the evaluation from $\gi(z,y)$ to $\gc(z,y)$. Under
+\[
+ \gd(y,z)\simeq
+       \Map_R(N_y\otimes_E\Map_A(z,P_R),R)
+\]
+the assertion follows by fixing $z$ in \eqref{nl:pairs}. More precisely, for the left module $M(-)=\Map_A(z,-)$ its dual $M^\vee$ is a right module on $\A$. Restriction of maps from the representable of $y$ to $M^\vee$ is
+\[
+           M(y)^\vee\to\Map_E(N_y,M(P_R)^\vee)
+                      \simeq (N_y\otimes_E M(P_R))^\vee ,
+\]
+which is the dual of the module action. Use \eqref{nl:pairs} to identify $M^\vee$ with the representable of $z$. No perfection of $N_y$ over $E$ is used. This proves \eqref{nl:dualq} by comparing the cofibers. The right square of \eqref{nl:diagram} is cartesian. A class in the kernel in \eqref{nl:budget} therefore lifts to $\gc^\bullet(G,G)$ with zero image in $\gd^\bullet(G,G)$. Its restriction to the open vanishes. Indeed the zero map on $N_G$ remains zero after extension to $L$, and restriction to $P_L$ is fully faithful since $P_L$ generates. This bounds the kernel by the indicated torsion.
+
+The cohomology of $\gq(y,z)$ is $t$-power torsion by the first row, since $P_R$ generates after inverting $t$. Thus flat extension to $D$ preserves these cohomology groups, even without finite generation. The first row commutes with this extension. Essential surjectivity before taking summands follows by patching. Finally extension of the original diagonal along the quotient is the new diagonal. Indeed restriction on module categories from the quotient is fully faithful by the universal property. In terms of generator algebras the multiplication from the relative tensor square of the quotient algebra to itself is therefore an equivalence. Extension carries perfect bimodules to perfect bimodules, proving smoothness.
+\end{proof}
+
+We use \eqref{nl:diagram} over $R$, avoiding any base change requirement on the unbounded complex $\gd$. The category $\cQ$ is generated by the images of indecomposables with $l(P,y)=0$ by \eqref{nl:length}. More precisely every object is a summand of a finite sum of such images.
+\section{Rows and their periods}\label{nl:rows}
+
+In this section we use the order of Proposition~\ref{nl:lines} for the $m$ lines of $P$. Write $d_i$ for their degrees and $\tau$ for the pairing. In the lattice frames the graded algebra of $E$ is
+\begin{equation}\label{nl:B}
+ B=\big\{(b_{ij})\in\Mat_m(R)\mid
+       b_{ij}\in tR\ (j>i),\quad b_{ii}\equiv b_{\tau i,\tau i}\pmod t\big\}.
+\end{equation}
+Indeed the cohomology is torsion-free and has these lattices at zero, and is the full matrix algebra over $L$. The degree of $E_{ij}$ is $d_i-d_j$.
+
+Use graded right modules and let braces add the indicated integer to degrees. Put
+\[
+ W_i=(R^i,tR^{m-i}),\quad
+ e_i=E_{ii}+E_{\tau i,\tau i},\quad
+ \sigma i=\tau i-1\pmod m,\quad \delta_i=d_{\tau i}-d_i .
+\]
+Positions are represented by $1,\ldots,m$. Column $j$ in the row $W_i$ has degree $-d_j$. There is an exact sequence
+\begin{equation}\label{nl:res}
+ 0\longrightarrow W_{\sigma i}\{\delta_i\}
+      \longrightarrow e_iB\{-d_i\}\longrightarrow W_i\longrightarrow0 .
+\end{equation}
+Project to row $i$. The kernel is row $\tau i$ with its diagonal entry in $tR$, where for $\tau i=1$ the inclusion uses multiplication of $W_m$ by $t$.
+
+The following lifting criterion will be used again for an order with a graded variable. For an algebra $T$ over $k$ let $B'=H^*T$. Suppose a graded module $V$ has a projective resolution given by
+\[
+          0\longrightarrow V_{n+1}\longrightarrow Q_n
+                       \longrightarrow V_n\longrightarrow0,\quad V_0=V,
+\]
+with the $Q_n$ finitely generated graded projective. Use ordinary graded module maps of internal degree $a$ in $\Ext^{n,a}_{B'}$.
+
+\begin{lemma}\label{nl:lift}
+If $\Ext^{n,2-n}_{B'}(V,V)=0$ for $n\ge3$, then $V$ is the cohomology of a right $T$-module.
+\end{lemma}
+\begin{proof}
+Lift the projectives to summands $\widetilde Q_n$ of finite sums of shifts of $T$. Maps from them are detected and realized on cohomology. Start with $X_0=\widetilde Q_0$ with cohomology mapping onto $V$ and kernel $V_1$. Suppose $H^*X_p$ has a chosen submodule $V_{p+1}[p]$ with quotient $V$. Use the projective surjection to this submodule to form
+\[
+                 \widetilde Q_{p+1}[p]\to X_p\to X_{p+1}.
+\]
+Then
+\[
+                 0\to V\to H^*X_{p+1}\to V_{p+2}[p+1]\to0 .
+\]
+This splits since its class belongs by dimension shifting to
+$\Ext^{p+3,-p-1}_{B'}(V,V)$. Choose a splitting. The maps on cohomology from one step to the next factor by the projection to $V$ and inclusion from $V$. The colimit realizes $V$.
+\end{proof}
+
+Choose a cycle $C$ of $\sigma$ of length $h$. Use $i_p=\sigma^p i_0$ starting at $i_0\in C$, and set
+\[
+       s_p=\sum_{0\le j<p}\delta_{i_j},\qquad
+       w_p=p-s_p,\qquad w=w_h=\sum_{i\in C}(1-\delta_i).
+\]
+Every $w_p$ is even. We consider cycles satisfying
+\begin{equation}\label{nl:good}
+                  w\ge h\quad\text{or}\quad h=1
+                       \ \text{with } w\ne0.
+\end{equation}
+There is always a cycle with $w\ge h$, since the weights sum to $m$ and so do the lengths.
+
+\begin{lemma}\label{nl:row}
+For such a cycle the row $W=W_{i_0}$ has a lift $N$ to a right $E$-module, unique up to equivalence. There is a map $\zeta:N\to N[w]$ with perfect fiber. Put $K=k[\zeta,\zeta^{-1}]$ with $|\zeta|=w$. Then
+\[
+             \Ext^\bullet_{\cS}(N,N)=K,\qquad
+             \Ext^\bullet_E(N,N)\longrightarrow K
+\]
+has image $k[\zeta]$ and kernel $tR$ in degree zero.
+\end{lemma}
+
+\begin{proof}
+In \eqref{nl:res} use $Q_p=e_{i_p}B\{s_p-d_{i_p}\}$ and $V_p=W_{i_p}\{s_p\}$. To compute $\Ext^{p,*}_B(W,W_j)$ for $p>0$, take maps on $V_p$ modulo those extending to $Q_{p-1}$. Temporarily omitting shifts, all maps from $W_a$ to $W_j$ are scalars over $R$ for $a\le j$ and multiples of $t$ otherwise. Indeed over $L$ they are scalars by the matrix units and one compares the two lattices. For $a=i_p$, maps extending to the preceding projective have scalars in $R$ for $a<j$ and in $tR$ otherwise. Restriction uses the entry in column $a+1$, with $t$ times the first entry for $a=m$. Thus
+\begin{equation}\label{nl:ex}
+        \Ext^{p,*}_B(W,W_j)=
+         \begin{cases} k\ \text{in internal degree }-s_p& i_p=j,\\
+                       0 & i_p\ne j .
+         \end{cases}
+\end{equation}
+For $j=i_0$ these terms have total degrees $(p/h)w$ at positive multiples of $h$. None has total degree two at $p\ge3$ under \eqref{nl:good}. Apply Lemma~\ref{nl:lift}.
+
+For uniqueness lift the projection from $Q_0$ to a map from $X_0$ to any other lift. At step $p$ the map on $\widetilde Q_{p+1}[p]$ is zero since on cohomology it factors through $V_{p+1}[p]$. A nonzero map from this module to $W$ in degree zero would require $s_{p+1}=p$ by the scalar calculation, impossible by parity. Choosing the successive nullhomotopies gives an equivalence on the colimit.
+
+Take fibers of projective surjections starting at $N_0=N$ to obtain
+\[
+       N_{p+1}\to \widetilde Q_p\to N_p\to N_{p+1}[1],
+                     \qquad H^*N_p=V_p.
+\]
+Uniqueness gives $N_h\simeq N[-s_h]$, and composing the connecting maps gives $\zeta$ with perfect fiber. The fibers of $N\to N_p[p]$ filter $N$ exhaustively, with layers $\widetilde Q_p[p]$. Indeed $w_{p+h}=w_p+w$ escapes in one direction. After mapping to a module $N'$ of bounded cohomology, only finitely many layers contribute in any given degree or either adjacent degree. The resulting spectral sequence
+\begin{equation}\label{nl:spec}
+      \Ext_B^{p,a}(W,H^*N')\ \Longrightarrow\ \Ext_E^{p+a}(N,N')
+\end{equation}
+therefore converges for either sign of $w$. The first differential uses the projective resolution by construction.
+
+For $N'=N$ all second-page terms have even total degree. Hence the self-extensions have $R$ in degree zero and one copy of $k$ in each degree $jw$ for $j\ge1$. To compute maps from $N$ in $\cS$, precompose by the shifted maps $\zeta$ and take the colimit
+\[
+              \Map_{\cS}(N,N')\simeq
+                     \colim_j\Map_E(N[-jw],N') .
+\]
+Indeed the cones are perfect, and the colimit kills maps to $E$ by $\Map_E(N,E)=N^\vee$. Equivalently apply the second row of \eqref{nl:diagram} for the module category. The term of maps through perfect modules vanishes in this colimit by the same duality. For $N'=N$ the transition maps on cohomology in fixed degree are eventually isomorphisms, since the maps from the fiber of $\zeta$ to $N$ are bounded. Consequently the colimit has one copy of $k$ in each multiple of $w$, zero elsewhere. The identity is nonzero and $\zeta$ invertible there. Its nonnegative powers come from the module category and $t$ acts by zero in the colimit by \eqref{nl:ex}. This proves the assertions.
+\end{proof}
+\section{Enlarging a collection}\label{nl:enlarge}
+
+Use a cycle satisfying \eqref{nl:good} and the resulting $N$. For $y\in\B$ put
+\[
+             U(y)=\Ext^\bullet_{\cS}(N,N_y),\qquad
+                     r(y)=\rk_K U(y).
+\]
+Here use the equivalence of quotients in Proposition~\ref{nl:quot}, so the construction is independent of how $y$ is extended. A graded $K$-module is a direct sum of shifts of $K$. Since $w$ is even we can also count generators in each parity.
+
+\begin{lemma}\label{nl:test}
+The functor $U$ is nonzero. For an indecomposable $y$ with $l(P,y)=0$ its rank is at most one in each parity. Positive rank implies that $y$ meets the generic point, is distinct up to shift from every member of $P$, and has a line in a cyclic gap immediately after a position in the chosen cycle.
+\end{lemma}
+\begin{proof}
+If $U$ were zero, take $G=A$ and apply \eqref{nl:spec} to $N'=N_G$. The abutment has finitely generated $R$-modules in every degree and is bounded at one end. The filtration terms computing it have degrees in fixed length intervals about $w_p$, so the possibly unbounded end is the direction of $w$. There the maps given by precomposition by $\zeta$ are eventually isomorphisms, by perfection of its fiber. The calculation of the colimit in Lemma~\ref{nl:row} now gives boundedness at both ends.
+
+Set $M=N\otimes_E P_R$. Its cohomology is finitely generated over $R$ degree by degree. Indeed tensoring the exhaustive filtration in Lemma~\ref{nl:row} with $P_R$ gives layers with degrees in fixed length intervals about $-w_p$. We have
+\[
+           M^\vee\simeq\Map_A(M,A)\simeq\Map_E(N,N_G).
+\]
+Thus $M$ is perfect over $R$. Here we use the universal coefficient sequence over $R$, of global dimension one, which detects both the free and torsion parts in each degree. Lemma~\ref{nl:ghost} gives perfection over $A$. Over $F$ this module corresponds to one line. Indeed $P_F$ is a generator and the generic cohomology of $N$ is the row dual to its graded vector space. This contradicts Proposition~\ref{nl:lines}, applied to the summands of $M_D$.
+
+If $y_F=0$ and $l(P,y)=0$ then $N_y=0$, using the extension with zero open part. Members of $P$ give perfect $E$-modules. In every other case under consideration, write $a$ for either line of $y$ and $j(a)$ for the position of $P$ immediately preceding it in cyclic order. Then
+\begin{equation}\label{nl:two}
+                      H^*N_y=\bigoplus_a W_{j(a)}\{d_a\}.
+\end{equation}
+Use \eqref{nl:B} and Proposition~\ref{nl:lines}. For a line preceding every position use $tW_m\simeq W_m$.
+
+The positive columns in \eqref{nl:spec} now have one contribution for each $a$ with $i_p=j(a)$, in degree $w_p+d_a$. For that line the contributions repeat once per period and have its parity. In degrees sufficiently far in the direction of $w$, precomposition identifies the abutment with $U(y)$ in those degrees. Over any $|w|$ consecutive such degrees a single line contributes at most once, and only when $j(a)$ belongs to the chosen cycle. This proves the bounds.
+\end{proof}
+
+\begin{proposition}\label{nl:add}
+One can start a nonempty collection $P$ and extend any such finite collection by an indecomposable $y$ with
+\[
+          y_F\ne0,\quad l(P,y)=l(y,y)=0,\quad
+                                  y\notin\thick(P).
+\]
+In the extension one can require $U(y)\ne0$ for a prescribed cycle satisfying \eqref{nl:good}. In particular if two successive positions $i,i+1$ are paired and $d_{i+1}-d_i\ne1$, one may require a line of $y$ to lie between them.
+\end{proposition}
+\begin{proof}
+For $P=0$ replace $U$ by the graded generic vector space over $F$. Otherwise take $U$ as in Lemma~\ref{nl:test}. Indecomposables with $l(P,y)=0$ and $r(y)>0$ exist by \eqref{nl:length} and nonvanishing of $U$. Among them minimize
+\[
+                             l(g,y)/r(y).
+\]
+The ranks are one or two. The minimizers form a finite set up to shift by Proposition~\ref{nl:finite}. Write $T$ for a sum of representatives. Among the minimizers take $y$ minimizing $l(T,y)/r(y)$.
+
+If $l(y,y)>0$, choose by \eqref{nl:T} a nonzero torsion endomorphism $f$ in some even degree $a$. It is nilpotent by boundedness if $a\ne0$. In degree zero the torsion ideal is contained in the radical by locality and $y_F\ne0$. Its powers stabilize by finite length, then vanish by Nakayama's lemma. As $U(y)$ has at most one generator per parity, the action of $f$ is zero. Indeed a nonzero homogeneous endomorphism on a single line is invertible up to shift.
+
+For $c=\cofib(y\xrightarrow{f}y[a])$ we obtain
+\[
+       r(c)=2r(y),\quad l(P,c)=0,\quad l(g,c)\le 2l(g,y),
+                         \quad l(T,c)<2l(T,y).
+\]
+The length assertions follow from \eqref{nl:length}, using the summand of $T$ corresponding to $y$ for the strict inequality. In an indecomposable decomposition of $c$ all summands with positive rank must attain the first minimum. They must therefore satisfy the second lower bound, contradicting the strict inequality. This proves $l(y,y)=0$. The remaining conclusions follow from Lemma~\ref{nl:test}. For the final assertion use the one-element cycle at $i$, of weight $1-d_{i+1}+d_i$.
+\end{proof}
+\section{Disjoint intervals}\label{nl:disjoint}
+
+For a member $x$ of a collection $P$ write $a_x<b_x$ for its positions and put
+\[
+                              q_x=d_{b_x}-d_{a_x}.
+\]
+We want independent one-element cycles of nonzero weight. We first describe an operation on two members.
+
+\begin{lemma}\label{nl:join}
+Let $p,q=p+1$ belong to different members $x,y$ respectively and put $r=\tau p$, $s=\tau q$. Assume $s\ne\sigma(r-1)$ with indices taken cyclically. Use the primitive entry $f=E_{qp}$ in degree $n=d_q-d_p$ and form
+\[
+                           c=\cofib(x\xrightarrow{f}y[n]).
+\]
+Then $c$ is indecomposable, distinct from all members of $P$ up to shift, with $l(P,c)=l(c,c)=0$. Its lines have degrees $d_r-1,d_s-n$ and occur in the cyclic gaps immediately following $r-1,s$, respectively. Two such operations have torsion-free maps between the results if the gaps of the second result avoid the gap after the first $p$.
+\end{lemma}
+\begin{proof}
+In $H(P,x)\to H(P,y[n])$ the image is the row at $q$ with the diagonal entry in $tD$. Indeed projection to row $p$ is surjective onto that row lattice and $q=p+1$. The kernel is the row at $r$ with diagonal in $tD$. The cokernel is given by projection to row $s$. Thus over the completed order there is an exact sequence
+\[
+ 0\longrightarrow (W_s)_D\{d_s-n\}\longrightarrow H(P,c)
+             \longrightarrow (W_{r-1})_D\{d_r-1\}\longrightarrow0 .
+\]
+Use $tW_m$ at the cyclic transition. This gives $l(P,c)=0$. The sequence splits by the computation of $\Ext^{1,*}$ in \eqref{nl:ex}, valid for any initial position and also over $D$.
+
+There are two generic lines in the cofiber. By Proposition~\ref{nl:lines} they belong to one indecomposable. Any summand with zero generic fiber would be orthogonal to $P$, hence zero since $c\in\thick(P)$. The cohomology module above is not projective, since each row has nonzero higher extensions by \eqref{nl:ex}. Thus $c$ is distinct up to shift from the members of $P$. The positions now follow from the completed version of \eqref{nl:two} and uniqueness of decompositions. In fact the degree-zero endomorphisms of a row are $D$, and distinct cuts give nonisomorphic rows even up to shift by the scalar calculation in Lemma~\ref{nl:row}.
+
+For an indecomposable $z$ distinct up to shift from all members, with $l(P,z)=0$ and no line between $p$ and $q$, the image of
+\[
+                            H(y[n],z)\longrightarrow H(x,z)
+\]
+is the full direct summand of entries from $p$. Indeed for either target the exponents from $p$ and from $q$ agree. Thus $l(c,z)=0$. Apply this to $z=c$, since neither $r-1$ nor $s$ equals $p$, and to the other result in the last assertion.
+\end{proof}
+
+\begin{proposition}\label{nl:many}
+There are arbitrarily large finite collections $P$ of the above kind with disjoint intervals $[a_x,b_x]$ and $q_x\ne1$ for every member.
+\end{proposition}
+\begin{proof}
+Iterate Proposition~\ref{nl:add} to obtain a sequence with torsion-free maps between all members, including self-maps. By the infinite Ramsey theorem there is an infinite subsequence in which the relative order of the two pairs for every pair of indices is the same. Here one can successively choose an index and an infinite remaining subsequence of constant color relative to that index, and then select indices with the same color. Ordered by first position in any finite subcollection, the pairs are disjoint, nested, or alternating.
+
+The alternating possibility contradicts Lemma~\ref{nl:plus}. Shift to give all first lines even degree. By \eqref{nl:euler} the Euler matrix has ones above the diagonal and minus ones below. Its diagonal is zero since the two diagonal entries of the order give one linear condition modulo $t$ and the reverse off-diagonal entry gives one more, contributing with the opposite sign. For even size the matrix is invertible. Indeed a kernel vector must alternate in sign by subtracting consecutive rows, and then the first entry vanishes by the first row.
+
+For nested pairs take arbitrarily many and write their positions as
+\[
+                 a_1<\cdots<a_m<b_m<\cdots<b_1.
+\]
+Use Lemma~\ref{nl:join} on consecutive first positions $p=a_i,q=a_{i+1}$. Here $r-1=s=b_{i+1}$ and $\sigma(s)=a_i$. Both resulting lines lie in the gap after $b_{i+1}$. Taking alternate indices therefore gives arbitrarily many disjoint pairs, with torsion-free maps in all directions.
+
+If there are not already arbitrarily many disjoint pairs with $q_x\ne1$, we now have arbitrarily many disjoint pairs with $q_x=1$. Take such a collection ordered by first positions, using only these pairs in $P$. For interior indices $3\le i\le m-2$ apply Lemma~\ref{nl:join} to $p=b_i,q=a_{i+1}$. Now $r=a_i,s=b_{i+1}$ and $\sigma(r-1)=b_{i-2}\ne s$. The lines occur just before $a_i$ and just after $b_{i+1}$ relative to $P$. The degree difference is
+\[
+                (d_s-d_q)+(d_p-d_r)+1=3 .
+\]
+Using indices spaced by three gives disjoint pairs and torsion-free maps between the results. This proves the assertion.
+\end{proof}
+\section{Separating intervals in the quotient}\label{nl:separate}
+
+Let $P=\bigoplus_{i=1}^n x_i$ be given by Proposition~\ref{nl:many}. For each member we mean the open interval between its two positions when we speak of its interior. In this section $y$ ranges over the indecomposables with $l(P,y)=0$, excluding the shifts of members of $P$. Use the extensions specified after Proposition~\ref{nl:lines}. We allow also $y_F=0$. Objects of this last kind will be called supported.
+
+\begin{proposition}\label{nl:sep}
+There is a natural endomorphism $\Theta$ of the identity of $\cQ$, and for each $y$ a label $\lambda_y\in k$, with the following properties.
+\begin{enumerate}
+\item On the image of $y$, $\Theta-\lambda_y$ is nilpotent. Distinct labels imply $l(y,z)=0$.
+\item With at most $2b_1$ exceptions, each interval $i$ has a distinct label $\lambda_i$ such that for $y_F\ne0$
+\[
+     \lambda_y=\lambda_i
+       \quad\Longleftrightarrow\quad
+     \text{one line of $y$ lies in interval $i$}
+       \quad\Longleftrightarrow\quad
+     \text{both do}.
+\]
+\item For every such $i$ the full factor $\cQ_i$ of label $\lambda_i$ is nonzero. The factors for distinct labels are orthogonal.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use $k$-linear bimodules of $\A$ and denote the diagonal by $\Delta$. Suppress the extension subscript on the members of $P$. Put
+\[
+ \cI_i(y,z)=\gc(x_i,z)\otimes_k\gc(y,x_i),\qquad
+ \overline{\cI}_i(y,z)=\gc(x_i,z)\otimes_R\gc(y,x_i).
+\]
+These expressions make sense for arbitrary affine objects. Let $t_1,t_2$ act on the first and second factors. There is an exact triangle
+\[
+          \cI_i\xrightarrow{t_1-t_2}\cI_i
+                        \longrightarrow\overline{\cI}_i.
+\]
+Write $b_i\colon\cI_i\to\Delta$ for composition. There is a map $C_i\colon\Delta\to\overline{\cI}_i$ obtained from the functor $\gc(x_i,-)$ by identifying
+\[
+ \Map_R\big(\gc(x_i,y),\gc(x_i,z)\big)
+               \simeq \gc(x_i,z)\otimes_R\gc(y,x_i).
+\]
+Use \eqref{nl:pairs} with the trace of the composite at $x_i$. The action of $\End_A(x_i)$ retained there gives the requisite $R$-linearity at $x_i$, naturally in the other variable. Let $\cJ$ be the pullback of $\bigoplus_i\cI_i\to\bigoplus_i\overline{\cI}_i$ along $(C_i)_i$ from $\Delta$. Thus
+\begin{equation}\label{nl:Jtri}
+                 \bigoplus_i\cI_i\longrightarrow\cJ
+                              \longrightarrow\Delta
+                              \xrightarrow{\partial}\bigoplus_i\cI_i[1].
+\end{equation}
+The first map followed by projection to $\bigoplus_i\cI_i$ is multiplication by $t_1-t_2$.
+
+The classes $v_i=b_i[1]\partial_i$ belong to the kernel in \eqref{nl:b1}. To see this, extend bimodules to the open and evaluate at the generator $L$ under the chosen equivalence. Write $\eps_h=(-1)^{d_h}$ at a position $h$ of $x_i$. The coevaluation of the identity of $L$ is the sum of the two dual matrix tensors with coefficients $t\eps_h$. Indeed the dual to an elementary map from $h$ to the line is $t\eps_h$ times the reverse map. In the resolution of the diagonal by $t_1-t_2$ the connecting map uses these coefficients, lifted to $L\otimes_k L$. Take the lifts $t_1\eps_h$. Composing with $b_i$ gives $t\sum_h\eps_h=0$ in the degree-one term of the dual resolution. This computes the class on the open since all the tensors there are free graded terms and every map of the diagonal to the relative coevaluation object in degree zero contributing under composition is determined by the indicated coefficients. More explicitly, composition factors through the summands with the same $h$ on both sides. On these summands the relative tensor is $L$ in degree zero, and the connecting map is the boundary for the ordinary diagonal resolution.
+
+Choose $c=(c_i)\in k^n$ with $\sum_i c_i v_i=0$. Then $\sum_i c_i b_i$ extends along the first arrow of \eqref{nl:Jtri} to
+\[
+                                 \phi\colon\cJ\longrightarrow\Delta .
+\]
+Extending the bimodules to $\cQ$ kills each $\cI_i$, so $\cJ$ maps equivalently to the diagonal there. Thus $\phi$ gives the required type of natural endomorphism $\Theta$.
+
+We compute its action. For $y,z$ in our specified set the cohomology of $\cI_i(y,z)$ is free over $R\otimes_k R$. That of $\overline{\cI}_i(y,z)$ is obtained by setting $t_1=t_2$. Hence the cohomology of $\cJ(y,z)$ is the ordinary pullback on cohomology. For a line $a$ of $y$ and $h$ of $x_i$ use the matrix units in the lattice frames. A lift of $C_i(1_y)$ to the absolute tensor on cohomology is
+\begin{equation}\label{nl:liftCas}
+       B_{i,y}=
+       \sum_{a,h}\eps_h
+       \big(t_1^{\nu(h,a)}E_{ah}\big)
+           \otimes\big(t_2^{\nu(a,h)}E_{ha}\big).
+\end{equation}
+Both factors are genuine entries by Proposition~\ref{nl:lines}. The formula is checked generically by the pairing and $\nu(h,a)+\nu(a,h)=1$, which suffices by freeness. For supported $y$ the sum is empty. Put
+\[
+                    h_y=\phi(1_y,(B_{i,y})_i)\in\gc^0(y,y).
+\]
+Its image represents $\Theta_y$ in the quotient, by naturality of the extension of bimodules and \eqref{nl:Jtri}.
+
+For a homogeneous class $f\in\gc^\bullet(y,z)$ the bimodule action on cohomology gives
+\begin{equation}\label{nl:comm}
+        f h_y-h_z f=\sum_i c_i b_i
+                 \left(\frac{f B_{i,y}-B_{i,z}f}{t_1-t_2}\right).
+\end{equation}
+Indeed the numerator has zero image in the relative tensor and the difference on the left evaluates $\phi$ on the first term of \eqref{nl:Jtri}. For torsion $f$ the right side is zero since all maps to and from $P$ here are torsion-free.
+
+Put
+\[
+                \rho(a)=\sum_i c_i\sum_{h\ {\rm of}\ x_i}\eps_h\nu(h,a).
+\]
+For a generic entry $f_{ba}(t)$, the $(b,a)$-entry on the right of \eqref{nl:comm} is
+\[
+                          f_{ba}(t)(\rho(a)-\rho(b)).
+\]
+In fact division followed by restriction to the diagonal amounts to differentiation in $t_1$ on the diagonal. The terms from $f'_{ba}(t)$ have coefficient $t\sum_h\eps_h=0$ for each $i$, and the others give the stated difference. There is no sign on moving $f$ past the degree-zero lift as a whole. In the indicated tensor order left and right multiplication act at the outside ends.
+
+All $h_y$ are diagonal generically, since the degrees on $y$ are distinct. All elementary entries occur up to powers of $t$. It follows that for one polynomial $r_0(t)$, independent of the line and the object, the entry at $a$ is
+\[
+                               r_0(t)+\rho(a).
+\]
+The diagonal entries lie in $R$ by the lattice condition at zero and regularity over $L$. On the two lines of one object they agree modulo $t$, so their $\rho$-values coincide.
+
+Define $\lambda_y$ as the residue of $h_y$ in the local degree-zero endomorphism ring on completion. The residue field is $k$ and on a nonsupported object the value is $r_0(0)+\rho(a)$. Powers of $h_y-\lambda_y$ lie in arbitrarily high powers of $t$ since the radical modulo $t$ is nilpotent. On the image of $y$ in the quotient, a power of $t$ kills its identity by Proposition~\ref{nl:quot}. This proves the nilpotence assertion. Moreover the commutation for torsion in \eqref{nl:comm} holds on the completed torsion by flat base change. If two labels differ, the difference of the two actions on torsion is invertible, since it is a nonzero scalar plus a sum of commuting nilpotents. Thus $l(y,z)=0$.
+
+For a line outside all intervals $\rho$ is zero, and inside interval $i$ it is $c_i\eps_{b_{x_i}}$. The space of allowed $c$ has codimension at most $b_1$. On this space at most $2b_1$ of the displayed coordinate forms can be zero or coincide with another. Indeed a zero group of size $a$ costs $a$ independent equations, and an equality group of size $r\ge2$ costs $r-1$. Choose $c$ away from the finitely many remaining proper hyperplanes. Then $\lambda_i=r_0(0)+c_i\eps_{b_{x_i}}$ has the required property for every remaining index.
+
+Finally, objects with distinct labels have no maps in the quotient by naturality of $\Theta$ and the nilpotence assertion. Every object is a summand of a finite sum of the indicated images by Proposition~\ref{nl:quot} and \eqref{nl:length}. This gives the orthogonal decomposition into factors, with only finitely many nonzero since there is a generator. In each of the indicated intervals Proposition~\ref{nl:add} gives an object of nonzero image with a line inside. Its label is $\lambda_i$.
+\end{proof}
+
+\begin{corollary}\label{nl:isolate}
+Fix $G=A$ with completion $g$. For
+\[
+                               n>2b_1+b+l(g,g)
+\]
+there is a nonzero factor $\cQ_i$ as above with both properties below.
+\begin{enumerate}
+\item For any two of the nonsupported indecomposables under consideration of label $\lambda_i$, the Euler pairing of their extensions to $\C_+$ vanishes in $k$.
+\item For the projection $G_i$ of $G$ in this factor, restriction to $\cS$ is injective on all graded endomorphisms.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Between two distinct indicated labels the Euler pairing is zero by \eqref{nl:euler}, disjointness and the torsion assertion of Proposition~\ref{nl:sep}. Thus a choice of a nonzero Euler entry for each failure of (i) gives a diagonal matrix with nonzero diagonal, of size at most $b$. The kernels in (ii) form a direct sum inside the kernel for $G$, bounded by \eqref{nl:budget}. This leaves at least one index.
+\end{proof}
+\section{Restriction on a single factor}\label{nl:single}
+
+Fix the index in Corollary~\ref{nl:isolate}. Denote its factor by $\cQ_i$. In this and the following sections $y$ ranges over indecomposables of label $\lambda_i$ as in Proposition~\ref{nl:sep}. Let $j$ be the first position of $x_i$, $W=W_j$, $N$ its lift and
+\[
+                    w=1-q_{x_i}\ne0,\qquad
+                      K=k[\zeta,\zeta^{-1}],\qquad |\zeta|=w.
+\]
+Write $M\{a\}=M[-a]$ for shifts of modules, consistent with adding $a$ to cohomological degrees.
+
+\begin{lemma}\label{nl:split}
+For each $y$ the image in $\cS$ is zero or a sum of two shifts of $N$ of opposite parity. In the second case the splitting already holds over $E$, and can be chosen to induce the row decomposition \eqref{nl:two}. In this case
+\[
+                \gq^0(y,y)\longrightarrow\sq^0(y,y)=k^2
+\]
+has image the diagonal scalars.
+\end{lemma}
+\begin{proof}
+Supported objects give $N_y=0$. Otherwise both lines are in the same interval. Put $u,v$ for their degrees, ordered so that $v-u$ has the sign of $w$. Thus
+\[
+                              H^*N_y=W\{u\}\oplus W\{v\}.
+\]
+In \eqref{nl:spec} for maps from $N\{u\}$ to $N_y$ the positive columns on the second page have total degrees $pw$ and $pw+v-u$, $p\ge1$. None is one. Hence the inclusion of the first row lifts. Its cofiber has cohomology $W\{v\}$ and is equivalent to $N\{v\}$ by Lemma~\ref{nl:row}. This gives a triangle
+\[
+             N\{u\}\longrightarrow N_y\longrightarrow N\{v\}
+                             \xrightarrow{\alpha} N\{u\}[1].
+\]
+In $\cS$ a nonzero connecting map is invertible by Lemma~\ref{nl:row}. If its image there is zero then $\alpha$ is zero over $E$ as well. Indeed the kernel of restriction between the shifted copies is $tR$ in the corresponding degree, detected on cohomology, whereas $\alpha$ acts by zero on cohomology. The splitting induces the stated row decomposition, since there are no degree-zero graded module maps between these rows of different shifts and the identifications on each row can be normalized.
+
+In the nonzero case $\gd^0(y,y)=R^2$ by parity. The cohomology of $\gi(y,y)$ is finite over $R$ degree by degree, by tensoring the row filtrations in Lemma~\ref{nl:row} with the bounded complex $\gc(y,P_R)$. Consequently $\gi^1(y,y)$ is torsion-free. Indeed its torsion would give torsion in $\gd^0(y,y)$ by $\gd(y,y)=\gi(y,y)^\vee$ and the universal coefficient sequence. Since $\gq^0(y,y)$ is $t$-power torsion, the first row of \eqref{nl:diagram} gives a surjection
+\[
+                          \gc^0(y,y)\longrightarrow\gq^0(y,y).
+\]
+On $\gd^0(y,y)$ an endomorphism from the left acts by its two generic entries in the row frames. They belong to $R$ and agree modulo $t$ by Proposition~\ref{nl:lines}. The map to $\sq^0(y,y)$ reduces these two entries modulo $t$. This proves the assertion.
+\end{proof}
+
+The full subcategory of $\cS$ generated by $N$ consists of finite sums of its shifts and their summands. Indeed the graded maps between the shifts are matrices over a graded field. By homogeneous row and column operations a degree-zero map between finite sums is a sum of identities and zero maps, so taking cofibers gives no further objects. The same argument applies to projectors. In particular the functor $\Ext^\bullet_{\cS}(N,-)$ identifies graded maps here with graded matrices.
+
+\begin{corollary}\label{nl:parity}
+For every object of $\cQ_i$ the image in $\cS$ has virtual rank zero in $k$, counting a shift of $N$ in even degree with sign $+1$ and in odd degree with sign $-1$. In particular it cannot be a single shift of $N$.
+\end{corollary}
+\begin{proof}
+Every object is a summand of a finite sum of images of $y$ in this factor. Indeed this holds before projection to the factor if all labels are allowed, and the other labels project to zero. In $\cS$ compute the supertrace of the corresponding degree-zero projector over $K$. Each diagonal block on a nonzero image is scalar by Lemma~\ref{nl:split}, so its supertrace is zero. On the other hand this supertrace is the virtual rank of the summand in $k$.
+\end{proof}
+\section{The second order}\label{nl:dual}
+
+Write $G_i$ as a sum of images of $y$, using \eqref{nl:length} followed by projection to $\cQ_i$. Every nonzero summand has nonzero image in $\cS$, by Corollary~\ref{nl:isolate}(ii) on its identity. Discard the zero summands and choose a single representative of each isomorphism class up to shift in $\cQ_i$. Denote their sum by $Y$. It is a nonzero generator of this factor and restriction is still injective on all its graded endomorphisms. By Lemma~\ref{nl:split} each chosen summand has degree-zero endomorphisms $k$ in $\cQ_i$.
+
+Put
+\[
+         H'=\gq^\bullet(Y,Y)\subset S'=\sq^\bullet(Y,Y)
+                      =\End^*_K(V),\qquad V=\Ext^\bullet_{\cS}(N,N_Y).
+\]
+Use the homogeneous basis of $V$ given by Lemma~\ref{nl:split}, with one vector $e_a$ of degree $d_a$ for each of the two lines of each summand. We call these the original coordinates. In these coordinates the image of $\gd^\bullet(Y,Y)$ is
+\begin{equation}\label{nl:Dplus}
+                    D_+=\Mat(k[\zeta])\subset S'
+\end{equation}
+by Lemma~\ref{nl:row}. All matrix spaces include the shifts given by the coordinates. We write $s=\zeta^{-1}$.
+
+\begin{lemma}\label{nl:perp}
+One has
+\[
+       H'=(H')^\perp\quad \text{in } S',
+            \qquad (f,g)=\operatorname{coeff}_{s^0}\str(fg).
+\]
+For some integer $a_0\ge0$ in the original coordinates,
+\[
+        s^{a_0}\Mat(k[s])\subset H'\subset s^{-a_0}\Mat(k[s]).
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{nl:diagram}, outside a bounded range of degrees the map from the sum of the cohomologies of $\gq$ and $\gd$ to that of $\sq$ is an isomorphism, since $\gc$ is bounded. By \eqref{nl:Dplus} and finiteness of the set of shifts this gives the two inclusions, for either sign of $w$.
+
+Each degree of $H'$ has finite dimension and is $t$-power torsion. For a finite length $R$-module supported at zero its dual in degree one has the same $k$-dimension, and its dual in degree zero vanishes. Therefore \eqref{nl:dualq}, together with injectivity in every degree, gives
+\[
+                        \dim H'^j+\dim H'^{-j}=\dim S'^j .
+\]
+The pairing in the statement pairs opposite degrees perfectly. The degree-zero elements of $H'$ have scalar diagonal blocks on the two lines of each summand by Lemma~\ref{nl:split}. They therefore have supertrace zero. Apply this to products in $H'$ of total degree zero to obtain isotropy, and use the dimension formula.
+\end{proof}
+
+\begin{proposition}\label{nl:new}
+There are integers $n_a$ and a linear order $<'$ of the positions of the chosen summands such that in the basis
+\[
+                   e'_a=s^{n_a}e_a,\qquad d'_a=d_a+n_a|s|
+\]
+the algebra $H'$ consists of matrices over $k[s]$ with entries divisible by $s$ from later to earlier positions and the two diagonal entries of each summand equal modulo $s$. Here $|s|=-w$ denotes the cohomological degree.
+\end{proposition}
+\begin{proof}
+Take the $k[s]$-span of the translates by $H'$ of the original basis. It is a graded lattice by Lemma~\ref{nl:perp} and stable under $H'$. The individual projectors of the summands preserve it, and each summand has one line in each parity. Thus it splits into lattices on the individual lines since $s$ is even. A graded lattice on one line is generated by $s^{n_a}e_a$ because $s$ has nonzero degree.
+
+Write $\Lambda$ for the polynomial endomorphisms of this lattice. We have $H'\subset\Lambda$ and $\Lambda^\perp=s\Lambda$ by direct inspection in the new coordinates. The pairing is unchanged under this change of basis. Hence $s\Lambda\subset H'$, and modulo $s\Lambda$ the algebra is its own orthogonal complement for the ordinary supertrace on the graded reduction of the lattice.
+
+Apply Lemma~\ref{nl:flag}, with the splitting adapted to the summand projectors. The two coordinates of each summand select one coordinate in a simple block and its mate in the paired block. Two different summands cannot select coordinates of the same simple type. Otherwise homogeneous matrix units between them lift to maps of the summands in opposite degrees in $\cQ_i$. Their two composites are identities on the corresponding diagonal coordinates modulo $s$. Since the degree-zero endomorphisms are $k$ these composites are identities, contrary to the choice of distinct summands up to shift. Thus each position is individual, and the grading and projectors already determine its line since the two parities differ. Taking the full preimage in $\Lambda$ gives the description.
+\end{proof}
+\section{Comparing the two Euler calculations}\label{nl:graded}
+
+For a finite-dimensional graded space $U$ put $\chi(U)=\sum_j(-1)^j\dim U^j$. For distinct summands $y,z$ of $Y$ write $H'_{yz}$ and similarly $S'_{yz},D_{+,yz}$ for the spaces of maps from $y$ to $z$. Put $\nu'(a,b)=0$ for $a<'b$ and $1$ for $b<'a$.
+
+\begin{lemma}\label{nl:index}
+In the integers one has
+\[
+\begin{split}
+  \chi(\widetilde y,\widetilde z)
+       &=\chi(H'_{yz}\cap D_{+,yz})
+                     -\chi\big(S'_{yz}/(H'_{yz}+D_{+,yz})\big)\\
+       &=\sum_{\substack{a\ \mathrm{of}\ y,\ b\ \mathrm{of}\ z\\ a<'b}}
+                                                     (-1)^{d_b-d_a}.
+\end{split}
+\]
+\end{lemma}
+\begin{proof}
+The spaces in the first line are finite-dimensional by the bounds in Lemma~\ref{nl:perp}. The cartesian square in \eqref{nl:diagram} gives, on putting $U=S'_{yz}/(H'_{yz}+D_{+,yz})$, an exact sequence
+\[
+   0\longrightarrow U[-1]\longrightarrow\gc^\bullet(y,z)
+              \longrightarrow H'_{yz}\times_{S'_{yz}}\gd^\bullet(y,z)
+              \longrightarrow0 .
+\]
+The right-hand space maps onto $H'_{yz}\cap D_{+,yz}$ with kernel $tL_0$, where $L_0$ is the space of all matrices over $R$ in the original coordinates from $y$ to $z$. Indeed over $E$ the rows split by Lemma~\ref{nl:split} and the kernel for each entry is $tR$ by Lemma~\ref{nl:row}. Under passage to the generic fiber, the map to $\gd^\bullet(y,z)$ is the ordinary matrix of the original generic map. To see the identification, act on the rows in \eqref{nl:two}. Both cuts are the same for every summand, the row frames were fixed in Lemma~\ref{nl:split}, and composition on the generic entries is matrix multiplication. In particular no power of $t$ is introduced by this comparison.
+
+Lift $tL_0$ to a free graded submodule of $\gc^\bullet(y,z)$. After dividing by it the signed dimension in the exact sequence is the difference in the first line of the statement. On the other hand this same quotient has the original torsion and, modulo that torsion, one copy of $k$ for each entry from an earlier to a later line in the original order. Indeed each generic entry has image $t^{\nu(a,b)}R$ by Proposition~\ref{nl:lines}. This gives precisely \eqref{nl:euler}, proving the first line.
+
+For the second line use Proposition~\ref{nl:new}. In the original coordinates the two spaces in a given entry are
+\[
+                s^{\nu'(a,b)+n_b-n_a}k[s],\qquad k[s^{-1}]
+                      \quad\text{inside } k[s,s^{-1}].
+\]
+For exponent $m$ the dimension of their intersection minus the codimension of their sum is $1-m$, by counting powers of $s$. Every power has the same sign $(-1)^{d_b-d_a}$ in this entry. Summing, the terms from $n_b$ and $n_a$ vanish separately because each pair of lines has opposite signs. This proves the second equality.
+\end{proof}
+
+\begin{corollary}\label{nl:adj}
+In the order of Proposition~\ref{nl:new} there are consecutive positions paired to each other.
+\end{corollary}
+\begin{proof}
+For two alternating pairs the last sum in Lemma~\ref{nl:index} is $1$ or $-1$, contradicting Corollary~\ref{nl:isolate}(i) after mapping to $k$. Thus any position strictly inside a pair has its mate strictly inside as well. A pair with minimal interior in this nonempty finite order is consecutive.
+\end{proof}
+\section{A single line}\label{nl:end}
+
+\begin{proof}[Proof of Theorem~\ref{nl:main}]
+Assume the algebra exists. Use Proposition~\ref{nl:many} with $n$ as in Corollary~\ref{nl:isolate} and retain the factor $\cQ_i$ and generator $Y$ of Section~\ref{nl:dual}. Set $T=\End_{\cQ_i}(Y)$. This algebra is smooth over $k$ by Proposition~\ref{nl:quot} and the orthogonal decomposition, since restriction to the factor takes the diagonal to the diagonal and preserves perfect bimodules. Its cohomology $H'$ is finite over the central graded polynomial ring $k[s]$ by Proposition~\ref{nl:new}, hence graded right noetherian.
+
+Let $j,j+1$ be consecutive paired positions from Corollary~\ref{nl:adj}. Write $m$ for the total number of positions. In the new coordinates of Proposition~\ref{nl:new} take the right row
+\[
+               W'=(k[s]^j,s k[s]^{m-j}),\qquad
+                         \delta=d'_{j+1}-d'_j.
+\]
+The row vector in column $a$ has degree $-d'_a$ before multiplying by powers of $s$. The integer $\delta$ is odd. For $e$ the projector of this pair, projection onto row $j$ gives
+\[
+           0\longrightarrow W'\{\delta\}\longrightarrow
+                   eH'\{-d'_j\}\longrightarrow W'\longrightarrow0 .
+\]
+In fact the kernel is the next row with its diagonal entry in $s k[s]$. The indices here do not cross the end of the order. On iteration the $p$-th kernel is $W'\{p\delta\}$. A map from this kernel to $W'$ is scalar over the Laurent ring by matrix units and its scalar belongs to $k[s]$ by the lattice condition. The maps extending over the preceding projective have scalars exactly in $s k[s]$, by taking the entry at $j+1$. Hence for $p>0$
+\[
+                      \Ext_{H'}^{p,*}(W',W')=k
+                              \quad\text{in degree }-p\delta .
+\]
+Although $s$ now has nonzero degree, the quotient of scalars is concentrated in degree zero before the row shift. The equation $p(1-\delta)=2$ is impossible for $p\ge3$. Lemma~\ref{nl:lift} therefore realizes $W'$ by a $T$-module, perfect by Lemma~\ref{nl:ghost}. Since $Y$ generates, this is an object $Z$ of $\cQ_i$ with $\gq^\bullet(Y,Z)=W'$.
+
+The restriction map followed by composition induces
+\begin{equation}\label{nl:final}
+             \gq^\bullet(Y,Z)\otimes_{H'}S'
+                            \longrightarrow\sq^\bullet(Y,Z)
+\end{equation}
+on graded modules. It is an isomorphism. Indeed $S'=H'[s^{-1}]$ is a flat graded localization by Proposition~\ref{nl:new}. Thus both sides have exact cohomology sequences in $Z$. The map is an isomorphism on $Y$ and remains so under finite constructions and summands. Here the notation $\sq$ uses the restriction functor on the quotient.
+
+But $W'[s^{-1}]$ is a single full row of the Laurent matrix algebra. Under the description of the image category following Lemma~\ref{nl:split}, this means that $Z$ restricts to a single shift of $N$ in $\cS$. Indeed for any image with graded vector space $V_Z$ the right side of \eqref{nl:final} is $\Hom_K^*(V,V_Z)$, and one row has rank $\rk_K V$ over $K$. This contradicts Corollary~\ref{nl:parity} and concludes the proof.
+\end{proof}
+\begin{thebibliography}{Ord}
+\bibitem[Pen]{Pen} \emph{A pencil of spherical twists in dimension one}, preliminary manuscript 38.
+\bibitem[GR]{GR} \emph{Generic rank over the affine line and negative $K$-theory}, preliminary manuscript 39.
+\bibitem[RL]{RL} \emph{Row lattices and logarithmic volume}, preliminary manuscript 40.
+\bibitem[Ord]{Ord} \emph{An order on local objects in Calabi--Yau dimension one}, preliminary manuscript 41.
+\bibitem[Co]{Co} \emph{Torsion and cones at a logarithmic point}, preliminary manuscript 47.
+\bibitem[Ne]{Ne} \emph{Nested intervals at a logarithmic point}, preliminary manuscript 49.
+\bibitem[Pr]{Pr} \emph{Periodic resolutions at a logarithmic point}, preliminary manuscript 50.
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\end{thebibliography}
+\end{document}

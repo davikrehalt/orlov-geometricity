@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Elliptic curves and Calabi--Yau categories}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Dtr}{\operatorname{tr}}
+\newcommand{\GGm}{\mathbb G_m}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\ks}{\operatorname{KS}}
+\newcommand{\vol}{\omega}
+\newcommand{\calP}{\mathcal P}
+\title[Elliptic curves and Calabi--Yau categories]{Elliptic curves and Calabi--Yau categories\\ of dimension one}
+\hypersetup{pdftitle={Elliptic curves and Calabi-Yau categories of dimension one}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $\C$ be an indecomposable smooth proper complex linear stable category with Serre functor the shift by one. If its connected group of autoequivalences contains a positive-dimensional abelian variety then $\C$ is the category of perfect complexes on an elliptic curve. We also obtain this conclusion in the presence of one spherical object if the first negative group of $\C$ is torsion. The alternative in the spherical case is detected by the trace on a rational family. No choice of a heart or stability condition is required.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Throughout $\C$ is a nonzero indecomposable smooth proper small idempotent-complete $\CC$-linear stable $\infty$-category, and
+\[
+                             S_\C\simeq[1].
+\]
+Write $\E=\Fun_\CC(\C,\C)$ for the category of linear exact endofunctors, $\Delta$ for its unit and $B=\Aut^0(\C)$ for the identity component of the group of autoequivalences up to isomorphism. A spherical object will mean an object $x$ with $\Ext^\bullet(x,x)$ one-dimensional in degrees zero and one and zero elsewhere.
+
+\begin{mainthm}\label{ec:main}
+The following are equivalent.
+\begin{enumerate}
+\item $\C\simeq\Perf(Z)$ for a complex elliptic curve $Z$.
+\item $B$ contains a positive-dimensional abelian subvariety.
+\item $\HH^1(\C)\ne0$ and the Dennis trace $K_{-1}(\E)\to\HH_{-1}(\E)$ is zero.
+\item $\C$ contains a spherical object and $K_{-1}(\C)\to\HH_{-1}(\C)$ is zero.
+\end{enumerate}
+\end{mainthm}
+
+Either trace condition holds when the corresponding group is torsion. For example, an admissible subcategory of the perfect complexes of a smooth projective variety satisfies both conditions on traces, by regularity and the splitting for admissible subcategories. In the case of $\E$ use the exterior product with the opposite embedding. Thus a geometric $\C$ is either the category of an elliptic curve or satisfies
+\[
+      \HH_*(\C)=\CC[1]\oplus\CC[-1],\qquad
+      \chi_\C=0,\qquad
+      \C\text{ has no spherical object}.
+\]
+Here $\chi_\C$ is the Euler pairing. In particular a nonzero Euler pairing suffices for the elliptic conclusion in the geometric case. The theorem leaves open whether the other case occurs.
+
+We prove \textup{(ii)} by a calculation with the two parts of the first cohomology of the acting abelian variety. The raising operators differentiate the lowering operators in the sense of \eqref{ec:anti}. Applied to the product of two degree-one classes this forces $\dim B=2$. An indecomposable object supplies a one-dimensional isotropic subgroup even when the object has negative self-extensions. We then identify the entire monoidal category of kernels by its family of invertible objects. The argument for \textup{(iv)} uses the map from the identity functor to the spherical twist. When the twist stays fixed, the space of possible maps gives a pencil.
+
+We use the characteristic zero trace results of \cite{Frob}, the commutator reconstruction lemmas of \cite{KG}, and the assertion on the two first-cohomology coefficients in \cite[Corollaries 8.2 and 8.3]{HJac}. We recall the precise inputs where used. In particular this last input is required for the passage from one abelian subgroup to the full abelian surface in \textup{(ii)}.
+
+\section{Orbits of indecomposable objects}
+
+Put $W=\HH^1(\C)$. The trace theorem \cite[Theorems A and C]{Frob} gives
+\[
+        \HH^0(\C)=\CC,\qquad \HH^i(\C)=0\ (i<0\text{ or }i>2),
+        \qquad B\text{ semiabelian}.
+\]
+Equivalently one can use \cite{TrSus,TorN} for these assertions. The group $B$ is smooth, with $\Lie B=W$, and the stack $\G$ of its lifts to autoequivalences is a multiplicative $\GGm$-gerbe by \cite[Proposition 8.2 and Lemma 8.10]{HP}. Fix a volume $\vol\in\HH_1(\C)$ from the Serre isomorphism and write $c_v$ for cap product with $v$. Then $v\mapsto c_v\vol$ identifies $\HH^i$ with $\HH_{1-i}$. The category $\E\simeq\C^\op\otimes\C$ is $2$-Calabi--Yau. Thus $\HH^2(\C)=\CC$ and the cup product gives a nondegenerate alternating form on $W$ by Serre duality on the diagonal. In particular, if $W\ne0$, the space $\HH_*(\C)$ is generated from $\vol$ by the $c_v$ for $v\in W$.
+
+For an object $x$ define $v_x\in W$ by $c_{v_x}\vol=\ch(x)$. We use the trace identities
+\begin{equation}\label{ec:tr}
+         \Tr_x(w_x)=c_w\ch(x),\qquad
+         \Tr_x(a)\in\HH_{-1}(\C)\ \text{paired with }\vol
+                         =\operatorname{tr}^{S}_x(a),
+\end{equation}
+for $w\in W$ and $a\in\Ext^1(x,x)$, where $w_x$ denotes evaluation and $\operatorname{tr}^{S}$ the Serre trace. In the second formula use the volume in the opposite factor under reversal with the corresponding sign convention. Indeed the trace coend sends a composite with the action of an endomorphism of the identity to cap product with that endomorphism. Its pairing with the Serre identification contracts the two evaluation maps, giving exactly the defining Serre pairing with $1_x$. In particular the trace on $\Ext^1(x,x)$ is nonzero for every nonzero $x$.
+
+\begin{lemma}\label{ec:stab}
+For $x$ indecomposable and nonzero the identity component $H_x$ of the stabilizer of its isomorphism class is a closed connected subgroup of $B$, with
+\[
+             \Lie H_x=v_x^\perp.
+\]
+The restriction of $\G$ to $H_x$ has a multiplicative splitting. In particular its commutator is trivial on $H_x\times H_x$.
+\end{lemma}
+\begin{proof}
+The stabilizer is constructible, by stratifying a cover carrying lifts so that relative morphism spaces commute with base change, and imposing the two inverse equations. A constructible subgroup is closed. Give it the reduced structure. Its tangent space is the kernel of $W\to\Ext^1(x,x)$, $w\mapsto w_x$. We give details since $x$ need not be simple. Over the reduced stabilizer the dimensions of the relative morphism groups from $x$ to its translates are constant. Local lifts of isomorphisms therefore exist and the tangent lies in the kernel.
+
+Conversely, if $w_x=0$ the infinitesimal translation fixes $x$ over the dual numbers. For the formal one-parameter group $\exp(tw)$, the translate is then isomorphic to $x$ modulo $t^{n+1}$ for every $n$. Indeed put $t=\epsilon_1+\cdots+\epsilon_n$ with $\epsilon_i^2=0$. Use composition of the infinitesimal isomorphisms. The different choices of lifts of the same group element differ by a line, trivial over this local ring. Averaging a resulting isomorphism reducing to the identity over the symmetric group gives a morphism over the invariant ring $\CC[t]/t^{n+1}$, still invertible by reduction. Here the source and target are pulled back from the invariant ring and one uses the averaging projection on their relative mapping complex. Choose a lift over the formal disk, possible by smoothness of the gerbe. The isomorphisms modulo all powers imply an isomorphism on the disk. Indeed a finite free complex computing maps has a stable image in degree zero modulo $t$ from its reductions, and that image is the one from the complete complex by the Mittag--Leffler property. The formal arc therefore lies in the reduced stabilizer, proving the tangent assertion.
+
+The algebra $R=\End^0(x)$ is local, with radical $J$ and residue field $\CC$. For $a\in J$ the Serre pairing of $w_x$ with $a$ is zero. Its trace is $c_w\Tr_x(a)$, and nilpotent endomorphisms have zero trace by \cite[Theorem A]{Frob}. Thus $w_x$ is determined by its pairing with the identity. By \eqref{ec:tr} this vanishes exactly when $w\perp v_x$.
+
+Finally, for a lift $L$ of an element of $H_x$, the line
+\[
+                    \Hom(x,Lx)/\Hom(x,Lx)J
+\]
+is defined in families. Étale locally the translates are isomorphic to $x$, so the assertion on ranks and the description of the radical quotient follow from the constant algebra $R$. Composition $x\to Lx\to LMx$ gives the multiplication of these lines, since an equivalence preserves the radical and the classes of isomorphisms are the nonzero residues. Scalars act with weight one. Normalizing this line gives a multiplicative splitting of the gerbe.
+\end{proof}
+
+\section{The two operators of an abelian subgroup}
+
+Let $A\subset B$ be a positive-dimensional abelian subvariety. Write $\LL$ for the commutator biextension, with convention
+\[
+                   \widetilde a\,\widetilde b
+                     \simeq \widetilde b\,\widetilde a\otimes\LL(a,b).
+\]
+The line of comparison of local lifts descends since both scalar weights cancel. Comparing three lifts gives the biextension laws. We obtain a homomorphism
+\[
+                 f_A\colon B\longrightarrow\widehat A,\qquad
+                   b\longmapsto\LL(-,b)|_A .
+\]
+The gerbe restricted to $A$ becomes neutral under pullback by some $[N]$. Indeed its class is torsion by regularity and the pullback via $[N]$ kills $H^2(A,\mu_N)$ by comparison with singular cohomology. Choose a family $P$ of equivalences lifting $[N]\colon A\to B$, with $P_0=\Delta$. Write $F\colon\C\to\Perf(A)\otimes\C$ for the orbit functor and
+\[
+       H=F_*\colon\HH_*(\C)\longrightarrow \HH_*(A)\otimes\HH_*(\C)
+\]
+for its map on homology. For $\ell\in H^1(A,\OO_A)^\vee$ take the $H^1(\OO_A)$-coefficient of $H$ against $\ell$, using the Hochschild--Kostant--Rosenberg decomposition. The result is an operator $D_\ell$ of degree $+1$. The $H^0(\OO_A)$-coefficient of $H$ is the identity, by evaluation at zero.
+
+The coefficient assertion of \cite[Corollaries 8.2 and 8.3]{HJac} is as follows.
+\begin{enumerate}
+\item For any family $Q$ on $A$ with values in a smooth proper category, the two maps obtained from the $H^0(\Omega^1_A)$ and $H^1(\OO_A)$ components of its character by contraction have equal rank.
+\item In particular $\ell\mapsto D_\ell$ is injective. Indeed the family $P$ has injective tangent map and the trace of this map on $\Delta$ is cap product, detected on the volume class.
+\end{enumerate}
+For geometric categories (i) follows directly from Hodge conjugation on an ambient smooth projective variety after applying the projector given by the embedding and its adjoint. We use the general result for the unqualified assertion here.
+
+\begin{lemma}\label{ec:operator}
+For $w\in W$ one has
+\begin{equation}\label{ec:anti}
+               D_\ell c_w+c_wD_\ell=N\ell(df_A(w))\,\id .
+\end{equation}
+The map $df_A$ is surjective and $\dim W=2$.
+\end{lemma}
+\begin{proof}
+Commute $P$ past the autoequivalence over the dual numbers represented by $w$. The comparison line has first order class
+\[
+                      \theta=Ndf_A(w)\in H^1(A,\OO_A).
+\]
+Taking connecting maps gives the equality of transformations on $F$ obtained by applying $F$ to $w$ on the source and applying $1\otimes w+\theta\otimes1$ on the target. Here $\theta$ acts by tensoring, and first order classes add under composition at the identity. Inserting this equality in the trace coend gives
+\[
+                       H c_w=(1\otimes c_w+c_\theta\otimes1)H .
+\]
+More explicitly, the map induced on the trace by a functor with an endomorphism is given by inserting the endomorphism at the coefficient position. Whiskering on the source or the target gives precomposition or postcomposition by the corresponding cap operator. On the parameter factor $c_\theta$ is cup product by $\theta$, as follows by $\OO_A$-linearity of the sheafified Hochschild complex. Taking the $H^1(\OO_A)$-coefficient gives \eqref{ec:anti}, since moving $c_w$ past a class in $H^1(\OO_A)$ introduces a minus sign.
+
+If $\ell$ annihilates the image of $df_A$, the operator $D_\ell$ anticommutes with all $c_w$. It kills $\vol$ by degree, hence vanishes since $W\ne0$. Injectivity gives $\ell=0$. Now choose $\ell\ne0$ and set $\lambda=N\ell\circ df_A$. Choose $v$ with $\lambda(v)=1$. For $w\in\ker\lambda$ the identity gives
+\[
+                         D_\ell c_v c_w\vol=c_w\vol.
+\]
+The left side lies in $D_\ell(\HH_{-1}(\C))$, of dimension at most one. Thus $\dim\ker\lambda\le1$. The nonzero symplectic space $W$ has dimension two.
+\end{proof}
+
+\begin{proposition}\label{ec:full}
+Under the hypothesis of Theorem~\ref{ec:main}\textup{(ii)}, $B$ is an abelian surface, and $f_B$ is an isogeny. Every nonzero indecomposable object has a one-dimensional connected stabilizer.
+\end{proposition}
+\begin{proof}
+If $B$ is not proper, it has a one-dimensional torus $T$, and $A$ is elliptic. The sum $A\times T\to B$ is an isogeny. Since $f_A$ is zero on $T$, its restriction to $A$ is an isogeny by Lemma~\ref{ec:operator}. For a nonzero indecomposable $x$, the group $H_x$ cannot contain $A$ by Lemma~\ref{ec:stab}. It has dimension at least one and must be $T$. Indeed the only elliptic subgroup is $A$, as seen by passage to $B/A$.
+
+Thus $v_x\ne0$ lies in $\Lie T$, by the description of the stabilizer and $\dim W=2$. By \eqref{ec:anti}, $D_\ell\ch(x)=0$ for every $\ell$, as $df_A(v_x)=0$. But the $H^0(\Omega^1_A)$-coefficient of the character of $F(x)$ is nonzero. It measures the orbit tangent trace $c_w\ch(x)$ for $w$ in the image of $\Lie A$, a line distinct from $v_x^\perp$. This contradicts the equality of ranks for $F(x)$.
+
+We conclude that $B$ is proper. Apply Lemma~\ref{ec:operator} anew with $A=B$. Surjectivity and equality of dimensions give the isogeny. Lemma~\ref{ec:stab} excludes $H_x=B$ and gives the last assertion.
+\end{proof}
+
+\section{Reconstruction}\label{ec:rec}
+
+Continue under the hypothesis of Theorem~\ref{ec:main}\textup{(ii)}. Put $f=f_B$. We give the reconstruction, including the passage from an isogeny to an isomorphism. Write $\Perf(B,\alpha)$ for perfect complexes of weight $-1$ on $\G$, where $\alpha$ is the inverse gerbe class. It is monoidal under convolution, since the multiplicative structure identifies the twisting of an exterior product with the pullback of $\alpha$ along addition.
+
+\begin{lemma}\label{ec:taut}
+Integration against the tautological kernel gives a monoidal equivalence
+\[
+                    \Phi\colon\Perf(B,\alpha)\xrightarrow{\ \sim\ }\E .
+\]
+The commutator $f$ is an isomorphism.
+\end{lemma}
+\begin{proof}
+The construction is that of \cite[\S\S4,12]{KG} in dimension two for the parameter space. The two weights cancel in the integral. Monoidality follows from the identification of the family on the sum with the composite of the two families, by the projection formula. For iterated products the identifications agree by associativity of composition and transitivity of pushforward.
+
+Let $\Psi$ be the right adjoint. For $h\in B$ write $h$ also for a lift, and put $Q=\Psi(h)$. This is the relative mapping complex from the universal family to $h$, tensored with the dualizing complex of $B$. Conjugation by a lift of $a$ acting on both arguments gives on $B\times B$
+\[
+                         p_2^*Q\simeq p_2^*Q\otimes\LL(a,h-y),
+\]
+where $y$ is the second variable. Push forward by $p_2$ and use the Poincaré transform of the structure sheaf \cite{Mu}. Since $f$ is an étale isogeny, this gives
+\[
+                  R\Gamma(B,\OO_B)\otimes Q
+                           \simeq Q\otimes\OO_{h+\ker f}[-2].
+\]
+Hence $Q$ is a sum of shifts of simple twisted points over $h+\ker f$, being a summand of such a sum.
+
+Let $L=k_y[j]$ be any summand, with $k_y$ a simple twisted point. Let $a\colon\Phi(L)\to h$ correspond to the summand inclusion. For $0\ne u\in\Hom(L,L[2])$, the map $a[2]\Phi(u)$ is nonzero by adjunction and split injectivity. By Serre duality there is $b\colon h\to\Phi(L)$ with $b[2]a[2]\Phi(u)\ne0$. Thus $ba$ is a nonzero scalar. Simplicity in degree zero gives $\Phi(L)\simeq h$, that is, $y[j]\simeq h$. Since $y-h$ has finite order and a nonzero shift has infinite order, $j=0$ and $y=h$. The multiplicity is one by $\Hom(k_h,Q)=\CC$.
+
+The unit is an isomorphism on all twisted points. The cone of its kernel vanishes by restriction to all fibers, giving full faithfulness. The image is admissible and therefore an orthogonal summand since $\E$ is Calabi--Yau. It is all of $\E$ since $\HH^0(\E)=\CC$ by Künneth.
+
+For $a\in\ker f$, conjugation by a lift on the family is tensoring by a trivial multiplicative line. Indeed its underlying rigidified line is trivial by the commutator formula, and the trivialization is multiplicative since normalized units on $B\times B$ are constant. Thus conjugation is monoidally isomorphic to the identity on $\E$ by $\Phi$. The uniqueness statement of \cite[Lemma 12.1]{KG} makes the lift a shift. It has finite order up to isomorphism, so is the identity. This proves that $f$ is an isomorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ec:main}\textup{(ii)} $\Rightarrow$ \textup{(i)}]
+Choose any nonzero indecomposable $x$. Write $G=H_x$ and $Z=B/G$, both elliptic curves. By Lemma~\ref{ec:stab} we have a multiplicative lift of $G$ to $\G$. The quotient by its right action is a $\GGm$-gerbe on $Z$ with left action by $\G$. Concretely this is descent of $\G$ along $B\to Z$, using right multiplication by the chosen lifts on $B\times G$. Its class vanishes by Tsen's theorem and regularity.
+
+The left action induces an action on perfect complexes of weight one or minus one on this quotient, choosing the sign for which central scalars act with weight one on the induced equivalences. A neutralization identifies the category with $\Perf(Z)$. We obtain a multiplicative morphism of gerbes respecting the band, lying over
+\[
+                      B\longrightarrow \Aut^0(\Perf(Z))=Z\times\widehat Z .
+\]
+The equality follows also from the inclusion by translations and tensor products, with trivial kernel and dimension two by Hochschild--Kostant--Rosenberg. The pairing on $B$ is the pullback of the commutator on the target. Hence the kernel is trivial by Lemma~\ref{ec:taut}. Both groups are abelian surfaces, so this is an isomorphism. A morphism of gerbes respecting the band over an isomorphism is an equivalence.
+
+Use convolution and Lemma~\ref{ec:taut} for both categories. We obtain a monoidal equivalence $\E\simeq\Fun_\CC(\Perf(Z),\Perf(Z))$. By \cite[Lemma 12.1]{KG} it is induced by an equivalence $\C\simeq\Perf(Z)$. The cited lemma uses that a nonzero smooth proper category implements the Morita equivalence between its endofunctor category and the unit, and that an invertible linear category over $\CC$ is equivalent to $\Perf(\CC)$.
+\end{proof}
+
+If $\HH^1(\C)\ne0$ and the trace on $K_{-1}(\E)$ vanishes, \cite[Theorem B]{TorN} excludes a positive-dimensional torus in $B$. Thus $B$ is a positive-dimensional abelian variety. This proves \textup{(iii)} $\Rightarrow$ \textup{(ii)}. All three necessary conditions for \textup{(i)} follow from the description of the group for an elliptic curve, regularity, and the spherical point objects.
+
+\section{The pencil of maps to a spherical twist}\label{ec:pencil}
+
+Let $x$ be spherical. Write
+\begin{equation}\label{ec:tri}
+            R_x=x^\op\boxtimes x
+                  \xrightarrow{e}\Delta\xrightarrow{p_x}T_x
+\end{equation}
+for the evaluation triangle in $\E$. Here $T_x$ is an equivalence by the spherical twist calculation \cite[Proposition 2.10]{STtw}, which uses only the two self-extension groups and the Serre pairings. The kernel $R_x$ is simple in degree zero by Künneth, so $p_x\ne0$.
+
+\begin{lemma}\label{ec:pdim}
+One has
+\[
+            \dim\Nat(\id,T_x)=
+                    \begin{cases}1&\text{if }\ch(x)\ne0,\\
+                                  2&\text{if }\ch(x)=0.
+                    \end{cases}
+\]
+In the second case every first order deformation of $x$ has stationary twist to first order.
+\end{lemma}
+\begin{proof}
+By the rank-one kernel adjunction,
+$\Hom_\E(R_x,\Delta[j])=\Ext^j(x,x)$. Under this identification precomposition by $e$ on degree-one endomorphisms of $\Delta$ is $w\mapsto w_x$. Thus by Serre duality in $\E$,
+\[
+ \Hom_\E(\Delta,R_x)=0,\quad
+ \Hom_\E(\Delta,R_x[1])=\CC,\quad
+ \rk(\Hom_\E(\Delta,R_x[1])\to W)=\rk(w\mapsto w_x).
+\]
+The last rank is zero or one according as $v_x$ is zero or nonzero, by Lemma~\ref{ec:stab}. Applying $\Hom_\E(\Delta,-)$ to \eqref{ec:tri} proves the dimension formula.
+
+For a deformation of $x$ the map $p_x$ lifts along with the twist. Hence its composite with the connecting morphism $T_x\to T_x[1]$ vanishes. Write the latter morphism as $T_xw$ with $w\in W$. Naturality gives $p_x[1]w=0$. The map $W\to\Hom_\E(\Delta,T_x[1])$ is injective when $v_x=0$, by the preceding computation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ec:main}\textup{(iv)} $\Rightarrow$ \textup{(ii)}]
+First suppose there is a spherical $x$ with $\ch(x)\ne0$. The map
+\[
+                         b\longmapsto bT_xb^{-1}T_x^{-1}
+\]
+is a homomorphism $B\to B$, since $B$ is commutative and normal in the autoequivalence group. This map is nonconstant. Otherwise $T_{bx}\simeq T_x$ for all $b$. By Lemma~\ref{ec:pdim} the maps $p_{bx}$ and $p_x$ are proportional after this identification. Taking fibers gives $R_{bx}\simeq R_x$, so $bx$ is a shift of $x$. Indeed evaluate the two kernels on a generator and use Krull--Schmidt. The orbit would then be constant, contrary to Lemma~\ref{ec:stab}. Here only finitely many shifts can occur by boundedness of the relative maps from a generator on a finite type family.
+
+Every torus of $B$ fixes $x$. For a cocharacter lift the orbit to a family on $\GGm$, using the vanishing of its Brauer group. By \cite[Lemma 6.4]{ResN} the infinitesimal trace is zero under our hypothesis on $K_{-1}(\C)$. By \eqref{ec:tr} this implies the vanishing of the tangent of the orbit, since $\Ext^1(x,x)=\CC$. Apply Lemma~\ref{ec:stab}. Thus our nonconstant homomorphism factors through the abelian quotient of $B$, giving a positive-dimensional abelian subvariety of $B$.
+
+It remains to exclude the case where there are spherical objects but all have zero character. Take a smooth integral curve $U$ with a family $X$ of spherical objects through $x$ whose tangent map to $\Ext^1$ is an isomorphism everywhere. For this use the space of simple objects rigidified by scalars, as in \cite[\S7]{HP}. At $x$ the tangent space is one-dimensional, negative extensions vanish and the obstruction space $\Ext^2(x,x)$ is zero. An étale chart carrying a lift, followed by shrinking, gives the asserted family. The twists define a map to the space of equivalences up to isomorphism, with zero differential everywhere by Lemma~\ref{ec:pdim}. It is constant in characteristic zero. Write $T$ for the common twist.
+
+The maps $p_{X_u}$ define a morphism
+\[
+                         U\longrightarrow\bbP\Nat(\id,T)\simeq\bbP^1.
+\]
+Local identifications of the family of twists with $T$ differ by units. Shrink $U$ so that the graded dimensions of maps from a fixed generator to $X_u$ are constant. Two points over the same parameter have isomorphic evaluation kernels by \eqref{ec:tri}. Consequently the two objects are isomorphic up to shift. The shift is zero by the fixed nonempty finite graded dimension vector. The morphism is nonconstant, since an isotrivial family on a reduced curve has zero tangent in the rigidified space. Shrinking source and target makes it finite étale onto a nonempty open $V\subset\bbA^1$.
+
+Push $X$ forward by this finite étale map to get $Y\in\C_V$. Its infinitesimal trace is nonzero. Indeed on an étale cover splitting the map, the summands are isomorphic locally since they are isomorphic on every geometric fiber. To see this use the relative Hom line and evaluation, since the fibers are simple with no negative maps. Each summand has nonzero infinitesimal trace by \eqref{ec:tr} and the choice of $U$. Thus the sum has trace equal to the degree times a nonzero trace.
+
+By \cite[Theorem C and Lemma 6.4]{ResN} this trace is the contraction of a logarithmic one-form on $\bbP^1$ with coefficients in $\HH_{-1}(\C)$, all of whose residues are traces of classes in $K_{-1}(\C)$. All residues vanish under the hypothesis. The form is therefore regular on $\bbP^1$, a contradiction.
+\end{proof}
+
+In particular, if a spherical object exists and $\C$ fails to be the category of an elliptic curve, the argument gives an object over a rational open with a nonzero residue. The corresponding boundary has infinite order and remains an obstruction after every finite extension of the completed local field by \cite[Theorem A]{ResN}.
+
+\begin{thebibliography}{AMMN}
+\bibitem[HJ]{HJac} \emph{Hodge kernels and homological Jacobians for smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[KG]{KG} \emph{Geometricity of noncommutative abelian surfaces and equivariant K3 categories}, companion manuscript, preliminary version.
+\bibitem[Mu]{Mu} S. Mukai, \href{https://doi.org/10.1017/S002776300001922X}{\emph{Duality between $D(X)$ and $D(\widehat X)$ with its application to Picard sheaves}}, Nagoya Math. J. \textbf{81} (1981), 153--175.
+\bibitem[RN]{ResN} \emph{Residues, extension of objects and negative $K$-theory}, companion manuscript, preliminary version.
+\bibitem[ST]{STtw} P. Seidel and R. Thomas, \href{https://arxiv.org/pdf/math/0001043\#page=15}{\emph{Braid group actions on derived categories of coherent sheaves}}, Proposition 2.10, \arxiv{math/0001043}.
+\bibitem[TO]{TorN} \emph{Tori, negative $K$-groups and fractional Calabi--Yau categories}, companion manuscript, preliminary version.
+\bibitem[TS]{TrSus} \emph{Hochschild traces and suspension in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[Tr]{Frob} \emph{Traces in smooth proper categories}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

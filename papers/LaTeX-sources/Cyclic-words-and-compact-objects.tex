@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=668pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.005}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Cyclic words and compact objects}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Fl}{\mathcal F}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\KT}{\mathcal I}
+\newcommand{\sig}{\epsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ev}{\operatorname{ev}}
+\title[Cyclic words and compact objects]{Cyclic words and compact objects in dimension one}
+\hypersetup{pdftitle={Cyclic words and compact objects in dimension one}}
+\date{}
+\thanks{Preliminary manuscript. The description by two orders uses \cite{OD}. We include the linear algebra of the two filtrations.}
+\begin{document}
+\begin{abstract}
+Let $M$ be a degreewise finite object as in the preceding paper. On compact objects the additive quotient by maps killed by $\Hom(-,M)$ is a category of two filtrations with identified graded pieces. Every indecomposable detected by this test is classified by a primitive cyclic word, a nonzero scalar and a positive integer. These parameters describe the original objects up to isomorphism. The integer is the position in a homogeneous tube. We construct a family on the whole multiplicative group for each word and compute the variation of its Grothendieck class.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be a smooth proper $k$-linear stable $\infty$-category, small and idempotent-complete, with Serre functor identified with $[1]$, over an algebraically closed field of characteristic zero. Use cohomological degrees and write $\Hom=\Ext^0$. Let $M\in\Ind\C$ satisfy
+\begin{equation}\label{wo:hyp}
+    \dim\Hom(X,M)<\infty\quad(X\in\C),\qquad
+                   \End(M)=k,\qquad\Ext^1(M,M)=0 .
+\end{equation}
+Assume also that $M$ is unbounded on both sides on a generator. Set $U(X)=\Hom(X,M)^\vee$ and write $\KT$ for the ideal of degree-zero maps killed by $U$. We use the two linearly ordered structures $<_+,<_-$ on the same set $D$ constructed in \cite[Section 4]{OD}.
+
+\begin{mainthm}\label{wo:flag}
+The additive quotient of $\C$ on degree-zero maps by $\KT$ is equivalent to the category of finite-dimensional spaces $U$ with two decreasing filtrations of finite support indexed by $(D,<_+)$ and $(D,<_-)$ and identifications
+\[
+                \gr_+^a U\xrightarrow{\ \sim\ }\gr_-^a U
+                              \qquad(a\in D).
+\]
+Morphisms preserve the two filtrations and the identifications. Under the equivalence the underlying vector space is $U(X)$.
+\end{mainthm}
+
+A cyclic word is a nonempty finite string of elements of $D$ up to cyclic rotation. It is primitive if it is not a repetition of a shorter string. The orientation is retained.
+
+\begin{mainthm}\label{wo:word}
+The indecomposable compact objects $X$ with $U(X)\ne0$ are parametrized up to isomorphism by triples
+\[
+                (w,t,q),\qquad
+          w\text{ a primitive cyclic word in }D,\quad
+                         t\in k^\times,\quad q\ge1.
+\]
+For $X=X(w,t,q)$ one has $\dim U(X)=q|w|$. For fixed $w,t$, the objects as $q$ varies are exactly the successive vertices of a homogeneous Auslander--Reiten tube, starting at its mouth. For fixed $w$ the mouths form an algebraic family on $\GG_m$, and its jets of length $q$ with parameter forgotten give $X(w,t,q)$. If $[M]\in K_0(\Lf)=K_{-1}(\C)$ denotes the class of $M$ in the category of degreewise finite objects, then for any field extension $F/k$,
+\begin{equation}\label{wo:variation}
+           [X(w,t,q)]-[X(w,1,q)]=\pm q[t]\,[M]
+                          \quad(t\in F^\times)
+                          \quad\text{in } K_0(\C_F).
+\end{equation}
+\end{mainthm}
+
+In particular, for a test of primitive nonzero class in the setting of \cite{RB,GS}, every mouth it detects has a full multiplicative parameter with exponent one. The number of letters is allowed to differ from that exponent. The additive quotient does not specify the maps in $\KT$. The statement concerns the isomorphism classes in $\C$ itself, including the position of the objects in their tubes.
+\section{The two filtrations}\label{wo:flags}
+
+We recall the needed parts of \cite{OD}. For an object $Y$ in
+\[
+        \Lf=\{Y\in\Ind\C\mid \dim\Hom(X,Y)<\infty
+                                        \text{ for }X\in\C\}
+\]
+write $\rho_\pm Y$ for its two restrictions obtained by ignoring cohomology bounded above or bounded below respectively. An object vanishing at both ends is compact. At each end $\rho_\pm M$ has only scalar degree-zero endomorphisms. For a compact $X$ form the evaluation triangle
+\begin{equation}\label{wo:tri}
+       X\xrightarrow{a_X}M\otimes U(X)
+                      \xrightarrow{p_X}N_X\longrightarrow X[1].
+\end{equation}
+The two restrictions of $p_X$ are invertible.
+
+At the ends of $N_X$ use vector spaces via the scalar endomorphisms of $\rho_\pm M$. The map from $\Hom(M,N_X)$ to the sum of these spaces is an isomorphism, and $\Ext^1(N_X,M)=0$. There is a decomposition
+\begin{equation}\label{wo:dec}
+                 N_X=T\oplus\bigoplus_{a\in D} B_a\otimes L_a
+\end{equation}
+with $T$ compact and $B_a$ noncompact indecomposables with one line at either end. We use the representatives and bases of the two lines in \cite[Section 4]{OD}. All $B_a$ occur, and satisfy the same two assertions about maps from and to $M$ as $N_X$. The sum has finite support. By \cite[Proposition 2.2]{OD}, the pairs of linear maps on the end spaces induced by a morphism between two objects of the form \eqref{wo:dec} are precisely the pairs of block triangular matrices in the two orders, with common diagonal blocks. Here an entry from $a$ to $b$ at a given end can be nonzero only if $a\le b$ in the corresponding order.
+
+Since $\Hom(M,T)=0$, the projection of $p_X$ onto $T$ vanishes, and $T[-1]$ is a summand of $X$ killed by $U$. Conversely any summand killed by $U$ contributes its shift to $T$. We can discard these summands in the additive quotient. Write $\C'$ for the class of compact objects with no nonzero summands killed by $U$.
+
+\begin{proof}[Proof of Theorem~\ref{wo:flag}]
+Use \eqref{wo:tri} and \eqref{wo:dec} to obtain two isomorphisms
+\[
+           p_\pm\colon U(X)\xrightarrow{\ \sim\ }
+                                         \bigoplus_a L_a .
+\]
+Pull back the two flags of final segments. At $a$ identify the two quotients through $L_a$. Changing the decomposition changes the coordinates by a pair of invertible triangular matrices with equal diagonal blocks and therefore preserves this structure. A decreasing filtration of finite support here means such a flag with at most finitely many nonzero successive quotients, exhaustive and separated, indexed by those labels. Missing labels have zero graded piece.
+
+For a map $f\colon X\to Y$, the square between the evaluation arrows commutes with middle map $1_M\otimes U(f)$. Complete it to a map of triangles. Restriction to the ends gives the morphism condition on $U(f)$. Conversely if $g\colon U(X)\to U(Y)$ satisfies that condition, the matrices
+\[
+                       p_{Y,\pm}\,g\,p_{X,\pm}^{-1}
+\]
+lift simultaneously to a map $n\colon N_X\to N_Y$. We have $n p_X=p_Y(1_M\otimes g)$ because restriction on maps from $M$ to $N_Y$ is injective. Complete this square to a map of triangles. Its map on $U$ is $g$ by evaluation. This gives full faithfulness after dividing by $\KT$.
+
+Finally split each of the two given flags as vector spaces using the same spaces $L_a$ on the graded pieces. The two resulting isomorphisms with $\bigoplus_a L_a$ are realized by a unique map $p$ from $M\otimes U$ to $N=\bigoplus_a B_a\otimes L_a$. The fiber $X$ is compact. The map on $\Hom(-,M)$ from $M\otimes U$ to the fiber is an isomorphism by $\Ext^1(N,M)=0$ and vanishing of restrictions of maps $N\to M$ at the ends, as in \cite[Section 3]{OD}. Thus $p$ occurs in \eqref{wo:tri} and $X\in\C'$. This gives essential surjectivity.
+\end{proof}
+
+\begin{lemma}\label{wo:reflect}
+The functor of Theorem~\ref{wo:flag} reflects isomorphisms and indecomposability on $\C'$. Two objects of $\C'$ with isomorphic filtration data are isomorphic.
+\end{lemma}
+\begin{proof}
+An endomorphism of $X\in\C'$ inducing an invertible map on $U(X)$ is invertible. Its Fitting summand with nilpotent action is killed by $U$, hence zero. The Fitting decomposition uses the coprime factors of the minimal polynomial and the splitting of idempotents. Apply this argument to the composites of lifts of mutually inverse maps to see reflection of isomorphisms. An indecomposable has local degree-zero algebra, whose quotient is still local. Conversely both pieces of any nontrivial decomposition in $\C'$ have nonzero image.
+\end{proof}
+\section{Splitting a pair of flags}\label{wo:cycles}
+
+Allow a finite directed graph with the incoming and outgoing edges at each vertex separately ordered. At each vertex put a vector space with two decreasing filtrations, indexed by the incoming and outgoing edges respectively. For every edge $e$ identify the graded piece for $e$ at its source with that at its target. Start with one vertex and one loop for each label in the finite support, with outgoing filtration $+$ and incoming filtration $-$. When comparing several objects use the union of their supports.
+
+For an incoming edge $e$ and outgoing edge $f$ at a vertex, write $I_e,O_f$ for the filtration spaces and $I_{>e},O_{>f}$ for the next steps. The joint quotient
+\begin{equation}\label{wo:pair}
+       W_{ef}=\frac{I_e\cap O_f}
+                 {(I_{>e}\cap O_f)+(I_e\cap O_{>f})}
+\end{equation}
+identifies the graded pieces of the filtrations induced by $O$ on $\gr_I^e$ and by $I$ on $\gr_O^f$. A simultaneous splitting realizes the original vector space as $\bigoplus_{e,f}W_{ef}$. Indeed lift bases of \eqref{wo:pair} inside $I_e\cap O_f$. They give a basis on each graded piece of either filtration and hence of the original space.
+
+Replace the graph by one whose vertices are the old edges. Its edges are the pairs $ef$ with target of $e$ equal to source of $f$, directed from $e$ to $f$. At the new vertex $e$ take the common graded space of the old edge. It has the two induced filtrations from the two old vertices, indexed by the preceding and following edges in their orders. The new identification on $ef$ is \eqref{wo:pair}. Delete zero edges and spaces.
+
+\begin{lemma}\label{wo:reduce}
+The refinement is full on morphisms, has nilpotent kernel on each endomorphism ring, reflects isomorphisms and realizes every system on the new graph up to isomorphism.
+\end{lemma}
+\begin{proof}
+At each old vertex use simultaneous splittings. A prescribed map on the graded space of $e$ gives the blocks with fixed incoming index $e$ and nondecreasing outgoing index. The maps on the graded spaces of $f$ give the blocks with fixed outgoing index and nondecreasing incoming index. The prescriptions agree on the joint diagonal blocks by \eqref{wo:pair}. Use these blocks and zero for all remaining ones. This lifts the map and respects the old edge identifications. The kernel consists of maps increasing both indices strictly, so its products of sufficiently many factors vanish. An invertible map on the refined spaces is invertible already on the graded pieces of the original flags, hence on the spaces.
+
+Conversely split the two induced filtrations at each new vertex separately, using the identification along each new edge. At an old vertex take the sum of the incident pair spaces $W_{ef}$ with the two coordinate flags. The chosen splittings at the new vertices give the old edge isomorphisms and recover the prescribed data after refinement.
+\end{proof}
+
+The sum of the dimensions at the vertices stays equal to $r=\dim U$. Each step replaces the number of nonzero vertices by the number of nonzero edges, which is at least as large since every nonzero vertex has both an incoming and an outgoing edge. If these counts agree, every vertex has exactly one of each. The count cannot increase beyond $r$. We end with disjoint directed cycles. They carry vector spaces with invertible edge maps, hence on each cycle one invertible operator up to conjugacy, the monodromy around the cycle.
+
+By Lemma~\ref{wo:reduce} indecomposability and isomorphism can be checked on this system. Indeed endomorphisms lift modulo a nilpotent ideal, or one can lift the summands by the inverse construction and use reflection of isomorphisms. The record at successive stages consists of successively longer paths of the original graph, obtained by appending a letter at each refinement. On a final cycle the letters give a primitive cyclic word. Otherwise two distinct vertices on the cycle would have the same path of the recorded length. Conversely on a primitive cyclic word all rotations are separated by paths of length at most $|w|$.
+
+Explicitly, at positions $i$ modulo $n=|w|$ take spaces $V_i$ of dimension $q$, with an isomorphism $g_i\colon V_i\to V_{i+1}$. The outgoing label at $i$ is $w_i$ and the incoming label is $w_{i-1}$. Take the coordinate filtrations on $\bigoplus_i V_i$ and the direct sums of the $g_i$ for the identifications at each letter. Refinement records consecutive subwords until the positions separate. The only invariant on the resulting cycle is the product of the $g_i$ in cyclic order up to conjugacy. For indecomposability it is a single Jordan block of size $q$ with eigenvalue $t\ne0$. This proves the classification assertion of Theorem~\ref{wo:word}, using Lemma~\ref{wo:reflect}. Empty labels at intermediate comparisons do not affect the reduction. Thus the result also holds for the original possibly infinite set $D$.
+\section{The triangles on one word}\label{wo:ray}
+
+Fix a primitive word $w$ of length $n$. The construction with spaces $V_i$ can be made with any finite-dimensional space $V$ and invertible operator $g$, using copies of $V$, identity arrows except for one $g$, and hence monodromy $g$. Take
+\[
+             W=\bigoplus_i M\otimes V_i,\qquad
+             N=\bigoplus_i B_{w_i}\otimes V_i .
+\]
+Prescribe the identity for $p_+\colon W_+\to N_+$ in the indicated coordinates and take $p_-$ with blocks $V_{i+1}\to V_i$ given by $g_i^{-1}$. This realizes the above convention for the graded identifications. It gives $p\colon W\to N$ by lifting the two coordinate vectors of $\Hom(M,B_{w_i})$. Use fixed lifts and take the indicated linear combinations. The fiber $X_w(V,g)$ is functorial for maps commuting with the operators and carries short exact sequences to triangles. Indeed the two sums are exact in $V$, and the identity and inverse operator in the formula for $p$ are natural on Laurent modules.
+
+For $q=1$ extending the scalar $t$ to an indeterminate gives a compact family on $\GG_m$. At a generator the matrices on cohomology sufficiently far along either end are the prescribed invertible matrices tensored with fixed identifications. Thus the fiber is perfect over the Laurent parameter ring and compact by smoothness, as in \cite[Section 4]{OD}. Restricting to length $q$ at $t$ and forgetting the parameter gives $X(w,t,q)$. Indeed the invertible coordinate acts by multiplication by $t+z$ on $Q_q=k[z]/z^q$.
+
+\begin{lemma}\label{wo:lift}
+On the filtration data of $X(w,t,q)$ every noninvertible endomorphism lifts through the map induced by
+\[
+            Q_{q-1}\oplus Q_{q+1}\xrightarrow{(-i,p)} Q_q ,
+\]
+where $i$ is multiplication by $z$, $p$ is the quotient and $Q_0=0$.
+\end{lemma}
+\begin{proof}
+Write a morphism of filtration data as blocks $h_{ji}\colon V_i\to V'_j$ with the same word on both sides. The two flag conditions allow a block only when
+\[
+                    w_i\le_+ w_j,\qquad
+                    w_{i-1}\le_-w_{j-1}.
+\]
+Set the other blocks to zero. The remaining equations are
+\begin{equation}\label{wo:blocks}
+                h_{j+1,i+1}g_i=g'_j h_{ji}
+                                \quad\text{when }w_i=w_j.
+\end{equation}
+They express compatibility of the maps on the two graded pieces of each label. They apply also when one of the two blocks is forced to be zero.
+
+For the diagonal positions this is a map of the monodromy modules. A noninvertible endomorphism induces a nonunit on that module by refinement and reflection of isomorphisms. Indeed after the paths separate, the maps on the remaining spaces are precisely the position-diagonal blocks. A nonunit on $Q_q$ is multiplication by an element of $(z)$, so factors through $Q_{q-1}\to Q_q$.
+
+For a nonzero offset $j-i$ modulo $n$ the equations break into chains, since primitivity gives at least one mismatch of labels along that offset. A chain meeting a forbidden block is identically zero. On every other chain lift one block arbitrarily along the surjection from $Q_{q+1}$ and use \eqref{wo:blocks} to propagate it along the chain. The arrow maps are invertible and commute with the projections. This gives the required lift, including all blocks outside the diagonal.
+\end{proof}
+
+\begin{proposition}\label{wo:ar}
+Writing $X_q=X(w,t,q)$ and $X_0=0$, the triangles induced by
+\[
+       0\to Q_q\xrightarrow{(p,i)} Q_{q-1}\oplus Q_{q+1}
+                     \xrightarrow{(-i,p)} Q_q\to0
+\]
+are the almost split triangles $X_q\to X_{q-1}\oplus X_{q+1}\to X_q$.
+\end{proposition}
+\begin{proof}
+Let $\epsilon\colon X_q\to X_q[1]$ be the connecting map. It is nonzero by the classification and uniqueness of decomposition, since the middle term is not two copies of $X_q$. It factors through $a_{X_q}$ in \eqref{wo:tri}. In fact the short exact sequence gives a map of triangles on $W,N$ and their fibers. The sequence on $N$ is split as it uses only tensoring vector spaces with fixed objects. By naturality the composite
+\[
+                          N_{X_q}[-1]\to X_q\xrightarrow{\epsilon}X_q[1]
+\]
+is zero. This proves the factorization. In particular $\epsilon h=0$ whenever $U(h)=0$.
+
+If $h$ is in the radical of $\End(X_q)$, its image is noninvertible on the filtration data. Lift that image by Lemma~\ref{wo:lift}, then lift the resulting morphism to the compact objects by Theorem~\ref{wo:flag}. The composite to $X_q$ differs from $h$ by an element of $\KT$. Both this difference and the composite are killed by $\epsilon$. Thus $\epsilon$ is dual to the residue functional up to nonzero scalar by Serre duality, as asserted.
+\end{proof}
+
+The first triangle has indecomposable middle term. By \cite[Theorem A]{TF} it starts at a mouth and the subsequent triangles identify all positions on that ray. Conversely the entire ray of any object with $U(X)\ne0$ is detected, either by the same triangles or by the mesh equality of \cite[Section 5]{OD}.
+\section{Classes and dimensions}\label{wo:class}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{wo:word}]
+Use the map $p$ of Section~\ref{wo:ray}. The two maps at $t$ and at $1$ have the same source and target, with compact fibers. Their ratio in the quotient by compacts is the identity on the positive end. On the negative end it is a matrix on copies of $M$ with determinant $t^{-q}$, by the single Jordan block and our convention of using its inverse. Thus the localization boundary \cite{BGT} as in the calculation of \cite[Lemma 4.1]{OD}, using the determinant in $K_1(F)$, gives \eqref{wo:variation}. In particular the exponent is independent of $n$. The construction of the family and Proposition~\ref{wo:ar} give the other assertions.
+\end{proof}
+
+\begin{corollary}\label{wo:sum}
+If the graded endomorphism algebra of $M$ is $k$ or a graded Laurent algebra on a generator of nonzero even degree, set $v_j(X)=\dim\Hom(X,M[j])$. For any word and every $j$,
+\[
+                v_j(X(w,t,q))=q\sum_{i=0}^{n-1} v_j(X(w_i,1,1)),
+\]
+where $w_i$ on the right denotes a one-letter word.
+\end{corollary}
+\begin{proof}
+Apply \cite[Theorem A and Section 3]{OD} with the decomposition of $N$ given in Section~\ref{wo:ray}. Its compact summand vanishes and the one-line maps can be chosen with both entries equal to one.
+\end{proof}
+
+We record how to compute the rank of the action of a whole space of maps, meaning the dimension of its image in $\Hom_k(U(X),U(Y))$. For primitive words $w,w'$ use vertices $(i,j)$ with indices taken modulo the lengths of $w,w'$. Join $(i,j)$ to $(i+1,j+1)$ by a directed edge if $w_i=w'_j$. Mark a vertex if
+\[
+                        w_i>_+w'_j\quad\text{or}\quad
+                        w_{i-1}>_-w'_{j-1}.
+\]
+Count the path components without marked vertices, including isolated unmarked vertices but excluding directed cycles. Write $c(w,w')$ for this count. For $X=X(w,t,q)$ and $Y=X(w',s,l)$ the image has dimension
+\begin{equation}\label{wo:count}
+                  ql\,c(w,w')+
+                  {\bf1}_{w=w'}{\bf1}_{s=t}\min(q,l).
+\end{equation}
+Indeed \eqref{wo:blocks} applies also to two different words. Each unmarked path contributes one arbitrary matrix. A cycle requires coincident periodic strings, hence coincident primitive words up to rotation, with only one cyclic matching. It gives the space of maps intertwining the two Jordan blocks. This proves the formula by Theorem~\ref{wo:flag}.
+
+For example if $X$ and $Y$ are two shifts of a fixed compact object sufficiently far apart and both are detected by $U$, then $c(w,w')=c(w',w)=0$ by properness. For one-letter words with distinct labels the two orders must therefore be opposite on those labels.
+
+\begin{remark}
+In the hypothetical nonspherical case over the stated field, \cite[Theorem A]{GS} and \cite[Proposition 5.1]{OD} give a test of primitive class by forgetting an even periodicity. For an ordinary family of mouths detected by this test we have therefore obtained a global parameter. The tests from different shifts need not detect the same objects. Nor does \eqref{wo:count} compute maps killed by the test.
+\end{remark}
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[RB]{RB} \emph{A rank bound for the first negative group in Calabi--Yau dimension one}, preliminary manuscript 60.
+\bibitem[TF]{TF} \emph{Formal families in Calabi--Yau dimension one}, preliminary manuscript 54.
+\bibitem[GS]{GS} \emph{Gaps in periodic self-extensions in dimension one}, preliminary manuscript 64.
+\bibitem[OD]{OD} \emph{One-dimensional tests in Calabi--Yau dimension one}, preliminary manuscript 65.
+\end{thebibliography}
+\end{document}

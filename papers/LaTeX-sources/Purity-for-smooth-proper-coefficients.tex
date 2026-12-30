@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Purity for smooth proper coefficients}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\HHom}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\mot}{\mathsf M}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\pos}{\mathcal W}
+\newcommand{\ZZl}{\ZZ_{(\ell)}}
+\newcommand{\Rr}{\mathcal R}
+\title{Purity for smooth proper coefficients}
+\hypersetup{pdftitle={Purity for smooth proper coefficients}}
+\date{}
+\thanks{Preliminary manuscript. The comparison with ordinary $K$-theory uses \cite{PI}.}
+\begin{document}
+\begin{abstract}
+For a smooth proper linear category over an equicharacteristic regular local ring, the $K$-theory of objects supported at the closed point agrees with the $K$-theory of the special fiber. We prove the corresponding purity theorem for regular closed pairs and give the resulting filtration by points. The argument compares the family with its constant special fiber on each infinitesimal neighborhood by a unique class in homotopy $K$-theory. It does not lift objects of the special fiber to the family. Applications include a lower bound on negative $K$-theory, a nilpotence bound for generically zero correspondences and a short proof of fiberwise geometricity.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+We use small idempotent-complete linear stable $\infty$-categories and exact functors. Let $X$ be a finite dimensional regular noetherian separated scheme containing a field, and let $\C$ be smooth proper over $X$. Set
+\[
+        \C_Y=\C\otimes_{\Perf(X)}\Perf(Y),
+       \qquad \C_{X,Z}=\C\otimes_{\Perf(X)}\Perf_Z(X)
+\]
+for $Y\to X$ and a closed subset $Z\subset X$. The category on the right is the kernel of restriction to $X\setminus Z$. Write $K$ for nonconnective algebraic $K$-theory, $\KH$ for its realization on the algebraic simplices and $\C_x$ for the category over $k(x)$.
+
+\begin{mainthm}\label{pu:pur}
+If $i\colon Z\hookrightarrow X$ is a closed immersion with $Z$ regular, then
+\[
+             i_*\colon K(\C_Z)\xrightarrow{\sim}K(\C_{X,Z}).
+\]
+In particular the assertion holds integrally at the closed point of any equicharacteristic regular local ring.
+\end{mainthm}
+
+No $t$-structure is assumed on any fiber. In the local case the ring need not be essentially of finite type or excellent. We first prove the statement for $\KH$. To pass to $K$ we use the polynomial invariance theorem of \cite{PI}. All applications to ordinary $K$-groups below use this comparison.
+
+\begin{mainthm}\label{pu:points}
+For every closed subset $Z\subset X$, $K(\C_{X,Z})$ has a finite increasing filtration with successive quotients
+\[
+                 \bigoplus_{\substack{x\in Z\\
+                                  \dim\overline{\{x\}}=q}}
+                                     K(\C_x),\qquad 0\le q\le\dim Z.
+\]
+Consequently a common lower connectivity bound on the residue categories holds on $X$ and with arbitrary closed support.
+\end{mainthm}
+
+In particular the lower bound needs only the actual residue fields. In \S\ref{pu:apps} we give two applications. Over an integral base of dimension $d$, the ideal of generically zero relative kernel classes has $(d+1)$-st power zero. Over a smooth proper base in characteristic zero, geometricity of all residue categories gives geometricity of the total category. Purity also allows the base in the generation argument to be nonproper.
+
+Here is the local argument. After completion put $R=k[[t_1,\ldots,t_c]]$ with residue field $k$. Set $\D=\C_k$ and $\D_R=\D\otimes_k\Perf(R)$. For
+\[
+                 R_n=R/(t_1^n,\ldots,t_c^n)
+\]
+the identity of $\D$ has a unique lift to an invertible correspondence
+\[
+         \alpha_n\in\KH_0\Fun_{R_n}(\C_{R_n},\D_{R_n}).
+\]
+This uses the connective resolution of Levy and Sosnilo and nil-invariance for truncating invariants. The correspondence acts on the coefficient categories tensored with \emph{bounded coherent} complexes of $R_n$. Its action commutes with the pushforwards from smaller thickenings by the projection formula. The filtered colimit is the category with support. The problem is thereby reduced to the constant family.
+\section{Correspondences through a nilpotent thickening}
+
+For a commutative ring $R$ let $U_R$ be the universal finitary localizing invariant on $R$-linear categories \cite[\S5]{HSS}. All tensor products over $R$ are derived. We recall the following consequence of the resolution in \cite{LevS}.
+
+\begin{lemma}\label{pu:nil}
+Let $\A$ be smooth proper over $R$ and let $B\to B'$ be a map of connective associative $R$-algebras inducing a nilpotent surjection on $\pi_0$. Then
+\[
+      \KH(\A\otimes_R\Perf(B))\longrightarrow
+                   \KH(\A\otimes_R\Perf(B'))
+\]
+is an equivalence.
+\end{lemma}
+\begin{proof}
+There exist a connective associative $R$-algebra $H$ and an integer $b\ge0$ with
+\begin{equation}\label{pu:shift}
+               \Sigma^bU_R(\A)\simeq U_R(\Perf(H)).
+\end{equation}
+We specify the inputs to this reduction. The finite width argument in \cite[Lemma 2.1]{PI} applies over any connective commutative ring. Briefly, choose a generator $g$. Its endomorphisms are bounded below by properness. Smoothness gives a finite expression up to retracts for the identity using shifts $\ge-d$ of $x\mapsto\Map(g,x)\otimes_R g$ for some $d$. On an Ind-object with connective $\Map(g,x)$, this places $x$ in the filtered colimit closure of the finite extension and retract closure of $g[j]$, $j\ge-d$. This is the finite width test of \cite[\S3]{LevS}. Apply \cite[Corollary 3.17 and Proposition 5.3]{LevS}.
+
+For \eqref{pu:shift} one keeps $R$-linearity in that resolution. The full stable subcategories of Ind-categories in the construction are closed under the $\Perf(R)$-action, since $R$ generates by finite operations and retracts. The localization sequences therefore inherit the action. The intermediate terms vanish by countable sums, which commute with this action, and the final endomorphism algebra of a generator is connective and $R$-linear. This proves \eqref{pu:shift}. A single choice for $\A$ is used on both sides of the map in the lemma.
+
+Tensor \eqref{pu:shift} with the motives of perfect modules on the two algebras and apply $\KH$. Up to the same suspension we obtain the map for
+\[
+                            H\otimes_R B\longrightarrow H\otimes_R B'.
+\]
+The algebras are connective. On $\pi_0$ we have ordinary tensor products and the new kernel is a quotient of the tensor product with the old kernel, hence nilpotent. Apply \cite[Corollary 3.5 and Proposition 3.14]{LTnil}.
+\end{proof}
+
+For smooth proper $R$-linear categories use correspondences
+\[
+                  [\A,\B]_R=\KH_0(\A^\op\otimes_R\B)
+                         =\KH_0\Fun_R(\A,\B).
+\]
+Composition uses the exterior product followed by composition of kernels. These operations are defined on $\KH$ by the exterior products on $K$ followed by realization, using the diagonal of the algebraic simplices. In particular the classes of identity kernels are units.
+
+\begin{corollary}\label{pu:alpha}
+For a nilpotent quotient $R\to R'$ the restriction on correspondences is fully faithful. Any given inverse pair over $R'$ between the restrictions of two smooth proper $R$-linear categories lifts uniquely to an inverse pair over $R$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{pu:nil} to each category of kernels, which is smooth proper and commutes with base change by duality. Uniqueness applied to the composites proves invertibility.
+\end{proof}
+
+\begin{lemma}\label{pu:act}
+For each $R$-linear category $\T$ and integer $j$, the group
+\[
+                        \KH_j(\A\otimes_R\T)
+\]
+is covariantly functorial in $\A$ for these correspondences, naturally for exact $R$-linear functors of $\T$. If $\T$ is linear over an $R$-algebra $R'$ which is commutative, the action is the action of the restricted correspondence over $R'$.
+\end{lemma}
+\begin{proof}
+Use the exterior product with a class of $\Fun_R(\A,\B)$ and evaluate, leaving the $\T$ variable fixed. Associativity and the unit identity follow from the corresponding identities of evaluation. For the last assertion identify $\A\otimes_R\T$ with $\A_{R'}\otimes_{R'}\T$. Evaluation then factors by base change of kernels. The same construction gives maps of spectra for individual classes, up to homotopy. Functoriality on groups will suffice.
+\end{proof}
+\section{The category with support as a colimit}
+
+For a noetherian ring $A$ write $\Coh(A)$ for the stable category of complexes with bounded finitely generated cohomology. Let $(R,\m,k)$ be regular local of equal characteristic and dimension $c>0$. Write $\Perf_\m(R)$ for the perfect complexes supported at the closed point.
+
+\begin{lemma}\label{pu:complete}
+Extension of scalars induces an equivalence
+\[
+                       \Perf_\m(R)\simeq\Perf_{\widehat\m}(\widehat R)
+\]
+of $R$-linear categories. The comparison respects pushforward from $k$.
+\end{lemma}
+\begin{proof}
+Both sides are generated by $k$. Indeed the cohomology modules have finite length, and finite modules are perfect over these regular rings. Flat base change on the finite Koszul resolution of $k$ identifies the endomorphisms on the two sides. This proves full faithfulness and generation.
+\end{proof}
+
+We can therefore take $R$ complete. By the Cohen structure theorem \cite[Lemma 10.160.10]{Stacks} choose an isomorphism $R\simeq k[[t_1,\ldots,t_c]]$ inducing the identity on $k$. The coefficient field need not be compatible with any auxiliary ground field. Use $R_n$ from the introduction, $n\ge1$.
+
+\begin{lemma}\label{pu:colim}
+The pushforward functors induce an equivalence of $R$-linear categories
+\[
+                 \colim_n\Coh(R_n)\xrightarrow{\sim}\Perf_\m(R).
+\]
+\end{lemma}
+\begin{proof}
+Each source category is thickly generated by the residue field, by truncation and finite length. Pushforward to $R$ preserves perfectness of the resulting objects by regularity. It suffices to calculate the mapping spectra on $k$. We include the calculation since pushforward from any one thickening need not be fully faithful.
+
+For one variable let $A_n=k[t]/(t^n)$, with $n\ge2$. The free resolution of $k$ has maps alternately $t,t^{n-1}$, with $t$ the map in degree one. For $m>n$ a map from the resolution over $A_m$ to the one over $A_n$, lifting the identity, is reduction in degrees zero and one and zero in all higher degrees. This is a chain map because $t^{m-1}=0$ in $A_n$. It computes restriction of the extension classes from $A_n$ to $A_m$. Thus on $\Ext^*(k,k)$ the transition is the identity in degrees zero and one and zero above.
+
+For $R_n$ take the exterior tensor product over $k$ of these resolutions, using $R_n=\bigotimes_{i=1}^c k[t_i]/(t_i^n)$. In the colimit the surviving entries have each coordinate degree zero or one. They map isomorphically to $\Ext_R^*(k,k)$ by comparison with the Koszul resolution over $R$. Explicitly the Koszul basis maps to the entries in these multidegrees by reduction. The comparison is an equivalence on mapping spectra since it is so on all homotopy groups. Filtered colimits commute with the mapping spectra on objects from a fixed stage, and idempotent completion does not change them. This proves the lemma.
+\end{proof}
+
+In particular for every $R$-linear $\C$ the functor from the closed point to support identifies with the first-stage map into
+\begin{equation}\label{pu:pass}
+             \C\otimes_R\Perf_\m(R)
+                  \simeq\colim_n
+                   \big(\C_{R_n}\otimes_{R_n}\Coh(R_n)\big).
+\end{equation}
+The transition from $n$ to $m\ge n$ is tensoring $\C_{R_m}$ with the $R_m$-linear pushforward $\Coh(R_n)\to\Coh(R_m)$. This description accounts for the direction of the maps in the next calculation.
+\section{The local comparison}
+
+\begin{proposition}\label{pu:local}
+For $\C$ smooth proper over an equicharacteristic regular local ring $R$ with residue field $k$, the pushforward
+\[
+          \KH(\C_k)\longrightarrow\KH(\C\otimes_R\Perf_\m(R))
+\]
+is an equivalence.
+\end{proposition}
+\begin{proof}
+For $c=0$ this is the identity. By Lemma~\ref{pu:complete} and associativity of base change we can work over the completed ring and use \eqref{pu:pass}. Set $\D=\C_k$. Over $R_n$, the categories $\C_{R_n}$ and $\D_{R_n}=\D\otimes_k\Perf(R_n)$ have identified restrictions to $k$. By Corollary~\ref{pu:alpha} there is a unique invertible correspondence
+\[
+                    \alpha_n\in[\C_{R_n},\D_{R_n}]_{R_n}
+\]
+restricting to the identity of $\D$. In particular for $m\ge n$ we have $\alpha_m|_{R_n}=\alpha_n$.
+
+For any integer $j$ write $H_n(\C)=\KH_j(\C_{R_n}\otimes_{R_n}\Coh(R_n))$, and likewise for $\D_R$. There are commutative squares
+\[
+\begin{array}{ccc}
+ H_n(\C)&\xrightarrow{\ \alpha_n\ }&H_n(\D_R)\\
+ \big\downarrow\vcenter{\rlap{\(\scriptstyle\,*\)}}&&
+ \big\downarrow\vcenter{\rlap{\(\scriptstyle\,*\)}}\\
+ H_m(\C)&\xrightarrow{\ \alpha_m\ }&H_m(\D_R).
+\end{array}
+\]
+The vertical maps use pushforward. Indeed compute the upper row over $R_m$ with $\T=\Coh(R_n)$ in Lemma~\ref{pu:act}. Its action of $\alpha_m$ is the action of $\alpha_n$, and the pushforward in $\T$ is $R_m$-linear. This proves commutativity. Both horizontal arrows are isomorphisms, with the arrow at $n=1$ the identity. Since $\KH$ preserves filtered colimits, the assertion reduces to the constant family $\D_R$.
+
+For that family the coefficient category with support is $\D\otimes_k\Perf_\m(R)$. One may replace $R$ by the affine space over $k$ and take support at the origin. Indeed pullback on the supported perfect categories is an equivalence by the same calculation on the generator $k$ as in Lemma~\ref{pu:complete}. For the origin in the affine line use excision to pass to $\bbP^1$. The projective bundle formula identifies restriction to the complement with the sum of two copies of $\KH(\D)$ mapping to $\KH(\D)$, by homotopy invariance. Pushforward at the origin maps by the difference of the inclusions, by the resolution of the structure sheaf of the point. This gives an equivalence onto the fiber. Iterate with the other coordinate supports, taking the fiber of open restriction at each step. This proves the result in all degrees.
+\end{proof}
+
+\begin{corollary}\label{pu:K}
+The local statement holds with $K$ in place of $\KH$.
+\end{corollary}
+\begin{proof}
+Over any regular noetherian affine ring the comparison is an equivalence for smooth proper coefficients by \cite[Theorem A]{PI}. Apply it to $R$, to $k$ and on an affine cover of the punctured spectrum. Localization and Zariski descent give the comparison on the supported term. These sequences follow from \cite{TT,BGT,HSS}. The tensor product with a linear coefficient category preserves the supported localization, as in \cite[\S3]{NS}. In particular the argument uses the comparison only over regular rings. We made no such comparison over $R_n$ for $n>1$.
+\end{proof}
+\section{Filtration by points}
+
+For each $x\in X$ let $\C_{(x)}$ denote the coefficient category on $\Spec\OO_{X,x}$ with support at its closed point. For a closed subset $Z\subset X$ let $\F_q(X,Z)$ be the category obtained by allowing closed supports in $Z$ of dimension at most $q$, ordered by inclusion. Thus
+\[
+        \F_q(X,Z)=\colim_{\substack{W\subset Z\ \text{closed}\\\dim W\le q}}\C_{X,W},
+                        \qquad \F_{-1}(X,Z)=0 .
+\]
+The indexing sets are filtered by finite union.
+
+\begin{lemma}\label{pu:fil}
+The quotient $\F_q(X,Z)/\F_{q-1}(X,Z)$ after idempotent completion is naturally
+\[
+                    \bigoplus_{\substack{x\in Z\\
+                             \dim\overline{\{x\}}=q}}\C_{(x)}.
+\]
+\end{lemma}
+\begin{proof}
+First take perfect complexes without coefficients. For fixed $W$ of dimension at most $q$, localize away from closed subsets of dimension less than $q$ in $W$. One can remove all lower dimensional components and all pairwise intersections of the components of dimension $q$. The remaining supports are disjoint, giving the direct sum over the generic points of the latter components. This uses excision for open neighborhoods of a support and localization for nested supports. For one component take the filtered colimit of neighborhoods of its generic point. On an affine neighborhood this is localization of the ring at the point, with support its closed point. Indeed perfect complexes commute with filtered colimits and the localization sequences identify the supported terms by removing the given closed subset. Passing to the union over $W$ gives the desired sum, with finite support on its objects. The argument is $\Perf(X)$-linear. Tensor with $\C$, using preservation of colimits and of these localization sequences, to obtain the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{pu:pur} and \ref{pu:points}]
+The point formula follows from the lemma and Corollary~\ref{pu:K}. For regular $Z$, filter both sides of Theorem~\ref{pu:pur} by dimension of support on $Z$. Pushforward preserves this filtration. At $x\in Z$ the map is pushforward with closed support between the local schemes of $Z$ and $X$. Precompose with the map from $\C_x$. This map and the composite are equivalences on $K$ by Corollary~\ref{pu:K}, since pushforwards compose. The result follows up the finite filtration. The same proof applies to $\KH$ using Proposition~\ref{pu:local}.
+\end{proof}
+
+\begin{corollary}\label{pu:lift}
+Let $U\subset X$ be open. If $K_{-1}(\C_x)=0$ for all $x\in X\setminus U$, then every object of $\C_U$ extends to $\C$. For integral $X$ the analogous assertion holds at the generic point if the condition is imposed at every other point.
+\end{corollary}
+\begin{proof}
+The point filtration gives $K_{-1}(\C_{X,X\setminus U})=0$ by exactness at each step. Hence restriction on $K_0$ is onto. The stable image of the localization before idempotent completion is dense, so the assertion follows from \cite[Theorem 2.1]{Th}. At the generic point use continuity over the nonempty opens.
+\end{proof}
+\section{Applications}\label{pu:apps}
+
+\begin{proposition}\label{pu:nilpotent}
+Let $X$ be integral of dimension $d$, with generic point $\eta$. For the ring of relative kernel classes put
+\[
+     J=\ker\big(K_0\Fun_X(\C,\C)\to K_0\Fun_{k(\eta)}(\C_\eta,\C_\eta)\big).
+\]
+Then $J^{d+1}=0$. More generally, for every smooth proper coefficient category $\A$ over $X$ and every integer $j$,
+\[
+       \ker(K_j(\A)\to K_j(\A_\eta))
+             \ \subset\ \ker(K_j(\A)\to K_j(\A_x))\qquad(x\in X).
+\]
+\end{proposition}
+\begin{proof}
+Over a discrete valuation ring a generically zero class comes from the closed fiber by Theorem~\ref{pu:pur}. Restriction after pushforward acts by zero, by the self-intersection formula. Explicitly the bimodule for the composite has a filtration by the diagonal and its suspension, since the conormal line is trivial. Tensor with the coefficients and use additivity. For the general restriction statement pass to $\OO_{X,x}$ and choose a regular system of parameters. The successive initial segments cut out regular local domains. Their generic points form a flag of specializations obtained over discrete valuation rings by localizing in each previous domain at the next parameter.
+
+Apply the restriction assertion to $\A=\Fun_X(\C,\C)$. Composition by any class in $J$ preserves the dimension filtration on $K_0(\A)$ by images from supports. It acts by zero on the $K_0$ of each successive quotient category in Lemma~\ref{pu:fil}. Indeed the local purity equivalence is pushforward from the residue field and commutes with the action by the projection formula. On that field the acting class is zero. By localization this action lowers the dimension filtration by one. Apply a product of $d+1$ such actions to the identity.
+\end{proof}
+
+\begin{corollary}\label{pu:inverse}
+Suppose $\C,\D$ are smooth proper over integral $X$ and have isomorphic generic $K_0$-motives. If for each $x\ne\eta$ one has
+\[
+                         K_{-1}(\C_x^\op\otimes_{k(x)}\D_x)=0,
+\]
+then every given generic isomorphism lifts to an isomorphism of relative $K_0$-motives. Any lift of the forward class is invertible.
+\end{corollary}
+\begin{proof}
+Lift both classes by Corollary~\ref{pu:lift} applied to the two kernel categories. The condition for the reverse category follows by passage to opposites. The composites are units by Proposition~\ref{pu:nilpotent}, so the lifted arrow has both inverses.
+\end{proof}
+
+\begin{corollary}\label{pu:geo}
+Let $X$ be smooth separated of finite type over a perfect field $k$. Fix a prime $\ell$ invertible in $k$. Suppose that at every point $x$ the diagonal class of $\C_x$ factors over $\ZZl$ through smooth projective $k(x)$-schemes. Then the restricted motive of $\C$ over $k$ belongs to the subcategory generated by smooth projective $k$-schemes under finite sums, retracts, extensions and nonnegative suspensions over $\ZZl$. In particular if $k$ has characteristic zero, $X$ is proper and all the $\C_x$ are geometric over their residue fields, then $\C$ is geometric over $k$.
+\end{corollary}
+\begin{proof}
+Use the modules of \cite[\S2]{NS}, evaluated at every smooth proper $\D/k$ by $K(\D^\op\otimes_k-)$ localized at $\ell$. The coefficient category $\D^\op\otimes_k\C$ remains smooth proper over $X$. Thus Theorem~\ref{pu:pur} gives purity as an equivalence of these modules, induced by pushforward.
+
+On a dense open of each component the generic factorization spreads to a relation through smooth projective schemes over the open, by continuity of kernels and of $K_0$. Their total spaces are smooth over $k$, so their restricted motives have the required property by \cite[Proposition 3.1]{NS}. The relation gives the assertion there by retraction. Stratify the reduced complement by smooth locally closed pieces and use induction on dimension for the coefficients on those pieces. Localization for nested supports, purity and closure under extensions give the result. When $X$ is proper the total category is smooth proper over $k$. Apply \cite[Proposition 2.1]{NS} at all primes and use \cite[Theorem 2.1]{Int} in characteristic zero.
+\end{proof}
+
+This gives a second proof of the geometricity assertion in \cite{Fi}. The proof in that manuscript factors the map from the supported term on compact sources. The point calculation here determines the entire supported term for regular pairs.
+\begin{thebibliography}{Stacks}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[Fi]{Fi} \emph{Fiberwise geometricity}, companion manuscript, preliminary version.
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[LS]{LevS} I. Levy and V. Sosnilo, \bibpaper{2509.14774}{$c$-structures and trace methods beyond connective rings}
+\bibitem[LT]{LTnil} M. Land and G. Tamme, \bibpaper{1808.05559}{On the $K$-theory of pullbacks}
+\bibitem[NS]{NS} \emph{Geometricity and Nisnevich covers}, companion manuscript, preliminary version.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[Stacks]{Stacks} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/0323}{\emph{The Cohen structure theorem}, Tag 0323}.
+\bibitem[TT]{TT} R. W. Thomason and T. Trobaugh, \href{https://www.preschema.com/teaching/2020-ss/kdescent/refs/Thomason-Trobaugh\%20-\%20Higher\%20algebraic\%20K-theory\%20of\%20schemes.pdf}{\emph{Higher algebraic $K$-theory of schemes and of derived categories}}, The Grothendieck Festschrift III, Progr. Math. \textbf{88} (1990), 247--435.
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\end{thebibliography}
+\end{document}

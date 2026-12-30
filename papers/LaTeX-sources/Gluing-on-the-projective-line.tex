@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Gluing on the projective line}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\aone}{\mathbb A^1}
+\newcommand{\pone}{\mathbb P^1}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\idC}{\Delta_{\C}}
+\newcommand{\mot}{\mathsf M}
+\newcommand{\cE}{\mathcal E_{\C}}
+\newcommand{\ol}{\overline}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Endo}{\mathrm{end}}
+\newcommand{\suppo}{\mathrm{supp}}
+\newcommand{\Specm}{\operatorname{Spec}}
+\newcommand{\clu}{\mathcal X}
+\title[Gluing on the projective line]{Gluing smooth proper categories\\ on the projective line}
+\hypersetup{pdftitle={Gluing smooth proper categories on the projective line}}
+\date{}
+\thanks{Preliminary manuscript. We use integral polynomial invariance from \cite{PI} and the diagonal criterion of \cite{Int}.}
+\begin{document}
+\begin{abstract}
+Glue two copies of a constant smooth proper category on the affine line by a family of equivalences over the punctured line. We show that the total category is geometric if and only if the fiber is geometric. In localizing motives the total category is an extension of the fiber by itself, with boundary a negative $K$-class. The classes arising this way generate a nilpotent nonunital ring under composition. The proof bounds iterated residues by the number of parameters needed to define a generic object. Rationally the bound is the dimension of the space of first self-extensions.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field, $\C$ a smooth proper idempotent-complete $k$-linear stable $\infty$-category, and $\C_T=\C\otimes_k\Perf(T)$. Let $P$ be an equivalence of $\C_{\Gm}$ linear over $\Gm$. Glue the constant categories on the two standard affine opens of $\pone$ by $P$. Thus an object of the total category $\clu$ is a pair $x_0,x_\infty$ with an equivalence
+\[
+                    P(x_0|_{\Gm})\simeq x_\infty|_{\Gm} .
+\]
+Write $\mot(\C)$ for the localizing motive of $\C$. A category is \emph{geometric} if it is admissible in $\Perf(V)$ for some smooth projective $V/k$.
+
+\begin{mainthm}\label{bu:main}
+The category $\clu$ is smooth proper and
+\[
+                        \clu\ \text{is geometric}
+                          \quad\Longleftrightarrow\quad
+                        \C\ \text{is geometric}.
+\]
+For any smooth proper $\D$ and any integer $a$, the groups $K_j(\D\otimes\clu)$ vanish for all $j<a$ if and only if the groups $K_j(\D\otimes\C)$ vanish for all $j<a$.
+\end{mainthm}
+
+Replace the trivialization at infinity to arrange $P(1)\simeq\idC$, the identity functor. Put $\cE=\Fun_k(\C,\C)$. In the Laurent splitting furnished by \cite{PI} we have
+\[
+       [P]=1+[t]z(P)\in K_0((\cE)_{\Gm}),\qquad
+                       z(P)\in K_{-1}(\cE).
+\]
+The coordinate is $t$ on the chart at zero. The boundary in the triangle
+\begin{equation}\label{bu:ext}
+ \mot(\C)\xrightarrow{i_*}\mot(\clu)\xrightarrow{r}
+          \mot(\C)\xrightarrow{\ \pm z(P)\ }\Sigma\mot(\C)
+\end{equation}
+is the class above up to the sign of the coordinate at infinity. The functors are pushforward at infinity and restriction at zero.
+
+\begin{mainthm}\label{bu:nil}
+There is an integer $N(\C)$ such that for any $n>N(\C)$ and any $n$ normalized families of equivalences,
+\[
+                    z(P_1)\cdots z(P_n)=0
+                         \qquad\text{in } K_{-n}(\cE).
+\]
+Rationally one can take $N(\C)=\dim_k\HH^1(\C/k)$. For one multiplicative family $z(P)^2=0$ integrally.
+\end{mainthm}
+
+For the last assertion see also \cite[Theorem B]{To}. No compatibility with multiplication on $\Gm$ is required for the uniform bound. Even for an action of a torus, nilpotence alone does not give vanishing in degree $-1$. The point is that it suffices in \eqref{bu:ext} to recover the motive of the fiber from \emph{nonnegative} suspensions of the motive of the total category.
+\section{Residues and the number of parameters}\label{bu:res}
+
+Fix a smooth proper category $\D$, and put $K_j(F;\D)=K_j(\D_F)$, with $K$ nonconnective. Let $K=k(t_1,\ldots,t_n)$. On the torus, integral polynomial invariance \cite[Theorem A]{PI}, also for regular coefficients, gives the splitting
+\begin{equation}\label{bu:laurent}
+ K_j(\D_{\Gm^n})=
+     \bigoplus_{J\subset\{1,\ldots,n\}} [t_J]\, K_{j-|J|}(\D),
+               \qquad [t_J]=\prod_{i\in J}[t_i]
+\end{equation}
+in increasing order. We call the coefficient for the full set the top coefficient. It is obtained on the generic fiber by taking the residues at $t_1=0,\ldots,t_n=0$ in order. We use the convention $\partial_t([t]x)=\bar x$ for an extending class $x$. This follows by localization or by the divisor sequence.
+
+\begin{lemma}\label{bu:v}
+Suppose a class in $K_j(K;\D)$ comes from a subfield $k\subset F\subset K$ with $\trdeg_k F<n$. Its iterated residue vanishes. The conclusion holds rationally if the descent to fewer than $n$ parameters is possible after a finite field extension of $K$.
+\end{lemma}
+\begin{proof}
+Recall the boundary for a divisorial valuation on a finitely generated field over $k$, when the field and residue field are separably generated. A divisorial valuation here is discrete of rank one, trivial on $k$, and decreases the transcendence degree by one. The valuation ring is essentially smooth. Indeed choose lifts of a transcendence basis of the residue field and a uniformizer. The field is finite over the rational field on these elements. Normalization at the coordinate divisor and localization give the given discrete valuation ring. It is regular and smooth at the generic point and at the divisor in question, using separability of the residue field and the regular local criterion for smoothness.
+
+In this situation $K$-theory with support is identified with the $K$-theory of the residue field with coefficients in $\D$, by pushforward. One can use \cite[\S2]{Re}. For a smooth pair, étale excision reduces to the zero section of a line, where the claim follows by compactifying to a projective line, the projective bundle formula and polynomial invariance. The result persists on passing to the local ring.
+
+The boundary commutes with restriction up to the ramification index if the restricted valuation is nontrivial and both are of this type. In fact extension between the valuation rings is flat, and the pullback of the closed fiber has a filtration of length the ramification index by copies of the new closed fiber. The resulting maps on $K$-theory agree by additivity, also with coefficients. For a trivial restriction, the class already extends. Under finite transfer the boundary is the sum of the transfers of the boundaries above it. This follows from the finite normalization of the discrete valuation ring, localization and composition of the finite pushforwards on the closed fibers.
+
+At each residue step restrict the valuation to the current field of definition. If nontrivial it is again divisorial there. For an inclusion $F\subset K$, the residue fields of the two valuations satisfy
+\[
+           \trdeg_{\kappa_F}\kappa_K\le\trdeg_F K
+\]
+by lifting algebraically independent elements. Together with the uniformizer on $F$ this gives equality and $\trdeg_k\kappa_F=\trdeg_k F-1$. In the original rational flag all subfields in question are separably generated, since they lie in purely transcendental fields over $k$. They are finitely generated by the intermediate field theorem, or by taking the relative algebraic closure of a transcendence basis in the overfield. Since the initial transcendence degree is less than $n$, at some step the restriction is trivial. This proves integral vanishing.
+
+For the rational assertion we may first pass to an algebraic closure of $k$, choosing a factor of the resulting generic field extension. Indeed vanishing over the algebraic closure descends rationally by continuity and finite transfer. Over an algebraically closed field all the divisorial rings in the preceding argument apply also on finite extensions. After transfer from the finite extension of $K$, each branch over the flag has zero iterated residue by the same dimension argument. Restriction followed by transfer multiplies by the degree.
+\end{proof}
+\section{Two bounds for a family}
+
+For an object $P$ of $\D_{\Gm^n}$ write $P_\eta\in\D_K$ for the generic fiber. We use total dimension, the sum of the dimensions of the cohomology groups.
+
+\begin{theorem}\label{bu:two}
+Let $g$ be a generator of $\D$.
+\begin{enumerate}
+\item For each $b$ there is a bound $N(\D,g,b)$ such that if $\Map(g_K,P_\eta)$ has total dimension at most $b$ and $n>N(\D,g,b)$, the top coefficient of $[P]$ is zero integrally.
+\item If $n>\dim_K\Ext^1(P_\eta,P_\eta)$ the top coefficient is torsion.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose a finite filtration with $s$ factors, shifts of $g^\op\otimes g$, in $\D^\op\otimes\D$ of which the diagonal is a retract. Such a filtration exists by generation and smoothness, moving retracts to the end. Evaluating at $P_\eta$ exhibits it as a retract of a filtered object with at most $l=sb$ factors, each a shift of $g_K$.
+
+Write $h$ for the total dimension of $\Map(g,g)$. A filtered object of this form descends to a subfield of transcendence degree at most $l(l-1)h/2$. At step $i$ the attaching map needs at most $(i-1)h$ coordinates in a morphism group, by the preceding filtration and base change. Choosing a map representing the given class suffices for forming its cofiber. The idempotent determining the retract then needs at most $l^2 h$ further coordinates. The idempotent identity in degree zero descends by faithful extension of fields, and splitting gives the required object. Thus $N=2l^2h$ suffices by Lemma~\ref{bu:v}.
+
+For (ii), work over an algebraic closure $\ol K$ of the generic field. In the parameter torus consider the locus where the fiber is isomorphic to $P_{\ol\eta}$. This locus is constructible, by taking degree-zero maps in a perfect relative mapping complex on a rank stratification, imposing invertibility by testing the cone against a generator, and projecting. It passes through the point $\ol\eta$ with coordinates $t_i$. Put $d=\dim_K\Ext^1(P_\eta,P_\eta)$. We claim that its closure has dimension at least $n-d$.
+
+Here is the local argument, as in \cite[\S4]{LP}. Complete at the indicated point, writing $R$ for the completed local ring with maximal ideal $\mathfrak m$. Take a bounded free representative of the relative mapping complex from the constant $P_{\ol\eta}$ to the family. By splitting off the invertible entries of differentials we may take all differentials zero modulo $\mathfrak m$. The term in degree one has rank $d$. Lift the identity arbitrarily in the free term in degree zero. Its differential has $d$ entries. Over the quotient by these entries this gives a closed map and an isomorphism by Nakayama on the cone, tested against the generator. Thus the closed preimage in the completion of the closure of the isomorphism locus has dimension at least $n-d$, proving the claim by faithful flat completion. This argument uses only the relative mapping complex and is independent of the amplitude of the objects.
+
+Some projection of the locus to $n-d$ coordinates has dense image, hence contains an open subset. Choose those coordinates algebraic over $k$, possible by density, and a point above them over $\ol K$. Its remaining $d$ coordinates define a field of transcendence degree at most $d$ over $k$, and the isomorphism with the generic object is defined over a finite extension of $K$ containing the coordinates. Now use the rational assertion of Lemma~\ref{bu:v}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bu:nil}]
+Use $\D=\cE$ and compose the $n$ families, each in its own variable. In \eqref{bu:laurent} the top coefficient of the resulting family is, up to the suspension sign, precisely the product of the $z(P_i)$. At $(1,\ldots,1)$ the family has value $\idC$. Its generic total dimension against a fixed generator is therefore bounded by the dimension at this one object, by semicontinuity. Apply Theorem~\ref{bu:two}(i). The generic first self-extension space of an equivalence is the first self-extension space of the diagonal, giving the rational bound by (ii).
+
+Finally suppose $P(st)\simeq P(s)P(t)$ as families on the two-dimensional torus. The left side has zero top coefficient since $[st]=[s]+[t]$, so the right side gives $z(P)^2=0$.
+\end{proof}
+
+The bounds hold with the same constants after any extension of the ground field, since generators and the chosen finite filtration persist. They apply also to a product with constant equivalences inserted between the factors, by absorbing these through conjugation and a final invertible factor.
+\section{The total category}\label{bu:glue}
+
+We give details on gluing to avoid imposing a linearization or a choice of equivariant generator. In this section we use only smoothness and properness of the fiber.
+
+\begin{lemma}\label{bu:gl}
+The category $\clu$ is smooth proper. For a smooth proper $\D$, tensoring by $\D$ gives the same gluing for the fiber $\D\otimes\C$ with transition $\id\otimes P$.
+\end{lemma}
+\begin{proof}
+One may glue the Ind-categories first, taking pairs with the specified comparison after restriction. Colimits are computed on the two charts. Mapping complexes are global sections of the complexes of relative maps glued by the transition, by the two-open formula for sections. For objects perfect on both charts this relative complex is perfect, so the global complex is perfect over $k$. Such objects are compact in the gluing, by the finite limit formula for the maps.
+
+There is a compact object $g$ restricting to a generator on each chart. In fact take a constant generator on the first. Its transform on the overlap extends to the other chart after adding its suspension. To see this, restriction from an affine line to its punctured line is a localization followed by closure under retracts, by the affine localization sequence for perfect complexes tensored with $\C$. For any retract $x$ of an extending object $w$, take the cofiber of the complementary idempotent of $w$ in the localization. This gives $x\oplus x[1]$ in the image before closing under retracts. Double the generator on the first chart accordingly. Repeat from the other side and take the sum.
+
+The objects $g,g(1)$ generate the presentable gluing. Indeed if maps from both to an object vanish, the relative mapping complex from $g$ is zero since $\OO,\OO(1)$ generate on the projective line. Its restriction to each chart tests against a generator. This proves the claim. Hence the compact objects are exactly the pairs used to define $\clu$. For tensoring by $\D$ the exterior product is fully faithful on generators by the formula for maps. It generates by the same argument with $g$ tensored with a generator of $\D$.
+
+For smoothness use the analogous description of $\clu^\op\otimes\clu$ on the product of two projective lines. Dualize perfect scalar coefficients on the first line and take the opposite category in its fiber. Indeed the exterior product gives this description by the mapping formula and Künneth. The products of the generators just used generate by testing the relative mapping complex against the four generating line bundles on the product. The diagonal bimodule is obtained by pushing forward the family of identity kernels on the diagonal, with the canonical transition from conjugation. The resulting object is perfect on every chart since the diagonal immersion is perfect and the fiber diagonal is compact. Pairing with exterior products gives the global mapping formula above. Thus it represents the diagonal, proving smoothness.
+\end{proof}
+
+Projection to the chart at zero is a localization up to retracts. For example, in the presentable gluing its fully faithful right adjoint uses extension from the overlap on the other chart after applying $P$. The kernel is the category supported at infinity on the second chart. It is generated under colimits by the objects pushed forward from infinity, which are compact in the gluing. Consequently we have an exact sequence
+\begin{equation}\label{bu:local}
+      \C\otimes\Perf_{\{0\}}(\aone)
+           \longrightarrow\clu\longrightarrow\C_{\aone}
+\end{equation}
+on compact objects, with quotient completed under retracts. The support coordinate on the left is $t^{-1}$. The first functor extends the supported objects by zero.
+\section{The motive of the gluing}
+
+Use localizing motives over $k$ as in \cite[\S5]{HSS}. We recall that for smooth proper $\A$,
+\[
+      \Map\big(\mot(\A),\mot(\B)\big)
+                         \simeq K(\A^\op\otimes\B)
+\]
+as spectra, compatibly with composition and exterior products. The motive of a smooth proper category is dualizable with dual the motive of its opposite.
+
+\begin{proposition}\label{bu:tri}
+The maps $i_*,r$ give the exact triangle \eqref{bu:ext}.
+\end{proposition}
+\begin{proof}
+Use the zero composite $r i_*$ to map the cofiber of the first arrow to $\mot(\C)$. All three motives belong to the thick subcategory generated by motives of smooth proper categories. Hence it suffices to test this map out of every $\mot(\A)$ with $\A$ smooth proper, by exactness and closure under retracts.
+
+The resulting sequence is localization for \eqref{bu:local} tensored by $\A^\op$. Indeed the pushforward at the origin is a $K$-equivalence onto the supported term with these coefficients by purity, and restriction to zero is a $K$-equivalence on the right by polynomial invariance. Both identifications use smooth proper coefficients $\A^\op\otimes\C$. The nullhomotopy is the one from localization, by disjoint support.
+
+To compute the boundary take $\A=\C$ and the class of the identity kernel on the chart at zero, constant along that chart. Its image on the punctured second chart is $[P]$. The boundary there is the residue at infinity, by the map of localization sequences obtained by restricting to the second chart. Thus the boundary of the identity is $-z(P)$ with our convention for the parameter. This determines the last morphism in the motive triangle.
+\end{proof}
+
+\begin{remark}
+In particular the following are equivalent.
+\begin{enumerate}
+\item $z(P)=0$.
+\item The restriction at zero has a right inverse by an integral kernel class.
+\item There is a perfect family with coefficients in $\C^\op$ on the glued line restricting to the identity kernel on the entire first chart.
+\end{enumerate}
+Indeed (i) and (ii) are equivalent by the triangle. The object in (iii) amounts to extending $P$ from the punctured second chart. This is equivalent to (i) by the density theorem \cite{Th} applied to restriction, or \cite[\S2]{Re}. We do not require the extension to be invertible at infinity.
+\end{remark}
+
+\begin{lemma}\label{bu:tower}
+In a stable category let
+\[
+                   A\longrightarrow B\longrightarrow A
+                        \xrightarrow{z}\Sigma A
+\]
+be exact, with the composite $z^l\colon A\to\Sigma^l A$ zero. Then $A$ is a retract of a successive extension with factors $B,\Sigma B,\ldots,\Sigma^{l-1}B$. In a rigid setting the same holds for $A^\vee$ using $B^\vee$.
+\end{lemma}
+\begin{proof}
+Filter the cofiber of $z^l$ by the cofibers of its steps and desuspend once. The filtered object is isomorphic to $A\oplus\Sigma^{l-1}A$. For the duals, dualize the triangle and apply the result to its rotation, whose connecting morphism is the shifted dual of $z$ up to sign.
+\end{proof}
+\section{Geometricity and Hochschild homology}
+
+\begin{proof}[Proof of Theorem~\ref{bu:main}]
+Write $A=\mot(\C)$ and $B=\mot(\clu)$. Theorem~\ref{bu:nil} gives the nilpotence required by Lemma~\ref{bu:tower}. Thus $A$ belongs to the closure of $B$ under extensions, retracts and nonnegative suspensions. Conversely $B$ is an extension of two copies of $A$. Applying the mapping spectrum out of $\mot(\D^\op)$ proves the assertion on lower vanishing bounds.
+
+If $\clu$ is geometric, $K(\clu^\op\otimes\clu)$ is connective. Indeed this category is admissible in perfect complexes on a smooth projective scheme by taking exterior products, and negative $K$-theory vanishes there. By the two assertions of Lemma~\ref{bu:tower}, $A^\vee\otimes A$ is constructed from $B^\vee\otimes B$ by the same three operations. Mapping out of the unit gives connectivity of $K(\C^\op\otimes\C)$. The latter connectivity also holds directly if $\C$ is geometric.
+
+Thus either geometricity assumption gives $z(P)=0$. The splitting of \eqref{bu:ext} is an isomorphism by integral $K_0$-correspondences
+\[
+                          B\simeq A\oplus A .
+\]
+The integral diagonal criterion \cite[Theorem A]{Int} now gives geometricity on the other side.
+\end{proof}
+
+\begin{corollary}\label{bu:multi}
+Suppose one glues a constant smooth proper category over the standard charts of $(\pone)^n$ by commuting one-parameter actions, with coherent commutations. The total category is geometric if and only if the original category is geometric.
+\end{corollary}
+\begin{proof}
+Glue one factor at a time. The remaining actions descend at every step. Indeed they act on the pairs defining the gluing via the specified commutations. Scalar extension to the punctured line commutes with this description by the compact generator proof in Lemma~\ref{bu:gl}, applied with Laurent coefficients. Apply Theorem~\ref{bu:main} inductively.
+\end{proof}
+
+\begin{proposition}\label{bu:hh}
+Let $u\in\HH^1(\C/k)$ be the tangent to $P$ at one in the coordinate $t$. Put
+\[
+       h_j=\dim\HH_j(\C/k),\qquad
+       r_j=\rk\big(u\cap(-)\colon\HH_j(\C/k)\to\HH_{j-1}(\C/k)\big).
+\]
+Then
+\[
+                        \dim\HH_j(\clu/k)=2h_j-r_j-r_{j+1}.
+\]
+In particular, if the Serre functor of $\C$ is a shift, equality with twice the total Hochschild dimension of $\C$ is equivalent to $u=0$.
+\end{proposition}
+\begin{proof}
+Under Hochschild realization the last arrow in \eqref{bu:ext} acts by the Dennis trace of $z(P)$, using the tensor pairing to view this class as an operator. By \cite[Lemma 6.4]{Re} this is the trace of the first order deformation $u$ on the identity kernel. The identity kernel gives the identity operator under duality, and insertion of its endomorphism gives cap product with $u$, as in \cite[\S2]{To}. The sign is immaterial for ranks. The long exact sequence gives the formula. If $S_\C\simeq[d]$, contraction on a volume class identifies $\HH^1(\C/k)$ with $\HH_{d-1}(\C/k)$, proving the last assertion.
+\end{proof}
+
+Consequently a nonzero infinitesimal action of a one-dimensional torus on a Calabi--Yau category would give two nongeometric categories here, the fiber and the total category. The argument does not establish the existence of such an action.
+\begin{thebibliography}{HSS}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[LP]{LP} \emph{Lifting periodic semiorthogonal decompositions}, companion manuscript, preliminary version.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[Re]{Re} \emph{Residues, extension of objects and negative $K$-theory}, companion manuscript, preliminary version.
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\bibitem[To]{To} \emph{Tori, negative $K$-groups and fractional Calabi--Yau categories}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

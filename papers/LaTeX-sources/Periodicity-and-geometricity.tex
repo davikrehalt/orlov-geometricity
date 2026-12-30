@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Periodicity and geometricity}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\THH}{\mathrm{THH}}
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\kc}{\mathsf K}
+\newcommand{\hcorr}{\mathsf H}
+\newcommand{\ideal}{\mathfrak a}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\Eone}{\mathbb E_1}
+\newcommand{\Einfty}{\mathbb E_\infty}
+\newcommand{\Del}{\Delta}
+\newcommand{\kk}{\mathcal K}
+\title[Periodicity and geometricity]{Periodicity and geometricity of smooth proper categories}
+\hypersetup{pdftitle={Periodicity and geometricity of smooth proper categories}}
+\date{}
+\thanks{Preliminary manuscript. The geometricity criterion uses \cite{Int,PI}. The periodic calculation for homotopy $K$-theory is recalled here. Only the nilpotence refinement in Section~\ref{pe:ordinary} uses \cite{Pk}.}
+\begin{document}
+\begin{abstract}
+We show that a retraction by integral kernel classes between smooth proper categories descends after adjoining a single even periodicity. The same holds for isomorphisms. In particular a semiorthogonal presentation over a graded Laurent field implies geometricity in the original integer grading. The correction to multiplicativity of the constant coefficient comes from the second $K$-group of the integers. Its square vanishes by Rognes's theorem. Over an algebraically closed field of characteristic zero we deduce a criterion using arbitrary nonzero commutative coefficient algebras.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Fix a field $k$. Work with small idempotent-complete linear stable $\infty$-categories and exact linear functors. Call $\C$ geometric if it is an admissible semiorthogonal component of $\Perf(X)$ for a smooth projective scheme $X/k$. This is the property in Orlov's question \cite[Question 4.4]{Orl}. For a commutative $k$-algebra $R$ in spectra put $\C_R=\C\otimes_k\Perf(R)$. For a positive even integer $m$ write
+\[
+            B_m=k[u,u^{-1}],\qquad |u|=m,\qquad \C_m=\C_{B_m}
+\]
+in homological grading. In particular the period two case uses both parities and the functors are linear over the graded field.
+\begin{mainthm}\label{pe:geo}
+Let $\C$ be smooth proper over $k$. For any one positive even $m$ the following are equivalent.
+\begin{enumerate}
+\item $\C$ is geometric over $k$.
+\item There exist a smooth projective $X/k$ and a fully faithful $B_m$-linear functor
+\[
+                         \C_m\longrightarrow\Perf(X)_m .
+\]
+\item The identity of $\C_m$ is a finite sum of composites through categories $\Perf(X)_m$, for smooth projective $X/k$, as classes in $\KH_0$ of $B_m$-linear kernels.
+\end{enumerate}
+One may replace $\KH_0$ by $K_0$ in \textup{(iii)}.
+\end{mainthm}
+
+The integer-graded scheme in \textup{(i)} need not be the scheme given in \textup{(ii)}. We descend a retraction of correspondences. We do not produce an integer grading of a given kernel.
+
+\begin{mainthm}\label{pe:coeff}
+Let $k$ be algebraically closed of characteristic zero. Let $R$ be any nonzero $\Einfty$-algebra over $k$, with no connectivity assumption. If $\C_R$ admits a fully faithful $R$-linear functor to $\Perf(X)_R$ for a smooth projective $X/k$, then $\C$ is geometric over $k$. Again a retraction by integral $\KH_0$-classes suffices.
+\end{mainthm}
+
+Here a retraction between two objects means a pair of arrows whose composite in one order is the identity. We use the following stronger form of the descent of retractions. Put
+\[
+              \kc_j(\C,\D)=K_j(\C^\op\otimes_k\D),
+\]
+with $K$ nonconnective algebraic $K$-theory. For a coefficient algebra $R$ use $\kc_{R,j}$ and $\hcorr_{R,j}$ for the corresponding groups over $R$ in algebraic and homotopy $K$-theory, respectively, on the scalar extensions of both variables. Thus
+\[
+    \hcorr_{R,j}(\C,\D)=\KH_j((\C^\op\otimes_k\D)_R).
+\]
+For smooth proper categories composition uses tensor product and evaluation on the middle category. The kernel interpretation follows from linear duality. An exact linear functor between two such categories over $R$ has left and right adjoints. Indeed both categories are perfect over $R$ on mapping complexes and have perfect diagonal. For either adjoint the resulting module at each object is pointwise perfect and so representable by applying the diagonal.
+
+\begin{mainthm}\label{pe:main}
+Let $\C,\D$ be smooth proper over any field $k$. The existence of a retraction of $\C$ from $\D$ is equivalent in the three correspondence categories with morphism groups
+\begin{equation}\label{pe:corr}
+         \kc_0,\qquad \kc_{B_m,0},\qquad \hcorr_{B_m,0}.
+\end{equation}
+This also holds for the existence of an isomorphism. In both assertions one can take $B_m$ to be any nonzero commutative coefficient algebra if $k$ is algebraically closed of characteristic zero.
+\end{mainthm}
+
+For the last assertion the first category in \eqref{pe:corr} is still taken over $k$. Only the second and third are changed. The periodic statement holds in particular in characteristic two.
+\section{The square of the periodicity class}\label{pe:square}
+
+We recall the splitting needed for the proof. Over a commutative ring $L$ let $A=L[u]$, $B=L[u,u^{-1}]$, with the same even homological degree $m$. Use the graded commutative algebras with zero differential. We will use $L=\ZZ$ as well as $L=k$. For an $L$-linear category $\T$, put $\T_B=\T\otimes_L\Perf(B)$.
+
+\begin{lemma}\label{pe:split}
+There is a class $e\in\KH_1(B)$, natural under change of $L$, such that
+\[
+       \KH_j(\T_B)=\KH_j(\T)\oplus e\cdot\KH_{j-1}(\T)
+\]
+by exterior products. For $L=k$ there are $a\in K_1(\ZZ)$ and $b\in K_2(\ZZ)$ such that
+\begin{equation}\label{pe:sq}
+                          e^2=b+e a,\qquad b^2=0
+\end{equation}
+in $\KH_*(B)$, using base change for the coefficients.
+\end{lemma}
+\begin{proof}
+The argument of \cite[Section 2]{Re} works over an ordinary commutative ring. The kernel of $\Perf(A)\to\Perf(B)$ is generated by the augmentation module $L$, since localization inverts $u\colon A[m]\to A$ with this cofiber. The endomorphism algebra over $A$ of $L$ is $L\oplus L[-m-1]$ with square-zero ideal. On the free resolution with $\partial h=u$ the endomorphism carrying $h$ to $1$ and $1$ to zero generates the second summand and has square zero. Thus after tensoring with $\T$ the supported category has $\KH$ equal to $\KH(\T)$ by contracting this ideal. The equivalence from $\KH(\T)$ is induced by the augmentation object and has inverse given by forgetting. Contracting $u$ also identifies $\KH(\T_A)$ with $\KH(\T)$. These contractions use polynomial homotopies. We use exactness of tensor product of categories and localization for $K$-theory, hence also for its realization on the algebraic simplices \cite{BGT,HSS}.
+
+The map from support to the polynomial algebra is zero on $\KH$ by the displayed cofiber and evenness of $m$. Take the loop formed by $u\colon B[m]\to B$ and the path of classes for iterated suspension. The latter lifts over $A$. The former has supported cofiber $L$, so the localization boundary of the loop is the unit up to sign by additivity. Fix its orientation once over $\ZZ$, and take its class $e$ in $\KH_1(B)$. The boundary is compatible with exterior products. Thus multiplication by $e$ splits the boundary with a consistent sign. This proves the decomposition.
+
+Apply the same decomposition to $e^2$ over $\ZZ$. Its two coefficients belong to $\KH_2(\ZZ)=K_2(\ZZ)$ and $\KH_1(\ZZ)=K_1(\ZZ)$ by regularity. Since $K_4(\ZZ)=0$ by Rognes \cite{Ro}, the constant coefficient has square zero. Extend the equality to $k$.
+\end{proof}
+
+In fact $e^5=0$. Indeed $e^4$ has zero constant part and lies in $e K_3(\ZZ)$ over the integers. More explicitly, moving the odd coefficient past $e$ with a sign gives
+\[
+         e^4=(b+ea)^2=b^2+2eba-(b+ea)a^2 .
+\]
+Here $2a=0$ since $K_1(\ZZ)=\{\pm1\}$, and $b^2=ba^2=a^4=0$ in $K_4(\ZZ)$. It follows that $e^4=-e a^3$ and $e^5=-(b+ea)a^3=0$. One can also see the last vanishing directly since every monomial in $a,b$ of degree five has a factor of degree four.
+
+Only $b^2=0$ will be needed for descent. No choice making the first projection in the splitting multiplicative has been made.
+\section{Descent of retractions}\label{pe:descent}
+
+For smooth proper $\C,\D$ the category $\C^\op\otimes_k\D$ is smooth proper. We use integral polynomial invariance \cite[Theorem A]{PI}, so that its $K$-theory agrees with $\KH$. This comparison respects products and evaluation, hence also composition. In this section write $R=B_m$.
+
+\begin{proposition}\label{pe:reduce}
+There is a surjective map on morphism groups, compatible with composition,
+\[
+     \hcorr_{R,0}(\C,\D)\longrightarrow
+                    \kc_0(\C,\D)/ b\,\kc_{-2}(\C,\D)
+\]
+which is the usual projection on ordinary scalar extensions. The kernels form an ideal with fifth power zero. The kernels of reduction from $\kc_0$ to the right hand side form a square-zero ideal.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{pe:split} a morphism has the form $x+e y$ with $x\in\kc_0$, $y\in\kc_{-1}$. Use $x$ modulo $b\,\kc_{-2}$. In a composite, terms with one occurrence of $e$ have no constant coefficient. The term with two occurrences has constant coefficient a multiple of $b$ by \eqref{pe:sq}. Indeed for either order of composition the external coefficient on a product of two kernels can be moved to the outside using the symmetry sign. In degree zero the surviving discrepancy is $\pm b$ times the composite of the two degree $-1$ coefficients. This proves functoriality.
+
+The kernel consists of multiples of $e$ in the graded correspondence groups over $R$, since $b=e(e-a)$. Moving these factors to the outside in a product of five gives zero. In the ordinary groups use $b^2=0$.
+\end{proof}
+
+\begin{proof}[Proof of the periodic assertion of Theorem~\ref{pe:main}]
+Scalar extension followed by comparison gives the forward implications. Suppose $F\colon\C\to\D$, $G\colon\D\to\C$ in the last category have $GF=1$. Write $f,g$ for their constant terms. Proposition~\ref{pe:reduce} gives
+\[
+                  gf=1+h,\qquad h\in b\,\kc_{-2}(\C,\C).
+\]
+Thus $(1-h)g$ is a left inverse to $f$. In the isomorphism case the same argument gives a right inverse. The two inverses then agree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pe:geo}]
+An admissible embedding remains fully faithful by scalar extension, as can be checked on exterior products. A fully faithful functor in \textup{(ii)} has a left adjoint, which gives a retraction in periodic $K_0$ and hence in periodic $\KH_0$. Given \textup{(iii)}, put the finitely many factors together by taking the disjoint union of the schemes. This gives a retraction in the last category of \eqref{pe:corr}. By Theorem~\ref{pe:main} in the periodic case there is an ordinary retraction by integral kernel classes. This is the integral diagonal criterion \cite[Theorem 2.1]{Int}, proving \textup{(i)}.
+\end{proof}
+
+Here is a version for multiples of the identity. Let $o_\C$ be the identity modulo sums of ordinary composites through smooth projective schemes as in \cite{Int}. Let $o_{\C,m}$ use periodic kernels with either $K_0$ or $\KH_0$.
+\begin{corollary}\label{pe:multiple}
+For every integer $n$,
+\[
+     n o_\C=0\quad\Longrightarrow\quad n o_{\C,m}=0
+          \quad\Longrightarrow\quad n^2 o_\C=0,\quad 2n o_\C=0 .
+\]
+\end{corollary}
+\begin{proof}
+For the first implication extend scalars. For the second, the constant term computation represents $n o_\C$ by a class in $b\,\kc_{-2}(\C,\C)$. Its square is zero, and twice the class is zero since $2e^2=0$ by graded commutativity and hence $2b=0$ by the splitting over $\ZZ$.
+\end{proof}
+\section{General commutative coefficients}\label{pe:extension}
+
+We give the field and specialization steps separately.
+
+\begin{lemma}\label{pe:field}
+Let $k$ have characteristic zero. A nonzero $\Einfty$-algebra $R$ over $k$ admits a $k$-algebra map to $F[u,u^{-1}]$ in degree $|u|=2$ for some extension field $F/k$.
+\end{lemma}
+\begin{proof}
+Apply Burklund--Schlank--Yuan \cite[Theorem 5.4]{BSY} to
+$R\otimes_k k[u,u^{-1}]$, a nonzero algebra over the two-periodic field. They obtain a nilpotence detecting map to the two-periodization of a reduced algebra of Krull dimension zero. In particular this algebra is nonzero, since the unit in the source is not nilpotent. Take a residue field of the algebra and restrict along $R\to R\otimes_k k[u,u^{-1}]$.
+\end{proof}
+
+\begin{lemma}\label{pe:spread}
+If $k$ is algebraically closed, the existence of an ordinary retraction or isomorphism by $\kc_0$-classes over an extension field $F$ implies its existence over $k$. Here the two categories are defined over $k$.
+\end{lemma}
+\begin{proof}
+Write $F$ as a filtered colimit of finitely generated $k$-subalgebras. The two classes descend to some such subalgebra, and so do the one or two equalities after increasing it. This uses continuity of $K_0$ on the tensor products with the perfect categories of the algebras. Equivalently each object is specified up to summand by finite constructions and a projector, and each equality uses finitely many cofiber sequences and equivalences. Composition is compatible with base change. Evaluate at a closed point, whose residue field is $k$.
+\end{proof}
+
+\begin{proof}[Proof of the last assertion of Theorem~\ref{pe:main}]
+It suffices to start with a retraction or isomorphism in $\hcorr_{R,0}$. Use Lemma~\ref{pe:field} and extend the classes to $F[u,u^{-1}]$. Apply the periodic case over $F$, then Lemma~\ref{pe:spread}. The forward maps are again scalar extension and comparison.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pe:coeff}]
+Take a retraction in $\hcorr_{R,0}$, using an adjoint and the classes of functors if starting with a fully faithful functor. Apply Theorem~\ref{pe:main} and the ordinary criterion \cite[Theorem 2.1]{Int}.
+\end{proof}
+
+For a field of characteristic zero that is not algebraically closed, the same proof in the setting of Theorem~\ref{pe:coeff} gives geometricity after a finite extension. Indeed the closed point in the proof of Lemma~\ref{pe:spread} has finite residue degree. If that degree is $l$, then $l o_\C=0$ over $k$ by composing the two classes with scalar extension and restriction. The finite extension is separable, so the intervening scheme over the extension is still smooth projective over $k$. For the periodic case of Theorem~\ref{pe:geo} one has geometricity over the ground field itself in every characteristic.
+\section{Nilpotence for algebraic correspondences}\label{pe:ordinary}
+
+We return to an arbitrary field $k$. The following refinement bounds the effect of the additional classes at short periods in algebraic $K$-theory. Put $R=B_m$ as in Section~\ref{pe:descent}.
+
+\begin{proposition}\label{pe:bound}
+Let $\ideal$ be the kernel ideal of the composite
+\[
+           \kc_{R,0}\longrightarrow\hcorr_{R,0}
+                  \longrightarrow\kc_0/b\,\kc_{-2}.
+\]
+Suppose $\HH_j(\C^\op\otimes_k\D/k)=0$ for $j<-d$ and let $q\ge1$ satisfy $qm\ge d$. Then
+\[
+                           \ideal^{5q}(\C,\D)=0 .
+\]
+In particular the exponent depends only on the two endpoints and the period. There is no bound required on the intervening categories.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{pe:reduce} any composite of five arrows in $\ideal$ is killed by comparison with $\KH$. By \cite[Section 2]{Pk} this kernel consists of the image of the reduced polynomial summand, namely the kernel of evaluation at $u=0$ before inverting $u$. Group the arrows into $q$ successive blocks and choose such lifts, one in each of $q$ independent variables of degree $m$.
+
+Put $\T=\C^\op\otimes_k\D$. Taking exterior products and evaluating the intermediate factors gives a class in
+\[
+                    K_0\big(\T\otimes_k\Perf(k[u_1,\ldots,u_q])\big)
+\]
+killed by setting any one variable to zero. Its image under $u_i\mapsto u$ in $B_m$ is the desired composite. We show the class itself vanishes.
+
+Use the commuting splittings by constants in each variable, and take the summand reduced in every variable. Apply \cite[Theorem 3.1 and its proof]{Pk} in the last variable with the other $q-1$ variables retained. We justify the connectivity estimate in this application. The map of connective algebras setting the last variable to zero induces an isomorphism on $\pi_0$, so the relative trace comparison applies with coefficients $\T$. In the tower for this variable, the coefficient in topological Hochschild homology is now
+\[
+                 \THH\big(\T\otimes_k\Perf(k[u_1,\ldots,u_{q-1}])\big)
+\]
+reduced in the other $q-1$ variables. Taking these split summands commutes with the tower and the orbit constructions. The coefficient is $((q-1)m-d)$-connective. Indeed $\THH(\T)$ is $(-d)$-connective, and each preceding reduced polynomial factor has weights at least one in its own cyclic bar, adding at least $m$ to connectivity. This follows also from \cite[Lemma 3.2]{Pk} in succession. Thus the fiber at weight $r\ge1$ in the last variable is $((q-1+r)m+1-d)$-connective. These bounds tend to infinity. The reduced summand of $K$ in question is consequently $(qm+1-d)$-connective. Its zeroth group is zero.
+\end{proof}
+
+\begin{corollary}\label{pe:idempotents}
+For each $\C$, extension of scalars gives a bijection on conjugacy classes of idempotents from $\kc_0(\C,\C)$ to either periodic endomorphism ring in \eqref{pe:corr}. In particular a periodic semiorthogonal decomposition of $\C_m$ yields a splitting by integral idempotent correspondences on $\C$.
+\end{corollary}
+\begin{proof}
+All three rings surject onto the common quotient of Proposition~\ref{pe:reduce} with nilpotent kernels, by that proposition and Proposition~\ref{pe:bound}. Recall that idempotents lift across such kernels. In a square-zero step correct $x$ with $x^2-x$ in the ideal by adding $(1-2x)(x^2-x)$. This gives an idempotent. Iterate on the powers of the ideal. For idempotents $p,p'$ agreeing modulo the kernel, $p'p+(1-p')(1-p)$ is a unit intertwining them. Units lift since the ideal is nilpotent, so the same conclusion holds for idempotents with conjugate reductions. This proves the bijection. A finite orthogonal system lifts successively in the complementary corners. Apply this to the mutually orthogonal kernels extracting the successive factors of the canonical filtration for the semiorthogonal decomposition, taking the decomposition to be $B_m$-linear with admissible terms.
+\end{proof}
+
+The idempotent statement is about correspondences. It gives no assertion that the components of the original periodic decomposition lift as subcategories.
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[BSY]{BSY} R. Burklund, T. M. Schlank and A. Yuan, \href{https://arxiv.org/pdf/2207.09929\#page=55}{\emph{The chromatic Nullstellensatz}}, Theorem 5.4, \arxiv{2207.09929}.
+\bibitem[Ro]{Ro} J. Rognes, \href{https://doi.org/10.1016/S0040-9383(99)00007-5}{\emph{$K_4(\ZZ)$ is the trivial group}}, Topology \textbf{39} (2000), 267--281.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[Re]{Re} \emph{The action of periodic rescaling}, preliminary manuscript 74.
+\bibitem[Pk]{Pk} \emph{Algebraic $K$-theory with periodic coefficients}, preliminary manuscript 75.
+\end{thebibliography}
+\end{document}

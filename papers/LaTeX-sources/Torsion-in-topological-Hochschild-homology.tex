@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Torsion in topological Hochschild homology}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\BP}{\mathrm{BP}}
+\newcommand{\THH}{\mathrm{THH}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\LMod}{\operatorname{LMod}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\ff}{\mathbb F_p}
+\newcommand{\br}[1]{\BP\langle #1\rangle}
+\newcommand{\cc}{\operatorname{Fun}^{\mathrm L}}
+\newcommand{\idc}{1_\C}
+\newcommand{\eC}{e_\C}
+\newcommand{\bC}{b(\C)}
+\newcommand{\cokerp}{\operatorname{coker}}
+\newcommand{\Fitt}{\operatorname{Fitt}}
+\title[Torsion in topological Hochschild homology]{Torsion in topological Hochschild homology\\ with coefficients}
+\hypersetup{pdftitle={Torsion in topological Hochschild homology with coefficients}}
+\date{}
+\thanks{Preliminary manuscript. The proof of Theorem A does not depend on the other manuscripts. The applications to counits and the examples use the results specified below.}
+\begin{document}
+\begin{abstract}
+For a smooth proper linear stable category over a perfect field of characteristic $p$, consider the lengths of the cyclic torsion summands of topological Hochschild homology with coefficients in perfect bimodules. If this set is nonempty, its least element is a power of $p$, divides all of its members, and occurs for the Serre bimodule. This integer governs the existence of a functor with split counit after adjoining a finite poset to the source. All powers of $p$ occur. The proof uses composition in the Čech nerve of the diagonal of the ground field.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a perfect field of characteristic $p>0$, let $\C$ be a nonzero smooth proper $k$-linear stable $\infty$-category and let $S_\C$ be its Serre functor. Categories are small and idempotent-complete except when we take Ind-completions. Put
+\[
+              R=\THH(k),\qquad \pi_*R=k[\sigma],\qquad |\sigma|=2 .
+\]
+For a perfect $k$-linear bimodule $M$ the module $\THH_*(\C;M)$ is finitely generated and graded over $k[\sigma]$. We call $r$ the length of a summand $k[\sigma]/(\sigma^r)$, irrespective of its shift. Set
+\[
+               T_\C=\THH(\C;S_\C),\qquad
+               \bC=\min\{r\mid\pi_*T_\C
+                          \text{ has a torsion summand of length } r\}.
+\]
+The empty minimum is $\infty$.
+
+\begin{mainthm}\label{be:main}
+If $\bC$ is finite, it is a power of $p$, including possibly $1$. Every torsion length of $\THH_*(\C;M)$ is divisible by $\bC$, for every perfect bimodule $M$. Moreover
+\[
+                    \HH^{2\bC+1}(\C/k)\ne0 .
+\]
+If $\bC=\infty$, then $\THH_*(\C;M)$ is free over $k[\sigma]$ for every such $M$.
+\end{mainthm}
+
+The key is to vary the diagonal as a bimodule. Over $R_s=\tau_{\le 2s-2}R$ it becomes constant precisely for $s\le \bC$. Composition of two scalar variations adds the two copies of $\sigma$. Thus translation by a variable $x$ with $x^s=0$ preserves every elementary divisor. The binomial theorem gives the asserted divisibility.
+
+\begin{mainthm}\label{be:order}
+For nonzero smooth proper $\D,\C$ there exists a finite poset $P$ and an exact $k$-linear functor
+\[
+      F\colon\D\otimes_k\Perf(k[P])\longrightarrow\C
+\]
+with a coherent section of the counit $FF^R\to\id_\C$ if and only if $b(\D)\le b(\C)$.
+\end{mainthm}
+
+\begin{mainthm}\label{be:bp}
+Over $\ff$, a smooth proper category admitting a left $\br{n-1}$-linear lift satisfies $\bC\ge p^n$, for $n\ge0$. For each $n$ there is such a category with a full exceptional collection and $\bC=p^n$.
+\end{mainthm}
+
+We use the convention $\br{-1}=H\ff$ and $p$-complete $E_3$ forms of the truncated Brown--Peterson spectra as in \cite{De}. In particular, all torsion lengths for coefficients of a reduction from height $n-1$ are divisible by $p^n$. For the ordinary diagonal the corresponding bound on the range of degeneration is due to Devalapurkar \cite[Proposition 8]{De}. For the diagonal coefficients alone, torsion-freeness is equivalent to Hodge-to-de Rham degeneration by Mathew \cite[Proposition 3.4]{Ma}. The exceptional examples above have no torsion for the diagonal coefficients.
+\section{The diagonal over topological Hochschild homology}\label{be:diagonal}
+
+Choose a generator of $\C$ and denote its endomorphism $E_1$-algebra by $A$. A generator exists by a finite construction of the perfect diagonal. Write
+\[
+        B=k\otimes_{\Sp}k,\qquad
+        U=A^\op\otimes_{\Sp} A,\qquad
+        V=A^\op\otimes_k A=U\otimes_B k .
+\]
+Denote by $\Delta$ the diagonal as a right $V$-module and by $\Delta^\vee$ its $k$-linear dual as a left $V$-module. The latter implements the Serre functor, by evaluation on the generator and its translates. We use derived tensor products. The equality
+\[
+                   R=k\otimes_B k
+\]
+gives two maps $k\to R$, indexed by $0,1$. We use vertex $1$ for the ground field map. They are homotopic as maps out of $k$ by the first coordinate $k\to B$. Bökstedt's calculation for $\ff$ \cite[Theorem IV.4.4]{NS} gives the formula for $\pi_*R$ in the introduction. Indeed
+\[
+                R\otimes_{\THH(\ff)}\ff=\HH(k/\ff)=k .
+\]
+The first equality is change of base in the cyclic bar. The second follows from the exterior algebra description on finitely generated subfields and passage to the filtered union, since $k$ is perfect. Thus the natural map $\THH(\ff)\otimes_{\ff} k\to R$ is an equivalence, as it is so after reduction and both modules are connective.
+
+Consider
+\begin{equation}\label{be:L}
+ L=\Delta\otimes_U V
+     =\Delta\otimes_V(V\otimes_U V),\qquad
+                 V\otimes_U V=U\otimes_B R .
+\end{equation}
+Writing $V_i=V\otimes_{k,i}R$, we have $V_0=U\otimes_B R=V_1$. Thus $L$ is the extension of $\Delta$ at vertex $0$, considered as a module at vertex $1$. In particular it is perfect over $V_1$, and its augmentation is identified with $\Delta$. Write $\Delta_R$ for the extension at vertex $1$. For any perfect left $V$-module $M$ the trace formula gives
+\[
+                 \THH(\C;M)=\Delta\otimes_U M=L\otimes_V M .
+\]
+This also proves perfectness over $R$, since $M$ is perfect over $k$. In particular $T_\C=L\otimes_V\Delta^\vee$. There is a canonical map
+\begin{equation}\label{be:e}
+               e_\C\colon T_\C\longrightarrow
+                    \Delta\otimes_V\Delta^\vee\longrightarrow k
+\end{equation}
+given by augmentation and evaluation. Since $\Delta$ is $k$-perfect, for every $R$-module $N$ one has
+\begin{equation}\label{be:adj}
+        \Map_R(T_\C,N)=\Map_{V_1}(L,\Delta\otimes_k N).
+\end{equation}
+In particular $e_\C$ corresponds to the augmentation of $L$, and
+\[
+              \pi_i(T_\C\otimes_R k)=\HH^i(\C/k)^\vee .
+\]
+
+Let $W_\C$ denote the complex of absolute natural endomorphisms of the identity on $\C$, so its homotopy group in degree $-a$ is $\HH^a(\C/\Sp)$. By the bimodule description of functors,
+\begin{equation}\label{be:W}
+  W_\C=\Map_U(\Delta,\Delta)=\Map_V(L,\Delta)
+        =\Map_k(T_\C,k)
+\end{equation}
+as $R$-modules, where the action on the last term is by precomposition. Here the linear dual uses the ground field map. The identity in $\pi_0 W_\C$ corresponds to the underlying linear functional of $e_\C$. The equivalences are insensitive to the choice of generator by the intrinsic descriptions in terms of coends and transformations. In particular $e_\C$ is nonzero on $\pi_0 T_\C$, since the identity of a nonzero category has nonzero evaluation on a nonzero object.
+\section{Lifting the identity}\label{be:lift}
+
+Set $R_s=\tau_{\le2s-2}R$ for $1\le s<\infty$ and $R_\infty=R$. The underlying $R$-module for finite $s$ is the cofiber of $\sigma^s\colon R[2s]\to R$. Every perfect $R$-module is a finite sum of shifts of the $R_s$ including $s=\infty$. Indeed its homotopy module is finitely generated over $k[\sigma]$. The graded elementary divisor decomposition is realized by lifting each generator, choosing a nullhomotopy of its power relation for a cyclic torsion summand. The resulting map is an isomorphism on homotopy groups.
+
+\begin{proposition}\label{be:criteria}
+For an integer $s\ge1$ the following conditions are equivalent.
+\begin{enumerate}
+\item $\bC\ge s$.
+\item $e_\C$ factors through $R_s\to k$ as a map of $R$-modules.
+\item $L\otimes_R R_s\simeq\Delta\otimes_k R_s$ over $V\otimes_k R_s$, by an equivalence reducing to the identity.
+\item There exists $a\in\HH^{2s-2}(\C/\Sp)$ with $\sigma^{s-1}a=1_\C$ in $\pi_0 W_\C$.
+\end{enumerate}
+The first three conditions also agree for $s=\infty$. If $\bC=r<\infty$, there is an $R$-linear map $R_r\to T_\C$ over $k$.
+\end{proposition}
+\begin{proof}
+If all torsion lengths are at least $s$, $T_\C\otimes_R R_s$ is free as a graded $R_s$-module, in the sense of being a sum of shifts. Indeed each torsion relation becomes null and its cofiber splits. The functional to $k$ therefore lifts to $R_s$, proving (ii). By \eqref{be:adj} this gives a map
+\[
+                       L\otimes_R R_s\longrightarrow\Delta\otimes_k R_s
+\]
+reducing to the identity. Its cone is perfect over $R_s$ and has zero reduction, hence vanishes by considering its lowest nonzero group. Conversely (iii) gives freeness of $T_\C\otimes_R R_s$. A summand $R_r$ for $r<s$ would contradict this. For finite $s$ its reduction to $R_s$ has total $k$-dimension $2r$ in homotopy, whereas a free summand with two generators after reduction to $k$ has dimension $2s$. Here a retract of a finite graded free module over $R_s$ is graded free, by lifting a homogeneous basis modulo the augmentation and using the splitting and Nakayama. The case $s=\infty$ is immediate.
+
+We need one further observation. Suppose $r=\bC<\infty$. In a decomposition of $T_\C$ there must be an unshifted summand $R_r$ on which $e_\C$ is nonzero on $\pi_0$. Otherwise the map would lift to $R_{r+1}$. Indeed the other lengths allow such a lift by the preceding proof. On a shifted summand $R_r[j]$ the only degrees permitting a class of maps to $k$ are $j=0$ and $j=-2r-1$, by its defining cofiber sequence. For the latter the generator factors through $R$ by the boundary. This proves the observation and gives the map $R_r\to T_\C$ over $k$ by rescaling.
+
+Finally by \eqref{be:W}, (iv) says that the functional $e_\C$ on $\pi_0 T_\C$ kills the kernel of multiplication by $\sigma^{s-1}$. Indeed a functional on the image extends linearly. For lengths at least $s$ the functional kills this kernel. On unshifted summands multiplication is injective in degree zero, and on all shifted summands the functional on $\pi_0$ vanishes since it kills multiples of $\sigma$. If $r<s$, the unshifted summand just found contradicts (iv).
+\end{proof}
+
+If $r=\bC$ is finite, the unshifted summand $R_r$ gives a copy of $k[2r+1]$ in $T_\C\otimes_R k$. This proves the Hochschild cohomology assertion of Theorem~\ref{be:main}. For any perfect coefficient $M$, condition (iii) gives
+\begin{equation}\label{be:coeff}
+         \THH(\C;M)\otimes_R R_s\simeq
+                      \HH(\C/k;M)\otimes_k R_s\qquad(s\le\bC),
+\end{equation}
+including $s=\infty$. In particular no coefficient has a shorter torsion summand.
+\section{Addition and elementary divisors}\label{be:plus}
+
+Consider the three copies of $k$ over $B=k\otimes_{\Sp}k$. Set
+\[
+      R^{(2)}=k_0\otimes_B k_1\otimes_B k_2
+            =R^{01}\otimes_{k_1} R^{12}
+\]
+where $R^{ij}=k_i\otimes_B k_j$ denotes a copy of $R$ with the indicated vertices. In this section superscripts label vertices and a subscript denotes truncation as above. Write $p_{ij}\colon R\to R^{(2)}$ for the three inclusions of pairs. Then
+\[
+   \pi_*R^{(2)}=k[x,y],\qquad
+   p_{01}\sigma=x,\qquad p_{12}\sigma=y,\qquad p_{02}\sigma=x+y .
+\]
+Indeed the tensor formula gives the first assertion. The last follows in degree two by setting either adjacent pair equal and using the augmentation on that pair. The remaining two vertices give the identity map of $R$ in either case.
+
+\begin{lemma}\label{be:translate}
+Fix finite $s\le\bC$ and set $D=R^{(2)}\otimes_{R^{01}}R_s$. For every perfect bimodule $M$, writing $Z=\THH(\C;M)$, one has an equivalence of $D$-modules
+\[
+                      Z\otimes_{R,p_{02}}D\simeq Z\otimes_{R,p_{12}}D .
+\]
+\end{lemma}
+\begin{proof}
+Over $R^{(2)}$ identify each $V_i=V\otimes_{k,i}R^{(2)}$ with $U\otimes_B R^{(2)}$ by associativity of base change. Denote the corresponding three extensions of the diagonal by $\Delta_i$. The pullbacks of $L$ along $p_{02}$ and $p_{12}$ are $\Delta_0$ and $\Delta_1$, respectively, both read at vertex $2$. After extension to $D$ they are equivalent by the trivialization on the pair $01$ of Proposition~\ref{be:criteria}(iii). Tensor over the algebra at vertex $2$ with the extension of $M$ from that vertex. This gives the claimed equivalence since the coefficient uses the second vertex of each pair.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{be:main}]
+It remains to prove the assertions on divisibility and powers of $p$. Take $s=\bC$ finite and let $r_1\le\cdots\le r_a$ be the finite lengths of $Z$. The coefficient ring of Lemma~\ref{be:translate} has homotopy $k[x,y]/x^s$. It is free over $k[\sigma]$ under either map $\sigma\mapsto y$ or $\sigma\mapsto x+y$. It follows that the following two modules are isomorphic, after forgetting the grading:
+\[
+        \bigoplus_i k[x,y]/(x^s,y^{r_i})
+                    \ \simeq\
+        \bigoplus_i k[x,y]/(x^s,(x+y)^{r_i}).
+\]
+Indeed these are the polynomial torsion submodules of the homotopy modules, taking torsion over $k[y]$. There is none in the free parts.
+
+For $j=1,\ldots,a$ let $d_j=r_1+\cdots+r_j$. The Fitting ideal of index $a-j$ in the ring $k[x,y]/x^s$ is generated by $y^{d_j}$ on the left and by $(x+y)^{d_j}$ on the right. Their equality implies
+\[
+                           (x+y)^{d_j}=y^{d_j}\pmod{x^s}
+\]
+by homogeneity and the leading coefficient. The lowest positive exponent of $x$ in $(x+y)^d$ in characteristic $p$ is $p^{v_p(d)}$. Hence each $d_j$ is divisible by the least power of $p$ greater than or equal to $s$. Taking differences gives the same assertion for every $r_i$. Apply this first to $Z=T_\C$, which contains length $s$ itself. Thus $s$ is that power of $p$, and the result for all $Z$ follows.
+\end{proof}
+\section{Functors with split counit}\label{be:counits}
+
+\begin{proof}[Proof of Theorem~\ref{be:order}]
+Take $\B=\D^\op$. One has $b(\B)=b(\D)$, by reversing the factors of the enveloping algebra in \eqref{be:L} and \eqref{be:e}. This interchanges the two scalar coordinates of $B$ and hence acts on $\pi_2 R$ by a unit. Alternatively duality of vector spaces identifies the reversed coend with the original one after reversing the circle parameter.
+
+By \cite[Proposition 2.1]{DA}, existence of the desired functor is equivalent to existence of a section of
+\begin{equation}\label{be:counitmap}
+               L\otimes_R T_\B\longrightarrow L\otimes_R k=\Delta
+\end{equation}
+in right $V$-modules, using $e_\B$. In that result the domain is obtained by taking the filtered colimit of the counits associated to finite diagrams in $\Fun_k(\D,\C)$ and using compactness of the diagonal.
+
+Put $s=b(\B)$. Proposition~\ref{be:criteria} gives maps $R_s\to T_\B\to R_s$ over $k$. For $s=\infty$ the first map just selects a class of $\pi_0 T_\B$ over $1$, which exists by \eqref{be:W}. It follows by tensoring these maps that \eqref{be:counitmap} has a section exactly when $L\otimes_R R_s\to\Delta$ does. A section of the latter induces by extension a map $\Delta\otimes_k R_s\to L\otimes_R R_s$ reducing to the identity. It is an equivalence by the same lowest group argument as before. Thus a section is equivalent to condition (iii) of Proposition~\ref{be:criteria}. This is the required inequality.
+\end{proof}
+
+\begin{corollary}\label{be:combinations}
+One has
+\[
+      b(\C\otimes_k\D)=b(\C\oplus\D)=\min\{\bC,b(\D)\}.
+\]
+If $\C$ admits a fully faithful functor to $\D$, then $\bC\ge b(\D)$. In particular existence of a functor with split counit from an untwisted finite incidence algebra to $\C$ is equivalent to $\bC=\infty$.
+\end{corollary}
+\begin{proof}
+Direct sums are immediate, and $T_{\C\otimes\D}=T_\C\otimes_R T_\D$ by \eqref{be:L}. The tensor product of two elementary summands of lengths $r\le s$ with $r$ finite has only length $r$, since the relation of length $s$ vanishes on $R_r$. The free case uses $R$ as the unit. For full faithfulness take the left adjoint as the functor in Theorem~\ref{be:order}. Finally $T_{\Perf(k)}=R$.
+\end{proof}
+\section{Brown--Peterson lifts}\label{be:bps}
+
+We record the functoriality of the $R$-action used in this section. For a $B$-linear stable category $\M$ with $B=k\otimes_{\Sp} k$, and two $k$-module objects $P,Q$ in $\M$ via $B\to k$, the complex of maps between the underlying objects in $\M$ has an action of $k\otimes_B k=R$. The two commuting actions are precomposition on $P$ and postcomposition on $Q$. Their $B$-actions agree by enriched composition. A $B$-linear functor preserving the indicated $k$-actions induces an $R$-linear map of these complexes.
+
+In particular put $\Z=\Ind(\C)$ and $\M=\cc(\Z,\Z)$. The two $k$-actions on this category are tensoring the output and tensoring the input. The identity is a $k$-module object via its $k$-linearity. The resulting action on its absolute endomorphisms is precisely \eqref{be:W}, as is seen on the two scalar actions on the diagonal $U$-module. Restriction along a fully faithful $k$-linear inclusion is $R$-linear on these endomorphisms. Indeed precomposition and postcomposition by the inclusion are $B$-linear functors to the common functor category, and the latter is fully faithful.
+
+Suppose now that $k=\ff$. Write $D_j$ for a chosen $E_3$ form of $\br{j}$ and $\V_j=\LMod_{D_j}$. Set $\V=\Mod_k$. We use the absolute operation
+\[
+          t_j\in\HH^{2p^j}(k/\Sp),\qquad
+                       t_j(\sigma^{p^j})=1
+\]
+for each $j\ge0$. By \cite[Proposition 2.2]{BPc}, $t_j$ lifts to a transformation $\widetilde t_j$ of the identity of $\V$ as a right $\V_j$-module functor. The endomorphism spectrum of this identity in the category of right module functors has zeroth group $k$. Indeed it is the endomorphism spectrum of $k$ over the connective relative enveloping algebra $k\otimes_{D_j}k$, which has $\pi_0=k$, as in \cite[\S2]{BPc}.
+
+\begin{lemma}\label{be:upper}
+If $\Z=\V\otimes_{\V_j}\X$ for a left $\V_j$-linear category $\X$, there is an element $a\in\HH^{2p^j}(\C/\Sp)$ satisfying $\sigma^{p^j}a=1_\C$.
+\end{lemma}
+\begin{proof}
+Use $\M=\cc_{\V_j}(\V,\V)$ with right module functors. The same input and output actions give $\M$ its $B$-linearity, since tensoring on the left by a $k$-module commutes with the right action. There are two functors
+\[
+       \cc(\V,\V)\longleftarrow \M
+                    \xrightarrow{\ -\otimes_{\V_j}\id_\X\ }\cc(\Z,\Z).
+\]
+Both are $B$-linear and preserve the $k$-action on the identity. For the second, tensoring a composite of right module functors with $\id_\X$ gives the composite of the tensored functors. Scalar tensoring on $\V$ induces scalar tensoring on $\Z$ by the defining left action. Thus both maps on absolute mapping spectra of the underlying identity objects are $R$-linear.
+
+The image of $\sigma^{p^j}\widetilde t_j$ on the left is the identity, since for $\V$ the action in \eqref{be:W} is dual to multiplication on $R$. The map on degree zero is an isomorphism, so the class in the middle is itself the identity. Take $a$ to be the image of $\widetilde t_j$ on the right.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{be:bp}]
+For $n=0$ the bound is automatic. For $n\ge1$ Lemma~\ref{be:upper} and Proposition~\ref{be:criteria} give $\bC\ge p^{n-1}+1$. The power-of-$p$ assertion of Theorem~\ref{be:main} gives $\bC\ge p^n$.
+
+For sharpness use the reduction constructed in \cite[\S5]{BPc} for each $n\ge0$. Recall that it contains the category of diagrams of perfect $k$-modules on a finite poset $I$ with greatest element. The inclusion has a left adjoint $l$ taking a further exceptional object $e$ to a diagram $Y$ on which pointwise $t_n$ is nonzero. By \cite[Lemma 4.1]{BPc}, restriction of absolute cohomology of the diagram category to a single vertex generator identifies it with the absolute cohomology of $k$, with inverse given by pointwise application.
+
+If $\bC>p^n$, Proposition~\ref{be:criteria} supplies $a\in\HH^{2p^n}(\C/\Sp)$ with $\sigma^{p^n}a=1_\C$. The $R$-linearity of restriction forces $a$ to restrict on the diagram category to pointwise $t_n$. But $a_e=0$ by exceptionality and $2p^n>0$. Naturality along the adjunction unit implies $l(a_e)=(t_n)_Y$, a contradiction. Thus $\bC=p^n$.
+\end{proof}
+
+The same upper bound argument applies to any smooth proper category containing this configuration admissibly. For the tower of projective bundles in \cite[Theorem 6.1]{BPc}, the integral lift and the diagram with $n=1$ therefore give $\bC=p$ on the special fiber.
+\section{Degeneration and the range of coefficients}
+
+\begin{proposition}\label{be:witt}
+If $\C$ lifts as a smooth proper linear category to $W_2(k)$, then $\bC\ge p$. In particular every torsion length for every perfect coefficient is a multiple of $p$. The coefficient need not lift.
+\end{proposition}
+\begin{proof}
+Put $W=W_2(k)$, $E=k\otimes_W k$ and $R'=k\otimes_E k$. The comparison $R\to R'$ is an equivalence through degree two. To see this, the bar suspension for a connective augmented $k$-algebra $D$ with $\pi_0D=k$ identifies $\pi_1D$ with $\pi_2(k\otimes_D k)$, and the latter bar has zero first group. Indeed tensor the augmentation fiber sequence with $k$ over $D$ and take the lowest group of the fiber. For $E$ the group $\pi_1 E$ is $(p)/(p)^2$ in $W$, generated over $k$ by $p$. Its generator comes from $\pi_1(\ff\otimes_{\ZZ}\ff)$ by naturality of the conormal description. The map
+\[
+                 \ff\otimes_{\Sp}\ff\longrightarrow\ff\otimes_{\ZZ}\ff
+\]
+is an isomorphism on $\pi_1$. Indeed this is base change along $\ZZ\otimes_{\Sp}\ZZ\to\ZZ$, whose fiber is $2$-connective by the unit section and the connectivity of the cofiber of $\Sp\to\ZZ$. Here and below ordinary rings denote their Eilenberg--Mac Lane spectra. Suspending and using the computation of $R$ in \S\ref{be:diagonal} proves the comparison, including for an arbitrary perfect $k$.
+
+Choose a generator upstairs and use its reduction to compute \eqref{be:L}. If $\widetilde V$ is the relative enveloping algebra of the lift over $W$ and $\widetilde\Delta$ its diagonal, then
+\[
+              U\otimes_B E=\widetilde V\otimes_W E,\qquad
+              \Delta=\widetilde\Delta\otimes_W k .
+\]
+The first identity follows by replacing the absolute tensor product of the two factors by their tensor product over $W$. After $R\to R'$ the two extensions of $\Delta$ in \S\ref{be:diagonal} therefore both identify with $\widetilde\Delta\otimes_W R'$ over $\widetilde V\otimes_W R'$. This identification reduces to the identity. Truncate to degree two and apply Proposition~\ref{be:criteria} and Theorem~\ref{be:main}.
+\end{proof}
+
+For the ordinary diagonal the following corollary with this lifting hypothesis recovers the range in \cite[Theorem 1.2]{Ma}.
+
+\begin{corollary}\label{be:deg}
+Suppose $\HH_i(\C/k;M)$ vanishes outside $[a,c]$. If $c-a\le 2\bC$, then $\THH_*(\C;M)$ is free over $k[\sigma]$. In particular under this bound for the diagonal bimodule, the Hodge-to-de Rham spectral sequence degenerates.
+\end{corollary}
+\begin{proof}
+A torsion summand of length $r$ gives, on reduction modulo $\sigma$, two generators with degrees differing by $2r+1$. By Theorem~\ref{be:main} this exceeds the width in the hypothesis. For the diagonal use \cite[Proposition 3.4]{Ma}.
+\end{proof}
+
+For example, over $\ff$ the absence of cohomology in all the degrees $2p^j+1$ forces $\bC=\infty$ without a lifting hypothesis. In the presence of a left $\br{n-1}$-linear lift, it suffices to test those degrees for $j\ge n$.
+
+\begin{corollary}\label{be:CY}
+Suppose $S_\C\simeq[d]$. The following are equivalent.
+\begin{enumerate}
+\item The Hodge-to-de Rham spectral sequence of $\C$ degenerates.
+\item For every perfect bimodule $M$, $\THH_*(\C;M)$ is free over $k[\sigma]$.
+\item Some functor from the perfect category of an untwisted finite poset to $\C$ has split counit.
+\item Some functor from $\Perf((\bbP^1)^N)$ to $\C$ has split counit.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The equivalence $T_\C\simeq\THH(\C)[d]$ and \cite[Proposition 3.4]{Ma} identify (i) with $\bC=\infty$. Apply Theorems~\ref{be:main} and \ref{be:order}. For (iii) $\Rightarrow$ (iv) use the retractions from projective lines onto finite posets of \cite[\S5.3]{SC}, valid over any field. Conversely $\Perf(\bbP^1)$ has no Hochschild cohomology in degrees above one. Indeed use the pair $\OO,\OO(1)$ and the normalized bar of the two-arrow Kronecker algebra relative to the two vertex idempotents. Theorem~\ref{be:main} gives $b(\Perf(\bbP^1))=\infty$. Now use Corollary~\ref{be:combinations} and Theorem~\ref{be:order}.
+\end{proof}
+\begin{thebibliography}{BP}
+\bibitem[BP]{BPc} \emph{Lifting categories between truncated Brown--Peterson spectra}, companion manuscript, preliminary version.
+\bibitem[DA]{DA} \emph{Directed algebras and split counits in positive characteristic}, companion manuscript, preliminary version.
+\bibitem[De]{De} S. K. Devalapurkar, \bibpaper{2303.00739}{Lifting to truncated Brown--Peterson spectra and Hodge-de Rham degeneration in characteristic $p>0$}
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[NS]{NS} T. Nikolaus and P. Scholze, \bibpaper{1707.01799}{On topological cyclic homology}
+\bibitem[SC]{SC} \emph{Split counits and fields of definition}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

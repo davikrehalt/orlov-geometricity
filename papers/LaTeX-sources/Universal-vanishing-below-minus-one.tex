@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Vanishing below degree minus one}
+\newcommand{\Indx}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\ob}{\operatorname{ob}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Specm}{\operatorname{Spec}}
+\title[Vanishing below degree minus one]{Universal vanishing below degree minus one\\ in Calabi--Yau dimension one}
+\hypersetup{pdftitle={Universal vanishing below degree minus one in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. We use finiteness up to rescaling from \cite{FO} and the suspension argument of \cite{FA}.}
+\begin{document}
+\begin{abstract}
+For smooth proper linear categories of Calabi--Yau dimension one we extend the vanishing of the higher negative groups to arbitrary fields of characteristic zero and smooth coefficient schemes. The first negative group is invariant under purely transcendental extension. On a smooth integral variety with dense rational points every class over the generic field comes from the base field. Instead of descending an individual representative of a rescaling orbit, we compare two underlying locally finite objects on a finite set of degrees. This suffices to descend equality of indices integrally.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field of characteristic zero and let $\C$ be a smooth proper $k$-linear stable $\infty$-category, small and idempotent-complete, with Serre functor identified with $[1]$. For a scheme $X$ put $\C_X=\C\otimes_k\Perf(X)$ and use $K$ for nonconnective algebraic $K$-theory.
+
+\begin{mainthm}\label{uc:main}
+For every extension $F/k$ and smooth scheme $X$ of finite type separated over $F$ one has
+\[
+                          K_{-i}(\C_X)=0\qquad(i\ge2).
+\]
+For every smooth integral $F$-variety $V$ with Zariski dense $F$-points, the natural map
+\[
+                       K_{-1}(\C_F)\longrightarrow K_{-1}(\C_{F(V)})
+\]
+is an isomorphism. In particular this holds for purely transcendental extensions.
+\end{mainthm}
+
+The result is integral. The base field need not be algebraically closed. It suffices that the geometric category have Serre functor $[1]$, since this is used only in the geometric finiteness input.
+
+\begin{mainthm}\label{uc:product}
+If $k$ is algebraically closed, then for $F,X$ as above exterior product gives a surjection
+\[
+                 K_{-1}(\C)\otimes_{\ZZ} K_0(X)
+                                  \longrightarrow K_{-1}(\C_X).
+\]
+\end{mainthm}
+
+In \cite{FO} the field assertion was obtained over an algebraically closed base by choosing representatives of the rescaling orbits over their parameter fields. Here we compare a periodic object over $F(V)$ with its specialization. An isomorphism of their underlying objects after a finite extension gives a map over the original field inducing an isomorphism in a prescribed finite interval. This does not require descending a chosen isomorphism. The argument also avoids dividing by the degree of an extension.
+
+The remaining group $K_{-1}(\C)$ is not shown to vanish. The proof of Theorem~\ref{uc:main} uses the finiteness theorem \cite[Theorem B]{FO}, independently of the proposed classification of geometric categories with Serre functor $[1]$.
+\section{Comparison over a nonclosed field}\label{uc:cuts}
+
+In this section $\D$ is any smooth proper category over an infinite field $F$. For $g$ a generator let $\Lf(\D)\subset\Ind\D$ consist of the objects $M$ such that $H^i\Map(g,M)$ is finite-dimensional over $F$ for each $i$. We will use
+\begin{equation}\label{uc:susp}
+                         K_0(\Lf(\D))\simeq K_{-1}(\D).
+\end{equation}
+We recall the proof and the finite comparison needed from \cite[Sections 2--5]{FA}.
+
+Let $\VV$ be the category of complexes finite-dimensional in every cohomology group. The functor $\D\otimes_F\VV\to\Lf(\D)$ is fully faithful on exterior products by compactness of objects of $\D$ and properness. Indeed the coefficient complex of maps between two objects of $\D$ is perfect and can be moved through the complex of maps of the vector space factors. This extends to all objects by finite constructions and summands. Essential surjectivity follows by evaluating at $M$ a finite construction of the diagonal from $g^\op\boxtimes g$. The same proof works with either one-sided bound on cohomology. The two one-sided subcategories of $\VV$ have zero $K$-theory even after tensoring with $\D$, by summing the iterated double shifts in the appropriate direction. Their intersection is $\Perf(F)$ and the quotient of either one by the intersection identifies with the quotient of $\VV$ by the other. This last assertion follows from splitting complexes into their two halves, with cross maps factoring through perfect complexes, as in \cite[Section 2]{FA}. Localization gives \eqref{uc:susp}.
+
+\begin{lemma}\label{uc:gap}
+There is an $N$ such that $M\in\Lf(\D)$ has class zero if $H^i\Map(g,M)=0$ for $|i|\le N$.
+\end{lemma}
+\begin{proof}
+Evaluate the fixed finite construction of the diagonal at $M$ as above. Each initial term is a shift of
+\[
+                            g\otimes_F\Map(g,M).
+\]
+When the gap tends to infinity each term splits into a lower and an upper part whose degrees, tested by $g$, tend uniformly to $-\infty$ and $+\infty$ respectively. More explicitly $\Map(g,g)$ is bounded and the shifts and the number of cones in the construction are fixed. Thus for a large enough initial gap the groups of maps between the two kinds of parts vanish in degrees zero and one in both directions. This follows on the initial terms from the formula for maps between exterior products, allowing all the shifts in the fixed extension construction. It persists under extensions. The iterated extension splits by parts, and so does its projector onto $M$. Hence $M$ is the direct sum of two one-sided bounded objects, each with class zero.
+\end{proof}
+
+\begin{proposition}\label{uc:comparison}
+Let $M,N\in\Lf(\D)$. If their scalar extensions are isomorphic over some finite field extension $L/F$, then $[M]=[N]$ in $K_0(\Lf(\D))$.
+\end{proposition}
+\begin{proof}
+For finite $L/F$ adjunction gives
+\[
+                 \Hom_{\Ind\D_L}(M_L,N_L)
+                         =\Hom_{\Ind\D}(M,N)\otimes_F L,
+\]
+since restriction after extension is tensor with a finite-dimensional vector space. Express an isomorphism as a finite linear combination of maps $f_i$ over $F$. For each fixed degree, inducing an isomorphism on $H^j\Map(g,-)$ is a determinant nonvanishing condition on the coefficients. The dimensions agree by scalar extension. For any finite interval the intersection of these open sets is nonempty over $L$ and therefore has an $F$-point by infinitude. Take the interval one degree larger at both ends than in Lemma~\ref{uc:gap}. The cofiber of the resulting map over $F$ satisfies that lemma, proving the assertion.
+\end{proof}
+
+Fix a positive even period $m$. Put $\D_m=\D\otimes_F\Perf(F[u,u^{-1}])$ with $|u|=-m$ in cohomological degrees. Forgetting $u$ gives $P\mapsto U(P)\in\Lf(\D)$. Under \eqref{uc:susp} the class of $U(P)$ is the index of $P$, by \cite[Section 5]{FA}. Equivalently, take the boundary for inverting $u$ and restrict scalars on the category supported at zero. This index is surjective by the following calculation. In the supported category the functor tensoring by the augmentation splits restriction, and its composite into the polynomial category is zero on $K$-theory by the resolution using multiplication by $u$ and evenness of $m$. Rescaling $u$ leaves $U(P)$ unchanged up to isomorphism.
+\section{Forgetting the orbit parameter}\label{uc:comp}
+
+Return to $\C$ and let $F/k$ be any field extension. In the category with periodic coefficients write $\per_m(x)$ for extension of scalars of an object $x$ of $\C_F$. These objects are called gradable. For a periodic object $P$ over $F$ take its indecomposable decomposition over an algebraic closure $\bar F$, discard all gradable terms, and retain the multiset of rescaling orbits of the remaining terms. We keep multiplicities and do not identify different orbits related by shifts. The rescaling group is $\bar F^\times$ acting by $u\mapsto tu$.
+
+\begin{lemma}\label{uc:rem}
+There is a direct summand $P'$ of $P$ over $F$ giving precisely the nongradable summands geometrically. It has the same index as $P$ over $F$.
+\end{lemma}
+\begin{proof}
+The endomorphism algebra in degree zero is finite-dimensional and commutes with extension of fields. Since $F$ is perfect, taking its quotient by the radical also commutes with extension to $\bar F$. The central idempotent of the geometric semisimple quotient selecting the nongradable isomorphism classes is invariant under Galois and hence descends. Lift that idempotent through the nilpotent radical and split it to obtain $P'$.
+
+The complement becomes gradable over a finite extension. Indeed an object giving the grading and the isomorphism with its periodization descend from $\bar F$ by finite presentation of perfect objects and maps. Restriction of scalars therefore shows that some positive direct sum of copies of the complement is gradable over $F$. The image of periodization is closed under summands over $F$. To see this, the periodization of an indecomposable has local degree-zero endomorphism algebra. In the sum of the groups $\Ext^{mi}(x,x)$ the terms with $i\ne0$ together with the original radical at $i=0$ form a nilpotent ideal, since all nonzero partial composites use only a finite set of shifts by properness. The quotient is the original residue division algebra. This proves the assertion by uniqueness of decomposition. The index vanishes on gradable objects by extension across $u=0$.
+\end{proof}
+
+\begin{proposition}\label{uc:multiset}
+Two periodic objects over $F$ with the same geometric multiset of nongradable rescaling orbits have equal indices over $F$.
+\end{proposition}
+\begin{proof}
+Remove the gradable summands by Lemma~\ref{uc:rem}. Over some finite extension the remaining objects decompose into pairwise matched summands that are isomorphic after individual rescalings. Indeed the decompositions, parameters and isomorphisms descend from the algebraic closure. Forget the periodic action. The underlying objects of $\Lf$ are isomorphic over this finite extension. Apply Proposition~\ref{uc:comparison}.
+\end{proof}
+
+In particular the index only requires the multiset. There is no need to split individual orbits or to choose their representatives over $F$.
+\section{The generic field of a variety}\label{uc:loci}
+
+\begin{lemma}\label{uc:open}
+Let $V$ be a smooth integral $F$-variety with dense $F$-points. For a periodic family on $V$, the multiset of Section~\ref{uc:comp} at the geometric generic point agrees with that of some $F$-point after extension to a common algebraically closed field.
+\end{lemma}
+\begin{proof}
+The variety is geometrically integral. Indeed the geometric components of a smooth variety are disjoint and the components of an integral $F$-variety are permuted transitively over a separable closure. An $F$-point lies on an invariant component.
+
+Pass to $\bar F$. The sizes of the fibers in one period are bounded on an affine open by the perfect relative complex of maps from a generator. More generally one can use a finite affine cover. This bounds also the number of indecomposable summands. By \cite[Theorem B]{FO} only finitely many nongradable orbits can occur, with a fixed list over $\bar F$ valid over further algebraically closed extensions.
+
+The locus of each possible multiset is constructible. To check this, parametrize the bounded indecomposables by the finite type families in the proof of \cite[Theorem B]{FO}. Isomorphism is constructible by the inverse equations after stratification of the relative mapping complexes. Thus membership in any given rescaling orbit is constructible by projection, and so is membership in its complement. To specify a multiset, take finite sums of the prescribed rescalings and a bounded number of indecomposables outside the list of nongradable orbits, and test isomorphism to the given family. Uniqueness of decomposition gives exactly the required locus.
+
+The multiset at the geometric generic point therefore occurs on a dense open over $\bar F$. This open contains the base change of a dense open over $F$, by taking a finite intersection of conjugates. Take an $F$-point there.
+\end{proof}
+
+\begin{proof}[Proof of the field assertion of Theorem~\ref{uc:main}]
+A class over $F(V)$ is the index of one periodic object. It spreads to a periodic family on a nonempty open by finite constructions and splitting idempotents. Apply Lemma~\ref{uc:open} and compare over $F(V)$ with the pullback of the chosen specialization by Proposition~\ref{uc:multiset}. The index is unchanged by this replacement, so it comes from $F$. Conversely if a class over $F$ vanishes over the generic field, it vanishes on a nonempty open by preservation of filtered colimits by $K$-theory \cite{BGT}. Restriction to an $F$-point gives zero over $F$. Purely transcendental extensions follow by taking affine spaces and filtered colimits.
+\end{proof}
+
+\begin{corollary}\label{uc:fields}
+For every extension $F/k$ one has $K_{-i}(\C_F)=0$ for $i\ge2$.
+\end{corollary}
+\begin{proof}
+The localization boundary at zero
+\[
+                     K_{-1}(\C_{F(t)})\longrightarrow K_{-2}(\C_F)
+\]
+is split by exterior product with the parameter, by \cite[Sections 2--3]{RE}. It vanishes on the image from $F$, which is the entire source. This proves the first vanishing. Iterate the same boundary with successively lower degrees over all extension fields.
+\end{proof}
+\section{Smooth coefficient schemes}\label{uc:schemes}
+
+For a closed subset $Z\subset X$ write
+\[
+       K_Z(X;\C)=K\big(\C\otimes_k\Perf_Z(X)\big).
+\]
+We use localization for nested closed subsets and the purity comparison of \cite[Lemma 2.1]{RE}. For a smooth closed subscheme $W$ of a smooth $F$-scheme $X'$ this comparison is the equivalence $K(\C_W)\simeq K_W(X';\C)$ induced by pushforward. It uses polynomial invariance, and is compatible with tensor products by constant classes.
+
+\begin{proof}[Proof of the scheme assertion of Theorem~\ref{uc:main}]
+We prove vanishing for all closed supports $Z$ by noetherian induction. Let a class of degree $-i$, $i\ge2$, be given. Remove a proper closed subset of $Z$ so its remaining reduced part $W$ is a disjoint union of smooth integral locally closed subschemes, closed in the remaining ambient open. By purity the class there comes from $K_{-i}(\C_W)$. It vanishes at each generic point by Corollary~\ref{uc:fields}, so vanishes after shrinking the strata to dense opens. This uses continuity on affine opens. The original class now lifts from smaller closed support by localization. Induction proves vanishing. Take $Z=X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{uc:product}]
+Suppose $k$ algebraically closed. We prove the stronger assertion
+\[
+             K_{-1}(\C)\otimes K_0(\Perf_Z(X))
+                          \longrightarrow \pi_{-1} K_Z(X;\C)
+\]
+is surjective for every closed support, where on the right we take the degree $-1$ group with support. On the smooth strata $W$ in the preceding proof, each generic restriction comes from $K_{-1}(\C)$ by \cite[Theorem A]{FO}, since every residue field is an extension of $k$. For each component take its reduced closure $T$ in $X$. The class of $\OO_T$ belongs to $K_0(\Perf_Z(X))$ by regularity of $X$, and on the given stratum corresponds by purity to the unit. Subtract the products with these classes. The remaining class vanishes after shrinking the strata, hence lifts from smaller support. Apply induction and then set $Z=X$.
+\end{proof}
+
+\begin{corollary}
+Over an algebraically closed base as in Theorem~\ref{uc:product}, if $K_{-1}(\C)=0$ then $K_i(\C_X)=0$ for every $i<0$ and every $X$ as in that theorem. This uses no implication from the trace to geometricity.
+\end{corollary}
+\begin{thebibliography}{BGT}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[RE]{RE} \emph{Residues, extension of objects and negative $K$-theory}, preliminary manuscript 26.
+\bibitem[FO]{FO} \emph{Finiteness up to rescaling and the higher negative groups in Calabi--Yau dimension one}, preliminary manuscript 58.
+\end{thebibliography}
+\end{document}

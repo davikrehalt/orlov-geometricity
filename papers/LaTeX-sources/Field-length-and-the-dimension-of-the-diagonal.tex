@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Field length and the dimension of the diagonal}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\fg}{\mathrm{fg}}
+\newcommand{\ii}{\mathcal I}
+\newcommand{\fl}{\ell}
+\title{Field length and the dimension of the diagonal}
+\hypersetup{pdftitle={Field length and the dimension of the diagonal}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Over a universal domain of characteristic zero, the least number of layers of unshifted field motives needed to obtain a smooth proper rational motive up to retract is one more than the least dimension in which its diagonal factors. There is no bound on the transcendence degrees in the layers. The same formula holds using copies of a single field. The lower bound follows by restricting correspondences to a generic slice of dimension one less than the proposed length.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The length formula}
+
+Let $k$ be algebraically closed of infinite transcendence degree over $\QQ$. Take rational coefficients throughout. Let $U$ denote the finitary $\bbA^1$-invariant localizing motive of small idempotent-complete $k$-linear stable $\infty$-categories. Put $U(X)=U(\Perf(X))$. All arrows between motives denote degree-zero maps.
+
+For a smooth proper $\C$ define $\delta(\C)$ to be the least $d$ for which
+\[
+            [\id_\C]=\sum_{\nu=1}^m b_\nu a_\nu
+                          \quad\text{in } K_0(\C^\op\otimes_k\C)_\QQ ,
+\]
+where $a_\nu,b_\nu$ are rational $K_0$-correspondences from $\C$ to $\Perf(X_\nu)$ and back, with $X_\nu$ smooth projective of dimension at most $d$. Composition is convolution. Allow the value $\infty$ and put $\delta=-1$ for the zero motive.
+
+Call $L$ an object of \emph{length at most $r$} if it has a filtration
+\[
+        0=L_0\longrightarrow L_1\longrightarrow\cdots\longrightarrow L_r=L,
+            \qquad L_i/L_{i-1}\simeq\bigoplus_\alpha U(F_{i,\alpha})
+\]
+by arbitrary coproducts of unshifted motives of extension fields of $k$. Write $\fl(\C)$ for the least $r$ such that $U(\C)$ is a retract of such an $L$, with value $\infty$ if necessary.
+
+\begin{mainthm}\label{fl:main}
+For every smooth proper $\C$ one has
+\[
+               \boxed{\qquad\fl(\C)=1+\delta(\C).\qquad}
+\]
+The answer is unchanged if one allows only finitely generated fields, or only the single field
+\[
+                    \Omega=\operatorname{Frac}\left(\bigotimes_{F/k\ \fg} F\right)
+\]
+formed from one representative of each finitely generated extension.
+\end{mainthm}
+
+In particular, put $M_0=U(\C)$ and use the same evaluation at every step,
+\[
+         M_{i+1}=\cofib\left(\bigoplus_{a\in\Hom(U(\Omega),M_i)}
+                               U(\Omega)\xrightarrow{(a)}M_i\right).
+\]
+The first $r$ for which $M_0\to M_r$ is zero gives the exact value of $\delta(\C)+1$. Equivalently this is the least $r$ for which every composite of $r$ maps out of $M_0$ is zero when each map induces zero on $\Hom(U(\Omega),-)$.
+
+The upper bound and the last interpretation follow from \cite{FM}. The problem for the lower bound is that one can use fields of arbitrarily large transcendence degree even at the first step. We prove a support estimate for a single map through $r$ layers. Applying it to a projector then lowers the dimension of a factorization. The argument includes the two-layer assertion of \cite{TL} and works over countable universal domains as well. It concerns the rational diagonal. The admissible embedding criterion of \cite{Int} uses integral coefficients.
+\section{Lifting out of the last layer}
+
+For smooth proper $\A$ the spectrum of maps from $U(\A)$ to $U(\B)$ is $\KH(\A^\op\otimes_k\B)$ with rational coefficients \cite[Theorem 2.4]{Ta}. In particular the source is compact, and for smooth proper $\B$ the degree-zero group is $K_0(\A^\op\otimes_k\B)$ by \cite[Theorem A]{PI}. We omit the coefficient subscript from now on.
+
+On smooth projective varieties we use the identification
+\begin{equation}\label{fl:ch}
+ \Hom(U(X),U(Y))=K_0(X\times Y)
+          \xrightarrow{\ \sim\ }\bigoplus_c\CH^c(X\times Y),
+            \qquad P\longmapsto\ch(P)\,p_X^*\td(X).
+\end{equation}
+Here kernels act by tensor product and pushforward. Grothendieck--Riemann--Roch gives ordinary composition of cycles. In particular pushforward by $i\colon S\to X$ corresponds to its graph. Precomposing a cycle by $i_*$ pulls it back on the first factor.
+
+\begin{lemma}\label{fl:lift}
+Let $X,Y$ be smooth projective. Suppose $f\colon U(X)\to U(Y)$ factors through an object of length at most $r$, with $r\ge1$. There is a finite expression
+\[
+                   f=h+\sum_\nu b_\nu a_\nu,\qquad
+          U(X)\xrightarrow{a_\nu} U(W_\nu)\xrightarrow{b_\nu} U(Y)
+\]
+with smooth projective integral $W_\nu$ such that $h$ factors through at most $r-1$ layers. For every nondominant $u\colon Z\to W_\nu$ from a smooth projective integral variety, $b_\nu u_*$ also factors through at most $r-1$ layers.
+\end{lemma}
+\begin{proof}
+Write the last triangle as $L'\to L\to Q=\bigoplus_i U(F_i)$ and the factorization as $U(X)\xrightarrow{v} L\xrightarrow{w}U(Y)$. The image of $v$ in $Q$ has finite support. Its components are classes in $K_0(X_{F_i})$ by regularity. Each descends to some finitely generated subfield $T_i/k$ of $F_i$. Take $W_i$ smooth projective integral with $k(W_i)=T_i$. Each class over $T_i$ lifts to $a_i\in K_0(X\times W_i)$ by coherent extension and regularity. Thus the image in $Q$ is $\sum c_i a_i$ for
+\[
+                  c_i\colon U(W_i)\to U(T_i)\to U(F_i)\to Q .
+\]
+Each $c_i$ lifts to $\tilde c_i\colon U(W_i)\to L$. Indeed the spectrum of maps from $U(W_i)$ to $L'$ is connective, by the filtration and regularity of $W_{i,F}$ for every field $F/k$. Set $b_i=w\tilde c_i$. The difference $v-\sum\tilde c_i a_i$ comes from $L'$. So does $\tilde c_i u_*$, since restricting $u_*$ to the generic point of $W_i$ gives zero.
+\end{proof}
+
+We will use the following elementary consequence of resolution of singularities. A cycle on $S\times W$ supported over a proper closed subset of integral $W$ is a sum of $(1\times u)_*$ of cycles for maps $u$ as in the lemma with $\dim Z<\dim W$. Indeed resolve the closure of the projection of each irreducible cycle and take the strict transform over the open of isomorphism. In \eqref{fl:ch} this writes the correspondence as a sum of $u_*a'$. For support on the first factor one uses the transposed graphs.
+\section{A support estimate}
+
+Let $X,Y$ be smooth projective integral of dimensions $d,e$ over $k$. Given a class $\gamma\in\CH^{e-i}(X\times Y)$ with $0\le i\le e$, we say that its generic restriction has support of dimension at most $s$ if there is a closed $Z\subset Y$ of dimension at most $s$ such that
+\[
+             \gamma|_{(Y\setminus Z)_{k(X)}}=0 .
+\]
+The support must be defined over $k$. A negative bound means vanishing.
+
+\begin{lemma}[Slicing]\label{fl:slice}
+Let $0\le m\le d$. Suppose for every smooth projective integral $S$ of dimension $m$ and every $v\colon S\to X$, the generic restriction of $(v\times1)^*\gamma$ has support of dimension at most $s$. Then the generic restriction of $\gamma$ has support of dimension at most $s+d-m$.
+\end{lemma}
+\begin{proof}
+Descend $X,Y,\gamma$ to $X_0,Y_0,\gamma_0$ over a finitely generated subfield $k_0\subset k$. Choose $d-m$ algebraically independent functions on $X_0$ over $k_0$. Resolve the resulting rational map to $\bbP^{d-m}$ and take its generic fiber $T$ over $L=k_0(t_1,\ldots,t_{d-m})$. It is smooth projective integral, of dimension $m$, with $L(T)=k_0(X_0)$. Embed $L$ into $k$ over $k_0$ and write $\bar L$ for its algebraic closure in $k$. Choose a component $S_1$ of $T_{\bar L}$. Then $S=(S_1)_k$ maps to $X$, and its generic point lies over the generic point of $X_0$.
+
+By hypothesis the pullback to $S\times Y$ has a representative supported in
+\[
+                      (D\times Y)\ \cup\ (S\times Z)
+             \qquad(\dim D<m,\ \dim Z\le s).
+\]
+Indeed vanishing on the indicated generic open spreads to a dense open of $S$, and Chow localization gives this representation. Such a representation exists already over $\bar L$. To see this, spread the two supports, the cycles and their equality in the Chow group over a smooth integral variety over $\bar L$. Shrink so that the supports are flat of the indicated dimension bounds and specialize at a closed point. Refined pullback preserves the equality and the support conditions.
+
+The resulting data descend to a finite extension $L'/L$, including a geometrically integral component $S'$ over $L'$ and a support $Z'\subset Y_{0,L'}$. The field $L'(S')$ is finite over $k_0(X_0)$. The closure $Z_0$ of the image of $Z'$ in $Y_0$ has dimension at most $s+d-m$ by transcendence degree. Off $Z_0$ the generic class of $\gamma_0$ vanishes after extension to $L'(S')$. Transfer and division by the degree give vanishing over $k_0(X_0)$. Extend to $k(X)$.
+\end{proof}
+
+\begin{mainthm}\label{fl:support}
+Suppose $f\colon U(X)\to U(Y)$ factors through at most $r$ layers, $r\ge1$. For every $0\le i\le e$, the generic restriction of its component $f_{e-i}$ of codimension $e-i$ has support of dimension at most
+\[
+                         i+\max\{d-1,r-1\}.
+\]
+\end{mainthm}
+\begin{proof}
+If $d<r$, project a representative of dimension $d+i$ to $Y$. Suppose $d\ge r$ and argue by induction on $r$, with zero layers giving the zero map.
+
+Apply Lemma~\ref{fl:lift}. Induction handles $h$. In a term $ba$ through $W$ of dimension $n$, write $a=\sum_j a_j$ by codimension. If $j<r$, only $b_{n+e-i-j}$ contributes to $(ba_j)_{e-i}$. This component of $b$ is represented by cycles of dimension $i+j$, so the result is supported on a subset of $Y$ of dimension at most $i+r-1$.
+
+Let $j\ge r$. For any $v\colon S\to X$ with $S$ smooth projective integral of dimension $r-1$, the class
+\[
+                     a_j v_*=(v\times1)^*a_j\in\CH^j(S\times W)
+\]
+has representatives of dimension $r-1+n-j<n$. They lie over proper closed subsets of $W$. By the observation after Lemma~\ref{fl:lift}, $ba_jv_*$ therefore factors through at most $r-1$ layers. Here we have retained the entire map $b$.
+
+For $r>1$ apply induction to this composite with source $S$. The resulting support bound for its component of codimension $e-i$ is $i+r-2$. For $r=1$ the composite is zero, so the same bound holds. This component is exactly the pullback of $(ba_j)_{e-i}$. Lemma~\ref{fl:slice} with $m=r-1$ gives the bound
+\[
+                       (i+r-2)+(d-r+1)=i+d-1 .
+\]
+Take the union of the finitely many supports.
+\end{proof}
+\section{Lowering the dimension}
+
+Let $\ii_q$ be the ideal of maps factoring through finite sums of motives of smooth projective varieties of dimension at most $q$. Put $\ii_{-1}=0$.
+
+\begin{proposition}\label{fl:drop}
+Let $B$ be a finite sum of smooth projective motives of dimension at most $d$. If $1\le r\le d$, every product of $d+1$ endomorphisms of $B$ each factoring through at most $r$ layers belongs to $\ii_{d-1}$.
+\end{proposition}
+\begin{proof}
+Modulo $\ii_{d-1}$ keep only blocks between integral $d$-folds $X,Y$. For any such block $f$, the components of codimension $>d$ project to proper closed subsets of $Y$ and hence belong to the ideal. By Theorem~\ref{fl:support} with $i=0$, $f_d$ vanishes generically off a proper closed subset of $Y$. By localization it is a sum of classes supported on proper closed subsets on one side or the other. These belong to $\ii_{d-1}$ by resolution as in \S2.
+
+Thus we can represent each factor modulo the ideal using only codimensions $<d$. Under composition the integers $\operatorname{codim}-d$ add. A product of $d+1$ such representatives is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fl:main}]
+The filtration by dimension of support on a smooth projective $X$ has layers
+\[
+            \bigoplus_{\dim\overline{\{x\}}=q}U(k(x)),
+                               \qquad 0\le q\le\dim X ,
+\]
+by localization, Gysin and continuity \cite[Proposition 3.1]{FM}. This gives the upper bound with finitely generated fields. Each such field motive is a retract of $U(\Omega)$ by \cite[\S6]{FM}. The relative ghost lemma \cite[Lemma 2.1]{FM} gives the same upper bound for $\Omega$, as well as the evaluation and composite formulations.
+
+Suppose $\fl(\C)\le r<\infty$. For $r=0$ the assertion is immediate. For $r>0$ we first obtain a finite sum $B$ of smooth projective motives through which $\id_{U(\C)}$ factors. Indeed every field is a filtered union of finitely generated subfields. Thus $U(\C)$ belongs to the closure under extensions and colimits of all finitely generated field motives. This is the corresponding closure of the smooth projective motives, by resolution and the support filtration. Apply \cite[\S4]{FM} with all smooth projectives. The argument there uses the identity class, hence gives a finite sum also with rational coefficients.
+
+Choose such a $B$ of least possible maximal dimension $d$. For a retraction $U(\C)\xrightarrow{a}B\xrightarrow{b}U(\C)$ the projector $p=ab$ factors through at most $r$ layers. If $d\ge r$ then $p=p^{d+1}\in\ii_{d-1}$ by Proposition~\ref{fl:drop}. But $\id_{U(\C)}=bpa$, contradicting minimality. Thus $d\le r-1$.
+\end{proof}
+\section{Two consequences}
+
+\begin{corollary}\label{fl:diag}
+For a smooth projective integral $d$-fold $X$ over $k$, $d\ge1$, the following are equivalent.
+\begin{enumerate}
+\item $\fl(\Perf(X))\le d$.
+\item The class of the generic point in $\CH_0(X_{k(X)})$ is supported on a proper closed subset of $X$ defined over $k$.
+\item For some proper closed $Z\subset X$, the map $\CH_0(Z_E)\to\CH_0(X_E)$ is surjective over every extension $E/k$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{fl:support} to the identity, which corresponds to the diagonal. This gives (i)$\Rightarrow$(ii). Under (ii) write the diagonal as the sum of cycles supported on $D\times X$ and $X\times Z$, with $D,Z$ proper closed subsets. Both factor through varieties of dimension less than $d$, giving (i). After every field extension the first summand acts trivially on zero-cycles by the moving lemma and the second has image supported on $Z$. This gives (iii), which implies (ii).
+\end{proof}
+
+Thus the obstruction to shortening the full support filtration by one step is the classical obstruction from the generic zero-cycle, even if all fields are allowed. Compare the transcendence degree criterion of Gorchinskiy and Guletski\u\i\ \cite{GG}.
+
+\begin{proposition}\label{fl:base}
+For a smooth proper $\A$ over any characteristic-zero field $k_0$, the rational invariant $\delta$ is unchanged under every extension $K/k_0$. In particular, for any universal domain $k$ containing $k_0$,
+\[
+                  \delta_{k_0}(\A)+1=\fl_k(\A_k).
+\]
+\end{proposition}
+\begin{proof}
+A factorization over $k_0$ extends to $K$. Conversely spread a finite factorization over $K$ to a finitely generated integral $k_0$-subalgebra, shrinking to keep all intermediate varieties smooth projective of the given dimension bounds. Classes and the equality of their convolutions spread by continuity of $K_0$ and base change for smooth proper kernels. A closed point gives the factorization over a finite extension $L/k_0$.
+
+View the intermediates over $L$ as smooth projectives over $k_0$. Precompose the first arrows by extension of scalars on $\A$ and postcompose the return arrows by restriction of scalars. Their sum is now $[L:k_0]$ times the identity, since restriction after extension tensors by the underlying vector space of $L$. Divide by this degree.
+\end{proof}
+
+There are two uses of rational coefficients in the lower bound, the passage to homogeneous Chow correspondences and transfer in Lemma~\ref{fl:slice}. The integral filtration still gives the upper bound of \cite{FM}. The equality proved here does not settle the integral length problem.
+\begin{thebibliography}{GG}
+\bibitem[FM]{FM} \emph{Field motives and the integral diagonal}, preliminary manuscript 134.
+\bibitem[GG]{GG} S. Gorchinskiy and V. Guletski\u\i, \bibpaper{1009.1434}{Transcendence degree of zero-cycles and the structure of Chow motives}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\bibitem[TL]{TL} \emph{Two layers of field motives}, preliminary manuscript 136.
+\end{thebibliography}
+\end{document}

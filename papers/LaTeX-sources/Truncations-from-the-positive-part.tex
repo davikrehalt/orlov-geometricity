@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Truncations from the positive part}
+\newcommand{\Md}{\operatorname{Mod}}
+\newcommand{\ps}{\operatorname{PsPerf}}
+\newcommand{\HHom}{\operatorname{RHom}}
+\newcommand{\fp}{\mathrm{fp}}
+\newcommand{\heart}{\heartsuit}
+\newcommand{\bB}{\mathbf B}
+\title{Truncations from the positive part}
+\hypersetup{pdftitle={Truncations from the positive part}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+For a generator $G$ of a smooth proper category take the strictly positive self-extensions with the unit adjoined. If their Koszul dual is discrete and right regular coherent, the vanishing of $\Ext^{>0}(G,-)$ defines a bounded $t$-structure. Under discreteness alone the induced $t$-structure on all modules is detected by restriction to the positive part. The key point is to check the underlying degrees of one induced module. We give a relative form and a criterion involving just the cohomologies of the restricted perfect modules.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Statement}
+
+Let $k$ be a field. We use cohomological degrees and write $\Map$ for the mapping complex in a $k$-linear stable $\infty$-category. Suppose $\C$ is small, idempotent-complete, smooth and proper, and $G\ne0$ generates $\C$. Put $A=\End_\C(G)$ and use right modules. Choose an augmented $E_1$-algebra $E$ and a unital map $e\colon E\to A$ satisfying
+\begin{equation}\label{pp:positivecover}
+      H^{<0}E=0,\qquad H^0E=k,\qquad
+         H^j(e)\colon H^jE\xrightarrow{\sim}H^jA\quad(j>0).
+\end{equation}
+Call such a pair a positive part of $A$. The space of these pairs is nonempty and connected (Proposition~\ref{pp:cover}). Set
+\[
+                           B=\End_E(k)
+\]
+for the right module given by the augmentation. In particular $E$ retains higher compositions. Formula \eqref{pp:positivecover} specifies a map of algebras by conditions on its cohomology and does not assert a canonical splitting of the underlying complex.
+
+\begin{mainthm}\label{pp:one}
+Suppose $B$ is discrete and $H^0B$ is right regular coherent. There is a bounded $t$-structure on $\C$ with
+\[
+       \C^{\le0}=\{X\mid \Ext^{>0}(G,X)=0\}.
+\]
+Restriction followed by $\HHom_E(k,-)$ gives a conservative $t$-exact functor
+\[
+    \bB\colon\C\longrightarrow\Perf(B),\qquad
+                 \bB(X)\otimes_B k\simeq\Map_\C(G,X).
+\]
+In particular the heart has a faithful exact functor to finitely presented right $H^0B$-modules. For a merely proper $A$ the result holds on the full subcategory of right modules perfect over $k$.
+\end{mainthm}
+
+Here right regular coherent means right coherent with each finitely presented right module of finite projective dimension. We write $\ps(A)$ for modules perfect over $k$. For smooth proper $A$ this is $\Perf(A)$, by tensoring a finite construction of the diagonal with such a module.
+
+\begin{mainthm}\label{pp:two}
+If the hypotheses of Theorem~\ref{pp:one} hold after all finitely generated purely transcendental extensions of $k$, including $k$ itself, then $K_i(\C)=0$ for $i<0$. If they hold after all field extensions, the conclusion holds universally and for every admissible subcategory.
+\end{mainthm}
+
+When $H^{>1}A=0$, $B$ is a free power series algebra and the criterion recovers the existence assertion of \cite{One}. In general the truncation triangles need not be short exact on graded maps from $G$. Our proof uses the $t$-structure generated by one object in a presentable category and computes both halves after restriction. It works with a map from a positive algebra even when this map is not an inclusion.
+\section{Choosing the positive part}
+
+\begin{proposition}\label{pp:cover}
+For any $E_1$-algebra $A$ over a field, the space of pairs as in \eqref{pp:positivecover} is nonempty and connected. Here the space is the maximal $\infty$-groupoid, with equivalences of augmented algebras over $A$.
+\end{proposition}
+\begin{proof}
+Write $T$ for the free unital associative algebra functor. Form
+\[
+        V=\bigoplus_{j>0} H^j(A)[-j],\qquad E_0=T(V).
+\]
+Choose a map of complexes $V\to A$ inducing the identity in the indicated degrees. This gives $E_0\to A$, surjective on positive cohomology and bijective in degree one.
+
+Inductively let $R$ be the sum, in their respective degrees $j\ge2$, of the kernels of $H^j(E_i)\to H^j(A)$. Represent these classes by a map to the augmentation ideal of $E_i$. Its composite to $A$ is nullhomotopic over the field. Choose a nullhomotopy and form the pushout
+\[
+                           E_{i+1}=E_i\amalg_{T(R)} k .
+\]
+This retains the augmentation and the map to $A$. The filtration by the number of adjoined nullhomotopies has initial term $E_i$ and graded pieces
+\begin{equation}\label{pp:cells}
+                 E_i\otimes (R[1]\otimes E_i)^{\otimes a}
+                              \qquad (a\ge1).
+\end{equation}
+To see this in filtered complexes, take $R$ constant from filtration zero and replace the zero complex by $(R\to0\to0\to\cdots)$ in the free algebra on the right of the pushout. The latter filtered complex has graded pieces $R$ at zero and $R[1]$ at one. Associated graded preserves colimits and tensor products, as one checks on step filtrations and then by colimits. The graded pushout therefore freely adjoins $R[1]$ in filtration one, giving \eqref{pp:cells}.
+
+The piece for $a$ starts in degree $a$. For $a=1$ its degree-one cohomology maps by the connecting homomorphism to the chosen kernel in $H^2(E_i)$ by inclusion, since the cell attaches along the given map. Thus $H^0$ and $H^1$ are unchanged. Every positive class of $A$ still lifts, and the old kernel has been killed. The filtered colimit is the desired $E$.
+
+For another pair $E'\to A$ carry out the comparison from this construction. Lift the initial generators to the augmentation ideal $I'$ of $E'$ over $A$. At each subsequent step one must lift a prescribed nullhomotopy on $R$. Its obstruction is a class of maps
+\[
+                         R\longrightarrow\fib(I'\to A).
+\]
+The fiber has vanishing cohomology above one, whereas $R$ starts in degree two. The obstruction vanishes. The successive choices give an augmented map $E\to E'$ over $A$, and \eqref{pp:positivecover} makes it an equivalence.
+\end{proof}
+
+\begin{remark}
+For explicit calculations one can use homotopy transfer over $k$ \cite[\S3]{Ke}. Choose strictly unital $A_\infty$ operations $m_n$ on the graded vector space $H^*A$, with $m_1=0$, together with an equivalence to $A$ inducing the identity on cohomology. As $|m_n|=2-n$, every product of $n\ge2$ positive inputs has degree at least two. Restrict the operations to $k1\oplus\bigoplus_{j>0}H^jA$ and project to the unit for the augmentation. This realizes \eqref{pp:positivecover}. A choice of operations and equivalence is involved. Only the graded pieces in that formula are specified by cohomology alone.
+\end{remark}
+
+\begin{example}
+This space need not be contractible. Take $A=k\oplus k[-1]$ with square-zero ideal. The map $E\to A$ is then an equivalence, so the space of pairs is the space of augmentations of $A$. This classifies $A$-module structures on the fixed line $k$, hence is the fiber over $k$ of the forgetful map on maximal $\infty$-groupoids of modules. The normalized bar has one basis element in degree zero in each length with zero differential. Thus $\End_A(k)=k[[x]]$. At the usual augmentation the fundamental group of the space of pairs is
+\[
+                    \ker\big(k[[x]]^\times\to k^\times\big)
+                                      =1+xk[[x]] .
+\]
+Indeed the loop space is the fiber of the map on automorphisms, both automorphism spaces being discrete.
+\end{example}
+\section{The induced residue module}
+
+All tensor products are derived. Write $\Md_R$ for the presentable stable $\infty$-category of right modules over an $E_1$-algebra $R$. For an object $P$ write $\la P\ra_+$ for the smallest full subcategory closed under colimits and extensions containing $P$. In particular it is closed under $[1]$. It is the aisle of a $t$-structure \cite[Proposition 1.4.4.11]{HA}. Its strict right half consists of those $X$ with $H^{\le0}\Map(P,X)=0$.
+
+\begin{lemma}\label{pp:positive}
+Let $E$ be an augmented $E_1$-algebra with $H^{<0}E=0$ and $H^0E=k$. Then
+\[
+           \la k\ra_+=\{Y\in\Md_E\mid H^{>0}Y=0\}.
+\]
+Also $\ps(E)=\operatorname{thick}(k)$.
+\end{lemma}
+\begin{proof}
+The underlying degree bound is preserved by colimits and extensions. Conversely, let $H^{>0}Y=0$ and put $I=\fib(E\to k)$. Every map from the vector space $H^0Y$ in degree zero to $Y$ lifts, up to homotopy, to an $E$-linear map for the augmentation action on the source. In fact, resolve the source by the bar construction. Beyond length zero the successive pieces are
+\[
+                 H^0Y\otimes I^{\otimes j}[j]\otimes E
+                         \qquad(j\ge1).
+\]
+The obstruction at length $j$ is a map of complexes from $H^0Y\otimes I^{\otimes j}[j-1]$ to $Y$. Its source is in degrees at least one, so the obstruction vanishes. Choosing successive extensions gives the map from the realization.
+
+Choose a lift inducing the identity in degree zero. Its cofiber has cohomology in degrees at most $-1$. Repeat in successively lower degrees. The colimit of the remainders is zero, as is seen on underlying complexes. Thus the fibers of the maps from $Y$ to the remainders build $Y$ by extensions and colimits from sums of $k[j]$, $j\ge0$. In finite total dimension only finitely many copies and steps occur, up to an overall shift. This also proves the last assertion.
+\end{proof}
+
+\begin{proposition}\label{pp:ind}
+Given $E$ as in Lemma~\ref{pp:positive} and a map $E\to A$, suppose
+\begin{equation}\label{pp:test}
+                          H^{>0}(k\otimes_E A)=0.
+\end{equation}
+On $\Md_A$ take the $t$-structure generated by $P=k\otimes_E A$. Then restriction $U\colon\Md_A\to\Md_E$ is $t$-exact for the $t$-structure of the lemma and detects both halves. In particular
+\begin{align*}
+                 X\in \Md_A^{\le0}&\iff H^{>0}X=0,\\
+                 X\in \Md_A^{>0}&\iff H^{\le0}\HHom_E(k,UX)=0 .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Condition \eqref{pp:test} puts $UP$ in the aisle. Since $U$ preserves colimits and extensions it takes the entire generated aisle there. On the other side there is an adjunction
+\[
+                      \Map_A(P,X)=\Map_E(k,UX).
+\]
+This proves $t$-exactness. Restriction is conservative, so it detects vanishing of either truncation.
+\end{proof}
+
+We record a sufficient condition for \eqref{pp:test}. It uses no finiteness of $A$.
+\begin{lemma}\label{pp:discrete}
+If $B=\End_E(k)$ is discrete and the cofiber $N$ of $E\to A$ has $H^{>0}N=0$, then \eqref{pp:test} holds.
+\end{lemma}
+\begin{proof}
+There is a natural identification
+\[
+                      B\simeq\Hom_k(k\otimes_E k,k)
+\]
+of complexes. Hence $k\otimes_E k$ is concentrated in degree zero, since vector space duality detects vanishing. Apply Lemma~\ref{pp:positive} on the left to $N$. The functor $k\otimes_E-$ takes the resulting aisle into complexes in degrees at most zero by the calculation on $k$. Now use the triangle
+\[
+                   k\to k\otimes_E A\to k\otimes_E N .
+\]
+\end{proof}
+
+Thus the only constraint on the map in this lemma is surjectivity in degree one and bijectivity in degrees greater than one. In particular it applies to any positive part in the sense of \eqref{pp:positivecover}.
+\section{Finiteness}
+
+Retain \eqref{pp:test} and suppose $B$ is discrete. Identify it with the ordinary algebra $H^0B$. On modules perfect over the field, Lemma~\ref{pp:positive} gives an equivalence
+\begin{equation}\label{pp:F}
+       F=\HHom_E(k,-)\colon \ps(E)\xrightarrow{\ \sim\ }\Perf(B).
+\end{equation}
+Indeed this is an equivalence on endomorphisms of the chosen generators. The inverse is $-\otimes_B k$, with $k$ the augmentation module carrying its tautological left $B$-action. Forgetting the $E$-action recovers the ordinary residue module for the homomorphism $B\to k$ given by forgetting to $k$.
+
+\begin{lemma}\label{pp:finite}
+For $Y\in\ps(E)$, membership in either half of the $t$-structure of Lemma~\ref{pp:positive} is detected by ordinary cohomology of $FY$. The truncations of $Y$ in $\Md_E$ all belong to $\ps(E)$ if and only if every $H^jFY$ is perfect over $B$. In that case $F$ takes these truncations to the ordinary truncations.
+\end{lemma}
+\begin{proof}
+The assertion for the strict right half is its definition. If $H^{>0}Y=0$, the finite filtration in the proof of Lemma~\ref{pp:positive} exhibits $FY$ as an extension of copies of $B[j]$, $j\ge0$. Conversely if $H^{>0}FY=0$, then $(FY)\otimes_B k$ has the same bound, and this is the underlying complex of $Y$.
+
+If the cohomology modules are perfect, the finitely many ordinary truncations of the bounded complex $FY$ are perfect. Pulling the triangles back by \eqref{pp:F} gives the required truncations by the two bounds just proved. Conversely if the truncation triangles stay in $\ps(E)$, applying $F$ gives ordinary truncation triangles by the same bounds. In particular their successive layers are perfect.
+\end{proof}
+
+\begin{proposition}\label{pp:relative}
+Under \eqref{pp:test} and discreteness of $B$, the $t$-structure of Proposition~\ref{pp:ind} restricts to a bounded $t$-structure on $\ps(A)$ if and only if
+\begin{equation}\label{pp:individual}
+             H^j\HHom_E(k,UX)\in\Perf(B)
+             \qquad (X\in\ps(A),\ j\in\ZZ).
+\end{equation}
+In particular it suffices that $B$ be right regular coherent.
+\end{proposition}
+\begin{proof}
+Restriction detects perfectness over the field and commutes with both truncations. Thus Lemma~\ref{pp:finite} gives the equivalence. Boundedness follows from the bounded complexes $FUX$. Over a right coherent ring, every bounded complex of finite projectives has finitely presented cohomology, and regularity makes these modules perfect.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pp:one}]
+The map $E\to A$ satisfies the hypotheses of Lemma~\ref{pp:discrete}. Now combine Propositions~\ref{pp:ind} and \ref{pp:relative}. The functor $\bB=FU$ detects both bounds. It is conservative since $U$ is and $F$ is fully faithful on the category in question. The formula after reduction to $k$ follows from \eqref{pp:F}. The restriction to hearts is faithful since an exact conservative functor of abelian categories detects zero images.
+\end{proof}
+
+\begin{remark}
+The proof also works over a split semisimple base $S=k^r$ with $H^0E=S$ and an augmentation to $S$. Use $S$ in place of the single residue module. Each simple is a summand of $S$, and $\Hom_k(S,k)\simeq S$ as bimodules. These facts give the generation and duality arguments above, with the bar construction taken over $S$.
+\end{remark}
+\section{The dimension bound}
+
+In this section assume $E$ is proper. Put $h=\max\{i:H^iE\ne0\}$. The discreteness hypothesis already bounds all the projective dimensions relevant to the criterion.
+
+\begin{proposition}\label{pp:dim}
+If $B$ is discrete, then it is an augmented local algebra, and the left and right residue modules have projective dimension at most $h$. For every $B$-module admitting a resolution by finite projectives the resolution can be taken to have length at most $h$. In particular right coherence suffices in Theorem~\ref{pp:one}. For every heart object $X$ there one has
+\[
+                       \Ext^*(G,X)=\Ext^{[-h,0]}(G,X).
+\]
+\end{proposition}
+\begin{proof}
+The dual of the bar filtration of $k\otimes_E k$ is complete and multiplicative on $B$, by the coproduct splitting a bar at each position. More explicitly the $j$-th power of the augmentation ideal in $H^0B$ annihilates all bars of length less than $j$. Thus every element with invertible constant term is invertible by the geometric series. This proves the local assertion.
+
+The coinduced module $E^\vee=\Hom_k(E,k)$ lies in $\ps(E)$ and
+\[
+                     F(E^\vee)\simeq\Hom_k(k,k)=k
+\]
+with the residue action by adjunction. Thus $k$ is a perfect right $B$-module and by \eqref{pp:F}
+\[
+                         k\otimes_B k\simeq E^\vee
+\]
+as complexes over $k$. A bounded finite free resolution over a local algebra can be made minimal by canceling unit entries. The remaining terms are detected after reduction to $k$. Hence its length is at most $h$. Using left modules gives the other side, since duality over $k$ on modules perfect over the field identifies the two endomorphism algebras of the residue modules up to opposite.
+
+Now take any right module admitting a resolution by finite projectives. Successively minimizing from the end mapping onto the module gives a minimal free resolution in which the $i$-th term reduces to $\operatorname{Tor}^B_i(-,k)$. This vanishes for $i>h$ by the left module bound. The left module assertion follows in the same way. Right coherence ensures that all finitely presented right modules admit such resolutions. The last claim follows by applying $-\otimes_B k$ to the module $\bB(X)$ in degree zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pp:two}]
+By \cite[Theorem 1.1]{AGH}, the bounded $t$-structure gives $K_{-1}=0$ over each of the indicated fields. For any linear category $\T$ over a field $L$, external product with $[t]$ gives a split injection
+\[
+                   K_i(\T)\hookrightarrow K_{i+1}(\T_{L(t)}).
+\]
+Indeed use the localization boundary for $L[t]_{(t)}$ with coefficients in $\T$. On such products the boundary is external product with the supported class of the residue field up to sign. Forgetting the supported factor to $L$ is defined since its perfect complexes have finite total dimension over $L$. This gives a retraction up to sign. Iteration proves the assertion. Admissible inclusions are split on $K$-theory and stay so after field extension.
+\end{proof}
+
+\begin{remark}
+Discreteness without coherence still gives the two tests of Proposition~\ref{pp:ind} on all modules. Any failure of bounded truncation on $\ps(A)$ then produces a specific nonperfect cohomology module in \eqref{pp:individual}. The entire obstruction is visible over the ordinary algebra $B$.
+\end{remark}
+\section{Extension of the field}
+
+\begin{proposition}
+Under the hypotheses of Proposition~\ref{pp:relative}, condition \eqref{pp:test} and discreteness persist over every field extension $L/k$. For $X\in\ps(A)$ and $X_L$ its extension, membership in either half of the indicated $t$-structure on all modules is equivalent over the two fields. Consequently if the two $t$-structures restrict to modules perfect over the field, extension commutes with truncation there.
+\end{proposition}
+\begin{proof}
+Formation of the relative tensor product commutes with extension, so one can test \eqref{pp:test} and discreteness on the base changes of $k\otimes_E A$ and $k\otimes_E k$, respectively. For the two bounds of Proposition~\ref{pp:ind} only the second needs discussion. There is an identification
+\[
+           \HHom_E(k,UX)\simeq \Hom_k\big(k\otimes_E(UX)^\vee,k\big)
+\]
+by perfectness over the field. The complex inside the dual commutes with extension of the field. Thus the same vanishing test works over $L$, by faithfulness of vector space duality and of extension. Both terms of every truncation triangle in the small category therefore retain their defining bounds.
+\end{proof}
+
+In this argument one should compute the Koszul dual anew over the extended field. For example, for a single first extension with no higher ones the resulting power series ring is $L[[x]]$, which can be larger than $k[[x]]\otimes_k L$.
+\begin{thebibliography}{AGH}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[One]{One} \emph{A generator with no self-extensions above one}, preliminary manuscript 126.
+\end{thebibliography}
+\end{document}

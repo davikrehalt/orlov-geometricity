@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Coherence without separation}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\fp}{\mathrm{fp}}
+\newcommand{\ps}{\operatorname{PsPerf}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\KS}{\mathrm K}
+\newcommand{\Dsg}{\mathcal D_{\sg}^{\gr}}
+\newcommand{\Db}{\mathrm D^b}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\st}{\langle}
+\newcommand{\en}{\rangle}
+\newcommand{\ZL}{\ZZ[z,z^{-1}]}
+\title{Coherence without separation}
+\hypersetup{pdftitle={Coherence without separation}}
+\date{}
+\thanks{Preliminary manuscript. Uses the connection and cycle calculations of \cite{CT,Cy}.}
+\begin{document}
+\begin{abstract}
+For the cycle quotient obtained by adjoining an orthogonal point, we prove graded coherence after polynomial extension and identify its graded singularity category. The algebraic ideal of relations can fail to be closed. The proof detects generators of matrix kernels by a constant term and the coefficient of a single letter. Finite lists of cycles suffice to lift all second syzygies. Completion induces an equivalence on singularity categories and an isomorphism on nonpositive $K$-groups.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The comparison}
+
+Let $k$ be a field, and $A$ a nonzero proper $E_1$-algebra over $k$. Use the power series algebra $S_0$, derivation $\delta_0$ and curvature $h$ of \cite[\S2]{CT}, on the finite graded letter space $W_0$. In particular $\delta_0$ increases word length, $h$ has length at least two, $\delta_0^2=[h,-]$ and $\delta_0 h=0$. Write
+\[
+       H=S_0\la d\ra/(d^2-h,\ da-(-1)^{|a|}ad-\delta_0 a),\qquad |d|=1 .
+\]
+The graded free power series algebra on $W=W_0\oplus kz$, $|z|=1$, is
+\[
+                 S=\bigoplus_j\prod_{r\ge0}(W^{\otimes r})^j .
+\]
+Use the derivation of degree one determined by
+\begin{equation}\label{ll:bar}
+             \delta a=\delta_0 a+[z,a]\quad(a\in S_0),\qquad
+             \delta z=z^2-h ,
+\end{equation}
+with graded commutator. Put
+\[
+      Z=\ker\delta,\quad Z_+=Z\cap\mm,\quad I=S Z_+ S,\quad
+      B=S/I,\quad \nn=\mm/I,
+\]
+where $\mm$ is the augmentation ideal of $S$. Products of subspaces use finite sums, also in the definition of $I$.
+
+We use ordinary graded modules and degree-zero maps. For a graded coherent algebra $R$ denote by $\Dsg(R)$ the quotient of $\Db(\operatorname{mod}^{\gr}_{\fp}R)$ by $\Perf^\gr(R)$, using right modules. All categories in the quotient are stable $\infty$-categories. Write $\ps(A)$ for the stable category of right $A$-modules perfect over $k$.
+
+\begin{mainthm}\label{ll:A}
+The algebra $B$ is graded coherent on both sides, also after adjoining any finite number of central polynomial or Laurent variables of degree zero. For a kernel $K\subset F$ of a matrix between finite graded free right $B$-modules, $K/K\nn$ is detected by the constant and $z$ coefficients. More precisely, for $x\in K$ with zero constant term the coefficient of $z$ modulo the constant terms of $K$ detects its class modulo $K\nn$.
+\end{mainthm}
+\begin{mainthm}\label{ll:B}
+The completion of $B$ for the augmentation ideal, taken in each degree, is $H$. The maps
+\begin{equation}\label{ll:pair}
+         H\xrightarrow{\ d\mapsto-z\ } B\xrightarrow{\ z\mapsto-d\ } H
+\end{equation}
+are the identity on $S_0$. Derived scalar extension along them induces mutually inverse equivalences
+\[
+                           \Dsg(H)\simeq\Dsg(B)\simeq\ps(A).
+\]
+Every second syzygy of a finitely presented graded $B$-module admits a complete resolution by finite graded projectives, exact also after graded duality. Up to projectives the resolution is periodic of period one with internal shift. Every finitely presented graded module of finite projective dimension has projective dimension at most two.
+\end{mainthm}
+\begin{mainthm}\label{ll:C}
+The fiber of $K^\gr(B)\to K^\gr(H)$ is $1$-connective and invariant under polynomial extension. Both maps in \eqref{ll:pair} induce isomorphisms on $K_i^\gr$ for $i\le0$, also after mixed polynomial and Laurent extension.
+\end{mainthm}
+
+Here $K^\gr$ is nonconnective algebraic $K$-theory of graded finite projectives. Smoothness of $A$ is unnecessary. In the smooth proper case the last assertion identifies the same Laurent projective obstruction on the two sides.
+\section{The distinguished letter}
+
+The augmented bar algebra of $A\times k\to k$ has the form \eqref{ll:bar}. In fact the augmentation ideal is the old algebra including its unit. The unit gives the extra letter, normalized so that the two end insertions on a nonunit letter give $[z,a]$. Its binary product with itself gives $z^2$, and the old unit outputs give $-h$ in the convention of \cite{CT}. All higher operations with a unit input vanish. Thus $\delta^2=0$, as also follows directly from \eqref{ll:bar}, and $H^*(S,\delta)=k$ since the augmentation module is exceptional. By \cite[Lemmas 2.1 and 2.2]{Cy},
+\begin{equation}\label{ll:cycles}
+              Z_+=\delta S,\qquad I=Z_+S=Z_+\otimes_Z S ,
+\end{equation}
+and $S$ is flat on both sides over $Z$. Every finite graded submodule of a finite graded free $Z$-module is free, where finite means finitely generated.
+
+Use the operator $\partial$ on a series which retains words ending in $z$ and removes this last letter. For homogeneous $a\in\mm$,
+\begin{equation}\label{ll:partial}
+                    \partial(\delta a)\equiv(-1)^{|a|+1}a\pmod I .
+\end{equation}
+Indeed write $a$ by its last letters. Differentiating a prefix gives a term in $I$ after applying $\partial$. Differentiating the last letter gives the formula by \eqref{ll:bar}. The length-one coefficient of $z$ is well defined modulo $I$ since $I\subset\mm^2$. The operator on all series in \eqref{ll:partial} is used before reduction.
+
+Let $f:F_B\to G_B$ be a matrix with entries in $\nn$ having kernel $K$ with zero constant terms. Here $F,G$ are finite graded spaces and subscripts denote scalar extension from $k$. Lift it to $g:F_S\to G_S$ with entries in $\mm$. On a free module with the given homogeneous basis use
+\[
+             D(ea)=(-1)^{|e|}e\delta(a),\qquad
+             c=D_G g-g D_F .
+\]
+The matrix $c$ has columns in $G\otimes Z_+$ and degree one. By \eqref{ll:partial}, taking the last $z$ on the components of $D_F x$ gives $(-1)^{|x|+1}x$ modulo $I$ for $x\in F\otimes\mm$.
+
+\begin{lemma}\label{ll:finite}
+The map taking the coefficient of $z$ induces an injection $K/K\nn\to F$ of degree $-1$, and $K$ is finitely generated.
+\end{lemma}
+\begin{proof}
+Let $T$ run through the finite graded $Z$-submodules of $G\otimes Z_+$ containing the columns of $c$. In the diagram
+\[
+    U_T=\ker\big(F_S\oplus(T\otimes_Z S)\longrightarrow G_S\big),
+                        \qquad (x,t)\longmapsto gx+t,
+\]
+the second summand maps injectively by flatness. Each $T$ is graded free, and $U_T$ is a finite graded free summand of its source by \cite[Lemma 3.1]{CT}. Write $K_T$ for the image of $U_T$ in $F_B$ under first projection and reduction. The $K_T$ form a directed union equal to $K$ by \eqref{ll:cycles}.
+
+On the source of this matrix put
+\begin{equation}\label{ll:D}
+               D(x,t)=(D_F x,cx+D_T t),
+\end{equation}
+where $D_T$ differentiates the $S$ factor with the grading sign. Since $T$ consists of cycles, $D$ preserves $U_T$. Denote constant terms by a bar. We have
+\[
+               \bar U_T\subset F\oplus\bar T,\qquad
+               \bar T=T/T Z_+,\qquad \bar U_T\subset 0\oplus\bar T ,
+\]
+the last inclusion by the hypothesis on $K$. In particular $D u$ belongs to $U_T\mm$ for $u\in U_T$, using the summand assertion.
+
+Define $p_T:\bar U_T\to K_T/K_T\nn$ by first projection and reduction. This is surjective. If $u=(x,t)\in U_T$ is homogeneous, write
+\[
+                        D u=\sum_j u_j a_j,\qquad a_j\in\mm ,
+\]
+in a homogeneous $S$-basis $u_j=(x_j,t_j)$ of $U_T$. Taking the coefficient of $z$ in \eqref{ll:D} gives
+\begin{equation}\label{ll:slope}
+                \sum_j\bar u_j [z]a_j=(0,\bar c\,[z]x)
+                              \quad\text{in }F\oplus\bar T .
+\end{equation}
+Here $[z]$ denotes the length-one coefficient. In contrast, taking the entire last-letter operator on the first projection gives
+\[
+                 (-1)^{|x|+1}x\equiv\sum_j x_j\partial(a_j)\pmod {F\otimes I}.
+\]
+We used $a_j\in\mm$. Consequently the image of $x$ in $K_T/K_T\nn$ equals $(-1)^{|x|+1}p_T(0,\bar c\,[z]x)$. The coefficient map on $K_T/K_T\nn$ is well defined since $K_T$ has zero constant term. This proves it is injective.
+
+For $T\subset T'$ the maps on these quotients are therefore injections into the same finite-dimensional $F$ via $[z]$. Choose $T_0$ for which the dimension is maximal. Then $K_{T_0}=K_{T'}$ for every $T'\supset T_0$ by graded Nakayama applied to the \emph{finite} module $K_{T'}/K_{T_0}$. Indeed a matrix congruent to the identity modulo $\nn$ is invertible by lifting to $S$ and using the geometric series. This proves both assertions.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{ll:A}]
+For a general matrix first split off bijective blocks using its constant term. Then lift a homogeneous basis of the constant terms of the kernel and use the lifts as part of a new basis in the source. These columns of the matrix vanish, and the remaining kernel has zero constant terms. Apply Lemma~\ref{ll:finite}. Under a change of basis the $z$ coefficient of a vector with zero constant term transforms by the constant matrix. This proves the stated detection modulo the constants of the kernel. On the other side use the graded opposite, replacing $z$ by $-z$ in \eqref{ll:bar} and $h$ by $-h$.
+
+For polynomial extension homogenize the matrix in an extra variable and use polynomial degree $n$ pieces. Each kernel $K_n\subset F_n$ is finite over $B$, where $F_n$ is the corresponding degree piece of the free source. The direct sum of the images of the constant terms is a submodule of a finite free module over the polynomial ring over $k$. The kernel of
+\[
+                 \bigoplus_n K_n/K_n\nn\longrightarrow
+                              \bigoplus_n F_n/F_n\nn
+\]
+embeds by the $z$ coefficient into the quotient of the target by that image, with internal shift understood. Thus the source is finite over the polynomial ring. Lifting generators and using graded Nakayama in each polynomial degree finishes the homogeneous case. Dehomogenize by setting the extra variable to one, using homogenization of individual kernel vectors, and invert variables as needed.
+\end{proof}
+\section{Second syzygies}
+
+Write $H'=S\la u\ra/(u^2,\ ua-(-1)^{|a|}au-\delta a)$. By \cite[\S2]{CT} a graded right $H'$-module finite free over $S$ is a finite free connection $N$ with
+\[
+         D_N^2=0,\qquad D_N(xa)=D_N(x)a+(-1)^{|x|}x\delta a,\qquad
+                           xu=(-1)^{|x|+1}D_N x .
+\]
+Use the additive operation
+\[
+                   L_N=\ker D_N,\qquad Q(N)=N/L_N S .
+\]
+It takes values in graded $B$-modules since $x\delta a$ belongs to $L_N S$. For $T=uH'$,
+\begin{equation}\label{ll:free}
+                      Q(H')=B,\qquad Q(T)=0 .
+\end{equation}
+Indeed $\ker(-\cdot u)=Su$ in $H'$ and $SuS=I\oplus Su$. The generator $u$ of $T$ is a cycle.
+
+\begin{lemma}\label{ll:K}
+For any matrix $b$ between finite graded free $B$-modules its kernel is $Q(N)$ for a finite free connection $N$.
+\end{lemma}
+\begin{proof}
+For every finite free connection $P$ multiplication
+\[
+                           L_P\otimes_Z S\longrightarrow P
+\]
+is injective. The proof of \cite[Lemma 4.1]{Cy} works without acyclicity for this assertion. Namely $L_P$ is flat over $Z$ as a submodule of a flat module over a ring of graded weak dimension at most one. Applying $D_P$ to multiplication gives $x\otimes a\mapsto(-1)^{|x|}x\delta a$ whose kernel is $L_P\otimes_Z Z$ by flatness and \eqref{ll:cycles}. Multiplication on the latter is injective.
+
+For a map $P\to P'$ between finite free connections, its kernel $N$ is finite free over $S$ by \cite[Lemma 3.1]{CT}. Taking cycles preserves kernels, as does tensoring the result with $S$ over $Z$. By the preceding injectivity,
+\begin{equation}\label{ll:inj}
+                   Q(N)\longrightarrow Q(P)
+                          \quad\text{is injective}.
+\end{equation}
+In fact $N\cap L_P S=L_N S$ in $P$.
+
+Lift $b$ to a matrix between finite graded free $H'$-modules. Lift also finitely many generators of its kernel over $B$, using Theorem~\ref{ll:A}. The images of these latter lifts have entries in $H'uH'$, so the map given by these images factors through a finite sum of shifts of $T$. Adjoin that sum to the source of the lifted matrix, with the negative of the resulting map to its target. This gives $P\to P'$ with kernel $N$. By construction each chosen vector lifts to $N$, while \eqref{ll:free} identifies the map $Q(P)\to Q(P')$ with $b$. Thus \eqref{ll:inj} identifies $Q(N)$ with the full kernel.
+\end{proof}
+
+\begin{lemma}\label{ll:orig}
+Let $M$ be a finite graded free $S_0$-module with a right $H$-action extending its $S_0$-action. Regard the corresponding object of $\ps(A)$ as an object of $\ps(A\times k)$ by the first projection. Its finite free connection $N$ over $S$ satisfies
+\[
+                   Q(N)=M\otimes_H B,\qquad
+                       \Tor^H_i(M,B)=0\quad (i>0).
+\]
+The periodic free resolution of the first module over $B$ reduces along $B\to H$ to a resolution of $M$.
+\end{lemma}
+\begin{proof}
+Write $M=V\otimes S_0$ with connection $D_0$, $D_0^2(x)=-xh$. On $N=V\otimes S$ use
+\[
+                         D_N x=D_0x-(-1)^{|x|}xz\qquad(x\in M).
+\]
+This is the extra unit action of the first factor in the augmented bar construction. The connection rule and $D_N^2=0$ also follow directly from \eqref{ll:bar}. Both $N$ and its dual are acyclic, by orthogonality to the augmentation point. Thus $Q(N)$ is the cokernel of the reduced $D_N$, and iterating this matrix with the appropriate shifts gives a totally acyclic resolution by \cite[Lemma 4.1 and Proposition 6.1]{Cy}.
+
+The matrix is defined already over $H$, by substituting $z=-d$. Its columns impose precisely $xd=(-1)^{|x|+1}D_0 x$ on the free generators. Over $H$ these relations present $M$ and give a periodic resolution. Indeed in $V\otimes H$ their right $S_0$-span is a graph over the summand with $d$ in the normal form $H=S_0\oplus dS_0$. It is the whole kernel of the surjection to $M$. The relation matrix squares to zero since its image over $B$ does and $H\to B$ is split by \eqref{ll:pair}. It is injective on $V\otimes S_0$, complementary to this graph. This proves exactness, and proves the tensor claims in both directions.
+\end{proof}
+\section{Completion}
+
+Substitution $z=-d$ converges in $H$ with the word filtration giving $d$ length one. The relations in $H$ preserve lower bounds on length. This substitution kills $\delta S$ by \eqref{ll:bar}, and gives \eqref{ll:pair} since the relations of $H$ hold for $-z$ in $B$. The split maps are inverse modulo the $n$th powers of the augmentation ideals for every $n$, since they are so on the letters generating those quotients. Completeness in each degree of $H$ follows from its two-term normal form.
+
+\begin{example}\label{ll:nonsep}
+Suppose $A=k\oplus V$ is an ordinary square-zero extension in graded spaces with two letters $x,y$ of degrees $1,-1$ in $W_0$. Thus $\delta_0=h=0$. Here
+\[
+                        \sum_{n\ge1}x^n z y^n
+\]
+differs from its image under $B\to H\to B$ by a nonzero element of every $\nn^r$. Indeed the part with just one $z$ of a member of $I$ is a finite sum of terms $a z b$ with $a,b\in S_0$. To see this, $\delta$ increases the number of occurrences of $z$ by one, and on $S_0$ is the inner derivation $[z,-]$. The displayed series has coefficient matrix of infinite rank on the words $x^i z y^j$, $i,j\ge1$. The section of its image in $H$ has all the occurrences of $z$ at one end, so cannot cancel this matrix.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{ll:B}]
+By \cite[Proposition 4.2]{CT} the stable category of finite free connections over $S$ is $\ps(A)\oplus\Perf(k)$. The second summand is generated additively under shifts and sums by $T$ up to an internal shift. Consequently any finite free connection $N$ is isomorphic, after adding graded projectives on both sides, to a sum of a connection as in Lemma~\ref{ll:orig} and shifts of $T$. Here a stable isomorphism in a Frobenius category lifts to such an isomorphism by adding projectives. Indeed add an admissible embedding into a projective to a representative of the isomorphism. Its cofiber is zero stably, hence projective, and the sequence splits.
+
+By \eqref{ll:free} and Lemma~\ref{ll:K}, every second syzygy over $B$ is therefore stably isomorphic to $M\otimes_H B$ as in Lemma~\ref{ll:orig}. These modules admit totally acyclic resolutions. The same holds for the syzygy itself, since a projective summand can be split off such a resolution by splitting off a contractible pair. A module with such a resolution and finite projective dimension is projective by dimension shifting. This proves the assertion on projective dimensions.
+
+Every first syzygy over $H$ is finite free over $S_0$ by \cite[Theorem A and \S4]{CT}. Thus Lemma~\ref{ll:orig} shows that scalar extension from $H$ to $B$ has no Tor above degree one on finitely presented modules, and extension back has no Tor above degree two. Both derived functors hence preserve boundedness and finite presentation by coherence. They preserve perfect objects, and their composite starting at $H$ is the identity.
+
+On singularity categories the functor starting at $H$ is fully faithful by \cite[Proposition 6.1]{Cy}. To spell out the identification, on finite free connections it is the operation $M\mapsto Q(N)$ of Lemma~\ref{ll:orig}, also on maps, by reduction of the matrices. The cited proof uses only the two orthogonalities and computes maps modulo projectives. It applies to $\ps(A)$ for proper $A$. These are also the maps in $\Dsg(B)$ between the resulting modules, by the same dimension shifting as in \cite[Proposition 4.2]{CT} using the complete resolutions. Every object of the quotient is represented by a shifted high syzygy by truncating a bounded-above resolution by finite projectives. This proves essential surjectivity by the second syzygy assertion, before idempotent completion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ll:C}]
+Compare the localization sequences for graded perfect complexes inside the bounded derived categories of graded finitely presented modules by completion. Their third terms are equivalent by Theorem~\ref{ll:B}. The fiber in the theorem is therefore the fiber on the middle terms. These have connective polynomial-invariant $K$-theory by \cite[Proposition 5.1]{CT}, using Theorem~\ref{ll:A}. The middle map is split, so the fiber is connective. Its degree zero group vanishes since finite graded projectives over $B$ and $H$ are free, with shifts distinguished by the augmentation. Indeed a projector is conjugate to its constant term by a matrix congruent to the identity, as in \cite[\S2]{CT}.
+
+Tensoring the comparison of localization sequences with the perfect category of a mixed polynomial and Laurent ring preserves the equivalence on the third terms. The same proposition of \cite{CT} identifies the resulting middle terms with the corresponding bounded derived categories after scalar extension. This proves polynomial invariance of the fiber, also over Laurent rings. The Laurent decomposition \cite{Sa} then preserves $1$-connectivity of the fiber. The two split maps give the asserted isomorphisms.
+\end{proof}
+\begin{thebibliography}{CT}
+\bibitem[CT]{CT} \emph{Negative $K$-theory and contracting homotopies}, preliminary manuscript 141.
+\bibitem[Cy]{Cy} \emph{Cycles of a free power series algebra}, preliminary manuscript 142.
+\bibitem[Sa]{Sa} V. Saunier, \bibpaper{2209.05818}{The fundamental theorem of localizing invariants}
+\end{thebibliography}
+\end{document}

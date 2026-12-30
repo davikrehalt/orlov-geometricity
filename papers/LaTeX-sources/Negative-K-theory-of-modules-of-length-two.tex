@@ -1,0 +1,427 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=668pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.0}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Modules of length two}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\bmodf}{\operatorname{mod}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Dbar}{\overline{\mathcal D}}
+\newcommand{\UL}{U_{\rm loc}}
+\newcommand{\mc}{\operatorname{map}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ps}{\operatorname{PsPerf}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\cat}[1]{\mathcal{#1}}
+\title{Negative $K$-theory of modules of length two}
+\hypersetup{pdftitle={Negative K-theory of modules of length two}}
+\date{}
+\thanks{Preliminary manuscript. The control of the degrees uses the exceptional generators of manuscript 02. The integral splitting itself is independent of that input.}
+\begin{document}
+\begin{abstract}
+Every negative shift of a smooth proper linear category splits off, in localizing motives, from the thick closure of finitely many modules of length two over a finite-dimensional directed algebra. Both maps are classes in the algebraic $K$-theory of exact functors. The extension closure of the same modules is hereditary and its bounded derived category has a full exceptional collection. The first degree in which realization on the extension closure fails to be fully faithful can be arbitrarily large.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+We use small idempotent-complete $k$-linear stable $\infty$-categories over a field $k$. Functors are exact and $k$-linear. We use cohomological degrees for mapping complexes and homological degrees for nonconnective algebraic $K$-theory. A directed algebra is the algebra of a finite ordered $k$-linear category with endomorphism rings $k$ and all nonidentity directions strictly forward. It is finite dimensional here. Such algebras have finite global dimension by induction on the ordered simples.
+
+\begin{mainthm}\label{sh:main}
+Let $\C$ be smooth proper and fix $n\ge1$ and $h\ge3$. There are a directed algebra $\Lambda$ and finitely many right $\Lambda$-modules $Q_u$ of length two with the following properties. Put
+\[
+        \E=\thick_{\Perf(\Lambda)}\{Q_u\}.
+\]
+\begin{enumerate}
+\item There are classes
+\[
+    z\in K_{-n}\Fun(\C,\E),\qquad
+    r\in K_n\Fun(\E,\C)
+\]
+whose product by composition satisfies
+\begin{equation}\label{sh:identity}
+                       r z=[\id_\C]\quad\text{in } K_0\Fun(\C,\C).
+\end{equation}
+\item Each $Q_u$ is exceptional. The only possible degrees of maps between them are $0,1,h$. They admit an order in which all degree-zero and degree-one maps between distinct objects go forward.
+\item The modules are indexed by finitely many disjoint strings. On each string they are nonsplit extensions
+\[
+             0\longrightarrow S_{i+1}\longrightarrow Q_i
+                    \longrightarrow S_i\longrightarrow0
+\]
+with all the $S_i$ distinct simples, also across strings. The degree-zero algebra on the list is a product of line quiver algebras modulo paths of length two.
+\end{enumerate}
+\end{mainthm}
+
+Here and below $K_j\Fun$ means the $j$th group of the functor category. Since $\C$ is smooth proper, the first group in (i) is $K_{-n}(\C^\op\otimes\E)$. In particular the right inverse and the left inverse have a meaning before any polynomial invariance assertion. For every $\B$ we obtain a splitting of spectra
+\begin{equation}\label{sh:all}
+    \Sigma^{-n}K(\B\otimes\C)\longrightarrow K(\B\otimes\E)
+                       \longrightarrow\Sigma^{-n}K(\B\otimes\C).
+\end{equation}
+Taking $\C=\B=\Perf(k)$ gives a direct summand $\ZZ$ in $K_{-n}(\E)$.
+
+\begin{mainthm}\label{sh:ordinary}
+Let $\Hh$ be the extension and summand closure of these modules in $\bmodf\Lambda$, with its induced exact structure. It is hereditary and $D^b(\Hh)$ has a full exceptional collection on the $Q_u$. The realization
+\[
+                        D^b(\Hh)\longrightarrow\E
+\]
+induces isomorphisms on $\Ext^i(X,Y)$ for $X,Y\in\Hh$ and $i<h$. Its image generates $\E$ up to summands. If $K_0(\C)\ne0$, it fails on some pair of generators in degree $h$.
+\end{mainthm}
+
+The distinction between extension closure and thick closure persists over a finite field. For example one can prescribe the first missing degree $h$ and the negative degree $-n$ independently, with the ambient category the bounded derived category of modules over an algebra of finite global dimension. No conclusion about negative groups of a smooth proper category follows from a nonzero negative group of its thick subcategory.
+
+The argument has three ingredients. A null class of functors on a finite exceptional collection gives a class one degree higher on a kernel. Inverting the successive copies of a generating list gives enough such kernels. Finally a positive directed list can be realized by simple modules. The degree gap comes from the choice of list before inverting the arrows.
+\section{The two boundary classes}\label{sh:secB}
+
+For $\A$ varying and $\C$ fixed smooth proper write
+\[
+  X(\A)=K\Fun(\C,\A),\qquad Y(\A)=K\Fun(\A,\C),\qquad
+  Z=K\Fun(\C,\C).
+\]
+The first functor is localizing and preserves filtered colimits, by the identification $\Fun(\C,\A)=\C^\op\otimes\A$. Composition gives compatible maps of spectra
+\begin{equation}\label{sh:eval}
+                       Y(\A)\longrightarrow\mc(X(\A),Z).
+\end{equation}
+Here $\mc$ denotes the mapping spectrum. We only use exterior products in nonconnective $K$-theory and composition of functors. Equivalently one can evaluate in finitary localizing motives, using corepresentability at the unit \cite[Theorem 5.25]{HSS}.
+
+\begin{lemma}\label{sh:boundary}
+Consider an exact sequence
+\[
+            \T\xrightarrow{u}\D\xrightarrow{v}\cat L
+\]
+and let $\partial:X(\cat L)\to\Sigma X(\T)$ be its boundary. Suppose $c\in\pi_j Y(\cat L)$ restricts to zero in $\pi_jY(\D)$. There exists $c'\in\pi_{j+1}Y(\T)$ such that for all $b\in\pi_{-j}X(\cat L)$
+\[
+                         c'(\partial b)=c b\quad\text{in }\pi_0 Z .
+\]
+\end{lemma}
+\begin{proof}
+The zero composite $vu$ gives a specified nullhomotopy of the top composite in
+\[
+\begin{array}{ccccc}
+ Y(\cat L)&\longrightarrow& Y(\D)&\longrightarrow&Y(\T)\\
+ \downarrow&&\downarrow&&\downarrow\\
+ \mc(X(\cat L),Z)&\longrightarrow&\mc(X(\D),Z)&\longrightarrow&
+                                    \mc(X(\T),Z).
+\end{array}
+\]
+The vertical arrows are \eqref{sh:eval}. The bottom row is a fiber sequence. The specified nullhomotopy goes to its defining one, since the cofiber comparison $\cofib(X(u))\to X(\cat L)$ itself uses $vu\simeq0$.
+
+Choose a representative of $c$ and a nullhomotopy after restriction to $\D$. On $\T$ compare this path with the specified nullhomotopy. Their difference is a class $c'$ in $\pi_{j+1}Y(\T)$. In the bottom row this is the fiber description of a lift under
+\[
+       \Omega\mc(X(\T),Z)\longrightarrow\mc(X(\cat L),Z).
+\]
+The latter arrow is precomposition with $\partial$ after shifting. Taking the paths in the corresponding order gives the asserted equality. This argument requires no exactness of the top row.
+\end{proof}
+
+\begin{lemma}\label{sh:vertices}
+If $D_1,\ldots,D_m$ is a full exceptional collection of $\D$, evaluation gives an equivalence
+\[
+                      Y(\D)\simeq\prod_{a=1}^m K(\C).
+\]
+\end{lemma}
+\begin{proof}
+The category $\D$ is smooth proper by successive gluings of points. Under $\Fun(\D,\C)=\D^\op\otimes\C$ the objects corepresented by the $D_a$ with coefficients in $\C$ give the direct sum decomposition on $K$-theory. Evaluation on this decomposition is triangular with identity diagonal, by exceptionality.
+\end{proof}
+
+A useful normalization will be $W=G\oplus G[1]$ for a generator $G$. Evaluation at $W$ induces the zero map on $Y$ by additivity. More generally evaluation at a fixed object on $Y(\A)$ depends, as a map of spectra up to homotopy, only on its class in $K_0(\A)$. This follows by applying $K$-theory to evaluation with the object variable retained.
+\section{A finite interval of copies}\label{sh:secD}
+
+Fix a proper category $\B$ with a finite list of nonzero generators $P_a$. They need not be exceptional for the next construction. Form $\D_\infty$ on objects $X_{a,i}$ with $i\ge0$. There are just the vertex units at a fixed level, no maps backwards, and
+\begin{equation}\label{sh:maps}
+    \Map(X_{a,i},X_{b,j})=\Map_\B(P_a,P_b)\qquad (i<j).
+\end{equation}
+The compositions and their coherences are those of $\B$. More intrinsically, take the full list of $P_a$ tensored with the linear ordered set of levels, and pull back the restriction on equal levels along the units of the discrete vertex categories. Equivalently, use the indicated complexes on strictly increasing strings, with the units acting by unitality. Take the idempotent-complete stable envelope. There is a functor $p$ sending $X_{a,i}$ to $P_a$.
+
+Use the identities of the $P_a$ to set
+\[
+  f_{a,i}:X_{a,i}\longrightarrow X_{a,i+1},\qquad
+  T_{a,i}=\fib(f_{a,i}),\qquad Q_{a,i}=T_{a,i}[-i].
+\]
+Write $\D_m$ for levels $0,\ldots,m$, and $\T_m$ for the thick closure in it of the $Q_{a,i}$ with $0\le i<m$. Write $\cat L_m$ for the idempotent-completed quotient $\D_m/\T_m$. Use the same notation with $\infty$ in place of $m$ for the unions and the quotient of the unions.
+
+\begin{proposition}\label{sh:quot}
+The induced functor $\cat L_\infty\to\B$ is an equivalence. In particular
+\[
+        \colim_m X(\cat L_m)\simeq X(\B).
+\]
+\end{proposition}
+\begin{proof}
+In $\Ind(\D_\infty)$ the localization of $X_{b,j}$ off $\T_\infty$ is the telescope
+\[
+      X_{b,j}\longrightarrow X_{b,j+1}\longrightarrow X_{b,j+2}
+                       \longrightarrow\cdots .
+\]
+Indeed the cofiber of the map to the colimit is generated under colimits and shifts by the $T_{b,s}$. The colimit is right orthogonal to all $T_{a,i}$ by compactness and \eqref{sh:maps}, since precomposition with $f_{a,i}$ is an equivalence into levels $>i+1$. Mapping from $X_{a,i}$ into the telescope gives precisely $\Map_\B(P_a,P_b)$ with its comparison under $p$. This proves full faithfulness after localization. The images generate up to summands. Filtered colimits preserve the quotient sequence and $X$ preserves filtered colimits, giving the second assertion.
+\end{proof}
+
+\begin{proposition}\label{sh:step}
+Suppose that $b\in\pi_{-j}X(\B)$, $c\in\pi_jY(\B)$ and that the evaluations of $c$ at all $P_a$ are zero. For some $m$ there are
+\[
+             b'\in\pi_{-j-1}X(\T_m),\qquad c'\in\pi_{j+1}Y(\T_m)
+                   \quad\text{with}\quad c'b'=cb .
+\]
+\end{proposition}
+\begin{proof}
+Lift $b$ to $\bar b\in\pi_{-j}X(\cat L_m)$ by Proposition~\ref{sh:quot}. Pull $c$ back to $\bar c$ along $\cat L_m\to\B$. Its restriction to $\D_m$ vanishes by Lemma~\ref{sh:vertices}, since $X_{a,i}$ maps to $P_a$. Take $b'=\partial\bar b$ and use Lemma~\ref{sh:boundary}. Naturality gives $\bar c\bar b=cb$.
+\end{proof}
+
+Without any constraint on degrees, start with $\B=\C$ and $b=c=[\id_\C]$. At each step take the one generator $G\oplus G[1]$, where $G$ generates the current category. Such a $G$ exists initially by smoothness and properness, since a finite construction of the diagonal uses finitely many pure tensors, and thereafter by construction. Each $\T_m$ is proper as a full subcategory of $\D_m$. After $n$ steps this proves \eqref{sh:identity} for a thick subcategory of a category with a full exceptional collection. We refine the choice of generators to obtain the module statement.
+
+\subsection{Controlling the degrees}
+
+\begin{lemma}\label{sh:frame}
+For a nonzero proper category $\B$ with a generator and any $d\ge2$, there are a proper category $\B'$ and functors
+\[
+                  \B\xrightarrow{e}\B'\xrightarrow{q}\B,\qquad qe\simeq\id ,
+\]
+with a finite list of exceptional generators $P_a$ of $\B'$ satisfying
+\begin{enumerate}
+\item their maps are in degrees $0,d$ and their degree-zero maps between distinct objects are strictly forward in some order,
+\item $[qP_a]=0$ in $K_0(\B)$ for every $a$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Start the construction of \cite[\S\S11--12, in particular Corollary 12.2]{Int} with $W=G\oplus G[1]$ for a generator $G$ of $\B$. We recall why the construction applies in this generality. The first gluing takes a finite line of simples and the graph of $W$ on the constant projective of the line. The only edge with unrestricted degrees is the fiber of $k\to\End(W)$. Shifting the vertices on a sufficiently long line makes the whole list nonnegative. With its sum as next generator, the second line and the successive gluings on cofibers of evaluations give the exceptional list of \cite[Theorem 12.1]{Int}. Its degree-zero maps are directed and the one return map has degree $N$ for any sufficiently large $N$. Take $N$ divisible by $d$ and distribute this degree along the isolated part of the line as in \cite[Corollary 12.2]{Int}.
+
+All these operations use finite mapping complexes, finite cofibers and gluings by objects. The mapping calculations in those sections use properness alone. Smoothness there ensures smoothness of the resulting ambient category and is unnecessary here. For the retraction use inclusion and projection to the old component of triples $(x,y,x\to T(y))$ at each gluing. Under the composite projection the first list consists of shifts of $W$ and zero objects. At the second line and in every replacement the new projections are obtained by finite sums, shifts and cofibers of objects of zero class. In particular the two replacements of a vertex $Y$ by $(Y,k,Y\to T)$ and $(0,k,0)$ project to $Y$ and zero. No passage to a summand is made in choosing the list. This proves (ii).
+\end{proof}
+
+Before applying Proposition~\ref{sh:step} replace $b,c$ by $e_*b,q^*c$. This preserves their product and gives the zero evaluations. One can make this replacement at the last step alone. In case the category at a step is zero, take the empty list for a zero product, or use the zero classes on the construction for $\Perf(k)$.
+
+\begin{lemma}\label{sh:degrees}
+For the list in Lemma~\ref{sh:frame}, the objects $Q_{a,i}$ satisfy the degree and order assertions in Theorem~\ref{sh:main} with $h=d+1$.
+\end{lemma}
+\begin{proof}
+Set $A_{ab}=\Map_{\B'}(P_a,P_b)$ and $\bar A_{ab}=\cofib(k\delta_{ab}\to A_{ab})$. Here $k\delta_{ab}$ means zero for unequal indices. Mapping the defining fiber into $X_{b,j}$ gives
+\[
+ \Map(T_{a,i},X_{b,j})\simeq
+       \begin{cases} k\delta_{ab}&j=i,\\
+                     \bar A_{ab}&j=i+1,\\
+                     0&\text{otherwise}.
+       \end{cases}
+\]
+On the target fiber the possible map $k\delta_{ab}\to\bar A_{ab}$ is zero since $\bar A_{aa}=0$. Applying the indicated shifts therefore gives
+\begin{equation}\label{sh:table}
+ \Map(Q_{a,i},Q_{b,j})\simeq
+       \begin{cases}
+         k\delta_{ab}&j=i-1,\\
+         k\delta_{ab}\oplus\bar A_{ab}[-1]&j=i,\\
+         \bar A_{ab}[-1]&j=i+1,\\
+         0&\text{otherwise}.
+       \end{cases}
+\end{equation}
+In particular each $Q_{a,i}$ is exceptional. Order first by $a$ in the order of the lemma and then by decreasing $i$. The degree-zero arrows along each string go down by one and consecutive ones have zero product. The degree-one arrows strictly increase $a$.
+\end{proof}
+\section{Simple modules and a line with square-zero radical}
+
+\begin{proposition}\label{sh:simple}
+Suppose $\D$ has a full exceptional collection $L_1,\ldots,L_m$ with
+\[
+                  \Ext^{\le0}(L_a,L_b)=0\qquad(a<b).
+\]
+There exists a fully faithful functor from $\D$ to $\Perf(\Lambda)$ for a finite-dimensional directed algebra $\Lambda$ sending all $L_i$ to distinct simple right modules.
+\end{proposition}
+\begin{proof}
+We induct on $m$, starting with $\Lambda=k$ for one object. Realize the tail $\Dbar$ on $L_2,\ldots,L_m$ by simple modules over a directed algebra $R$. On this tail the functor $\Map(L_1,-)$ is corepresented by some $Y\in\Dbar$. Indeed the tail is smooth proper, or one can successively project to its exceptional components.
+
+We claim that the image of $Y$ in $\Perf(R)$ has cohomology in degrees $\le-1$. Strip off the first remaining exceptional object $L=L_i$ by the triangle
+\[
+      Y'\longrightarrow Y\longrightarrow \Map(Y,L)^\vee\otimes L .
+\]
+The first term belongs to the shorter tail by semiorthogonality. If the maps from $Y$ to the remaining objects are in degrees $\ge1$, so are the maps from $Y'$ to each later $L_b$. Indeed they are the cofiber of
+\[
+                \Map(Y,L)\otimes\Map(L,L_b)\longrightarrow\Map(Y,L_b),
+\]
+whose source is in degrees $\ge2$. The starting assertion holds by hypothesis. Thus $Y$ is built by extensions from the $L_i[t]$ with $t\ge1$, proving the claim.
+
+Represent the image of $Y[-1]$ by a complex of finite right $R$-modules
+\[
+                  M_r\longrightarrow M_{r-1}\longrightarrow\cdots
+                               \longrightarrow M_0
+\]
+in degrees $-r,\ldots,0$. Let $\Gamma$ be the path algebra of $0\to1\to\cdots\to r$ modulo consecutive arrows. Use the convention that right modules follow the arrows. The displayed differential makes $M=\bigoplus_i M_i$ a left $\Gamma$, right $R$ bimodule. Set
+\[
+                    \Lambda=\begin{pmatrix}\Gamma&M\\0&R\end{pmatrix}.
+\]
+This is directed, with the new vertices first. If $S$ is the right simple at $0$ over $\Gamma$, its resolution by the successive vertex projectives gives
+\[
+                     S\otimes_\Gamma^{\mathbb L}M\simeq Y[-1].
+\]
+For precision, the differentials here are multiplication by the adjoining arrows. Their images are the radicals of the preceding projectives, giving exactness.
+
+Inflate $S$ to $\Lambda$ and view the old right modules as supported on the second block. For $e$ the first block idempotent, tensor the triangle of $(\Gamma,\Lambda)$-bimodules $M\to e\Lambda\to\Gamma$ by $S$. Mapping to any old module $Z$ kills the middle term, hence
+\[
+             \Map_\Lambda(S,Z)\simeq
+              \Map_R\big((S\otimes_\Gamma^{\mathbb L}M)[1],Z\big)
+                                  \simeq\Map_R(Y,Z).
+\]
+The old block embeds fully faithfully, the reverse maps to $S$ vanish, and $S$ is exceptional by directedness. This identifies the gluing functor on the tail, including its coherences. It extends the embedding by sending $L_1$ to $S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sh:main}]
+Use the iteration in Section~\ref{sh:secD} with $d=h-1$ at the last step. Write
+\[
+                         L_{a,i}=X_{a,i}[-i].
+\]
+This is a full exceptional collection on $\D_m$ in order of increasing level, in any order within a level. Between different levels $i<j$ its maps have degrees $j-i$ and $d+j-i$. Proposition~\ref{sh:simple} identifies the $L_{a,i}$ with distinct simples $S_{a,i}$ over a directed algebra. The triangles for the fibers become
+\[
+          S_{a,i+1}\longrightarrow Q_{a,i}\longrightarrow S_{a,i}
+                               \xrightarrow{f_{a,i}} S_{a,i+1}[1].
+\]
+They are nonsplit extensions in the module category, since the last map is the nonzero identity of $P_a$ under \eqref{sh:maps}. Full faithfulness identifies $\T_m$ with the thick closure in the statement, so the classes constructed above apply. Lemma~\ref{sh:degrees} finishes the proof.
+\end{proof}
+\section{The exact category on the same modules}
+
+\begin{proof}[Proof of Theorem~\ref{sh:ordinary}]
+First $\Ext^i_\Lambda(X,Y)=0$ for $X,Y\in\Hh$ and $i\notin\{0,1,h\}$. This follows from \eqref{sh:table} by extensions and summands in both variables. Since $\Hh$ is extension closed, its first extensions agree with those in $\bmodf\Lambda$.
+
+There are enough projectives in $\Hh$. For $Q_u$ start with $P=Q_u$ and run over $v>u$ in increasing order, replacing $P$ by $P'$ in the universal extension
+\[
+    0\longrightarrow Q_v\otimes\Ext^1_\Lambda(P,Q_v)^\vee
+                            \longrightarrow P'\longrightarrow P\longrightarrow0 .
+\]
+The connecting map from the end term of the $\Hom(-,Q_v)$ sequence surjects onto $\Ext^1_\Lambda(P,Q_v)$ by the identity class. As $Q_v$ has no self-extensions, this kills $\Ext^1_\Lambda(P',Q_v)$, preserving the vanishing against the earlier indices by the order. At the end $P$ has no first extensions to any member of $\Hh$ and maps by a deflation to $Q_u$. Projective deflations extend to filtered objects by pulling back along a projective deflation of the final quotient, splitting the pullback, and composing with a projective deflation of the kernel. They pass to summands by composing with a split projection.
+
+For a deflation $P\to X$ with $P$ projective in $\Hh$ and kernel $K$, the sequence
+\[
+                   \Ext^1_\Lambda(P,Y)\longrightarrow\Ext^1_\Lambda(K,Y)
+                            \longrightarrow\Ext^2_\Lambda(X,Y)
+\]
+has zero outside terms for $Y\in\Hh$. Thus $K$ is projective in $\Hh$. Every object has a projective resolution of length at most one. These resolutions compute maps in $D^b(\Hh)$, proving the comparison through degree $h-1$ and heredity. By construction the $Q_u$ generate up to summands, and the order of Theorem~\ref{sh:main} now gives a full exceptional collection.
+
+If the remaining degree $h$ vanished on all pairs $Q_u,Q_v$, realization would be fully faithful on a generating list in every degree. It would therefore identify the idempotent-complete bounded derived category with $\E$. This gives $K_{-n}(\E)=0$ by additivity and regularity of $k$, whereas \eqref{sh:all} contains $K_0(\C)$ as a summand there. This proves the last assertion.
+\end{proof}
+
+Notice that the same argument makes $\Hh$ the extension and summand closure inside $\E$. A triangle with outer terms modules in degree zero has middle term a module and is a short exact sequence there. The realization functor thus retains all the extensions used to form $\Hh$.
+\section{Products, geometricity and the degree bound}
+
+For clarity, \eqref{sh:all} follows directly from exact evaluation
+\[
+      (\B\otimes\A)\otimes\Fun(\A,\A')\longrightarrow\B\otimes\A'.
+\]
+The two classes act by exterior product followed by evaluation, with the suspension placed according to their degrees. The composition is the identity by associativity and \eqref{sh:identity}. Equivalently, in the category of finitary localizing motives we have
+\begin{equation}\label{sh:loc}
+         \Sigma^{-n}\UL(\C)\longrightarrow\UL(\E)
+                                \longrightarrow\Sigma^{-n}\UL(\C)
+\end{equation}
+with composite the identity. Indeed for arbitrary $\A,\A'$ one may send a class of degree $i$ of $\Fun(\A,\A')$ to a map from $\Sigma^i\UL(\A)$ to $\UL(\A')$ by corepresentability at the unit and evaluation. No dualizability of $\E$ is required.
+
+\begin{corollary}\label{sh:crit}
+Fix $b\ge0$. The diagonal of $\C$ is a sum of products of degree-zero correspondences through smooth projective schemes of dimension $\le b$ if and only if $r$ is a sum of products
+\[
+        K_n\Fun(\E,\Perf(X))\ \times\ K_0\Fun(\Perf(X),\C)
+                            \longrightarrow K_n\Fun(\E,\C)
+\]
+through such schemes. Equivalently $z$ is a sum of products in the degrees $0,-n$ through such schemes.
+\end{corollary}
+\begin{proof}
+Compose a factorization of the diagonal with $r$ or $z$. Conversely compose a factorization of either class with the other class and use \eqref{sh:identity}.
+\end{proof}
+
+By \cite[Theorem 2.1]{Int}, allowing arbitrary $b$ gives a criterion for geometricity, meaning admissibility in perfect complexes on a smooth projective scheme. The $r$ formulation involves only nonnegative groups. More precisely, if $\cat P=\Fun(\E,\Perf(k))$, then for $\A$ smooth proper the natural equivalence
+\[
+                  \cat P\otimes\A\xrightarrow{\sim}\Fun(\E,\A)
+\]
+follows from dualizability of $\A$. Thus $r$ can also be tested by ordinary positive $K$-theory with the fixed coefficient category $\cat P$.
+
+\begin{proposition}\label{sh:HH}
+Suppose a proper category $\E'$ has a finite generating list with all maps in cohomological degrees $\le1$. A splitting as in \eqref{sh:loc} with $\E'$ in place of $\E$ forces
+\[
+                       \HH_j(\C/k)=0\qquad(j<n-1).
+\]
+\end{proposition}
+\begin{proof}
+Take the endomorphism algebra $A$ of the sum of the generators. The Hochschild chains in simplicial degree $p$ have internal cohomology in degrees $\le p+1$. In the skeletal filtration of realization one shifts the normalized term by $[p]$, giving upper bound $1$ independently of $p$. Normalization is a retract in each degree. Passing to the union preserves the bound. Thus $\HH_i(\E'/k)=0$ for $i<-1$. Apply Hochschild homology to the localizing splitting and use $\pi_i\Sigma^{-n}\HH(\C/k)=\HH_{i+n}(\C/k)$.
+\end{proof}
+
+In particular even for $\C=\Perf(k)$ and $n=2$ a list with upper bound one is impossible here. The splitting of \cite{Two} in degrees zero and one takes place after $\bbA^1$-localization. The difference is detected already by Hochschild homology.
+\begin{thebibliography}{HSS}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[Two]{Two} \emph{Negative groups of proper categories in two degrees}, preliminary manuscript 145.
+\end{thebibliography}
+\end{document}

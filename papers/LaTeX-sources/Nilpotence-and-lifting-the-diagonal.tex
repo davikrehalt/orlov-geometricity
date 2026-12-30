@@ -1,0 +1,520 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Nilpotence and lifting the diagonal}
+\newcommand{\Mot}{\operatorname{Mot}}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\HC}{\mathrm{HC}}
+\newcommand{\HP}{\mathrm{HP}}
+\newcommand{\HN}{\mathrm{HC}^{-}}
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\X}{\mathfrak X}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\db}{\mathrm b}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\Nker}{\mathfrak n}
+\newcommand{\Hker}{\mathfrak h}
+\title[Nilpotence and lifting the diagonal]{Nilpotence and lifting the diagonal\\ through a Verdier quotient}
+\hypersetup{pdftitle={Nilpotence and lifting the diagonal through a Verdier quotient}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We prove a nilpotence theorem for correspondences of smooth proper linear stable categories in characteristic zero. The ideal killed by passage to truncating motives has nilpotent finitely generated subrings. Its $(d+2)$nd power vanishes if the ground field has transcendence degree $d<\infty$. As an application we lift a motivic retraction through a Verdier quotient. This gives an integral geometricity theorem for smooth proper retracts of singularity categories of graded algebras, with no Gorenstein condition, and more generally of certain quotients of bounded coherent categories on algebraic stacks.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+All categories are small idempotent-complete $k$-linear stable $\infty$-categories over a field $k$. Tensor products are taken over $k$ unless otherwise indicated. A retraction of $\C$ from $\SSS$ means a pair of exact linear functors $F\colon\C\to\SSS$ and $G\colon\SSS\to\C$ with $GF\simeq\id_\C$. Either adjoint to a fully faithful embedding provides such a retraction. We call $\C$ geometric if it is admissible in $\Perf(X)$ for some smooth projective $X/k$, following \cite[Question 4.4]{Orl}.
+
+\subsection{Quotients}
+Consider a Verdier localization sequence
+\begin{equation}\label{v:loc}
+                       \PP\longrightarrow\D\xrightarrow{q}\SSS .
+\end{equation}
+We impose the following assumptions.
+\begin{enumerate}
+\item The category $\D$ admits a bounded $t$-structure.
+\item There is a set of generators $P_i$ of $\PP$ up to cones, shifts and summands such that
+\begin{equation}\label{v:gen}
+ \Hom(P_i,P_j[a])=0\quad(a>0),\qquad \dim_k\Hom(P_i,P_j)<\infty
+\end{equation}
+for all $i,j$. The second condition concerns degree zero only.
+\end{enumerate}
+Neither properness of $\D$ nor a compatibility condition between its $t$-structure and the generators of $\PP$ is assumed. Let $c$ be the exponential characteristic of $k$.
+
+\begin{mainthm}\label{v:lifting}
+Let $k$ be perfect. Suppose a smooth proper $\C$ is a retract of $\SSS$ in \eqref{v:loc}. Under the two assumptions above there exists
+\[
+        z\in K_0(\C^\op\otimes\D)[1/c],\qquad
+         (1\otimes Gq)_*z=[\Delta_\C]
+                  \quad\text{in }K_0(\C^\op\otimes\C)[1/c].
+\]
+In particular the localizing motive of $\C$ with $c$ inverted is a retract of that of $\D$ by means of the prescribed projection $Gq$. The map
+\[
+ K_0(\D^\op\otimes\D)[1/c]\longrightarrow
+             K_0(\C^\op\otimes\C)[1/c]
+\]
+induced by $(Gq)^\op$ and $Gq$ is surjective.
+\end{mainthm}
+
+Here $\Delta_\C$ is the identity kernel under $\C^\op\otimes\C\simeq\Fun_k(\C,\C)$. In characteristic zero $z$ is the class of a functor $\C\to\D$. We claim an equality of classes after applying $Gq$. No lifting of the original functor $F$ is required.
+
+\begin{mainthm}\label{v:stack}
+Let $k$ have characteristic zero. In \eqref{v:loc} suppose the heart of $\D$ is equivalent to a Serre subquotient of $\Coh(\X,\mathcal R)$, for an algebraic stack of finite type over $k$ with quasi-compact and quasi-separated diagonal and a coherent sheaf of associative algebras $\mathcal R$. Under \eqref{v:gen} every smooth proper retract of $\SSS$ is geometric.
+\end{mainthm}
+
+For instance, take a finitely generated commutative algebra with a $\ZZ$-grading and finite-dimensional homogeneous pieces. The theorem applies to the quotient of bounded coherent graded modules by graded perfect complexes, also with finite algebra coefficients. It applies to any smooth proper retract even if the singularity category itself fails to be proper. A second instance uses graded finite-dimensional algebras with unrestricted grading. In the latter case, over an algebraically closed field of characteristic zero every such retract has the additive motive of finitely many points. In \S\ref{v:apps} we give a version for reductive group actions.
+
+\subsection{Truncating motives}
+Let $U$ denote the universal finitary localizing invariant with values in $\Mot_k$ \cite{HSS}. Call a map of connective associative algebras $A\to B$ a nilpotent extension if $\pi_0 A\to\pi_0 B$ is surjective with nilpotent kernel. We impose no assumptions on higher homotopy. Define
+\[
+ R(A,B)=\fib(U(\Perf(A))\to U(\Perf(B))),\qquad
+ \Nil\subset\Mot_k
+\]
+where $\Nil$ is the localizing subcategory generated by these fibers. We refer to the quotient by $\Nil$ as the category of truncating motives. Indeed inverting the maps to $\pi_0$ already inverts all nilpotent extensions by \cite[Corollary 3.5]{LTnil}.
+
+For a smooth proper $\C$, write
+\[
+     R_\C=K_0(\C^\op\otimes\C)=\End_{\Mot_k}(U(\C))
+\]
+for the ring of correspondences, where the second endomorphism ring is taken in the homotopy category. Let $\Nker_\C$ be the kernel on endomorphisms of passage to the quotient by $\Nil$, and let $\Hker_\C$ consist of correspondences inducing zero on the Hochschild complex over $k$ \emph{with} its circle action.
+
+\begin{mainthm}\label{v:nil}
+In characteristic zero $\Nker_\C\subset\Hker_\C$. For every $a\in\Nker_\C$ one has
+\[
+                         a\,\Hker_\C^{\,m}=0\qquad (m\gg0).
+\]
+If $d=\trdeg_\QQ k$ is finite, one may take $m=d+1$ and hence $\Nker_\C^{\,d+2}=0$. In arbitrary transcendence degree every finitely generated nonunital subring of $\Nker_\C$ is nilpotent.
+\end{mainthm}
+
+In particular passage to truncating motives detects isomorphisms of actual correspondences between smooth proper categories in the following sense. If $f$ and $g$ in opposite directions become inverse to one another in the quotient, then $f$ is invertible before the quotient. Apply Theorem~\ref{v:nil} to $1-gf$ and $1-fg$.
+
+Theorem~\ref{v:lifting} uses a morphism in $\Nker_\C$ to correct a lift of $F$. The relative calculation behind Theorem~\ref{v:nil} is a comparison with ordinary cyclic homology over $\QQ$. It uses an observation about smoothness and the resolution of Levy--Sosnilo, recalled next. The use of both the absolute and the relative Hochschild complexes accounts for the transcendence degree in the bound. Section~\ref{v:ordinary} gives a test for geometricity on a single class in higher $K$-theory with coefficients in a finitely presented ordinary associative algebra.
+
+\section{Smooth categories and connective algebras}\label{y:conn}
+
+We include a general observation. Here \emph{bounded below} refers to homotopy groups. For a linear category $\T$ and a class $V$ of its objects, let $\Ind(V)$ denote the full subcategory of $\Ind(\T)$ consisting of filtered colimits of objects of $V$.
+
+\begin{proposition}\label{y:ls}
+Let $\T$ be smooth and let it admit a generator $g$ with $\End(g)$ bounded below. Then $\T$ admits a $c$-structure of finite width in the sense of Levy--Sosnilo \cite{LevS}. In particular, if a localizing invariant of $k$-linear categories vanishes on perfect categories of connective $k$-algebras, it vanishes on $\T$.
+\end{proposition}
+
+\begin{proof}
+Let $\T_{\le0}$ be the closure of $g$ under finite limits, extensions and retracts. In the weight structure it generates on $\Ind(\T)$ the condition $x\in\Ind(\T)_{w\ge0}$ is
+\[
+                       \Map(g,x)\text{ is connective}.
+\]
+Indeed one tests orthogonality against the negative suspensions of $g$. This is a pre-$c$-structure. To see boundedness on the compacts it suffices to check the generator, where the lower bound is the hypothesis.
+
+There is an integer $a\ge0$ for which the identity bimodule is obtained by finite sums, extensions and retracts from
+\[
+               \big(\Map(g,-)\otimes_k g\big)[j],\qquad j\ge-a .
+\]
+In fact the exterior product of the generator with its opposite generates all perfect bimodules. In a finite construction one moves suspensions to the generators, writing a cofiber as an extension. For the indicated $a$, let $V\subset\T$ be the closure of the $g[j]$, $j\ge-a$, under finite sums, extensions and retracts.
+
+We claim that
+\[
+                \Ind(\T)_{w\ge0}\subset\Ind(V).
+\]
+The right side is closed under extensions and retracts. For extensions, a map from a compact term of a filtered presentation to a suspension of a filtered colimit factors through a finite stage. Consequently an extension of such a compact term by an object of $\Ind(V)$ is a filtered colimit of extensions in $V$. Pulling back an extension along a filtered presentation of its quotient proves the general assertion. Closure under retracts follows from closure under filtered colimits, by splitting an idempotent by its telescope.
+
+Now evaluate the finite construction of the diagonal at $x\in\Ind(\T)_{w\ge0}$. A connective complex over a field is a sum of nonnegative suspensions of $k$. Each term $\Map(g,x)\otimes_k g[j]$ therefore belongs to $\Ind(V)$, proving the claim. If $\End(g)$ is $(-b)$-connective, $b\ge0$, then
+\[
+                         V\subset\Ind(\T)_{w\ge-a-b}.
+\]
+In particular all transitions in these filtered presentations kill weights $\le-a-b-1$. This is \cite[Definition 3.4]{LevS}.
+
+By \cite[Theorem 3.11 and Corollary 3.17]{LevS} one can now pass by finitely many localization sequences to bounded weighted categories. We spell out why one may use linear invariants here. Each step includes the category in the full subcategory of weight-bounded, $\kappa$-compact objects of its Ind-category, for a sufficiently large uncountable regular cardinal $\kappa$, and takes the Verdier quotient. The middle category is a stable full subcategory closed under the action of $\Perf(k)$. The inclusion and quotient are $k$-linear. The middle terms and the final term have bounded weight structures and generators in their weight hearts, hence are perfect categories of connective $k$-algebras. Alternatively for an invariant commuting with filtered colimits one can take all finite sums of objects of each weight heart. Applying localization successively proves the result.
+\end{proof}
+
+In particular the proposition applies to all smooth proper categories. The existence of a generator in that case follows by taking the sum of the finitely many output objects in a construction of the diagonal.
+
+\begin{corollary}\label{y:dgm}
+Let $A\to A'$ be a map of connective $k$-algebras, surjective on $\pi_0$ with nilpotent kernel there. For $\T$ as in Proposition~\ref{y:ls}, cyclotomic trace induces an equivalence
+\[
+ \fib\big(K(A\otimes_k\T)\to K(A'\otimes_k\T)\big)
+   \xrightarrow{\ \sim\ }
+ \fib\big(\mathrm{TC}(A\otimes_k\T)\to\mathrm{TC}(A'\otimes_k\T)\big).
+\]
+Here tensoring with an algebra means tensoring with its perfect category. When $\operatorname{char}(k)=p>0$ the left side vanishes after inverting $p$.
+\end{corollary}
+
+\begin{proof}
+Take the fiber of the displayed transformation. It is localizing, since both nonconnective $K$-theory and topological cyclic homology are exact for localization sequences. For $\T=\Perf(L)$ with $L$ connective, $A\otimes_k L\to A'\otimes_k L$ has the same surjectivity and nilpotence properties on $\pi_0$. Apply the Dundas--Goodwillie--McCarthy theorem \cite[Theorem 1.1.1]{Rask}, with nil-invariance of negative $K$-groups of ordinary rings and their computation on $\pi_0$ for connective algebras. Now apply Proposition~\ref{y:ls}. No commutation of $\mathrm{TC}$ with filtered colimits is needed.
+
+In positive characteristic apply the proposition also to relative $K$-theory with $p$ inverted. For a connective algebra $U$ over $k$, passage to $\pi_0 U$ has no effect on $K[1/p]$. Indeed the higher homotopy groups of $\mathrm{GL}_n(U)$ at the identity are $k$-vector spaces, so its connected component is acyclic in reduced homology with coefficients $\ZZ[1/p]$, by the Postnikov tower. For a nilpotent extension on $\pi_0$ the kernels on general linear groups have filtrations with additive $k$-spaces as quotients. Thus both comparisons induce homology isomorphisms with these coefficients on the stable classifying spaces. The plus construction and the unchanged $K_0$ give the assertion on connective $K$-theory. To justify the passage to spectra, a homology equivalence on the infinite loop spaces with isomorphic components gives one on their iterated deloopings by the bar construction. Homology detects equivalences of bounded below spectra after inverting $p$. The negative groups compare integrally as above.
+\end{proof}
+
+\section{The relative calculation in motives}\label{v:rel}
+
+Use $\Mot_k$ as in \cite[Theorems 5.17--5.18]{HSS}. We write $U(A)=U(\Perf(A))$ for an algebra. Throughout the paper $K$ denotes nonconnective algebraic $K$-theory. A finitary localizing invariant extends uniquely to a colimit-preserving functor on $\Mot_k$, denoted by the same letter. We use in particular $K$, homotopy $K$-theory $\KH$, and Hochschild homology with circle action in this manner. For $\C$ smooth proper there is a natural equivalence
+\begin{equation}\label{v:corep}
+             \Map_{\Mot_k}(U(\C),U(\T))
+                  \simeq K(\C^\op\otimes\T)
+\end{equation}
+by \cite[Theorem 5.25]{HSS}. On $\pi_0$ the classes of exact functors give the corresponding maps in motives. Composition is induced by composition of kernels. We will use \eqref{v:corep} with general $\T$, allowing $\T$ to be nonproper.
+
+\begin{lemma}\label{v:mult}
+If $\T$ is smooth with a generator whose endomorphism algebra is bounded below in homotopy, then $U(\T)\otimes\Nil\subset\Nil$.
+\end{lemma}
+\begin{proof}
+For a connective algebra $L$ one has
+\[
+              U(L)\otimes R(A,B)=R(L\otimes A,L\otimes B).
+\]
+The new map is again a nilpotent extension. Apply Proposition~\ref{y:ls} to the functor $\T\mapsto U(\T)\otimes R(A,B)$ followed by passage to the quotient by $\Nil$. Alternatively the finite resolution in the proof of that proposition shows the assertion directly. Tensor product preserves colimits in both arguments.
+\end{proof}
+
+We always mean the stable subcategory closed under small colimits and retracts when speaking of the localizing subcategory generated by objects. Universe issues with a generating class may equally be treated by working with the Verdier quotient and the indicated full subcategory. In particular a morphism sent to zero in the quotient factors through an object in that subcategory. Indeed precompose by a denominator making the morphism zero and use the cofiber of the denominator.
+
+Assume now that $k$ has characteristic zero. For a motive $Y$ write
+\[
+       H(Y)=\HH(Y/\QQ),\qquad B_k=H(U(k)),\qquad
+       H_k(Y)=\HH(Y/k).
+\]
+The absolute complex $H(Y)$ has its natural structure of $B_k$-module with circle action. We have
+\begin{equation}\label{v:base}
+ H(Y\otimes Z)=H(Y)\otimes_{B_k}H(Z),\qquad
+              H_k(Y)=H(Y)\otimes_{B_k} k.
+\end{equation}
+These formulas follow from the monoidal Hochschild construction \cite[Corollary 6.11 and Remark 6.12]{HSS}. On categories one can also compute the first using the two-sided bar over $k$ and the second by imposing the $k$-linear relations on each tensor in the cyclic bar. All functors in the two formulas preserve colimits in each variable.
+
+For a complex with circle action ordinary cyclic homology is given by homotopy orbits. For an actual category $\T$ we use $\HN(\T/\QQ)=H(U(\T))^{hS^1}$ and $\HP(\T/\QQ)=H(U(\T))^{tS^1}$. We will not take a colimit-preserving extension of these last two invariants.
+
+\begin{proposition}\label{v:relcomp}
+For $Y\in\Nil$ there are natural equivalences
+\begin{equation}\label{v:relcyc}
+                    \KH(Y)=0,\qquad
+                    K(Y)\simeq \Sigma H(Y)_{hS^1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first follows from the truncating property of homotopy $K$-theory \cite[Proposition 3.14 and Corollary 3.5]{LTnil}. We construct the comparison for the second before passing to motives.
+
+The cyclotomic trace for a $\QQ$-linear category takes values in $\HN(-/\QQ)$. Indeed absolute topological Hochschild homology is rational, its finite cyclic Tate constructions vanish, and the description of $\TC$ in \cite{NScyc} gives the circle homotopy fixed points. The comparison with Hochschild homology over $\QQ$ follows directly by rationality. Composing with the map to $\HP$ gives a natural square
+\begin{equation}\label{v:square}
+\begin{array}{ccc}
+ K(\T)&\longrightarrow&\HN(\T/\QQ)\\
+ \downarrow&&\downarrow\\
+ \KH(\T)&\longrightarrow&\HP(\T/\QQ).
+\end{array}
+\end{equation}
+For the lower arrow use the realization on algebraic simplices, as in \cite{Ta}. Periodic cyclic homology is polynomial homotopy invariant over a characteristic zero field. One verification is to apply Hochschild Künneth and the mixed complex of the affine line. On each positive polynomial weight the differential $t^i\mapsto i t^{i-1}dt$ has a contracting inverse for the de Rham differential. Its tensor with any mixed complex contracts the corresponding part of the periodic complex, using the inverse periodicity parameter. The contraction on all weights is simultaneous and preserves Laurent series with a lower bound on the exponent after lowering that bound by one. Thus constants give an equivalence without any boundedness assumption on $\T$.
+
+Take vertical fibers in \eqref{v:square}, using the norm sequence on the right. This gives a transformation
+\[
+              \fib(K\to\KH)\longrightarrow\Sigma H_{hS^1}
+\]
+between two finitary localizing invariants. It therefore extends to a transformation on motives. Check it on $R(A,B)$. The upper horizontal arrow on the relative spectra is an equivalence by Dundas--Goodwillie--McCarthy \cite[Theorem 1.1.1]{Rask}. Relative periodic cyclic homology is zero by Goodwillie's nil-invariance theorem \cite[Theorems II.5.1 and IV.2.1]{GoodPer}, first comparing to degree zero and then reducing the nilpotent ideal. Both bottom terms of the relative square are therefore zero. This proves the comparison on the generators, hence on $\Nil$ by colimit preservation.
+\end{proof}
+
+For later use we record precisely how to evaluate classes in motives. For any $Y$ and any $\alpha\colon U(\C)\to Y$ there is a class
+\[
+                   [\alpha]_K\in\pi_0 K(U(\C^\op)\otimes Y).
+\]
+Use the map $\mathbf 1\to U(\C^\op)\otimes Y$ adjoint to $\alpha$, and apply $K$ to the unit class. The construction is natural also in $Y$ and in precomposition on the source, which acts by the dual morphism on the first tensor factor. At $Y=U(\T)$ it is exactly \eqref{v:corep} on $\pi_0$. For example this holds on the class of any object of $\C^\op\otimes\T$ by the description via the unit, and these generate. In particular the construction detects the original class when $Y=U(\T)$. For arbitrary $Y$ we only use naturality.
+
+\section{Nilpotence}\label{v:proof}
+
+Suppose still that $\operatorname{char}(k)=0$. We first show that the kernel of the natural map
+\begin{equation}\label{v:khmap}
+           K_0(\C^\op\otimes\C)\longrightarrow\KH_0(\C^\op\otimes\C)
+\end{equation}
+is contained in $\Hker_\C$. In fact apply the square \eqref{v:square} with the right side taken over $k$, using the scalar map from the absolute complex. The image of a class in this kernel vanishes in $\HP_0(\C^\op\otimes\C/k)$. The map to this group from $\HN_0$ is injective. This is the Hodge-to-de Rham degeneration theorem of Kaledin \cite[Theorem 1.1]{Ma} for the smooth proper category $\C^\op\otimes\C$. Equivalently multiplication by the periodicity variable is injective on negative cyclic homology by degeneration and convergence for bounded Hochschild complexes. Thus the class vanishes already in $\HN_0$.
+
+Under the identification
+\[
+   \HN_0(\C^\op\otimes\C/k)
+      =\Hom_{\operatorname{Mod}_k^{BS^1}}
+                        (H_k(U(\C)),H_k(U(\C)))
+\]
+the map on $K_0$ is the action of kernels used in the definition of $\Hker_\C$. To check this, a class of an object is obtained from the unit by an exact functor out of $\Perf(k)$. Trace takes the unit to the unit, so the comparison follows by naturality, Hochschild Künneth and duality. In particular $\Nker_\C\subset\Hker_\C$. Indeed if the class factors through $Y\in\Nil$ in motives, apply $\KH$ to the adjoint of the factorization. The middle object $U(\C^\op)\otimes Y$ has vanishing $\KH$ by Lemma~\ref{v:mult} and Proposition~\ref{v:relcomp}.
+
+\begin{lemma}\label{v:coeff}
+For each $Y\in\Nil$, every element of $\pi_j K(U(\C^\op)\otimes Y)$ is killed under precomposition by a sufficiently high power of $\Hker_\C$. If $d=\trdeg_\QQ k<\infty$ the power $d+1$ suffices, independently of $Y$ and $j$.
+\end{lemma}
+
+\begin{proof}
+Put $V=H(U(\C^\op))$ and $J=\fib(B_k\to k)$. By the relative calculation, the spectrum before taking $\pi_j$ identifies with
+\begin{equation}\label{v:orbits}
+                    \Sigma(V\otimes_{B_k}H(Y))_{hS^1}.
+\end{equation}
+The dual of an element of $\Hker_\C$ acts on $V$ by an endomorphism which is zero after base change to $k$, even with the circle action. This follows from \eqref{v:base} and preservation of duality. Each such endomorphism therefore factors through $J\otimes_{B_k} V\to V$. Using $B_k$-linearity it follows successively that a composite of $m$ such endomorphisms factors through
+\begin{equation}\label{v:power}
+                 J^{\otimes_{B_k}m}\otimes_{B_k}V\to V
+\end{equation}
+by the multiplication $J^{\otimes_{B_k}m}\to B_k$. All these statements hold in modules with circle action.
+
+Here $B_k$ is connective and $J$ is $1$-connective. For finite $d$, $B_k$ is also $d$-truncated by the Hochschild--Kostant--Rosenberg formula. For a field one can pass to the filtered colimit of smooth algebras over $\QQ$ and use $\dim_k\Omega^1_{k/\QQ}=d$. The multiplication map in \eqref{v:power} is then zero for $m>d$ by orthogonality in $B_k$-modules with circle action, whose $t$-structure is detected on underlying complexes. This proves the uniform assertion.
+
+Without the finite transcendence degree hypothesis, forget the action for the moment. The $B_k$-module $V$ is perfect by dualizability. Since the source in \eqref{v:power} is arbitrarily connective for $m$ large, \emph{every} map from $V$ to that source vanishes for $m\ge m_0$ for a common $m_0$. In particular the product acts by zero on the underlying $V$ and on the underlying tensor in \eqref{v:orbits}.
+
+Filter homotopy orbits by the skeleta of the bar construction for the circle. A block of $m_0$ factors acts by zero on the homotopy groups of each successive quotient, since these quotients use only the underlying object. It therefore lowers the image filtration on homotopy by at least one. Every element lies in some finite stage by commutation of homotopy groups with filtered colimits. Applying enough blocks proves the lemma, including when $H(Y)$ is unbounded below.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{v:nil}]
+Factor $a$ as $U(\C)\xrightarrow{\alpha}Y\to U(\C)$ with $Y\in\Nil$. Apply Lemma~\ref{v:coeff} to $[\alpha]_K$ and use naturality for the second map. This proves $a\,\Hker_\C^m=0$ in $K_0(\C^\op\otimes\C)$ with the asserted bound. For a finite list of $a$ in $\Nker_\C$ take the largest required $m$. Every word of length $m+1$ in the list vanishes.
+\end{proof}
+
+The same argument gives the assertion with $\Hker_\C$ replaced by the kernel of \eqref{v:khmap}. We have not shown that this last kernel equals $\Nker_\C$.
+
+\section{Lifting through the quotient}\label{v:lift}
+
+We return to a perfect field $k$ of exponential characteristic $c$, allowing positive characteristic. A finite sum $P$ of the generators in \eqref{v:gen} gives a connective endomorphism algebra $A$. Put
+\[
+                         L=\pi_0A/\rad(\pi_0 A).
+\]
+It is finite dimensional and separable over $k$.
+
+\begin{lemma}\label{v:lzero}
+For every finite-dimensional separable $k$-algebra $L$ one has
+\[
+               K_{-1}(\C^\op\otimes L)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Take the opposite of \eqref{v:loc} and tensor with $\Perf(L)$. The middle term $\D^\op\otimes L$ admits a bounded $t$-structure. Indeed it is the category of right $L$-objects in $\Ind(\D^\op)$ whose underlying object belongs to $\D^\op$. Free modules on compact objects are compact, and an $L$-object is a summand of the free one on its underlying object by the bimodule splitting of multiplication. The $t$-structure is detected on underlying objects. Thus the middle term has zero $K_{-1}$ by \cite[Theorem 1.1]{AGH}.
+
+The first term is a filtered union of perfect categories of connective algebras with finite-dimensional $\pi_0$, obtained using the finite sums of generators. Its $K_{-2}$ vanishes by the degree-zero calculation and nil-invariance of negative $K$-theory. Localization gives $K_{-1}(\SSS^\op\otimes L)=0$. Take the retract given by $F^\op$ and $G^\op$.
+\end{proof}
+
+\begin{lemma}\label{v:kill}
+The composite
+\[
+                R(A,L)\longrightarrow U(A)\longrightarrow U(\D)
+\]
+is zero in the homotopy category of motives.
+\end{lemma}
+\begin{proof}
+The functor $\Perf(A)\to\D$ is the object $P$ with its left $A$-action. Use the bounded $t$-structure on objects of $\D$ with left $A$-action. More explicitly the monad $A\otimes_k-$ on $\Ind(\D)$ preserves the connective part of the extended $t$-structure, so truncations of modules are formed on underlying objects and preserve the condition of belonging to $\D$. Each heart object has an ordinary $\pi_0 A$-action. Filter it by the images of the powers of the radical, which are formed as finite sums of images of endomorphisms. These filtrations have finite length, with quotients acted on through $L$. We obtain an equality in the Grothendieck group of functors $\Perf(A)\to\D$ expressing the given functor as an integral linear combination of functors factoring through extension of scalars to $L$. A cofiber sequence of functors induces a sum relation in motives by the split decomposition of the arrow category. Restriction to $R(A,L)$ now gives zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{v:lifting}]
+Apply $K(\C^\op\otimes-)$ to \eqref{v:loc}. The obstruction to lifting $[F]$ is the boundary
+\[
+             \partial[F]\in K_{-1}(\C^\op\otimes\PP).
+\]
+It comes from a class in $K_{-1}(\C^\op\otimes A)$ for some finite sum $P$, by commutation with filtered colimits. By Lemma~\ref{v:lzero} that class lifts to the relative group for $A\to L$ with coefficients in $\C^\op$.
+
+In positive characteristic this relative group vanishes after inverting $c$ by Corollary~\ref{y:dgm}. We can lift $[F]$ itself with those coefficients and apply $G$ to get the required identity.
+
+Assume characteristic zero. By \eqref{v:corep} and exactness, the relative class is a morphism
+\[
+                  \beta\colon U(\C)\longrightarrow\Sigma R(A,L).
+\]
+Lemma~\ref{v:kill} gives a lift $b$ of the natural map $\Sigma R(A,L)\to\Sigma U(\PP)$ through the boundary of \eqref{v:loc}. Writing $\delta\colon U(\SSS)\to\Sigma U(\PP)$ for this boundary, we have
+\[
+       b\colon \Sigma R(A,L)\longrightarrow U(\SSS),\qquad
+                    \delta b\beta=\delta U(F).
+\] Consequently $U(F)-b\beta$ lifts to $z_0\colon U(\C)\to U(\D)$. The composite with $U(Gq)$ is
+\[
+                  1-a,\qquad a=U(G)b\beta\in\Nker_\C .
+\]
+By Theorem~\ref{v:nil}, $a^n=0$ for some $n$. The corrected lift
+\[
+                     z=z_0(1+a+\cdots+a^{n-1})
+\]
+has the desired property. In particular all coefficients are integral.
+
+For the last assertion apply the same proof to the opposite localization and the opposite retraction. Taking opposites preserves the vanishing in \eqref{v:gen}. We obtain sections in motives for both projections $U(Gq)$ and $U((Gq)^\op)$ with $c$ inverted. Tensor these sections and apply $K$. This gives the stated surjectivity and in fact a splitting on spectra.
+\end{proof}
+
+\begin{remark}
+The same proof works for a section given by a class in $K_0(\C^\op\otimes\SSS)$ with $c$ inverted, provided its composition with $G$ is the identity class. Indeed one can take opposites of classes in the exact functor categories, and Lemma~\ref{v:lzero} uses only a retraction in motives. The nilpotent correction concerns the composite with $G$. It does not assert vanishing of the original boundary.
+\end{remark}
+
+\section{Geometricity}\label{v:apps}
+
+For a category $\D$ let $W(\D)\subset K_0(\D^\op\otimes\D)$ be generated by the contractions
+\[
+   R\Gamma\big(X,M\otimes_{\OO_X}N\big),\qquad
+ M\in\D^\op\otimes\Perf(X),\qquad N\in\Perf(X)\otimes\D ,
+\]
+for $X$ smooth projective over $k$. These contractions use the evaluation for $\Perf(X)$ with perfect duality on one factor. In particular they are available even for a nonproper $\D$.
+
+\begin{proof}[Proof of Theorem~\ref{v:stack}]
+The assumptions on the heart imply
+\[
+                 W(\D)=K_0(\D^\op\otimes\D)
+\]
+by \cite[Theorem B and \S7]{GL}, using the support filtration and its induced filtration on a Serre subquotient. Indeed each successive simple has division algebra finite over its center, and passing to the opposite category takes the opposite division algebras. By Theorem~\ref{v:lifting} a preimage of $[\Delta_\C]$ exists in this group. Apply $(Gq)^\op$ and $Gq$ to the two factors of each contraction. The result lies in $W(\C)$ by functoriality. Thus the diagonal class of $\C$ is the sum of classes of composites through smooth projective schemes. The integral diagonal criterion \cite[Theorem 2.1]{Int} proves geometricity.
+\end{proof}
+
+The same proof works under the hypotheses on the division algebras of \cite[Theorem B]{GL}, in particular allowing the iterated skew function fields there. Over a perfect field of positive characteristic one gets a factorization of a power of the characteristic times the diagonal class.
+
+\subsection{Quotient stacks}
+Suppose $\operatorname{char}(k)=0$. Let $H$ be a reductive algebraic group, $B$ a finitely generated commutative $k$-algebra with rational $H$-action and $\Lambda$ an equivariant associative $B$-algebra, finite as a $B$-module. Suppose $B^H$ is finite dimensional. On $\X=[\Spec B/H]$ consider the quotient
+\[
+ \SSS=D^{\db}_{\Coh}(\X,\Lambda)\big/\Perf(\X,\Lambda).
+\]
+Every smooth proper retract of $\SSS$ is geometric. Indeed the kernel is generated by $V\otimes_k\Lambda$ for finite-dimensional representations $V$ of $H$. They are compact by exactness of invariants and detect zero because representations are unions of finite-dimensional subrepresentations. Their higher extensions vanish. Their morphism spaces are the covariants
+\[
+                       (V^\vee\otimes W\otimes\Lambda)^H .
+\]
+These are finite over $B^H$ by finite generation of invariants applied to the ordinary commutative square-zero extension of $B$ by $V^\vee\otimes W\otimes\Lambda$. Apply Theorem~\ref{v:stack}. The proof also works with the bounded derived category of the ordinary abelian category of finite equivariant modules and its thick subcategory of projectives.
+
+For $H$ a split torus one obtains multigraded singularity categories. Only the component of weight zero in $B$ needs to be checked. The assertion includes gradings of both signs. The proof places no condition on the singularities of $B$ or on the injective dimension of $\Lambda$.
+
+\subsection{The finite length case}
+\begin{corollary}\label{v:points}
+Let $k$ be algebraically closed. In Theorem~\ref{v:lifting} assume that the heart of $\D$ is a length category with endomorphism field $k$ for each simple. Then $\C$ has the additive motive of a finite sum of points over $\ZZ[1/c]$. In characteristic zero it is geometric.
+\end{corollary}
+\begin{proof}
+The exterior products of pairs of simples generate $K_0(\D^\op\otimes\D)$. Indeed use the sum of copies of $\Perf(k)$ indexed by the pairs. The functor given by these objects generates up to summands and is fully faithful on the heart, by Künneth, the absence of negative maps and the scalar endomorphism hypothesis. Apply \cite[Theorem 1.3]{BLco}. Thus the identity class on $\C$ is a finite sum of exterior products with the indicated coefficients by Theorem~\ref{v:lifting}. Equivalently $\C$ is a retract of a finite sum of points for correspondences given by Grothendieck classes. Idempotents on such sums are ordinary matrices, and finite projective modules over $\ZZ[1/c]$ are free. This proves the assertion on additive motives. Apply \cite[Theorem 2.1]{Int} in characteristic zero.
+\end{proof}
+
+In particular take a finite-dimensional algebra graded by an arbitrary group, with finite-dimensional graded modules and maps of degree zero. The graded free modules and their internal translates satisfy \eqref{v:gen}. The bounded category has a length heart as in the corollary, so the conclusion holds for any smooth proper retract of the graded singularity category. For $\ZZ$-graded Iwanaga--Gorenstein algebras \cite[Theorem A]{Cuts} also proves that properness alone suffices for smoothness.
+
+Under Corollary~\ref{v:points}, for every linear category $\T$ one has, with $r=\rk_{\ZZ[1/c]}K_0(\C)[1/c]$,
+\[
+                  K(\C\otimes\T)[1/c]\simeq K(\T)[1/c]^{\oplus r}.
+\]
+Indeed tensor the inverse correspondences with the identity of $\T$. It follows that the $K(1)$-local tensor comparison with $\C$ is an equivalence at every auxiliary prime. Over $\CC$ the Bott cofiber with coefficients modulo $m>1$ is $(H\ZZ/m)^{\oplus r}$, using the computation for the field \cite{AH,Bl}. In the convention of \cite{Wei} the Quillen--Lichtenbaum dimension is zero.
+
+\section{A test over one finitely presented algebra}\label{v:ordinary}
+
+A further consequence of the proof is a test using ordinary algebras. They need not be commutative. The integer $n$ in the statement depends only on a resolution of the category.
+
+\begin{theorem}\label{v:single}
+Let $\C$ be smooth proper over a characteristic zero field. There exist a finitely presented ordinary associative $k$-algebra $R$, an integer $n\ge0$ and a class
+\[
+                      z\in K_n(\C\otimes R)
+\]
+with the following property. For $a\in R_\C$ one has
+\[
+                         az=0\quad\Longrightarrow\quad a\in\Nker_\C .
+\]
+In particular $\C$ is geometric if and only if there exists an integral sum $a$ of classes of composites through smooth projective schemes such that $az=z$.
+\end{theorem}
+\begin{proof}
+The resolution of \cite[Corollary 3.17]{LevS} used in Proposition~\ref{y:ls} gives a connective $k$-algebra $A$ and an equivalence
+\begin{equation}\label{v:shift}
+                         U(\C^\op)\simeq\Sigma^{-n} U(A).
+\end{equation}
+Indeed all intermediate categories of weight-bounded $\kappa$-compact objects admit countable sums of copies of a fixed object and the corresponding exact endofunctor. The cardinal is regular uncountable, and the weights of such a sum stay in the same interval. Their motives vanish by the Eilenberg swindle, leaving the final term of the resolution. If the width is zero one can simply use a generator in the weight heart, or use one further step.
+
+Let $R_0=\pi_0 A$. Use \eqref{v:shift} to send the diagonal to $K_n(\C\otimes A)$ and then reduce to a class $z_0\in K_n(\C\otimes R_0)$. If $az_0=0$, the coevaluation representing $a$ factors, after using \eqref{v:shift}, as
+\[
+        \mathbf1\longrightarrow U(\C)\otimes\Sigma^{-n}R(A,R_0)
+               \longrightarrow U(\C)\otimes U(\C^\op).
+\]
+Here the factorization follows by exactness and \eqref{v:corep} with source the unit. By duality $a$ itself factors through an object of $\Nil$, since the intervening term stays in $\Nil$ when tensored with $U(\C)$ by Lemma~\ref{v:mult}.
+
+Write $R_0$ as a filtered colimit of finitely presented algebras. The class $z_0$ lifts to a class $z$ at one such stage $R$. If $az=0$ then $az_0=0$ by naturality. For the last assertion apply the result to $1-a$. The finite geometric series makes $a$ invertible, so the identity belongs to the same two-sided ideal. Now apply the integral diagonal criterion \cite[Theorem 2.1]{Int}. The converse uses the identity itself.
+\end{proof}
+
+There is an analogous detection statement in positive characteristic with the characteristic inverted. In the proof the fiber of $K(\C\otimes A)\to K(\C\otimes R_0)$ then vanishes by Corollary~\ref{y:dgm}. Thus over any field, with exponential characteristic inverted, vanishing of $K_i(\C\otimes R)$ for every finitely presented associative algebra $R$ and every $i\ge0$ forces the identity correspondence to vanish. It suffices to use the single degree and algebra furnished by the proof.
+
+\begin{thebibliography}{AMMN}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[AH]{AH} B. Antieau and J. Heller, \href{https://arxiv.org/pdf/1709.01587\#page=5}{\emph{Some remarks on topological $K$-theory}}, Theorem 3.3, \arxiv{1709.01587}.
+\bibitem[BL]{BLco} R. Burklund and I. Levy, \bibpaper{2112.14723}{On the $K$-theory of regular coconnective rings}
+\bibitem[Bl]{Bl} A. Blanc, \bibpaper{1211.7360}{Topological K-theory of complex noncommutative spaces}
+\bibitem[Cu]{Cuts} \emph{Two cuts in a graded singularity category}, companion manuscript, preliminary version.
+\bibitem[GL]{GL} \emph{Geometricity by localization at simple objects}, companion manuscript, preliminary version.
+\bibitem[Go]{GoodPer} T. G. Goodwillie, \href{https://people.math.rochester.edu/faculty/doug/otherpapers/goodwillie-free.pdf}{\emph{Cyclic homology, derivations, and the free loopspace}}, Topology \textbf{24} (1985), 187--215.
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[LS]{LevS} I. Levy and V. Sosnilo, \bibpaper{2509.14774}{$c$-structures and trace methods beyond connective rings}
+\bibitem[LT]{LTnil} M. Land and G. Tamme, \bibpaper{1808.05559}{On the $K$-theory of pullbacks}
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[NS]{NScyc} T. Nikolaus and P. Scholze, \bibpaper{1707.01799}{On topological cyclic homology}
+\bibitem[Orl]{Orl} D. Orlov, \href{https://arxiv.org/abs/1402.7364}{Adv. Math. \textbf{302} (2016), 59--105}, \arxiv{1402.7364}.
+\bibitem[Ra]{Rask} S. Raskin, \href{https://arxiv.org/pdf/1807.06709\#page=1}{\emph{On the Dundas--Goodwillie--McCarthy theorem}}, Theorem 1.1.1, \arxiv{1807.06709}.
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\bibitem[We]{Wei} C. Wei, \bibpaper{2604.27373}{Noncommutative Quillen--Lichtenbaum conjecture}
+\end{thebibliography}
+\end{document}

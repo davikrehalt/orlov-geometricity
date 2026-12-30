@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Rows on two graded branches}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\W}{\mathcal W}
+\newcommand{\rad}{\operatorname{rad}}
+\title[Rows on two graded branches]{Rows on two graded branches}
+\hypersetup{pdftitle={Rows on two graded branches}}
+\date{}
+\thanks{Preliminary manuscript. We work in the setting of \cite{Cut}. The row construction develops the argument of \cite{LP,SO} for parameters of opposite nonzero degrees.}
+\begin{document}
+\begin{abstract}
+For a smooth category with two graded branches as in the preceding paper, we construct arbitrarily many disjoint intervals of paired positions on a single branch, with prescribed nonvanishing of a periodic test in each interval. The sum of the two parameter degrees is zero. This gives a row with suitable obstruction groups. To prove that the test is nonzero we use a filtration on maps out of the row. Its positive part is controlled by a polynomial operator even though the mapping complexes are unbounded in both directions.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+Use the category $\A$ and notation of \cite{Cut}. In particular $k$ is algebraically closed of characteristic zero. The functors $V_+,V_-$ take values in perfect modules over graded Laurent rings. On branch $\alpha\in\{+,-\}$ put
+\[
+                 D_\alpha=k[s_\alpha],\qquad
+                e_+=|s_+|=-m,\qquad e_-=|s_-|=m
+\]
+for a positive even integer $m$. A boundary object is an indecomposable meeting the branches. It has two lines of opposite attached signs $\alpha(-1)^d$ in the frames of \cite[Proposition 3.2]{Cut}, with $d$ the degree of the line. The lines of representatives up to shift have a linear order on each branch. Write $H(y,z)=\Ext^*_\A(y,z)$ and $T(y,z)$ for the kernel of restriction to the two branches. Its total dimension $\ell(y,z)$ is finite and $T^j(y,z)=T^{1-j}(z,y)^\vee$.
+
+A collection $P$ means a finite sum of boundary objects distinct up to shift with $\ell(P,P)=0$. We say $P$ meets both branches if $V_\alpha P\ne0$ for both $\alpha$. In this case we use
+\[
+ E=\End_\A(P),\qquad B=H^*E,\qquad N_y=\Map_\A(P,y),\qquad
+ \mathcal S=\big(\Mod^{\rm fg}(E)/\Perf(E)\big)^\natural,
+\]
+where $E$ denotes the mapping $E_1$-algebra, $\Mod^{\rm fg}$ uses right modules with finitely generated graded cohomology and $\natural$ denotes idempotent completion. Module categories and exact functors are understood as in \cite{HA}. The algebra $B$ is graded noetherian on both sides by the order description. All $N_y$ lie in $\Mod^{\rm fg}(E)$, by the same description and finiteness of the kernel, since $P$ meets both branches.
+
+\begin{mainthm}\label{gr:main}
+There exist collections meeting both branches. Every such collection can be enlarged by a boundary object outside $\thick(P)$. If successive positions $i,i+1$ on one branch are paired and
+\[
+                             w=1+d_i-d_{i+1}\ne0 ,
+\]
+there is a right $E$-module $N$ with graded endomorphisms $k[\zeta,\zeta^{-1}]$ in $\mathcal S$, where $|\zeta|=w$. The enlargement can be chosen with a line strictly between the two positions and with $\Ext^*_{\mathcal S}(N,N_y)\ne0$ for the added object $y$.
+\end{mainthm}
+
+\begin{mainthm}\label{gr:many}
+For any $n$ there is a collection meeting both branches containing $n$ members with disjoint intervals of this kind on one branch. No other positions of the collection lie in their interiors.
+\end{mainthm}
+
+The orders in \cite{LP,SO} have degree-zero parameters. Here a row resolution crosses a cut of the order with a nonzero degree correction. Moreover the terms computing maps from a row need not be locally finite in total degree on the first page. We give the filtration argument in full.
+\section{The degree at the cyclic transition}\label{gr:lift}
+Let $P$ meet both branches. The algebra $B$ consists of lower triangular matrices modulo $s_\alpha$ on each branch with paired diagonal entries equal modulo the respective parameters. This means that the actual entries are polynomial, with the entries strictly above the diagonal divisible by $s_\alpha$, and only the stated conditions on constant diagonal entries. The matrix unit in row $a$ and column $b$ has degree $d_a-d_b$. The pairing of positions is denoted by $\tau$.
+
+Write $W_i$ for the right row supported on the branch of $i$ with entries $D_\alpha$ through column $i$ and $s_\alpha D_\alpha$ strictly thereafter. Column $a$ starts in degree $-d_a$ before powers of the parameter. Use braces to add to degrees, so $N\{a\}=N[-a]$. Let $p_i$ be the paired diagonal projector for $i,\tau i$. Define
+\[
+ \begin{split}
+     \sigma i &= \text{cyclic predecessor of $\tau i$ on its own branch},\\
+     \delta_i &=d_{\tau i}-d_i+
+       \begin{cases}
+          e_{\alpha(\tau i)} &\text{if $\tau i$ is first on its branch},\\
+          0&\text{otherwise}.
+       \end{cases}
+ \end{split}
+\]
+Projection onto row $i$ gives
+\begin{equation}\label{gr:res}
+        0\longrightarrow W_{\sigma i}\{\delta_i\}
+          \longrightarrow p_iB\{-d_i\}\longrightarrow W_i\longrightarrow0 .
+\end{equation}
+Indeed the kernel is row $\tau i$ with diagonal entry in $s_{\alpha(\tau i)}D_{\alpha(\tau i)}$. If $\tau i$ is first, this multiplies the entire last row by the parameter.
+
+Fix $i_0$, put $W=W_{i_0}$ and write $i_p=\sigma^p i_0$. For the cycle of length $h$ put
+\[
+          a_p=\sum_{0\le j<p}\delta_{i_j},\qquad
+          w_p=p-a_p,\qquad w=w_h .
+\]
+We have $(-1)^{w_p}=\alpha(i_0)\alpha(i_p)$ by the attached signs. In particular $w$ is even. Summed over all cycles the weights $w$ add to the number of positions. Indeed the differences of degrees cancel, and the two additional terms are $-e_+-e_-=0$. Thus at least one cycle satisfies $w\ge h$. For the construction take any cycle with
+\begin{equation}\label{gr:cond}
+                 w\ge h\qquad\text{or}\qquad h=1,\quad w\ne0.
+\end{equation}
+
+\begin{lemma}\label{gr:ext}
+For $p>0$ the ordinary graded extension groups of rows are
+\[
+        \Ext^{p,*}_B(W,W_j)=
+          \begin{cases}
+             k\ \text{in internal degree }-a_p&i_p=j,\\
+             0 &i_p\ne j .
+          \end{cases}
+                  \qquad
+        \Ext^{p,*}_B(W,B)=0 .
+\]
+For any finitely generated graded $B$-module $L$, $\Ext^{p,*}_B(W,L)$ is finite-dimensional over $k$ for $p>0$.
+\end{lemma}
+\begin{proof}
+The $p$-th kernel is $W_{i_p}\{a_p\}$ by \eqref{gr:res}. Before the shift, maps from row $a$ to row $j$ on the same branch are scalars in $D_\alpha$ for $a\le j$ and in $s_\alpha D_\alpha$ otherwise, by passing to the Laurent matrices and comparing entries. Maps between branches are zero. Those extending to the preceding projective have scalars in $D_\alpha$ for $a<j$ and in $s_\alpha D_\alpha$ otherwise. Indeed one uses the column just after $a$, using column one multiplied by $s_\alpha$ when $a$ is last. This gives the first assertion.
+
+Maps from row $a$ to $B$ are columns on the same branch with entries in $s_\alpha D_\alpha$ through $a$ and $D_\alpha$ thereafter. Both paired diagonal constants have to vanish, since the input coordinates vary independently. All these maps extend, using the column just after $a$ with the same convention at the cyclic transition. The diagonal constant of a column of $B$ can be matched at its mate, which is ignored on restriction to the kernel row. This proves the second assertion.
+
+For the last assertion $B$ is finite over $k[s_+,s_-]/(s_+s_-)$. The finite projectives in the resolution show that the groups are finite modules over this ring. After inverting either parameter the algebra is a full Laurent matrix algebra on that branch and the row is projective or zero. Thus both parameters act nilpotently on each positive extension group.
+\end{proof}
+
+\begin{proposition}\label{gr:row}
+The row $W$ lifts to a right $E$-module $N$, unique up to equivalence. There is a map $\zeta\colon N\to N[w]$ with perfect fiber inducing zero on cohomology.
+\end{proposition}
+\begin{proof}
+In positive column $p$ the groups of self-extensions in Lemma~\ref{gr:ext} occur only at multiples of $h$, with total degree $(p/h)w$. This cannot equal two for $p\ge3$ by \eqref{gr:cond}. The lifting criterion of \cite[Lemma 6.1]{LP} gives existence. To recall the argument, realize the projectives $Q_p$ of the resolution by summands $\widetilde Q_p$ of shifted free modules. At step $p$ there is a quotient $W$ of the cohomology of the current object $X_p$ with kernel the $(p+1)$-st syzygy shifted by $[p]$. Start with $X_0=\widetilde Q_0$. Kill the displayed kernel by attaching the cofiber of $\widetilde Q_{p+1}[p]\to X_p$. The resulting extension of the next shifted syzygy by $W$ splits by dimension shifting and the vanishing in column $p+3$ of total degree two. The colimit realizes $W$.
+
+For any other lift, extend the chosen projection from $\widetilde Q_0$ into that lift through the successive cofibers. The obstruction at step $p$ is detected on cohomology by projectivity and factors through $W_{i_{p+1}}\{a_{p+1}-p\}$. If the branch is the same as that of $W$, the shift $a_{p+1}-p=1-w_{p+1}$ is odd and the available scalars have even degree. For different branches the row map is zero anyway. The resulting map on the colimit is an equivalence.
+
+Now take successive fibers $N_{p+1}$ of the projective surjections $\widetilde Q_p\to N_p$, starting with $N_0=N$. Then $H^*N_p=W_{i_p}\{a_p\}$ and uniqueness gives $N_h=N[-a_h]$ up to equivalence. The composite of the connecting maps $N\to N_h[h]$ gives the assertion.
+\end{proof}
+\section{Maps out of the row}\label{gr:fil}
+For $Z\in\Mod^{\rm fg}(E)$ let
+\[
+             D(Z)=\Map_E(N,Z),\qquad
+             U(Z)=\Ext^*_{\mathcal S}(N,Z).
+\]
+Precomposition with $\zeta$ acts in degree $w$. We regard $\zeta$ as a polynomial operator of bidegree $(h,-a_h)$ in the filtration below. Write $K=k[\zeta,\zeta^{-1}]$.
+
+\begin{lemma}\label{gr:conv}
+There is a separated exhaustive decreasing filtration on $H^*D(Z)$ with spectral sequence
+\begin{equation}\label{gr:spec}
+              \Ext_B^{p,q}(W,H^*Z)\ \Longrightarrow\
+                                     H^{p+q}D(Z).
+\end{equation}
+In each total degree the filtration has only finitely many nonzero graded pieces. Its first step $F^1$ is the kernel of the action on cohomology. The direct sum of the associated graded pieces in columns $p\ge1$ is finitely generated over $k[\zeta]$.
+\end{lemma}
+\begin{proof}
+Choose the tower of Proposition~\ref{gr:row} periodically after the first $h$ steps, using the equivalence $N_h\simeq N[-a_h]$. Filter $D(Z)$ by
+\[
+             D^p=\Map_E(N_p[p],Z),\qquad
+       D^{p+1}\longrightarrow D^p\longrightarrow
+                                  \Map_E(\widetilde Q_p[p],Z).
+\]
+The limit of $D^p$ vanishes because the successive maps $N_p[p]\to N_{p+1}[p+1]$ are zero on cohomology. The first page computes the projective resolution and gives \eqref{gr:spec} on the second page. The edge map is the action on cohomology, by projection from $Q_0$.
+
+We detail convergence. The finite quotients $D^0/D^p$ have finite-dimensional cohomology in each degree. Therefore their inverse systems of cohomology have vanishing first derived limit and $H^*D(Z)$ is their inverse limit. In particular the kernel filtration of these projections is separated. In a fixed column and degree, permanent cycles are exactly the classes lifting through every finite quotient farther to the right, modulo the boundaries from the preceding columns. Indeed for the quotient tower starting at that column the possible lifts of a given class form affine subspaces in finite-dimensional spaces. If all are nonempty, their images in each fixed stage stabilize, giving compatible lifts to the limit. The boundaries from earlier columns are tested by the single finite quotient to the left of the column, by the exact sequence of the filtration. This identifies the limiting terms with the graded pieces of the kernel filtration.
+
+Periodicity gives $D^{p+h}[w]\simeq D^p$ compatibly with the towers. Inclusion in the original filtration gives the action by precomposition with $\zeta$, raising the filtration by $h$. On the second page it identifies positive columns with their translates by $(h,-a_h)$, by dimension shifting. Thus the direct sum in positive columns is finite over $k[\zeta]$ on that page by Lemma~\ref{gr:ext}. Since $w\ne0$, only finitely many columns occur on each total diagonal there. Together with separation this proves finiteness of the filtration in each degree. Finally permanent cycles and eventual boundaries in positive columns are $k[\zeta]$-submodules of the second page in those columns, including boundaries coming from column zero. Their subquotient is finitely generated by noetherianity.
+\end{proof}
+
+\begin{proposition}\label{gr:sing}
+We have
+\[
+             U(Z)=H^*D(Z)[\zeta^{-1}],\qquad
+             \Ext^*_{\mathcal S}(N,N)=K .
+\]
+If $U(Z)=0$, the kernel of $H^*D(Z)\to\Hom_B^*(W,H^*Z)$ is finite-dimensional over $k$. The map
+\[
+                   \Ext^*_E(N,N)\longrightarrow K
+\]
+has image $k[\zeta]$. Its kernel maps isomorphically on cohomology to the scalars $s_\alpha D_\alpha\subset\End^*_B(W)$, on the branch of $i_0$.
+\end{proposition}
+\begin{proof}
+By Lemmas~\ref{gr:ext} and \ref{gr:conv}, maps from $N$ to $E$ are calculated on cohomology. Precomposition by $\zeta$ acts by zero on them. Thus the colimit under precomposition kills maps into any perfect module. It kills also the coend of maps through perfect modules since colimits commute with this coend. In the quotient the operator is already invertible by Proposition~\ref{gr:row}. The formula for $U$ follows by the cofiber sequence for maps in a quotient, as in \cite[Proposition 2.1]{Cut}. When $U=0$ each class is killed by a power of $\zeta$. The same is true on the associated graded, so by Lemma~\ref{gr:conv} its positive part is finite-dimensional. That lemma now gives the kernel assertion.
+
+Take $Z=N$. Every second-page term has even total degree. In column zero we have $D_\alpha$, and in the positive columns there is one class in bidegree $(nh,-na_h)$ for every $n\ge1$. The powers $\zeta^n$ represent these classes. Indeed on the second page the translation of the identity to column $h$ is its dimension shift, the projection of the identity of the syzygy modulo maps through the preceding projective. This is nonzero by the row calculation. Further translations are isomorphisms in positive columns. Thus $F^1$ has basis the positive powers of $\zeta$, since $w\ne0$.
+
+The scalars $s_\alpha D_\alpha$ in column zero all lift through a finite sum of shifted free modules. In fact multiply the column of maps into $B$ from Lemma~\ref{gr:ext} by the row of maps out of $B$. The resulting scalars are exactly $s_\alpha D_\alpha$, and both factors lift. These lifts vanish upon inverting $\zeta$. The powers of $\zeta$ including the identity stay independent. This proves the remaining assertions.
+\end{proof}
+
+\begin{corollary}\label{gr:nonzero}
+The test $y\mapsto U(N_y)$ on $\A$ is nonzero.
+\end{corollary}
+\begin{proof}
+Suppose it vanishes on the generator $g$ of \cite{Cut}. Then $H^*D(N_g)$ is finitely generated over the graded endomorphism algebra of $g$. Indeed it maps with finite-dimensional kernel to $\Hom_B^*(W,H^*N_g)$ by Proposition~\ref{gr:sing}. This last group embeds into the maps out of $Q_0$, hence into a finite sum of shifts of $H(P,g)$. The latter is finitely generated since $P$ is in the thick closure of $g$ and $H(g,g)$ is graded noetherian. The same holds for submodules.
+
+By smoothness and \cite[Theorem A and \S3]{Cut}, the left module
+\[
+                         y\longmapsto D(N_y)
+\]
+is perfect, hence represented by maps out of some $x\in\A$. On $P$ this gives the graded left $B$-module
+\[
+                          H(x,P)=\Hom_B^*(W,B).
+\]
+After inverting the parameter on the branch of $i_0$ it is one full column, and on the other branch it is zero. But localizing $H(x,P)$ gives all maps from the lines of $x$ to those of $P$ on the corresponding branch by \cite[Proposition 3.2]{Cut}. Indeed $T$ is killed on localization since it is finite-dimensional and the parameter degree is nonzero. We obtain a single line in total, contrary to the paired positions for every object. This proves the assertion.
+\end{proof}
+\section{Enlarging a collection}\label{gr:test}
+
+For a position $a$ of a boundary object distinct up to shift from the members of $P$, let $j(a)$ denote the position of $P$ immediately before it on its branch, cyclically. Put $d'_a=d_a$, adding $e_{\alpha(a)}$ if $a$ precedes the first position of $P$ on that branch.
+
+\begin{lemma}\label{gr:rank}
+For $y$ indecomposable with $\ell(P,y)=0$, the graded $K$-space $U(N_y)$ has rank at most one in each parity. If nonzero, $y$ is a boundary object outside $\thick(P)$ and some $j(a)$ lies on the chosen cycle.
+\end{lemma}
+\begin{proof}
+If $y$ misses both branches then $N_y=0$. A member of $\thick(P)$ gives a perfect $E$-module. In the remaining case the order and injectivity give
+\begin{equation}\label{gr:tworows}
+                        H^*N_y=\bigoplus_a W_{j(a)}\{d'_a\}.
+\end{equation}
+In positive column $p$ on the second page of \eqref{gr:spec}, line $a$ contributes one term of total degree $w_p+d'_a$ when $i_p=j(a)$, and nothing otherwise. Each contributing line therefore contributes at most once over any $|w|$ consecutive total degrees in positive columns. Its parity sign is
+\[
+                   (-1)^{w_p+d'_a}=\alpha(i_0)\alpha(a)(-1)^{d_a}.
+\]
+The two signs are opposite. After multiplication by $\zeta$ any finite set of classes lies in positive filtration. Applying the bound to a common stage in the colimit of Proposition~\ref{gr:sing}, with any $|w|$ consecutive degrees as representatives, proves the assertions.
+\end{proof}
+
+We will use the inequality for $c=\cofib(x\xrightarrow{f}z)$ with $f$ zero on both branches,
+\begin{equation}\label{gr:ell}
+          \ell(b,c)\le\ell(b,x)+\ell(b,z)-\dim_k\im H(b,f).
+\end{equation}
+Indeed the cohomology sequence for $H(b,c)$ is an extension of the shifted kernel by the cokernel. On the branches the corresponding sequence is split, with the full end spaces in place of kernel and cokernel. Restriction and the kernel inequality give \eqref{gr:ell} since the image of $H(b,f)$ is in $T(b,z)$. In particular when $\ell(P,P)=0$ one can achieve $\ell(P,y)=0$ by successive cofibers of maps from shifts of $P$ with zero restrictions. At each step a nonzero element of $T(P,y)$ decreases the dimension, by testing the identity.
+
+\begin{proof}[Proof of Theorem~\ref{gr:main}]
+For a collection meeting both branches take $r(y)=\rk_K U(N_y)$ for a cycle as in \eqref{gr:cond}. Such cycles exist by the weight sum. If $i,i+1$ are as in the theorem, the cycle consisting of $i$ has weight $1+d_i-d_{i+1}$ and may be chosen. To start from the empty collection use rank on the first branch. If the initial collection misses the other branch use rank on that branch to add a member meeting it. In each instance the test vanishes on $\thick(P)$, is nonzero somewhere and has rank at most one per parity on indecomposables with $\ell(P,y)=0$. For the row test this uses Corollary~\ref{gr:nonzero} and Lemma~\ref{gr:rank}. Thus by \eqref{gr:ell} there exist indecomposables with $\ell(P,y)=0$ and $r(y)>0$.
+
+Among them minimize $\ell(g,y)/r(y)$. The rank is one or two and $y$ is a boundary object. By \cite[Theorem B]{Cut} the minimizers form a finite set up to shift. Write $b$ for a sum of representatives and among those minimizers choose $y$ minimizing $\ell(b,y)/r(y)$.
+
+If $\ell(y,y)>0$, duality gives a nonzero $f\in T^a(y,y)$ of even degree. It is nilpotent by finite total dimension of the kernel when $a\ne0$, and by locality of the finite-dimensional degree-zero endomorphism ring when $a=0$. Its action on the test vanishes, as a nilpotent even homogeneous map on at most one Laurent line in each parity. For $c=\cofib(y\xrightarrow f y[a])$ we get
+\[
+          r(c)=2r(y),\quad \ell(P,c)=0,\quad
+          \ell(g,c)\le2\ell(g,y),\quad
+          \ell(b,c)<2\ell(b,y).
+\]
+The strict inequality uses the summand of $b$ corresponding to $y$ in \eqref{gr:ell}. Every positive-rank indecomposable summand of $c$ must attain the first minimum. Now the last inequality contradicts the second minimum. Thus $\ell(y,y)=0$, and duality gives $\ell(y,P)=0$. Lemma~\ref{gr:rank} gives the specified gap in the one-position case.
+\end{proof}
+\section{Disjoint intervals}\label{gr:interval}
+
+We give the argument to specify where the degree corrections enter. Use the pairing $e$ of \cite[Proposition 5.1]{Cut}, whose matrices have uniformly bounded rank over $k$. Between distinct members of a collection its value is the signed count of entries from earlier to later lines on each branch, with sign $(-1)^{d_b-d_a}$ for the entry from $a$ to $b$. On the diagonal it is zero for a pair on one branch and one for a pair on different branches.
+
+\begin{lemma}\label{gr:join}
+Let $p,q=p+1$ be adjacent positions on a branch in a collection, belonging to distinct members $x,y$. Write $r=\tau p$, $t=\tau q$ and let $r^-$ be the cyclic predecessor of $r$ on its own branch. Suppose $t\ne\sigma(r^-)$. Use the single primitive entry $f$ from $p$ to $q$ of degree $a=d_q-d_p$. Then
+\[
+                           c=\cofib(x\xrightarrow f y[a])
+\]
+is a boundary object distinct up to shift from the members of the collection with $\ell(P,c)=\ell(c,c)=0$. Its positions lie in the cyclic gaps after $r^-$ and $t$. If $r$ is not first on its branch and $t$ is not last on its branch, the degrees of the new lines in these gaps are $d_r-1,d_t-a$ whenever both gaps are interior. Two such operations have zero kernel on maps between the results if the two positions of the second result avoid the gap after the first $p$.
+\end{lemma}
+\begin{proof}
+The calculation uses only occupied branches. In $H(P,x)\to H(P,y[a])$ the image is row $q$ with its diagonal divisible by the parameter, since projection onto row $p$ is surjective and $q=p+1$. The kernel is row $r$ with diagonal divisible by the parameter, and the cokernel is row $t$ by projection. Each embeds in the corresponding kernel or cokernel after passage to Laurent matrices. Thus $\ell(P,c)=0$. The sequence for $H(P,c)$ has submodule $W_t\{d_t-a\}$ and quotient $W_{r^-}\{d_r-1\}$, with the extra degree $e_{\alpha(r)}$ in the quotient if $r$ is first. It splits by Lemma~\ref{gr:ext} since $t\ne\sigma(r^-)$. That calculation of extensions applies to every cycle without \eqref{gr:cond}.
+
+Two lines survive in the cofiber, hence belong to one indecomposable. Any other summand would have no maps from $P$ and would lie in $\thick(P)$, so is zero. The two rows are nonprojective by the positive self-extensions in Lemma~\ref{gr:ext}, so $c$ is distinct up to shift from the members. The positions follow by \eqref{gr:tworows}. Indeed the rows are indecomposable with degree-zero endomorphisms $k$, and the scalar description in the proof of Lemma~\ref{gr:ext} distinguishes the cuts up to shift. A row has no nontrivial period.
+
+For an object $z$ distinct up to shift from the members, with $\ell(P,z)=0$ and no line in the gap from $p$ to $q$, the image of
+\[
+                            H(y[a],z)\longrightarrow H(x,z)
+\]
+is the whole direct summand of entries from $p$. Indeed the exponents from $p$ and $q$ to each target are identical. Thus the cokernel still embeds after passage to Laurent matrices, and the same holds for the kernel. This gives $\ell(c,z)=0$. Apply this first to $z=c$, since neither $r^-$ nor $t$ is $p$, and then to the second result in the statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gr:many}]
+Use Theorem~\ref{gr:main} repeatedly to obtain an infinite sequence with all finite subsets collections. Pass to an infinite subsequence of fixed branch type and then of fixed relative order of any two pairs of positions, by the infinite Ramsey theorem. This uses only finitely many colors.
+
+Suppose first that all pairs are on one branch. In order of first positions they are disjoint, nested or alternating. Shift the first positions to even degree. In the alternating case the matrix of $e$ has ones above the diagonal, minus ones below, and zero diagonal. For even size it is nonsingular, as subtraction of successive rows shows. This contradicts bounded rank. In the nested case take an arbitrarily large finite subcollection with positions
+\[
+                        a_1<\dots<a_l<b_l<\dots<b_1.
+\]
+Join $p=a_i,q=a_{i+1}$ by Lemma~\ref{gr:join}. Here $r^-=t=b_{i+1}$ and $\sigma(t)=a_i$. Both resulting positions lie in the gap after $b_{i+1}$. Taking alternate interior indices gives as many disjoint pairs as desired. Keep just the resulting objects.
+
+If all pairs join the branches, shift the positions to even degree. If the orders agree the matrix of $e$ has diagonal one, entries two above the diagonal and zero below, again impossible in unbounded size. For opposite orders write $a_1<\dots<a_l$ and $b_l<\dots<b_1$ on their respective branches. The same join of consecutive first positions works, with $r^-=t=b_{i+1}$ and $\sigma(t)=a_i$. This gives disjoint pairs on the other branch.
+
+We now have arbitrarily large disjoint collections on one branch. If there are not already arbitrarily many pairs of degree difference different from one, retain arbitrarily many pairs of difference one, and write $a_i<b_i<a_{i+1}$ for their positions. Join $p=b_i,q=a_{i+1}$ at interior indices, with $3\le i\le l-2$. Then $r^-=b_{i-1}$ and $\sigma(r^-)=b_{i-2}\ne b_{i+1}=t$. The new positions are just before $a_i$ and just after $b_{i+1}$ with respect to the original collection. Their degree difference is
+\[
+                  (d_{b_{i+1}}-d_{a_{i+1}})+(d_{b_i}-d_{a_i})+1=3 .
+\]
+Keeping indices spaced by three gives disjoint intervals with zero kernels in all directions. Only interior gaps were used, so no parameter degree enters the difference.
+
+Finally add a member meeting the other branch by the rank minimization in Section~\ref{gr:test}. At most one extra position lies in the interiors of the chosen intervals. Start with $n+1$ pairs and discard a pair containing such a position if necessary.
+\end{proof}
+\begin{thebibliography}{Cut}
+\bibitem[Cut]{Cut} \emph{Cutting at a periodic object in dimension one}, preliminary manuscript 68.
+\bibitem[LP]{LP} \emph{Excluding a logarithmic point}, preliminary manuscript 51.
+\bibitem[SO]{SO} \emph{Spherical objects in Calabi--Yau dimension one}, preliminary manuscript 52.
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\end{thebibliography}
+\end{document}

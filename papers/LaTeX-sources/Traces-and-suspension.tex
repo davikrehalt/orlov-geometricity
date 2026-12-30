@@ -1,0 +1,673 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Hochschild traces and suspension}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Thick}{\operatorname{thick}}
+\newcommand{\Ddim}{\operatorname{Ddim}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\Zcal}{\mathcal Z}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\Scal}{\mathcal S}
+\newcommand{\diagdim}{\operatorname{Ddim}}
+\newcommand{\fg}{\mathrm{fg}}
+\newcommand{\hh}{\mathrm h}
+\newcommand{\hc}{\mathrm h}
+\newcommand{\ext}{\mathrm{ex}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\aug}{\mathrm{aug}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\suppfin}{\mathrm{fin}}
+\newcommand{\Funlin}{\operatorname{Fun}_k}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\perf}{\mathrm{perf}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Trs}{\operatorname{Tr}}
+\newcommand{\HHt}{\mathrm{THH}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Del}{\mathcal P}
+\newcommand{\AR}{\mathrm{AR}}
+\title[Hochschild traces and suspension]{Hochschild traces and suspension\\ in arbitrary characteristic}
+\hypersetup{pdftitle={Hochschild traces and suspension in arbitrary characteristic}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+For a smooth proper linear stable category over a field, the first $i+1$ levels of the cyclic bar construction have zero image in Hochschild homology of degree $i>0$. This gives a lower bound for the diagonal dimension. We prove a stronger assertion using the Postnikov filtration, with no restriction on the characteristic. The argument uses polynomial invariance, the two resolutions of a simple functor given by an Auslander--Reiten triangle, and specialization of a localization sequence for the suspension maps. We also establish dévissage for jointly nilpotent operators with smooth proper coefficients.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $k$ be a field. Write $\C$ for a small idempotent-complete smooth proper $k$-linear stable $\infty$-category. We use homological indexing, with $[1]=\Sigma$. In particular
+\[
+            \pi_d\Map_\C(x,y)=\Hom_{\hc\C}(x[d],y).
+\]
+Unless indicated otherwise, Hochschild homology is over $k$. An algebra over $k$ means an $E_1$-algebra in $\Mod_k$. For the algebra $E=\Map_\C(x,x)$ of endomorphisms let $\HH_{\le n}(E)$ denote the realization through simplicial degree $n$ of its cyclic bar construction. Its homotopy groups involve \emph{all} internal degrees.
+
+\begin{mainthm}\label{ts:bar}
+For $i>0$ and $0\le n\le i$, the map
+\[
+         \pi_i\HH_{\le n}(E)\longrightarrow\HH_i(E)
+                      \longrightarrow\HH_i(\C)
+\]
+is zero. In particular $\HH_i(\C)\ne0$ for $i>0$ implies $\Ddim(\C)\ge i+1$.
+\end{mainthm}
+
+This was proved in characteristic zero in \cite[Theorem B]{Frob} by reduction to fields of large positive characteristic. We use polynomial invariance \cite[Theorems A and B]{PolInt} and work in the given characteristic. We obtain a statement on the whole Postnikov filtration. For a category $\T$ enriched in $\Mod_k$, give each mapping object its decreasing filtration by $\tau_{\ge w}$. The tensor product of filtrations is convolution. Apply the cyclic bar construction in filtered $k$-modules and write $F^w\HH(\T)$ for step $w$.
+
+\begin{mainthm}\label{ts:post}
+For any small enriched category $\T$ and $k$-linear functor $\T\to\C$, the composite
+\[
+                 \pi_i F^0\HH(\T)\longrightarrow \HH_i(\C)
+\]
+is zero for $i>0$. In particular any map from a connective algebra to the endomorphisms of an object has zero effect on positive Hochschild homology in $\C$.
+\end{mainthm}
+
+The essential case of Theorem~\ref{ts:post} is $\T=\C$ with the identity functor. The rest follows by functoriality of the filtration. For Theorem~\ref{ts:bar} we take $\T$ to have one object with endomorphism algebra $E$. When $x$ generates, the map $\HH(E)\to\HH(\C)$ is an equivalence. The corresponding map on $F^0$ need not be an equivalence. We compute the difference for the quiver $1\to 2$ in \S\ref{ts:degree}. There we also show that over an algebraically closed field the image of the whole $F^0\HH(\C)$ on homotopy is precisely the linear span of the characters of objects, in degree zero.
+
+An independent short consequence of polynomial invariance concerns the trace on zero-simplices. Let $\Nil_{\boldsymbol d}(\C)$ consist of objects $x$ with a list of maps $f_j\colon x[d_j]\to x$, $1\le j\le m$, subject to joint nilpotence. Here $d_j\ge0$, no commutation relations are imposed and a word denotes a composite using the required shifts. Joint nilpotence means that all sufficiently long words vanish in the homotopy category. We use the category of such actions, so morphisms include the homotopies intertwining the actions.
+
+\begin{mainthm}\label{ts:nil}
+Giving all the operators the value zero induces an equivalence of nonconnective $K$-theory spectra
+\[
+                        K(\C)\xrightarrow{\sim}K(\Nil_{\boldsymbol d}(\C)).
+\]
+For $f\colon x[d]\to x$ with $d>0$, or $d=0$ and $f$ nilpotent, one has
+\[
+                   \Tr_x(f)=0\quad\text{in }\HH_d(\C).
+\]
+The analogous assertion holds in absolute topological Hochschild homology.
+\end{mainthm}
+
+\subsection{Outline of the proof of Theorem~\ref{ts:post}}
+After passage to an algebraic closure put $B=\tau_{\ge0}\C$ and $A=\pi_0\C$, on a set of representatives indicated in \S\ref{ts:setup}. There is a functor $j\colon\Perf(A)\to\Perf(B)$ taking a representable to the corresponding discrete module. Its composite with the evaluation $\Perf(B)\to\C$ is zero. We prove the factorization
+\[
+  F^0\HH(\C)\longrightarrow
+           \cofib\big(\HH(A)\xrightarrow{j_*}\HH(B)\big)
+                       \longrightarrow \HH(\C)
+\]
+using a graded localization sequence. On the middle term we use the boundary into $\HH(A)$ and a deformation of the \emph{pair} of functors. The deformation is obtained by adjoining tensor generators to $B$ and $A$. A length-one calculation reduces the obstruction to a simple functor on each side.
+
+On $B$, the simple has a resolution of length two. On $A$ the corresponding resolution continues, with the term in position $3q$ given by the original object shifted by $-q$. At this point we use that it suffices to prove vanishing in degrees divisible by three and at least nine, by taking external powers. The shift test in \S\ref{ts:lift} then gives exactly the vanishing needed on the $A$ side. All deformations of actions take place on finite sets of objects.
+
+\section{Dévissage of actions}\label{ts:actions}
+
+We record the input of \cite[Theorem B]{PolInt}. For any small idempotent-complete $k$-linear stable category $\D$ one has
+\begin{equation}\label{ts:poly}
+ K(\D)\simeq K(\D[\lambda])\quad\Longrightarrow\quad
+ K(\C\otimes\D)\simeq K(\C\otimes\D[\lambda]),
+\end{equation}
+where the maps are extension by constants and $\D[\lambda]=\D\otimes\Perf(k[\lambda])$. Here and below unmarked tensor products of categories are over $k$. We need the assertion for $\D$ which can have unbounded mapping complexes.
+
+\subsection{Modules with prescribed support}
+Let $B$ be a connective $E_1$-algebra in $\Mod_k$ with each $\pi_iB$ finite dimensional, $N$ a connective $B$-bimodule with the same finiteness property. Write
+\[
+         R=T_B N=\bigoplus_{j\ge0}N^{\otimes_B j},
+                    \qquad L=\pi_0 B/\rad(\pi_0 B).
+\]
+We include $N=0$. Let $\mathfrak a=\ker(\pi_0 R\to L)$, using the projection onto length zero. Define $\D(R)$ as the category of left $R$-modules perfect over $k$ whose homotopy is killed by a power of $\mathfrak a$. Equivalently $\D(R)$ is the thick subcategory of left modules generated by $L$, by Postnikov truncation and the $\mathfrak a$-filtration. In this notation the augmentation is understood.
+
+\begin{lemma}\label{ts:dt}
+The scalar extension functor identifies $\D(R)[\lambda]$ with the full subcategory of left $R[\lambda]$-modules perfect over $k[\lambda]$ with homotopy killed by a power of $\mathfrak a$. One has $K(\D(R))\simeq K(\D(R)[\lambda])$ by constants.
+\end{lemma}
+\begin{proof}
+First $L$ admits approximations as an $R$-module by finite cell modules to arbitrarily high connectivity. For $B$ this holds for every bounded below module with degreewise finite homotopy, by successively covering the bottom group with a finite free module and taking a cofiber. It holds in particular for $L$ and $N\otimes_B L$, the latter by the two-sided bar construction. Its term in simplicial degree $s$ is connective, degreewise finite and contributes in degrees at least $s$ after normalization and suspension. Now use the cofiber sequence
+\[
+        R\otimes_B N\otimes_B L\longrightarrow
+                 R\otimes_B L\longrightarrow L.
+\]
+This is the decomposition by tensor length, since $N$ acts by zero on $L$. The first two terms admit the required approximations by extension of scalars. For the cofiber, a map from a finite cell approximation to the first term lifts to a sufficiently accurate approximation to the second term by the finite bound on the cell degrees of the source.
+
+It follows that the formation of $\Map_R(L,L)$ commutes with polynomial extension. In each fixed degree one uses a sufficiently accurate finite approximation of the source since the target is discrete, both before and after extension. This gives full faithfulness on the thick subcategory. Its image is generated by $L[\lambda]$. To see that it has the asserted description, filter the homotopy modules by powers of $\mathfrak a$ and use the Postnikov filtration. Each quotient is finite over $k[\lambda]$ and a module over $L[\lambda]$. Such modules are perfect over $L[\lambda]$ since a polynomial algebra in one central variable over a semisimple artinian ring is regular noetherian. Conversely the conditions are thick.
+
+The bounded $t$-structures on these two subcategories have noetherian hearts, as one sees by restriction of scalars to $k$ and $k[\lambda]$. In the hearts the modules acted on through $L$ and $L[\lambda]$ respectively are closed under subobjects and quotients and give finite filtrations. Apply the theorem of the heart, vanishing of negative groups for noetherian hearts \cite{BaK,AGH}, and Quillen dévissage and homotopy invariance \cite{Qu}. The assertion reduces to $K(L)\simeq K(L[\lambda])$.
+\end{proof}
+
+The same statements hold with several objects, provided the object set is finite. One takes the endomorphism algebra of their sum. For a prescribed set of objects, matrices below are interpreted with their object idempotents.
+
+\subsection{Coefficients}
+Let
+\[
+                     \D_\C(R)=\C\otimes\D(R).
+\]
+It embeds fully faithfully into the exact functors $\Perf(R)\to\C$ by the action of a left module on perfect right modules. Indeed there is an equivalence
+\[
+ \C\otimes\Fun_k(\Perf(R),\Perf(k))\simeq\Fun_k(\Perf(R),\C)
+\]
+by duality for $\C$. On the left $\Fun_k(\Perf(R),\Perf(k))$ is the category of left modules perfect over $k$. Full faithfulness persists under tensor product, by testing on exterior products and then passing to their thick closure.
+
+The image consists of the actions such that applying $\Map_\C(g,-)$ to the output gives an object of $\D(R)$, for a generator $g$ of $\C$. Indeed the condition is then true for every compact test object, and a finite construction of the diagonal of $\C$ from exterior products reconstructs the functor from these evaluations using cones and summands. Necessity follows by properness. Likewise $\D_\C(R)[\lambda]$ is identified with the actions on objects of $\C[\lambda]$ for which the same evaluation with coefficients in $k[\lambda]$ gives an object of the subcategory of Lemma~\ref{ts:dt}. This follows by applying the same duality to $\C\otimes\Perf(k[\lambda])$ as target, with $\C$ as the dualizable factor.
+
+\begin{proposition}\label{ts:contract}
+Restriction of actions along $R\to B$ and $B\to R$ gives mutually inverse equivalences
+\[
+                         K(\D_\C(B))\simeq K(\D_\C(R)).
+\]
+
+\end{proposition}
+\begin{proof}
+The action scaled by $\lambda^j$ on tensors of length $j$ defines a functor $\D(R)\to\D(R)[\lambda]$. Indeed the underlying module is extended by constants, and the nilpotence condition persists since $\mathfrak a$ is homogeneous. At $\lambda=1$ this is the identity and at $\lambda=0$ it is the composite through $\D(B)$. Apply $\C\otimes-$ and $K$. The two evaluations are homotopic by Lemma~\ref{ts:dt} and \eqref{ts:poly}, since both are inverses to constants. The other composite is the identity already on categories.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ts:nil}]
+Take $B=k$ and $N=\bigoplus_j k[d_j]$. An action of $T_k N$ consists of the indicated operators, by the universal property of the tensor algebra. The condition imposed on $\pi_*\Map_\C(g,x)$ is precisely joint nilpotence of the operators of degree zero there. It is equivalent to joint nilpotence on $x$. In fact, a word with sufficiently many letters of positive degree vanishes by properness, which bounds $\pi_*\Map(x,x)$. For words of degree zero, the condition implies that every block of sufficiently many letters induces zero on $\pi_*\Map(g,-)$. A composite of a fixed number of such maps is zero by strong generation. To recall the argument, a map vanishing on maps from shifts of $g$ kills maps from any sum of such shifts. For an extension it factors, after precomposition from the extension, through the quotient once it kills the subobject. Induction on the generation length, allowing summands, proves the assertion. In a long word with boundedly many letters of positive degree there is a long consecutive block of degree zero. The reverse implication is immediate. Proposition~\ref{ts:contract} proves the first assertion.
+
+For a single operator, the associated functor $\Perf(T_k k[d])\to\C$ therefore has the same $K_0$-class in the functor category as its value with the operator set to zero. In particular the two functors induce the same map on every additive invariant. Indeed a cofiber sequence of exact functors gives the sum relation by the split decomposition of the arrow category. Apply this to the class of the free generator in the zero-simplices of Hochschild homology. Its two images are $\Tr_x(f)$ and zero. For absolute topological Hochschild homology the same proof uses the element of the mapping spectrum on zero-simplices.
+\end{proof}
+
+\begin{remark}
+There is a useful version for a proper connective algebra $R$ with a polynomial homotopy from the identity to a factorization through its semisimple quotient $L$. In this case $\D(R)$ consists of all left modules perfect over $k$. Apply Lemma~\ref{ts:dt} with $B=R$, $N=0$ to see that the homotopy acts on $\D(R)$ with values in $\D(R)[\lambda]$. It follows that every functor $\Perf(R)\to\C$ has the same class as one through $\Perf(L)$, with the factorization prescribed by the homotopy. In particular this applies to finite-dimensional nonnegatively graded ordinary algebras with semisimple term of weight zero.
+\end{remark}
+
+\section{A deformation of two actions}\label{ts:rel}
+
+We work with a pair of connective algebras $B,A$, bimodules $N$ over $B$ and $M$ over $A$ as in \S\ref{ts:actions}, and a perfect-right $(A,B)$-bimodule $P$. Thus $P$ defines $j\colon\Perf(A)\to\Perf(B)$. Suppose given maps
+\begin{equation}\label{ts:structure}
+ N\longrightarrow B,\qquad M\longrightarrow A,\qquad
+             M\otimes_A P\longrightarrow P\otimes_B N
+\end{equation}
+of bimodules, for which the two composites from $M\otimes_A P$ to $P$ are identified. We require the first map to have image in $\rad(\pi_0 B)$ on $\pi_0$. Write
+\[
+                      R=T_B N,\qquad R'=T_A M.
+\]
+The last map in \eqref{ts:structure} gives the bimodule $P\otimes_B R$ an action of $R'$ on the left. It induces a functor $j'\colon\Perf(R')\to\Perf(R)$, graded by length. We have the commutative square
+\begin{equation}\label{ts:sq}
+ \begin{array}{ccc}
+       \Perf(R')&\xrightarrow{j'}&\Perf(R)\\
+        \downarrow&&\downarrow\\
+       \Perf(A[t])&\xrightarrow{j[t]}&\Perf(B[t]).
+ \end{array}
+\end{equation}
+The vertical functors are extension of scalars for the algebra maps sending a length-one generator to $t$ times its image under \eqref{ts:structure}. Commutativity follows by checking the left $M$-action after tensoring $P\otimes_B R$ over $R$ with $B[t]$. This gives precisely the specified identification in \eqref{ts:structure} multiplied by $t$.
+
+For any such functor $v\colon\T'\to\T$ define
+\[
+                     H(v)=\cofib(\HH(\T')\to\HH(\T)).
+\]
+When length gradings are used, the gradings on the two cyclic bar constructions are total length and $H(v)_d$ denotes weight $d$. This is a grading on the Hochschild complex of the underlying category. The grading-preserving functor induced by a graded bimodule acts by the graded trace, equivalently by the cyclic symmetry of tensoring the bimodule with its right dual. Thus \eqref{ts:sq} gives a map $H(j')\to H(j[t])$ preserving weights.
+
+\begin{lemma}\label{ts:pair}
+Suppose $F\colon\Perf(B)\to\C$ satisfies $Fj\simeq0$. Then the composite
+\begin{equation}\label{ts:kill}
+           H(j')_d\longrightarrow H(j[t])\xrightarrow{t=1} H(j)
+                        \xrightarrow{F}\HH(\C)
+\end{equation}
+vanishes for $d>0$. The last map uses the canonical vanishing of the composite.
+\end{lemma}
+
+\begin{proof}
+Precomposition with $j'$ preserves the prescribed support conditions, giving
+\[
+ u\colon\D_\C(R)\longrightarrow\D_\C(R').
+\]
+For $k$-valued actions it suffices to check this on the simples. On any left module acted on through $B$ the induced action factors through $A$, because the length-one action uses $N$. Its underlying complex is perfect since $P$ is perfect on the right. Thus it lies in $\D(R')$. The general case follows by tensoring with $\C$.
+
+We use the natural pairing
+\begin{equation}\label{ts:pairing}
+       \fib(K(u))\otimes H(j')\longrightarrow\HH(\C)
+\end{equation}
+where a tensor with a spectrum is over the sphere. Indeed there is a pairing
+\[
+ K(\D_\C(R))\otimes\HH(R)\longrightarrow
+ \HH(\D_\C(R))\otimes_k\HH(R)\longrightarrow\HH(\C)
+\]
+by the Dennis trace and evaluation, using the $k$-module structure of the target. Here the first arrow includes the change of tensor product. We use the nonconnective trace defined by the unit class via corepresentability \cite[Theorem 5.25]{HSS}. The analogous pairing for $R'$ is compatible by precomposition. Adjoining the pairings gives a map of arrows from $K(u)$ to the arrow of mapping spectra into $\HH(\C)$ induced by $\HH(j')$. Taking fibers gives \eqref{ts:pairing}. On the class of a functor whose precomposition is the zero functor, with that trivialization, the induced map out of $H(j')$ is the one from the functor and the given trivialization. This follows by applying naturality of the trace to the map from the unit specifying the object, also to the equivalence of its restriction with zero.
+
+Put $t=\lambda$ in the right vertical arrow in \eqref{ts:sq} and follow it by $F[\lambda]$. This defines an object of $\D_\C(R)[\lambda]$. On evaluating against a compact generator the underlying complex is perfect over $k[\lambda]$. On $\pi_0$, the augmentation ideal of $R$ maps into $\rad(\pi_0 B)[\lambda]$ by assumption. This ideal is nilpotent. The assertion follows from Lemma~\ref{ts:dt} and its version with coefficients. Precomposition with $j'$ gives zero by \eqref{ts:sq} and $Fj\simeq0$.
+
+We thus have a class in
+\[
+ \pi_0\fib\big(K(\D_\C(R)[\lambda])\longrightarrow
+                                      K(\D_\C(R')[\lambda])\big).
+\]
+By \eqref{ts:poly} and Lemma~\ref{ts:dt}, extension by constants gives an equivalence from $\fib(K(u))$ to this fiber of spectra. The two evaluations of the class agree in $\pi_0\fib(K(u))$. Apply \eqref{ts:pairing}. The evaluation at one gives \eqref{ts:kill}. At zero the entire pair of functors factors through the two length-zero projections, including the identification of the composite with zero. On the cyclic bar constructions the projections kill positive weights. This proves the lemma.
+\end{proof}
+
+\subsection{Length one}
+We write $\HH(B;N)$ for Hochschild homology with coefficients. There is a map to $\HH(R)_1$ given on the cyclic bar by placing $N$ in the coefficient slot and $B$ at every other position.
+
+\begin{lemma}\label{ts:one}
+There is a natural cofiber sequence
+\[
+       \HH(B;N)\longrightarrow\HH(B;N)
+                      \longrightarrow\HH(T_B N)_1
+\]
+with the indicated second map. In particular suppose $Q=\cofib(N\to B)$. Then the cofiber of
+\[
+             \HH(T_B N)_1\longrightarrow\HH(B[t])_1
+\]
+is an extension of $\Sigma\HH(B;Q)$ by $\HH(B;Q)$. Under this map the contribution from the coefficient slot is induced by $N\to B$ followed by exterior multiplication by $[t]\in\HH_0(k[t])$.
+\end{lemma}
+\begin{proof}
+Use the cofiber sequence of $R$-bimodules
+\[
+       R\otimes_B N\otimes_B R\longrightarrow R\otimes_B R\longrightarrow R
+\]
+with first map the difference of the two multiplications. In length $j$ this is the elementary sequence on the edges and vertices of an interval with $j$ edges, tensored with $N^{\otimes_B j}$. Taking trace over $R$, the first two terms become $\HH(B;N\otimes_B R)$ and $\HH(B;R)$ by cyclicity. Take length one. The map to $\HH(R)$ is induced by inclusion of $B$ and the coefficient, as seen from multiplication of the two outer factors in the resolution. Apply naturality to $T_B N\to T_B B=B[t]$. The last identification follows from the shuffle product with a zero-simplex.
+\end{proof}
+
+
+\section{The connective and the ordinary categories}\label{ts:setup}
+
+For the proof of Theorem~\ref{ts:post} we may extend the field to an algebraic closure. Indeed scalar extension preserves properness and smoothness, and the map on Hochschild homology to that of the scalar extension is injective. A functor to the original category gives, by scalar extension, a compatible map on filtered cyclic bar constructions, since over a field truncations commute with extension.
+
+Assume henceforth that $k$ is algebraically closed. The homotopy category of $\C$ is Krull--Schmidt, and the endomorphism algebra of every indecomposable modulo its radical is $k$. Choose representatives $x$ of the indecomposables up to shift and use the objects $x[i]$, $i\in\ZZ$. These objects are distinct up to isomorphism by properness. In this section and the next two we work with these objects and put
+\[
+  B(x,y)=\tau_{\ge0}\Map_\C(x,y),\qquad
+  A(x,y)=\pi_0\Map_\C(x,y).
+\]
+We now use $x,y$ for arbitrary members of the shifted list. These are enriched categories with $B\to A$ a functor. Modules and bimodules on them use complexes over $k$. Write $h_x=B(-,x)$ and $\Pi_x=A(-,x)$. We regard $\Pi_x$ also as a right $B$-module by restriction. The suspension isomorphism gives a natural cofiber sequence of $B$-modules
+\begin{equation}\label{ts:sigma}
+                h_{x[-1]}[1]\xrightarrow{\sigma_x} h_x\longrightarrow\Pi_x .
+\end{equation}
+Indeed the first arrow takes the $1$-connective cover on every evaluation. Notation for representables extends to sums of objects by additivity.
+
+Thus restriction gives a functor $j\colon\Perf(A)\to\Perf(B)$, and the tautological functor $F\colon\Perf(B)\to\C$ satisfies $Fj=0$, by \eqref{ts:sigma}. We will prove
+\begin{equation}\label{ts:goal}
+               \pi_i H(j)\longrightarrow\HH_i(\C)
+                    \quad\text{is zero if }3\mid i,\quad i\ge9.
+\end{equation}
+
+\subsection{Simple functors}
+Let $L$ denote the quotient by the radical on $A$. Thus $L(x,x)=k$ and $L(x,y)=0$ for $x\ne y$. Write $S_x^r=L(-,x)$ and $S_x^\ell=L(x,-)$ for the simple right and left modules. Use the same notation over $B$ by restriction. The diagonal bimodule of $L$ restricted to $A$ or $B$ is the sum of the exterior products of the two simples for each $x$.
+
+\begin{lemma}\label{ts:ar}
+One has
+\begin{align}
+       \pi_i\HH(B;L)&=0\qquad (i>2),\label{ts:ar1}\\
+       \Tor^{A}_{3q}(S_x^r,S_y^\ell)&=0
+                         \qquad(y\not\simeq x[-q],\ q\ge0).\label{ts:ar2}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $S$ for the Serre functor of $\C$. Take the Auslander--Reiten triangle
+\[
+                    Sx[-1]\longrightarrow E_x\longrightarrow x
+                                  \xrightarrow{\delta_x} Sx
+\]
+specified by the functional on $\End_{\hc\C}(x)$ given by its residue in $k$. Indeed by the perfect Serre pairing a map $a\colon y\to x$ is killed by $\delta_x$ exactly when for every $b\colon x\to y$ the composite $ab$ has zero residue. On indecomposables this gives precisely the radical.
+
+The cofiber of $h_{Sx[-1]}\to h_{E_x}$ maps to $h_x$ by the triangle. It is an isomorphism in strictly positive homotopy and injective with image the radical in degree zero, by the long exact sequence. Thus its cofiber is $S_x^r$. After tensoring with a left simple the three representables take values in degree zero. Hence $S_x^r\otimes_B S_x^\ell$ is supported in $[0,2]$. Sum over $x$ and use the trace of an exterior product to get \eqref{ts:ar1}.
+
+On $A$ the long exact sequence of the same triangle gives a projective resolution with terms in positions $3q,3q+1,3q+2$ given respectively by
+\[
+                    \Pi_{x[-q]},\qquad \Pi_{E_x[-q]},\qquad
+                                      \Pi_{Sx[-1-q]} .
+\]
+After tensoring with $S_y^\ell$ the first term vanishes unless $y\simeq x[-q]$. This proves \eqref{ts:ar2}.
+\end{proof}
+
+\subsection{The coefficient at the suspension}
+Put $J=\fib(B\to L)$ as a $B$-bimodule. We require a compatible coefficient on $A$. We state the properties, including the side of scalar extension used below. A bimodule $P$ with left $A$-action and right $B$-action has entries $P(b,a)$ and represents the functor sending $a$ to the right $B$-module $P(-,a)$.
+
+\begin{lemma}\label{ts:m}
+There is a connective $A$-bimodule $M$ with a map to $A$ and an equivalence
+\begin{equation}\label{ts:M}
+           {}_A M_B\simeq {}_A A_B\otimes_B J
+\end{equation}
+under which the map is induced by $J\to B$. For $Q=\cofib(M\to A)$ the only possible nonzero homotopy bimodules are
+\[
+                   \pi_0 Q=L,\qquad \pi_2 Q(y,x)=L(y,x[-1]).
+\]
+In particular $M$ is degreewise finite on each pair of objects and $\pi_0 M$ is the radical of $A$.
+\end{lemma}
+
+\begin{proof}
+We make the two compatible actions explicit. Begin on the list of representatives up to shift, writing $u,v$ for members of this list. Form the graded category $\Rcal$ with central variable $z$ of weight $-1$ and homological degree zero, given by
+\[
+                 \Rcal(u,v)_w=\tau_{\ge w}\Map_\C(u,v).
+\]
+Multiplication by $z$ is the filtration map. Composition is induced by composition of mapping complexes and the tensor connectivity estimate. Equivalently this is the Rees construction on the functorial multiplicative Postnikov filtration. Put $\overline{\Rcal}=\Rcal\otimes_{k[z]} k$ with $z=0$. Its weight $w$ part is concentrated in homological degree $w$. It therefore has the composition of the graded homotopy groups with their usual coherences, since the spaces of operations between the pure terms of matching weights are discrete. There is a quotient to the diagonal category $\LL$ on the list, with only scalar identities in weight zero. Indeed a pair of maps between shifted indecomposables composing to a unit must both be isomorphisms. Since the list is taken up to shift, only the scalar residue at the original vertex can contribute to the product in the quotient.
+
+Unfold a graded category or a graded bimodule $W$ on this list by the formula
+\begin{equation}\label{ts:unfold}
+       W^{\rm u}(u[i],v[j])=k[j]\otimes_k W(u,v)_{i-j}\otimes_k k[-i].
+\end{equation}
+Composition uses contraction of the adjacent inverse shifts. In this notation $\Rcal,\overline{\Rcal},\LL$ unfold to $B,A,L$ respectively. Set $\Jcal=\fib(\Rcal\to\LL)$, and take for $M$ the unfolding of $\Jcal\otimes_{k[z]} k$. Its map to $A$ is the indicated reduction of the inclusion.
+
+For clarity, extension on the left alone gives this same reduction with its restricted right action. Tensoring over the unfolded category amounts to graded tensoring before unfolding. In the two-sided bar the sums over intermediate shifts give the direct sums over all decompositions of the weight, with the adjacent shifts cancelling. Now
+\[
+   \overline{\Rcal}\otimes_{\Rcal}\Jcal
+                        \simeq k\otimes_{k[z]}\Jcal
+\]
+as an $\overline{\Rcal}$--$\Rcal$-bimodule, giving \eqref{ts:M}. Alternatively its right module at $x$ is the cofiber of $J(-,x[-1])[1]\to J(-,x)$ by \eqref{ts:sigma}. This also proves connectivity. The cofiber $Q$ is the unfolding of $\LL\otimes_{k[z]} k$. Multiplication by $z$ on $\LL$ is zero. Its derived reduction has $\LL$ in weight zero and one copy of $\LL[1]$ in weight $-1$. Formula \eqref{ts:unfold} gives the stated bimodules. No splitting as an $A$-bimodule is required.
+\end{proof}
+
+We have also computed the homotopy bimodules of $A\otimes_B A$ by the same argument with $\overline{\Rcal}$ in place of $\LL$. They are the identity in degree zero and the shift $x\mapsto x[-1]$ in degree two.
+
+
+\section{Lifting the boundary}\label{ts:lift}
+
+We continue to write $Q$ for the cofiber in Lemma~\ref{ts:m}.
+
+\begin{lemma}\label{ts:beta}
+Let $i$ be a multiple of three, $i\ge9$. Every class $\beta\in\HH_{i-1}(A)$ killed by $j_*$ lifts to $\HH_{i-1}(A;M)$.
+\end{lemma}
+\begin{proof}
+Follow $j$ by extension of scalars along $B\to A$. On perfect modules this composite is given by $A\otimes_B A$. Its two homotopy bimodules computed above are perfect on the right. Thus its Postnikov filtration is a filtration by functors on perfect modules. By additivity the action on $\HH(A)$ is
+\[
+                             1+\rho_*,
+\]
+where $\rho$ acts on $A$ by $x\mapsto x[-1]$. The sign is positive because the second homotopy bimodule occurs in degree two. Here $\rho$ is the shift of the objects of the original category, taken as an automorphism of the ordinary category $A$. It is distinct from suspension in $\Perf(A)$.
+
+Consequently $\beta+\rho_*\beta=0$. Its image in
+\[
+          \HH_{i-1}(A;L)=\bigoplus_x \Tor^A_{i-1}(S_x^r,S_x^\ell)
+\]
+is zero. Indeed the projection is equivariant and $\rho$ acts with infinite orbits on the index set, while each element of the sum has finite support. Moreover
+\[
+       \HH_{i-3}(A;\pi_2 Q)
+             =\bigoplus_x\Tor^A_{i-3}(S_{x[-1]}^r,S_x^\ell)=0.
+\]
+For this equality write the bimodule with entries $L(y,x[-1])$ as a sum of exterior products. For the vanishing use \eqref{ts:ar2} with $3q=i-3$ and the fact that no indecomposable is isomorphic to a nontrivial shift of itself. The Postnikov triangle of $Q$ now shows that the image of $\beta$ in $\HH_{i-1}(A;Q)$ is zero. This is precisely the desired lifting.
+\end{proof}
+
+\subsection{Finite restrictions}
+For finite lists $I,D$ of distinct objects with $I\cup I[-1]\subset D$, write $A_I,B_D,M_I,J_D$ for the indicated full restrictions. In the following we take
+\[
+ P(b,a)=A(b,a)\qquad(a\in I,\ b\in D).
+\]
+The right modules in $P$ have the two-term presentation \eqref{ts:sigma} on $B_D$. We get
+\[
+       j_{I,D}\colon\Perf(A_I)\longrightarrow\Perf(B_D),
+                      \qquad F_D j_{I,D}=0 ,
+\]
+where $F_D$ is evaluation. There is a natural map
+\begin{equation}\label{ts:finite}
+       M_I\otimes_{A_I}P\longrightarrow P\otimes_{B_D}J_D .
+\end{equation}
+Indeed the target evaluated at $(b,a)$ identifies with $M(b,a)$ by \eqref{ts:M}. The computation over $B_D$ agrees with the unrestricted one by \eqref{ts:sigma} since both $a,a[-1]$ belong to $D$. The map is the composition action of $A$ on $M$. Its composites to $P$ agree by the same formula. The algebra $\pi_0 B_D$ has radical given by $\pi_0 J_D$, since we took distinct indecomposables. Hence \eqref{ts:finite} supplies the data for \S\ref{ts:rel}, with
+\[
+               R_D=T_{B_D}J_D,\qquad R'_I=T_{A_I}M_I .
+\]
+
+The diagrams so obtained are compatible with enlargement of $I,D$. More explicitly, extension of scalars on the right takes the two-term presentation of each $P(-,a)$ to the same presentation on the larger list. The canonical comparison is therefore an equivalence. The structure maps \eqref{ts:finite} commute with these comparisons because they are the restrictions of the action on $M$. This also gives the compatibility of $j'_{I,D}$ by the tensor algebra construction. On Hochschild complexes we can consequently pass to filtered colimits. The bar construction on an increasing union of full subcategories is such a colimit since every term uses only finite strings. This also applies to the bars computing the tensor algebras, with their restricted coefficient bimodules. Denote the resulting comparison square in length one by
+\begin{equation}\label{ts:weight1}
+ \begin{array}{ccc}
+     \HH(T_A M)_1&\longrightarrow&\HH(T_B J)_1\\
+     \downarrow&&\downarrow\\
+     \HH(A[t])_1&\xrightarrow{j[t]_*}&\HH(B[t])_1.
+ \end{array}
+\end{equation}
+In particular the map on horizontal cofibers followed by $t=1$ and $F$ vanishes on homotopy, by Lemma~\ref{ts:pair} on the finite lists. There is no need to choose a uniform nullhomotopy over the system of such lists.
+
+\begin{proof}[Proof of \eqref{ts:goal}]
+The cofiber of the right vertical arrow of \eqref{ts:weight1} is concentrated in degrees at most three by Lemmas~\ref{ts:one} and \ref{ts:ar}. Take $\alpha\in\pi_i H(j)$ with $3\mid i$, $i\ge9$, and write $\beta\in\HH_{i-1}(A)$ for its boundary. Exterior multiplication by $[t]$ gives a class $\alpha[t]$ in the bottom cofiber in weight one with boundary $\beta[t]$. This operation commutes with $j$ since $j[t]$ is its scalar extension.
+
+By Lemma~\ref{ts:beta}, $\beta$ lifts to $\HH_{i-1}(A;M)$. Placing the lifted coefficient in the first slot as in Lemma~\ref{ts:one} gives a lift of $\beta[t]$ in the top left group. Its image at the top right vanishes by injectivity of the right vertical map in degree $i-1$. It is therefore the boundary of a class in the top cofiber. The image of this class differs from $\alpha[t]$ by a class from the bottom right group. The latter class also lifts by surjectivity in degree $i$. Thus $\alpha[t]$ lifts to the top cofiber. Apply the vanishing after \eqref{ts:weight1} and use that evaluation at $t=1$ sends $\alpha[t]$ to $\alpha$.
+\end{proof}
+
+
+\section{Specialization of the suspension maps}\label{ts:rees}
+
+We prove the factorization used in the introduction. We work with the full enriched subcategory $\C_*$ on all the shifted indecomposables. This suffices for $F^0\HH(\C)$ as well. Indeed every object is a finite direct sum of these objects, and the filtration on a matrix of maps is the entrywise filtration. Passing to such sums on the filtered cyclic bar uses the ordinary matrix trace, summing over matching indices. It respects the filtration by compatibility of the inclusions, projections and products with truncation. On unfiltered Hochschild homology it induces the usual Morita equivalence. Equivalently the representable of each sum is the corresponding sum of filtered representables, so adjoining these sums is Morita invariant also in filtered complexes.
+
+Use $k[z]$ with $\wt(z)=-1$ and $|z|=0$, and write $W\{a\}_w=W_{w-a}$ for translation of weights. In this section form the Rees category on \emph{all} the objects of $\C_*$, as well as the connective truncation in each weight,
+\[
+ \begin{aligned}
+       \Rcal(x,y)_w&=\tau_{\ge w}\Map_\C(x,y),\\
+       \T(x,y)_w&=\tau_{\ge\max(w,0)}\Map_\C(x,y).
+ \end{aligned}
+\]
+These categories are enriched in graded $k[z]$-modules. Multiplication by $z$ is given by the transition maps. The tensor product on filtered complexes is the tensor product over $k[z]$ after this encoding. This follows on the one-step filtrations corresponding to free graded modules and then by colimits. In particular
+\[
+           \HH(\Rcal/k[z])_0=F^0\HH(\C_*).
+\]
+Here and below relative Hochschild complexes use graded tensor products over the specified base. Specialization at $z=1$ means forgetting the grading and extending scalars, or equivalently forming the colimit along the filtration maps. It takes $\T\to\Rcal$ to $B\to\C_*$.
+
+\begin{lemma}\label{ts:fact}
+The map $F^0\HH(\C_*)\to\HH(\C)$ factors through $H(j)\to\HH(\C)$.
+\end{lemma}
+\begin{proof}
+For this proof write $p_x=\T(-,x)$. The cofiber
+\[
+          p_{x[-1]}[1]\{1\}\xrightarrow{\ \sigma_x\ }p_x
+                              \longrightarrow P_x
+\]
+has values $P_x(y)=A(y,x)[z]$ in degree zero, with generators in weight zero. In weight $w$ the first arrow includes the truncation at $\max(w,1)$ in the truncation at $\max(w,0)$. Its cofiber has precisely the description above. Let $\KK$ be the full graded enriched category of the $P_x$ among $\T$-modules.
+
+The map $\T\to\Rcal$ is localization at these suspension maps. Indeed as right $\T$-modules
+\begin{equation}\label{ts:telescope}
+            \Rcal(-,x)=\operatorname*{colim}_{m\ge0}
+                                    p_{x[m]}[-m]\{-m\}.
+\end{equation}
+The transition maps are obtained by translating $\sigma$. Indeed at object $y$ and weight $w$ this is the sequence of truncations $\tau_{\ge\max(w,-m)}\Map_\C(y,x)$. In particular $\Rcal\otimes_\T\Rcal\simeq\Rcal$, each $P_x$ becomes zero over $\Rcal$, and the fiber of $\T(-,x)\to\Rcal(-,x)$ is generated under shifts of degrees and weights, cones, and colimits by the $P_y$.
+
+We obtain a cofiber sequence of graded complexes
+\begin{equation}\label{ts:loc}
+        \HH(\KK/k[z])\longrightarrow\HH(\T/k[z])
+                           \longrightarrow\HH(\Rcal/k[z]).
+\end{equation}
+We recall the bimodule proof to specify the map. The fiber $I$ of the diagonal map $\T\to\Rcal$ is the evaluation bimodule formed from the $P_x$ and their right-module duals, contracted over $\KK$. In detail for every right module $V$, the map
+\[
+       \int^{x\in\KK}\underline{\Map}_\T(P_x,V)\otimes_{k[z]}P_x
+                         \longrightarrow V
+\]
+is an equivalence on the colimit closure of the $P_x$ with both kinds of shifts, by enriched Yoneda on the generators and perfectness of the $P_x$. For $V=I(-,y)$ this applies by \eqref{ts:telescope}. The mapping complexes out of $P_x$ into $I(-,y)$ are the same as those into $p_y$, since $P_x$ extends to zero over $\Rcal$. This gives the asserted formula for $I$, naturally in $y$. Taking trace and interchanging the two bar constructions identifies the trace of $I$ with $\HH(\KK/k[z])$, by the defining mapping complexes of $\KK$. The trace of $\Rcal$ as $\T$-bimodule is $\HH(\Rcal/k[z])$ by $\Rcal\otimes_\T\Rcal\simeq\Rcal$. This proves \eqref{ts:loc}, with the composite trivialized by the zero extension of the $P_x$.
+
+The mapping complexes in $\KK$ are
+\[
+ \underline{\Map}_\T(P_x,P_y)=
+             \fib\big(P_y(x)\longrightarrow P_y(x[-1])[-1]\{-1\}\big).
+\]
+They are supported in weights $\le0$, and in weight zero are exactly $A(x,y)$ by evaluation on $p_x$, compatibly with composition. Tensor products over $k[z]$ of modules in nonpositive weights have weight-zero part given by the tensor product over $k$ of the weight-zero parts, by the two-sided bar construction. Consequently
+\[
+                          \HH(\KK/k[z])_0\simeq\HH(A).
+\]
+Under specialization at $z=1$ the module $P_x$ becomes $\Pi_x$ and the weight-zero maps act by the ordinary action of $A$. Indeed the discrete module $P_x$ has this action already before specialization by its formula on objects. Thus the first arrow of \eqref{ts:loc} in weight zero, followed by specialization of the middle term, is the map on Hochschild homology of $j$. This gives a diagram
+\[
+\begin{array}{ccccc}
+ \HH(A)&\longrightarrow&\HH(\T/k[z])_0&\longrightarrow& F^0\HH(\C_*)\\
+ \Vert&&\downarrow&&\downarrow\\
+ \HH(A)&\xrightarrow{j_*}&\HH(B)&\longrightarrow&H(j)
+\end{array}
+\]
+of cofiber sequences. Composing its right vertical arrow with evaluation into $\HH(\C)$ gives specialization of the top right complex by the construction of \eqref{ts:loc}. This is the desired factorization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ts:post}]
+First the case $3\mid i$, $i\ge9$ follows from Lemma~\ref{ts:fact} and \eqref{ts:goal}. For any $i>0$, suppose a class has nonzero image $u$ in $\HH_i(\C)$. The external ninth power gives a class in $\pi_{9i} F^0\HH(\C^{\otimes 9})$ mapping to $u^{\otimes 9}$. Indeed the filtered cyclic bar construction admits external products by tensor connectivity and the diagonal formula for realizations. On the unfiltered target the product is the Hochschild Künneth equivalence \cite[\S6]{HSS} and the tensor power of a nonzero vector over a field is nonzero. This contradicts the case just proved for the smooth proper category $\C^{\otimes 9}$.
+\end{proof}
+
+\begin{proof}[Proof of the skeletal assertion of Theorem~\ref{ts:bar}]
+In every simplicial level of the cyclic bar the cofiber of filtration zero mapping to the unfiltered complex has homotopy in degrees $\le-1$. Indeed over a field the individual Postnikov filtrations split as filtered complexes, and their convolution has this property by taking sums of one-step filtrations. Only a levelwise splitting is used. Normalization takes a retract in each degree, so the realization through simplicial degree $n$ of the cofiber is concentrated in degrees $\le n-1$. Thus for $n\le i$ the class lifts to the partial realization of filtration zero. Apply Theorem~\ref{ts:post} to its image in the full realization.
+\end{proof}
+
+\section{The first two steps in degree zero}\label{ts:degree}
+
+Let $\D$ be a small $k$-linear stable category. We first record a feature of the filtration on the entire stable category. Write
+\[
+                V_w(\D)=\pi_0 F^w\HH(\D).
+\]
+There is a presentation
+\begin{equation}\label{ts:zero}
+ V_0(\D)=\left(\bigoplus_{x}\End_{\hc\D}(x)\right)
+                    \big/\big\la fg-(-1)^d gf\big\ra ,
+\end{equation}
+where $f,g$ run through pairs of composable homogeneous arrows of homological degrees $d,-d$ around a two-cycle. In fact every simplicial term at step zero is connective. In degree zero the convolution gives exactly the sum of tensor products of homotopy groups in degrees adding to zero. This follows by reduction to the graded pieces, since step one is $1$-connective. The two faces in simplicial degree one give the indicated relations. Equivalently, take the ordinary trace space of the additive category $\hc\D$ and then impose $[f[1]]=-[f]$ on endomorphisms. Indeed a homogeneous arrow becomes a degree-zero arrow by shifting its source, and moving that shift around a two-cycle gives exactly the displayed sign.
+
+\begin{example}\label{ts:two}
+Take the category of perfect complexes of representations of $1\to 2$ and put
+\[
+      X=(0\to k),\qquad Y=(k\xrightarrow{1}k),\qquad Z=(k\to 0).
+\]
+Every object is a sum of shifts of these three by the hereditary property and the rank decomposition of a matrix. The three indecomposables have scalar endomorphisms, and a nonzero scalar cannot factor through a different indecomposable. Hence $V_0(\D)$ has basis $[1_X],[1_Y],[1_Z]$. In contrast, $G=X\oplus Y$ is a projective generator with ordinary endomorphism algebra $E$, so $F^0\HH(E)=\HH(E)$ has degree-zero part of dimension two. In $\HH_0(\D)$ we have $[1_Y]=[1_X]+[1_Z]$. The relation already holds one step after \eqref{ts:zero}.
+\end{example}
+
+\begin{lemma}\label{ts:addone}
+For an endomorphism $(u,v,w)$ of a cofiber sequence $X\to Y\to Z$ one has
+\[
+                     [v]=[u]+[w]\qquad\text{in }V_{-1}(\D).
+\]
+Here the endomorphism is a morphism in the category of cofiber sequences.
+\end{lemma}
+\begin{proof}
+First take the sequence in Example~\ref{ts:two} with the identity endomorphism. We compute inside perfect complexes of projectives, taking $Z$ to be the two-term cone of $a\colon X\to Y$. Write $b\colon Y\to Z$ for the inclusion and $c\colon Z\to X$ for the connecting map of homological degree $-1$. Write $h$ and $p$ for the graded inclusion of the shifted term and the projection onto $Y$, of degrees $1$ and $0$. With the cone differential we have
+\[
+    dh=ba,\quad dp=-ac,\quad cb=0,\quad ch=1_X,\quad
+                  pb=1_Y,\quad hc+bp=1_Z .
+\]
+Use the cyclic bar differential $b_{\rm Hoch}+(-1)^n d_{\rm int}$ in degree $n$, with the Koszul sign on the cyclic face. The boundary of
+\[
+                          c[b|a]+c[h]-p[b]
+\]
+is $1_X-1_Y+1_Z$. Indeed the length-one contributions of the first term are $-c[ba]+ac[b]$, cancelled by the internal differentials of the last two. This calculation takes place in $F^{-1}$. The closed arrows $a,b,c$ have weights $0,0,-1$, and $h$ and $p$ belong respectively to truncations at $0$ and $-1$. Equivalently the tensors use the indicated subcomplexes of the mapping complexes of the two-term projectives. Over a field the convolution at a given weight is computed by sums of these tensor subcomplexes, as one sees by splitting each filtration on the underlying graded vector spaces.
+
+The category in Example~\ref{ts:two} is freely generated as an idempotent-complete stable $k$-linear category by one arrow. This follows by taking the full subcategory on the two projectives. Thus the formula holds for the identity of every cofiber sequence. For endomorphisms, tensor the universal diagram by the free $k[t]$-module and take the exterior product of the calculation with the zero-simplex $t$, of weight zero. A diagram with endomorphism gives an exact functor from this tensor product by the universal property of $k[t]$ as the free $E_1$-algebra on one generator of degree zero. It carries the three terms to the indicated endomorphisms. The same proof works without idempotent completion by using only the finite sums, shifts and cones in the universal diagram.
+\end{proof}
+
+\begin{proposition}\label{ts:image}
+Let $\C$ be smooth proper and $k$ algebraically closed. The image of $V_0(\C)\to V_{-1}(\C)$ is the image of a natural map
+\[
+                  K_0(\C)\otimes_\ZZ k\longrightarrow V_{-1}(\C).
+\]
+The image of $\pi_*F^0\HH(\C)\to\HH_*(\C)$ is $\operatorname{span}_k\ch K_0(\C)$ in degree zero.
+\end{proposition}
+\begin{proof}
+The map from $K_0$ takes an object to its identity. It is well defined by Lemma~\ref{ts:addone}. The same lemma gives a homomorphism from $K_0$ of the category of nilpotent endomorphisms to $V_{-1}(\C)$ sending a pair to its endomorphism. This map vanishes by Theorem~\ref{ts:nil} since it vanishes on the zero actions. Every endomorphism splits along generalized eigenspaces by properness and idempotent completeness. Its image is therefore a linear combination of the indicated identity classes, by \eqref{ts:zero}. This proves the first assertion. The map to ordinary Hochschild homology takes an identity to the character of the object. Apply Theorem~\ref{ts:post} in positive degrees and connectivity in negative degrees.
+\end{proof}
+
+There is a further consequence of the same calculation. For an enriched category $\T$ and any $w$, the map on homotopy groups
+\[
+                 \pi_* F^w\HH(\T)\longrightarrow
+                                      \pi_* F^{w-1}\HH(\C)
+\]
+induced by an enriched functor to $\C$ depends additively on its class in $K_0$ of the stable category of such functors. Indeed take the exterior product with its identity in filtration $-1$ and use evaluation. Lemma~\ref{ts:addone} applied in the functor category proves the assertion. Thus the loss of one step makes the maps additive. Example~\ref{ts:two} shows that some loss is necessary.
+
+
+\section{Diagonal dimension}\label{sec:Fdim}
+
+Let $\la E\ra_1$ denote the closure under finite sums, shifts and retracts of a set of objects $E$, and $\la E\ra_{n+1}$ its closure under $n$ successive extensions, allowing these same operations at each step. The diagonal dimension \cite{ELdim} is the least $n$ with
+\[
+               \Delta_\C\in\la x^{\op}\boxtimes y\mid x,y\in\C\ra_{n+1}
+                       \quad\text{in }\C^{\op}\otimes\C .
+\]
+Only finitely many objects enter such a presentation. Their sum generates $\C$, as seen by evaluating the diagonal.
+
+\begin{lemma}\label{lem:Fghost}
+Let $A$ be an $E_1$-algebra in $\operatorname{Mod}_k$. If $A$ as bimodule belongs to $\la A\otimes_k A\ra_{n+1}$, then the augmentation from the $n$th skeleton of the two-sided bar construction to $A$ has a section as a bimodule map.
+\end{lemma}
+\begin{proof}
+Write $P=A\otimes_k A$ and $Q=\cofib(P\to A)$. The map from $A$ to the cofiber of the augmented $n$th skeleton is
+\[
+                    A\longrightarrow Q^{\otimes_A(n+1)} .
+\]
+For this description consider the $(n+1)$-cube obtained by tensoring $P\to A$ over $A$. Its total cofiber is the displayed tensor power. The colimit with the final vertex omitted is the $n$th partial realization of the bar construction. Indeed the vertex with $r$ factors $P$ is $A^{\otimes_k(r+1)}$ with the corresponding face maps. The functor from the nonempty subsets of $\{0,\ldots,n\}$ ordered by reverse inclusion to $\Delta_{\le n}^{\op}$ sends a subset of size $r$ to $[r-1]$. It is final. For a direct verification, the category testing finality at $[j]$ is the face poset, with arrows reversed, of partial nondecreasing maps $[n]\dashrightarrow[j]$ with nonempty domain. Its realization is contractible for $j\le n$. In fact first take the cone on all faces missing $n$ by adjoining the value $j$ at $n$. For each $a<j$ attach the cone with value $a$ at $n$ along the complex of partial maps $[n-1]\dashrightarrow[a]$, contractible by induction. The case $n=j=0$ starts the induction.
+
+For any bimodule $M$ the map $P\otimes_A M\to M$ splits on forgetting the left action. Hence every map from a shift of $P$ to $M$ becomes zero upon composition with $M\to Q\otimes_A M$, by the free bimodule adjunction. A composite of $n+1$ maps with this property kills maps out of $\la P\ra_{n+1}$. This follows by induction on an extension triangle, factoring the first composite over the remaining quotient after it kills the subobject. Apply the assertion to the successive maps
+\[
+                  A\longrightarrow Q\longrightarrow\cdots
+                           \longrightarrow Q^{\otimes_A(n+1)}
+\]
+and $\id_A$. The resulting zero composite gives the section.
+\end{proof}
+
+\begin{proof}[Proof of the diagonal assertion in Theorem~\ref{ts:bar}]
+Take $G$ to be the sum of the objects used in a presentation of length $n+1$ and put $A=\End_\C(G)$. Under the equivalence with perfect bimodules the hypotheses of Lemma~\ref{lem:Fghost} hold. Tensoring its section with the diagonal over the enveloping algebra gives surjectivity
+\[
+               \pi_i\HH_{\le n}(A)\longrightarrow \HH_i(A)=\HH_i(\C).
+\]
+For $0<i$ and $n\le i$ the first assertion makes this map zero.
+\end{proof}
+
+\begin{thebibliography}{AMMN}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[Bw]{BaK} C. Barwick, \bibpaper{1212.5232}{On exact infinity-categories and the Theorem of the Heart}
+\bibitem[EL]{ELdim} A. Elagin and V. A. Lunts, \bibpaper{1901.09461}{Three notions of dimension for triangulated categories}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[PI]{PolInt} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[Qu]{Qu} D. Quillen, \href{https://doi.org/10.1007/BFb0067053}{\emph{Higher algebraic $K$-theory I}}, Lecture Notes in Math. \textbf{341} (1973), 85--147.
+\bibitem[Tr]{Frob} \emph{Traces in smooth proper categories}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

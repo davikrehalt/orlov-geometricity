@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Residues and negative $K$-theory}
+\newcommand{\GGm}{\mathbb G_m}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\gp}{\mathrm{gp}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Dtr}{\operatorname{tr}}
+\newcommand{\suppZ}{\mathsf K}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\uu}{\mathfrak u}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\indlim}{\operatorname*{colim}}
+\newcommand{\kk}{\kappa}
+\newcommand{\NN}{\mathbb N}
+\title[Residues and negative $K$-theory]{Residues, extension of objects and negative $K$-theory}
+\hypersetup{pdftitle={Residues, extension of objects and negative K-theory}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+For a smooth proper linear stable category, the obstruction to extending an object over a punctured disk across the origin lies in the first negative $K$-group. Every element occurs, already on the multiplicative group. Over a universal domain we characterize rational vanishing of all negative groups by generation of the Grothendieck group by countably many smooth projective families. Over the complex numbers, if generation fails, the quotient still has dimension continuum after dividing by the span of the values of any collection of fewer than continuum many proper families. Finally the residue of the Hochschild trace is the trace of the boundary, in every characteristic and every degree. The input is integral polynomial invariance.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Fix a field $k$ and a smooth proper small idempotent-complete $k$-linear stable $\infty$-category $\C$. For a $k$-scheme $X$ set
+\[
+          \C_X=\Perf(X)\otimes_k\C,\qquad K(X;\C)=K(\C_X).
+\]
+We use nonconnective algebraic $K$-theory. We write a ring in place of its spectrum in subscripts. An object over $X$ means an object of $\C_X$. Extension across an open immersion means the existence of an object restricting to the given one up to equivalence. No condition is imposed on the special fiber.
+
+\begin{mainthm}\label{re:main}
+Let $R=k[[t]]$ and $F=k((t))$. There is a natural split exact sequence
+\[
+ 0\longrightarrow K_0(\C_R)\longrightarrow K_0(\C_F)
+       \xrightarrow{\ \partial_t\ } K_{-1}(\C)\longrightarrow 0
+\]
+with section $z\mapsto [t]z$. The following hold.
+\begin{enumerate}
+\item $P\in\C_F$ extends over $R$ if and only if $\partial_t[P]=0$. Every obstruction occurs for the restriction of an object over $\GGm$.
+\item Under $t=u^e a(u)$ with $a(u)\in k[[u]]^\times$ and $e>0$ the obstruction becomes $e\partial_t[P]$. If $k$ is algebraically closed then $P$ extends after a finite extension of $F$ if and only if its obstruction is torsion.
+\end{enumerate}
+The sequence and the extension criterion also hold for $k[t]_{(t)}\subset k(t)$.
+\end{mainthm}
+
+The two criteria in (i) and (ii) separate the integral and rational problems. In particular a single nonextendible object suffices to disprove geometricity. Indeed if $\C$ is admissible in $\Perf(X)$ for $X$ smooth projective, its $K$-theory is a retract of $K(X)$, which is connective.
+
+Here is a criterion over a single large field. A family $P\in\C_Y$ has values $[P_y]$ at rational points $y$ of $Y$. A smooth projective family in the statement means one whose parameter scheme is smooth projective. A proper family only requires that the parameter scheme be proper.
+
+\begin{mainthm}\label{re:card}
+Suppose $k$ is countable and perfect. Let $\Omega$ be an uncountable algebraically closed extension of cardinality $\kappa$. The following conditions are equivalent.
+\begin{enumerate}
+\item $K_{-j}(\C_L)_\QQ=0$ for every $j>0$ and every extension $L/k$.
+\item $K_{-1}(\C_\Omega)_\QQ=0$.
+\item $K_0(\C_\Omega)_\QQ$ is spanned by the values at $\Omega$-points of countably many smooth projective families defined over $k$.
+\item $K_0(\C_\Omega)_\QQ$ is spanned by the values of fewer than $\kappa$ proper families over $\Omega$.
+\item For every object over $\GGm{}_\Omega$ its fibers have the same \emph{integral} class in $K_0(\C_\Omega)$.
+\end{enumerate}
+If these conditions fail, the quotient of $K_0(\C_\Omega)_\QQ$ by the span of the values of \emph{any} collection as in \textup{(iv)} has dimension $\kappa$.
+\end{mainthm}
+
+For $\Omega=\CC$ the two alternatives in the theorem apply to every smooth proper complex category by choosing a countable field of definition. In condition \textup{(v)} allowing any nonempty open of the projective line gives the same test. The generation conditions allow parameter spaces of arbitrary dimension. Already the pointwise classes in a single family can have uncountable-dimensional span.
+
+For the last statement of the introduction let $U$ be smooth and $P\in K_j(U;\C)$ for an arbitrary integer $j$. The Dennis trace gives differential forms
+\[
+          \omega_q(P)\in H^0(U,\Omega^q_{U/k})\otimes_k\HH_{j-q}(\C/k)
+\]
+by restriction to smooth affines and the Hochschild--Kostant--Rosenberg isomorphism on the affine factor.
+
+\begin{mainthm}\label{re:res}
+Let $D\subset X$ be a smooth divisor in a smooth $k$-scheme and $U=X\setminus D$. There is a boundary map $\partial_D\colon K_j(U;\C)\to K_{j-1}(D;\C)$. The forms $\omega_q(P)$ have at most logarithmic poles on $D$ and satisfy
+\[
+              \Res_D\omega_q(P)=\omega_{q-1}(\partial_D P)\quad(q\ge 1).
+\]
+For a simple normal crossings divisor the analogous formula holds along each ordered flag of components with successive localization boundaries.
+\end{mainthm}
+
+In particular the image of the trace $K_{-q}(\C)\to\HH_{-q}(\C/k)$ is exactly the group of iterated residues at the coordinate origin of the $q$-forms of objects on $\GGm^q$. This identifies precisely what the trace detects of the obstruction. We have no injectivity assertion for this trace. The extension problem in Theorem~\ref{re:main} for arbitrary smooth proper categories remains open.
+
+We use \cite[Theorems A and B]{PolInt}. In particular $K(X;\C)\to K(X\times\bbA^1;\C)$ is an equivalence for $X$ smooth. All other inputs concern localization, the density theorem, or ordinary schemes. We take finite type schemes to be separated.
+
+\section{Purity with coefficients}\label{re:pur}
+
+Write $K_Z(X;\C)$ for $K(\Perf_Z(X)\otimes_k\C)$, with $\Perf_Z$ the perfect complexes acyclic off the closed subset $Z$. If $X\setminus Z$ is quasi-compact there is a fiber sequence
+\begin{equation}\label{re:loc}
+             K_Z(X;\C)\longrightarrow K(X;\C)
+                             \longrightarrow K(X\setminus Z;\C)
+\end{equation}
+for the quasi-compact separated schemes in use here. This follows from localization for perfect complexes \cite{TT}, exactness of tensor product of categories \cite[\S5]{HSS}, and localization for $K$ \cite{BGT}. We use the analogous sequence with nested supports as well.
+
+\begin{lemma}\label{re:purity}
+For a closed immersion $i\colon Z\hookrightarrow X$ of smooth $k$-schemes one has
+\[
+                     i_*\colon K(Z;\C)\xrightarrow{\sim} K_Z(X;\C).
+\]
+\end{lemma}
+\begin{proof}
+First take the zero section in $Y\times\bbA^1$. By excision we can work in $Y\times\bbP^1$. The two classes $\OO$ and $\OO(-1)$ give the projective bundle decomposition, also with coefficients by the corresponding semiorthogonal decomposition. Restriction to the complement of zero is the sum of the two projections under
+\[
+                    K(Y;\C)\simeq K(Y\times\bbA^1;\C)
+\]
+from \cite{PolInt}. The zero section maps by the difference of the two inclusions, by its two-term resolution. This gives the equivalence with the fiber. More explicitly, projection onto the first summand is an equivalence on the fiber and its composite with the map from the zero section is the identity.
+
+For the zero section in $Y\times\bbA^c$ iterate the calculation. At each step one can keep an additional closed support in $Y$, by taking the fiber of restriction to the complementary open in the calculation for the line. The maps compose to pushforward along the zero section of codimension $c$.
+
+For the general case the assertion is local on $X$ by Zariski descent. We explain the excision being used. For a smooth pair, pullback by an étale map inducing an isomorphism on the inverse image of $Z$ induces an equivalence of perfect categories with that support. Indeed they are generated by pushforwards of perfect complexes of $Z$. To see this, take cohomology sheaves, filter by powers of the ideal of $Z$, and use regularity. The maps on morphisms between the generators are equivalences by derived pullback to $Z$, adjunction and flat base change. This also gives excision for arbitrary open neighborhoods of closed supports by the same argument with coherent sheaves, using the scheme structures on their finite thickenings. Thus \eqref{re:loc} gives the required descent after tensoring with $\C$.
+
+Locally choose étale coordinates $X\to\bbA^{n-c}\times\bbA^c$ exhibiting $Z$ as the inverse image of the zero section. In $X\times_{\bbA^{n-c}} Z$ remove the off-diagonal part of $Z\times_{\bbA^{n-c}}Z$. This is closed since the diagonal of the étale map $Z\to\bbA^{n-c}$ is open and closed in the fiber product. The resulting neighborhood maps étale to both $X$ and $Z\times\bbA^c$ and is the identity on the distinguished closed subscheme. Pushforward from it, meaning from this copy of $Z$, commutes with these pullbacks. Excision proves the lemma.
+\end{proof}
+
+For a smooth divisor the boundary in \eqref{re:loc} followed by inverse purity is the map $\partial_D$ in Theorem~\ref{re:res}. We choose the sign so that the boundary of an automorphism given by multiplication by a parameter $t$ is the class of its cofiber $\OO_D$. We write products with the parameter first, and use the right module convention for the suspended target. Thus for any class $x$ extending over $X$, where $D$ has equation $t$, one has
+\begin{equation}\label{re:symbol}
+                 \partial_D([t]\,x|_U)=i^*x.
+\end{equation}
+Indeed the localization sequence is a right module sequence for tensoring by perfect complexes on $X$. More generally tensor the ordinary sequence for $X$ externally by $K(X;\C)$ and restrict along the diagonal. The compatibility of the boundary with this pairing and the projection formula on support give \eqref{re:symbol}. These assertions are spectral and apply in negative degrees.
+
+\begin{lemma}\label{re:object}
+For any of the restrictions in \eqref{re:loc} an object of $\C_{X\setminus Z}$ extends to $\C_X$ if and only if its class has zero boundary in $\pi_{-1}K_Z(X;\C)$.
+\end{lemma}
+\begin{proof}
+Before idempotent completion the Verdier quotient of $\C_X$ by its kernel embeds fully faithfully in $\C_{X\setminus Z}$, with every object of the latter a summand of one in its image. In fact \eqref{re:loc} comes from the corresponding exact sequence of idempotent-complete categories. The quotient has the same objects as the source. Its essential image on homotopy categories is therefore a dense full triangulated subcategory. The subgroup it determines is the image of $K_0(\C_X)$. By Thomason's classification \cite{Th}, membership of the class in this subgroup is equivalent to membership of the object in the essential image. Use \eqref{re:loc}.
+\end{proof}
+
+\section{The disk and the rational function field}\label{re:disk}
+
+\begin{proof}[Proof of Theorem~\ref{re:main}]
+For $R$ equal to $k[t]$, its localization at zero, or its completion there, the inclusion of the closed point gives
+\[
+ K(\C)\simeq K_{\{0\}}(\Spec R;\C).
+\]
+Indeed the categories with support before tensoring are equivalent by flat extension. Each is generated by the residue field and its self-maps are preserved by the resolution by multiplication by $t$. Apply Lemma~\ref{re:purity} on the affine line. The first arrow of \eqref{re:loc} becomes zero by the same resolution. The boundary is split by multiplication on the left by $[t]$ by \eqref{re:symbol}. This proves for all $j$ the formula
+\begin{equation}\label{re:diskseq}
+ K_j(\C_{R[1/t]})=K_j(\C_R)\oplus[t]\,K_{j-1}(\C).
+\end{equation}
+For $j=0$ apply Lemma~\ref{re:object}. Every class of $K_0$ of a stable category is represented by an object, by finite sums and shifts. In particular $[t]z$ has a representative on $\GGm$, and its restriction realizes the required obstruction.
+
+For a change of parameter the first summand in \eqref{re:diskseq} extends and $[t]$ becomes $e[u]+[a(u)]$. The second term extends too, proving the formula. Over an algebraically closed field any finite extension of $k((t))$ is of the indicated form. Its valuation ring is a complete discrete valuation ring with residue field $k$ and hence is $k[[u]]$ over $k$ for a uniformizer $u$, by successive expansion. Conversely $t=u^e$ gives a finite extension for every positive $e$, even in the inseparable case.
+\end{proof}
+
+In particular, by polynomial invariance,
+\begin{equation}\label{re:tor}
+  K_j(\GGm^a;\C)
+        =\bigoplus_{I=\{i_1<\cdots<i_s\}\subset\{1,\ldots,a\}}
+                        [t_{i_1}]\cdots[t_{i_s}]\,K_{j-s}(\C).
+\end{equation}
+This follows by applying the argument for the affine line with an additional smooth base and then iterating. The empty summand is the restriction to the unit point, and successive boundaries recover the top coefficient.
+
+\begin{proposition}\label{re:field}
+For a perfect field $k$ one has
+\[
+          K_j(\C_{k(t)})=K_j(\C)\oplus
+            \bigoplus_{x\in(\bbA^1_k)^{(1)}} K_{j-1}(\C_{k(x)}).
+\]
+The projection to the terms indexed by closed points is given by boundaries. A section for $x$ is multiplication by $[t-\alpha]$ over $k(x)$ followed by transfer, where $\alpha$ is the image of the coordinate in $k(x)$.
+\end{proposition}
+\begin{proof}
+Take \eqref{re:loc} over the finite unions of closed points of the affine line. The open terms have filtered colimit $K(\C_{k(t)})$ since perfect complexes, tensor product and $K$ commute with the corresponding filtered colimits. The supported terms split by points by disjoint support and are identified by Lemma~\ref{re:purity}, since all residue extensions are separable. The term for the line is $K(\C)$. Over $k(x)$ the indicated section has boundary the given class at the rational point $\alpha$, and extends away from there. Finite pushforward induces a map of localization sequences. On that point it is the identity to the term for $x$, since the residue fields agree, by the pushforward description in purity. This gives the stated splitting in all degrees.
+\end{proof}
+
+\begin{remark}
+For arbitrary $k$ the single summand obtained from the rational point zero works in any case by \eqref{re:diskseq}. In particular
+\begin{equation}\label{re:shift}
+ K_{-q}(\C)\longrightarrow K_{-1}(\C_{k(t_1,\ldots,t_{q-1})}),
+                 \qquad z\longmapsto [t_1]\cdots[t_{q-1}]z
+\end{equation}
+is split injective for $q\ge 1$, by taking successive boundaries. Thus universal vanishing of $K_{-1}$ over fields already implies universal vanishing in every negative degree.
+\end{remark}
+
+\section{Generation over a universal domain}
+
+\begin{proposition}\label{re:universal}
+Let $k$ be perfect. Use either $\Lambda=\ZZ$ or $\Lambda=\QQ$. The following conditions are equivalent.
+\begin{enumerate}
+\item For every finitely generated extension $L/k$ one has $K_{-1}(\C_L)\otimes\Lambda=0$.
+\item For every smooth $k$-scheme $X$ and every $q>0$ one has $K_{-q}(X;\C)\otimes\Lambda=0$.
+\item For every open $U\subset X$ with $X$ smooth over $k$ and every object $P\in\C_U$, some $P^{\oplus n}$ extends to $X$, with $n=1$ in the integral case and $n>0$ in the rational case.
+\end{enumerate}
+In \textup{(i)} one can equivalently allow arbitrary field extensions and all negative degrees.
+\end{proposition}
+\begin{proof}
+The last assertion follows by \eqref{re:shift} and filtered colimits. Suppose (i) holds. By induction on dimension it suffices to consider an integral smooth $X$ and a class restricting to zero at the generic point. It is zero on some dense open, by continuity. Filter the complement by closed subsets with smooth locally closed differences, using perfectness of the base. The localization sequences with supports and Lemma~\ref{re:purity} express the supported spectrum as a successive extension of the spectra for the strata. Their negative groups vanish with the given coefficients by induction. This proves (ii). The same argument on supports for a general $U$ and Lemma~\ref{re:object} give (iii).
+
+Conversely write $L=k(Y)$ for $Y$ smooth integral of finite type. For $z\in K_{-1}(\C_L)$, represent $[t]z$ by an object on $\GGm$ over $L$. It spreads out over $\GGm\times Y$ after shrinking $Y$. Indeed the category over the field is the filtered colimit over these opens, as is seen by building perfect objects by finite operations and descending the idempotents in the homotopy category. By (iii) a sum of $n$ copies extends to $\bbA^1\times Y$. Taking the boundary on the generic fiber yields $nz=0$, as required.
+\end{proof}
+
+We will use the following elementary descent facts. For any extension $F/E$ of fields the map
+\begin{equation}\label{re:inj}
+       K_j(\C_E)_\QQ\longrightarrow K_j(\C_F)_\QQ
+\end{equation}
+is injective. For a finite extension this follows by restriction of scalars, since the composite is multiplication by the degree. For a finitely generated extension one may use a nonempty affine parameter scheme of finite type over $E$ with this function field. A vanishing over the function field holds on a nonempty open. Specialize at a closed point and use the finite case. Finally use continuity. If $E$ is algebraically closed, the same proof gives integral injectivity.
+
+\begin{proof}[Proof of Theorem~\ref{re:card}]
+We first prove that (ii) implies (i). If (i) fails, continuity and \eqref{re:shift} give a nonzero rational class of degree $-1$ over a finitely generated extension of $k$. Embed that extension over $k$ in $\Omega$ and use \eqref{re:inj}. The reverse implication is immediate.
+
+Suppose (i) holds. Every object over $\Omega$ descends to a finitely generated field $L/k$ contained in $\Omega$. Choose a projective integral $k$-scheme of function field $L$ and by de Jong's theorem \cite[Theorem 4.1]{dJA} take a smooth projective alteration $Y$, using perfectness. Embed its function field over $L$ in $\Omega$. The given object over that field is defined on an open of $Y$. By Proposition~\ref{re:universal} a positive number of copies extends to $Y$. Evaluation at the resulting $\Omega$-point gives the original class times this positive integer.
+
+There are countably many such pairs $(Y,P)$ over $k$, up to isomorphism. Indeed the schemes have finite presentations, and $\Perf(Y)$ has countably many isomorphism classes by finite presentations of coherent sheaves and finite-dimensional Ext groups. A smooth proper category has a generator, by taking the sum of finitely many factors entering a construction of its diagonal. Thus it too has countably many isomorphism classes, using properness at each finite operation of forming sums, shifts, cones and summands. The same applies to $\C_Y$ for smooth projective $Y$. This proves (iii), which implies (iv).
+
+We prove the last assertion when (ii) fails. Take a nonzero
+\[
+                             z\in K_{-1}(\C_\Omega)_\QQ
+\]
+and a collection of fewer than $\kappa$ proper families. Choose a field $E$ between $k$ and $\Omega$ of cardinality less than $\kappa$ over which $z$ and all these families are defined. Properness can be retained by descent of finitely presented proper schemes, and the objects descend by continuity. Indeed each datum uses just finitely many extra field elements, and the collection has cardinality less than $\kappa$. This argument also applies to singular cardinals. Let $S\subset\Omega$ be algebraically independent over $E$ of cardinality $\kappa$, and denote the descended rational class by $z_E$. We claim the classes
+\begin{equation}\label{re:many}
+                   [a]z\in K_0(\C_\Omega)_\QQ,\qquad a\in S ,
+\end{equation}
+are linearly independent modulo the span of the values of these families.
+
+Suppose a relation uses the finite subset $S_0\subset S$ with nonzero coefficient at $a_0\in S_0$. Put $L=E(S_0\setminus\{a_0\})$ and view $a_0$ as an indeterminate $t$. The finitely many parameter points and the equality descend to a finitely generated field over $L(t)$ in $\Omega$. After spreading over a nonempty open over $L(t)$ and taking a closed point, they hold over a finite extension $M/L(t)$. This specialization concerns an equality of $K_0$-classes, which holds on an open by continuity. The points specialize along with the objects.
+
+Let $R=L[t]_{(t)}$ and take its integral closure $R'$ in $M$, finite free over $R$. It is a semilocal Dedekind domain. By properness every parameter point over $M$ extends over $R'$. Indeed it extends over each localization at a closed point and these extensions glue by finite presentation and separatedness. Each evaluated class therefore extends over $R'$. Transfer its class to $L(t)$ by restriction of scalars. The result extends over $R$, since $R'$ is finite free over $R$. Thus all the terms arising from the families have zero boundary at $t=0$ after transfer.
+
+The transferred left side is the original linear combination over $L(t)$ multiplied by $[M:L(t)]$. Its boundary is this same integer times the coefficient at $a_0$ times $z_E|_L$, since all other $a$ are units in $R$. This is nonzero by \eqref{re:inj}, a contradiction. We have proved the claim. The upper bound $\kappa$ follows by finite constructions from a generator as before, over $\Omega$. This proves the assertion on dimension. It also shows that (v) fails when (ii) fails. Indeed, after clearing the denominator of $z$, take an object over $\GGm{}_\Omega$ of class $[t]z$. The fiber at $1$ has class zero whereas for $a\in S$ the fiber at $a$ has nonzero rational class. For this argument one may take the empty collection of families.
+
+Conversely assume (ii). Every class on $\GGm{}_\Omega$ is a constant plus $[t]w$ with $w\in K_{-1}(\C_\Omega)$ by \eqref{re:tor}. For any $a\in\Omega^\times$ one has $[a]w=0$ integrally. Indeed take $n$ killing $w$ and $b^n=a$, so that $[a]w=[b](nw)$. This gives (v).
+\end{proof}
+
+\begin{remark}\label{re:descent}
+To see that the countable field of definition is available, take the endomorphism $E_1$-algebra of a generator over $\Omega$. Its underlying module is perfect. It descends with its algebra structure to a countable subfield. One way to see the countability assertion is to prescribe the coherent associative multiplication on the fixed finite graded vector space. The operad of associative multiplication has a countable simplicial presentation. The spaces of maps between its finite tensor powers are built from finite-dimensional mapping complexes. Each simplex and each coherence therefore descends using finitely many field elements, and there are only countably many to specify. Smoothness descends after further enlargement by the finite construction of the diagonal as a summand of a finite cell bimodule. More explicitly, the descended diagonal is the filtered colimit of finite cell approximations. After extension to $\Omega$ its identity factors through one such approximation by compactness. The splitting and its homotopy on the diagonal can be descended over a countable field using the two-sided bar resolution, with countably many levels of perfect underlying modules. Take the perfect closure inside $\Omega$ at the end.
+\end{remark}
+
+\begin{corollary}
+If $\dim_\QQ K_0(\C_\Omega)_\QQ<\kappa$, all negative groups over all extensions of $k$ are torsion. The same conclusion holds if countably many exact functors $\Perf(Y_i)\to\C_\Omega$ from smooth projective $\Omega$-schemes induce a jointly surjective map on rational $K_0$.
+\end{corollary}
+\begin{proof}
+The first assertion is immediate. For the second, $K_0(Y_i)_\QQ$ need not be generated by the points of $Y_i$. Instead, for each $Y_i$ take countably many smooth projective families generating $K_0(Y_i)_\QQ$ over $\Omega$ in the sense of Theorem~\ref{re:card}. This is possible by descending $Y_i$ to a smooth projective scheme over a countable perfect field and using regularity over every extension. Apply the functor with the corresponding parameter schemes as coefficients to obtain the required families in $\C_\Omega$. Use condition \textup{(iv)}.
+\end{proof}
+
+\section{Variation on open rational curves}\label{re:rat}
+
+For an algebraically closed field $F$ and a smooth proper $F$-linear category $\D$, let $R(\D)\subset K_0(\D)$ be generated by differences of fiber classes on nonempty opens of $\bbP^1_F$.
+
+\begin{proposition}\label{re:variation}
+There is an integral equality
+\[
+       R(\D)=\operatorname{im}\big(
+                F^\times\otimes_\ZZ K_{-1}(\D)
+                    \xrightarrow{\ \cdot\ } K_0(\D)\big).
+\]
+In particular this is a divisible group. In Theorem~\ref{re:card} it is zero or has rational rank $\kappa$.
+\end{proposition}
+\begin{proof}
+For any $a\in F^\times$ the difference at $a$ and $1$ for a representative of $[t]z$ is $[a]z$. Conversely put the two given points in an affine chart. On the complement of a finite set $B\subset\bbA^1(F)$, every class is of the form
+\begin{equation}\label{re:open}
+                   w+\sum_{b\in B}[t-b]z_b .
+\end{equation}
+Indeed subtract the terms with $z_b$ the indicated boundaries. The remainder extends to the affine line by localization and is constant by polynomial invariance. Evaluation of \eqref{re:open} proves the equality. Divisibility follows from divisibility of $F^\times$. In the situation of Theorem~\ref{re:card}, the vanishing follows from (ii) when that holds. Otherwise \eqref{re:many} gives the lower bound on rank by the classes of a single family, and the upper bound was proved there as well.
+\end{proof}
+
+\begin{corollary}
+Let $\D$ be smooth proper over $\CC$. Suppose that for every $P\in\D_{\GGm}$ the classes $[P_a]$, for $a\in\CC^\times$, form at most a countable set in $K_0(\D)_\QQ$. Then every such family has constant integral class, and $K_{-j}(\D_L)_\QQ=0$ for every $j>0$ and every extension $L/\CC$.
+\end{corollary}
+\begin{proof}
+Take a countable field of definition as in Remark~\ref{re:descent}. If (ii) fails, the single family obtained from \eqref{re:many} by clearing denominators has uncountably many linearly independent values. Apply Theorem~\ref{re:card}.
+\end{proof}
+
+For example, any smooth proper category over $\CC$ admitting a bounded $t$-structure has the constancy property in this corollary, by the vanishing of $K_{-1}$ of Antieau--Gepner--Heller \cite[Theorem 1.1]{AGH} and Proposition~\ref{re:variation}. In particular it has rationally vanishing negative groups over every field extension, with no assumption on $t$-structures after base change and no noetherian hypothesis on the heart.
+
+\section{The residue of the character}\label{re:forms}
+
+Let $\Dtr\colon K(\A)\to\HH(\A/k)$ be the nonconnective Dennis trace. We recall two conventions. The unit of $\HH_0(k/k)$ defines this transformation on localizing invariants by corepresentability \cite[Theorem 5.25]{HSS}. It preserves exterior products, since the two transformations of the pair of variables are determined by the value on the pair of units, where both give the unit. This also describes the trace of an object by evaluation of the identity. On $K_1$ of a commutative algebra the trace takes a unit $t$ to $t^{-1}dt$. In the cyclic bar the loop defined by $t$ on the free module is represented by $t^{-1}[t]$, giving this formula. Equivalently one can use naturality in the free invertible element.
+
+For $U=\Spec A$ smooth, the shuffle product gives the identification
+\[
+  \HH_j(\C_U/k)=
+             \bigoplus_{q\ge0}\Omega^q_{A/k}\otimes_k\HH_{j-q}(\C/k)
+\]
+by Künneth and the affine Hochschild--Kostant--Rosenberg theorem. Our convention identifies $da_1\wedge\cdots\wedge da_q$ with the product in Hochschild homology of the degree-one classes $1[a_i]$. This is the exterior algebra identification, seen étale locally from the Koszul resolution of the diagonal. It involves no division by factorials. Restricting the trace on a general smooth scheme to smooth affine opens and gluing the components defines the forms of the introduction. We only assert this description of homology on affines.
+
+\begin{proof}[Proof of Theorem~\ref{re:res}]
+Both regularity in the logarithmic bundle and the residue identity may be checked étale locally along $D$. Use the étale neighborhood in the proof of Lemma~\ref{re:purity}. We may thus assume that $D$ has a defining parameter $t$ and there is a retraction $r\colon X\to D$. The boundary is compatible with the restriction by the pushforward description of purity. Put $z=\partial_D P$. By \eqref{re:symbol} and exactness there is a $Q\in K_j(X;\C)$ such that
+\[
+                         P=Q|_U+[t]\,r^*z|_U.
+\]
+Consequently on this neighborhood
+\begin{equation}\label{re:dlog}
+             \omega_q(P)=\omega_q(Q)|_U+
+                         \dlog t\wedge r^*\omega_{q-1}(z)|_U,
+\end{equation}
+with the second term zero if $q=0$. This proves the assertion, using the residue convention with $\dlog t$ on the left.
+
+For simple normal crossings first work on the complement of all but one component. This proves logarithmic regularity at every codimension-one point and hence everywhere since the logarithmic bundle is locally free and $X$ is regular. On each open component the residue agrees with the form of the boundary. Apply the same assertion there, now relative to the intersections with the other components. Taking residues in the given order proves the iterated formula, since equality of logarithmic forms can be checked on the dense open stratum of each component of an intersection.
+\end{proof}
+
+\begin{corollary}\label{re:trace}
+For $P\in K_j(\GGm^a;\C)$ let $z_I\in K_{j-|I|}(\C)$ denote its coefficients in \eqref{re:tor}. Then
+\[
+            \omega_q(P)=\sum_{I=\{i_1<\cdots<i_q\}}
+             \dlog t_{i_1}\wedge\cdots\wedge\dlog t_{i_q}
+                           \otimes\Dtr(z_I).
+\]
+In particular for $j=0$ and $a=q$ the iterated residues at the origin of the forms of objects give exactly the image of $K_{-q}(\C)$ in $\HH_{-q}(\C/k)$.
+\end{corollary}
+\begin{proof}
+Use multiplicativity on \eqref{re:tor}. Conversely take $[t_1]\cdots[t_q]z$ for any $z\in K_{-q}(\C)$ and represent this $K_0$-class by an object.
+\end{proof}
+
+For a formal parameter we can take the degree-one component using $\HH_1(F/k)=\Omega^1_{F/k}$, valid for any commutative field extension. Compose with formal differentiation $\Omega^1_{F/k}\to F\,dt$ for $F=k((t))$. This produces the continuous one-form $\widehat\omega_1(P)$ for $P\in K_j(\C_F)$. Its values lie in $\HH_{j-1}(\C/k)$.
+
+\begin{corollary}
+On the punctured disk one has
+\[
+         \widehat\omega_1(P)\in k[[t]]\,\dlog t\otimes_k\HH_{j-1}(\C/k),
+      \qquad
+         \Res_{t=0}\widehat\omega_1(P)=\Dtr(\partial_t P).
+\]
+\end{corollary}
+\begin{proof}
+Use \eqref{re:diskseq}. On the extending summand formal differentiation of $k[[t]]$ gives a regular one-form. On the other summand the form is $\dlog t\otimes\Dtr(\partial_t P)$.
+\end{proof}
+
+\begin{proposition}\label{re:powers}
+Suppose $z\in K_{-q}(\C)$ has nonzero Hochschild trace, $q>0$. Then for every $n>0$
+\[
+         z^{\boxtimes n}\in K_{-nq}(\C^{\otimes n})
+\]
+has nonzero trace. More generally if $r$ traces are linearly independent over $k$ then the traces of their $r^n$ ordered exterior products are linearly independent.
+\end{proposition}
+\begin{proof}
+This is the tensor product of the given vectors under Hochschild Künneth, by multiplicativity. No symmetric power or permutation quotient is taken.
+\end{proof}
+
+The following infinitesimal version will be useful. Write $\Tr_x\colon\Ext^1(x,x)\to\HH_{-1}(\C/k)$ for the trace on morphisms.
+
+\begin{lemma}\label{re:diff}
+For a family $P$ on a smooth scheme, the contraction of $\omega_1(P)$ with a tangent vector at a $k$-point is the trace of the first order deformation of that fiber, with the boundary convention corresponding to the derivation. In particular a family on $\bbA^1$ has zero trace of its tangent, and on $\GGm$ the tangent trace at the unit is $\Dtr(\partial_0[P])$ for the vector $t\partial_t$.
+\end{lemma}
+\begin{proof}
+Work on a smooth affine chart and extend the vector to a derivation locally. The Hochschild cohomology class of this derivation acts by contraction on affine Hochschild homology. The trace of its action on the object $P$ is the cap product with the character of $P$, by composing in the trace coend. Its action at the point gives the first order extension, since the bimodule extension for a derivation $v$ uses the two maps $a\mapsto a$ and $a\mapsto a+\epsilon v(a)$ over the dual numbers. Restricting after contraction selects the degree-one term. This proves the first assertion. Use polynomial invariance for the affine line and Corollary~\ref{re:trace} for the torus.
+\end{proof}
+
+\begin{thebibliography}{AMMN}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[PI]{PolInt} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[TT]{TT} R. W. Thomason and T. Trobaugh, \href{https://www.preschema.com/teaching/2020-ss/kdescent/refs/Thomason-Trobaugh\%20-\%20Higher\%20algebraic\%20K-theory\%20of\%20schemes.pdf}{\emph{Higher algebraic $K$-theory of schemes and of derived categories}}, The Grothendieck Festschrift III, Progr. Math. \textbf{88} (1990), 247--435.
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\bibitem[dJA]{dJA} A. J. de Jong, \href{https://www.numdam.org/item/10.1007/BF02698644.pdf\#page=17}{\emph{Smoothness, semi-stability and alterations}}, Publ. Math. IHÉS \textbf{83} (1996), 51--93.
+\end{thebibliography}
+\end{document}

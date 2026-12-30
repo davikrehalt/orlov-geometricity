@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=669pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.0}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Geometricity from the generic fiber}
+\newcommand{\KK}{\mathsf K}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\ol}{\overline}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ZZl}{\ZZ_{(\ell)}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\re}{\mathrm{red}}
+\newcommand{\rg}{\mathrm R\Gamma}
+\newcommand{\mot}{\mathsf M}
+\title{Geometricity from the generic fiber}
+\hypersetup{pdftitle={Geometricity from the generic fiber}}
+\date{}
+\thanks{Preliminary manuscript. The inputs are the purity and nilpotence assertions in \cite{Pu} and the integral diagonal criterion in \cite{Int}.}
+\begin{document}
+\begin{abstract}
+Let a smooth proper family of linear stable categories over a smooth variety have geometric generic fiber. We bound the obstruction to geometricity of the remaining fibers and of the total category by first negative $K$-groups of the residue categories over fields. The required transcendence degrees are bounded by the dimension of a generic ambient variety and the codimension of the point. The proof permits nonflat compactifications. In particular over a curve in characteristic zero, a nongeneric failure of geometricity with geometric generic fiber forces a nonzero first negative group of the exceptional fiber after a finitely generated field extension.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{A bound for the fields in the test}
+Let $S$ be a smooth integral separated scheme of finite type over a perfect field $k$, $d=\dim S$, $\eta$ the generic point and $K=k(S)$. Let $\A$ be a small idempotent-complete $\Perf(S)$-linear stable $\infty$-category smooth proper over $S$. Denote its base changes by subscripts. We say that a linear category over a field is geometric if it embeds as an admissible subcategory of perfect complexes on a smooth projective scheme over that field.
+
+\begin{mainthm}\label{gf:A}
+Suppose $k$ has characteristic zero and $\A_\eta$ is admissible in $\Perf(V)$ for a smooth projective $K$-scheme of dimension at most $n$. Assume
+\begin{equation}\label{gf:test}
+         K_{-1}((\A_s)_L)=0
+            \quad\text{if}\quad
+          \trdeg_{k(s)} L\le n+\codim_S(s)-1
+\end{equation}
+for all $s\ne\eta$ and finitely generated $L/k(s)$. Then every $\A_s$ is geometric over $k(s)$. If $S$ is proper, the total category is geometric over $k$.
+\end{mainthm}
+
+For the conclusion at one point $s$ only the conditions at the nongeneric generizations of $s$, including $s$ itself, are needed. Thus on a curve a failure at $s$ gives a nonzero $K_{-1}$ over an extension of $k(s)$ of transcendence degree at most $n$. The conclusion uses no vanishing condition on the category of endofunctors. In particular the test can be met by a bound on the truncation functors of the individual fibers as in \cite[Theorem A]{Mc}.
+
+For a smooth proper category $\B$ over a field, let $\OOo_\B$ denote the identity in the quotient of $K_0$ of endofunctors by composites through smooth projective schemes. A factorization of the diagonal over a localization $\Lambda$ of $\ZZ$ means a finite sum of such composites with coefficients in $\Lambda$ equal to the identity. For $\Lambda=\ZZ$ this is equivalent to geometricity by \cite[Theorem 2.1]{Int}.
+
+\begin{mainthm}\label{gf:B}
+Let $\ell$ be a prime invertible in $k$ and $\Lambda=\ZZl$, or take $\Lambda=\QQ$. Suppose $\A_\eta$ has a factorization of the diagonal over $\Lambda$ through smooth projective schemes of dimension at most $n$. Impose \eqref{gf:test} with $\Lambda$ coefficients. Then $\OOo_{\A_s}$ vanishes over $\Lambda$ for all $s$, and so does $\OOo_\A$ if $S$ is proper.
+\end{mainthm}
+
+The proof lifts the two sides of each generic composite to a regular projective scheme over the base. The resulting sum can differ from the diagonal. That difference belongs to a nilpotent ideal by \cite[Proposition 6.1]{Pu}. Thus one obtains an actual factorization of the relative identity class, with the intermediate schemes smooth over $k$. At a point of nonflatness the derived fiber contributes a coherent Euler class on the ordinary fiber.
+\section{Lifting the generic factorization}
+
+Throughout use the hypotheses of Theorem~\ref{gf:B}. For $\Lambda=\QQ$ fix any auxiliary prime invertible in $k$ for the alteration argument.
+
+\begin{lemma}\label{gf:alter}
+For $V$ smooth projective over $K$ of dimension at most $n$, the class $[\OO_V]$ in $G_0(V)_\Lambda$ is a sum with coefficients in $\Lambda$ of classes
+\[
+                       [Rh_*\OO_{Y_\eta}],\qquad h\colon Y_\eta\to V,
+\]
+where $f\colon Y\to S$ is projective dominant, $Y$ is integral and smooth over $k$, and $\dim Y\le d+n$.
+\end{lemma}
+\begin{proof}
+Induct on supports, starting with integral closed subschemes $W\subset V$. Take a projective closure of $W$ over $S$ using a projective embedding over $K$. Apply \cite[Theorem 4.4]{HKO} and keep the component dominating the closure. This gives a smooth quasi-projective $Y$ over $k$ of dimension $d+\dim W$, proper over $S$ and hence projective over $S$. The rank of the pushforward on $W$ is the generic degree, a unit in $\Lambda$. Subtract that multiple of $[\OO_W]$. By localization the difference comes from smaller support. This proves the assertion, since coherent Grothendieck groups are generated by structure sheaves of integral closed subschemes by the same generic rank argument.
+\end{proof}
+
+For such $f$ and objects $P\in(\A^\op)_Y$, $Q\in\A_Y$, form the composite
+\begin{equation}\label{gf:composite}
+        \A\xrightarrow{F_P}\Perf(Y)\xrightarrow{G_Q}\A .
+\end{equation}
+Here $F_P$ is the functor given by the relative duality of $\A$. To define $G_Q$, tensor with $Q$ over $Y$ and apply $f_*$ with coefficients in $\A$. The latter is defined since $f$ is proper and $S$ regular. Both functors are $S$-linear. On relative kernels the composite is contraction over $Y$ followed by $f_*$. This formula is checked on exterior products and then on the full tensor products by the natural projection formula. It is additive in both variables.
+
+\begin{proposition}\label{gf:lift}
+There is a factorization of the identity in
+\[
+                    K_0\Fun_S(\A,\A)_\Lambda
+\]
+by a sum of composites \eqref{gf:composite} with coefficients in $\Lambda$, allowing different $Y$ as in Lemma~\ref{gf:alter}.
+\end{proposition}
+\begin{proof}
+For each generic intermediate $V$, identify its dual with itself by perfect duality. Insert Lemma~\ref{gf:alter} in the generic contraction of the two kernel classes. The projection formula expresses the result as the corresponding sum of contractions of their pullbacks to $Y_\eta$. This uses the map on $G_0(V)$ given by tensoring the coherent coefficient with a perfect complex and taking global sections, also with coefficients in $\Fun_K(\A_\eta,\A_\eta)$.
+
+For $y\in Y$ over $s\ne\eta$ we have
+\[
+ \begin{aligned}
+     \trdeg_{k(s)}k(y)
+      &=\dim\overline{\{y\}}-\dim\overline{\{s\}}\\
+      &\le d+n-1-\dim\overline{\{s\}}
+        =n+\codim_S(s)-1 .
+ \end{aligned}
+\]
+Indeed $y$ cannot be the generic point of $Y$. Thus the first negative group at $y$ for $\A_Y$ vanishes over $\Lambda$, as does that for $(\A^\op)_Y$ by invariance under opposites. By \cite[Theorem B]{Pu} the group in degree $-1$ with support in $Y\setminus f^{-1}(U)$ vanishes for each dense open $U\subset S$. Localization and continuity give surjections
+\[
+                   K_0(\A_Y)_\Lambda\longrightarrow K_0(\A_{Y_\eta})_\Lambda
+\]
+and likewise for the opposite. Lift the two classes and take \eqref{gf:composite}. Flat base change at $\eta$ recovers the prescribed generic contraction.
+
+Call the resulting sum $b$. The element $z=1-b$ vanishes generically, so $z^{d+1}=0$ by \cite[Proposition 6.1]{Pu} and flatness of $\Lambda$ over $\ZZ$. Multiply the sum by $1+z+\cdots+z^d$. Postcomposition with a relative endofunctor preserves the form of $G_Q$, by linearity and the projection formula. Hence the product is a sum of the required composites.
+\end{proof}
+
+\begin{remark}
+The calculation holds also after localizing $S$ at a point. Use the same alterations and restrict the resulting $Y$ to the local base. These schemes are regular and the dimension bound on the fields is unchanged for the points retained. The filtration from \cite{Pu} applies to these noetherian schemes. Only generizations of the chosen point occur.
+\end{remark}
+\section{Specializing the intermediate schemes}
+
+We keep the coefficient ring of \S2. Fix $s\in S$ and put $F=k(s)$. Let $f\colon Y\to S$ be as above, $T=Y\times_S\Spec F$ the ordinary fiber, and $T'$ its derived counterpart. There is a class
+\[
+             e_f(s)=\sum_{i\ge0}(-1)^i
+                 [\operatorname{Tor}_i^{\OO_S}(\OO_Y,F)]
+                      \quad\in G_0(T).
+\]
+The sum is finite by regularity of $S$. We use the following elementary description of the restriction of a composite.
+
+\begin{lemma}\label{gf:tor}
+The restriction of \eqref{gf:composite} to $s$ in the Grothendieck group of endofunctors of $\A_s$ is the contraction of $P|_T$ and $Q|_T$ with coherent coefficient $e_f(s)$.
+\end{lemma}
+\begin{proof}
+After derived base change the kernel is computed by pulling the two kernels to $T'$, tensoring and taking derived global sections. Derived base change here can be seen over an affine open of $S$ by the finite Čech complex of a separated affine cover of $Y$ and derived tensor with $F$. One can first do this on perfect complexes and then tensor the functors with $\A^\op\otimes_S\A$.
+
+Filter $\OO_{T'}$ by its homotopy sheaves. These are precisely the Tor sheaves in the formula, placed in their homological degrees and pushed from $T$. Each such sheaf $N$ determines an exact functor $\Perf(T')\to\Perf(F)$ by tensoring and taking global sections, by properness and coherence. For a pushforward from $T$ the projection formula computes this functor on the ordinary restrictions with coefficient $N$. Additivity gives the equality, also after tensoring with the kernel category over $F$.
+\end{proof}
+
+\begin{lemma}\label{gf:ordinary}
+Let $F$ be any field and $\B$ smooth proper over $F$. For a proper $F$-scheme $T$, every contraction of classes in $(\B^\op)_T$ and $\B_T$ with coherent coefficient in $G_0(T)$ factors in $K_0$ over $\Lambda$ through smooth projective $F$-schemes, provided the characteristic exponent is a unit in $\Lambda$.
+\end{lemma}
+\begin{proof}
+Over a perfect field the induction of Lemma~\ref{gf:alter}, now with $T$ the entire target, writes the coherent coefficient as a combination of pushforwards of structure sheaves from smooth projective schemes. Pull back the two kernels by the projection formula. The contraction for each of these schemes is a composite through its perfect category.
+
+In positive characteristic pass to the perfection. A finite list of smooth projective schemes, morphisms and coherent Grothendieck group relations as in the preceding argument descends to a finite purely inseparable extension $L/F$. For the relations use finite presentations of coherent sheaves and exact sequences, with flat base change for proper pushforwards. After restriction of scalars the original contraction is multiplied by $[L:F]$. Composites through smooth projective $L$-schemes, viewed over $F$, have image killed by a power of the characteristic in the obstruction quotient by \cite[Theorem C and \S4]{Int}. Both the degree and this power are units in $\Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{gf:A} and \ref{gf:B}]
+Use Proposition~\ref{gf:lift}. If $S$ is proper all the intermediates $Y$ are smooth projective over $k$. Forgetting $S$-linearity gives the required factorization over $k$. At $s$ apply Lemmas~\ref{gf:tor} and \ref{gf:ordinary}. This proves the localized and rational assertions. For the integral assertion in characteristic zero apply them at every prime. The diagonal obstruction then vanishes integrally, so \cite[Theorem 2.1]{Int} applies.
+\end{proof}
+\section{Geometric generic fibers and curves}
+
+\begin{corollary}\label{gf:alg}
+Suppose $k$ is algebraically closed, $s$ is a closed point of $S$ and $\A_{\ol\eta}$ is admissible in perfect complexes on a smooth projective scheme of dimension at most $n$. Impose \eqref{gf:test} for nongeneric generizations of $s$. Then $\A_s$ is geometric in characteristic zero, and $\OOo_{\A_s}$ is killed by a power of the characteristic in positive characteristic.
+\end{corollary}
+\begin{proof}
+Descend a generic diagonal factorization to a finite extension of $K$. Indeed the schemes, kernels and finite relations descend along the filtered colimit. Normalize $S$ in this extension and take a smooth alteration of the normalization. The resulting integral scheme $S'$ is proper and surjective over $S$ of the same dimension, and there is a closed point $s'$ above $s$ with the same residue field. The pulled-back family has a generic factorization over $k(S')$.
+
+For $t'\ne\eta'$ specializing to $s'$ with image $t$, one has $t\ne\eta$ by generic finiteness and
+\[
+               \trdeg_{k(t)} k(t')+\codim_{S'}(t')
+                                    =\codim_S(t).
+\]
+Thus the bounds in \eqref{gf:test} persist on the required fields over $t'$. Apply Theorem~\ref{gf:B} at $s'$ and vary $\ell$. The argument takes a point over $s$ and requires no division by the degree of the extension of the generic field.
+\end{proof}
+
+\begin{corollary}\label{gf:curve}
+Suppose $k=\CC$ and $S$ is a smooth connected curve. If $\A_{\ol\eta}$ is geometric and $\A_s$ admits any bounded $t$-structure at a closed point $s$, the class $\OOo_{\A_s}$ is torsion. If the $t$-structure satisfies the linear estimate of \cite[Theorem A]{Mc}, the category $\A_s$ is geometric. The second conclusion holds over any algebraically closed field of characteristic zero.
+\end{corollary}
+\begin{proof}
+In the first case $K_{-1}(\A_s)=0$ by \cite[Theorem 1.1]{AGH}. By \cite[\S\S4--5]{Re} a smooth proper complex category with this vanishing has rationally zero negative $K$-groups after every field extension. Use the proof of Corollary~\ref{gf:alg} with rational coefficients. In the second case the groups vanish integrally after every extension by \cite[Theorem A]{Mc}, so Corollary~\ref{gf:alg} applies directly.
+\end{proof}
+
+For a bounded noetherian heart the integral conclusion in characteristic zero follows as well, by the base change construction of \cite[Lemma 3.2]{Int} on smooth affine schemes and passage to the function field. More explicitly the bounded $t$-structure on a smooth affine base is detected after forgetting the algebra action in the Ind-category. Localization commutes with truncation. A compact object over a finitely generated field extension spreads to a smooth affine open, so its two truncations remain compact and it is bounded. Apply \cite[Theorem 1.1]{AGH} on that field. In particular the additional boundedness condition on endofunctors in \cite[Theorem B]{Int} can be omitted.
+
+\begin{remark}
+The conclusion about $\A_s$ from geometricity over $\ol\eta$ is local at $s$. For geometricity of the total category the proof uses the diagonal factorization over $K$ itself. Passing to a finite extension and transferring back can introduce a nonunit degree. The argument also leaves open whether any nonzero first negative group required by failure of \eqref{gf:test} can occur in a smooth proper family.
+\end{remark}
+\begin{thebibliography}{AGH}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[HK{\O}]{HKO} M. Hoyois, S. Kelly and P. A. {\O}stv{\ae}r, \bibpaper{1305.5690}{The motivic Steenrod algebra in positive characteristic}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Mc]{Mc} \emph{Truncations over function fields, negative $K$-theory and mass}, companion manuscript, preliminary version.
+\bibitem[Pu]{Pu} \emph{Purity for smooth proper coefficients}, companion manuscript, preliminary version.
+\bibitem[Re]{Re} \emph{Residues, extension of objects and negative $K$-theory}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

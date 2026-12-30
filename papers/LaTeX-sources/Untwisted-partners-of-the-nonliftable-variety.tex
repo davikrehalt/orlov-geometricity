@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Untwisted partners of the nonliftable variety}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\X}{\mathcal X}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\dd}{\operatorname{diag}}
+\newcommand{\tc}{\widetilde C}
+\newcommand{\td}{\widetilde D}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\CCat}{\operatorname{Cat}}
+\newcommand{\et}{\textup{ét}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\NSg}{\operatorname{NS}}
+\newcommand{\Autr}{\operatorname{Aut}^{0}_{\rm red}}
+\newcommand{\Picr}{\operatorname{Pic}^{0}_{\rm red}}
+\newcommand{\Qc}{\operatorname{QCoh}}
+\newcommand{\gfr}{\mathfrak g}
+\title[Untwisted partners of the nonliftable variety]{Untwisted partners of the nonliftable variety}
+\hypersetup{pdftitle={Untwisted partners of the nonliftable variety}}
+\date{}
+\thanks{Preliminary manuscript. The example and the calculation of its lifting classes are from \cite{Va}.}
+\begin{document}
+\begin{abstract}
+For a choice of the elliptic curve in the construction of a nonliftable variety with liftable perfect category, every untwisted smooth projective Fourier--Mukai partner is isomorphic to the variety. Thus its perfect category has a smooth proper linear lift, and even a twisted geometric lift, but no lift by the perfect category of a smooth projective scheme. The proof uses the canonical fibration and the dependence of four lifting obstructions on a curve of genus four.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed of characteristic two and of positive transcendence degree over $\ff$. In \cite{Va} take the ordinary elliptic curve
+\[
+                  E\colon y^2+xy=x^3+t,\qquad
+                          t\in k\text{ transcendental over }\ff .
+\]
+Let $X$ be the smooth projective eighteenfold constructed there. It is a torsor over a product $S=C\times D$ of curves under an abelian scheme $A$ with fiber $E^{16}$.
+
+\begin{mainthm}\label{op:main}
+If $Z$ is a smooth projective $k$-scheme and $\Perf(X)\simeq\Perf(Z)$ as $k$-linear stable $\infty$-categories, then $Z\simeq X$.
+\end{mainthm}
+
+In particular no smooth projective $W_2(k)$-scheme has special fiber with perfect category equivalent to $\Perf(X)$. Yet $\Perf(X)$ is admissible in such a special fiber and has a smooth proper linear lift by \cite[Theorem A]{Va}. The Brauer class of the twisted partner constructed there is necessarily nonzero.
+
+We first recover the base and smoothness of the fibration. We then use the action of translations and line bundles on an equivalence of torsors, as in Antieau--Krashen--Ward \cite[\S5]{AKW}. In general the induced action on torsor classes has a correction term. For integral matrices acting on powers of $E$ one can remove it using the field $\ff(t)$. Finally the lifting classes force a congruence on each rational character space of the monodromy lattice. This yields an integral isomorphism carrying one torsor to the other.
+\section{Linearity over the canonical base}\label{op:base}
+
+We use the following argument for the semiample case of the canonical fibration. Compare the relative kernel theorem of Lieblich and Olsson \cite[\S3]{LO}.
+
+\begin{lemma}\label{op:lin}
+Suppose $P,Q$ are connected smooth projective varieties with equivalent perfect categories. If $\omega_P$ is semiample, so is $\omega_Q$. The equivalence is linear over the common projective spectrum of their canonical rings.
+\end{lemma}
+\begin{proof}
+The equivalence intertwines the Serre functors. Write $d=\dim P$ and $e=\dim Q$. For arbitrarily large $m$ one has a nonzero transformation in degree zero from the identity to $S_P^m[-md]$. On $Q$ this is a class in Hochschild cohomology of degree $m(e-d)$ with coefficient $\omega_Q^m$. Such groups vanish outside $[0,2e]$ by the regular diagonal. Thus $d=e$.
+
+Fix an identification of the canonical tensor functors under conjugation. Its powers identify the canonical rings by taking degree-zero transformations from the identity. For $q\in Q$ closed, a pluricanonical section vanishing at $q$ acts by zero on its skyscraper. If every section in a globally generated degree on $P$ vanished at $q$, every such section would act by zero on a nonzero perfect complex of $P$. At a point of its support one of the actions is invertible locally, a contradiction. This proves semiampleness and identifies the two maps to the common base $S$.
+
+Here are the coherences needed for linearity. Replace the canonical rings by a common high Veronese $R$ generated in degree one with $\OO_S(1)$ very ample, and write $L_P,L_Q$ for its pullbacks. Consider the $k$-linear monoidal category of graded free modules $R(n)$, $n\in\ZZ$, with maps $R_{m-n}$ from $R(n)$ to $R(m)$, putting the negative pieces equal to zero. Tensor powers of $L_P$ give a monoidal functor from this category to exact endofunctors, and similarly on $Q$. In the target, mapping spectra between these powers have no positive homotopy groups, since the corresponding kernels are sheaves on the diagonal. Thus the actions are identified already by the ordinary multiplication of sections and the chosen equivalence for one power. More explicitly, mapping complexes of the source are concentrated in degree zero. An enriched monoidal functor on these objects factors on maps through the connective covers, which are discrete here. This follows from lax monoidality of connective cover and the fact that all tensor products of the source mapping complexes are connective. All compatibility diagrams on these covers are ordinary diagrams.
+
+By finite stable extension and retracts the identification holds on perfect graded $R$-modules. Indeed the free shifts generate these modules, and the tensor product is exact separately in each variable. Both actions factor through restriction away from the vertex of the cone, which gives the perfect category of $S$. This localization also descends the identification. To see this at the presentable level, restriction of graded complexes is a localization with fully faithful right adjoint by extension from the punctured cone, and the punctured cone is a $\GG_m$-torsor over $S$. Quasi-coherent complexes on the affine cone with this action are graded modules. Hence precomposition with restriction is fully faithful on action functors and their coherences, also for tensor powers by the same localization in each factor. Apply this to the Ind-extensions and then return to compact objects.
+\end{proof}
+
+For the torsor $f\colon X\to S$ from \cite{Va} one has
+\[
+              \omega_X=f^*(\omega_S\otimes\det(\Lie A)^\vee)=f^*\omega_S .
+\]
+The determinant is trivial since the finite action is by integral matrices in characteristic two. As $f_*\OO_X=\OO_S$ and $\omega_S$ is ample, the canonical base is $S$. Any scheme $Z$ as in Theorem~\ref{op:main} is connected by degree-zero Hochschild cohomology. We obtain a map $p\colon Z\to S$ with a $\Perf(S)$-linear equivalence.
+\section{The fibers}\label{op:fib}
+
+\begin{lemma}\label{op:smooth}
+The morphism $p$ is smooth and every geometric fiber has perfect category equivalent to that of $E^{16}$ over the corresponding field.
+\end{lemma}
+\begin{proof}
+Extend the linear equivalence to any geometric point of $S$. The tensor formula for perfect categories gives an equivalence on derived fibers. In this application the formula can also be seen using generators. A generator on the total space remains one on the fiber by restriction of a projective embedding and the generating twists, and the relative endomorphism algebra base changes to the endomorphism algebra on the derived fiber. Equivalently use the affine formula and descent for quasi-coherent complexes. The fiber on the side of $X$ is an abelian variety, so the perfect category on the other derived fiber is smooth. Its diagonal is therefore perfect. A closed point of this fiber is a perfect module, by pulling the diagonal back along the product of the identity with the point.
+
+We give the local verification that this rules out critical points, including failure of flatness. At closed points write $T=\OO_{S,s}$, $B=\OO_{Z,z}$. Both are regular local with residue $k$, and the preceding assertion says that $k$ is perfect over $B\otimes_T k$. If the cotangent map on fibers had a kernel, one could take a first parameter of $T$ with image $x\in\mathfrak m_B^2$. The derived fiber ring is perfect over the derived quotient $B//x$, since the remaining parameters are imposed by finite cofibers. Thus $k$ would be perfect over $B//x$.
+
+For completeness write $B//x$ using the Koszul algebra on $\xi$ of homological degree one with boundary $x$. Choose regular parameters $y_i$ of $B$ and write $x=\sum b_i y_i$ with $b_i\in\mathfrak m_B$. Adjoin Koszul generators $e_i$ with boundary $y_i$. The result has homology exterior over $k$ on $\zeta=\xi-\sum b_i e_i$, by the change of generator. Adjoin one divided-power variable of degree two with boundary $\zeta$, so that the boundary of its $j$-th divided power is $\zeta$ times the previous one. This gives a free filtered resolution of $k$ over $B//x$, since the exterior generator pairs the successive pieces. After tensoring with $k$ all differentials are zero. The infinitely many divided powers contradict perfection. The cotangent criterion now proves smoothness. The assertion about geometric fibers follows.
+\end{proof}
+
+We recall why a smooth projective variety $P$ over an algebraically closed field with $\Perf(P)\simeq\Perf(B_0)$ for an abelian variety $B_0$ of dimension $n$ is itself an abelian variety after choosing a point. It is connected and has dimension $n$ by the first paragraph of Lemma~\ref{op:lin}. Its reduced Picard variety has dimension $n$ by \cite[Theorem A.1]{ACV}. The Rouquier isomorphism identifies $\Autr(P)\ltimes\Picr(P)$ as an algebraic group with $B_0\times\widehat B_0$. Thus $\Autr(P)$ is an abelian variety of dimension $n$. A point stabilizer in this group is finite. Indeed its reduced identity component acts trivially on each finite infinitesimal neighborhood of the point since the automorphism group there is affine. It then acts trivially on $P$ by separatedness and injectivity into the completed local ring. Consequently the orbit is closed of dimension $n$, hence is all of $P$. This realizes $P$ as a quotient by a finite subgroup scheme, and proves the assertion.
+\section{The generic elliptic curve}\label{op:generic}
+
+Set $K=\ff(t)$. We use two properties
+\begin{equation}\label{op:E}
+                             \End(E)=\ZZ,\qquad E[2](K)=0.
+\end{equation}
+The second follows since the only nonzero geometric point of order two is $(0,\sqrt t)$. The first is the usual endomorphism assertion for a nonisotrivial elliptic curve. Here is a verification by Serre--Tate theory.
+
+An endomorphism descends to a finite extension of $K$, by rigidity of homomorphisms of abelian varieties under extension of algebraically closed fields. Spread out and complete at a good ordinary point on the resulting curve after extension of the constant field to $\overline{\ff}$. The Serre--Tate parameter $q$ there is nonconstant, since $j=1/t$ is nonconstant. Let $a,b\in\ZZ_2$ describe the actions of the specialized endomorphism and its dual on the étale Tate modules in dual coordinates. By the lifting criterion \cite[Theorem 2.1]{Ka}, $q^a=q^b$, first on every finite thickening and hence on the complete base. A nontrivial principal unit in the power series ring in characteristic two has no nonzero annihilator in $\ZZ_2$. Thus $a=b$. The sum and product of the endomorphism and its dual are multiplication by integers, so $2a$ and $a^2$ are rational integers and $a\in\ZZ$. The endomorphism equals multiplication by $a$ on the special fiber since the étale power torsion is dense. Rigidity proves \eqref{op:E}.
+
+We recall the action of an equivalence $F$ between abelian varieties $P,Q$ on their translation and line bundle groups. Use
+\[
+               U(P)=P\times\widehat P,\qquad
+             T_{(x,L)}(M)=t_x^*M\otimes L .
+\]
+Conjugation gives an isomorphism $\sigma_F\colon U(P)\to U(Q)$ preserving the standard alternating biextension. The construction follows from the Rouquier isomorphism, or directly by conjugating the families of graph kernels. Indeed graph kernels tensored with a line bundle form an open subgroup in the family of invertible kernels modulo scalar lines. Near the identity this follows by openness of flat families of length-one sheaves on the target parameterized by the source, and by doing the same for the inverse. The condition then holds over the entire connected group. The commutator of two such kernels is the scalar line $M_x\otimes L_y^{-1}$ for $(x,L),(y,M)$ with the rigidifications at zero. Conjugation respects this pairing. This gives the isometry assertion used in \cite[\S5]{AKW}.
+
+In particular if $P=E^n$ and $Q$ is a partner, $Q$ is a direct factor of $E^{2n}$, hence isomorphic to $E^n$ by \eqref{op:E} and splitting an integral idempotent. With the product polarizations the isometry is a matrix in $\Sp_{2n}(\ZZ)$.
+\section{A choice of representatives}\label{op:reps}
+
+\begin{lemma}\label{op:no}
+For each $\sigma\in\Sp_{2n}(\ZZ)$ there is an equivalence $F_\sigma$ on $E^n$ inducing $\sigma$, defined over $K$, commuting with inversion. If $l,r$ are integral linear automorphisms of the two powers with
+\[
+                    \sigma U(l)=U(r)\sigma ,
+\]
+then transport of $F_\sigma$ by $l,r$ changes it at most by a shift. Here $U(l)$ uses $l$ on points and the inverse dual on line bundles.
+\end{lemma}
+\begin{proof}
+Use integral changes of basis, Fourier transform in one factor, and tensoring by symmetric line bundles for symmetric integral matrices. The last are obtained from $\OO_E(0)$ and the normalized Poincaré bundles on pairs of factors. They give the symplectic shears. These operations commute with simultaneous inversion, and all are defined over $K$. They generate the indicated matrices. Indeed on a primitive column, the two-coordinate operations in each hyperbolic pair reduce the pair by the Euclidean algorithm to its greatest common divisor and zero. A change of basis then reaches the first standard vector. In its stabilizer a shear fixing that vector clears the first half of the partner column, whose second half has first coordinate one. A change of basis fixing the first vector now takes this column to its standard partner. Continue on the orthogonal complement.
+
+Recall that the kernel of the action on $U(E^n)$ consists of shifts, translations and tensoring by degree-zero lines \cite[\S5]{AKW}. For a direct check let $F$ be in the kernel. It takes a skyscraper to an object invariant under all degree-zero lines. Each cohomology sheaf then has finite support. Otherwise pull back to a smooth curve mapping into the support and meeting a locus of positive rank on a positive-dimensional reduced component, and divide by torsion. Taking determinants shows pullback on the Picard varieties is killed by a positive integer. This contradicts the nonconstant map of the curve into an abelian variety. Simplicity gives a single support point. If the lowest and highest cohomology degrees differed, a nonzero map from the top sheaf to the bottom sheaf through their residue field would give a nonzero negative self-map by truncation. Hence the object is a shifted skyscraper, using simplicity over the local ring. The kernel is a shift of a graph with a line bundle, by flatness of the family of points, applied also to the inverse. Commutation with translations makes the graph a translation and the line bundle algebraically trivial.
+
+The composite of the transported equivalence with $F_\sigma^{-1}$ is in this kernel, is defined over $K$ and commutes with inversion. Its translation and line bundle therefore give points of order dividing two defined over $K$. For the field of definition one can descend the graph from the support of its single nonzero cohomology sheaf. Projection of the graph to the source is an isomorphism after faithfully flat extension, hence already over $K$, and the line on it descends as well. By \eqref{op:E} both points vanish. This proves the lemma.
+\end{proof}
+\section{The partner as a torsor}\label{op:rel}
+
+Write $n=16$ and choose a connected finite étale Galois cover $S'\to S$ splitting the abelian scheme $A$, with group $\Gamma$. In \cite{Va} it is obtained from a cover of $C$ with group $H=(\ZZ/2)^2$ and the joint cover of $D$ for four double covers. Thus $\Gamma=H\times J$ with $J$ an elementary abelian two-group. Put $U=A\times_S A^\vee$. We claim that $Z$ is a torsor under an abelian scheme $B/S$ split over $S'$ as $E^n$, with an isometry
+\begin{equation}\label{op:sigma}
+                         \sigma\colon U\longrightarrow B\times_S B^\vee .
+\end{equation}
+
+By Lemma~\ref{op:lin} the given equivalence and its inverse are given by relative kernels. Here one may use duality of the perfect categories over $S$, identifying the functor category with the perfect category of the fiber product. This follows by evaluation with relative pushforward and coevaluation with the relative diagonal, since the two projections to $S$ are now smooth and proper. After étale local choice of a section of $X$, use the translation and line bundle action of $U$ on $X$ and conjugate by the kernels. On overlaps the action is unchanged modulo tensoring kernels by scalar lines from the parameter space, since conjugating by a translation changes only those lines. The conjugate acts by graphs with line bundles on $Z$ by the fiber calculation. This holds in families by the same flatness argument for graph kernels as in \S\ref{op:generic}. The graph part gives a global $U$-action on $Z$. On every geometric fiber it is the transitive translation action obtained by projecting the isomorphism $U_s\simeq U(Z_s)$ to the first factor. In speaking of the action on points we use inverse pullback on complexes to represent pushforward along the graph. This convention does not affect the isometry or the common translation sign in \eqref{op:action} below.
+
+Over $S'$ the group acting is constant. We verify that the stabilizers are a single constant abelian subvariety. Fix an odd prime $\ell$ and any constant point of $\ell$-power order in the acting group. Its fixed locus on $Z_{S'}$ is smooth over $S'$, since infinitesimal lifts of fixed points can be made invariant by averaging in the torsor of lifts. It is also proper. Thus the set of fibers where the point acts trivially is open and closed, since on a fiber a translation acts trivially exactly when it has a fixed point. All stabilizers are smooth connected abelian varieties by the fiber calculation. Density of the $\ell$-power torsion gives the same stabilizer on every geometric fiber.
+
+It follows that this constant subvariety acts trivially over $S'$, since the schemes are reduced. The quotient $B_{S'}$ acts simply transitively. Indeed the torsor map is an isomorphism on fibers, hence an isomorphism by flatness and properness. The quotient descends to $S$ as the stabilizer is preserved by descent, and is a power of $E$ over $S'$ by \S\ref{op:generic}. Now one can choose sections of both torsors étale locally. Conjugation gives \eqref{op:sigma}, independent of these choices by commutativity modulo scalar lines. Over $S'$ it is a constant integral symplectic matrix by rigidity. The two actions of $\Gamma$ on the abelian schemes are integral matrices by \eqref{op:E}, and \eqref{op:sigma} intertwines the induced actions.
+\section{Descent of the translation classes}\label{op:coc}
+
+\begin{proposition}\label{op:tors}
+The isometry of \eqref{op:sigma} satisfies
+\begin{equation}\label{op:action}
+           \sigma_*([X],0)=([Z],0)\quad\text{in }H^1_{\et}(S,B\times_S B^\vee).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take a common étale refinement of $S'$ with sections of the two torsors. On each chart write the equivalence in the chosen coordinates. Its composite with $F_\sigma^{-1}$ acts trivially on the translation and line bundle group. Locally, modulo a scalar line and a shift, it is a translation and tensor product by a degree-zero line, giving a section $v_i$ of $U(E^n)$ on that chart. Indeed this holds pointwise by Lemma~\ref{op:no} and its proof, and the shift is locally constant by the openness of the locus of shifted graph kernels. The translation and line classes are then morphisms by evaluation at zero and the Picard functor. They are unique.
+
+On overlaps the source and target coordinates change by affine maps with linear parts $l_{ij},r_{ij}$ from $\Gamma$, and translation parts $x_{ij},z_{ij}$ representing the torsors. Use the convention that a point in the coordinates of $j$ has coordinates $l_{ij}x+x_{ij}$ in chart $i$, and likewise on the target. Compare the kernels by pushforward along these affine isomorphisms, discarding shifts and scalar lines. By Lemma~\ref{op:no} the simultaneous linear changes carry $F_\sigma$ to the same class. A translation of coordinates by $z_{ij}$ acts by $T_{(-z_{ij},0)}$ in the pullback convention for $T$. Hence the equality of the kernels on the overlap gives
+\[
+          v_i=-(z_{ij},0)+U(r_{ij})v_j+\sigma(x_{ij},0).
+\]
+This is precisely the required coboundary.
+\end{proof}
+
+Let $a\colon A\to B$ be the upper left block of $\sigma$ and let $b\colon B\to A$ be the upper left block of its inverse. Then
+\begin{equation}\label{op:ab}
+                         a_*[X]=[Z],\qquad (ba)_*[X]=[X] .
+\end{equation}
+We next show that one can replace $a$ by an isomorphism with the same effect on $[X]$.
+\section{The integral lattices}\label{op:lat}
+
+We identify abelian schemes split over $S'$ as powers of $E$ with their free integral lattices with $\Gamma$-action, using $\Hom(E,-)$ on the constant fibers. This is fully faithful by \eqref{op:E}. Write $M,N$ for the lattices of $A,B$. In the notation of \cite[\S\S5--6]{Va},
+\[
+              M=\bigoplus_{i=1}^4 L^\vee\otimes\chi_i .
+\]
+Here $\chi_i$ are sign characters of $J$ and $L$ is the free lattice with basis $a_0,b_0,u,v$ and involutions
+\[
+  \begin{array}{c|rrrr}
+      & a_0 & b_0 & u & v \\ \hline
+    g & a_0 & -b_0 &-u-a_0 & v\\
+    h &-a_0 &-b_0 & u+a_0+b_0 & v+a_0 .
+  \end{array}
+\]
+We use subscripts on the first two vectors to distinguish them from the homomorphisms in \eqref{op:ab}. Write $\widehat e=u^*\in L^\vee$. For a lattice $P$ let $P_\theta$ be its integral sublattice of character $\theta$ and $P_\circ=\bigoplus_\theta P_\theta$.
+
+\begin{lemma}\label{op:binary}
+One has $2M\subset M_\circ$ and $2N\subset N_\circ$. Each $H$-endomorphism of $L^\vee$ is diagonal on the four rational characters with integral eigenvalues all congruent modulo two. The vector $\widehat e$ generates one of its primitive character lines.
+\end{lemma}
+\begin{proof}
+Primitive eigenvectors for $L$ in the four different characters are
+\[
+                  a_0,\quad b_0,\quad 2u+a_0+b_0,\quad 2v+a_0 .
+\]
+The lattice between $L_\circ$ and $\frac12L_\circ$ corresponds modulo $L_\circ$ to the binary subspace spanned by $1110$ and $1001$ in this order. A diagonal matrix preserving $L$ has integral diagonal entries by primitivity. Preservation of $1001$ forces equality of the first and fourth residues and preservation of $1110$ forces equality of the first three. Dualize. Since every coordinate occurs in the binary subspace, the primitive character vectors for the dual are twice the dual basis to the displayed eigenvectors. In particular the third is $\widehat e$. This proves the first inclusion, and the same inclusion for $M^\vee$. The lattice $N$ is a direct summand of $M\oplus M^\vee$ by \eqref{op:sigma}, so the second inclusion follows by projection.
+\end{proof}
+
+\begin{lemma}\label{op:invert}
+The endomorphism $ba$ acts as the identity on $M_\circ/2M_\circ$.
+\end{lemma}
+\begin{proof}
+Write $T=ba$. Different $J$-characters do not mix over $\QQ$. In the block from the $j$-th to the $i$-th copy with equal character, let $\lambda_{ij}\in\ff$ be the common residue from Lemma~\ref{op:binary}. Put $\lambda_{ij}=0$ for different characters.
+
+For each choice of lifts of the curves, $T$ lifts as the same integral matrix on the lifted abelian scheme. The boundary of $[X]$ for the reduction of the sheaf of sections is therefore fixed by $T$, by \eqref{op:ab}. Recall the calculation \cite[Proposition 6.1]{Va}. The components of this boundary in $H^2(S,\Lie A)$ are
+\[
+                  r\,\beta\boxtimes\ell_{\td}(N_i),\qquad 1\le i\le4,
+\]
+with $r$ a common nonzero scalar. Here $\beta\ne0$ is pulled from the $H$-cocycle $s\mapsto (s\widehat e-\widehat e)/2\bmod2$ on $C$, and $\ell_{\td}(N_i)$ is the class in $H^1(D,\OO_D)$ of the square of any lift of the line bundle $N_i$ of order two. Thus the block $T_{ij}$ acts on $\beta$ by $\lambda_{ij}$. It follows that
+\[
+                    \sum_j(\lambda_{ij}-\delta_{ij})\ell_{\td}(N_j)=0
+                          \qquad\text{for every }\td.
+\]
+The matrices with these four classes as rows, in the basis of \cite[\S2]{Va}, fill an affine hyperplane missing the origin in the space of symmetric four by four matrices. Their linear span is the full space, containing the identity. Hence $\lambda_{ij}=\delta_{ij}$. This proves the assertion on every rational character.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{op:main}]
+On each character $a$ induces an injection modulo two from $M_\theta$ to $N_\theta$ by Lemma~\ref{op:invert}. The total ranks are equal, so every such injection is bijective. In each pair of integral bases lift the corresponding invertible binary matrix to an integral unimodular one, possible by elementary row operations. These choices give a $\Gamma$-isomorphism $a'\colon M_\circ\to N_\circ$ agreeing with $a$ modulo two.
+
+For $x\in M$ the image of $2x$ under $a'-a$ belongs to $2N_\circ$. Thus the rational extension of $a'$ maps $M$ into $N$. Apply the same argument to $b$, whose reduction on the character vectors is the inverse, to see that $(a')^{-1}$ maps $N$ into $M$. This gives an isomorphism of the two abelian schemes.
+
+Finally $[X]$ is induced by four $\mu_2$-torsors using precisely the four primitive vectors $\widehat e$ on the respective factors \cite[\S6]{Va}. Since these lie in $M_\circ$, the homomorphisms $a'$ and $a$ agree on the four copies of $\mu_2$. Consequently $a'_*[X]=a_*[X]=[Z]$. This identifies the torsors over $S$ and proves the theorem.
+\end{proof}
+\begin{thebibliography}{ACV}
+\bibitem[ACV]{ACV} J. Achter, S. Casalaina-Martin and C. Vial, \emph{Derived equivalent varieties have isogenous Picard varieties}, Appendix A to K. Honigs, \bibpaper{1604.00042}{Derived equivalence, Albanese varieties, and the zeta functions of $3$-dimensional varieties}
+\bibitem[AKW]{AKW} B. Antieau, D. Krashen and M. Ward, \bibpaper{1409.2580}{Derived categories of torsors for abelian schemes}
+\bibitem[Ka]{Ka} N. M. Katz, \href{https://web.math.princeton.edu/~nmk/old/serretatelocmod.pdf}{\emph{Serre--Tate local moduli}}, Lecture Notes in Math. \textbf{868} (1981), 138--202.
+\bibitem[LO]{LO} M. Lieblich and M. Olsson, \bibpaper{2208.14378}{Derived equivalences over base schemes and support of complexes}
+\bibitem[Va]{Va} \emph{A nonliftable variety with liftable perfect category}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

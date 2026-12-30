@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Generic rank over the affine line}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\QCoh}{\operatorname{QCoh}}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Dr}{\operatorname{Dtr}}
+\newcommand{\bbG}{\mathbb G}
+\title[Generic rank over the affine line]{Generic rank over the affine line\\ and negative $K$-theory}
+\hypersetup{pdftitle={Generic rank over the affine line and negative K-theory}}
+\date{}
+\thanks{Preliminary manuscript. The bound on pole order uses a result of \cite{RN} or, in characteristic zero, \cite{Tr}. The passage from a spherical object to the affine line uses \cite{Pen}.}
+\begin{document}
+\begin{abstract}
+Consider a smooth linear category over a field which is proper over the affine line and restricts to perfect complexes on the punctured line. We show that failure to realize virtual rank one produces a smooth proper category with nonzero first negative group. The images of absolute Hochschild homology on the punctured line admit just two possibilities. In one of them every virtual rank is zero in characteristic zero and the negative class has nonzero trace over any field. We relate this case to spherical objects with vanishing character in Calabi--Yau dimension one. We do not know an example with the required failure of rank one.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field, $R=k[t]$, $L=k[t,t^{-1}]$, $U=\Spec L$. Consider an $E_1$-algebra $A$ in $R$-modules with the following properties.
+\begin{enumerate}
+\item $A$ is perfect over $R$.
+\item $A$ is perfect as a module over $A^\op\otimes_k A$.
+\item There is an $L$-linear equivalence $\Perf(A\otimes_R L)\simeq\Perf(L)$.
+\end{enumerate}
+We fix the equivalence and put $\B=\Perf(A)$. Thus $\B$ is smooth over $k$, proper over $R$, and has a specified restriction functor $j^*\colon\B\to\Perf(U)$. Tensor products are derived. Categories are small idempotent-complete stable $\infty$-categories, and functors are linear and exact.
+
+Define the integer $d\ge0$ by
+\[
+                    d\ZZ=\im\big(K_0(\B)\longrightarrow K_0(U)=\ZZ\big).
+\]
+Here $K$ is nonconnective algebraic $K$-theory, and the last identification is virtual rank. The condition $d=1$ is equivalent to the existence of $b\in\B$ with $j^*b\simeq\OO_U$, by the classification of dense stable subcategories \cite{Th}. Indeed restriction is a Verdier quotient up to summands.
+
+\begin{mainthm}\label{gr:double}
+Glue two copies of $\B$ along $\Perf(U)$ by $t\mapsto t^{-1}$. The resulting category $\C$ is smooth proper over $k$, and the boundary induces an injection
+\[
+                         \ZZ/d\ZZ\ \lhook\joinrel\longrightarrow K_{-1}(\C).
+\]
+Consequently $d\ne1$ would give a negative answer to Orlov's geometricity question over $k$.
+\end{mainthm}
+
+In fact a semiorthogonal component of perfect complexes on a smooth projective scheme has zero negative groups by regularity and additivity. The construction uses a single algebra on the affine line. No duality condition on it enters Theorem~\ref{gr:double}.
+
+Write $\HH_i=\pi_i\HH(-/k)$ and consider the two images
+\[
+ I=\im\big(\HH_0(\B)\longrightarrow L\big),\qquad
+ J=\im\big(\HH_1(\B)\longrightarrow L\,\dt\big).
+\]
+\begin{mainthm}\label{gr:images}
+There is an integer $a\ge0$ such that
+\begin{equation}\label{gr:ij}
+                        I=t^aR,\qquad J=t^{-a}R\,\dt .
+\end{equation}
+The logarithmic bound for the character of a family on $\bbG_m$ gives $a\le1$. If $a=1$, the image of $1$ in Theorem~\ref{gr:double} has nonzero Dennis trace and $d$ maps to zero in $k$. In characteristic zero this gives $d=0$.
+\end{mainthm}
+
+For the last assertion in positive characteristic one has to distinguish zero rank in $k$ from zero integral rank. The conclusion in characteristic $p$ is that $p$ divides $d$.
+
+Call $\eta\in\HH_1(\B)$ nondegenerate if the corresponding map from the inverse dualizing bimodule $\Delta_\B^!$ to $\Delta_\B[-1]$ is an equivalence. A cyclic lift will play no role.
+
+\begin{mainthm}\label{gr:vol}
+For $k=\CC$ the following existence questions are equivalent.
+\begin{enumerate}
+\item Is there an indecomposable smooth proper category with Serre functor $[1]$ and an object $x$ with $\Map(x,x)\simeq k\oplus k[-1]$ and $\ch(x)=0$ in $\HH_0$?
+\item Is there an algebra as above with a nondegenerate $\eta$ restricting to $\dt/t$?
+\end{enumerate}
+The implication \textup{(ii)} $\Rightarrow$ \textup{(i)} holds over any field.
+\end{mainthm}
+
+The condition in \textup{(ii)} forces $a=1$ by nondegeneracy. The passage to \textup{(i)} uses the opposite signs of the two local forms under inversion. The reverse implication starts with the pencil of \cite{Pen} and requires a compatible action of the polynomial algebra on each chart. In particular the linearity in the formulation above can be recovered from the category in \textup{(i)}.
+\section{Gluing and the boundary}
+
+For this section allow different algebras $A_0,A_\infty$ on the two charts of $X=\bbP^1$. Write $\B_i=\Perf(A_i)$ and identify the overlap by the usual coordinate change. Define $\C$ by the pullback
+\[
+                        \C=\B_0\times_{\Perf(U)}\B_\infty .
+\]
+Thus the identification on the overlap is part of each object.
+
+\begin{lemma}\label{gr:sheaf}
+There is a sheaf of $E_1$-algebras $\A$ on $X$, perfect as an $\OO_X$-complex, with local module categories $\B_0,\B_\infty$ on perfect objects and with the prescribed gluing. The category $\C\simeq\Perf(X,\A)$ is smooth proper over $k$.
+\end{lemma}
+\begin{proof}
+We first choose compatible generators. Let $g_i$ be a generator on each chart. The object $g_i\oplus g_i[1]$ restricts to an object lifting on the other chart. Indeed the image on that side is dense, and for any retract $v$ of an object of the image the cone of the complementary projector gives $v\oplus v[1]$ in the image. Fullness on degree-zero maps from the small Verdier quotient suffices for this argument. Adding the two pairs gives generators $b_i$ with an identification on the overlap.
+
+Glue their endomorphism algebras using this identification. Descent for quasi-coherent complexes and the tensor product gives $\A$, since the entire multiplication and unit data agree on $U$. Morita equivalence by the chosen generators identifies the new gluing with the original one. Descent applies also to modules, with perfectness local. Properness follows by taking global sections of the perfect $\OO_X$-complexes of module maps. On each chart their perfectness follows by building both variables from the free module.
+
+We give some details of the kernel description for smoothness. The category of quasi-coherent right modules is compactly generated by $\A$ and $\A(-1)$, since maps from these are computed on the underlying complexes and $\OO,\OO(-1)$ generate on $X$. A module perfect on both charts is compact by the finite descent diagram for maps. Conversely compact modules are locally perfect by the two generators. Duality by module maps into $\A$ identifies the opposite perfect category with the one for $\A^\op$.
+
+On $X\times X$ put $\A^e=\A^\op\boxtimes\A$. Exterior product gives
+\begin{equation}\label{gr:kernels}
+               \C^\op\otimes_k\C\simeq\Perf(X\times X,\A^e).
+\end{equation}
+Indeed the four exterior generators have the required maps by K\"unneth and generate by the same argument on $X\times X$. Under this description the diagonal is $\Delta_*\A$ with the two multiplication actions, as is seen by pairing with exterior generators. It is perfect on the product of each chart with itself by smoothness of the corresponding $A_i$ over $k$, invariant under change of generator. It is zero off the diagonal. These opens cover the product, so the diagonal is perfect.
+\end{proof}
+
+\begin{lemma}\label{gr:mv}
+For any localizing invariant $E$ there is a fiber sequence
+\[
+         E(\C)\longrightarrow E(\B_0)\oplus E(\B_\infty)
+                             \xrightarrow{j_0^*-j_\infty^*} E(\Perf(U)).
+\]
+\end{lemma}
+\begin{proof}
+Restriction to the chart at $\infty$ is a localization up to summands. On quasi-coherent modules it has the fully faithful right adjoint given by open pushforward. Its kernel is generated by compact objects. Indeed restriction identifies the kernel with the modules on the other chart killed by inversion of $t$, with inverse given by gluing to zero. On that chart the kernel is generated by the cofiber of $t$ on a free module, since right orthogonality to all its shifts means invertibility of $t$. The generator glued to zero is perfect by locality. Passing to compact objects gives the asserted localization. This follows as well by taking ind-objects in the small Verdier quotient, which imposes annihilation of the same compact generators. Thus the restriction square has equivalent kernels on the two horizontal localizations $\C\to\B_\infty$ and $\B_0\to\Perf(U)$. Apply $E$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gr:double}]
+Apply Lemma~\ref{gr:mv} to nonconnective $K$-theory \cite{BGT}. The two images in $K_0(U)$ are the same subgroup $d\ZZ$, since inversion preserves rank. Exactness gives the injection. The geometricity assertion follows from Lemma~\ref{gr:sheaf} and the vanishing of negative $K$-groups of a regular noetherian scheme.
+\end{proof}
+\section{The two Hochschild images}\label{gr:rank}
+
+For the moment use the given $\B$ at $0$ and $\Perf(k[t^{-1}])$ at $\infty$. Write $\C'$ for this gluing. For a line bundle $M$ on $X$, also denoting by $M$ the endofunctor of tensoring with it, set
+\[
+      \HH(\C',M)=\Map_{\Fun_k(\C',\C')}(S^{-1},M),\qquad S=S_{\C'}.
+\]
+This is Hochschild homology with coefficients in $M$. Indeed the trace tensor product with the diagonal is maps from its bimodule dual by perfectness. For a smooth proper category this dual is the inverse Serre kernel \cite{BD}.
+
+\begin{lemma}\label{gr:sheafhh}
+There is a perfect complex $\cH$ on $X$ with
+\[
+           \HH(\C',M)=R\Gamma(X,\cH\otimes M).
+\]
+Its restrictions compute absolute Hochschild homology of the two charts, with the usual restriction maps on the overlap. Moreover
+\begin{equation}\label{gr:sd}
+             \HH(\C',M)^\vee\simeq\HH(\C',M^{-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the diagonal bimodule $D=\Delta_*\A$ in \eqref{gr:kernels}. Its module dual with the factors exchanged is $D^!$. Let $\cH$ be the pushforward along the second projection of
+\[
+                     \mathcal R\!\operatorname{Hom}_{\A^e}(D^!,D).
+\]
+The complex inside the pushforward is perfect over $X\times X$ and supported on the diagonal. Thus $\cH$ is perfect. The kernel of the twist by $M$ is $D\otimes p_2^*M$, so the assertion follows by the projection formula. On a chart one can restrict both factors to the chart since the complex vanishes off the diagonal. Duality of the perfect diagonal then identifies the formula with the ordinary Hochschild tensor product of that algebra over $k$. On principal opens this calculation localizes the two algebra variables. Equivalently in the bar expression one inverts the same central element on the two ends of the tensor product, which already have identical central actions after tensoring. The comparison is the restriction on Hochschild homology. All these descriptions are compatible with change of generator by the evaluation and coevaluation identifications in Morita equivalence.
+
+For \eqref{gr:sd}, the Serre functor of the kernel category is $P\mapsto SPS$, by exterior products. It sends $S^{-1}$ to $S$. Consequently the dual in question is $\Map(M,S)\simeq\Map(S^{-1},M^{-1})$, by composition with equivalences.
+\end{proof}
+
+Let $\cH_i=\pi_i\cH$. The only nonzero generic ranks occur for $i=0,1$, both equal to one by Hochschild--Kostant--Rosenberg on $U$. Let $T_i$ be the torsion subsheaf of $\cH_i$ and $\ell_i$ its length at $0$, the only possible support. For integers $a,b$ we have
+\[
+            \cH_0/T_0=\OO_X(-a[0]),\qquad
+            \cH_1/T_1=\Omega^1_X(b[0])
+\]
+inside the rational functions and the rational differentials, respectively. Indeed these sheaves have the standard descriptions away from $0$. In these identifications $I=t^aR$ and $J=t^{-b}R\,\dt$. The equivalence on the overlap acts on both groups through the stipulated identification with $\Perf(U)$.
+
+\begin{lemma}\label{gr:num}
+One has $a=b\ge0$.
+\end{lemma}
+\begin{proof}
+For $m$ sufficiently large, the group $\HH_0(\C',\OO(m))$ has dimension $m+1-a+\ell_0$. On the other hand the dimension of $\HH_0(\C',\OO(-m))$ is
+\[
+       h^0(\cH_0(-m))+h^1(\cH_1(-m))=\ell_0+m+1-b .
+\]
+Both follow from the two columns of the cohomology spectral sequence on a curve. By \eqref{gr:sd} these are equal. In particular the torsion term cancels.
+
+The pairing
+\[
+                \B^\op\otimes_k\B\longrightarrow\Perf(R),\qquad
+                              (x,y)\longmapsto\Map_\B(x,y)
+\]
+is defined by properness over $R$. On $U$ it is dualization in the first factor followed by tensor product. Applying Hochschild homology to the product of a class and its opposite shows $f^2\in R$ for $f\in I$, since duality fixes functions. Hence $I\subset R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gr:images}]
+It remains to bound $a$ and compute the trace. We use the following input for a smooth proper $\D$ over $k$.
+\begin{equation}\label{gr:log}
+    G\colon\D\longrightarrow\Perf(U)
+       \quad\Longrightarrow\quad
+    G_*\HH_1(\D)\ \subset\ k\,\dlog t .
+\end{equation}
+Indeed $G$ is given by an object of $\D^\op\otimes_k\Perf(U)$ by dualizability, and the map on homology is contraction with its character. The one-form part of that character has constant coefficient in the frame $\dlog t$ by \cite[Corollary 6.1]{RN}, or \cite[Theorem D]{Tr} in characteristic zero. For clarity, the input from \cite{RN} uses integral polynomial invariance from \cite{PI}. Only the bound $a\le1$ here uses \eqref{gr:log}.
+
+If $a\ge2$, the rational differential $t^{-2}\dt$ is a section of $\Omega^1_X(a[0])$, since it is regular at infinity. It lifts to $\HH_1(\C')$ by Lemma~\ref{gr:sheafhh}. Indeed torsion has zero first cohomology and there is no second cohomology on $X$. Its restriction contradicts \eqref{gr:log}.
+
+Now use the double $\C$ of Theorem~\ref{gr:double}. When $a=1$, the two images on $\HH_0$ in Lemma~\ref{gr:mv} are $t k[t]$ and $t^{-1}k[t^{-1}]$. The constant $1$ therefore has nonzero boundary in $\HH_{-1}(\C)$. The nonconnective Dennis trace commutes with this boundary by naturality on localizing invariants \cite{HSS}, and sends $[\OO_U]$ to $1$. Thus the class from Theorem~\ref{gr:double} has nonzero trace. Its multiple by $d$ is zero, so $d$ maps to zero in $k$.
+\end{proof}
+
+\begin{corollary}\label{gr:der}
+If $a=1$, the image of $\HH^1(\B/k)$ in $\HH^1(U/k)=L\,\partial_t$ is contained in $t^2 R\,\partial_t$. In particular the usual scaling action on $U$ cannot be lifted to an algebraic multiplicative group action on $\B$.
+\end{corollary}
+\begin{proof}
+Contract a class restricting to $f\partial_t$ with a lift of $\dt/t$. On $U$ this gives $f/t\in I=tR$. Restriction respects cap products, since the diagonal and its maps localize to the diagonal and its maps on $U$. A lift of scaling would give a first order class restricting to $\pm t\partial_t$ by differentiation.
+\end{proof}
+\section{A logarithmic volume}
+
+Suppose $\eta$ is as in Theorem~\ref{gr:vol}\textup{(ii)}. In this situation the value $a=1$ can be seen independently of the logarithmic bound. Indeed nondegeneracy identifies $\HH_1(\B)$ with $\HH^0(\B)$ by cap product. The image of the latter in $L$ is $R$. It contains $R$, and is finite over $R$ since the diagonal is perfect over $A^\op\otimes_k A$ and $A$ is perfect over $R$. Use integral closedness. This gives $J=R\,\dt/t$, hence $I=tR$ by Lemma~\ref{gr:num}.
+
+\begin{proposition}\label{gr:forward}
+The double has Serre functor $[1]$. For each $k$-point of the overlap there is a spherical object of zero Hochschild character supported at that point.
+\end{proposition}
+\begin{proof}
+The classes $\eta$ and $-\eta$ on the two charts have equal restriction to the overlap, since $\dlog(t^{-1})=-\dlog t$. They lift to $\HH_1(\C)$ by Lemma~\ref{gr:mv}. In the kernel description of Lemma~\ref{gr:sheafhh} this is a map $D^!\to D[-1]$. It is an equivalence on both chart squares by the hypothesis and off the diagonal since both sides vanish. Thus $S_\C=[1]$.
+
+Take the point object $x$ obtained by gluing the same skyscraper on the two charts, using the category on $U$. It exists since on either chart restriction identifies the full subcategory supported at that point with the corresponding subcategory on $U$. Indeed open pushforward of a perfect module supported at the point is perfect, as can be checked on $U$ and the complement of the point, where it is zero. We get $\Map(x,x)\simeq k\oplus k[-1]$. For any $y$ the map complex $\Map(x,y)$ is canonically the one on $U$. The resulting functor to $\Perf(k)$ is restriction to $U$ followed by derived fiber at the point, tensored with a fixed shifted line. The map $\HH_0(\C)\to\HH_0(U)$ vanishes since the intersection of the two images on the charts is zero. Thus $\Map(x,-)$ induces zero on $\HH_0$.
+
+The pairing of the Hochschild homologies of $\C^\op$ and $\C$ by evaluation is perfect by smoothness and properness. The preceding vanishing says that the character of $x^\op$ pairs to zero with all of $\HH_0(\C)$, hence it is zero. Reversal gives the assertion for $x$.
+\end{proof}
+
+A smooth proper category splits into finitely many indecomposable factors by the idempotents of its finite-dimensional degree-zero center. Here $x$ lies in a single factor, since $\End^0(x)=k$. That factor has the required properties, proving the forward construction from an affine algebra.
+\section{Recovering an affine chart from the pencil}\label{gr:pencil}
+
+We prove the remaining implication of Theorem~\ref{gr:vol}. Let $\D$ be as in \textup{(i)} over $\CC$, with a fixed Serre identification. Use the following results of \cite[Theorems A and B, Lemmas 2.1, 3.1 and 3.2]{Pen}. Denote by $T$ the spherical twist of $x$ and by $\Delta$ the identity of $\D$.
+\begin{enumerate}
+\item There are two independent transformations $p,q\colon\Delta\to T$, commuting with $T$. For a nonzero linear combination $s$ of these, let $K_s=\fib(s)$. The transformation $s$ acts by zero on $K_s$, and every independent section acts invertibly, on both sides.
+\item For $s$ away from the two lines of $p,q$, one has $K_s=y^\op\boxtimes y$ for a spherical object $y$. There is a localization up to summands $F\colon\D\to\Perf(U)$ with kernel generated by the values of $K_p,K_q$. The sections $p,q$ become invertible, with $p^{-1}q=t$. The map on homology takes the volume to a nonzero multiple of $\dt/t$.
+\item The groups $\Ext^j(\Delta,T)$ vanish outside $0,1$, and $\Hom(\Delta,T)$ has basis $p,q$. Negative self-extensions of $\Delta$ vanish.
+\end{enumerate}
+
+Let $\B$ be the idempotent completion of the quotient by the thick subcategory generated by the values of $K_p$. It has a generator given by the image of a generator of $\D$. Write $Q$ for the quotient.
+
+\begin{lemma}\label{gr:center}
+The category $\B$ is smooth over $k=\CC$. Its Hochschild cohomology vanishes outside degrees $0,1$, and
+\[
+                           \HH^0(\B)=k[p^{-1}q].
+\]
+\end{lemma}
+\begin{proof}
+For a localization the diagonal bimodule extends to the diagonal on the quotient. For example, for a choice of generator with algebra map $D\to B$ this is $B\otimes_D B\simeq B$, since restriction of modules is fully faithful. Extension preserves perfect bimodules, proving smoothness. It commutes with taking the module dual of such a bimodule, by the finite construction from free bimodules. In particular extension also carries the inverse dualizing bimodule to the one for $\B$.
+
+On ind-objects the composite of $Q$ with its fully faithful right adjoint, in the order starting on $\D$, sends $b$ to
+\[
+                        \operatorname*{colim}_{n\ge0} T^n b
+\]
+with transitions given by $p$. Indeed the cofiber of the map from $b$ lies in the localizing kernel and the telescope is local. For the latter assertion use invertibility of $p$ on the telescope and the zero action on $K_p$. Applying adjunction to maps from the diagonal and using its compactness gives
+\begin{equation}\label{gr:tel}
+           \HH^j(\B)=\operatorname*{colim}_{n\ge0}\Ext^j(\Delta,T^n).
+\end{equation}
+
+To bound these groups before passage to the colimit, use a section $s$ distinct from both omitted lines. The fiber of $T^n\to T^{n+1}$ given by $s$ is isomorphic to $K_s$ by \textup{(i)}. The groups $\Ext^j(\Delta,K_s)$ are one-dimensional in degrees $1,2$ and zero elsewhere, by sphericality and Serre duality of dimension two on the kernel category. Starting at $n=1$, the exact sequences show that the groups for $T^n$ vanish outside degrees $0,1$ and that
+\[
+                       \dim\Hom(\Delta,T^n)\le n+1 .
+\]
+The $n+1$ monomials in $p,q$ are independent, since after applying $F$ and trivializing by $p^n$ they give $1,t,\ldots,t^n$. One can test independence on the image of a generator, which has nonzero generic fiber. This proves the assertion by \eqref{gr:tel}, including the ring structure since composition after inverting $p$ gives the indicated powers.
+\end{proof}
+
+\begin{lemma}\label{gr:linear}
+There is an $R$-linear structure on $\B$ with $t=p^{-1}q$. It makes $\B$ proper over $R$ and identifies its localization at $t$ with $\Perf(L)$ over $L$.
+\end{lemma}
+\begin{proof}
+In the monoidal category of endofunctors, maps between finite sums of the unit have discrete mapping spaces by Lemma~\ref{gr:center}. Thus the ring map $R\to\HH^0(\B)$ defines a monoidal functor from finite free $R$-modules to these sums by matrices. All the coherence diagrams on this subcategory are ordinary identities. In linear terms the connective covers of the mapping complexes are discrete, so the matrix functor is enriched over $k$. Extending to the stable idempotent-complete envelope gives a monoidal exact functor from $\Perf(R)$, by extension in each variable since the products are exact. Equivalently the connective cover of the endomorphism $E_2$-algebra of the unit is the discrete commutative algebra $\HH^0(\B)$. This constructs the action.
+
+For $a,b\in\D$ put $D_n=\Map_\D(a,T^n b)$. On the affine line with coordinate $z$, let $K$ be the fiber of $q-zp$. The cofiber of
+\begin{equation}\label{gr:aff}
+       D_n\otimes_k k[z]\xrightarrow{q-zp}D_{n+1}\otimes_k k[z]
+\end{equation}
+is $\Map(a,KT^n b)[1]$ computed over the line. It is perfect, and transitions in $n$ by $p$ induce equivalences on these cofibers. Indeed on each fiber of the line $p$ and $q-zp$ are independent, so $Kp$ is invertible there. In particular the colimit of the cofibers is perfect over $k[z]$.
+
+By the telescope calculation the common coefficient complex in the colimit of \eqref{gr:aff} is $D=\Map_\B(Qa,Qb)$. The arrow becomes $u-z$ where $u$ acts by $p^{-1}q$. On each cohomology group it is injective by highest coefficient, and the quotient is the same vector space with $z$ acting by $u$, by polynomial division. Thus $D$ has bounded finitely generated cohomology over $R$, hence is perfect over this regular ring. This proves properness, including summands.
+
+Finally, inverting $t$ inverts $q$ as well as $p$, which gives the quotient in \textup{(ii)}. The equivalence is linear for the indicated structures. Indeed the induced endomorphism of the identity on $\Perf(U)$ is multiplication by $t$, tested on a generator of nonzero generic fiber, and the same discrete matrix description gives the usual action there.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{gr:vol}]
+Use the $R$-algebra of endomorphisms of a generator of $\B$. The image of the volume of $\D$ in $\HH_1(\B)$ remains nondegenerate. Indeed on bimodule maps it is extension of the map from the inverse dualizing bimodule to the shifted diagonal, by the duality and extension calculation of Lemma~\ref{gr:center}. On $U$ it restricts to a nonzero multiple of $\dt/t$ by \textup{(ii)} above. Rescaling gives the desired class.
+\end{proof}
+\section{Classes of algebras that realize rank one}
+
+We close with three restrictions on a possible example. The first two concern the algebra of one generator, which may be changed before applying the test.
+
+\begin{lemma}\label{gr:compact}
+Every right $A$-module perfect over $R$ is perfect over $A$.
+\end{lemma}
+\begin{proof}
+Let $M$ be such a module. Smoothness over $k$ expresses the diagonal as a summand of a finite extension of finite sums of shifts of the free bimodule. Tensor on the left with $M$. It follows that $M$ is a summand of a finite extension of sums of shifts of $A$, with possibly infinite multiplicities, since $M\otimes_k A$ has that form.
+
+Call a map a ghost if it vanishes on cohomology. Every composite of sufficiently many ghosts starting at $M$ is zero. Indeed one ghost kills a map from any sum of shifts of $A$. The bound adds under extensions, by factoring across the quotient when the composite is zero on the subobject, and passes to summands.
+
+Set $M_0=M$. At each stage choose a finite sum $P_i$ of shifts of $A$ mapping onto the cohomology of $M_i$, and set $M_{i+1}$ equal to the cofiber. This is possible since $M_i$ is still perfect over $R$, so finitely many elements generate its cohomology over $R$. All the transitions are ghosts. For $n$ sufficiently large the map $M\to M_n$ is zero. Its fiber is perfect over $A$ by construction and contains $M$ as a summand.
+\end{proof}
+
+\begin{proposition}\label{gr:lattice}
+Each of the following conditions implies $d=1$.
+\begin{enumerate}
+\item $A$ is connective, that is, $H^j(A)=0$ for $j>0$.
+\item $A$ is represented by a bounded complex of finitely generated $R$-modules with an associative unital multiplication of complexes.
+\item The special fiber $\B\otimes_R k$ contains an object $v$ with $\Ext^2(v,v)=0$ and $\chi(v,v)=1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $F=k(t)$. It suffices to extend an object of rank one over $F$, since $K_0(U)\to K_0(F)$ is an isomorphism. Use the given equivalence over $F$. Its free generator corresponds to a nonzero bounded graded vector space $V$, with $H^*(A_F)=\End_F^*(V)$.
+
+In \textup{(i)}, connectivity implies that $V$ is concentrated in one degree. The simple module over $H^0(A_F)$ is thus of virtual rank one up to sign. Take the $H^0(A)$-span of an $F$-basis of this module. It is finite over $R$ and spans the given module over $F$. Restrict the action along $A\to H^0(A)$ and apply Lemma~\ref{gr:compact}.
+
+In \textup{(ii)}, a suitable shift of the generic free module has the rank-one object as a retract. Realize the projector by a closed degree-zero element $e$ of the generic algebra. We can make it idempotent before passing to cohomology. Indeed the powers of $e$ span a finite-dimensional algebra, and the projection to the generalized eigenvalue $1$ is a polynomial in $e$. Take a polynomial congruent to $1$ modulo the full power of $X-1$ in its minimal polynomial and to $0$ modulo the other primary factors. One can also require its values at $0,1$ to be $0,1$, respectively, by adding missing factors. Its value on the cohomology class of $e$ is unchanged. Thus the generic summand is represented by a finite-dimensional complex $N$ with an actual right action.
+
+Take a finite free graded $R$-lattice $P\subset N$ spanning $N$. Then $(P+\partial P)A$ inside $N$ is stable under the differential and the action by associativity and the product rule. It is finite over $R$ by the finiteness of the complex in \textup{(ii)}. It is perfect over $R$ by regularity. Lemma~\ref{gr:compact} again applies.
+
+For \textup{(iii)} we prove the stronger lifting statement below. It gives a lift $w$ of $v$. Its generic rank $r$ satisfies $r^2=\chi(v,v)=1$ by base change of the perfect self-map complex of $w$.
+\end{proof}
+\begin{proposition}\label{gr:lift}
+Put $A_s=A\otimes_R k$ for $t=0$. Let $v$ be an $A_s$-module perfect over $k$, with $\Ext^2_{A_s}(v,v)=0$. It is the reduction of a perfect $A$-module. In particular all such $v$ are perfect over $A_s$, and on their classes the Euler pairing is of the form
+\[
+                        \chi(v,v')=r_v r_{v'},\qquad r_v\in d\ZZ.
+\]
+\end{proposition}
+\begin{proof}
+We give the lifting argument, since the special fiber need not be smooth. We first construct a module over $\widehat A=A\otimes_R k[[t]]$ perfect over $k[[t]]$. Write $R_n=R/t^n$. For this calculation take a free cell resolution of the algebra over $R$ with associative multiplication on complexes, and a filtered free resolution $P$ of $v$ over its reduction \cite[\S4.1]{HA}, \cite{SP}. In particular the algebra resolution is graded free over $R$ and computes derived base change. The endomorphism complex of $P$ computes derived endomorphisms.
+
+Use the same graded free generators for the module over all $R_n$. Suppose the differential has been lifted modulo $t^n$. Lift its values on the generators arbitrarily modulo $t^{n+1}$ and impose the product rule. Its square is linear over the algebra and divisible by $t^n$. The coefficient modulo $t$ of this error is a degree-two cocycle in $\End(P)$, since the lifted operator commutes with its square. It is a boundary by hypothesis. Subtracting $t^n$ times a lift of a degree-one primitive corrects the differential modulo $t^{n+1}$. This constructs compatible complexes $P_n$ with action.
+
+For the underlying $R_n$-complexes, choose a decomposition of $P$ over $k$ into two-term contractible pairs and its cohomology. Lift the first vectors of all pairs compatibly and use their differentials for the second vectors. Together with lifts of the cohomology bases these are graded bases over $R_n$, since their reductions are bases and $t$ is nilpotent. The contractible pairs form a subcomplex with quotient bounded finite free in each $P_n$, compatibly in $n$. Thus ordinary reduction here computes derived reduction. The inverse limit, taken in modules with their actions, has underlying complex perfect over $k[[t]]$ with reduction $v$. Indeed the inverse system of contractible subcomplexes has zero derived limit, and the quotients have termwise limit bounded finite free. This proves the formal assertion.
+
+Over $k((t))$ the resulting module corresponds to a bounded finite-dimensional graded vector space by the given Morita equivalence. Choose a perfect $A_L$-module inducing it by taking the corresponding sum of shifts of $L$ on $U$. The two modules glue to an $A$-module perfect over $R$. We recall the elementary patching argument. The symmetric monoidal functor
+\[
+ \Perf(R)\longrightarrow
+        \Perf(L)\times_{\Perf(k((t)))}\Perf(k[[t]])
+\]
+is fully faithful by the exact sequence of scalars with terms $R$, $L\oplus k[[t]]$, $k((t))$, applied to maps of perfect complexes. To see essential surjectivity split the two complexes over the principal ideal domains into their cohomology modules with shifts. The torsion summands on each side extend by zero across the other side, by the elementary divisors. In each free degree the transition is a matrix $g$ over $k((t))$. The lattice $g k[[t]]^n$ lies between $t^m k[[t]]^n$ and $t^{-m}k[[t]]^n$ for some $m$. Between these bounds it is determined by a submodule of a finite quotient on which passage from $R$ to $k[[t]]$ changes nothing. Its inverse image in $t^{-m}R^n$ supplies the required module. This proves the equivalence. Actions of a fixed perfect algebra are compatible with this limit, giving the claimed gluing.
+
+The glued module is perfect over $A$ by Lemma~\ref{gr:compact}. Choose such a lift for each $v$, with virtual rank $r_v$. Mapping complexes between lifts are perfect over $R$ and commute with base change. Computing Euler characteristics at the generic point proves the formula.
+\end{proof}
+
+In particular an exceptional object on the special fiber suffices in Proposition~\ref{gr:lattice}. When $d=0$, all the classes in Proposition~\ref{gr:lift} pair to zero with one another. These tests still allow a singular special fiber all of whose unobstructed objects have vanishing Euler pairings. Existence in Theorem~\ref{gr:vol} and the general rank-one question remain open.
+\begin{thebibliography}{HSS}
+\bibitem[BD]{BD} C. Brav and T. Dyckerhoff, \bibpaper{1606.00619}{Relative Calabi--Yau structures}
+\bibitem[BGT]{BGT} A. Blumberg, D. Gepner and G. Tabuada, \bibpaper{1001.2282}{A universal characterization of higher algebraic $K$-theory}
+\bibitem[HA]{HA} J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, 2017.
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[SP]{SP} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/09KK}{\emph{P-resolutions}}, Tag 09KK.
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\bibitem[Tr]{Tr} \emph{Traces in smooth proper categories}, preliminary manuscript 10.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[RN]{RN} \emph{Residues, extension of objects and negative $K$-theory}, preliminary manuscript 26.
+\bibitem[Pe]{Pen} \emph{A pencil of spherical twists in dimension one}, preliminary manuscript 38.
+\end{thebibliography}
+\end{document}

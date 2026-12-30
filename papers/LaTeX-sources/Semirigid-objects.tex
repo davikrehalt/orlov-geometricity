@@ -1,0 +1,513 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\pagestyle{research}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Semirigid objects in Calabi--Yau categories}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\hco}{\mathcal H}
+\newcommand{\nuu}{\mathrm{num}}
+\newcommand{\good}{\mathrm{s}}
+\newcommand{\ex}{\operatorname{ext}}
+\newcommand{\ho}{\operatorname{hom}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\NN}{\mathbb N}
+\title[Semirigid objects in Calabi--Yau categories]{Semirigid objects in two-dimensional\\ Calabi--Yau categories}
+\hypersetup{pdftitle={Semirigid objects in two-dimensional Calabi--Yau categories}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+We propose a criterion for a smooth proper complex $2$-Calabi--Yau category with a numerical stability condition to be the category of a twisted projective surface. A single simple object with no negative self-extensions and two first self-extensions suffices. No boundedness, generic flatness or properness of moduli is assumed. The surface is obtained from a component of the space of simple objects. Its two-form extends to a smooth projective compactification of a dense open. The resulting minimal surface receives an étale map from the entire component. We construct a section by resolving the strictly semistable limits. An argument with the opposite category gives openness of semistability.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\D$ be a nonzero smooth proper $\CC$-linear stable $\infty$-category, small and idempotent-complete. We assume
+\begin{equation}\label{eq:cy}
+ S_\D\simeq[2],\qquad \HH^{<0}(\D)=0,\qquad\HH^0(\D)=\CC ,
+\end{equation}
+where $S_\D$ denotes the Serre functor. Call $x\in\D$ \emph{simple} if $\Hom(x,x)=\CC$, and \emph{semirigid} if $\ex^1(x,x)=2$. Here $\ex^i$ denotes the dimension of $\Ext^i$. The term semirigid follows \cite{HMS1}.
+
+\begin{mainthm}\label{th:main}
+Assume \eqref{eq:cy} and suppose $\D$ admits a locally finite numerical stability condition with the support property or with charge in $\QQ+i\QQ$. The following are equivalent.
+\begin{enumerate}
+\item There is a simple semirigid object $x$ with $\Ext^{<0}(x,x)=0$.
+\item There is a stable semirigid object for some numerical stability condition.
+\item There is an equivalence $\Perf(X,\alpha)\simeq\D$, where $X$ is a projective K3 or abelian surface and $\alpha\in\operatorname{Br}(X)$.
+\end{enumerate}
+In particular, under \textup{(i)} the category $\D$ is admissible in perfect complexes on a smooth projective variety.
+\end{mainthm}
+
+The two implications to \textup{(i)} follow from the simple point objects of a twisted surface and the vanishing of negative extensions of a stable object. The last assertion follows by the Brauer--Severi construction \cite[Lemma 4.3]{HP}. For \textup{(i)} to \textup{(iii)} the difficulty lies in producing a complete surface of pairwise orthogonal objects. Once such a surface is constructed the equivalence follows by the argument of Mukai and Bondal--Orlov, as in \cite[Theorem 5.4]{BO}.
+
+\begin{mainthm}\label{th:stab}
+Under the hypotheses of Theorem~\ref{th:main} and \textup{(i)}, every locally finite numerical stability condition has a stable semirigid object. If the condition has the support property or has rational charge, then for any stable semirigid object $x$ there is an equivalence as in \textup{(iii)} taking the simple point objects to semistable objects of the class and phase of $x$, one of them to $x$ itself. In particular the numerical class of $x$ is primitive. In the case of the support property, an arbitrarily small deformation makes all these objects stable.
+\end{mainthm}
+
+Rational charge means that both real coordinates of the central charge are rational on the numerical group. A condition with the support property can be deformed to one with rational charge \cite{Ba}. Thus Theorem~\ref{th:stab} implies Theorem~\ref{th:main}.
+
+\subsection{The surface}
+We explain two features of the argument. First, the rigidification of the stack of simple objects with vanishing negative self-extensions is a smooth algebraic space locally of finite type. The component through a semirigid object is a surface. It need not a priori be separated or quasi-compact. By extending the class of a universal family in integral $K_0$ we show that the symplectic form has no poles on a smooth projective surface with the same function field. On passing to a minimal surface $X$ the rational map from the component is everywhere defined and étale.
+
+Second, the choice of a lift of a point of $X$ is governed by a finite set of spherical objects. Rotate a stable semirigid object to phase one and write $v$ for its numerical class. Any strictly semistable object of that class and phase has Jordan--Hölder multiplicities equal to the minimal imaginary root of an affine Dynkin diagram. We choose one vertex of multiplicity one in each diagram. This selects limits by a vanishing condition on maps to the remaining vertices. The valuative argument of Abramovich--Polishchuk \cite{AP} gives the limits on curves. For openness we use the relative hearts of two nearby rotations, one on $\D$ and one on $\D^\op$. The bounds from their aisles place every nearby phase in an interval of width strictly less than one. Discreteness of the charge completes the argument.
+
+A consequence concerns spherical configurations. A collection of objects with vanishing negative morphisms, scalar endomorphisms and no degree-zero maps between distinct members, whose first-extension graph is affine Dynkin, suffices in Theorem~\ref{th:main}. The collection need not be stable for a common stability condition. See Corollary~\ref{cor:affine}. Conversely, if $\D$ is not equivalent to the category of a twisted K3 or abelian surface, then it has stable objects of strictly positive square in every rational direction of a rational charge. See Corollary~\ref{cor:bound}.
+
+\subsection{Conventions}
+All functors are exact and linear. We denote mapping complexes by $\Map$ and degree-zero morphisms by $\Hom$. We write $\D_Y=\D\otimes_\CC\Perf(Y)$ and use derived pullbacks and tensor products. A family on $Y$ is an object of $\D_Y$. The numerical group $K_\nuu(\D)$ is the quotient of $K_0(\D)$ by the radical of $\chi$. It is free of finite rank. Indeed the Euler pairing factors through finite-dimensional Hochschild homology over $\CC$, so finitely many integral columns detect the radical. We use $(-,-)=-\chi$ on this group. The numerical class of an object in a family is locally constant, by properness and constancy of Euler characteristics. The self-Euler characteristic of a stable object $x$ equals $2-\ex^1(x,x)$ by \eqref{eq:cy}, so semirigidity of a stable object is equivalent to isotropy of its class.
+
+\section{Relative hearts and extension of classes}\label{sec:heart}
+
+Fix a locally finite numerical stability condition $\sigma$ with rational charge $Z$. Clear denominators. Its heart $\Hh$ is noetherian. Indeed in any increasing chain of subobjects of $E$ the imaginary charges are eventually constant. Every subsequent nonzero successive quotient has strictly negative integral real charge. The quotients of $E$ have bounded imaginary charge and smallest phase bounded below by the smallest phase of $E$. Their real charges are therefore bounded above, proving the assertion. For any occurring phase we may rotate it to phase one and rescale so as to retain an integral charge, since all charges are Gaussian integers. Hence the same argument applies to each of the resulting hearts.
+
+\subsection{Base change}
+We use the constant $t$-structure of \cite{AP,Pol}. We give the details needed for abstract linear categories.
+
+\begin{lemma}\label{lem:product}
+Let $\D$ be smooth and proper over $k=\CC$ with a bounded $t$-structure with noetherian heart. For every smooth quasi-projective $k$-scheme $Z$, $\D_Z$ admits a bounded $t$-structure with noetherian heart for which tensor product with vector bundles on $Z$ is $t$-exact.
+\end{lemma}
+\begin{proof}
+For $Z=\Spec B$ take the $t$-structure on $B$-modules in $\Ind(\D)$ detected on underlying objects. For a polynomial algebra it restricts to the compacts and has the asserted properties by iterated application of \cite[Proposition 3.14]{AGH}. Here adjoining a polynomial variable amounts to taking objects with an endomorphism.
+
+Choose a presentation $P\twoheadrightarrow B$ with $P$ polynomial. Restriction preserves compacts since $B$ is perfect over $P$. It also detects them. Indeed a $B$-module in $\Ind(\D)$ is compact if and only if its values under the extended Yoneda functor on $\D$ are perfect over $B$. Necessity follows from properness. For sufficiency, apply a finite construction of the diagonal from pure tensors and retracts to the module. A $B$-complex perfect over $P$ is bounded with finitely generated cohomology over $B$, hence perfect by regularity. This proves the assertion about restriction. It commutes with truncations and is faithful exact on hearts, giving boundedness, preservation of compactness by truncation and noetherianity.
+
+Localization is $t$-exact by compatibility with filtered colimits. The truncations therefore descend, and the compactness criterion on values is local. The remaining assertions follow on a finite affine cover.
+\end{proof}
+
+This construction is local also for étale maps. Indeed flat pullback on the affine categories is $t$-exact by expressing flat modules as filtered colimits of finite free modules. Pushforward under a closed immersion of smooth varieties is $t$-exact by restriction of scalars.
+
+\begin{lemma}\label{lem:extclass}
+Let $U$ be a smooth open subvariety of a smooth projective variety $X$. Every class in $K_0(\D_U)$ extends to $K_0(\D_X)$. Over the local ring $R$ at the generic point of a smooth divisor in a smooth variety, any object of the heart over the fraction field extends to a torsion-free object of the heart over $R$.
+\end{lemma}
+\begin{proof}
+For the first assertion remove the boundary by successively deleting smooth closed strata $i\colon Y\hookrightarrow V$ in regular open subsets of $X$. Write $\D_{V,Y}$ for the kernel of restriction from $\D_V$ to $\D_{V\setminus Y}$. It is generated up to summands by the pushforwards of the heart on $Y$. This follows by tensoring localization with $\D$ and filtering coherent sheaves supported on $Y$ by powers of the defining ideal. For heart objects $P,Q$ on $Y$,
+\[
+ \Hom(i_*P,i_*Q[j])=
+ \begin{cases}
+ 0& j<0,\\
+ \Hom(P,Q)&j=0.
+ \end{cases}
+\]
+Indeed the self-intersection $i^*i_*P$ has a filtration with quotients $P\otimes\bigwedge^j N^\vee_{Y/V}[j]$, $j\ge0$, by the Koszul computation on the kernel of the self-intersection, and vector bundles act $t$-exactly.
+
+The subcategory generated before taking summands has a bounded $t$-structure. Order the shifts of a finite filtration by objects $i_*P[d]$ decreasingly starting at the first subobject. For adjacent factors $i_*P[d],i_*Q[e]$ in the wrong order the attaching map vanishes if $e>d+1$. For $e=d+1$ it is induced by a map $u\colon Q\to P$ in the heart, so the two factors can be replaced by $i_*\ker(u)[e]$ and $i_*\coker(u)[d]$ in that order. These operations decrease the number of inversions. The resulting filtrations give truncations by cutting at shift zero, with orthogonality by the displayed formula. A bounded $t$-structure implies idempotent completeness, so this proves the assertion on the entire support category. Thus $K_{-1}(\D_{V,Y})=0$ by \cite[Theorem 1.1]{AGH}, giving surjectivity by localization.
+
+Over $R$, its residue field and its fraction field we use the same hearts by localization. Coefficient hearts over these local rings are obtained by taking filtered unions over open neighborhoods. Indeed the truncations commute with localization, and an object of the heart spreads by taking the zeroth cohomology of a spread. These hearts are noetherian since localization is a Serre quotient on hearts. To lift an inclusion, extend its source, clear denominators in the map and take the image. Increasing chains lift by taking successive finite sums of such subobjects. Every generic object is a summand of a restriction. Its direct sum with its shift therefore extends by taking the cone of the complementary idempotent in the Verdier quotient. If the object is in the heart, taking zeroth cohomology of an extension isolates it. Divide by the subobject of parameter-power torsion, which stabilizes by noetherianity. This proves the second assertion.
+\end{proof}
+
+\subsection{Openness}
+
+For any real $a$ such that $e^{i\pi a}$ has rational direction we may use the noetherian heart $\PP((a,a+1])$. Here $\PP$ denotes the slicing, and rational direction means that the ray contains a nonzero Gaussian integer. We use also the opposite stability condition on $\D^\op$, with charge $\bar Z$ and slicing $\PP^\op(t)=\PP(-t)^\op$. Its corresponding hearts are again noetherian. For a smooth variety $U$ duality
+\[
+ (\D_U)^\op\simeq(\D^\op)_U
+\]
+uses perfect duality on $U$, hence commutes with fibers. Write $E^\vee$ for the family in the opposite category corresponding to $E$.
+
+\begin{lemma}\label{lem:localheart}
+Let $U$ be smooth and integral of finite type, $u\in U(\CC)$, and $E\in\D_U$. If $E_u\in\Hh$, then $E\in\Hh_U$ on some neighborhood of $u$. If $E\in\Hh_U$, its fibers belong to $\D^{\le0}$ and at least one complex fiber belongs to $\Hh$.
+\end{lemma}
+\begin{proof}
+Work on an affine open. For the first assertion use induction on dimension by cutting out a smooth divisor through $u$ with equation $f$. After shrinking, the restriction belongs to the heart over the divisor by induction. By the cofiber sequence and $t$-exactness of pushforward, multiplication by $f$ on $\Hh^j(E)$ is surjective for $j\ne0$. It is therefore invertible by noetherianity. These cohomology objects vanish near $u$ by Nakayama after evaluation on a generator, proving the assertion.
+
+Right $t$-exactness of taking fibers follows by the same cofiber sequences for a regular system of parameters. For the final assertion one may shrink to make the family torsion-free in the heart. Indeed the sum of its subobjects killed by nonzero functions stabilizes by noetherianity, hence is killed by a single nonzero function. Now cut by any nonempty smooth divisor defined by one function. Its equation acts injectively, so the restriction is in the heart. Conclude by induction.
+\end{proof}
+
+\begin{proposition}\label{pr:open}
+For a family $E$ on a smooth variety, the locus of complex points where the fiber belongs to $\Hh$ is open. If $E\in\Hh_U$ for $U$ integral, this open is dense. The same openness holds for membership in any fixed phase of the slicing.
+\end{proposition}
+\begin{proof}
+Vanishing of a fiber is open by evaluation on a generator. At a nonzero fiber in the heart choose $a>0$ of rational direction smaller than its least phase. Take $0<\delta<a/2$ of rational direction. Apply the first assertion of Lemma~\ref{lem:localheart} to $E$ for the cut $a$ and to $E^\vee$ for the opposite cut $-1-\delta$. The prescribed fiber belongs to both indicated hearts after the respective identifications. By right $t$-exactness of restriction all nearby fibers have their phases in
+\[
+ (a,1+\delta).
+\]
+In fact the aisle of the first heart bounds the phases from below, and the aisle of the opposite heart bounds them from above.
+
+In this interval the sum of the absolute charges of the factors is at most
+$|Z(E_u)|/\sin(\pi a/4)$ by projection to the bisecting ray. The total charge is locally constant. Discreteness now leaves only finitely many possible charges and phases, independently of $\delta<a/2$. Choose $\delta$ small enough to exclude every phase strictly above one in this finite list. This proves openness for the heart, and density follows from Lemma~\ref{lem:localheart}. For a given nonempty phase, rotate it to one with integral charge. Membership in the heart then suffices in a neighborhood by constancy of the negative real charge.
+\end{proof}
+
+On a smooth curve a torsion-free object of the relative heart has all fibers in the heart by the parameter cofiber sequence. Here torsion-free means that every nonzero local function acts injectively. In particular a family all of whose fibers belong to the heart is torsion-free there. In higher dimensions Proposition~\ref{pr:open} supplies the generic flatness assertion needed for the residue fields of divisors.
+
+
+\section{Simple objects and two-forms}\label{sec:forms}
+
+Let $\M$ denote the space of simple objects of $\D$ with no negative self-extensions, rigidified by scalars. It is a quasi-separated algebraic space locally of finite type, with a tautological $\GG_m$-gerbe \cite[\S7]{HP}. For quasi-separatedness one can work on pairs of finite type charts. The isomorphic pairs lie in the open where the negative morphisms vanish. Relative degree-zero morphisms there are represented locally by a kernel of vector bundles. Isomorphisms form an open subspace and quotienting by scalars preserves quasi-compactness over the charts.
+
+The space $\M$ is smooth with tangent space $\Ext^1(x,x)$ at $x$. Indeed a Calabi--Yau class lifts to negative cyclic homology by degeneration \cite{Ma}. By formality \cite[Corollary 4.9 and Proposition 5.10]{Da}, the formal equation is the Yoneda square on $\Ext^1(x,x)$. This is identically zero by skew symmetry of the Serre pairing since the second extension group is one-dimensional.
+
+\subsection{The trace form}
+Fix a volume $\omega\in\HH_2(\D)$ inducing the Serre trace. This group and its dual $\HH_{-2}(\D)$ have dimension one by \eqref{eq:cy}. Let $P$ be a family over a smooth quasi-projective variety $U$. Use the component
+\[
+ \ch(P)_{-2,2}\in\HH_{-2}(\D)\otimes\HH_2(U).
+\]
+Applying the Calabi--Yau trace on the first factor and projecting to $H^0(U,\Omega^2_U)$ under Hochschild--Kostant--Rosenberg gives a two-form $\theta_P$. It is additive in $K_0$, compatible with pullback and unchanged under tensor product with a line bundle. On a smooth projective compactification it extends by Lemma~\ref{lem:extclass}, using any representative of an extended class.
+
+\begin{lemma}\label{lem:form}
+At a point $u$, the form $\theta_P$ is the pullback of the alternating Serre form by the Kodaira--Spencer map to $\Ext^1(P_u,P_u)$, up to a common nonzero scalar. In particular these forms define a symplectic form on $\M$.
+\end{lemma}
+\begin{proof}
+Choose a smooth projective compactification $X$ and an extension of the class. Integration against the extension gives a functor $\Perf(X)\to\D$. On objects supported at $u$ the map on Hochschild homology agrees with that for $P$. Indeed the association of a kernel on $U$ with its transform on objects supported at $u$ is exact, so its Hochschild action is additive in the class of the kernel \cite[Theorem 3.4]{HSS}.
+
+Two tangent vectors, regarded as first extensions of $k_u$, are carried by the transform of $P$ to the corresponding Kodaira--Spencer classes. Consider the Hochschild trace of their product. On $X$ this trace pairs with $\HH_2(X)$ by evaluation of the holomorphic two-form component on the two vectors, up to a nonzero scalar. In local parameters the Koszul resolution gives the point class as the local fundamental class and the two extensions as contractions. Inserting them contracts the fundamental class twice, and the residue pairing gives the stated evaluation. Equivalently the degree-two component of the Atiyah character of the point is the exterior square of the identity in $T_uX\otimes T_u^\vee X$, with the usual nonzero normalization. This is the cap product calculation in Hochschild--Kostant--Rosenberg coordinates \cite[Theorem 1.4]{CRV}. Terms of positive Todd degree do not contribute to this evaluation.
+
+By duality the action of a kernel on Hochschild homology is contraction with its Chern character. Naturality of the trace of the product now gives the assertion, since in $\D$ the trace followed by the volume pairing is the Serre trace. On an étale chart of $\M$ the Kodaira--Spencer map is an isomorphism. The forms descend by invariance under the line bundle ambiguity. They are closed by extension to smooth projective compactifications.
+\end{proof}
+
+\subsection{A countability argument}
+We record the deformation argument which allows the initial object in Theorem~\ref{th:main} to be unstable. For any triangle $A\to E\to B$ with $\Hom(A,B)=0$ one has
+\begin{equation}\label{eq:mukai}
+ \ex^1(E,E)\ \ge\ \ex^1(A,A)+\ex^1(B,B).
+\end{equation}
+Indeed the first extension group of the filtered object injects into $\Ext^1(E,E)$ by the mapping fiber sequence with last term $\Map(A,B)$. It surjects onto the sum of the first extension groups of the graded pieces by the other fiber sequence, with first term $\Map(B,A)$, since $\Ext^2(B,A)=0$. This is Mukai's lemma.
+
+\begin{lemma}\label{lem:joint}
+Let $P$ be a family over a smooth integral finite type variety $U$ such that $\theta_P$ is nonzero at every point. On a set of complex points of $U$ contained in no countable union of proper closed subvarieties, consider the stable factors of the successive Harder--Narasimhan factors of $P_u$. At least one of the stable factors at some such point is nonrigid.
+\end{lemma}
+\begin{proof}
+There are countably many algebraic families of finite filtrations of members of $P$, over bases of finite type, which together contain every such filtration on complex points. One can construct them from a generator of $\D$ using sums, shifts, cofibers and summands. For morphisms stratify until the cohomology of the relative perfect mapping complex is locally free and commutes with base change. On affine pieces maps are then parametrized by vector bundles. For summands use the equations for degree-zero idempotents and split the universal idempotent on affine pieces. This suffices since homotopy category idempotents split. One may impose a prescribed identification of the total object by taking its isomorphisms with the family $P$, using vanishing of the cone. This construction also parametrizes triangles and their successive refinements.
+
+Stratify these bases into smooth strata on which the map to $U$ is smooth or has nondense image, by generic smoothness and induction. Thus some refined filtration as in the assertion occurs on a stratum smooth over $U$. There is no need for the type of the filtration to persist on the stratum. At the given point the form of the pullback of $P$ is nonzero. It is the sum of the forms of the graded pieces. If all were rigid this would contradict Lemma~\ref{lem:form}.
+\end{proof}
+
+\begin{proposition}\label{pr:stable}
+If $\M$ contains a semirigid point, every locally finite numerical stability condition has a stable semirigid object. For the rational condition $\sigma$, if the given point is semistable of phase one, one can take the stable object among the factors of a semistable object of the same phase and class.
+\end{proposition}
+\begin{proof}
+Take a smooth integral étale chart of dimension two through the point with a family $P$. In the first case use all its complex points in Lemma~\ref{lem:joint}, with the filtrations for the given stability condition. The trace form is available independently of that condition because of the auxiliary rational condition fixed in \S\ref{sec:heart}. In the second case use those where the object is in the heart. This set contains a nonempty open by Proposition~\ref{pr:open}, so satisfies the countability condition over $\CC$. All these fibers are semistable of phase one by their constant negative real charge.
+
+Apply \eqref{eq:mukai} to the Harder--Narasimhan filtration. Within one semistable factor take the largest subobject all of whose stable factors equal a chosen stable subobject $S$. There is no map from this subobject to the quotient by maximality. Repeat with the quotient. We thus bound below the first self-extension dimension by the sum of the dimensions for successive pieces $Q$ with just one stable factor up to isomorphism. If this factor $S$ is nonrigid, a piece of length $a$ satisfies
+\[
+ \ex^1(Q,Q)=2\ho(Q,Q)-a^2\chi(S,S)\ \ge\ 2
+\]
+with strict inequality if $\ex^1(S,S)>2$. Here $\ho$ denotes the dimension of $\Hom$, and the first extension dimension is even by Serre duality. By Lemma~\ref{lem:joint} there is such a nonrigid factor. The total dimension is two, so $S$ is semirigid.
+\end{proof}
+
+\section{The strictly semistable objects}\label{sec:config}
+Fix a stable semirigid object $x$, rotate it to phase one and write $v$ for its numerical class. Abbreviate $\PP(1)$ to $\PP$, the length category of objects of phase one, including zero. This is the Serre subcategory in $\Hh$ of objects with zero imaginary charge.
+
+\subsection{Orthogonality}
+
+\begin{lemma}\label{lem:curve}
+Let $P$ be a family on a smooth integral curve. If one fiber $P_c$ is stable of phase one, then all but countably many complex fibers are stable of phase one.
+\end{lemma}
+\begin{proof}
+Shrink about $c$ so that all fibers are in $\PP$ by Proposition~\ref{pr:open}. Suppose there are uncountably many strictly semistable fibers. The countability argument of Lemma~\ref{lem:joint} gives an integral finite type parameter space dominating the curve with a family of triangles
+$A\to P\to D$ and a point where $A,D$ belong to $\PP$ and are nonzero. Pass to a curve through that point dominating the base curve and normalize. The three terms are in the relative heart on an open by Lemma~\ref{lem:localheart}. This gives a generic subobject, with both outside terms of negative real charge.
+
+Complete this finite extension of function fields to the normalization of the original curve in the extension and take the local ring above $c$. Extend the generic source in the heart by Lemma~\ref{lem:extclass}. After multiplication by a power of the parameter its map to $P$ extends, by localization of the perfect mapping complex. Take the image and saturate by taking the inverse image of the torsion of the quotient. Both the subobject and the quotient are now torsion-free. Reduction gives a short exact sequence, and the charges remain the same by constancy of Euler characteristics. This contradicts stability at $c$.
+\end{proof}
+
+\begin{lemma}\label{lem:unique}
+A nonrigid stable object $y$ of phase one with $\chi(x,y)=0$ has class $v$.
+\end{lemma}
+\begin{proof}
+Suppose its class differs from $v$. For $x$ and $y$ choose dense open subschemes of their respective components of $\M$ with connected finite étale Galois covers $U$ and $V$ carrying universal families $P$ and $Q$. Such covers exist by splitting the gerbe over a finite Galois extension at the generic point and shrinking. Write $\Gamma$ for the group of $U$ and $R$ for the disjoint union of its graphs in $U\times U$.
+
+After shrinking these opens we have
+\begin{align}
+ \Map(P_s,P_t)&=0&&\text{for }(s,t)\notin R,\label{eq:iso}\\
+ \Map(P_s,Q_t)&=0&&\text{for all }(s,t)\in U\times V.\label{eq:cross}
+\end{align}
+Indeed these vanishings hold for pairs of the prescribed stable objects by stability, Serre duality and the Euler characteristics. The failure loci are constructible by perfectness. A piece with nondominant projection can be removed by shrinking and taking translates. If a piece dominates both factors, replace both factors by integral étale charts through the original stable points. This is possible by taking common refinements over the dense opens, using components dominating the two charts, since the changes of family are locally tensor products by lines. Over a common dense open the charts can all be taken finite étale. Thus one obtains a variety of bad pairs dominating both new charts.
+
+Take the closure of its image in a product of projective compactifications of the two new charts, using affine neighborhoods of the specified points. Both projections are surjective and a dense open consists of bad pairs of distinct objects. Choose an integral curve meeting this open and passing through one point over each specified point. On its normalization use Lemma~\ref{lem:curve} on the inverse image of each chart. There is a common complex point in the dense open at which both objects are stable of phase one. This contradiction proves \eqref{eq:iso} and \eqref{eq:cross}.
+
+Extend the classes of $P,Q$ to smooth projective compactifications $X,Y$ of $U,V$ by Lemma~\ref{lem:extclass}. Denote the extensions by $\bar P,\bar Q$. We claim that the correspondence
+\[
+ \ch_2\Map(\bar P_s,\bar P_t)\ \in\operatorname{CH}^2(X\times X)_\QQ
+\]
+acts nontrivially on $H^{2,0}(X)$. Its restriction to $U\times U$ is $[R]$. Here is the surface calculation, cf.\ \cite{Mk}. The mapping complex is supported on $R$ by \eqref{eq:iso}. At the generic point of each graph the local ring is regular of dimension two. The minimal free complex has ranks $1,2,1$ in degrees $0,1,2$ by simplicity and semirigidity. The two entries in the first arrow form a regular system of parameters. In fact the first differential on fiber cohomology in a normal direction sends an isomorphism to the difference of the two Kodaira--Spencer classes, an isomorphism from the normal space to the first self-extension space. The entries of the last arrow also generate the maximal ideal by the dual calculation. The complex is therefore a Koszul resolution of the residue field in degree two, by the relation between the arrows. Its leading Chern character has coefficient one on the graph. This proves the restriction assertion.
+
+By localization the difference from the sum of the graph closures is supported on the boundary in one of the two variables. A correspondence with such support acts by zero on holomorphic two-forms of a surface, by restriction to a resolution of the support in the first factor or to the open target in the second. The graph closures act by the birational transformations or their inverses. The form $\theta_{\bar P}$ restricts to the invariant nonzero form on $U$, hence is multiplied by $|\Gamma|$ by the correspondence.
+
+In contrast $\ch_2\Map(\bar P_s,\bar Q_t)$ acts by zero from $H^{2,0}(X)$ to $H^{2,0}(Y)$, by \eqref{eq:cross} and the same boundary argument. These two computations are incompatible. Indeed the action uses just the component of type
+\[
+ H^{0,2}(X)\otimes H^{2,0}(Y)
+\]
+with $Y$ replaced by $X$ in the first case. The Chern character of the relative mapping complex is the contraction of the characters of the two families, with the first family dualized. The indicated component uses only the pairing of $\HH_2(\D^{\op})$ with $\HH_{-2}(\D)$, both one-dimensional, since Hochschild degree under Hochschild--Kostant--Rosenberg is the difference of Hodge indices. The first coefficient is the same for both calculations and nonzero by the first one. The second is $\theta_{\bar Q}$ up to normalization, nonzero by Lemma~\ref{lem:form} and nonrigidity. Thus the second correspondence also acts nontrivially, proving the lemma.
+\end{proof}
+
+\subsection{Affine diagrams}
+
+For pairwise distinct stable objects of phase one the extension graph has an edge of multiplicity $\ex^1(S_i,S_j)$ between distinct vertices. When they are spherical the Euler matrix is twice the identity minus this adjacency matrix. We use the same convention for a collection of spherical objects with no negative morphisms and no degree-zero morphisms between distinct members.
+
+\begin{lemma}\label{lem:schur}
+For such a spherical collection with affine Dynkin graph and least positive null vector $\delta$, there is a simple semirigid object with no negative self-extensions given by successive extensions of the members with multiplicities $\delta_i$.
+\end{lemma}
+\begin{proof}
+Choose an acyclic orientation of the diagram and a representation of dimension vector $\delta$ with scalar endomorphisms \cite[Lemma 6.2]{CB}. Include the diagram with two vertices joined by a double edge. Choose bases for the first extensions in the chosen directions. By formality \cite[Corollary 4.9]{Da}, one can compute filtered objects using the graded category of extensions. The arrow matrices define a strictly triangular degree-one operator with square zero. Indeed a product of two arrows can only be nonzero for opposite directions by Serre duality, and these do not occur. The resulting iterated extension has no negative maps to itself. Its degree-zero endomorphisms are precisely the block matrices commuting with the arrow matrices, since all maps of degree zero are scalar between equal vertices and vanish otherwise. The self-Euler characteristic is zero by the null-root equation.
+\end{proof}
+
+\begin{proposition}\label{pr:aff}
+The stable factors of strictly semistable objects of class $v$ in $\PP$ comprise finitely many disjoint affine Dynkin diagrams. Each such object has multiplicity vector the least positive null vector on exactly one of these diagrams.
+\end{proposition}
+\begin{proof}
+For a stable factor $S$ of a strictly semistable object $E$ of class $v$ one has $\chi(x,S)\le0$. The sum with multiplicities is zero, so every such term is zero. No factor has class $v$ by strict inequality of masses. Thus every factor is spherical by Lemma~\ref{lem:unique}.
+
+On the graph of the factors of $E$ the multiplicity vector lies in the kernel of the Euler matrix, since $\chi(S,E)=0$. Each connected component is affine Dynkin and its multiplicities are a positive integral multiple of the least positive null vector. To recall the elementary argument, a strictly positive null vector makes the matrix positive semidefinite of corank one on a connected graph, by writing its quadratic form as a weighted sum of squares of differences after rescaling. All proper connected subdiagrams are positive definite. A double edge, a cycle, a vertex of valency four or a shortest path between two trivalent vertices with two additional neighbors at each end then gives the entire affine diagram if present. For a tree with one trivalent vertex and arms of lengths $p_i-1$, the null equation is $\sum 1/p_i=1$. This gives $(3,3,3),(2,4,4),(2,3,6)$. In each case the least positive null vector has at least one coordinate one.
+
+Take the object of Lemma~\ref{lem:schur} for one connected component. Its class $u$ pairs to zero with $v$. By Proposition~\ref{pr:stable} some object of class $u$ in $\PP$ has a nonrigid stable factor. This factor pairs to zero with $v$ by additivity and the common phase, so has class $v$ by Lemma~\ref{lem:unique}. Its mass is at most $-Z(u)$, whereas $-Z(u)\le -Z(v)$ by construction. Thus equality holds throughout. This proves the assertion about the multiplicities.
+
+A spherical member outside one of the diagrams which occurs in another diagram has no edge to the first, since its Euler pairing with the sum of class $v$ is zero. Hence the distinct diagrams are disjoint and orthogonal. There can be only finitely many, by taking one vertex from each and using finite numerical rank.
+\end{proof}
+
+\section{Selection of limits}\label{sec:limit}
+
+Choose one vertex $i_0$ of multiplicity one in each diagram of Proposition~\ref{pr:aff}. Let $\cS\subset\PP$ be the Serre subcategory generated by all the other vertices in all the diagrams. Its Euler matrix on the given generators is positive definite. We will call an object $E\in\PP$ of class $v$ \emph{selected} if it has no nonzero quotient in $\cS$. Every stable object of this class in $\PP$ is selected.
+
+\begin{lemma}\label{lem:sel}
+There is an integral numerical functional $\theta$ with $\theta(v)=0$ such that selection is equivalent to
+\[
+ \theta(F)<0\quad\text{for all proper nonzero subobjects } F\subset E
+ \quad\text{in }\PP .
+\]
+Selected objects have scalar endomorphisms. Two nonisomorphic selected objects have zero mapping complex.
+\end{lemma}
+\begin{proof}
+On each diagram prescribe strictly negative integral values for all vertices except $i_0$, and the positive value making their sum with multiplicities zero at $i_0$. These values are realized by a rational linear combination of the Euler pairings with the vertices, since the matrix has corank one with the stated kernel. Different diagrams are orthogonal. Clear denominators. If there are no diagrams take the zero functional.
+
+For a strictly semistable $E$, a proper nonzero subobject has positive value precisely if it contains the unique occurrence of $i_0$, or equivalently if its quotient belongs to $\cS$. Otherwise its value is negative. This proves the criterion, including the case of stable $E$. A nonzero morphism of selected objects must be an isomorphism by applying the inequalities to its image. The endomorphism assertion follows over $\CC$. Negative maps vanish in a common heart and Serre duality together with $\chi(v,v)=0$ gives the remaining vanishings.
+\end{proof}
+
+\begin{lemma}\label{lem:inj}
+There exists $I\in\cS$ such that $\Ext^1(Q,I)=0$ and $\dim\Hom(Q,I)$ is the length of $Q$ for every $Q\in\cS$. Selection is equivalent to $\Hom(E,I)=0$.
+\end{lemma}
+\begin{proof}
+For an object $M\in\cS$ of simple socle, filtration of the source gives $\dim\End(M)\le\ell(M)$, where $\ell$ is length. By positive definiteness and Serre duality
+\[
+ c\ell(M)^2\ \le\ \chi(M,M)\ \le\ 2\dim\End(M)
+\]
+for a fixed $c>0$. Thus the lengths of objects of given simple socle are bounded. A maximal one is injective in $\cS$ since a nonsplit extension by a simple quotient preserves the socle. Take the sum of these injectives, one per vertex of $\cS$. The assertion on dimensions follows by exactness and the socle calculation. First extensions in $\D$ between objects of $\cS$ agree with first extensions in $\cS$ by extension closure. Finally every nonzero image of a map from $E\in\PP$ to $I$ is a quotient in $\cS$, and conversely a nonzero quotient in $\cS$ has a nonzero map to $I$.
+\end{proof}
+
+\subsection{Valuative existence on curves}
+
+\begin{proposition}\label{pr:limits}
+Let $C$ be a smooth integral curve with a family on a nonempty open, having a selected fiber. At any missing point the generic object extends to a family over the local ring with selected special fiber. Locally about a selected fiber all the complex fibers are selected.
+\end{proposition}
+\begin{proof}
+The last statement follows by Proposition~\ref{pr:open}, Lemma~\ref{lem:inj} and semicontinuity. In particular the generic object belongs to the relative heart and has no degree-zero maps to the constant family $I$.
+
+Let $R$ be the local ring with parameter $t$. Take a torsion-free extension $E$ in the heart by Lemma~\ref{lem:extclass}. Its closed fiber $E_0$ is in $\PP$, since it belongs to the heart and has class $v$. Denote the constant family by $I_R$ and write $i$ for the special point. If the fiber is not selected, take any nonzero quotient $Q$ of $E_0$ in $\cS$. Form
+\[
+ E'=\ker(E\longrightarrow i_*Q)
+\]
+in the relative heart. Here $E\to i_*E_0$ is a surjection by the cofiber sequence for $t$. Thus $E'$ is again a torsion-free extension with closed fiber in $\PP$ of class $v$.
+
+The finite $R$-module $\Ext^1_R(E,I_R)$ has torsion of finite length. Each modification strictly decreases this length. In fact $\Hom_R(E',I_R)=0$ since it is torsion-free by injectivity of $t$ on $I_R$ and vanishes generically. By the parameter resolution,
+\[
+ \Map_R(i_*Q,I_R)\simeq\Map_\D(Q,I)[-1].
+\]
+Consequently Lemma~\ref{lem:inj} gives an exact sequence
+\[
+ 0\longrightarrow\Hom_\D(Q,I)\longrightarrow
+ \Ext^1_R(E,I_R)\longrightarrow
+ \Ext^1_R(E',I_R)\longrightarrow0 .
+\]
+This proves termination. All the resulting families and identifications at the generic point spread to neighborhoods by finite presentation.
+\end{proof}
+
+\begin{remark}
+The selection is made within the original phase category. In particular the argument with torsion lengths uses no existence theorem for moduli of semistable objects and no change of the central charge.
+\end{remark}
+
+\section{A complete surface of objects}\label{sec:surface}
+
+Write $M$ for the connected component of $\M$ through $x$. Thus $M$ is a smooth integral algebraic space of dimension two, locally of finite type. Write $\eta$ for its nowhere zero two-form of Lemma~\ref{lem:form}.
+
+\subsection{Passage to a minimal surface}
+
+\begin{proposition}\label{pr:minimal}
+There is a birational étale morphism
+\[
+ \pi\colon M\longrightarrow X
+\]
+to a smooth projective surface $X$ with nef canonical bundle. The form $\eta$ is pulled back from a regular two-form on $X$.
+\end{proposition}
+\begin{proof}
+Take a smooth projective surface with function field $\CC(M)$ by compactifying a dense open subscheme and resolving. On any such surface the rational form given by $\eta$ is regular. Indeed pass to a generically finite cover carrying a universal family on a smooth open and resolve to obtain a smooth projective surface mapping to the given one. The pullback of the form is regular by Lemmas~\ref{lem:extclass} and \ref{lem:form}. A pole along a divisor downstairs would remain a pole upstairs. For example use the normalization in the field extension before resolution. For ramification index $e$ the order $m$ of a rational top form changes to $em+e-1$ along a divisor over the generic point, in characteristic zero.
+
+Contract exceptional curves of the first kind until obtaining a minimal smooth projective surface $X$ \cite[\S54.16]{Stacks}. It has a nonzero regular canonical section, and its canonical class is nef. Indeed a curve of negative canonical degree would occur in the divisor of that section and have negative self-intersection. Adjunction would make it an exceptional curve of the first kind.
+
+We verify regularity of the birational map $M\dashrightarrow X$, allowing for nonseparatedness of $M$. Work on a smooth integral étale surface chart $U\to M$. Resolve the rational map $U\dashrightarrow X$ by a sequence of point blowups of shortest possible length \cite[\S\S54.4, 54.17]{Stacks}. If a last blowup occurs, write $E$ for its exceptional curve and $g\colon U'\to X$ for the resulting generically finite map. Then $g$ maps $E$ onto a curve $D$, since otherwise the graph would descend over the last center by properness and normality.
+
+We claim that the ramification index along $E$ over $D$ is one. We may use a chart $U$ carrying a family. Write $K=\CC(X)$ and $L=\CC(U)$, and prolong the valuation of $E$ to a valuation ring $B$ in a finite Galois closure of $L/K$. For any inertia element $h$ the two maps
+\[
+ \Spec B\rightrightarrows U
+\]
+given by the lift through $U'$ and its composite with $h$ agree on the closed point, including residue fields. They agree generically as maps to $M$ by birationality of $M\dashrightarrow X$. The corresponding families over $B$ are therefore isomorphic generically, since a scalar torsor over a field is trivial. They are isomorphic over $B$ as well. Indeed, rescale a generic isomorphism to a primitive element of the finite module of morphisms modulo torsion and lift it. Its reduction is nonzero by the parameter cofiber sequence, hence invertible by simplicity and agreement on the closed point. The cone vanishes by Nakayama.
+
+The two maps thus agree over $M$, and hence agree in $U$ since the relative diagonal of an étale map is open and they agree on the closed point. In particular $h$ acts trivially on $L$. In the tower of discrete valuation fields the inertia groups for the Galois closure over $K$ and over $L$ are therefore equal. Since the residue characteristic is zero, their orders are the respective ramification indices, proving the claim. The residual extension is separable, so $E$ is not in the ramification divisor $R_g$. It follows that
+\[
+ -1=K_{U'}\cdot E=g^*K_X\cdot E+R_g\cdot E\ge0 ,
+\]
+a contradiction. The morphisms on charts descend by agreement on a dense open and separatedness of $X$. Their pullback of the regular form on $X$ equals $\eta$, hence their differentials are invertible everywhere. This proves the proposition.
+\end{proof}
+
+\begin{lemma}\label{lem:liftselected}
+Every complex point of $X$ has a unique selected lift to $M$. In particular $K_X$ is trivial.
+\end{lemma}
+\begin{proof}
+Choose a dense open subscheme of $M$ isomorphic to an open of $X$ by $\pi$. It contains a selected object. Indeed take a curve through a lift of $x$ in an étale chart meeting the open, normalize it and use Proposition~\ref{pr:limits}. Join the image of this selected object to a prescribed point of $X$ by an integral curve and normalize. Over the intersection with the chosen open the pulled back gerbe admits a section by Tsen's theorem and regularity of the curve. Equivalently, one may first take a finite cover trivializing the gerbe generically. Apply Proposition~\ref{pr:limits} at the given point. The new special fiber is simple by Lemma~\ref{lem:sel} and lies in $M$ by connectedness of the family on the trait. Its image is the required point by separatedness of $X$.
+
+Suppose two selected lifts are given. Take integral étale charts with families through both lifts and form their fiber product over $X$ near the chosen pair. It is smooth and étale over $X$. On a dense open the two families give the same map to $M$, since $\pi$ is birational. Semicontinuity gives a nonzero morphism of degree zero at the chosen pair. Lemma~\ref{lem:sel} implies that they are isomorphic. The canonical section on $X$ is now everywhere nonzero by the étale lifts.
+\end{proof}
+
+\begin{proposition}\label{pr:section}
+The selected objects form an open subspace $M^\good\subset M$. Its map to $X$ is an isomorphism.
+\end{proposition}
+\begin{proof}
+Openness follows on étale charts from Proposition~\ref{pr:open} and semicontinuity of the vanishing condition of Lemma~\ref{lem:inj}. The map to $X$ is surjective and étale with one point over each closed point by Lemma~\ref{lem:liftselected}. It is an open immersion, since the complement of the diagonal in its fiber square is closed and would have a complex point if nonempty.
+\end{proof}
+
+\section{The equivalence}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{th:stab}]
+The existence statement is Proposition~\ref{pr:stable}. Fix a stable semirigid object $x$ of class $v$. We may work with rational charge and phase one. For a condition with the support property, rotate the phase to one and take arbitrarily close rational charges $Z'$ by \cite{Ba}, with $Z'(v)$ real and negative. This is a rational linear constraint. The object $x$ stays stable. Moreover, every object of class $v$ and phase one for the new condition is semistable of phase one for the old. Indeed its old mass is uniformly bounded by continuity in the stability metric and all its old phases are close to one. The old stable factors under consideration have only finitely many possible numerical classes by the support property. Thus all their phases are exactly one for sufficiently small deformation.
+
+Use the notation of \S\ref{sec:config} for the rational condition. By Proposition~\ref{pr:section} the surface $X$ carries the gerbe of the selected objects in $M$. The gerbe has torsion class since $X$ is regular integral, and this is an Azumaya Brauer class by projectivity. Write $\alpha$ for the inverse class. The weight-one universal family gives by integration a functor
+\[
+ F\colon\Perf(X,\alpha)\longrightarrow\D .
+\]
+A simple twisted point is taken to its selected object, in particular one is taken to $x$. By Lemma~\ref{lem:liftselected} the canonical bundle of $X$ is trivial. Hence the classification of smooth projective surfaces gives a K3 or abelian surface.
+
+The functor induces isomorphisms on all morphism groups between simple twisted points. Indeed distinct points have orthogonal images by Lemma~\ref{lem:sel}. On self-extensions in degrees zero and one this follows by simplicity and the Kodaira--Spencer isomorphism of the étale charts. In degree two it follows from the nondegenerate alternating pairing, and all other groups vanish. The unit for the right adjoint is thus an isomorphism on simple points by testing against all simple points. Its cone as a kernel on $X\times X$ vanishes on every fiber over the first factor and is therefore zero. The functor is fully faithful and has admissible image by smoothness and properness. A semiorthogonal decomposition of $\D$ is orthogonal by Serre duality, so \eqref{eq:cy} gives essential surjectivity.
+
+We check primitivity in the numerical group. The topological twisting on $X$ is trivializable, since its class in $H^3(X,\ZZ)$ is torsion and the group is torsion-free. Fix a continuous trivialization and use ordinary topological Chern characters for the resulting bundles. For the Euler pairing this gives the usual Riemann--Roch formula, since the two trivializations cancel in the internal Hom. Suppose $m w$ equals the class of a simple point numerically, with $m>0$. The rank of $w$ is zero by pairing with a point. Its first Chern class is algebraic since the determinant of a rank-zero class is untwisted. Pairing with a twisted bundle of positive rank and its tensor products with line bundles shows that $c_1(w)$ is orthogonal to all divisors, hence zero rationally by the index theorem. Thus $\int_X\ch_2(w)$ is integral. Pairing once more with the bundle gives $m\int_X\ch_2(w)=1$, proving primitivity.
+
+Suppose the condition has the support property. Starting from the rational condition, still denoted by $\sigma$, use the numerical functional of Lemma~\ref{lem:sel} and deform the charge to
+\[
+ Z_\epsilon=Z+i\epsilon Z(v)\theta,\qquad 0<\epsilon\ll1 .
+\]
+All selected objects become stable simultaneously. Indeed any destabilizing first factor and the corresponding quotient have original phases arbitrarily close to one for a sufficiently small deformation, by continuity of slicings. Their original masses are uniformly bounded by continuity in the stability metric and constancy of the original mass of the selected objects. There are only finitely many possible numerical classes for their original stable factors by the support property. Hence for sufficiently small $\epsilon$ both terms belong to the original phase category. This gives a proper subobject whose new charge has strictly smaller phase than that of the total object by Lemma~\ref{lem:sel}, a contradiction. Both deformations can be made arbitrarily small. Undoing the original rotation proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:affine}
+Under the hypotheses of Theorem~\ref{th:main}, suppose $\D$ contains a finite collection of spherical objects with no negative morphisms, no degree-zero maps between distinct members and first-extension graph an affine Dynkin diagram. Then $\D$ is the category of a twisted projective K3 surface.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:schur} and Theorem~\ref{th:main}. Twisted abelian surfaces contain no spherical objects \cite[\S3]{HMS1}.
+\end{proof}
+
+\begin{corollary}\label{cor:bound}
+Under the hypotheses of Theorem~\ref{th:main}, suppose $\D$ is not equivalent to the category of a twisted projective K3 or abelian surface. Every locally finite numerical stability condition with rational charge has a stable object of strictly positive square at each phase whose charge ray contains a nonzero Gaussian integer. At any phase the extension graph of the stable spherical objects contains no induced affine Dynkin diagram.
+\end{corollary}
+\begin{proof}
+The last assertion follows from Corollary~\ref{cor:affine}. Rotate the given ray to phase one with integral charge. Suppose there is no stable object of positive square in $\PP$. By Theorem~\ref{th:main} all simples of $\PP$ are spherical. We claim that every finite set of these simples has positive definite Euler matrix.
+
+Otherwise the extension graph contains an affine Dynkin graph as a subgraph, allowing extra edges. Indeed one uses a double edge, cycle, star of valency four or shortest path between trivalent vertices as in Proposition~\ref{pr:aff}. For a tree with a single trivalent vertex and arms of lengths $p_i-1$, the condition is $\sum 1/p_i\le1$ by eliminating the arms. One then finds one of $(3,3,3),(2,4,4),(2,3,6)$ by shortening arms. Use only the arrows of this subgraph in the construction of Lemma~\ref{lem:schur}. It still gives a simple object in $\PP$ and its self-Euler characteristic can only decrease. This gives a positive-dimensional étale chart with symplectic form. By Lemma~\ref{lem:joint}, applied to the points of phase one as in Proposition~\ref{pr:stable}, some object of $\PP$ has a nonrigid stable factor, a contradiction.
+
+The number of simples in $\PP$ is therefore finite by finite numerical rank. By the proof of Lemma~\ref{lem:inj} there is an injective cogenerator $I$ of $\PP$ with $\ell(Q)=\dim\Hom(Q,I)$ for $Q\in\PP$.
+
+Every descending chain in $\mathcal H$ thus stabilizes. After finitely many steps the imaginary charge is constant, so the quotients $Q$ of the first remaining term $E$ by subsequent terms belong to $\mathcal P$, with lengths at most $\dim\Hom(E,I)$. As $\mathcal H$ is noetherian it is a length heart. This is impossible. The cohomology objects of a strong generator have only finitely many simple factors, and these are all the simples since the condition of having cohomology in a Serre subcategory is thick. For a simple $S$ and its injective envelope $J$ in $\Ind(\mathcal H)$ the cohomological functor
+\[
+ T\longmapsto \Hom_{\Ind(\mathcal H)}(\mathcal H^0T,J)
+\]
+has finite type and is represented by $P\in\D$ by \cite[Theorem 1.3]{BV}. Orthogonality gives $P\in\D^{\ge0}$, hence $\Hom(P,P[2])=\Hom(\mathcal H^0(P[-2]),J)=0$, contradicting Serre duality.
+
+\end{proof}
+
+\begin{thebibliography}{BLM$^+$}
+\bibitem[AGH]{AGH} B. Antieau, D. Gepner and J. Heller, \bibpaper{1610.07207}{$K$-theoretic obstructions to bounded $t$-structures}
+\bibitem[AP]{AP} D. Abramovich and A. Polishchuk, \bibpaper{math/0309435}{Sheaves of $t$-structures and valuative criteria for stable complexes}
+\bibitem[Ba]{Ba} A. Bayer, \bibpaper{1606.02169}{A short proof of the deformation property of Bridgeland stability conditions}
+\bibitem[BO]{BO} T. Beckmann and G. Oberdieck, \bibpaper{2006.13899}{Equivariant categories of symplectic surfaces and fixed loci of Bridgeland moduli spaces}
+\bibitem[BV]{BV} A. Bondal and M. Van den Bergh, \bibpaper{math/0204218}{Generators and representability of functors in commutative and noncommutative geometry}
+\bibitem[CB]{CB} W. Crawley-Boevey, \href{https://www.math.uni-bielefeld.de/~wcrawley/moment4.pdf}{\emph{Geometry of the moment map for representations of quivers}}, Compos. Math. \textbf{126} (2001), 257--293.
+\bibitem[CRV]{CRV} D. Calaque, C. A. Rossi and M. Van den Bergh, \bibpaper{0904.4890}{Căldăraru's conjecture and Tsygan's formality}
+\bibitem[Da]{Da} B. Davison, \bibpaper{2106.07692}{Purity and $2$-Calabi--Yau categories}
+\bibitem[HMS1]{HMS1} D. Huybrechts, E. Macrì and P. Stellari, \bibpaper{math/0608430}{Stability conditions for generic K3 categories}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Ma]{Ma} A. Mathew, \bibpaper{1710.09045}{Kaledin's degeneration theorem and topological Hochschild homology}
+\bibitem[Mk]{Mk} E. Markman, \bibpaper{math/0009109}{Generators of the cohomology ring of moduli spaces of sheaves on symplectic surfaces}
+\bibitem[Pol]{Pol} A. Polishchuk, \bibpaper{math/0606013}{Constant families of $t$-structures on derived categories of\newline coherent sheaves}
+\bibitem[Stacks]{Stacks} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/0C2I}{\emph{The Stacks Project}}, Chapter 54, Resolution of Surfaces.
+\end{thebibliography}
+\end{document}

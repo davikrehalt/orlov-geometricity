@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Integer gradings at a logarithmic point}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\tor}{\operatorname{tor}}
+\newcommand{\sig}{\operatorname{ind}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\wh}{\widehat}
+\title[Integer gradings at a logarithmic point]{Integer gradings at a logarithmic point}
+\hypersetup{pdftitle={Integer gradings at a logarithmic point}}
+\date{}
+\thanks{Preliminary manuscript. The lifting theorem for periodic categories is independent of the other drafts. The application uses \cite{GR,RL}.}
+\begin{document}
+\begin{abstract}
+For an indecomposable periodic object over a complete local base, we give a criterion for the existence of an integer grading in terms of finite rescalings of the periodicity. We apply it at a hypothetical logarithmic point of a category of Calabi--Yau dimension one. There every indecomposable two-periodic object meeting the generic point lifts, uniquely up to an even shift. On gluing two charts the two local gradings may disagree. We compute the resulting class in negative algebraic $K$-theory.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be an algebraically closed field of characteristic zero. For even $m>0$ use the periodic coefficient algebra
+\[
+          k_m=k[u_m,u_m^{-1}],\qquad |u_m|=-m
+\]
+in cohomological degrees, with zero differential. For a small idempotent-complete $k$-linear stable $\infty$-category $\D$ set
+\[
+          \D_m=\D\otimes_k\Perf(k_m),\qquad
+          \per_m\colon\D\longrightarrow\D_m .
+\]
+Integer gradability means membership in the essential image of $\per_m$. Scaling $u_m$ gives an action of $k^\times$ on $\D_m$.
+
+\begin{mainthm}\label{pe:crit}
+Suppose $\D$ has a generator and is linear and proper over a complete noetherian local $k$-algebra with residue field $k$. An indecomposable $X\in\D_m$ admits an integer grading if and only if it is isomorphic to its rescaling by a primitive $r$-th root of unity for unboundedly many $r$. A lift is unique up to shift by a multiple of $m$.
+\end{mainthm}
+
+The finite rescalings first give lifts to period $mr$. These lifts have bounded complexity in the following two senses. They are summands of extensions with a uniformly bounded number of layers, and their maps from the generator occupy a bounded number of residues. We use a gap between the residues to recover an integer grading. No global dimension or absolute smoothness assumption enters the criterion.
+
+For the application, let
+\[
+                 R=k[t],\quad L=k[t,t^{-1}],\quad
+                 D=k[[t]],\quad F=k((t)).
+\]
+As in \cite{GR}, let $A$ be an $E_1$-algebra over $R$, perfect over $R$ and smooth over $k$, with an equivalence $\Perf(A_L)\simeq\Perf(L)$ over $L$. Assume a class in $\HH_1(A/k)$ identifying the inverse dualizing bimodule with $A[-1]$ and restricting to $\dt/t$. Put $\B=\Perf(A_D)$ and let $\C$ be the smooth proper category obtained by gluing two affine charts of $A$ by inversion on $U=\Spec L$.
+
+\begin{mainthm}\label{pe:local}
+Every indecomposable $X\in\B_2$ with nonzero generic fiber has an integer grading. Its generic fiber has one even and one odd line. The odd degree minus the even degree in a lift is an intrinsically defined odd integer $d(X)$.
+\end{mainthm}
+
+\begin{mainthm}\label{pe:index}
+For any odd integers $a,b$ there is an indecomposable $Y\in\C_2$ with two generic lines and indecomposable restrictions at the two completed points, of respective degree differences $a,b$. Up to the common sign of the two boundary conventions, its index is
+\[
+       \sig(Y)=\frac{b-a}{2}\ \partial[\OO_U]\quad\text{in }K_{-1}(\C).
+\]
+Here $\partial$ is the gluing boundary. In particular choosing $b=a+2$ realizes the class of \cite[Theorem A]{GR} by one indecomposable object, gradable on each chart and ungradable globally.
+\end{mainthm}
+
+The hypotheses on $A$ are conditional. We do not know such an algebra. The index is the boundary for inverting $u_2$ followed by restriction of scalars, as in \cite[\S5]{FA}. The proof uses only the two localization sequences and applies directly to perfect objects.
+\section{Rescaling and finite periods}
+
+For finite-dimensional modules over a graded algebra the relation between gradability and rescaling appears in \cite[Theorem 4.2]{AO}. For periodic complexes and the orbit construction see \cite{St}. We give the argument needed here for stable categories, including coefficients finite over a complete local ring.
+
+Use $\D$ as in Theorem~\ref{pe:crit} and denote its coefficient ring by $S$ with maximal ideal $\mathfrak m$. Write $g$ for a generator, $g_m=\per_m(g)$. Both $\D$ and $\D_m$ have the Krull--Schmidt property. In fact all groups of maps in any fixed degree are finite over $S$. For $\D_m$ this follows by finite constructions and summands from the formula
+\begin{equation}\label{pe:sum}
+   \Ext^i_{\D_m}(\per_m x,\per_m y)=
+                      \bigoplus_{j\in\ZZ}\Ext^{i+jm}_\D(x,y)
+\end{equation}
+with composition by addition of the indices. The formula follows by extension of scalars on the generator and then on perfect modules. A degree-zero endomorphism algebra is therefore complete for the $\mathfrak m$-adic topology. The ideal generated by $\mathfrak m$ is in its radical, and idempotents lift from the finite-dimensional reduction.
+
+\begin{lemma}\label{pe:ks}
+Periodization of an indecomposable remains indecomposable. Two indecomposables with isomorphic periodizations differ by a shift by a multiple of the period.
+\end{lemma}
+\begin{proof}
+The degree-zero endomorphism algebra of a periodization is graded by $j$ in \eqref{pe:sum}, with local component at $j=0$ for an indecomposable. Reduce modulo $\mathfrak m$. The radical of the finite-dimensional reduction is homogeneous by the grading torus. In the semisimple quotient, the torus acts on each matrix factor by a cocharacter of its projective linear group. After conjugation it fixes every diagonal matrix unit. The component at $j=0$ of this quotient is local, by exactness on weights, so the quotient is $k$. This proves locality.
+
+Given inverse isomorphisms after periodization, the component at $j=0$ of the composite is a sum of composites through shifts of the other object. At least one is a unit by locality. Splitting and indecomposability prove the second assertion.
+\end{proof}
+
+For $N=mr$ extend scalars along $k_N\to k_m$, $u_N\mapsto u_m^r$, and write $e$ and $q$ for extension and restriction, respectively. Restriction preserves perfect modules since $k_m$ is free on $1,u_m,\ldots,u_m^{r-1}$ over $k_N$.
+
+\begin{lemma}\label{pe:finite}
+Suppose $X$ is indecomposable and isomorphic to its rescaling by a primitive $r$-th root $\zeta$. Then $X\simeq eY$ for a summand $Y$ of $qX$ in $\D_N$.
+\end{lemma}
+\begin{proof}
+An isomorphism with the rescaling gives an automorphism $f$ of $qX$ commuting with multiplication by $u_m$ up to $\zeta$, choosing the direction of the isomorphism accordingly. Its $r$-fold composite is the restriction of an automorphism $a$ in $\D_m$. There is an $r$-th root of $a$ in the commutative finite $S$-subalgebra generated by $a,a^{-1}$. Indeed the algebra is complete, the residue fields are $k$, and roots lift by the invertible derivative. This root, on restriction, commutes with $f$. Replacing $f$ by its product with the inverse root gives $f^r=1$ in degree-zero maps.
+
+Now split the Fourier idempotents of $f$ in $\D_N$ and let $Y$ be the summand with eigenvalue one. Multiplication by the powers of $u_m$ identifies its shifts with all the other summands. Thus the adjoint map $eY\to X$ of its inclusion is an equivalence after restriction, as on the underlying direct sum its entries are precisely those powers composed with the inclusion. Restriction detects equivalences. The proof needs no choice of higher coherences for the initial isomorphism.
+\end{proof}
+\section{A gap in a long period}
+
+Choose $h\ge1$ so that $X$ is a summand of a successive extension with $h$ layers of finite sums of shifts of $g_m$. Choose $c\ge0$ with $\Ext^j(g,g)=0$ for $|j|>c$. Set
+\[
+            d=\sum_{i=0}^{m-1}\dim_k\big(
+                    \Ext^i(g_m,X)/\mathfrak m\Ext^i(g_m,X)\big).
+\]
+
+\begin{lemma}\label{pe:large}
+For $Y$ as in Lemma~\ref{pe:finite}, if
+\[
+                          N>d(2h+3)(c+2),
+\]
+then $Y$ lies in the image of $\per_N$.
+\end{lemma}
+\begin{proof}
+Restriction gives a construction of $Y$ as a summand in $h$ layers using $g_N$, since $qg_m$ is a finite sum of shifts of $g_N$. The residues $i$ with $\Ext^i(g_N,Y)\ne0$ number at most $d$. Indeed for each $0\le j<m$ extension to $k_m$ gives
+\[
+                \Ext^j(g_m,X)=\bigoplus_{i\equiv j\bmod m,\ 0\le i<N}
+                                          \Ext^i(g_N,Y).
+\]
+Apply Nakayama's lemma. The assertion is immediate for $d=0$. Otherwise there is a cyclic string of at least $(2h+3)(c+2)$ consecutive unoccupied residues, by counting the distances between successive occupied residues.
+
+Set $Y_0=Y$ and construct
+\[
+                        E_j\longrightarrow Y_j\longrightarrow Y_{j+1}
+                                    \qquad(0\le j<h).
+\]
+For each occupied residue $i$ choose finite $S$-generators for $\Ext^i(g_N,Y_j)$ and use the corresponding copies of $g_N[-i]$ in $E_j$. Then each second arrow induces zero on all maps from shifts of $g_N$. The composite $Y\to Y_h$ is zero. Indeed one such arrow kills maps from a sum of shifts, the bound adds under extensions by the exact sequence of maps, and it passes to summands. Thus $Y$ is a summand of the fiber of $Y\to Y_h$, a successive extension of the $E_j$.
+
+The occupied residues for $Y_{j+1}$ are within cyclic distance $c+1$ of those for $Y_j$ by the triangle and \eqref{pe:sum}. Consequently all the indices used in the $E_j$ admit representatives in a single integer interval $J$ of width strictly less than $N-c-1$. Indeed remove up to $h(c+1)$ positions from each end of the empty string and cut the circle inside what remains.
+
+For successive extensions of the $g[-i]$ with $i\in J$, all map groups vanish in degrees of absolute value greater than $c+\operatorname{width}(J)$ by the exact sequences. Thus periodization is an isomorphism on degree-zero and degree-one maps between these extensions by \eqref{pe:sum}. Lift the extensions in turn by lifting their degree-one classes. The idempotent defining $Y$ lifts as well, by the isomorphism of endomorphism rings. Splitting it gives the desired object.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pe:crit}]
+Periodizations are invariant under all rescalings. For the converse choose $r$ large enough for Lemma~\ref{pe:large} and use Lemma~\ref{pe:finite}. Extension to period $m$ of a periodization to period $mr$ is the original periodization to period $m$. Uniqueness follows from Lemma~\ref{pe:ks}.
+\end{proof}
+\section{An order in period two}
+
+For $X\in\B_2$ write $V_X$ for the generic super vector space. This is the cohomology in degrees zero and one, identifying the other degrees by the periodicity. Maps of degree zero on generic fibers are arbitrary even linear maps. Put
+\[
+      H^0(X,Y)=\im\big(\Hom_{\B_2}(X,Y)\to
+                                   \Hom^0_F(V_X,V_Y)\big).
+\]
+Choose a generator $G$ of $\B$ coming from the free module, also denoting its periodization by $G$. In $V_G$ choose a homogeneous lattice before periodization stable under all integral-degree endomorphisms, as in \cite[\S2]{Or}. Fold that lattice into the two parities to get $W_G$. For general $X$ use the span $W_X$ of the images of $W_G$ under all graded maps $G\to X$. This lattice is full, since after inverting $t$ the maps are the full graded linear maps. The lattices are compatible with maps and direct sums.
+
+We have
+\begin{equation}\label{pe:pair}
+ H^0(Y,X)=
+ \{v\in\Hom_F^0(V_Y,V_X)\mid \str(vw)\in tD
+                                         \text{ for all }w\in H^0(X,Y)\}.
+\end{equation}
+Indeed the perfect bimodule pairing of \cite[Lemma 2.1]{RL} before completion is supertrace divided by $t$ on generic cohomology. Complete and extend it to period two. Duality of perfect modules gives the same perfect pairing on maps between any two objects, with the supertrace normalization on generic maps by matrix evaluation. To pass to the lattices take the degree-zero part of the universal coefficient sequence over $D$. This sequence in period two follows by splitting perfect periodic complexes over a discrete valuation ring into their two cohomology modules with shifts. One can see the splitting by taking a length-one free resolution of each cohomology group, lifting the generators to cycles and the relations to primitives. The resulting map from the folded resolutions is an isomorphism on both cohomology groups. In degree zero the torsion-free quotient of the dual is the ordinary dual of the torsion-free quotient in degree zero.
+
+In particular $H^0(X,Y)$ lies between $t\Hom_D^0(W_X,W_Y)$ and $\Hom_D^0(W_X,W_Y)$, by composition and \eqref{pe:pair}. Write $P(X,Y)$ for its reduction inside the even maps modulo $t$. In the two opposite directions these subspaces are exact orthogonal complements.
+
+\begin{lemma}\label{pe:par}
+Suppose $X$ is indecomposable and $V_X\ne0$. The super dimensions of $V_X$ are $(1,1)$ and $P(X,X)$ consists of scalars.
+\end{lemma}
+\begin{proof}
+Put $p=\dim V_X^{\rm even}$ and $q=\dim V_X^{\rm odd}$. The algebra $P(X,X)$ is local, being a nonzero quotient of a local ring. It is half-dimensional in the even endomorphisms and has vanishing supertrace, since $1$ is in the algebra. Thus $p=q$. Its radical acts by strictly triangular matrices after choosing composition series in the two parities, and its quotient is $k$. Hence
+\[
+        (p^2+q^2)/2=\dim P(X,X)
+                \le 1+p(p-1)/2+q(q-1)/2 .
+\]
+This forces $p=q=1$, proving both assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pe:local}]
+For two nonisomorphic indecomposables as in Lemma~\ref{pe:par}, any composite through the other reduces to zero in the scalar quotient. Otherwise it is a unit, by locality, and splitting gives an isomorphism. Thus for each parity at most one direction has a nonzero entry in the reduction of the maps. Since the dimensions of $P(X,Y)$ and $P(Y,X)$ sum to two by \eqref{pe:pair}, for each parity precisely one direction occurs. Declare $X<Y$ if the even entry occurs from $X$ to $Y$. This is a strict total order, by composing maps on the even lines.
+
+Every rescaling preserves the order. Indeed the folded lattice of the generator is preserved, since on its original homogeneous pieces the comparison acts by powers of the rescaling scalar. The lattices defined by taking all images are therefore carried to one another, and a nonzero even entry stays nonzero. Finite order rescalings fix every isomorphism class under consideration since a totally ordered set has no nontrivial order-preserving permutation of finite order. Apply Theorem~\ref{pe:crit}. The even and odd lines give the two degrees in any lift, and shifting by an even number preserves their difference.
+\end{proof}
+\section{The integral mismatch}
+
+Write $u=u_2$. For a category $\D$ use the localization
+\[
+     \D[u]_{u=0}\longrightarrow\D[u]\longrightarrow\D_2,\qquad
+                       \D[u]=\D\otimes_k\Perf(k[u]).
+\]
+The kernel is generated by the objects $x\otimes k[u]/u$ up to finite constructions and summands, by the usual telescope inverting $u$. In particular forgetting $u$ on the kernel has values in $\D$. Define
+\[
+  \sig\colon K_0(\D_2)\longrightarrow K_{-1}(\D[u]_{u=0})
+                              \longrightarrow K_{-1}(\D)
+\]
+by boundary and forgetting. This vanishes on periodizations since these lift to $\D[u]$.
+
+\begin{lemma}\label{pe:boundary}
+Suppose a periodic object on the double is obtained by gluing the localizations of $P_0,P_\infty$ over $k[u]$ on the two charts. Assume the gluing identification on $U$ is the inversion of $u$ applied to a map $f$ between the two restrictions over $k[u]$. Then up to the convention on boundary signs its index is
+\begin{equation}\label{pe:ind}
+                    \partial[\operatorname{forget}(\cofib(f))].
+\end{equation}
+\end{lemma}
+\begin{proof}
+The restriction squares on all three terms of the localization are cartesian after applying nonconnective $K$-theory. This is \cite[Lemma 2.2]{GR} with the respective coefficient categories, since tensor products preserve Verdier sequences. Objects on the double with periodic coefficients are computed by the same gluing. For instance in the sheaf description of \cite[Lemma 2.1]{GR}, tensor the algebra with $k_2$. Modules glue by descent, perfectness is local by the finite cover calculation for maps, and the free module and its twist by $-1$ generate as before. This also identifies the resulting category with $\C_2$ by extension of scalars on these generators.
+
+We detail the two boundaries. For the periodic restriction square a glued object gives the two local $K$-theory points and the path on the overlap supplied by the equivalence. Lift the points by $P_0,P_\infty$. In the fiber of the map from polynomial to periodic $K$-theory on the overlap we obtain their difference with its given trivialization. This represents the cofiber of $f$ in supported $K$-theory up to sign. Indeed the additivity path for the triangle of $f$ identifies the difference with its cofiber, and after localization that path is precisely the equivalence path for $f$.
+
+For clarity, in a square of spectra with horizontal maps given by the differences of restrictions on the polynomial and periodic rows, a point in the lower horizontal fiber which lifts at the left gives a point in the right vertical fiber by this procedure. Its boundary in the top-left double fiber agrees up to sign with the vertical boundary of the initial point. This follows by writing the double fiber as the fiber of the map from the upper left to the pullback of the remaining three terms. The two representatives in that pullback differ, after choosing the sign, by the image of the lift at the upper left. Finally forgetting $u$ commutes with the horizontal boundary. This proves \eqref{pe:ind}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pe:index}]
+For each odd $a$, choose a completed object whose generic cohomology is one line in degree zero and one in degree $a$. Indeed this complex on $U$ has virtual rank zero and lifts to $\Perf(A)$ by the dense quotient criterion \cite[\S1]{GR}. On completion retain only the indecomposable meeting the generic point. It is unique, by the two-line assertion of \cite[Theorem A]{Or}. Glue it back to the specified complex on $U$ by the patching argument of \cite[Lemma 3.1]{Or}. Call the resulting object on the chart $x_a$. It has no summands supported at any closed point, as can be checked on the completion and $U$.
+
+Use $x_a,x_b$ on the two charts. Assume $b\ge a$ and set $n=(b-a)/2$. Over $U$ take the identity on the degree-zero line and multiplication by $u^n$ on the other line,
+\[
+     \OO_U[u]\oplus\OO_U[u][-a]\longrightarrow
+                          \OO_U[u]\oplus\OO_U[u][-b].
+\]
+This becomes an equivalence in period two. Use it to glue the two periodizations to $Y$. Its restrictions on the completions are indecomposable by Lemma~\ref{pe:ks}. Therefore in any decomposition of $Y$ all generic lines belong to one summand. A remaining summand vanishes on the two completions and on $U$, on which the cohomology modules are free and have no nonzero torsion summands. This proves indecomposability.
+
+The cofiber on the overlap before inverting $u$ is
+$\OO_U[u]/u^n[-b]$, interpreted as zero for $n=0$. Its underlying class is $-n[\OO_U]$ by the parity of $b$. Apply Lemma~\ref{pe:boundary}. For $b<a$ interchange the two sides, reversing the boundary sign. Finally the class $\partial[\OO_U]$ has nonzero Dennis trace and infinite order by \cite[Theorem B and \S4]{GR}. In that case the trace computation uses the logarithmic volume directly.
+\end{proof}
+
+Thus the local lifting result is compatible with nonzero index on the double. It makes no assertion about periodic indecomposables supported at the closed point of a single chart.
+\begin{thebibliography}{AO}
+\bibitem[AO]{AO} C. Amiot and S. Oppermann, \bibpaper{1010.1129}{The image of the derived category in the cluster category}
+\bibitem[St]{St} T. Stai, \bibpaper{1510.03574}{The triangulated hull of periodic complexes}
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, preliminary manuscript 23.
+\bibitem[GR]{GR} \emph{Generic rank over the affine line and negative $K$-theory}, preliminary manuscript 39.
+\bibitem[RL]{RL} \emph{Row lattices and logarithmic volume}, preliminary manuscript 40.
+\bibitem[Or]{Or} \emph{An order on local objects in Calabi--Yau dimension one}, preliminary manuscript 41.
+\end{thebibliography}
+\end{document}

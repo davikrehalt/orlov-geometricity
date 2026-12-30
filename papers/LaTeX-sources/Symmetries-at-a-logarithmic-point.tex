@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Symmetries at a logarithmic point}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tor}{\operatorname{tor}}
+\newcommand{\wh}{\widehat}
+\newcommand{\HP}{\mathrm{HP}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\title[Symmetries at a logarithmic point]{Symmetries at a logarithmic point}
+\hypersetup{pdftitle={Symmetries at a logarithmic point}}
+\date{}
+\thanks{Preliminary manuscript. We use \cite{HP,BGW,Tr} and the calculations of \cite{GR,Cy}.}
+\begin{document}
+\begin{abstract}
+We consider a family of symmetries of a category over the affine line, trivialized on the punctured line. We construct a new family over the affine line whose tangent class is the original one multiplied by the coordinate. The construction combines substitution in a power series with gluing. For an indecomposable logarithmic chart with smooth total category and split generic fiber this implies that the torsion in absolute Hochschild homology is killed by the coordinate. We also identify the connected symmetry group of the double as a product of the two endpoint groups.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k=\CC$, $R=k[t]$, $L=k[t,t^{-1}]$, $U=\Spec L$. Let $A$ be an $E_1$-algebra over $R$, perfect over $R$, with an $L$-linear equivalence $\Perf(A_L)\simeq\Perf(L)$. Put $\B=\Perf(A)$. Consider a family of $R$-linear autoequivalences of $\B$ over a pointed smooth affine variety $(Y,y)$, identified at $y$ with the identity, and trivialized on $U\times Y$ compatibly with this identification. Over an affine base this means an invertible bimodule over the extended coefficient ring together with the indicated identifications. Write
+\[
+                v\in\HH^1(\B/k)=\Ext^1_{A^\op\otimes_k A}(A,A)
+\]
+for the tangent along a chosen vector at $y$, forgetting $R$-linearity.
+
+\begin{mainthm}\label{sy:arc}
+There is a family of $R$-linear autoequivalences of $\B$ over $(\bbA^1_s,0)$, with the same normalizations and tangent $tv$.
+\end{mainthm}
+
+We apply this to a logarithmic chart. In addition to the preceding assumptions, suppose that $\B$ is indecomposable, $A$ is smooth over $k$, and a class in $\HH_1(\B/k)$ identifies the inverse dualizing bimodule with $A[-1]$ and restricts to $\dt/t$. Glue two copies of $\B$ by inversion on $U$, writing $\C$ for the result and $G$ for its connected group of autoequivalences up to isomorphism. Write
+\[
+           W=\ker\big(\HH_0(\B/k)\longrightarrow L\big).
+\]
+
+\begin{mainthm}\label{sy:log}
+The group $G$ is a product $H_0\times H_\infty$ of isomorphic semiabelian varieties. Each factor is represented by symmetries trivialized on the opposite chart, and the volume identifies its Lie algebra with the corresponding copy of $W$. One has
+\[
+                                  tW=0
+\]
+in the coordinate of each chart.
+\end{mainthm}
+
+In particular in \cite[Theorem A]{Cy} the torsion contributes only first differentials. Restriction from the compactification by an ordinary affine line to the special fiber is strict on even periodic homology. The logarithmic second differential persists even if $W=0$. We do not know whether a logarithmic chart exists.
+
+All linear categories are small idempotent-complete stable $\infty$-categories. We use exact functors, derived tensor products and Hochschild groups over $k$ unless another base is specified.
+\section{Gluing the bimodules}\label{sy:patch}
+
+For a coefficient algebra $C$ over $k$ consider the square
+\[
+ \begin{matrix}
+       C[t]&\longrightarrow&C[t,t^{-1}]\\
+       \downarrow&&\downarrow\\
+       C[[t]]&\longrightarrow&C[[t]][1/t].
+ \end{matrix}
+\]
+We will use $C=k[s]$, $k$ and $k[s]/s^2$. Write $R',L',D',F'$ for the four rings in this order, taking rows first.
+
+\begin{lemma}\label{sy:glue}
+The square identifies $\Mod_{R'}$ with
+\[
+                \Mod_{L'}\times_{\Mod_{F'}}\Mod_{D'}
+\]
+as symmetric monoidal categories. In particular compatible invertible bimodules for the base changes of $A$ glue to an invertible bimodule over $R'$.
+\end{lemma}
+\begin{proof}
+Given the two modules and their identification, take
+\[
+                  P=\fib(P_L\oplus P_D\longrightarrow P_F)
+\]
+in $R'$-modules with the difference map. The comparison on $L'$ is an equivalence by localization. The comparison $D'\otimes_{R'} P\to P_D$ is an equivalence after inverting $t$ by the given identification. It is also an equivalence modulo $t$ since $P_L$ and $P_F$ reduce to zero, and reduction of a $D'$-module over $R'$ is its reduction over $D'$ by the regular element $t$. These two tests detect equivalences since zero reduction means $t$ acts invertibly. In the other direction recovery of $P$ follows by tensoring the fiber square of rings, which is exact by splitting Laurent series into their negative and nonnegative parts.
+
+The comparison functor is symmetric monoidal by base change. Actions of the prescribed algebras are therefore compatible with the limit. Relative tensor products are preserved by extension of scalars. Glue the inverse bimodules with the inverse comparisons to obtain an inverse, using the induced identifications of the two composites with the units.
+\end{proof}
+
+\begin{lemma}\label{sy:detect}
+Put $D=k[[t]]$ and $F=k((t))$. Let $A^e=A^\op\otimes_k A$. The map
+\[
+        \Ext^1_{A^e}(A,A)\longrightarrow
+        \Ext^1_{A^e}(A,A_L)\oplus \Ext^1_{A^e}(A,A_D)
+\]
+is injective.
+\end{lemma}
+\begin{proof}
+Use the square with $C=k$ on the coefficient bimodule $A$ and apply maps from $A$. The obstruction to injectivity is the cokernel in degree zero on the overlap. Here
+\[
+               \Hom_{A^e}(A,A_F)=F .
+\]
+Indeed one can invert $t$ on both sides of the source. The split equivalence on $U$ then reduces the calculation to $\Hom_{L\otimes_k L}(L,F)=F$. The two images contain $L$ and $D$ by scalar multiplication, and $L+D=F$.
+\end{proof}
+\section{Substitution}
+
+\begin{proof}[Proof of Theorem~\ref{sy:arc}]
+Take an arc $\Spec k[[z]]\to Y$ through $y$ with the prescribed tangent, using smoothness. Over the completed chart make the substitution
+\[
+                      k[[z]]\longrightarrow k[s][[t]],\qquad z\longmapsto st.
+\]
+The coefficient of each $t^n$ is a polynomial in $s$. The original family gives by base change an invertible bimodule over $k[s][[t]]$. This is base change of an actual family of equivalences along the map to $\Spec R\times Y$. Its given trivialization on $U\times Y$ identifies it over $k[s][[t]][1/t]$ with the identity. Glue to the identity over $k[s,t,t^{-1}]$ by Lemma~\ref{sy:glue}. The resulting family over $\bbA^1_s$ is trivialized on $U$ and has its prescribed identification at zero.
+
+Let $v'$ denote its tangent at zero. Recall that the tangent of a pointed family of bimodules is the connecting map from the reduction to its suspension in the extension over the dual numbers. This description applies both to relative bimodules and to their underlying absolute bimodules. The relative class maps to the absolute one by forgetting the relative structure.
+
+On the open set both $v'$ and $tv$ restrict to zero. Over $D$ the substituted map modulo $s^2$ is $z\mapsto ts$. It multiplies the tangent of the relative bimodule by $t$. Indeed the map between the two extensions has identity on the quotients and multiplication by $t$ on the square-zero ideals. Forgetting to $A^e$-modules and precomposing with $A\to A_D$ gives equality of the images of $v'$ and $tv$ in $\Ext^1_{A^e}(A,A_D)$. This comparison uses only the two extensions themselves, without any base change assertion for relative Hochschild cohomology. Apply Lemma~\ref{sy:detect}.
+\end{proof}
+
+The construction works with $z\mapsto f(t)s$ for $f(t)\in tR$. Its role in Theorem~\ref{sy:log} is to produce a morphism from the entire affine line into a group of autoequivalences. A formal arc alone would give no vanishing.
+\section{The action on the two charts}
+
+We now impose the hypotheses of Theorem~\ref{sy:log}. Use \cite[\S\S2--4]{GR} and \cite[Proposition 2.1 and its proof]{Cy}. The double $\C$ is smooth proper and indecomposable, with Serre functor $[1]$. The volume identifies the restriction on first Hochschild cohomology with
+\begin{equation}\label{sy:lie}
+  \HH^1(\C)\simeq W_0\oplus W_\infty
+                 \ \subset\ \HH_0(\B_0)\oplus\HH_0(\B_\infty).
+\end{equation}
+Here we name the two charts separately. We have $\HH^{<0}(\B)=0$ and $\HH^0(\B)=R$, by the same proposition and the volume. For $\C$ the corresponding groups are zero in negative degrees and $k$ in degree zero by \cite{BGW}.
+
+The group $G$ is a connected smooth algebraic group with $\Lie G=\HH^1(\C)$, and its lifts are a scalar gerbe by \cite[Proposition 8.2 and Lemmas 8.10--8.11]{HP}. It is semiabelian by \cite[Theorem C]{Tr}. In particular any morphism $\bbA^1\to G$ is constant. Indeed its projection to the abelian quotient extends to a projective line, hence is constant. A morphism from the affine line into a torus is constant by the description of units.
+
+For $a\in U(k)$ let $x_a$ be the ordinary skyscraper, extended by zero.
+\begin{lemma}\label{sy:fix}
+Every element of $G$ fixes the isomorphism class of every $x_a$.
+\end{lemma}
+\begin{proof}
+By \cite[Proposition 4.1]{GR}, $x_a$ is spherical with zero character. Equivalently for our purpose, evaluation of $\HH^1(\C)$ on $x_a$ is zero, which also follows from \eqref{sy:lie} by restriction to $U$. The orbit in the rigidified space of simple objects has zero derivative at the identity and hence everywhere by translation. This space is algebraic locally of finite type by \cite[\S7]{HP}, since the object has scalar endomorphisms and no negative self-extensions. The orbit is constant in characteristic zero. More explicitly its image has dimension zero by generic separability in étale charts. It is constructible, quasi-compact and connected, so consists of a single closed point.
+\end{proof}
+
+We may choose one family of kernels $P$ giving the lifts over all of $G$, normalized at the identity, with a specified identification $P(x_1)\simeq x_1\otimes\OO_G$. Indeed on the gerbe the relative degree-zero maps from $x_1$ to its translates form a line of scalar weight one. This follows by constant fiber dimensions, using the lemma on smooth charts. The line evaluates isomorphically on $x_1$, as may be checked on fibers. Tensoring the tautological kernel by its inverse gives the descent. This normalization also gives a multiplicative comparison, since the two products represent the same family of classes and the normalization fixes the scalar.
+
+\begin{lemma}\label{sy:linear}
+The family $P$ restricts to families of linear autoequivalences over the two respective affine lines. On the overlap they have a common trivialization compatible with the identification at the identity.
+\end{lemma}
+\begin{proof}
+Use the sheaf of algebras on $X=\bbP^1$ and its kernel description from \cite[Lemma 2.1]{GR}. On $X\times X$ the kernel of an element of $G$ is supported on the diagonal except possibly at $(0,\infty),(\infty,0)$. Indeed over an ordinary input $a$, evaluation on $x_a$ is the restriction to that input under the split equivalence, and the output has support at $a$ by Lemma~\ref{sy:fix}. Over an ordinary output use the inverse and adjunction. More explicitly, the dual kernel for the adjoint has the transposed support, by duality of perfect kernels and the Serre shift. Dualizing a perfect module over the product algebra preserves its vanishing locus by biduality. The two remaining points are absent for $P$ and its inverse in an open neighborhood of the identity, by closedness of support and the support of the identity kernel. Compositions of kernels supported on the diagonal have that support condition, by the convolution formula. The neighborhood generates the connected group, so all kernels and their inverses have this condition. The assertion holds on the whole family since it holds at all closed points.
+
+Consequently restriction to either chart square gives mutually inverse equivalences, since restriction of the convolutions can be computed there. Indeed over that square the intervening variable is in the same chart on the support. Equivalently these equivalences descend through the localization away from the omitted point, as they preserve its kernel in both directions.
+
+For an affine open $\Spec C$ of $G$, the degree-zero center of the first chart over $C$ is $C[t]$, and its negative groups vanish by base change on the perfect absolute diagonal. The induced $C$-algebra automorphism of $C[t]$ fixes $t$ by evaluation on all $x_a$ at all closed parameters and reducedness. This gives the required linearity. Indeed the monoidal action of $\Perf(C[t])$ on the chart is determined by its restriction to finite free modules, by exact extension in each variable. Their images are sums of the identity, with discrete mapping spaces by negative vanishing. On these sums the action is given by matrices of the center, so conjugating by the equivalence gives the same action with its unit comparison. The comparisons are compatible on smaller opens by the same description. The other chart is identical.
+
+On $G\times U$ the resulting linear equivalence is tensoring by a line without shift, by the split description and connectedness. The line is trivial on $G\times\{1\}$ by normalization. Pullback identifies $\Pic(G)$ with $\Pic(G\times U)$. For instance compactify the second factor to $\bbP^1$, extend a divisor by closure using regularity, and quotient the projective bundle formula by the classes of the two boundary sections. Thus there is a trivialization, which we normalize to agree with the identification on $\{1_G\}\times U$ by multiplying by a unit pulled back from $U$.
+\end{proof}
+\section{Separation of the two factors}
+
+\begin{proof}[Proof of Theorem~\ref{sy:log}]
+Arrange also that the trivialization of Lemma~\ref{sy:linear} agrees with the chosen one on $x_1$, by a unit pulled back from $G$. The trivialization is multiplicative. Indeed its discrepancy from the normalized multiplicative comparison is a unit on $G\times G\times U$. It is one on the section at $1\in U$ and on the fiber over $(1_G,1_G)$. Such a unit is one, since over a connected reduced integral base a Laurent polynomial unit is a unit of the base times an integral power of $t$.
+
+Use the restriction of $P$ on the first chart and the identity on the second, gluing by this trivialization. This defines a morphism $p_0\colon G\to G$ by the gluing description of $\C$. Indeed on affine parameter opens one applies the two equivalences to the entries of a glued object, using the comparison on the overlap, and the inverses give an inverse. The construction is linear over the parameter and hence represented by a kernel by smoothness and properness. It is the identity equivalence at $1_G$, and multiplicativity makes $p_0$ a homomorphism. Interchanging the charts gives $p_\infty$. Their pointwise product is the identity map on $G$.
+
+We explain why the projections on tangent spaces are exactly those of \eqref{sy:lie}. The tangent of a family is the extension class of the identity bimodule, and restriction of the family to a chart square restricts this extension. The family defining $p_i$ agrees with the original family on chart $i$ and is the constant identity on the other chart. Thus $dp_i$ is projection to $W_i$. Homomorphisms from $G$ to $G$ are determined by their differentials, by characteristic zero, connectedness and commutativity. It follows that the two maps are complementary idempotents. Their images are the asserted factors $H_i$. The symmetry exchanging the two copies of $\B$ identifies the factors, by the same tangent calculation.
+
+Fix $v\in W_0$, viewed as a tangent on the first chart using the volume. Take the family on this chart over a smooth affine open of $G$ containing $1_G$, with tangent $v$ there. Its trivialization on $U$ allows application of Theorem~\ref{sy:arc}. Glue the result over $\bbA^1_s$ to the identity on the second chart. We obtain a morphism $\bbA^1_s\to G$ through $1_G$. Its restriction to the first chart has tangent $tv$, now identified by the volume with multiplication by $t$ on $W_0$. The morphism is constant by semiabelianity, so $tv=0$. Interchange the charts to finish the proof.
+\end{proof}
+
+\begin{corollary}
+In the notation of \cite{Cy} the first differential on the special fiber has rank $\dim W$ from each positive odd Hochschild degree to the next even degree. The second differential has rank one from each nonnegative even degree to the odd degree three higher. There are no further differentials. Restriction from $\C_+$ is strict on $\HP_0$.
+\end{corollary}
+\begin{proof}
+Apply \cite[Theorems A and B]{Cy} with $m_1=\dim W$ and $m_r=0$ for $r>1$.
+\end{proof}
+\begin{thebibliography}{BGW}
+\bibitem[BGW]{BGW} C. Brav, Y. Gao and Z. Wang, \bibpaper{2612.28036}{Calabi--Yau dimension and Hochschild traces}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[Tr]{Tr} \emph{Traces in smooth proper categories}, preliminary manuscript 10.
+\bibitem[GR]{GR} \emph{Generic rank over the affine line and negative $K$-theory}, preliminary manuscript 39.
+\bibitem[Cy]{Cy} \emph{Cyclic homology at a logarithmic point}, preliminary manuscript 43.
+\end{thebibliography}
+\end{document}

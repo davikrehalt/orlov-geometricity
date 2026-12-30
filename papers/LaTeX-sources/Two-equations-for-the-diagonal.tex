@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=672pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.0}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Two equations for the diagonal}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\Mot}{\mathcal M}
+\newcommand{\triv}{\mathbf1}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\mc}{\operatorname{map}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\ku}{\mathrm{ku}}
+\newcommand{\KU}{\mathrm{KU}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Kl}{\mathsf K}
+\newcommand{\bt}{\mathsf B}
+\newcommand{\per}{\mathsf P}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\sP}{\mathsf X}
+\newcommand{\diag}{\delta}
+\newcommand{\hc}{\widehat}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\tup}{\mathrm{up}}
+\title{Two equations for the diagonal}
+\hypersetup{pdftitle={Two equations for the diagonal}}
+\date{}
+\thanks{Preliminary manuscript. The bound on the exponent and the integral application use manuscript 149. The comparison between periodic and height-one products uses manuscripts 18 and 137.}
+\begin{document}
+\begin{abstract}
+For a smooth proper linear category over an algebraically closed field of characteristic zero, we split the diagonal test at a prime into two equations. In degree $2d$ we ask for a decomposition of the $d$th Bott multiple through the point. In degree zero we ask for a decomposition through smooth projectives of dimension at most $d$ with Bott set to zero. The first equation for some exponent is equivalent to the height-one Künneth formula. Together the two equations are equivalent to the projective retraction in dimension $d$ after derived completion. The proof requires no initial lower bound on negative algebraic $K$-theory.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The equations}
+
+Fix an algebraically closed field $k$ of characteristic zero, a prime $\ell$ and a smooth proper $k$-linear stable $\infty$-category $\C$. Categories are small and idempotent complete. All tensor products of categories are over $k$. Choose a Bott generator $\beta\in\pi_2 R$, where
+\[
+            R=K(k)^\wedge_\ell\simeq\ku^\wedge_\ell,\qquad
+            A=R/\ell,\qquad \kappa=H\FF_\ell.
+\]
+Choose an associative $R$-algebra structure on $A$ by \cite[Theorem A]{HW}. Use the canonical commutative $R$-algebra structure on $\kappa$. For a category $\D$ set
+\begin{align*}
+ \Kl_i(\D)&=\pi_i(K(\D)/\ell),\\
+ \bt_i(\D)&=\pi_i\big(K(\D)\otimes_{K(k)}\kappa\big),\\
+ \per_*(\D)&=\Kl_*(\D)[\beta^{-1}].
+\end{align*}
+The middle spectrum is the cofiber of $\beta$ on the first. Indeed $K(k)/\ell\simeq A$ and $A/\beta\simeq\kappa$ as modules. Use the external products induced by these coefficients, keeping the order of factors. In particular $\Kl_*(k)=\FF_\ell[\beta]$. These conventions include $\ell=2$.
+
+Write $\C^e=\C^\op\otimes\C$ and $\diag_\C$ for the diagonal in degree zero, also denoting its images by $\diag_\C$. Put $\sP_X=\Perf(X)$ and $\D_X=\D\otimes\sP_X$. Duality identifies $\sP_X^\op$ with $\sP_X$. We use the following two equations for integers $n,d\ge0$.
+\begin{align}
+       \beta^n\diag_\C &= \sum_\nu x_\nu\boxtimes y_\nu
+                   &&\text{in }\Kl_{2n}(\C^e), \tag{$P_n$}\label{bc:P}\\
+                  \diag_\C &= \sum_\mu b_\mu\circ a_\mu
+                   &&\text{in }\bt_0(\C^e). \tag{$B_d$}\label{bc:B}
+\end{align}
+In \eqref{bc:P} take $x_\nu\in\Kl_i(\C^\op)$ and $y_\nu\in\Kl_{2n-i}(\C)$, where
+\[
+                          i\in\{n-1,n\}\cap\ZZ_{\ge0}.
+\]
+In \eqref{bc:B} take $a_\mu\in\bt_0(\C^\op_{X_\mu})$ and $b_\mu\in\bt_0(\C_{X_\mu})$ with $X_\mu$ smooth projective of dimension at most $d$. Composition is convolution. The sums are finite.
+
+\begin{mainthm}\label{bc:main}
+The following are equivalent.
+\begin{enumerate}
+\item After derived $\ell$-completion the diagonal of $\C$ factors in degree zero through smooth projective schemes of dimension $\le d$.
+\item Both \eqref{bc:P} for $n=d$ and \eqref{bc:B} hold.
+\item Equation \eqref{bc:B} holds and \eqref{bc:P} holds for some $n$.
+\end{enumerate}
+\end{mainthm}
+
+In (i) one uses $\pi_0(K(-)^\wedge_\ell)$ for both maps and for their equality. By \cite[Theorem A]{SF}, a rational factorization in dimension $d$ with denominator $N$ becomes an integral factorization in this dimension precisely when the two equations hold for every prime dividing $N$.
+
+\begin{mainthm}\label{bc:period}
+Equation \eqref{bc:P} holds for some $n$ if and only if for every $k$-linear category $\D$ the product induces an equivalence
+\[
+ L_{K(1)}K(\C)\otimes_{L_{K(1)}K(k)} L_{K(1)}K(\D)
+                         \xrightarrow{\sim} L_{K(1)}K(\C\otimes\D)
+\]
+in the $K(1)$-local category at $\ell$. It suffices to test $\D=\C^\op$.
+\end{mainthm}
+
+We also give a version with arbitrary shifts in Section~\ref{bc:stable}. We have no general proof of either equation for all smooth proper categories.
+\section{After Bott inversion}\label{bc:height}
+
+We use the comparison $R\simeq\ku^\wedge_\ell$ as commutative ring spectra. Over $\CC$ this is the multiplicative comparison with connective topological $K$-theory and Suslin's theorem. One passes through $\overline{\QQ}$ by rigidity \cite{Ri,We}. For any $\D$ the reduction of $L_{K(1)}K(\D)$ modulo $\ell$ has homotopy $\per_*(\D)$. In fact $K(\D)\to K(\D)^\wedge_\ell$ is an equivalence modulo $\ell$, the Bott cofiber of $R$ is $K(1)$-acyclic, and on modules over $\KU^\wedge_\ell$ localization amounts to completion \cite[\S5]{QL}, \cite[\S3]{IF}. Reduction modulo $\ell$ detects equivalences in the local category.
+
+Put $F=A[\beta^{-1}]$. The homotopy of the reduction of the source in Theorem~\ref{bc:period} is
+\begin{equation}\label{bc:field}
+     \per_*(\C)\otimes_{\FF_\ell[\beta^{\pm1}]}\per_*(\D).
+\end{equation}
+Indeed, for two periodic modules $D_1,D_2$ over $R'=R[\beta^{-1}]$, one has
+\[
+       D_1\otimes_{R'} F\otimes_{R'}D_2
+           \simeq (D_1\otimes_{R'} F)\otimes_F(F\otimes_{R'}D_2).
+\]
+Every one-sided $F$-module is a sum of shifts of $F$, by mapping in a basis over its graded field of homotopy groups. The middle action is unambiguous on homotopy, since $\pi_*R'\to\pi_* F$ is onto. The map out of \eqref{bc:field} is the exterior product. This argument uses only associativity of $F$.
+
+\begin{proof}[Proof of Theorem~\ref{bc:period}]
+If the comparison holds for the dual pair, the periodic diagonal is a sum of homogeneous exterior products. We may take the pair in the order $(\C^\op,\C)$ by symmetry before reduction. Lift the equality to \eqref{bc:P} by clearing Bott denominators. In detail, for a large $n$ of fixed parity, put the first factor of each term in degree $n$ or $n-1$ according to parity, the second in the complementary degree. The change in their total Bott power is $n$. Increase $n$ by even integers to ensure that all factors lift. The difference in $\Kl_{2n}$ is then killed by a power of $\beta$. Increasing $n$ by $2s$ and multiplying each factor by $\beta^s$ gives equality for large $s$.
+
+Conversely, invert $\beta$ in \eqref{bc:P} and divide by $\beta^n$. This lifts the coevaluation to \eqref{bc:field} in the order $(\C^\op,\C)$. For clarity, the ordered products make $\per_*$ lax monoidal into graded vector spaces over $\pi_*F$. The evaluation of $\C$ after exterior product pairs the two spaces. For any $\D$, an inverse to the comparison for $(\D,\C)$ inserts the lifted coevaluation on the right and contracts the adjacent factors by
+\[
+ \per_*(\D\otimes\C)\otimes\per_*(\C^\op)
+    \longrightarrow\per_*(\D\otimes\C\otimes\C^\op)
+    \xrightarrow{\mathrm{ev}}\per_*(\D).
+\]
+Associativity and naturality identify the composites in both orders with the triangle identities. This gives the comparison modulo $\ell$, hence in the local category. Interchange the variables there.
+\end{proof}
+
+\begin{lemma}\label{bc:degree}
+Suppose the product of Theorem~\ref{bc:period} is an equivalence and the upper bounds on the degrees of $\bt_*(\C^\op),\bt_*(\C),\bt_*(\C^e)$ are $n,n,2n$ respectively. For $n\ge1$ equation \eqref{bc:P} holds with this $n$.
+\end{lemma}
+\begin{proof}
+An upper bound $b$ gives $\Kl_i\cong\per_i$ for $i\ge b-1$ by the cofiber sequence. Thus we can choose periodic factors for $\beta^n\diag_\C$ in the two indicated bidegrees and lift them. Injectivity in degree $2n$ gives the equality.
+\end{proof}
+\section{Removing the negative tail}
+
+\begin{lemma}\label{bc:tail}
+Assume \eqref{bc:P}. Let $\D$ be any category, and let $m$ be an integer. If $\Kl_*(\D)$ and $\bt_*(\D\otimes\C)$ vanish below $m$, then $\Kl_*(\D\otimes\C)$ vanishes below $m$.
+\end{lemma}
+\begin{proof}
+Take $z\in\Kl_j(\D\otimes\C)$ for $j<m$. The cofiber sequence gives $z=\beta^n w$ for $w$ of degree $j-2n$, by surjectivity in every degree below $m$. Apply \eqref{bc:P} on the right of $w$. Each term first contracts $w$ with $x_\nu$ to give a class of $\D$ of degree $j-2n+i\le j$. All these classes vanish.
+\end{proof}
+
+The lemma uses no convergence assertion about a tower of negative groups. Its proof also works with the factor degrees in \eqref{bc:P} replaced by any nonnegative degrees of sum $2n$.
+
+\begin{proof}[Proof of Theorem~\ref{bc:main}]
+Suppose (i) holds. Reduction gives \eqref{bc:B}. For $d=0$ reduction modulo $\ell$ gives \eqref{bc:P} immediately. For $d>0$, the height-one product follows from \cite[Proposition 5.1]{SF}. Equivalently it is preserved by retractions from smooth projectives, for which it follows by comparison on pairs of smooth varieties and the duality argument of Theorem~\ref{bc:period}. The completed retraction, its opposite and their tensor product imply the bounds $d,d,2d$ of Lemma~\ref{bc:degree}. Indeed $\bt_*$ of a smooth projective scheme of dimension $b$ is supported in $[0,b]$ by \cite[Proposition 5.2]{SF}. This proves (ii), which implies (iii).
+
+Assume (iii). For every smooth projective $Y$, equation \eqref{bc:B} makes $\bt_*(\C_Y)$ a retract of a finite sum of $\bt_*(Y\times X_\mu)$. These groups vanish below zero. Lemma~\ref{bc:tail} therefore gives
+\[
+                       \Kl_i(\C_Y)=0\qquad (i<0).
+\]
+We also have $\Kl_i(\C^\op_Y)=0$ in that range by taking opposites and using duality on $Y$. Apply \eqref{bc:B} once more, now tensoring with $\C^\op$. This gives the same connectivity for $\bt_*(\C^e)$, and the lemma with $\D=\C^\op$ gives it for $\Kl_*(\C^e)$.
+
+For every arrow in \eqref{bc:B} and for the endomorphisms of $\C$ we now have
+\begin{equation}\label{bc:lift}
+             \pi_0(K(-)^\wedge_\ell)/\ell
+                       \ \xrightarrow{\sim}\ \Kl_0(-)
+                       \ \xrightarrow{\sim}\ \bt_0(-).
+\end{equation}
+Indeed the completed spectra are connective by the triangles for successive reductions, whose transitions on $\pi_0$ are surjective. The second isomorphism follows from the Bott cofiber. These are maps of correspondences, using the truncation $A\to\kappa$.
+
+Lift the factors in \eqref{bc:B} to completed degree-zero maps. Their sum of composites is $\id+\ell u$. It is invertible since reduction of a complete object detects equivalences and $(\ell u)^2$ acts by zero on reduction. Here one can act on the completed motive as in \cite[\S3]{SF}. Absorbing the inverse proves (i).
+\end{proof}
+\section{Generation allowing shifts}\label{bc:stable}
+
+Write $\Mot$ for the presentable category of finitary $\bbA^1$-localizing motives, $U$ for the motive and $M=U(\C)$. The endomorphism ring of its unit is $\KH(k)\simeq K(k)$, acting on $\Mot$. Write $D_\kappa$ for extension of scalars of $D\in\Mot$ to $\kappa$. For any smooth proper $\A$ and any $\D$,
+\[
+ \pi_i\mc_{\Mod_\kappa(\Mot)}(U(\A)_\kappa,U(\D)_\kappa)
+                     =\bt_i(\A^\op\otimes\D).
+\]
+Indeed mapping from $U(\A)$ preserves colimits by compactness and computes $\KH$ with the indicated coefficients \cite[Theorem 2.4]{Ta}. Reduction modulo $\ell$ identifies $K$ with $\KH$ here by \cite[Theorem 1.2]{Fin}. The same formula with $A$ in place of $\kappa$ gives the ordered products on $\Kl_*$, using free one-sided modules.
+
+Let $G_d$ be the stable localizing subcategory of $\Mot$ generated by the $U(X)/\ell$ for smooth projective schemes of dimension at most $d$. Here $U(X)=U(\sP_X)$. By \cite[Proposition 2.2]{SF} a single field motive modulo $\ell$ generates $G_d$.
+
+\begin{mainthm}\label{bc:shift}
+The condition $M/\ell\in G_d$ is equivalent to the conjunction
+\[
+   \text{\eqref{bc:P} for some $n$},\qquad
+   M_\kappa\in\thick\{U(X)_\kappa\mid \dim X\le d\},
+\]
+where the schemes in the second test are smooth projective.
+
+More precisely, fix $a\ge0$. For $M/\ell\in G_d$ with $\Kl_i(\C_L)=0$ for every extension $L/k$ and $i<-a$, the first equation may be taken with $n=d+a$ and the second condition sharpened to a filtration by summands in shifts $-a,\ldots,a$. Conversely the filtration and \eqref{bc:P} with any $n$ imply these hypotheses.
+\end{mainthm}
+\begin{proof}
+By \cite[Theorem C]{SF}, membership in $G_d$ gives the lower bound for some $a$. For every such $a$ the completed motive has a finite filtration with the stated shifts of summands of finite sums of completed projective motives. Extending scalars to $\kappa$ gives the asserted filtration. The corresponding filtration for the opposite follows by the same theorem, using invariance under opposites. Tensoring the two filtrations and reducing to $\kappa$ gives an upper bound $2d+2a$ for $\bt_*(\C^e)$. The individual bounds are $d+a$. Use \cite[Proposition 5.1]{SF} and Lemma~\ref{bc:degree} to get \eqref{bc:P}. For $d+a=0$ use the direct reduction through points.
+
+For the converse take the stable quotient
+\[
+              q:\Mot\longrightarrow\Mot/\Loc(U(X)\mid \dim X\le d)
+\]
+for the same schemes, now before reduction. This quotient is $K(k)$-linear since the subcategory is stable and closed under colimits, hence closed under the action of modules over $K(k)$, which are built from the free module by such operations. The thick generation assumption gives $(qM)_\kappa=0$. Consequently
+\[
+                   \beta:\Sigma^2(qM/\ell)\xrightarrow{\sim}qM/\ell .
+\]
+On the other hand \eqref{bc:P} makes its $n$th power zero. Indeed on free $A$-modules it factors through shifts of finite sums of the free module on the point, whose image in the quotient is zero. Hence $qM/\ell=0$.
+
+Thus $M/\ell\in\Loc(U(X)\mid\dim X\le d)$. Reducing this construction modulo $\ell^2$ gives an object of $G_d$ since each $U(X)/\ell^2$ is an extension of two copies of $U(X)/\ell$. It contains $M/\ell$ as a retract since $\ell^2$ acts by zero there. Finally if the stated filtration is given then $\bt_*(\C_L)$ vanishes below $-a$ for every $L$, by tensoring with $U(L)$ and using regularity. Apply Lemma~\ref{bc:tail}.
+\end{proof}
+
+In particular the tests for stable generation separate. The periodic condition involves only the point. The other condition is generation in a category enriched in complexes of $\FF_\ell$-vector spaces. On the projective generators all its mapping complexes have homotopy in the interval $[0,2d]$ by the bound of \cite[Proposition 5.2]{SF}.
+\begin{thebibliography}{Fin}
+\bibitem[Fin]{Fin} G. Tabuada, \bibpaper{1502.05364}{$\bbA^1$-homotopy invariance of algebraic $K$-theory with coefficients and Kleinian singularities}
+\bibitem[HW]{HW} J. Hahn and D. Wilson, \bibpaper{1809.04723}{Quotients of even rings}
+\bibitem[IF]{IF} \emph{Integral composites through fields}, preliminary manuscript 137.
+\bibitem[QL]{QL} \emph{A smooth linear category of infinite Quillen--Lichtenbaum dimension}, preliminary manuscript 18.
+\bibitem[Ri]{Ri} G. Tabuada, \bibpaper{1703.10599}{Noncommutative rigidity}
+\bibitem[SF]{SF} \emph{A field at each prime}, preliminary manuscript 149.
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\bibitem[We]{We} C. Weibel, \emph{The $K$-book}, \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.VI.pdf}{Chapter VI}, Grad. Stud. Math. 145 (2013).
+\end{thebibliography}
+\end{document}

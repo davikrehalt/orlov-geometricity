@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Topological specialization}
+\newcommand{\Kt}{K^{\mathrm{top}}}
+\newcommand{\Kl}{L_{K(1)}K}
+\newcommand{\KGL}{\mathrm{KGL}}
+\newcommand{\KU}{\mathrm{KU}}
+\newcommand{\ssH}{\mathrm{SH}}
+\newcommand{\bt}{\operatorname{B}}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\rel}{\mathscr K}
+\newcommand{\real}{\mathscr T}
+\newcommand{\HHp}{\mathrm{HP}}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\Specm}{\operatorname{Spec}}
+\newcommand{\rg}{\mathrm R\Gamma}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\un}{\mathbf1}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\km}{\mathsf K}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Germ}{\mathsf L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\del}{\partial}
+\title[Topological specialization]{Topological specialization\\ and the lattice conjecture}
+\hypersetup{pdftitle={Topological specialization and the lattice conjecture}}
+\date{}
+\thanks{Preliminary manuscript. This argument uses \cite{Pu,Height} and the two-residue calculation of \cite{MS}.}
+\begin{document}
+\begin{abstract}
+We prove the lattice conjecture for specializations of geometric categories in smooth proper families over complex varieties. On a smooth curve where a relative geometric realization is given away from one point, the relative topological $K$-theory is a local system across the point and its stalk computes the topological $K$-theory of the special category. We establish the integral topological K\"unneth formula there. The proof uses a product formula for two successive boundaries in relative $K$-theory and a finite coefficient argument to control the monodromy of the punctured disk.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Work over $\CC$. For a small idempotent-complete linear stable $\infty$-category $\C$ write $\Kt(\C)$ for Blanc's topological $K$-theory, a module over complex periodic $K$-theory $\KU$. All functors between linear categories are exact and linear. A category over a field is \emph{geometric} if it is admissible in perfect complexes on a smooth projective scheme over that field.
+
+\begin{mainthm}\label{bt:main}
+Let $S$ be a smooth integral complex variety, and let $\A$ be smooth proper over $S$. Suppose the geometric generic fiber is geometric. For every $s\in S(\CC)$ put $\C=\A_s$. Then $\Kt(\C)$ is a perfect $\KU$-module and
+\begin{equation}\label{bt:prod}
+             \Kt(\C)\otimes_{\KU}\Kt(\T)\longrightarrow
+                          \Kt(\C\otimes_\CC\T)
+\end{equation}
+is an equivalence for every $\CC$-linear category $\T$. The topological Chern character induces an isomorphism
+\begin{equation}\label{bt:lattice}
+                \pi_*\Kt(\C)\otimes_{\ZZ}\CC
+                          \xrightarrow{\ \sim\ }\HHp_*(\C/\CC).
+\end{equation}
+\end{mainthm}
+
+Here $\HHp$ is relative periodic cyclic homology. Equation \eqref{bt:lattice} is Blanc's lattice conjecture \cite{Bl} in this case. We impose no condition on the reduction of an ambient variety. We do not deduce that $\C$ is geometric.
+
+On a smooth curve $S$ fix $s\in S(\CC)$ and let $U=S\setminus\{s\}$. Denote by $\real_S(\A)$ the relative topological $K$-theory of Moulinos \cite{Mo}. It is a sheaf of $\KU$-modules on $S^\an$.
+
+\begin{mainthm}\label{bt:curve}
+Suppose $\A_U$ is $U$-linearly admissible in $\Perf(V)$ with $V\to U$ smooth projective. Then $\real_S(\A)$ is locally constant, and the natural map
+\[
+                   \real_S(\A)_s\longrightarrow\Kt(\A_s)
+\]
+is an equivalence. The same holds for the opposite and for tensor products of such families.
+\end{mainthm}
+
+On $U$ the local system assertion is \cite[Proposition 5.7]{Pe}. The issue is comparison across the puncture. There are two maps out of the sections on a punctured disk. One evaluates at a nearby point. The other takes the boundary after multiplication by the class of a parameter. We show that the latter respects exterior products. The proof takes place before identifying any of the groups of the special fiber. We then use height-one specialization to show that evaluation splits, and that the product formula passes to the nearby fiber. The resulting specialization preserves evaluation and coevaluation and is consequently invertible.
+\section{Relative theory with support}
+
+For a smooth complex variety $X$ and a smooth proper $X$-linear category $\B$ use the relative realization
+\[
+       \rel_X(\B)\in\operatorname{Mod}_{\KGL_X}(\ssH(X)),\qquad
+       \real_X(\B)=\bt_X\rel_X(\B).
+\]
+Here $\ssH$ is stable motivic homotopy theory and $\bt$ is Betti realization to sheaves of spectra on the analytic space. We recall the properties used below, from \cite[\S3]{BRTV} and \cite[\S7]{Mo}. The motivic spectrum is given on smooth $T\to X$ by $\KH(\B_T)$ with projective-line periodicity. It is lax symmetric monoidal in $\B$, with products induced by exterior products. Pullback gives comparison maps to the realization of the pulled-back category. They are equivalences for smooth pullback. Betti realization is symmetric monoidal, commutes with pullback and proper pushforward, and takes $\KGL_X$ to the constant $\KU$. Over a point this construction is Blanc's $\Kt$ \cite[Example 3.11]{BRTV}. For a smooth projective map $f\colon V\to X$ we have
+\[
+          \rel_X(\Perf(V))= f_*\KGL_V,\qquad
+          \real_X(\Perf(V))= f^\an_*\KU_V .
+\]
+All direct images of sheaves are derived. We shall justify separately the comparison for the open direct image that occurs in the proof.
+
+Let $i\colon Z\hookrightarrow X$ be a smooth closed subvariety and $j\colon W\hookrightarrow X$ the open complement. There is a natural triangle
+\begin{equation}\label{bt:loc}
+           i_*\rel_Z(\B_Z)\longrightarrow
+              \rel_X(\B)\longrightarrow j_*\rel_W(\B_W).
+\end{equation}
+Indeed on smooth tests the first map is closed pushforward and the claim is localization and purity for smooth proper coefficients \cite[Theorem A]{Pu}. The maps are compatible with projective-line periodicity by the projection formula. This verifies the triangle on the periodic spectra. These pushforwards compose, and are compatible with smooth pullback and products with a factor defined on the whole space. This follows from the same facts on the smooth tests, where every closed immersion in question is regular. In the formula for a product with a lifted factor the factor is restricted to $Z$. In particular one can use the triangle with any number of additional smooth proper coefficients, tensored together over the base.
+
+For a pointed smooth variety $(X,x)$ and $h\colon T\to X$ with $T$ smooth put
+\[
+     \Germ_x(T,\B)=
+          \bt_{\CC}\big(x^* h_*\rel_T(\B)\big),
+\]
+where $\B$ is now a coefficient on $T$. This $\KU$-module depends only on a neighborhood of $x$ in $X$. It receives classes from algebraic $K$-theory on $T$. Pullback of diagrams of pointed bases and spaces gives restriction maps by adjunction and scalar extension. Exterior products with a common base are induced by lax monoidality. In particular $\Germ_x(X,\B)=\real_X(\B)_x$, and for the inclusion of $x$ itself the result is $\Kt(\B_x)$.
+
+Applying $h_*$, then $x^*$ and Betti realization, to \eqref{bt:loc} on $T$ gives the analogous localization triangle for $\Germ_x$. It has the product and smooth pullback compatibilities above. For example, for the boundary of a product with a lifted right factor the square expressing the projection formula is a square of $\KU$-module maps. For a lifted left factor, moving past the suspension gives the graded sign. On scalar classes, when $a$ defines a smooth divisor with multiplicity one,
+\[
+                         \del([a])=1.
+\]
+This follows from the resolution by multiplication by $a$. These rules hold also for classes obtained from the realized modules, as all product and boundary diagrams result by applying the lax monoidal functors to the corresponding diagrams of motivic spectra.
+
+For the curve of the introduction abbreviate
+\[
+       L(\A)=\Germ_s(U,\A_U),\qquad M_0(\A)=\Kt(\A_s).
+\]
+For a local parameter $t$ at $s$, shrinking $S$ when necessary, we have maps
+\[
+       \real_S(\A)_s\xrightarrow{r}L(\A)
+            \xrightarrow{\del}\Sigma M_0(\A),\qquad
+       \sigma_t\colon L(\A)\longrightarrow M_0(\A),
+          \quad \sigma_t(a)=\del([-t]a).
+\]
+The first two maps are consecutive maps of a triangle. By the projection formula $\sigma_t r$ is the natural map to $M_0(\A)$.
+\section{A formula for products}
+
+\begin{proposition}\label{bt:mult}
+For any smooth proper families $\A,\B$ over the curve and $\D=\A\otimes_S\B$, the two maps
+\[
+ L(\A)\otimes_{\KU}L(\B)\longrightarrow M_0(\D)
+\]
+given by $\sigma_t$ after product, and by product after $\sigma_t\otimes\sigma_t$, are homotopic.
+\end{proposition}
+\begin{proof}
+Use the surface calculation of \cite[\S3]{MS} on a neighborhood of $p=(s,s)$ in $S\times S$ with the external coefficient $\A\boxtimes\B$. Write $x,y$ for the two parameters. Shrink around $p$ so that $x-y$ cuts out the diagonal, using \'etaleness of $t$ near $s$. The three curves
+\[
+                     x=0,\qquad y=0,\qquad x=y
+\]
+are disjoint off $p$. Set $W$ equal to their complement.
+
+On the module $\Germ_p(W,\A\boxtimes\B)$ the sum of the three double boundaries to $\Sigma^2 M_0(\D)$ is null. Indeed filter by the closed point, the union of the three curves and the surface. The composite of consecutive connecting maps of the filtration is null. By \eqref{bt:loc} the middle term for the successive quotients is the sum over the punctured curves, and the second boundary on each summand is its own boundary at $p$, since the pushforwards compose. This also fixes the common sign of the three summands.
+
+Precompose with the map from $\Sigma^2(L(\A)\otimes_{\KU}L(\B))$ given symbolically by
+\[
+                       [x-y][-x]\,a(x)b(y).
+\]
+Here $a(x),b(y)$ denote the \emph{maps} from the two factors by pullback. Each step below is a product or boundary identity on maps of modules. Equivalently the symbols can stand for maps from arbitrary $\KU$-modules to the two factors with their ordered tensor product as source.
+
+On the diagonal the first boundary gives $[-t]ab$ and the second gives $\sigma_t(ab)$. On $x=0$ the factor $[x-y]$ and the right factor $b(y)$ both lift away from the other two curves. The first boundary is
+\[
+                         -[-y]\,\sigma_t(a)b(y).
+\]
+We used smooth pullback of the curve boundary along the first projection. The second boundary gives $-\sigma_t(a)\sigma_t(b)$ by the projection formula, since the factor from $\A_s$ now lifts along the second curve. Moving it past the symbol and past the boundary cancels the two signs. Finally on $y=0$ the lifted factor restricts with the product $[x][-x]=0$. This relation holds on $\gm$ by the Steinberg identity and injectivity into the function field. The injectivity follows by localization on the affine line since pushforward from each closed point vanishes by its two-term resolution. Thus the third contribution is zero. Summing proves the proposition.
+\end{proof}
+
+All products in this argument were taken before choosing a splitting of any local system. In particular the proof concerns maps on a tensor product over $\KU$ and applies to torsion in that tensor product.
+\section{Comparison on the punctured disk}
+
+Let $D$ be a small analytic disk at $s$, $D^*=D\setminus\{s\}$ and $z\in D^*$. Write $M(\A)=\Kt(\A_z)$.
+
+\begin{lemma}\label{bt:link}
+Under the geometric hypothesis of Theorem~\ref{bt:curve}, the natural comparison induces an equivalence
+\[
+                L(\A)\simeq \rg(D^*,\real_U(\A_U)).
+\]
+The sheaf on the right is locally constant with perfect $\KU$-module fibers. The comparison respects products and restriction of sections.
+\end{lemma}
+\begin{proof}
+The comparison is the exchange map from Betti realization of $j_*$ to $j^\an_*$ of Betti realization, at $s$. It exists by adjunction and compatibility with pullback. By retraction it suffices to treat $\Perf(V)$ over $U$. The two statements on the fibers follow from smooth proper base change on the analytic side, or local differentiable triviality of the smooth projective morphism, and finite CW type. Here the map on a fiber is the given exchange for a proper smooth scheme, followed by passage to the admissible summand.
+
+To check the open direct image, choose a compactification of $V$ such that the total space $\bar V$ is smooth over $\CC$ and $\bar V\to S$ is projective. We require smoothness over $S$ only on $U$. Take the boundary to be a simple normal crossings divisor by resolution over $\CC$. Since Betti realization commutes with proper pushforward \cite[Appendix A]{BRTV}, it suffices to check the exchange for the inclusion $V\to\bar V$ applied to $\KGL_V$.
+
+For the complement of one smooth divisor in a smooth variety compare the localization triangle \eqref{bt:loc} for the unit with the analytic localization triangle. On the supported term the comparison is an equivalence, which can be checked on a small analytic normal disk. A local equation $w$ has algebraic boundary $\del[w]=1$. On the punctured disk $[w]$ maps to the winding class of the invertible function, whose analytic boundary is a Bott generator. Indeed the comparison on the universal invertible function is the usual clutching construction, also seen by gluing the two trivial lines on the charts of $\bbP^1$ to obtain the line of degree one, up to sign. The map on the supported term therefore sends a generator to a generator between free $\KU$-modules of rank one up to Bott shift. The middle term is the comparison for the unit, so the open term follows.
+
+For several boundary components the supported object is formed by finite unions from supports on their intersections. This is the Mayer--Vietoris triangle for two closed supports, obtained by taking fibers of restriction to their open complements. All nonempty intersections are smooth, and comparison for their supported terms follows by the single-divisor calculation in succession. The supported maps compose by pushforward. This proves exchange for the open immersion. Compatibility with products follows by adjunction from pullback. Finally the analytic stalk of the open direct image is computed on $D^*$ by local constancy.
+\end{proof}
+\section{Monodromy and specialization}
+
+\begin{lemma}\label{bt:mono}
+Under the hypotheses of Lemma~\ref{bt:link} the monodromy of the punctured disk is homotopic to the identity as a $\KU$-linear map.
+\end{lemma}
+\begin{proof}
+Fix a prime $\ell$ and $r\ge1$. Set
+\[
+                E(T)=(\Kl(\A_T))/\ell^r
+\]
+on the \'etale site of $S$. By \cite[Theorem C]{Height} its homotopy sheaves are finite locally constant with the stated geometric fibers. The hypothesis there holds by geometricity of $\A_U$.
+
+There is a natural comparison on an \'etale chart $T$ from $E(T)$ to sections on $(T\times_S U)^\an$ of the pullback of $\real_U(\A_U)/\ell^r$. Indeed algebraic $K$-theory maps to sections by the unit of realization after restriction. The target modulo $\ell^r$ is $K(1)$-local since it is a limit of $\KU$-modules reduced modulo $\ell^r$. On a complex point of $U$ the comparison is an equivalence. To recall why, algebraic and semi-topological $K$-theory agree modulo $\ell^r$ by \cite[Theorem 3.3]{AH}. Inverting Bott on a connective complex $K$-theory module is a $K(1)$-equivalence, since the Bott cofiber is an integral Eilenberg--Mac Lane module. Periodic $\KU$-modules modulo $\ell^r$ are $K(1)$-local, by the Bousfield class of $\KU/\ell$ and the assertion for its modules, then successive extensions. See also \cite{HW}. This argument applies to modules without a boundedness hypothesis.
+
+Every element of a homotopy stalk at $s$ is represented by a section in that degree on an \'etale neighborhood. Choose such lifts of a generating set. Over a sufficiently small disk the neighborhoods admit analytic sections through the chosen points. The resulting classes give sections of the topological homotopy sheaf on the punctured disk. At a nearby point they generate by the fiber comparison and local constancy of the \'etale sheaf. Explicitly one can trivialize that finite sheaf on a common further \'etale neighborhood, where the chosen generators stay generators. Hence monodromy acts trivially on $\pi_j(M(\A)/\ell^r)$ for every $j,\ell,r$. The disk may shrink for each test, since the monodromy is unchanged up to transport.
+
+Write $M=M(\A)$. Its integral homotopy groups in each degree are finitely generated, so reduction for all $\ell^r$ detects the monodromy on $\pi_*M$. Moreover $M$ is a finite sum, up to equivalence, of suspensions of $\KU$ and $\KU/\ell^r$ with varying $\ell,r$. Indeed decompose the two graded groups modulo Bott periodicity into cyclic groups, realize the chosen generators by maps from the indicated modules using the cofiber exact sequence, and take their sum. This gives an isomorphism on all homotopy groups. Maps from each torsion summand to $M$ are computed by a shift of the homotopy of $M/\ell^r$. Thus monodromy fixes each inclusion of a summand and is homotopic to the identity.
+\end{proof}
+
+For each such family the evaluation $q\colon L(\A)\to M(\A)$ consequently admits a $\KU$-linear section. Indeed a local system on a circle is given by one automorphism, and a homotopy to the identity trivializes it. The parameter class $[-t]$ is the reduced winding generator of the cochains of that circle, and multiplication by it identifies $\Sigma M(\A)$ with the kernel summand of $q$. More precisely for any section $h$ of $q$,
+\[
+          (h,\ [-t]h)\colon M(\A)\oplus\Sigma M(\A)
+                            \xrightarrow{\ \sim\ } L(\A).
+\]
+The reduced diagonal of a circle is null, so the winding generator squares to zero. In particular $\sigma_t$ vanishes on the second summand. It determines a map up to homotopy
+\begin{equation}\label{bt:near}
+               u_\A\colon M(\A)\longrightarrow M_0(\A),
+                           \qquad \sigma_t=u_\A q.
+\end{equation}
+The map is independent up to homotopy of the section. Since $q$ is a split surjection this also proves naturality up to homotopy for relative functors. Proposition~\ref{bt:mult} and comparison of products show that the maps $u$ preserve exterior products up to homotopy. One checks this after precomposition with $q\otimes q$, which again has a section. On the unit the map is the identity by $\del[-t]=1$.
+\section{Duality and the Chern character}
+
+\begin{proof}[Proof of Theorem~\ref{bt:curve}]
+All the arguments on the disk apply to the relative opposite, by perfect duality on $V$, and to products, by taking products of ambient schemes. The nearby fiber has the topological K\"unneth property. Indeed for a smooth projective complex variety the product with its own dual is computed by ordinary $\KU$-cochains on a finite CW complex by \cite[Proposition 4.32]{Bl}. Dualizability of the suspension spectrum gives the K\"unneth equivalence for this pair, and one passes to admissible summands.
+
+In particular the coevaluation of the nearby fiber lifts to a map
+\[
+                 \KU\longrightarrow M(\A)\otimes_{\KU}M(\A^\op).
+\]
+Apply $u_\A\otimes u_{\A^\op}$. The product of the result is the coevaluation of $\A_s$, by \eqref{bt:near} applied to the relative identity kernel. The diagonal test \cite[Lemma 3.1]{Height}, with $\Kt$ in place of height-one theory, gives \eqref{bt:prod} for $\A_s$ and identifies $M_0(\A^\op)$ with the dual of $M_0(\A)$. Naturality for the relative evaluation gives compatibility of $u$ with the two evaluations as well. Thus $u_\A$ is invertible with inverse the dual of $u_{\A^\op}$. These are identities of maps up to homotopy and suffice for invertibility. In particular the special module is perfect.
+
+In the splitting of $L(\A)$ preceding \eqref{bt:near}, the boundary on the second summand is $\Sigma u_\A$, an equivalence. Its fiber therefore projects isomorphically onto $M(\A)$. By \eqref{bt:loc} and Lemma~\ref{bt:link} this says that
+\[
+             q r\colon\real_S(\A)_s\longrightarrow M(\A)
+\]
+is an equivalence. The map to $M_0(\A)$ is $\sigma_t r=u_\A q r$, also an equivalence.
+
+Finally a sheaf on a disk with constant restriction of value $M$ on the punctured disk is described by its stalk $N$ at the center and a map $N\to\rg(D^*,M)$. This follows by the open and closed gluing square. If evaluation at a nearby point is an equivalence, the gluing map exhibits the sheaf as locally constant. Indeed choose the map from the constant sheaf of value $N$ to the constant one on $D^*$ corresponding by adjunction to the gluing map. It is an equivalence on $D^*$ by the evaluation test, and with the identity at the center it identifies the two gluing diagrams. This proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{bt:ch}
+For a smooth proper complex linear category, the topological K\"unneth property implies \eqref{bt:lattice}.
+\end{lemma}
+\begin{proof}
+Use the topological Chern character $\Kt\to\HHp$ of \cite[\S4.4]{Bl}. We recall the product compatibility needed here. On smooth affine complex schemes $W$ the exterior product identifies
+\[
+           \HHp(\C)\otimes_{\HHp(\CC)}\HHp(W)
+                         \simeq\HHp(\C\otimes\Perf(W))
+\]
+for $\C$ smooth proper. Indeed the Hochschild complex of $\C$ is perfect over $\CC$, and the affine term has bounded Hochschild amplitude. The circle Tate product formula here can also be seen by reducing the perfect, bounded circle factor to finite extensions of shifts of trivial finite-dimensional representations using its Postnikov filtration. The Tate construction is exact and for a trivial one-dimensional factor the map is the identity.
+
+The construction of the character applies topological realization to the algebraic character on these tests. Under the displayed exterior product it uses the augmentation from the realization of $W\mapsto\HHp(W)$ to $\HHp(\CC)$, given by the de Rham comparison with periodic complex cochains and evaluation. These operations preserve products. In detail, the character on algebraic $K$-theory respects external products, the displayed identifications use those same products, and evaluation of cochains on a product commutes with exterior product. Realization is symmetric monoidal for exterior products of representables and preserves colimits. Inverting Bott gives the indicated product compatibility, since its image is invertible. Compare also \cite[\S2]{HLP}.
+
+On the unit the map identifies $\KU$ after complexification with periodic complex coefficients. Both functors carry the dual pair $\C,\C^\op$ to dual pairs, for $\Kt$ by hypothesis and for $\HHp$ by the product formula. The character after complexification preserves the two evaluations and coevaluations. Its inverse on $\C$ is therefore dual to the character on $\C^\op$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bt:main}]
+After a finite extension of the function field and passage to a dense open there is a smooth projective ambient scheme and a relative admissible embedding. To see the spreading statement, choose equations for the ambient variety and spread its smooth projective structure. The functor is a kernel by duality, and kernels commute with scalar extension. The category of kernels over the geometric generic point is the filtered colimit over finite extensions and opens, since the same holds for perfect complexes and one tensors with the source dual. The kernel, a right adjoint and the unit and counit with their triangle identities up to homotopy therefore spread, as does an inverse to the unit. Alternatively, once the kernel spreads use its relative adjoints from smoothness and properness. Shrinking preserves the full faithfulness so obtained. We can take the covering of the open finite \'etale in characteristic zero.
+
+If $S$ has positive dimension, take a smooth pointed curve through $s$ meeting this open, for instance by general linear sections in a smooth affine neighborhood. Normalize it in a field factor of the finite cover of its generic point. Choose a point above $s$ and shrink about it. The pullback satisfies the hypotheses of Theorem~\ref{bt:curve} and its special fiber is $\A_s$. The proof there gives perfectness and \eqref{bt:prod}. In dimension zero the geometric case already gives both. Apply Lemma~\ref{bt:ch}.
+\end{proof}
+\begin{thebibliography}{BRTV}
+\bibitem[AH]{AH} B. Antieau and J. Heller, \bibpaper{1709.01587}{Some remarks on topological $K$-theory}
+\bibitem[Bl]{Bl} A. Blanc, \bibpaper{1211.7360}{Topological $K$-theory of complex noncommutative spaces}
+\bibitem[BRTV]{BRTV} A. Blanc, M. Robalo, B. To\"en and G. Vezzosi, \bibpaper{1607.03012}{Motivic realizations of singularity categories and vanishing cycles}
+\bibitem[He]{Height} \emph{Specialization at height one}, companion manuscript, preliminary version.
+\bibitem[HLP]{HLP} D. Halpern-Leistner and D. Pomerleano, \bibpaper{1507.01924}{Equivariant Hodge theory and noncommutative geometry}
+\bibitem[HW]{HW} J. Hahn and D. Wilson, \bibpaper{1809.04723}{Quotients of even rings}
+\bibitem[Mo]{Mo} T. Moulinos, \bibpaper{1710.05810}{Derived Azumaya algebras and twisted $K$-theory}
+\bibitem[MS]{MS} \emph{Multiplicative specialization for smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Pe]{Pe} A. Perry, \bibpaper{2004.03163}{The integral Hodge conjecture for two-dimensional Calabi--Yau categories}
+\bibitem[Pu]{Pu} \emph{Purity for smooth proper coefficients}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

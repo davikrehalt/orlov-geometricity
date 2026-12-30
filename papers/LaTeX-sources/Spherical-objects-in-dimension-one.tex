@@ -1,0 +1,576 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Spherical objects in dimension one}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\tor}{\operatorname{tor}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\eta}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\KS}{\operatorname{KS}}
+\title[Spherical objects in dimension one]{Spherical objects in Calabi--Yau dimension one}
+\hypersetup{pdftitle={Spherical objects in Calabi-Yau dimension one}}
+\date{}
+\thanks{Preliminary manuscript. This argument uses the local proof in \cite{LP} and the result on characters of families in \cite{Tr}.}
+\begin{document}
+\begin{abstract}
+We propose a proof that an indecomposable smooth proper complex category of Calabi--Yau dimension one containing a spherical object is equivalent to the category of perfect complexes on an elliptic curve. We use the one-branch obstruction of \cite{LP} and extend it to two branches with opposite residues. A spherical object with stationary twist gives the first case. A multiplicative orbit of spherical objects gives the second by taking products of twists at inverse parameters. The remaining orbit is an elliptic curve and gives the equivalence. There is no stability or negative $K$-theory hypothesis.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $\C$ be an indecomposable smooth proper $\CC$-linear stable $\infty$-category, small and idempotent-complete, with Serre functor $[1]$. A spherical object is an object $x$ with
+\[
+                       \Map_\C(x,x)\simeq\CC\oplus\CC[-1].
+\]
+The Serre identification gives the required perfect pairings. As usual $\Map$ denotes the mapping complex, $\Hom$ its degree-zero cohomology and $\Ext^i$ its degree-$i$ cohomology. Functors are exact and linear, algebras are $E_1$-algebras in modules, and tensor products are derived.
+
+\begin{mainthm}\label{so:ec}
+If $\C$ contains a spherical object $x$, there is a complex elliptic curve $Z$ and an equivalence
+\[
+                              \Perf(Z)\xrightarrow{\ \sim\ }\C
+\]
+taking the skyscraper at the origin to $x$.
+\end{mainthm}
+
+Conversely, the skyscrapers of an elliptic curve are spherical. The theorem would remove the Dennis trace hypothesis of \cite[Theorem A(iv)]{EC}. In particular the remaining case in the classification of such categories is the existence of a nonzero category without spherical objects.
+
+Let $T_x$ be the spherical twist and $\Delta$ the identity. The two cases $\dim\Hom(\Delta,T_x)=2,1$ give two pencils. In the first case the pencil is the projective line of arrows to $T_x$ used in \cite{Pen}. We need only an open curve in this line, and a single pole of a differential. In the second case $x$ has a one-dimensional orbit. If the orbit is multiplicative, write $x_z$ for its objects. Then
+\[
+                     T_{x_z}T_{x_{z^{-1}}}\simeq T_x^2 .
+\]
+The products of the two canonical arrows define the pencil of arrows to $T_x^2$. The parameter on the orbit after omitting $x$ is $t=z/(1-z)^2$.
+
+In both cases the quotient by $x$ gives a smooth category proper over the affine $t$-line. Near a pole the first pencil gives one branch with logarithmic volume. In the second, after an \'etale change of parameter at $t=0$, the differential $dz/z$ gives two branches with opposite residues. The local result we need in addition to \cite[Theorem A]{LP} is as follows.
+
+\begin{mainthm}\label{so:local}
+Let $k$ have characteristic different from two and put $R=k[t]$, $L=k[t,t^{-1}]$. There is no $R$-algebra $A$, perfect over $R$ and smooth over $k$, with an $L$-linear equivalence
+\[
+                  \Perf(A_L)\simeq\Perf(L)\oplus\Perf(L)
+\]
+and an equivalence $A\simeq\Map_R(A,R)$ as $A^\op\otimes_k A$-modules inducing the pairing
+\[
+                  (f,g)\longmapsto
+              \frac{\str(f_1g_1)-\str(f_2g_2)}{t}
+\]
+on graded maps over the open.
+\end{mainthm}
+
+The proof uses the matrix orders and quotient calculation of \cite{LP}. The main extra issue is that all initially available pairs might join different branches. In that case the finite rank of an Euler form forces a reversal of orders. A cone then puts both surviving terms on the same branch.
+
+We call a category geometric over $k$ if it is equivalent to an admissible subcategory of $\Perf(Y)$ for $Y$ a smooth projective $k$-scheme.
+
+\begin{mainthm}\label{so:formsTh}
+Let $k$ be a field of characteristic zero and $\D$ a smooth proper $k$-linear category. Suppose that each indecomposable factor of $\D_{\bar k}$ has Serre functor $[1]$ and contains a spherical object. Then $\D$ is geometric over $k$, as is $\D^{hG}$ for every finite group $G$ acting by $k$-linear equivalences. Their negative $K$-groups vanish after arbitrary extension of scalars.
+\end{mainthm}
+
+The descent uses a finite orbit of a geometric skyscraper. A map of nonpositive degree between successive translates forces all shifts in the orbit to agree and all the translates to be sheaves supported at a point. We make this argument in Section~\ref{so:forms}.
+\section{Two branches and the row calculation}\label{so:branch}
+
+Assume the data of Theorem~\ref{so:local} exist. Extend $k$ to its algebraic closure. We give the changes to the proof in \cite{LP}, retaining its notation
+\[
+  D=k[[t]],\quad F=k((t)),\quad \A=\Perf(A),\quad\B=\Perf(A_D),
+             \qquad H(x,y)=\Ext^\bullet_\B(x,y).
+\]
+Write $l(x,y)$ for the total $D$-length of the torsion in $H(x,y)$. Give the first branch sign $\epsilon_1=1$, the second $\epsilon_2=-1$. Write $V_{x,\alpha}$ for the generic graded vector space of $x$ on branch $\alpha$. The sign attached to a line of degree $d$ on that branch is
+\[
+                                  \epsilon_\alpha(-1)^d .
+\]
+
+\begin{lemma}\label{so:flag}
+Each indecomposable of $\B$ with nonzero generic fiber has two generic lines of opposite attached signs. There is a linear order on the positions separately on each branch, for representatives up to isomorphism and shift. In suitable lattice frames, the images of maps on generic fibers have arbitrary entries in $D$ from earlier to later and in $tD$ from later to earlier on each branch. The two diagonal entries of an object agree modulo $t$, also when the lines belong to different branches.
+\end{lemma}
+\begin{proof}
+Choose lattices using the completed free generator $g$ as in \cite[\S3]{LP}, separately on the two branches. The lattice duality uses the difference of the two supertraces. Reduction of the image of endomorphisms in the full integral matrix algebra gives a subalgebra equal to its own orthogonal complement in
+$\End^*(V_1)\oplus\End^*(V_2)$ for the difference pairing, where $V_\alpha$ are the reduced lattices. Indeed the image contains $t$ times the full matrix algebra on both branches by duality.
+
+Take a graded composition series on each $V_\alpha$ as in \cite[Lemma 3.1]{LP}. For each simple type $i$ let $r_i$ be its dimension and $m_i$ its total multiplicity on the two branches. Pairing a diagonal unit against the identity shows that the sum of attached signs on its copies is zero. Thus $m_i\ge2$. Writing $v_\alpha=\dim V_\alpha$, the dimension of the subalgebra gives
+\[
+ \frac12\sum_\alpha v_\alpha^2
+    \le \frac12\left(\sum_\alpha v_\alpha^2-\sum_i m_i r_i^2\right)
+                    +\sum_i r_i^2\le\frac12\sum_\alpha v_\alpha^2 .
+\]
+There are two copies, of opposite attached signs, and equality gives all strictly triangular entries on each branch. Locality of the degree-zero endomorphisms and the matrix-unit argument of \cite[Proposition 3.2]{LP} give the assertion. On one branch the two degrees of a pair are distinct, and in the other case the two lines are already distinguished by their branches.
+\end{proof}
+
+Patching and the compactification $\C_+$ of \cite[\S2]{LP} use two copies of the ordinary category on the second chart. The chosen free terms on the open are now specified separately on the two branches. A generator on this chart has a line on each branch. The proof there by gluing the endomorphism algebra on $\bbP^1$ gives smoothness, properness and a bound $b$ for the rank over $k$ of Euler matrices. The kernel of restriction on $\HH^1$ still has finite dimension $b_1$, by the finite construction of the diagonal. For distinct indecomposables up to shift the Euler formula is
+\begin{equation}\label{so:euler}
+ \chi(\widetilde x,\widetilde y)
+    =\sum_{\alpha}\sum_{\substack{a\ \mathrm{of}\ x,\ b\ \mathrm{of}\ y\\
+                            a<b\ \mathrm{on}\ \alpha}}
+             (-1)^{d_b-d_a}
+       +\sum_j(-1)^j\length_D(\tor H^j(x,y)).
+\end{equation}
+Here the signs of the two branches do not enter, since the formula counts ordinary graded dimensions. The finiteness for bounded $l(g,x)$ of \cite[Proposition 4.1]{LP} applies. In its degree bound use the sum of the dimensions of the two spaces of $g$. In the argument on a product of parameter spaces fix the generic degrees on each branch. Transposition compares the first line on a prescribed occupied branch, using the smaller degree if both lines are there. All the flatness and isomorphism tests use the one completed ring $D$.
+
+Call a finite sum $P$ of indecomposables with nonzero generic fibers, pairwise distinct up to shift and satisfying $l(P,P)=0$, a collection. Say that it meets both branches if its total generic fiber does so. Extend it using the lattice frames over $R$.
+
+\begin{lemma}\label{so:add}
+There are collections meeting both branches. Each such collection admits the enlargements of \cite[Proposition 7.2]{LP}, with cyclic predecessor taken on each branch separately.
+\end{lemma}
+\begin{proof}
+Start with the dimension on the first branch as rank. For an indecomposable this is at most one per parity by Lemma~\ref{so:flag}. Minimize $l(g,y)$ divided by this positive rank and then the corresponding ratio with $g$ replaced by the finite sum of minimizers. The proof of \cite[Proposition 7.2]{LP} applies since the duality between torsion in degrees $j$ and $1-j$ is unchanged and any torsion map is zero generically. This gives a first member. If it misses the second branch, use rank there, imposing $l(P,y)=0$. Such objects of positive rank exist by killing torsion with maps out of $P$ as in \cite[(4.1)]{LP}, starting with $g$. This procedure leaves the second branch unchanged. The same minimization gives a second member.
+
+For a collection meeting both branches, its affine extension generates on the open. Thus the quotient and singularity category of \cite[Proposition 5.1]{LP} satisfy the same cartesian square, duality triangle and bound $l(g,g)$ on the kernel for the original generator. The graded algebra of the collection is the product of the two triangular orders of \cite[(6.1)]{LP} before imposing the paired congruences, with the congruences then imposed across all pairs. There is a row $W_i$ for each position, supported only on its branch, with entries in $R$ up through $i$ and in $tR$ thereafter. If $\tau$ denotes the pairing, set $\sigma i$ equal to the predecessor of $\tau i$ on the branch of $\tau i$ with cyclic indexing. Projection onto row $i$ of the projective for the pair has kernel the row $W_{\sigma i}$ shifted in degree by $\delta_i=d_{\tau i}-d_i$ when the projection is normalized as in \cite[(6.2)]{LP}. This also works with one line on a branch, when the shifted kernel there is multiplied by $t$.
+
+Write $i_p=\sigma^pi_0$, $s_p=\sum_{a<p}\delta_{i_a}$ starting at $a=0$, and $w_p=p-s_p$. Let $\alpha(i)$ denote the branch of $i$. We have
+\[
+                     (-1)^{w_p}=\epsilon_{\alpha(i_0)}
+                                             \epsilon_{\alpha(i_p)} .
+\]
+Indeed this holds at each step since paired positions have opposite attached signs. In particular $w=w_h$ is even for a cycle of length $h$. The weights still sum to the total number of positions. Use a cycle with $w\ge h$ or a one-element cycle with $w\ne0$.
+
+Maps between rows on distinct branches vanish, as is seen generically. On the same branch the scalar and extension calculations of \cite[Lemma 6.2]{LP} apply without change. Thus in positive column $p$ maps to row $j$ contribute precisely for $i_p=j$, in total degree $w_p$. For self-maps these columns occur only at multiples of $h$. The lifting criterion applies as before. In the uniqueness argument a degree-zero scalar would require $w_{p+1}=1$ and return to the same branch, impossible by the displayed parity formula. Convergence, periodicity and the calculation of the endomorphisms of the lifted row $N$ in the singularity category now follow from the same resolution.
+
+The test by maps from $N$ in the singularity category is nonzero. Otherwise induction to $A$ would give a perfect object with a single line on one branch and zero on the other by \cite[Lemma 7.1]{LP}. For $l(P,y)=0$ and $y$ indecomposable outside the shifts of $P$, restriction on cohomology gives one row per line of $y$, cut just before the line on its own branch. A contribution from a line $a$ in column $p>0$ has parity
+\[
+              (-1)^{w_p+d_a}=\epsilon_{\alpha(i_0)}
+                                        \epsilon_{\alpha(a)}(-1)^{d_a}.
+\]
+Each line contributes at most once per period in the eventual range. The two contributions therefore have opposite parities. This is exactly the rank bound needed for the minimization of \cite[Proposition 7.2]{LP}. In particular a one-element cycle as above permits requiring a new line in its gap.
+\end{proof}
+\section{Reduction to one interval}\label{so:variant}
+
+\begin{lemma}\label{so:disjoint}
+For any $n$ there is a collection meeting both branches, with $n$ members having disjoint intervals on one branch and the degree differences from first to second position all different from one. No further position of the collection lies inside these intervals.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{so:add} take an infinite sequence of indecomposables having torsion-free maps in all directions, including self-maps. If infinitely many have both lines on the same fixed branch, use \cite[Proposition 8.2]{LP} on finite subcollections of these. Its argument uses only the order on this branch, the rank bound for \eqref{so:euler} and cones within the collection. The row projections and kernel and cokernel calculation use only maps between its members. In particular they require no generation on the other branch. We obtain arbitrarily many disjoint intervals of the required degrees on one branch.
+
+It remains to treat an infinite subsequence all of whose members join the two branches. Shift so that both lines of each are even. Pass to an infinite subsequence on which the orders on the branches always agree or always disagree, by the two-color Ramsey argument. If they agree, take a finite subcollection in increasing order. Off the diagonal its Euler matrix is two above the diagonal and zero below by \eqref{so:euler}. On the diagonal there are two generic diagonal entries with one condition modulo $t$, hence the Euler value is one. This gives unbounded rank.
+
+Thus take arbitrarily large finite subcollections with positions
+\[
+             a_1<\cdots<a_m,\qquad b_m<\cdots<b_1,
+                      \qquad \tau a_i=b_i .
+\]
+Use the primitive map on the first branch from $a_i$ to $a_{i+1}$, with its homogeneous degree. Its cofiber has both lines on the second branch in the gap after $b_{i+1}$. Here are the details of the use of \cite[Lemma 8.1]{LP}. On the cohomology of maps out of the collection, the kernel is row $b_i$ with the diagonal required to lie in $tR$ on the affine chart, and the cokernel is row $b_{i+1}$, up to shifts. Both therefore have cut $b_{i+1}$. The extension splits since $\sigma(b_{i+1})=a_i$, on the other branch. This calculation can equivalently be made over $D$. A summand with zero generic fiber would be orthogonal to the collection and in its thick closure. The two lines must therefore give a single indecomposable by Lemma~\ref{so:flag}. Its two cuts are determined by the row decomposition as in \cite[Lemma 8.1]{LP}. All maps from the collection to it are torsion-free. Precomposition with any of the chosen primitive maps on the first branch gives the zero map on these torsion-free modules, since their targets have only second-branch lines. Thus the maps between the resulting cofibers are torsion-free as well. We have reduced to arbitrarily large disjoint collections on one branch. If necessary, the last adjacent-cone operation of \cite[Proposition 8.2]{LP} changes differences $1,1$ to $3$.
+
+Finally, a collection on one branch can be augmented by one member meeting the other, by minimization with the other generic rank as in Lemma~\ref{so:add}. This inserts at most one position on the original branch. Start with at least $n+1$ intervals and discard any interval containing this position.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{so:local}]
+Use such a collection and call the branch of the disjoint intervals the first, changing the overall sign of the duality if necessary. The added member remains in $P$ for restriction and the quotient. Use only the $n$ indicated members in the construction of the natural endomorphism of \cite[Proposition 9.1]{LP}.
+
+In detail the maps $C_i$ there use the pairing with a member supported generically on the first branch. On this branch the same two tensor terms with coefficients of opposite signs give a class $v_i$ restricting to zero on the open. On the other branch both terms vanish. Thus the space of coefficient vectors $c$ with $\sum c_iv_i=0$ has codimension at most $b_1$. The calculation by division by $t_1-t_2$ in \cite[(9.3)]{LP} gives the following entries of $h_y$ for an indecomposable with $l(P,y)=0$ outside the shifts of the members. In the following display use residue at zero when comparing the values.
+\[
+ \begin{cases}
+       r_1(t)+(-1)^{d_{b_i}}c_i &\text{inside interval $i$ on branch one},\\
+       r_1(t) &\text{elsewhere on branch one},\\
+       r_2(t) &\text{on branch two}.
+ \end{cases}
+\]
+Here $b_i$ denotes the later endpoint and $r_\alpha$ is common to all positions on branch $\alpha$, if any. Indeed the commutator formula can be tested on every elementary generic entry within each branch. On the second branch the right side is zero. In the case of a pair joining the branches, each diagonal entry is individual since there is just one line on each. They still agree modulo $t$. Torsion maps commute with these lifts, including maps to or from objects of zero generic fiber.
+
+Choose $c$ as in \cite[Proposition 9.1]{LP}. Of the $n$ interior values all but at most $2b_1$ are distinct from every other interior value and from $r_1(0)$ at zero. Discard at most one more value, to avoid $r_2(0)$. Any indecomposable of one of the remaining labels with nonzero generic fiber has both lines inside that single interval. Each gives a nonzero factor in the quotient since the corresponding one-element cycle detects an object by Lemma~\ref{so:add}. The orthogonality and vanishing of torsion between distinct labels follow as in \cite[Proposition 9.1]{LP}. For
+\[
+                              n>2b_1+1+b+l(g,g)
+\]
+the Euler bound and the kernel bound give a factor satisfying both conditions of \cite[Corollary 9.2]{LP}. In the Euler argument only disjoint pairs on the first branch now occur.
+
+For clarity, in this factor every nonzero restriction considered in \cite[\S10]{LP} starts with two copies of the same first-branch row, shifted in opposite parities. The resolution uses only that interval, since the cut is fixed by $\sigma$. Thus the splitting calculation and the vanishing of virtual ranks on all summands in \cite[Corollary 10.2]{LP} apply. The proof of \cite[\S11]{LP} takes place entirely in Laurent matrices on these rows. In \cite[Lemma 12.1]{LP} the comparison of the two Euler calculations involves only maps between first-branch pairs, so \eqref{so:euler} gives exactly the stated index there, including the torsion. The resulting order has a consecutive pair and the row of \cite[\S13]{LP} gives a summand restricting to one line, a contradiction.
+\end{proof}
+\section{Localizing the obstruction on a curve}\label{so:change}
+
+We now work over $\CC$. Write $\HH_i=\pi_i\HH(-/\CC)$. For a smooth category we call a class in $\HH_1$ a volume if it gives an equivalence from the inverse dualizing bimodule to the diagonal shifted by $[-1]$. For a smooth proper category this is equivalent to specifying the Serre isomorphism with $[1]$. We recall the operations with volumes needed here.
+
+\begin{lemma}\label{so:changebase}
+A localization up to idempotent completion of a smooth category is smooth and carries a volume to a volume. If $A$ is smooth over $\CC$ and linear over a commutative algebra $R$, then extension of scalars along an \'etale map $R\to R'$ of ordinary algebras preserves smoothness over $\CC$ and carries a volume to a volume.
+\end{lemma}
+\begin{proof}
+The diagonal is perfect. Extending it in both variables along a localization gives the diagonal, since restriction on modules is fully faithful. This also follows from the multiplication equivalence $B\otimes_A B\simeq B$ in a presentation by the original generator and its image. Extension commutes with the bimodule dual on perfect bimodules. Thus extending the volume map gives a new equivalence. This operation gives the usual map on Hochschild homology, by the description as the tensor of the right and left diagonals over the enveloping algebra.
+
+For $B=A\otimes_R R'$ extension gives $B\otimes_A B$ with its multiplication to $B$. The new diagonal is a direct summand cut out by the open and closed diagonal of $\Spec R'$ over $\Spec R$. Indeed $B\otimes_A B$ is obtained from the diagonal of $A$ by using $R'\otimes_R R'$ on its two sides. The idempotent for the diagonal is fixed by interchanging the factors. On the dual extended bimodule it selects the dual of the same summand. The extended dual has the same decomposition using $A^!$ in place of $A$ via the volume. Any bimodule map between the two different parts, also after bimodule duality on both, vanishes since the supports of the two commuting $R'$-actions are disjoint. Duality preserves each support up to transposition, by localization on the two central actions and perfection. Thus the extended equivalence identifies the two diagonal summands. On the tensor description of Hochschild homology one applies multiplication on both factors, which selects exactly this restriction.
+\end{proof}
+
+\begin{lemma}\label{so:near}
+Let $U\subset\bbA^1_v$ be an open neighborhood of zero. Suppose a category with a generator is smooth over $\CC$, linear and proper over $U$, and has a volume. Suppose on $U-\{0\}$ it is identified linearly with one or two copies of $\Perf(U-\{0\})$. For $c$ a unit near zero, neither of the following restrictions of the volume is possible.
+\[
+              c\,\frac{dv}{v},
+                   \qquad \left(c\,\frac{dv}{v},-c\,\frac{dv}{v}\right).
+\]
+\end{lemma}
+\begin{proof}
+Shrink around zero and multiply the volume by $c^{-1}$. Multiplication here uses the scalar action on the diagonal. On the punctured open the chosen generator becomes a sum of free shifts on each branch after a further shrinking, by elementary divisors. Use these terms on $\bbA^1-\{0\}$ and glue the endomorphism algebras. This gives a perfect algebra over $\CC[v]$. Its diagonal is perfect on the square. Indeed this holds on the two chart squares and the diagonal module vanishes off the diagonal. This local criterion follows also by computing maps from the diagonal by the finite open cover, where they commute with direct sums. Thus the resulting algebra is smooth over $\CC$.
+
+Use the indicated normalized forms on the ordinary punctured chart. The classes glue to a volume. To see this, the absolute Hochschild complex, as a module over the central base, localizes to the absolute complex of each open by the tensor description with the two diagonals. Hence there is a Mayer--Vietoris sequence and equality on the overlap gives a lift. Its equivalence property is local on the square, since the inverse dualizing bimodule too is supported on the diagonal by perfection and localization. The graph duality calculation of \cite[\S2]{LP} gives the pairing of \cite[Theorem A]{LP} or Theorem~\ref{so:local}. On the two ordinary components the graph equation is the same, so the relative minus sign persists. Both cases are impossible.
+\end{proof}
+\section{An affine line from two sections}\label{so:aff}
+
+Return to $\C$ of Theorem~\ref{so:ec}, and let $\E=\Fun_\CC(\C,\C)$. The trace theorem of Brav--Gao--Wang \cite[Theorem 1.1 and Corollary 2.7]{BGW} gives
+\[
+           \HH^0(\C)=\CC,\qquad \HH^j(\C)=0
+                                     \quad (j<0\ \text{or}\ j>2).
+\]
+Indeed the degree-zero center has no nontrivial idempotents. Fix a volume $\vol$. The kernel category $\E\simeq\C^\op\otimes\C$ has Serre functor $[2]$.
+
+For a spherical $y$ use the evaluation sequence
+\[
+   R_y=y^\op\boxtimes y\xrightarrow{e_y}\Delta\xrightarrow{p_y} T_y,
+                     \qquad R_y(a)=\Map_\C(y,a)\otimes y .
+\]
+Here $T_y$ is an equivalence by the spherical twist calculation \cite[Proposition 2.10]{ST}, using the two self-extension groups and the perfect pairings. We have $T_y y\simeq y$ and $p_y(y)=0$ by the split evaluation. Put $p=p_x$, $T=T_x$. We use the following variant of the affine chart argument of \cite[\S5]{GR}.
+
+\begin{proposition}\label{so:chart}
+Suppose there is a spherical object orthogonal to $x$. For $e=1$ or $2$ let $q\colon\Delta\to T^e$ be a section invertible on $x$. Then
+\[
+                  \B=(\C/\thick(x))^\natural
+\]
+is smooth over $\CC$ and linear and proper over $R=\CC[t]$ with $t=(p^e)^{-1}q$ on $\B$. Write $Q$ for the quotient. Assume further that for an open $U\subset\bbA^1_t$, a finite \'etale cover $f\colon V\to U$ and a family $X\in\C_V$ of spherical objects orthogonal to $x$ one has the following property. For each closed $\lambda\in U$ there is an identification
+\begin{equation}\label{so:divisor}
+   K_\lambda=\fib(q-\lambda p^e)
+        \simeq\bigoplus_{z\in f^{-1}(\lambda)} R_{X_z}
+\end{equation}
+over $\Delta$, with distinct members over the same $\lambda$ mutually orthogonal. Then $\Map_\C(X,-)$ induces a linear equivalence
+\[
+                          \B_U\xrightarrow{\ \sim\ }\Perf(V)
+\]
+over $U$.
+\end{proposition}
+\begin{proof}
+Conjugation by $T$ fixes the line of $p$, since $Tx\simeq x$ and evaluation is natural under equivalences. The scalar is one. Indeed on an object $y$ orthogonal to $x$ the arrow $p(y)$ is invertible, and naturality with respect to this arrow gives $T(p(y))=p(Ty)$. We use $pT=Tp$ with this identification. All assertions of commutation needed on maps can be read on degree-zero classes.
+
+In ind-objects the localization of $b$ is the telescope of $T^n b$ with transitions $p$. Each fiber of a transition belongs to $\thick(x)$ and $p$ acts invertibly on the telescope. Thus the telescope is right orthogonal to $x$, by naturality and $p(x)=0$. Equivalently this follows by mapping from $x$, since the transition on maps from every shift of $x$ is zero. This proves the localization assertion. In particular
+\begin{equation}\label{so:tel}
+       D(a,b)=\Map_\B(Qa,Qb)
+                 \simeq\colim_{n\ge0}\Map_\C(a,T^n b).
+\end{equation}
+The induced localization on small categories is the stated quotient by compact generation. Smoothness follows from Lemma~\ref{so:changebase}.
+
+Since the diagonal of $\C$ is compact, the same calculation on bimodules gives
+\[
+                    \HH^j(\B)=\colim_n\Ext^j_\E(\Delta,T^n).
+\]
+Indeed pull the diagonal of the quotient back to the original pair of variables, use \eqref{so:tel}, and apply adjunction. The transition $T^n\to T^{n+1}$ has fiber $R_x T^n\simeq R_x$. By duality in $\E$,
+\[
+                   \Map_\E(\Delta,R_x)\simeq\Map_\C(x,x)^\vee[-2]
+\]
+has cohomology in degrees one and two. Thus $\HH^{<0}(\B)=0$ by induction starting from $\Delta$. The section $q$ descends since $T$ preserves $\thick(x)$ and $p$ becomes invertible. The indicated ring map $R\to\HH^0(\B)$ gives an $R$-action. Indeed in the monoidal category of endofunctors the mapping spaces between sums of the unit are discrete. The ordinary matrix functor from finite free $R$-modules with the specified scalars is monoidal, and extends to $\Perf(R)$ by exact extension in each variable and splitting idempotents. Equivalently the connective cover of the endomorphism $E_2$-algebra of the unit is the ordinary ring $\HH^0(\B)$.
+
+Put $D_n=\Map_\C(a,T^n b)$. With variable $s$ consider the cofibers of
+\[
+           D_n\otimes\CC[s]\xrightarrow{q-s p^e}
+                                      D_{n+e}\otimes\CC[s].
+\]
+They are perfect over $\CC[s]$. The transitions by $p$ give equivalences on these cofibers. Indeed $q-s p^e$ acts invertibly on $x$, hence on each fiber of $T^n b\to T^{n+1}b$. Apply naturality, using $pT=Tp$ for the target. In passing to telescopes only diagrams indexed by the successive transitions are needed, so homotopies on individual squares suffice. Alternatively take cohomology of the colimit using the degreewise maps in \eqref{so:tel}. After identifying the target telescope by $p^e$ the arrow is $t-s$. On cohomology it is injective, and its cokernel is $H^*D(a,b)$ with $s$ acting by $t$, by polynomial division. This proves properness over $R$ since $R$ is regular. In particular specialization gives the identification of $\C$-bimodules
+\begin{equation}\label{so:special}
+ D(a,b)\otimes_R\kappa(\lambda)
+                     \simeq\Map_\C(a,K_\lambda b)[1].
+\end{equation}
+One can obtain \eqref{so:special} directly by mapping the first square into the quotient, where $p^e$ is invertible. Its cofiber map is an equivalence by the transition calculation.
+
+Now set $F=\Map_\C(X,-)$. It kills $x$ and hence factors through $\B$. The action of $t$ on this functor agrees with multiplication by $f^*t$. In fact evaluating $q-\lambda p^e$ on $X_z$ for $z$ over $\lambda$ gives zero, since the map from \eqref{so:divisor} to $\Delta$ there is a split surjection. By naturality the equality holds on each represented functor. For the equality in families, the relative endomorphisms of the functor pulled back to $\C$ are those of the family by Yoneda. They have no negative cohomology, with degree-zero sheaf $\OO_V$, by sphericality and base change. Pullback from $\B$ is fully faithful by localization. Thus the equality on closed fibers gives equality of the transformations, with discrete spaces of maps between sums of $F$. As for the action above, compatibility with finite free modules by the matrix identities then extends to an $R$-linear functor. In more detail the two actions on $F$ are compared on each finite free module by the identity on the corresponding sum of copies of $F$. Naturality and the product compatibilities on free modules are ordinary identities in discrete mapping spaces. Exact extension gives the compatibilities on perfect modules.
+
+The induced comparison on mapping complexes is a map of $\C$-bimodules over $U$. By \eqref{so:special} and \eqref{so:divisor} the fiber on the source is a sum of $R_{X_z}[1]$. By the Serre pairing each term is
+\[
+                   \Map_\C(X_z,a)^\vee\otimes\Map_\C(X_z,b).
+\]
+The target is the same sum since $f$ is finite \'etale. The summands are orthogonal with scalar degree-zero endomorphisms by K\"unneth. Each component of the comparison is nonzero since the identity of $X_z$ acts by the identity on $\Map_\C(X_z,X_z)$. It follows that the comparison is an equivalence on every closed fiber and hence on $U$ by perfection. This gives full faithfulness after extension and taking summands.
+
+The image of a generator has nonzero fiber at every point of $V$. It generates $\Perf(V)$ since an object right orthogonal to it vanishes, as can be checked using the tensor product with its dual and localization on the affine scheme $V$. Equivalently a perfect complex of full support generates on a noetherian affine scheme. This proves the equivalence.
+\end{proof}
+\section{The first pencil}\label{so:first}
+
+We use the moduli of simple objects without negative self-extensions, rigidified by scalars, and the group of equivalences up to isomorphism. We recall the moduli inputs. By \cite[Theorems 7.1, 7.4 and 7.5]{HP} the first is an algebraic space with a scalar gerbe of lifts. At a spherical object it is smooth of dimension one, since the tangent is $\Ext^1$ and $\Ext^2=0$. Sphericality persists on an open by semicontinuity and the Serre pairing. By \cite[Proposition 8.2 and Lemma 8.10]{HP} the identity component $B=\Aut^0(\C)$ of the second is a smooth connected algebraic group of finite type with
+\[
+                       \Lie B=W=\HH^1(\C).
+\]
+The scalar gerbes here use $\HH^0(\C)=\CC$ and vanishing in negative degrees. We use \cite[Theorems C and D]{Tr} for two assertions. First, $B$ is semiabelian. Second, for a family $X$ on a smooth open curve $V$ the form
+\begin{equation}\label{so:omega}
+                   \omega_X=\Map_\C(X,-)_*\vol\in H^0(V,\Omega^1_V)
+\end{equation}
+has at most simple poles on the smooth completion. For the latter assertion the map to $\Perf(V)$ is given by the dual family in $\C^\op\otimes\Perf(V)$. On Hochschild homology it pairs the first component of its character with the input, by the factorization through evaluation. This also shows that the character of a family on a connected smooth curve is constant after evaluation at points, by the degree-zero assertion there. We use the logarithmic result only on rational curves.
+
+For a spherical $y$ the rank-one adjunction gives $\Map_\E(R_y,\Delta)=\Map_\C(y,y)$. The map from $W$ on degree one by precomposition with $e_y$ is evaluation at $y$, the infinitesimal orbit map. Serre duality and the evaluation sequence give
+\begin{equation}\label{so:dim}
+            \dim\Hom_\E(\Delta,T_y)=2-\rk(W\to\Ext^1(y,y)).
+\end{equation}
+Indeed $\Ext^1(\Delta,R_y)$ is one-dimensional and its map to $W$ is dual to evaluation. The neighboring group $\Hom(\Delta,R_y)$ is zero. The rank is locally constant in a family of spherical objects on a smooth curve. To see this, for $v\in W$ the Serre trace of $v_y$ is the pairing of the Hochschild trace of $v_y$ with the opposite volume, and the former trace is $v\cap\ch(y)$. Both identities follow by inserting $v$ at the coefficient position in the trace and composing with the two evaluation maps. Since the Serre trace is an isomorphism on the one-dimensional $\Ext^1$, constancy of the character suffices.
+
+\begin{proposition}\label{so:firstpencil}
+The dimension in \eqref{so:dim} cannot be two.
+\end{proposition}
+\begin{proof}
+Suppose it is two at $x$. Choose a smooth curve of spherical objects through $x$ on an \'etale chart of the rigidified space with a lift, and take the chart connected. The tangent to the map taking the twist is zero everywhere. Indeed $p_y$ deforms with $T_y$, so precomposing the infinitesimal class of the twist by $p_y$ gives zero. But
+\[
+             \Ext^1_\E(T_y,T_y)\longrightarrow\Ext^1_\E(\Delta,T_y)
+\]
+is injective. Identify the source with $W$ by composing with $T_y$ and use naturality, together with vanishing of $\Ext^1(\Delta,R_y)\to W$ in \eqref{so:dim}. Thus the twists are constant up to isomorphism in characteristic zero. Write $T$ for this common twist.
+
+The arrows $p_y$ now give a map to $\bbP\Hom(\Delta,T)=\bbP^1$, since an identification of twists is unique up to scalar. This map is \'etale. Otherwise at a point with zero differential the corresponding fiber $R_y$ would have trivial first-order deformation. But its deformation has nonzero component $1\otimes\KS_y$ in $\Hom(y,y)\otimes\Ext^1(y,y)$ by K\"unneth, since the curve is an \'etale chart.
+
+There is a nonempty open $V_0\subset\bbP^1$ carrying a family $X$ inducing the arrows of the pencil. Here it suffices to shrink. First use an open of the chart on which the graded dimensions of maps from a generator are constant, and shrink its image so that the map is finite \'etale and surjective there. Over equal parameters the fibers of the arrows are isomorphic. Evaluating on the generator and decomposing into indecomposables shows that the two objects are isomorphic up to shift. The shift is zero by the fixed, nonempty finite dimension vector. On the reduced overlaps the families are therefore locally isomorphic, by the relative degree-zero Hom line and evaluation. The map descends to the rigidified space, and its scalar gerbe is neutral since the Brauer group of a smooth complex curve vanishes \cite{Br}. This gives $X$. The arrows agree with the parameters because the assertion is independent of scalar and holds after pullback to the chart.
+
+Distinct parameters give orthogonal objects. Indeed $T_y(y')\simeq y'$ for every pair from this curve. The arrow $p_y(y')$ is an equivalence or zero by simplicity. In the zero case its fiber would contain $y'$ as a summand of a sum of shifts of $y$, giving the same parameter. The reverse vanishing also follows by duality.
+
+Choose a point of $V_0$ as infinity and call its object $x_0$. Normalize the pencil on the remaining affine line by $q-tp_{x_0}$, taking $q$ at another point of $V_0$. Apply Proposition~\ref{so:chart} with $x_0$ and $e=1$ on $V_0-\{\infty\}$ with the identity cover. The volume of $\C$ gives a volume on the affine quotient by Lemma~\ref{so:changebase}. Its restriction is $\omega_X$ by the equivalence of Proposition~\ref{so:chart}, hence is nonzero. Indeed on a smooth curve a volume is a nowhere vanishing one-form, by dualizing the regular diagonal.
+
+The form is regular at infinity and has at most simple poles elsewhere by \eqref{so:omega}. There must be a finite pole since the projective line has no nonzero regular one-form. On an open neighborhood of this pole remove all other omitted parameters, and translate the pole to zero. The affine quotient now violates the first case of Lemma~\ref{so:near}.
+\end{proof}
+
+This proof uses the first pencil only on a dense open and at a parameter where the family is already known. In particular the determination of the full ordinary locus in \cite{Pen} is unnecessary here.
+\section{The orbit of a spherical object}\label{so:orbit}
+
+By Proposition~\ref{so:firstpencil} and \eqref{so:dim}, the map $W\to\Ext^1(x,x)$ is surjective. Let $H\subset B$ be the stabilizer of $x$ and put $Z=B/H$. This is the stabilizer of the point in the rigidified space. It is a closed smooth subgroup. Indeed the fiber is a locally closed subgroup of the algebraic group, hence closed, and we are in characteristic zero. Equivalently the condition is constructible by the isomorphism equations on local lifts, and a constructible subgroup is closed. The scheme stabilizer is smooth in characteristic zero. Its Lie algebra is the kernel of the orbit tangent map. Thus $Z$ is a smooth connected one-dimensional semiabelian group. It is an elliptic curve or $\Gm$.
+
+The orbit map descends to $Z$ in the rigidified space by the definition of the stabilizer. As before the scalar gerbe lifts over this smooth curve. Use a family $X$ with value $x$ at the identity and denote its values by $x_z$. At every point the Kodaira--Spencer map of this family is an isomorphism by translation. Distinct values are distinct up to shift. Indeed if $b x\simeq x[m]$ with $b\in B$ and $m\ne0$, the powers of $b$ give an unbounded set of shifts. The degrees of maps from a generator to this finite type family are uniformly bounded, which excludes this possibility.
+
+\begin{lemma}\label{so:orth}
+The twist $T=T_x$ fixes all the $x_z$ up to isomorphism. Distinct $x_z$ are mutually orthogonal. There is a homomorphism $\alpha\colon Z\to H$ such that
+\[
+                          T_{x_z}\simeq\alpha(z)T
+\]
+in the group of equivalences up to isomorphism, and $T$ centralizes $\alpha(Z)$.
+\end{lemma}
+\begin{proof}
+Conjugation by $T$ is an automorphism of $B$ and fixes $H$ pointwise by naturality of the twist. On $Z$ it fixes the origin and its differential is given by the action of $T$ on $\Ext^1(x,x)$. This action is the identity. Indeed $T$ preserves $\vol$ since $T_*=\id-(R_x)_*$ on Hochschild homology by additivity, and $R_x$ factors through $\Perf(\CC)$ with zero $\HH_1$. Additivity here follows also from the character of the evaluation sequence of kernels, paired with the input. The Serre trace is thus preserved on $\Ext^1(x,x)$ and identifies it with $\CC$. An automorphism of a connected commutative algebraic group with identity differential is the identity in characteristic zero, by applying the zero differential criterion to its difference from the identity. This proves the assertion on $Z$ and hence on the orbit.
+
+For $b\in B$ the expression $bTb^{-1}T^{-1}$ is a homomorphism in $b$ by commutativity of $B$. It is trivial on $H$ and has image in $H$ by the preceding computation. This gives $\alpha$ and the formula for the twists. Every element of $H$ fixes every $x_z$, again by commutativity. Thus each twist $T_{x_z}$ fixes the entire orbit. The evaluation argument in Proposition~\ref{so:firstpencil} gives orthogonality since distinct members are distinct up to shift.
+\end{proof}
+\section{The second pencil}\label{so:double}
+
+\begin{proposition}\label{so:tor}
+The orbit $Z$ cannot be multiplicative.
+\end{proposition}
+\begin{proof}
+Suppose $Z=\Gm$, with $x_1=x$. Then by Lemma~\ref{so:orth} we have
+\[
+             T_{x_z}T_{x_{z^{-1}}}\simeq T^2.
+\]
+Composing the two sections of these twists gives an arrow
+\[
+     q_z\colon\Delta\xrightarrow{p_{x_{z^{-1}}}}T_{x_{z^{-1}}}
+           \xrightarrow{p_{x_z}T_{x_{z^{-1}}}}T_{x_z}T_{x_{z^{-1}}}
+           \simeq T^2
+\]
+defined up to scalar. It is zero on $x_z,x_{z^{-1}}$ and invertible on all other orbit objects. When $z\ne z^{-1}$ this follows directly from orthogonality and $T_{x_a}x_b\simeq x_b$. When $z=z^{-1}$ the composite on that object has zero first map.
+
+The space $V_2=\Hom_\E(\Delta,T^2)$ has dimension two. Indeed it has dimension at most two by applying maps from $\Delta$ to $R_xT\to T\to T^2$ and using \eqref{so:dim}, Proposition~\ref{so:firstpencil} and $\dim\Ext^1(\Delta,R_x)=1$. The line of $p^2=q_1$ and the line of any $q_z$ with $z\ne1$ are distinct by their values on $x$.
+
+The map $z\mapsto[q_z]$ to $\bbP(V_2)$ is regular. The product of the families of twists is isomorphic locally to the constant family $T^2$, by the scalar gerbe of equivalences or the relative Hom line with evaluation. It is invariant under inversion. In fact the subspace of $V_2$ of sections vanishing on $x_z$ is a line, since $q_z$ vanishes there and a section $q_a$ with $a\notin\{z,z^{-1}\}$ is invertible there. This line contains $q_{z^{-1}}$ as well. Distinct inversion orbits give distinct lines. Thus the induced map
+\[
+                \bbA^1_h=\Gm/(z\sim z^{-1})\longrightarrow\bbP(V_2),
+                            \qquad h=z+z^{-1},
+\]
+is injective on closed points. Its extension to the projective line has degree one, since it is generically one-to-one in characteristic zero. The point $h=2$ corresponds to $[p^2]$. Consequently one may choose $q\in V_2$ such that
+\begin{equation}\label{so:square}
+               [q_z]=[q-tp^2],\qquad
+                 t=\frac1{z+z^{-1}-2}=\frac{z}{(1-z)^2}
+                            \quad(z\ne1).
+\end{equation}
+Here $q$ represents the point at $h=\infty$, with its scale fixed by the formula. It acts invertibly on $x$ since $p^2$ vanishes there.
+
+Over the open $U=\bbA^1_t-\{0,-1/4\}$ formula \eqref{so:square} gives the finite \'etale cover by $V=\Gm-\{1,-1\}$. The fiber of $q_z$ for $z\in V$ is $R_{x_z}\oplus R_{x_{z^{-1}}}$ with the two evaluations. Indeed the fiber sequence for a composite gives the first evaluation kernel and the second one composed with the first twist. Orthogonality identifies this latter kernel with the second evaluation kernel, and the two are orthogonal in $\E$ in every degree. The maps to $\Delta$ are the evaluations up to nonzero scalars, also seen by evaluating on the two orbit objects. Thus Proposition~\ref{so:chart} applies with $e=2$. The quotient by $x$ is smooth over $\CC$ and proper over the affine line, with volume restricting over $U$ to $\omega_X$ on $V$.
+
+The family $X$ exists on the entire multiplicative group. By \eqref{so:omega} and nondegeneracy over $V$, its form is
+\[
+                             c\,dz/z,\qquad c\in\CC^\times .
+\]
+Consider the \'etale change of parameter near zero
+\[
+                    t=\frac{v}{(1-v)^2}
+            \quad\text{on}\quad \bbA^1_v-\{1,-1\}.
+\]
+The derivative is $(1+v)/(1-v)^3$. Away from zero the cover splits into the two branches $z=v$ and $z=v^{-1}$, since these are the two distinct roots and their difference is invertible there. Thus after the indicated base change the chart is smooth over $\CC$ by Lemma~\ref{so:changebase}, proper over the new base and split off zero. Its volume restricts on the two branches to
+\[
+                               c\,dv/v,\qquad -c\,dv/v
+\]
+by functoriality of differentials. This contradicts the second case of Lemma~\ref{so:near}.
+\end{proof}
+\section{The elliptic orbit}
+
+\begin{proof}[Proof of Theorem~\ref{so:ec}]
+By Proposition~\ref{so:tor}, $Z$ is an elliptic curve. Integrate the orbit family to get the functor
+\[
+           \Phi\colon\Perf(Z)\to\C,\qquad
+                      M\longmapsto R\Gamma(Z,M\otimes X).
+\]
+It takes $k_z$ to $x_z$ and has both adjoints by smoothness and properness. On graded maps between distinct skyscrapers it is an isomorphism by Lemma~\ref{so:orth}. On degree-zero endomorphisms it takes the identity to the identity. On first extensions it induces the Kodaira--Spencer map, since the nonsplit extension defined by a first-order tangent is taken to the restriction of the family over the corresponding dual numbers, with the same extension sequence. This is an isomorphism by the orbit calculation. These are all the degrees.
+
+The unit $\id\to\Phi^R\Phi$ is therefore an equivalence on each skyscraper, as can be tested by mapping from all skyscrapers. These detect vanishing by duality and Nakayama's lemma. The cofiber of the unit is given by a perfect kernel on $Z\times Z$ by duality of $\Perf(Z)$. Its restriction to every fiber over the first factor vanishes, so the kernel vanishes. Thus $\Phi$ is fully faithful. The image is admissible and nonzero, and its two orthogonals agree since the Serre functor is $[1]$. Indecomposability gives essential surjectivity. The origin maps to $x$ by construction.
+\end{proof}
+
+\begin{corollary}
+Under the hypotheses of Theorem~\ref{so:ec}, $\C$ is geometric, and all its negative $K$-groups vanish after every field extension.
+\end{corollary}
+\begin{proof}
+Use the equivalence and regularity of the base change of the smooth projective curve.
+\end{proof}
+\section{Forms and finite actions}\label{so:forms}
+
+We now prove Theorem~\ref{so:formsTh}. First we record the passage to an arbitrary algebraically closed field of characteristic zero.
+
+\begin{lemma}\label{so:spread}
+Theorem~\ref{so:ec} holds over every algebraically closed field of characteristic zero.
+\end{lemma}
+\begin{proof}
+Let the field be $\Omega$. Descend the algebra of a generator to a finitely generated subfield by the theorem on rings of definition of smooth proper algebras \cite{To}. The object and the equivalence of the Serre bimodule with the shifted diagonal descend after enlarging the subfield, since both are data on perfect modules, and formation of the dual commutes with base change. Sphericality and the scalar degree-zero center hold after embedding the subfield in $\CC$, by flat base change for morphisms and the perfect diagonal. Here the scalar assertion over $\Omega$ uses \cite{BGW}.
+
+The complex elliptic curve and the equivalence given by Theorem~\ref{so:ec} spread over a nonempty base of finite type over the subfield. Indeed spread the pointed smooth projective curve, the perfect kernels in the two directions, the two equivalences of composites with the diagonals, and the specified isomorphism at the origin. Kernels with the curve factor are perfect modules on the curve with coefficients in the fixed algebra or its opposite. They and their maps spread by finite constructions and summands, or on a finite affine cover by descent for perfect complexes. Composition commutes with base change by proper perfect pushforward. Taking a closed point and embedding its finite residue extension in $\Omega$ gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{so:skys}
+Let $K/k$ be a finite Galois extension of characteristic-zero fields, $E/K$ an elliptic curve, and $S$ a finite group acting on $\Perf(E)$ by semilinear equivalences for a homomorphism to $\operatorname{Gal}(K/k)$. Each member of the action is of the form
+\[
+                              M\longmapsto h_*M\otimes L
+\]
+for a semilinear isomorphism $h$ of $E$ over $k$ and a line bundle $L$ on $E$.
+\end{lemma}
+\begin{proof}
+For $g\in S$ choose a lift of its field automorphism to $\bar k$. This gives a semilinear autoequivalence $F$ on the geometric curve. A power of $F$ is just a scalar automorphism over $K$ since the original action is finite. Thus the orbit of each geometric skyscraper up to isomorphism is finite. Indeed its point is defined over a finite extension of $K$.
+
+Fix a geometric skyscraper $P_0=\OO_p$. Write its successive translates as
+\[
+                           P_i=F^iP_0=M_i[s_i]
+\]
+with $M_i$ an indecomposable coherent sheaf and $s_0=0$. This description follows by splitting the cohomology of a perfect complex on the smooth curve, since second and higher extensions of coherent sheaves vanish. Each $M_i$ is a vector bundle or a torsion sheaf, by splitting off the torsion. A torsion one is a skyscraper since its degree-zero endomorphisms are scalar.
+
+If $M_1$ were a vector bundle there would be a nonzero graded map between $P_0$ and $P_1$. By Serre duality of dimension one, in one of the two directions there would be a nonzero map of degree $a\le0$. Choose that orientation of the finite cycle of translates. In this orientation all consecutive objects have such a map in degree $a$, by applying $F$ and its inverse. Along an oriented edge $i\to j$ this implies
+\[
+                          a+s_j-s_i\ge0 .
+\]
+Summing around the cycle forces $a=0$ and all shifts to be equal. Along the first edge out of $P_0$ a nonzero sheaf map from a skyscraper forces the target to be torsion. The same holds at every successive edge. This contradicts the occurrence of a vector bundle.
+
+Thus $F$ sends every skyscraper to a shifted skyscraper. The shift is constant since the transforms of the points form an algebraic family on the conjugate curve and the maps from the structure sheaf to each fiber have total dimension one. Their single degree is locally constant by semicontinuity. Iterating, a power of $F$ is scalar on the base, so the shift is zero.
+
+The perfect kernel of the semilinear equivalence over $K$ on the product of the conjugate curve and $E$ is therefore a family of skyscrapers. Such a family is a line bundle along a graph. Indeed it is a flat sheaf by the fiber criterion and its support is finite over the parameter curve by properness and quasi-finiteness. Pushforward gives a line, and the action of the finite algebra of the scheme-theoretic support on that line identifies the support with the base, by faithfulness and the unit. The inverse equivalence gives the inverse graph by the same argument. This proves the formula over $K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{so:formsTh}]
+By Lemma~\ref{so:spread} the geometric category is a finite orthogonal sum of categories of elliptic curves. Indeed the indecomposable factors are given by the primitive idempotents of the finite-dimensional degree-zero center. There is a finite Galois extension $K/k$ on which such a presentation exists, by descending the curves, perfect kernels and isomorphisms of composites through the union of finite extensions as in Lemma~\ref{so:spread}.
+
+Let $G$ be the given finite group. Taking $G$-invariants over $k$ is equivalent to taking invariants of the presentation over $K$ by $G\times\operatorname{Gal}(K/k)$ with its semilinear action. This uses Galois descent for perfect modules and commuting limits. The factors are permuted. Over each orbit one can restrict to a single component and take invariants by its stabilizer $S$. Indeed a compatible family over a transitive action groupoid is determined by its restriction to one object with its stabilizer. It suffices to treat $\Perf(E)$ as in Lemma~\ref{so:skys}.
+
+Write $F_g=(h_g)_*(-)\otimes L_g$ for this action. The multiplication comparisons identify $h_g h_j=h_{gj}$ and give compatible isomorphisms
+\[
+                           L_g\otimes (h_g)_*L_j\simeq L_{gj}.
+\]
+To see that the coherences are retained, use composition of the graph kernels. Their equivalences are exactly isomorphisms of the lines on a common graph, with discrete mapping spaces on equivalences since negative extensions vanish. For a fixed field automorphism one may use the conjugate product over $K$ throughout, since it is an open and closed part of the product over $k$ by separability.
+
+Take the induced object $V=\bigoplus_{g\in S}F_g\OO_E$. It is a vector bundle with coherent identifications $(h_g)_*V\otimes L_g\simeq V$. On the bundle $\pi\colon Y=\bbP_E(V)\to E$ of lines in $V$ this gives an ordinary $S$-action by $k$-scheme automorphisms $\widetilde h_g$. The induced formula for the tautological line is
+\[
+                   (\widetilde h_g)_*\OO_Y(-1)\otimes\pi^*L_g
+                                            \simeq\OO_Y(-1).
+\]
+It follows by dualizing that $M\mapsto\pi^*M\otimes\OO_Y(1)$ intertwines the given action with the ordinary action on $\Perf(Y)$. The comparisons satisfy the product law by the one for $V$ and the lines. The projective bundle functor is fully faithful by the projection formula and has both adjoints. These adjoints acquire the equivariance by adjunction. Taking invariants gives an admissible embedding
+\[
+                      \Perf(E)^{hS}\lhook\joinrel\longrightarrow
+                                     \Perf([Y/S]).
+\]
+The target is geometric by \cite[Theorem 6.6]{BLS}, since $Y$ is smooth projective over $k$ and $[Y/S]$ is a smooth proper Deligne--Mumford stack in characteristic zero. Taking the disjoint union of the ambient smooth projective schemes for the component orbits proves geometricity. Base change of the embedding and its adjoints gives vanishing of negative $K$-groups after arbitrary field extension, by regularity and additivity.
+\end{proof}
+\begin{thebibliography}{BGW}
+\bibitem[BLS]{BLS} D. Bergh, V. A. Lunts and O. M. Schn\"urer, \bibpaper{1601.04465}{Geometricity for derived categories of algebraic stacks}
+\bibitem[To]{To} B. To\"en, \href{https://doi.org/10.1112/blms/bdn043}{Bull. Lond. Math. Soc. \textbf{40} (2008), 642--650}, \arxiv{math/0611546}.
+\bibitem[BGW]{BGW} C. Brav, Y. Gao and Z. Wang, \bibpaper{2612.28036}{Calabi--Yau dimension and Hochschild traces}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[ST]{ST} P. Seidel and R. Thomas, \bibpaper{math/0001043}{Braid group actions on derived categories of coherent sheaves}
+\bibitem[Br]{Br} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/03RH}{\emph{Higher vanishing for the multiplicative group}}, Tag 03RH.
+\bibitem[Tr]{Tr} \emph{Traces in smooth proper categories}, preliminary manuscript 10.
+\bibitem[EC]{EC} \emph{Elliptic curves and Calabi--Yau categories of dimension one}, preliminary manuscript 28.
+\bibitem[Pen]{Pen} \emph{A pencil of spherical twists in dimension one}, preliminary manuscript 38.
+\bibitem[GR]{GR} \emph{Generic rank over the affine line and negative $K$-theory}, preliminary manuscript 39.
+\bibitem[LP]{LP} \emph{Excluding a logarithmic point}, preliminary manuscript 51.
+\end{thebibliography}
+\end{document}

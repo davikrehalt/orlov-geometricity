@@ -1,0 +1,456 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Hochschild traces and fields of definition}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\THH}{\mathrm{THH}}
+\newcommand{\Endf}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Ob}{\operatorname{ob}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\aq}{\overline{\QQ}}
+\newcommand{\bT}{\mathbb T}
+\newcommand{\KS}{\kappa}
+\newcommand{\dc}{\mathrm d}
+\title[Hochschild traces and fields of definition]{Hochschild traces and fields of definition}
+\hypersetup{pdftitle={Hochschild traces and fields of definition}}
+\date{}
+\thanks{Preliminary manuscript. We include the reduction of the trace comparison to connective algebras.}
+\begin{document}
+\begin{abstract}
+Over an algebraically closed field of characteristic zero, the least transcendence degree of a field of definition of a smooth projective connected variety of dimension at least three is the dimension of the kernel of evaluation of second Hochschild cohomology on vector bundles. We obtain the same formula on all objects of a smooth proper Calabi--Yau category in dimension at least three. The kernel consists of the Kodaira--Spencer classes of derivations of the ground field. The main calculation identifies the image of traces of positive extensions with the image of absolute Hochschild homology in relative Hochschild homology.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be an algebraically closed field of characteristic zero. Let $\C$ be a nonzero smooth proper $k$-linear stable $\infty$-category. All categories are small and idempotent-complete and functors are exact and linear over the indicated base. Write
+\[
+    \ev^j_{\C}\colon\HH^j(\C/k)\longrightarrow
+           \prod_{x\in\C}\Ext^j_{\C}(x,x),\qquad a\longmapsto (a_x)_x .
+\]
+Here $\HH^j$ consists of coherent natural transformations $\id\to\id[j]$ up to equivalence, and evaluation takes the class at each object separately. This is the characteristic morphism, with its target included in a product. For its relation with obstructions see Lowen \cite{Lo}.
+
+A field of definition is a subfield $F\subset k$ together with a smooth proper $F$-linear category whose scalar extension is equivalent to $\C$. For varieties we use isomorphisms after scalar extension. Let $\KS_\C$ assign to a derivation of $k$ the obstruction to extending the identity to an equivalence with the corresponding first-order variation of $\C$.
+
+\begin{mainthm}\label{af:field}
+There is a least algebraically closed field of definition $k_\C\subset k$. The sequence
+\[
+  0\longrightarrow\Der_{k_\C}(k,k)\longrightarrow\Der_{\QQ}(k,k)
+     \xrightarrow{\ \KS_\C\ }\HH^2(\C/k)
+     \xrightarrow{\ \ev^2_\C\ }\prod_{x\in\C}\Ext^2(x,x)
+\]
+is a complex exact at $\Der_{\QQ}(k,k)$. In particular
+\[
+      \min_{F}\trdeg_{\QQ} F
+            =\trdeg_{\QQ} k_\C=\rk\KS_\C\le\dim_k\ker\ev^2_\C .
+\]
+A fully faithful functor $\C\to\D$ implies $k_\C\subset k_\D$.
+\end{mainthm}
+
+\begin{mainthm}\label{af:evaluation}
+The complex in Theorem~\ref{af:field} is exact also at $\HH^2$ in each of the following cases.
+\begin{enumerate}
+\item $\C$ is indecomposable with Serre functor $[d]$ for $d\ge3$.
+\item $\C=\Perf(X)$ for a smooth projective connected $X$ of dimension $d\ge3$.
+\end{enumerate}
+In the second case one may restrict evaluation to vector bundles, and $k_\C$ is also the least algebraically closed field of definition of $X$.
+\end{mainthm}
+
+\noindent If $X$ in (ii) is defined over a number field, some vector bundle $V$ on $X$ gives an injection
+\[
+                  \HH^2(X/k)\longrightarrow\Ext^2_X(V,V).
+\]
+In general one can choose $V$ so that its kernel is precisely $\im\KS_{\Perf(X)}$. A finite direct sum suffices by finite dimensionality. Connectedness matters when different components can vary with the same parameter.
+
+We use the following trace calculation. Write $\HH_i=\pi_i\HH$ in homological indexing, so $f\colon x\to x[q]$ has trace in $\HH_{-q}$. The field in the next theorem need only have characteristic zero.
+
+\begin{mainthm}\label{af:trace}
+For a smooth proper category $\C$ and $q>0$ one has
+\[
+ \big\{\Tr_x(f)\mid x\in\C,\ f\in\Ext^q(x,x)\big\}
+   =\im\big(\HH_{-q}(\C/\QQ)\longrightarrow\HH_{-q}(\C/k)\big).
+\]
+In fact every class in the source is an absolute trace. For a smooth projective variety one may use only vector bundles and allow coefficients in any vector bundle $L$, taking $f\colon V\to V\otimes L[q]$.
+\end{mainthm}
+
+In the opposite range $q<0$ the trace vanishes by Brav--Gao--Wang \cite[Theorem 1.3]{BGW}. Degree zero is different. The argument for Theorem~\ref{af:trace} uses a split square-zero extension by a complex in homological degree $q-1$. Its first weight in relative $K_0$ accounts for the entire absolute group. The obstruction to passing from absolute to relative classes in the degree relevant to Theorem~\ref{af:evaluation} has dimension at most the transcendence degree of the field of definition.
+\section{Equivalences over a field}\label{af:arithmetic}
+
+Put $\aq=\{a\in k\mid a\text{ is algebraic over }\QQ\}$. A smooth proper category spreads to a smooth proper category $\A$ on a smooth integral affine scheme $S$ of finite type over $\aq$. Here $k$ contains $F=\aq(S)$ and $\A_k\simeq\C$ at the resulting point $s\in S(k)$. Indeed the category has a generator by compactness of the diagonal. Apply Toën's spreading theorem \cite[Corollary 8]{To} to its endomorphism algebra and shrink the base. We may start with any field of definition and do this inside its compositum with $\aq$. We can spread a finite number of perfect kernels, equivalences and identifications at the same time. This follows by finite construction and descent of retracts for perfect modules over a filtered colimit of algebras. The equations for inverse equivalences involve only finitely many such data.
+
+\subsection{The obstruction}
+
+Consider on $S_k$ the relative category of kernels from the constant category $\C$ to $\A_{S_k}$. This is $\C^\op\otimes_k\A_{S_k}$ by duality. Its stack of objects is derived locally algebraic and locally of finite presentation. At a kernel $P$ in the fiber at $s$ its relative tangent complex is $\End(P)[1]$, by \cite[Theorems 7.4 and 7.5]{HP}. We use the open substack $\E$ of equivalences near $P=\id$. Indeed a perfect kernel between smooth proper categories has left and right adjoints commuting with base change. Vanishing of the cones of the unit and counit is open, by testing on generators and using perfectness over the base. The same assertion applies over local Artin rings by Nakayama.
+
+The connecting map of the tangent triangle gives a linear map
+\[
+       T_s S_k \longrightarrow \Ext^2(\id,\id)=\HH^2(\C/k).
+\]
+Its value on a tangent vector is zero exactly when the equivalence lifts over that vector, with its specified reduction. Compose with restriction $\Der_{\QQ}(k,k)\to T_s S_k$ to define $\KS_\C$. This construction is functorial under pullback of the spread and under an identification of spreads. Two choices, including identifications at $s$, have a common refinement by spreading the comparison kernel. In particular the map is intrinsic. Equivalently $\KS_\C(v)$ is the obstruction to identifying the two extensions of $\C$ to $k[\epsilon]/(\epsilon^2)$ along the inclusion and along $a\mapsto a+\epsilon v(a)$, lifting the identity. Our signs use the varying category as target.
+
+\begin{lemma}\label{af:functor}
+Let $P\colon\C\to\D$ be any functor between smooth proper categories. For $v\in\Der_{\QQ}(k,k)$,
+\[
+                  \KS_\D(v)P=P\KS_\C(v)\quad\text{in }\Ext^2(P,P).
+\]
+\end{lemma}
+\begin{proof}
+Spread both categories and $P$ over a common $S$. In the relative category of kernels from constant $\C$ to varying $\D$ consider the point $P$. There are two maps to its stack of objects, from the equivalence stacks for $\C$ and $\D$ respectively. Compose on the left with the varying functor, or on the right with the constant one. Both send the distinguished identity to $P$. On relative tangents the induced maps are the two compositions in the statement. This follows also by representing the tangent of an object by self extensions and applying the exact functor to the extension. Naturality of the connecting map gives the equality.
+\end{proof}
+
+The case of $P\colon\Perf(k)\to\C$ gives $\ev^2_\C\KS_\C=0$. For $P$ fully faithful, left composition by $P$ is fully faithful on endofunctors of $\C$, so $\ker\KS_\D\subset\ker\KS_\C$.
+
+\subsection{Minimal transcendence degree}
+
+Choose a spread with $t=\dim S$ minimal. This is the minimum transcendence degree in Theorem~\ref{af:field}. At the generic point, take the constant source $\A_F$ over $S_F$ and the varying target $\A_{S_F}$. Its connecting map
+\begin{equation}\label{af:ksF}
+           \Der_{\aq}(F,F)\longrightarrow\HH^2(\A_F/F)
+\end{equation}
+base changes to the connecting map over $k$ by perfectness and base change for kernels and relative tangents.
+
+\begin{lemma}\label{af:min}
+The map \eqref{af:ksF} is injective.
+\end{lemma}
+\begin{proof}
+Suppose $0\ne v$ is in its kernel. We obtain an equivalence between the two scalar extensions along the maps $a\mapsto a$ and $a\mapsto a+\epsilon v(a)$ out of $F$, reducing to the identity. For each $n\ge1$ put
+\[
+     R_n=F[\epsilon_1,\ldots,\epsilon_n]/(\epsilon_1^2,\ldots,\epsilon_n^2),
+     \qquad
+     \sigma_j=\exp\big((\epsilon_1+\cdots+\epsilon_j)v\big)
+                  \colon F\longrightarrow R_n .
+\]
+Here $\sigma_0$ is the inclusion. Base change the first-order equivalence by sending the coefficients through $\sigma_{j-1}$ and $\epsilon$ to $\epsilon_j$. The second scalar map becomes $\sigma_j$, by the Leibniz rule and commutation of the exponentials. Composition gives an equivalence from the constant category to the one defined by $\sigma_n$. It still reduces to the identity.
+
+After extending $R_n$ to $k$ by its constant inclusion of $F$, we obtain points of the equivalence stack $\E$ reducing to $(s,\id)$. Take a smooth affine chart $U$ of finite type over $k$ at this point of the classical truncation and choose $u\in U(k)$ above it. Each point over the local Artin thickening lifts through $u$ by smoothness. Here one can use an atlas of a locally geometric higher stack. The lifting assertion follows successively for square-zero thickenings by infinitesimal smoothness, since an étale cover of a local Artin ring with algebraically closed residue field has a section. No compatibility between different $n$ is needed.
+
+Take $f\in\OO(S)$ with $v(f)\ne0$. The function $f-f(s)$ on $U$ has nonzero $n$th power on the indicated thickening for every $n$, since
+\[
+              \big(\sigma_n(f)-f\big)^n
+                     =n!\,v(f)^n\epsilon_1\cdots\epsilon_n .
+\]
+It cannot be nilpotent in $\OO_{U,u}$. Thus $f\colon U\to\bbA^1_k$ is dominant. Indeed if its image were finite, near $u$ the underlying map would have constant value $f(s)$. The image contains an open set by constructibility, hence contains a value $c\in\aq$. Choose a $k$-point above $c$. Its image in $S$ lies in $f=c$, a proper closed subset defined over $\aq$, and its category is equivalent over $k$ to $\C$. Taking the residue field of the image in $S$ contradicts the minimality of $t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{af:field}]
+Derivations $F\to k$ extend to $k$ since the characteristic is zero. By Lemma~\ref{af:min}, $\ker\KS_\C=\Der_F(k,k)$ and $\rk\KS_\C=t$. The common constants in $k$ of the derivations in this kernel are the relative algebraic closure of $F$ in $k$. Indeed a transcendental element can be included in a transcendence basis. Thus
+\begin{equation}\label{af:constants}
+          k_\C=\big\{a\in k\mid v(a)=0\text{ for all }v\in\ker\KS_\C\big\}
+\end{equation}
+is an algebraically closed field of definition. For any field of definition $F'$ we have $\Der_{F'}(k,k)\subset\ker\KS_\C$, by the description via scalar extension. This proves minimality among algebraically closed fields. The remaining assertions follow from Lemma~\ref{af:functor}.
+\end{proof}
+
+\begin{corollary}\label{af:tensor}
+For nonzero smooth proper categories, $k_{\C\otimes_k\D}$ is the algebraic closure in $k$ of $k_\C k_\D$. The same holds for the orthogonal sum.
+\end{corollary}
+\begin{proof}
+The indicated field suffices in both cases. For the tensor product take $P(x)=x\boxtimes y$ with $0\ne y\in\D$. On endomorphisms of the identity left composition with $P$ is tensoring by $1_y$ by the kernel description. It is injective on cohomology. Lemma~\ref{af:functor} and \eqref{af:constants} imply $k_\C\subset k_{\C\otimes\D}$. Interchange the factors. For the sum use the two fully faithful inclusions.
+\end{proof}
+\section{A square-zero extension}\label{af:square}
+
+We work over an arbitrary characteristic-zero field $k$. For this section set $H(\T)=\HH(\T/\QQ)$. Write $\T[D]=\T\otimes_{\QQ}\Perf(D)$, where
+\[
+                     D=\QQ\oplus\QQ[q-1]\epsilon,\qquad q\ge1,
+                     \qquad \epsilon^2=0 .
+\]
+The notation $\epsilon$ denotes the generator in degree $q-1$. For a functor $E$ to spectra let $E(\T[D],\T)$ be the fiber for the augmentation. It is a direct summand by the unit section.
+
+\subsection{The trace comparison}
+
+\begin{lemma}\label{af:dgm}
+For $\T$ smooth proper over $k$, cyclotomic trace induces an equivalence
+\[
+             K(\T[D],\T)\ \simeq\
+                H(\T[D],\T)^{h\bT},\qquad \bT=S^1 ,
+\]
+where $K$ is nonconnective algebraic $K$-theory. The comparison also holds for the perfect category of a connective $\QQ$-algebra.
+\end{lemma}
+
+\begin{proof}
+On rational categories $\THH$ is absolute Hochschild homology. The finite-group Tate terms vanish, so $\TC$ is given by circle homotopy fixed points \cite{NS}. For a connective algebra $A$ apply Dundas--Goodwillie--McCarthy \cite[Theorem 1.1.1]{Ra} to $A\otimes_\QQ D\to A$. It is surjective on $\pi_0$ with square-zero kernel. For nonconnective $K$ one uses also that negative groups of connective algebras are computed on $\pi_0$ and invariant under nilpotent quotients there.
+
+The fiber of the comparison is localizing, since all operations in the comparison preserve exact sequences. We explain the application of Levy--Sosnilo \cite[Theorem 3.11 and Corollary 3.17]{LS}. It suffices to exhibit a $c$-structure of finite width. Their resolution then reduces by successive Verdier sequences to bounded weighted categories with a generator in the weight heart, hence to perfect categories of connective algebras. All the constructions preserve $\QQ$-linearity, as the middle terms are stable full subcategories of Ind-categories and the subsequent terms are quotients. This uses no continuity for circle fixed points.
+
+Choose a generator $g$ and use the pre-$c$-structure given by the finite-limit, extension and retract closure of $g$. In the weight structure on $\Ind(\T)$ the part of weights $\ge0$ consists of the $x$ for which $\Map(g,x)$ is connective. Indeed orthogonality is tested on the negative shifts of $g$. Boundedness on compact objects follows by checking $g$, since $\End(g)$ is bounded below, say $(-b)$-connective with $b\ge0$.
+
+By smoothness the identity bimodule is obtained by sums, extensions and retracts from finitely many shifts of $\Map(g,-)\otimes_k g$, say by $j\ge-a$ with $a\ge0$. This follows by moving shifts to the terms in a finite construction of the diagonal. Write $V$ for the finite-sum, extension and retract closure of $g[j]$ for $j\ge-a$. If $\Map(g,x)$ is connective, evaluating that construction gives $x\in\Ind(V)$, since a connective $k$-complex is a sum of nonnegative shifts of $k$. Here $\Ind(V)$ inside $\Ind(\T)$ is closed under extensions. For an extension with quotient in $V$ the boundary factors through a suspended finite stage by compactness, and one takes the filtered colimit of the resulting extensions. For a general quotient pull back along its stages. Retracts are included by telescopes. Every member of $V$ has weights $\ge-a-b$, so every transition in this presentation kills weights $\le-a-b-1$. This gives width at most $a+b$ by \cite[Definition 3.4]{LS}.
+\end{proof}
+
+\subsection{The boundary and its trace}
+
+For an exact functor $r\colon\B\to\T$ and a natural transformation $\eta\colon r\to Gr[q]$ with $G$ an endofunctor of $\T$, there is a map
+\begin{equation}\label{af:insert}
+         H(\B)\longrightarrow H(\T;G)[q].
+\end{equation}
+In the coend for the trace, send the mapping complexes by $r$ and then compose with $\eta$ at the output. This is a bimodule map followed by change of category, so is natural in the data. On the class of $P\in\B$ it gives $\Tr_{rP}(\eta_P)$, since the Hochschild Chern character of $P$ is represented by its identity. This also describes its composite with $K$ via the forgetful map from circle fixed points, by naturality of trace for the functor selecting $P$ and the unit calculation.
+
+Take $r\colon\T[D]\to\T$ to be reduction and $G=\id$. Write $u$ for restriction of scalars. The augmentation triangle of $D$-modules gives a triangle of functors
+\[
+                  r[q-1]\longrightarrow u\longrightarrow r
+                           \xrightarrow{\ \partial\ } r[q].
+\]
+In particular $\partial$ is defined on every perfect object. Denote the map \eqref{af:insert} by $b$ in this case.
+
+\begin{lemma}\label{af:weight}
+The composite
+\[
+        H(\T[D],\T)^{h\bT}\longrightarrow H(\T[D])
+                     \xrightarrow{\ b\ } H(\T)[q]
+\]
+is an equivalence on the direct summand of weight one, where weight counts occurrences of $\epsilon$.
+\end{lemma}
+
+\begin{proof}
+By the cyclic bar and Künneth the source before fixed points is $H(\T)$ tensored with the positive weights of $H(D)$. Weight one is split off equivariantly since the cyclic operators preserve the number of occurrences. The transformation defining $b$ is external product with the boundary for $D$, so it suffices first to compute the coefficient functional $H(D)\to\QQ[q]$.
+
+For reduction from $D$ to $\QQ$, the insertion factors as
+\[
+   \HH(D/\QQ)\ \longrightarrow\ \HH(D/\QQ;\QQ)
+       =\QQ\otimes_D\QQ\ \xrightarrow{\ \partial\ }\ \QQ[q].
+\]
+The first arrow augments the coefficient slot. The second is adjoint to the boundary $\QQ\to\QQ[q]$ for the extension by the augmentation ideal. In the normalized two-sided bar the length-one term is $\QQ[q]$ and this boundary pairs to $1$ with $1[\epsilon]1$, up to the suspension sign. Indeed lift $1$ to $1\in D$ and act by $\epsilon$. The resulting element of the kernel is its generator. Equivalently the first differential of the free bar resolution sends the generator $[\epsilon]$ to $\epsilon$. Thus the functional on weight one is projection to the class $1[\epsilon]$ in degree $q$.
+
+The cyclic object with one occurrence of $\epsilon$ is free on $\epsilon$ in cyclic degree zero. In simplicial degree $j$ it has $j+1$ possible positions, cyclically permuted. Its realization is $\QQ[\bT][q-1]$ with translation, where $\QQ[\bT]$ denotes chains on the circle. The class $1[\epsilon]$ is the fundamental class in the shifted complex. For any complex $W$ with circle action the map
+\[
+    (W\otimes\QQ[\bT])^{h\bT}\longrightarrow
+                      W\otimes\QQ[\bT]\longrightarrow W[1]
+\]
+induced by the fundamental-class projection is an equivalence. Indeed the pairing on $\QQ[\bT]$ given by multiplication followed by this projection identifies the regular module with the shifted coinduced module, as is seen on $1$ and the fundamental class. For the diagonal action untwist by $(w,z)\mapsto(z^{-1}w,z)$ on the induced object. Equivalently the adjoint of the projection to the coinduced object is the translated projection and is an equivalence by that same pairing. Take $W=H(\T)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{af:trace} for categories]
+Lemmas~\ref{af:dgm} and \ref{af:weight} give a surjection
+\[
+           K_0(\C[D],\C)\longrightarrow \HH_{-q}(\C/\QQ).
+\]
+Its extension to $K_0(\C[D])$ sends $[P]$ to $\Tr_{rP}(\partial_P)$ by \eqref{af:insert}. A difference of two traces is a single trace by direct sum and negation of one map. This proves the absolute assertion. Every relative trace is the image of its absolute trace under change of scalars. This proves the equality.
+\end{proof}
+\section{Coefficients on a variety}\label{af:var}
+
+Let $X$ be smooth projective over $k$ and $L$ a vector bundle. Use $\HH(X/K;L)$ for the Hochschild complex over $K\subset k$ with coefficients in tensor product by $L$. With $\Delta$ the diagonal over $K$ it is
+\begin{equation}\label{af:delta}
+          R\Gamma(X,L\otimes\Delta^*\Delta_*\OO_X).
+\end{equation}
+Indeed in quasi-coherent complexes the duality for $X$ has unit $\Delta_*\OO_X$ and pairing $R\Gamma\Delta^*$ by the kernel formula \cite[Theorem 1.2]{BFN}. Tensor product by $L$ acts in one factor. This computes the coend on perfect objects by compact generation. In particular the complex with coefficients satisfies Zariski descent, including for $K=\QQ$. A restriction of opens induces the usual restriction on \eqref{af:delta}, as follows also by localizing the coend.
+
+Consider the relative affine scheme
+\[
+                Y=\Spec_X\big(\OO_X\oplus L[q-1]\big)
+\]
+with square-zero multiplication on the second summand. Reduction $r$ to $X$ and restriction of scalars $u$ preserve perfect objects and fit in a triangle
+\[
+          (L\otimes r)[q-1]\longrightarrow u\longrightarrow r
+                       \xrightarrow{\ \partial_L\ } (L\otimes r)[q].
+\]
+
+\begin{proposition}\label{af:coeff}
+Every element of $\HH_{-q}(X/\QQ;L)$, $q>0$, is the absolute trace of a map $V\to V\otimes L[q]$ for a vector bundle $V$ on $X$.
+\end{proposition}
+\begin{proof}
+The comparison $K(Y,X)\simeq\HH(Y,X;\QQ)^{h\bT}$, with the right hand side denoting relative absolute Hochschild homology with circle fixed points, holds on affines by the connective case of Lemma~\ref{af:dgm} with the same proof for a vector of generators. It holds globally by Zariski descent for localizing invariants and passage to limits. For $K$ see \cite[Corollary 2.14]{Kh}. More explicitly for two quasi-compact opens covering a scheme, the kernels of restriction to the first open and from the second open to the overlap are equivalent by excision for perfect complexes with support. Both restrictions are localizations up to retracts. This gives the required cartesian square.
+
+All arrows in
+\[
+       \HH(Y,X;\QQ)^{h\bT}\longrightarrow\HH(Y/\QQ)
+               \xrightarrow{\ b_L\ }\HH(X/\QQ;L)[q]
+\]
+are compatible with restriction, using \eqref{af:insert} for $\partial_L$. Weight one is a summand locally and globally. For instance form the cyclic bar on affines with weight given by occurrences of the square-zero module, then take descent. The composite is an equivalence on this summand. To check this we may trivialize $L$. The weight-one cyclic object is then the sum of the corresponding objects for the basis lines, and projection to a basis line gives exactly Lemma~\ref{af:weight}. This proves surjectivity from $K_0(Y)$.
+
+Finally $K_0(Y)$ is generated by vector bundles. To see this, let $P$ be perfect of homological Tor-amplitude $[a,b]$. If $a=b$ it is a shifted vector bundle, by lifting local bases from the discrete truncation and applying Nakayama. For $a<b$ choose a map
+\[
+                       \OO_Y(-m)^{\oplus r}[a]\longrightarrow P
+\]
+surjective on $\pi_a$, using an ample bundle on $X$. Indeed $P$ has finitely many coherent homotopy sheaves over $X$ since $\OO_Y$ does, so Serre vanishing for large $m$ lifts generating sections of $\pi_a P(m)$ to such a map. Its cofiber has amplitude $[a+1,b]$, as one sees after tensoring with residue fields. This proves the assertion by induction. Each generator contributes the trace of the boundary on its reduction, which is a vector bundle on $X$. Direct sums and negation conclude.
+\end{proof}
+
+The map to relative coefficients takes absolute traces to the corresponding relative ones. Proposition~\ref{af:coeff} therefore proves the remaining assertion of Theorem~\ref{af:trace}, also for vector bundle coefficients. No splitting of an absolute cotangent sequence over the whole variety is used.
+\section{Evaluation in degree two}\label{af:degree}
+
+\subsection{Fields for varieties}
+
+First we compare fields of definition for a smooth projective variety $X$ and its category, with no bound on dimension. We use the following infinitesimal fact.
+
+\begin{lemma}\label{af:graph}
+Let $R$ be the dual numbers over a field. If $X_1,X_2$ are smooth projective over $R$ with identified special fibers, a perfect kernel on $X_1\times_R X_2$ reducing to the diagonal sheaf induces an isomorphism of the two schemes lifting that identification, up to a line bundle in the kernel.
+\end{lemma}
+\begin{proof}
+By the fiberwise criterion for flatness of a complex, the kernel is a sheaf flat over $R$. In this case the assertion follows directly by tensoring the triangle for the square-zero ideal of $R$ with the kernel. The two outer terms are copies of its reduction, and multiplication by the generator of the ideal identifies the quotient with the subobject. Its scheme-theoretic support is proper and quasi-finite over $X_1$, hence finite. The pushforward is a line bundle, by reduction and flatness. The finite algebra of the support acts faithfully on it and thus embeds into $\OO_{X_1}$ as a unital $\OO_{X_1}$-algebra. It equals $\OO_{X_1}$. The same argument applies to the other projection, proving the assertion.
+\end{proof}
+
+\begin{proposition}\label{af:Xfield}
+The field $k_{\Perf(X)}$ is the least algebraically closed field of definition of $X$.
+\end{proposition}
+\begin{proof}
+Choose a smooth projective spread of $X$ of minimum transcendence degree. If a derivation of its function field is killed by the map \eqref{af:ksF} for the category, the resulting equivalence is a kernel as in Lemma~\ref{af:graph}. Thus one has a first-order isomorphism of varieties lifting the identity. Repeat Lemma~\ref{af:min} with the relative isomorphism scheme in place of $\E$. It is locally of finite type, being the open of graphs of isomorphisms in the relative Hilbert scheme. This again gives injectivity. Formula \eqref{af:constants} identifies $k_{\Perf(X)}$ with the relative algebraic closure of the chosen field in $k$. In particular it defines $X$, and every field defining $X$ defines its category.
+\end{proof}
+
+\subsection{The trace pairing}
+
+Write $S$ for the Serre functor of $\C$, and set $G=S[-d]$. In case (i) of Theorem~\ref{af:evaluation} we choose an identification $G\simeq\id$, and in case (ii) $G$ is tensor product by $\omega_X$. Serre duality in the coend gives
+\begin{equation}\label{af:dual}
+            \HH_{j-d}(\C/k;G)^\vee
+             =\Hom^0(G,S[j-d])=\HH^j(\C/k).
+\end{equation}
+Here $\Hom^0$ is the space of degree-zero classes of natural transformations. In fact dualizing the coend of $\Map(x,Gx)$ gives the end of $\Map(Gx,Sx)$. Under this pairing the transpose of evaluation at $x$ sends $f\colon x\to Gx[d-j]$ to its trace. Indeed the contraction with $a\in\HH^j$ is the Serre trace of $a$ evaluated at $x$ and paired with $f$. Thus the annihilator of the traces from any collection of objects is the kernel of evaluation on that collection.
+
+In both cases $\HH^{<0}(\C/k)=0$ and $\HH^0(\C/k)=k$. For (i) use \cite[Theorem 1.1 and Corollary 2.7]{BGW} and indecomposability, since a nontrivial idempotent in degree zero splits the identity functor. For (ii) use the self extensions of the ordinary diagonal sheaf, whose endomorphisms are global functions on $X$.
+
+\subsection{The two lowest degrees}
+
+Take a minimum field $F$ as in Section~\ref{af:arithmetic}, finitely generated over $\aq$ of transcendence degree $t$. In case (ii) take a variety over $F$, by Proposition~\ref{af:Xfield}. Write $\B$ for the category over $F$ and $G_0$ for the identity in (i), or tensor product by the canonical line in (ii). Set
+\[
+    R=\HH(F/\QQ),\qquad
+    M=\HH(\B/\QQ;G_0),\qquad N=\HH(\B/F;G_0).
+\]
+We have $N=M\otimes_R F$. This is the change of base for the monoidal Hochschild construction \cite[Corollary 6.11 and Remark 6.12]{HSS}. In the untwisted case it follows by taking the cyclic bar over the two bases. In case (ii) it holds on affines by the same calculation after trivializing the line and passes to a finite Zariski cover by exactness. In particular the natural map $M\to N$ is the augmentation on the $R$-factor.
+
+The complex $M$ is bounded below. In case (i) it is perfect over $R$ by monoidality and dualizability of $\B$ over $F$. In case (ii) this follows from \eqref{af:delta} by the finite cover and connectivity on affines. By base change to $k$ and \eqref{af:dual}, $N$ is $(-d)$-connective with $\pi_{-d}N$ of dimension one over $F$. The algebra $R$ is connective with $\pi_0R=F$, so tensoring with $F$ preserves the lowest nonzero group of a bounded below module. Hence $M$ has the same lower bound and lowest group.
+
+Let $J=\fib(R\to F)$. This is $1$-connective and $\pi_1 J=\Omega^1_{F/\QQ}$. In the triangle
+\[
+                  M\otimes_R J\longrightarrow M\longrightarrow N
+\]
+the first term is $(1-d)$-connective and its lowest possible group is
+\[
+               \pi_{-d} N\otimes_F\Omega^1_{F/\QQ},
+\]
+of dimension $t$. The long exact sequence gives
+\begin{equation}\label{af:bound}
+  \dim_F\coker(\pi_{j-d}M\longrightarrow\pi_{j-d}N)
+      \ \begin{cases}
+           =0 & (j\le1),\\
+           \le t & (j=2).
+        \end{cases}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{af:evaluation}]
+For $j=2$ take $q=d-2>0$. The image in \eqref{af:bound} consists of relative traces by Theorem~\ref{af:trace}. Their scalar extensions are relative traces over $k$, of vector bundles in case (ii). Their span therefore has codimension at most $t$. By \eqref{af:dual} the kernel of evaluation has dimension at most $t$. It contains the $t$-dimensional subspace $\im\KS_\C$ by Theorem~\ref{af:field}. This proves equality.
+\end{proof}
+
+\begin{corollary}\label{af:others}
+For $j<d$ with $j\le1$, evaluation is injective under either hypothesis, allowing any $d>0$. If the category descends to $\aq$, evaluation is injective for every $j<d$. For varieties one may again restrict to vector bundles.
+\end{corollary}
+\begin{proof}
+For the first assertion use the other line of \eqref{af:bound}. For the second, over $\aq$ the map $R\to\aq$ is an equivalence since $\aq$ is ind-étale over $\QQ$. Now apply Theorem~\ref{af:trace} and extend scalars as before.
+\end{proof}
+\section{Two examples}
+
+\subsection{An arithmetic surface}
+Let $X$ be a complex projective K3 surface of Picard rank $\rho$. For $\Perf(X)$ the pairing \eqref{af:dual} in degree two uses $\HH_0(X)$. The traces of endomorphisms span exactly the span of Chern characters. Indeed a degree-zero endomorphism splits by generalized eigenvalues, using properness and idempotent completeness, and the nilpotent parts have zero trace by \cite[Theorem 1.3]{BGW}. The ordinary Chern characters span a space of dimension $\rho+2$ under the Hochschild--Kostant--Rosenberg isomorphism \cite[Theorem 4.5]{Ca}. Rank and degree of a zero-cycle contribute the two outer coordinates, and divisors span the middle part by the first Chern class. All such classes are spanned by vector bundles by resolution. Since $\dim\HH_0(X)=22$, this gives
+\[
+              \dim\ker\ev^2_{\Perf(X)}=20-\rho .
+\]
+Take a quartic defined over $\QQ$ of geometric Picard rank one as in \cite[Theorem 1.1]{vL}. The kernel has dimension $19$ and the field of definition has transcendence degree zero.
+
+Let $E$ be an elliptic curve defined over $\QQ$. Pull the $19$-dimensional subspace back to $\HH^2(X\times E)$ by exterior product with the identity. It acts by zero on all exterior products of objects. Nevertheless a single vector bundle on $X\times E$ detects the entire subspace by Theorem~\ref{af:evaluation}. In particular vanishing of evaluation on a set of generators need not persist under cones.
+
+\subsection{A product with parameters}
+Take elliptic curves $E_1,\ldots,E_d$ over $k$, with $d\ge3$, and put $X=\prod_i E_i$. The least algebraically closed field of definition of $E_i$ is the algebraic closure in $k$ of $\QQ(j(E_i))$, by the classification by the $j$-invariant. Proposition~\ref{af:Xfield} and Corollary~\ref{af:tensor} give
+\[
+       \dim\ker\ev^2_{\Perf(X)}
+              =\trdeg_{\QQ}\QQ\big(j(E_1),\ldots,j(E_d)\big).
+\]
+The same equality holds on vector bundles. In particular repeating a single elliptic curve of transcendental $j$-invariant gives a one-dimensional kernel for every $d\ge3$.
+\begin{thebibliography}{BGW}
+\bibitem[BFN]{BFN} D. Ben-Zvi, J. Francis and D. Nadler, \bibpaper{0805.0157}{Integral transforms and Drinfeld centers in derived algebraic geometry}
+\bibitem[BGW]{BGW} C. Brav, Y. Gao and Z. Wang, \bibpaper{2612.28036}{Calabi--Yau dimension and Hochschild traces}
+\bibitem[Ca]{Ca} A. Căldăraru, \bibpaper{math/0308080}{The Mukai pairing, II. The Hochschild--Kostant--Rosenberg isomorphism}
+\bibitem[HP]{HP} J. Hotchkiss and A. Perry, \bibpaper{2405.03315}{The period-index conjecture for abelian threefolds and Donaldson--Thomas theory}
+\bibitem[HSS]{HSS} M. Hoyois, S. Scherotzke and N. Sibilla, \bibpaper{1511.03589}{Higher traces, noncommutative motives, and the categorified Chern character}
+\bibitem[Kh]{Kh} A. A. Khan, \bibpaper{2012.07130}{$K$-theory and $G$-theory of derived algebraic stacks}
+\bibitem[LS]{LS} I. Levy and V. Sosnilo, \bibpaper{2509.14774}{$c$-structures and trace methods beyond connective rings}
+\bibitem[Lo]{Lo} W. Lowen, \bibpaper{0707.2602}{Hochschild cohomology, the characteristic morphism and derived deformations}
+\bibitem[NS]{NS} T. Nikolaus and P. Scholze, \bibpaper{1707.01799}{On topological cyclic homology}
+\bibitem[Ra]{Ra} S. Raskin, \bibpaper{1807.06709}{On the Dundas--Goodwillie--McCarthy theorem}
+\bibitem[To]{To} B. Toën, \href{https://www.math.univ-toulouse.fr/~btoen/defdgalg.pdf}{Bull. Lond. Math. Soc. \textbf{40} (2008), 642--650}, doi 10.1112/blms/bdn043.
+\bibitem[vL]{vL} R. van Luijk, \bibpaper{math/0506416}{K3 surfaces with Picard number one and infinitely many rational points}
+\end{thebibliography}
+\end{document}

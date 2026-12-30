@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Projectors modulo compact objects}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\lf}{\mathrm{lf}}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\K}{\mathrm K}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\prad}{\operatorname{rad}}
+\title{Projectors modulo compact objects\\ and negative algebraic $K$-theory}
+\hypersetup{pdftitle={Projectors modulo compact objects and negative algebraic K-theory}}
+\thanks{Preliminary manuscript.}
+\date{}
+\begin{document}
+\begin{abstract}
+Let a proper linear category be generated, up to summands, by cones of maps between finite sums of shifts of one object. If the cohomology algebra of this generator is syzygy-finite after forgetting its grading, all negative algebraic $K$-groups vanish. This applies in particular to monomial algebras. For the first negative group it suffices to have gradability of a syzygy of each periodic module that occurs. We also give a criterion using an algebra on a finite interval of degrees. Two facts about projectors are used. A locally finite summand of a sum of compact objects splits into compact objects, and projectors on sums of compact objects lift from the quotient by compacts.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Work over a field $k$. Categories are idempotent-complete $k$-linear stable $\infty$-categories. Let $\C$ be small and proper, and suppose there exists $G\in\C$ such that
+\begin{equation}\label{pj:two}
+ \text{every object of $\C$ is a summand of a cofiber of a map in
+ $\add\{G[j]\mid j\in\ZZ\}$.}
+\end{equation}
+Here $\add$ allows finite sums and summands. This is generation in two steps. Put
+\[
+                       R=H^*\Map_\C(G,G).
+\]
+All gradings are cohomological, and we use right modules. A finite-dimensional algebra is \emph{syzygy-finite} if, for some $a\ge0$, the $a$-th syzygies of finite-dimensional modules all belong to $\add W$ for one finite-dimensional module $W$. One may always include the projectives in $\add W$, so the choice of resolutions does not matter.
+
+\begin{mainthm}\label{pj:main}
+Assume \eqref{pj:two}. If the underlying ungraded algebra of $R$ is syzygy-finite, then
+\[
+                           K_i(\C)=0\qquad (i<0).
+\]
+The conclusion persists over separably generated field extensions and their filtered unions. In particular, over a perfect field it persists after any extension.
+\end{mainthm}
+
+The hypotheses apply to a monomial $R$ by the second syzygy theorem of Zimmermann Huisgen \cite[Theorem~1]{HZ}, applied to the opposite algebra. For radical square zero the first syzygies in minimal resolutions are already semisimple. There is no restriction on the degrees of the arrows or on the higher operations. The condition on the time of generation concerns the \emph{same} generator. Without it every smooth proper category embeds as a component of one with a radical-square-zero presentation \cite[\S11]{Int}.
+
+The result uses the suspension by complexes finite in each degree from \cite{FA}. We give the details needed here. A second suspension, by the algebraic Calkin category of vector spaces, gives a different test in \S\ref{pj:finite}. In that test we use a two-term resolution up to summands of the diagonal. More generally, the number of inputs in the test is the length of the resolution minus one.
+\section{Two splitting lemmas}
+
+Call $Y\in\Ind(\C)$ locally finite if $H^j\Map(D,Y)$ is finite-dimensional for every $D\in\C$ and all $j$. It suffices to test on a generator.
+
+\begin{lemma}\label{pj:finitepart}
+Suppose $Y$ is locally finite and, for each $D\in\C$, there are maps
+\[
+                     Y\xrightarrow{u}K\xrightarrow{v}Y,\qquad K\in\C,
+\]
+such that $vu$ acts invertibly on $H^0\Map(D,Y)$. Then for each $D$ there is a compact summand of $Y$ inducing an isomorphism on $H^0\Map(D,-)$. If $\C$ has a generator, $Y$ is a direct sum of compact objects.
+\end{lemma}
+\begin{proof}
+Apply the Fitting decomposition to $uv$ on $K$. It exists by finite dimensionality of $H^0\End(K)$ and splitting of idempotents. Write $K'$ for the summand where $uv$ is invertible. The map $K'\to Y$ induced by $v$ has a retraction, given by $u$, projection to $K'$ and the inverse of $uv$ there. On testing by $D$, its image contains the image of $(vu)^{n+1}=v(uv)^nu$ for large $n$, which suffices.
+
+The hypothesis passes to summands, after replacing $u$ at each test by a linear combination of the maps $u(vu)^a$ so that the product acts as the identity there. Such a polynomial exists by finite dimensionality. Enumerate the shifts of a generator and successively split off compact summands detecting the next test on the remainder. The map from the sum of the resulting summands to $Y$ induces an isomorphism on every test, by compactness, so is an equivalence.
+\end{proof}
+
+In particular this applies to a locally finite summand of any sum of compact objects. Indeed the inclusion, after precomposition with a basis of maps from $D$, factors through a finite subsum.
+
+\begin{lemma}\label{pj:quot}
+Let $\C\subset\D\subset\Ind(\C)$ be full stable subcategories with $\D$ closed under summands, and $q\colon\D\to(\D/\C)^\natural$ the quotient followed by idempotent completion. Suppose $L=\bigoplus_i K_i$ in $\Ind(\C)$ belongs to $\D$, with $K_i\in\C$. Then for every $X\in\D$ the map
+\[
+                  H^0\Map(X,L)\longrightarrow H^0\Map(qX,qL)
+\]
+is surjective. Every summand of $qL$ lifts to a summand of $L$.
+\end{lemma}
+\begin{proof}
+Represent a map by $X\to L'\leftarrow L$, where the fiber $K$ of the second arrow is compact. Its map to $L$ factors through a finite subsum. Projection onto the complementary sum therefore extends over $L'$. Composing with the inclusion of that sum gives $L'\to L$ which inverts the denominator in the quotient.
+
+Lift a projector to an endomorphism $x$ of $L$ in degree zero. Its error $x^2-x$ factors through a compact object, by the description of zero morphisms by roofs. Every endomorphism $ba$ factoring through a compact is algebraic over $k$, since $(ba)^{n+1}=b(ab)^na$ and the powers of $ab$ are linearly dependent. Hence $x$ itself is algebraic. There is a polynomial $p$ with $p(0)=0$, $p(1)=1$ and $p(x)^2=p(x)$. Indeed multiply an annihilating polynomial by $t(t-1)$ and prescribe one on its $(t-1)$-primary factor and zero on the others. Now $p(x)$ lifts the given projector and splits in $\D$.
+\end{proof}
+\section{A cone determined by a graded module}
+
+Let $\VV\subset\operatorname{Mod}_k$ consist of complexes with finite-dimensional cohomology in each degree. We recall two facts of \cite[\S\S2--3]{FA}. Write $\C_{\lf}$ for the full subcategory of locally finite objects in $\Ind(\C)$.
+
+\begin{proposition}\label{pj:lf}
+Under \eqref{pj:two} one has
+\[
+       \C_{\lf}\simeq\C\otimes_k\VV,\qquad
+       K(\C_{\lf})\simeq\Sigma K(\C).
+\]
+Every locally finite sum of compact objects has zero class in $K_0(\C_{\lf})$.
+\end{proposition}
+\begin{proof}
+On pure tensors use the external tensor product in $\Ind(\C)$. Full faithfulness follows on the generators by compactness of the objects of $\C$ and perfection of their mapping complexes. Indeed maps between $A\otimes V$ and $B\otimes W$ are $\Map(A,B)\otimes\Map_k(V,W)$. Their image consists of locally finite objects.
+
+Call a map a ghost if it vanishes on $H^*\Map(G,-)$. Any composite of two ghosts vanishes on precomposition with any compact object by \eqref{pj:two}, factoring the first composite across the quotient in a two-term filtration. With locally finite target $Y$, this detects the zero map. In fact write the source as a filtered colimit of compact objects $D_i$. Then
+\[
+ \Map(\operatorname{colim}D_i,Y)\simeq
+                \big(\operatorname{colim}\Map(D_i,Y)^\vee\big)^\vee,
+\]
+by degreewise biduality over the field. Taking $H^0$ gives the ordinary inverse limit, since vector space duality is exact.
+
+Put $QY=G\otimes\Map(G,Y)$ and $TY=\cofib(QY\to Y)$. These preserve local finiteness, and $Y\to TY$ is a ghost. Thus each locally finite $Y$ is a summand of
+\[
+                      F(Y)=\fib(Y\to T^2Y),
+\]
+an extension of $QTY$ by $QY$. This gives essential surjectivity.
+
+Let $\VV_+,\VV_-$ denote the halves bounded below and above respectively. The inclusion induces $\VV_+/\Perf(k)\simeq\VV/\VV_-$, since complexes split into their two tails and maps from the first half to the second factor through perfect complexes. For full faithfulness one refines the denominators by factoring their maps to the cofibers in this fashion. Tensor with $\C$ and apply localization. The two halves have zero $K$-theory by the functors $\bigoplus_{j\ge0} [\pm 2j]$ and additivity. This gives the suspension.
+
+Finally, let $b\ge1$ bound the absolute degrees of $R$. In a locally finite sum of compacts discard finitely many terms so that the remaining sum $Z$ has $H^*\Map(G,Z)$ zero in $[-5b,5b]$. The discarded sum has zero class by summing its successive even shifts in one direction. In $F(Z)$ the coefficients of $QZ$ and $QTZ$ then have degrees of absolute value greater than $3b$. The terms split by sign and all maps in degrees $0,\pm1$ between opposite signs vanish, by the formula for maps of pure tensors. Thus $F(Z)$ splits by sign. Between its two factors the degree-zero maps vanish in both directions by the exact sequences. The summand $Z$ therefore splits as well, each part bounded on one side when tested on $G$. The corresponding sum of even shifts kills its class.
+\end{proof}
+
+For $Y\in\C_{\lf}$ let $M_Y=H^*\Map(G,Y)$. Write $\bar R=R/k\cdot1$ (we may suppose $G\ne0$). For a degreewise finite graded module $M$, use the cofiber
+\begin{equation}\label{pj:cone}
+ B(M)=\cofib\big(G\otimes\bar R\otimes M
+                 \xrightarrow{\ d\ }G\otimes M\big),
+\end{equation}
+where the two actions enter with opposite signs, permuting factors with the tensor sign. Their difference descends through the scalar identity. Graded spaces in this formula are split complexes. The map is specified in degree zero by its entries from shifts of $G$. In particular it uses only the graded module maps. The first two terms of the normalized evaluation bar give
+\[
+               F(Y)\simeq B(M_Y),\qquad
+               M_{TY}\simeq(\Omega M_Y)[1],
+\]
+where $\Omega M=\ker(M\otimes_k R\to M)$. Indeed the counit is surjective on applying $H^*\Map(G,-)$, and its kernel as a graded vector space is $M_Y\otimes\bar R$. Under this identification the attaching map $QTY[-1]\to QY$ is the difference in \eqref{pj:cone}. The same formulas work for arbitrary $Y\in\Ind(\C)$.
+
+\begin{proposition}\label{pj:omega}
+Suppose \eqref{pj:two} holds. If $M_Y$ is a direct sum of finite-dimensional modules after forgetting its grading, then $Y$ is a direct sum of compact objects. If this hypothesis holds for $\Omega^a M_Y$ for some $a\ge0$, then $[Y]=0$ in $K_0(\C_{\lf})$.
+\end{proposition}
+\begin{proof}
+We can make the decomposition graded. On any given finite set of homogeneous vectors choose a finite-rank ungraded module endomorphism fixing the set. Its degree-zero component is still linear over $R$, fixes the set and has finite rank, as its image lies in the span of the homogeneous components of a basis of the old image. A finite-rank endomorphism is algebraic, so its invertible part is a finite-dimensional graded summand containing the set. The approximation by finite-rank endomorphisms passes to the complement by inclusion and projection. Exhausting a countable homogeneous basis therefore gives a graded direct sum decomposition.
+
+Now \eqref{pj:cone} expresses $F(Y)$ as a sum of compact objects. Apply Lemma~\ref{pj:finitepart} to the summand $Y$. For the last assertion use $T^aY$ instead. Its class equals $[Y]$ since all the $QT^i Y$ are locally finite sums of compact objects. Apply Proposition~\ref{pj:lf}.
+\end{proof}
+\section{Syzygies and scalar extension}
+
+\begin{lemma}\label{pj:filtered}
+If a finite-dimensional algebra $R$ is syzygy-finite at order $a$, the $a$-th syzygy in the free bar resolution of any right module is a direct sum of finite-dimensional modules.
+\end{lemma}
+\begin{proof}
+Include $R$ in $\add W$ as in the introduction. The syzygy in question commutes with filtered colimits by exactness, so it is a filtered colimit of modules from $\add W$. The functor $\Hom_R(W,-)$ takes it to a flat module over $\End_R(W)$ and the evaluation map back is an isomorphism. Both assertions follow from finite presentation of $W$ and evaluation on $\add W$. Over a finite-dimensional algebra every flat module is a sum of finite projectives. Indeed lift its semisimple top by a sum of indecomposable projectives. The map is surjective by nilpotence of the radical and its kernel has zero top by flatness, hence is zero. Evaluating gives the claim.
+\end{proof}
+
+\begin{lemma}\label{pj:spread}
+Both \eqref{pj:two} and syzygy-finiteness at fixed order persist under separably generated extension and filtered unions of such extensions.
+\end{lemma}
+\begin{proof}
+Under a finite separable extension every object is a retract of the scalar extension of its restriction, by the separability idempotent. Restriction preserves compacts, as can be checked on the scalar-extended generator. The same retraction works on modules. Scalar extension takes a finite projective resolution segment to such a segment. Uniqueness of syzygies up to projectives gives the assertion for $W$ extended by scalars, including the regular module.
+
+Next suppose that $K$ is the function field of a smooth integral affine scheme $S/k$. Each nonempty open has a closed point with finite separable residue field, by an étale chart to affine space and density of separable points there. For an object of $\C_K$, spread out the finite construction, including a projector, to a nonempty open. This is possible by using perfect modules over the algebra of $G$ and commutation of maps between finite constructions with filtered scalar extension. Mapping complexes in this family are perfect over the base and commute with base change, by properness and the same finite constructions.
+
+For the spread-out object $X$, the map $X\to T^2X$ vanishes at all such separable closed points. Its generic vanishing follows by shrinking so that cohomology of the mapping complex is locally free and commutes with base change. The generic fiber of $F(X)$ is a cone as in \eqref{pj:cone}, which proves \eqref{pj:two}. To treat a finite module over $R_K$, spread out the matrices and take its $a$-th bar syzygy $U$. Membership in $\add W$ is the condition that the identity belongs to the image of
+\[
+                 \Hom_R(U,W)\otimes\Hom_R(W,U)\to\End_R(U),
+\]
+with coefficients extended to the base. This too is a linear test after shrinking to constant ranks. Finally all objects and finite modules descend along filtered unions of fields.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pj:main}]
+Lemmas~\ref{pj:filtered} and~\ref{pj:spread} and Propositions~\ref{pj:lf} and~\ref{pj:omega} give $K_{-1}=0$, including after adjoining any finite list of independent variables. Multiplication by $[t]$ gives a split injection
+\[
+                K_i(\C)\longrightarrow K_{i+1}(\C_{k(t)}).
+\]
+Apply the localization boundary at zero followed by restriction of scalars on the supported category. This last functor preserves compacts since the support category is generated over $\C$ by the residue field. Compatibility with exterior products reduces the composite to the index of $t$, which is one up to sign. Iteration proves the claim.
+\end{proof}
+
+\begin{corollary}\label{pj:gradable}
+For \eqref{pj:two}, fix any positive even $m$. If $K_{-1}(\C)\ne0$, there is a finite $\ZZ/m$-graded right $R$-module none of whose syzygies, including order zero, admits a refinement of the grading to $\ZZ$.
+\end{corollary}
+\begin{proof}
+Represent a nonzero class by a perfect object over $\C$ with an invertible periodicity of degree $m$, then forget periodicity, as in \cite[\S5]{FA}. This gives $Y\in\C_{\lf}$ with $M_Y$ the unfolding of a finite periodic module $N$. Concretely the unfolding in degree $i$ uses $N_{i\bmod m}$ and retains the action of each homogeneous element. The free bar syzygies commute with unfolding. A refinement at order $a$ would make the unfolded syzygy a direct sum of the shifts by multiples of $m$ of one finite graded module, contradicting Proposition~\ref{pj:omega}. One may use minimal syzygies as well when the additional periodic projectives in the bar syzygies are gradable. In general their unfoldings are summands of sums of shifts of $R$, so still admit the finite-rank approximations in the proof of that proposition.
+\end{proof}
+\section{A finite interval of degrees}\label{pj:finite}
+
+Suppose now that $\C$ is smooth proper. Put $\cB=D^b(\operatorname{Vect}_{\le\aleph_0}(k))$ and $\calQ=\cB/\Perf(k)$. Thus $\calQ$ is the bounded derived category of countable-dimensional vector spaces modulo finite-dimensional ones. It is split on graded objects, with maps computed modulo finite rank, by splitting complexes and inverting maps with finite-dimensional kernel and cokernel. We recall the suspension of \cite[Theorem~A and \S2]{Cu}. Write $\C(\D)=\Fun_k(\C^\op,\D)$. There is a localization sequence
+\[
+            \C\longrightarrow\C(\cB)\xrightarrow{q}\C(\calQ),
+              \qquad K_0(\C(\calQ))=K_{-1}(\C).
+\]
+Indeed $\C(\D)=\C\otimes_k\D$ by duality, and $\cB$ has countable sums of copies of each object. Also $\C(\cB)$ is a full subcategory of $\Ind(\C)$, so Lemma~\ref{pj:quot} applies.
+
+Let $T$ again denote the cone of evaluation on $G$, and assume $\one_\C\to T^{d+1}$ is null as a natural transformation. The same bound holds for the evaluation on $G$ in the opposite category. To see this, take the fiber $F_{d+1}$ on $\C$, an interval of the bar with $d+1$ layers of copies of $G\otimes\Map(G,-)$ with perfect coefficients. The diagonal is a summand. Exchange the two factors in $\C^\op\otimes\C$ to get such a presentation of the opposite diagonal. Each layer is killed by a single evaluation cone map, so the composite kills the diagonal by the triangle rule.
+
+\begin{proposition}\label{pj:low}
+Let $Y\in\C(\calQ)$ and choose strictly unital operations on the graded maps of $G$ by transfer. Suppose the components with at most $d$ inputs of the action on $Y(G)$ can be presented, modulo finite rank, as a direct sum of actions through arity $d$ on finite-dimensional graded spaces. The total sum must be countable and supported in a bounded interval. Then $Y$ lifts to $\C(\cB)$ and its class is zero.
+\end{proposition}
+\begin{proof}
+Precompose $Y$ with the bar interval of the opposite category just described. The resulting functor contains $Y$ as a summand. Its filtered presentation only uses the components of the action through arity $d$. Indeed the bar has a triangular twisting matrix which lowers length strictly. Applying the functor to the output objects inserts at most $d$ such entries in a row, composing the coefficient maps. The equations for the new twisting matrix are the sums of the functor equations with these insertions. This is the filtered-object calculation in \cite[Lemma~2.1]{FD}. Applying it in each finite summand of the assumed presentation produces compact objects of $\C$, since their layers are finite sums of shifts of the representable. Their direct sum belongs to $\C(\cB)$ by the uniform bound on the degrees and the finite number of layers. Its reduction gives precisely the filtered presentation above. Apply Lemma~\ref{pj:quot} and the vanishing of $K(\C(\cB))$.
+\end{proof}
+
+Here is a version using only ordinary algebras. Suppose $d=1$. Choose $b\ge0$ with $R^j=0$ for $j>b$. Write $I=\{1,\ldots,b\}$, and denote by $R_I$ the finite-dimensional algebra of graded modules supported on $I$. Explicitly use vertices $i\in I$, with arrows acting by elements of $R^p$ from $i$ to $i+p$. Impose linearity, units, and all multiplication laws with a composite through a missing vertex taken to be zero. These relations reduce every path to a single arrow or zero.
+
+\begin{mainthm}\label{pj:band}
+If $d=1$ and $R_I$ has finite representation type, then $K_i(\C)=0$ for $i<0$. In particular when $b=1$ it suffices that $R^0$ have finite representation type.
+\end{mainthm}
+\begin{proof}
+Every class in $K_{-1}(\C)$ has a representative $Y$ with $Y(G)$ supported in $I$ by \cite[Theorem~A]{Cu}, expressed in cohomological degrees. If $I$ is empty the representative vanishes. Otherwise the graded action in the quotient is a representation of $R_I$. It lifts to an ordinary representation. Indeed choose linear lifts on the sum of the vertex spaces, retaining the vertices. The sum $D$ of the images of the multiplication errors is finite-dimensional. The span of the translates of $D$ by the lifted actions contains $D$, is finite-dimensional and is invariant, by the defining error equation. Divide it out. The module obtained is a direct sum of finite-dimensional modules by Lemma~\ref{pj:filtered} with $a=0$. Proposition~\ref{pj:low} applies and proves the first negative vanishing.
+
+Finite representation type persists over the rational extensions by the module argument of Lemma~\ref{pj:spread}, and the interval algebra commutes with these extensions. The section of the diagonal persists by scalar extension. Conclude as in Theorem~\ref{pj:main}.
+\end{proof}
+
+The interval condition concerns one finite-dimensional algebra which may be much smaller than $R$. Neither test proves the general vanishing assertion for categories of diagonal dimension one.
+\begin{thebibliography}{HZ}
+\bibitem[Cu]{Cu} \emph{Cuts and the first negative $K$-group of a smooth proper category}, companion manuscript, preliminary version.
+\bibitem[FA]{FA} \emph{The first negative $K$-group and finite approximation in an additive category}, companion manuscript, preliminary version.
+\bibitem[FD]{FD} \emph{Finite determination by the diagonal}, companion manuscript, preliminary version.
+\bibitem[HZ]{HZ} N. Heinschel and B. Huisgen-Zimmermann, \href{https://web.math.ucsb.edu/~birge/stacks\#page=4}{\emph{Stacks of algebras and their homology}}, Theorem~1.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\end{thebibliography}
+\end{document}

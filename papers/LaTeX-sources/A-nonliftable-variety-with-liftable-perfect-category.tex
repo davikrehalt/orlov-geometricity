@@ -1,0 +1,455 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{A nonliftable variety with liftable perfect category}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\et}{\textup{ét}}
+\newcommand{\ob}{\operatorname{ob}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\tc}{\widetilde C}
+\newcommand{\td}{\widetilde D}
+\newcommand{\J}{\operatorname{Jac}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ST}{\operatorname{ST}}
+\newcommand{\de}{\partial}
+\title[A nonliftable variety with liftable perfect category]{A nonliftable variety with liftable perfect category}
+\hypersetup{pdftitle={A nonliftable variety with liftable perfect category}}
+\date{}
+\thanks{Preliminary manuscript. The proof is independent of the other manuscripts.}
+\begin{document}
+\begin{abstract}
+We construct in characteristic two a smooth projective variety $X$ which has no lift to the second Witt vectors, although its perfect category lifts. In fact it is equivalent to the twisted perfect category of a liftable abelian scheme over a product of curves, with a Brauer class that also lifts. In particular $\Perf(X)$ occurs as a semiorthogonal component of the special fiber of a smooth projective scheme over the second Witt vectors. The construction uses an ordinary curve of genus four and a nonzero second differential for the dual abelian scheme.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be an algebraically closed field of characteristic two and put $W=W_2(k)$. Lifts of smooth schemes are flat lifts of finite presentation, necessarily smooth. A lift of a $k$-linear stable $\infty$-category is a smooth proper $W$-linear stable category with the prescribed special fiber.
+
+\begin{mainthm}\label{fo:main}
+There exist smooth projective connected varieties $X,Y$ of dimension eighteen over $k$ and a class $\alpha\in\Br(Y)[2]$ such that
+\begin{enumerate}
+\item $X$ has no lift to $W$,
+\item the pair $(Y,\alpha)$ has a smooth projective lift to $W$, with lifted Brauer class killed by four,
+\item there is a $k$-linear equivalence
+\[
+                             \Perf(X)\simeq\Perf(Y,\alpha).
+\]
+\end{enumerate}
+In particular $\Perf(X)$ lifts to $W$ and is admissible in $\Perf(Z_k)$ for a smooth projective $W$-scheme $Z$.
+\end{mainthm}
+
+For classical schemes in odd characteristic, Moore \cite[Theorem B]{Mo} proves that liftability across a square-zero extension agrees with liftability of the category of quasi-coherent complexes. See also the account of work of Kurama and Perry there, and Kurama \cite{Ku} on twisted categories. Theorem~\ref{fo:main} shows that the characteristic restriction matters even over a field and for a lift of the category by geometric means. The right side of (iii) is twisted. The question of invariance between two untwisted derived-equivalent varieties is distinct.
+
+Here is the construction. The base is a product $S=C\times D$ of curves. We take an abelian scheme $A/S$ which becomes constant on a finite étale cover, its dual $Y$ and an $A$-torsor $X$. For each lift of $S$, the obstruction to lifting the torsor has four components of the form
+\[
+                  \beta\boxtimes \ell_{\td}(N_i)
+                          \in H^2(S,\Lie A_i).
+\]
+Here $\beta$ comes from a pair of integral involutions and $\ell_{\td}(N_i)$ measures the failure of a line bundle of order two on $D$ to retain that order. The four classes cannot vanish simultaneously for any lift $\td$. This also obstructs lifting the total space $X$. For one choice of $\td$, all four components belong to the image of the differential
+\[
+               H^0(S,R^2q_*\OO_Y)\longrightarrow H^2(S,R^1q_*\OO_Y),
+                     \qquad q\colon Y\to S .
+\]
+This is precisely what will allow the Brauer class to lift.
+\section{Four line bundles on a curve}\label{fo:curve}
+
+For a smooth projective connected curve $D/k$ and $N\in\Pic(D)[2]$, choose a lift $\widetilde N$ to a given smooth lift $\td/W$. Such a lift exists by vanishing of $H^2(D,\OO_D)$. Write
+\begin{equation}\label{fo:ell}
+       \ell_{\td}(N)=[\widetilde N^{\otimes2}]
+           \in\ker(\Pic(\td)\to\Pic(D))=H^1(D,\OO_D).
+\end{equation}
+We use $1+2\OO_{\td}=\OO_D$ by multiplication by two on lifts. The kernel is killed by two and units on $D$ lift, so this class is independent of the choice. It vanishes precisely when an order-dividing-two lift exists.
+
+\begin{proposition}\label{fo:prep}
+There is an ordinary nonhyperelliptic curve $D$ of genus four with an $\ff$-basis $N_1,\ldots,N_4$ of $\J(D)[2](k)$ satisfying the following assertions.
+\begin{enumerate}
+\item For every lift $\td$, at least one $\ell_{\td}(N_i)$ is nonzero.
+\item For one lift $\td_0$, each $\ell_{\td_0}(N_i)$ is a scalar multiple of a class in the image of $H^1_{\et}(D,\ff)\to H^1(D,\OO_D)$.
+\end{enumerate}
+\end{proposition}
+
+The genus-four input is the failure of the canonical lift of an ordinary Jacobian modulo four to lie in the Jacobian locus. Dwork and Ogus \cite{DO} prove the corresponding assertion for odd primes. We give the argument at two in \S\ref{fo:quadric}. We first discuss the linear algebra of the lifts.
+
+\subsection{Coordinates at an ordinary Jacobian}
+
+Let $J=\J(D)$, for the moment of genus $m$. Choose a $\ZZ_2$-basis of the étale Tate module, reducing to the chosen basis $N_i$. We use the same basis on the dual via the principal polarization. Serre--Tate theory \cite[Theorem 2.1 and \S3]{Ka} gives formal coordinates $q_{ij}=q_{ji}$ with origin $q_{ij}=1$ on the deformation space of the principally polarized variety. Over $W$ write
+\[
+                       q_{ij}=1+2M_{ij},\qquad M_{ij}\in k .
+\]
+The canonical lift has $M=0$. We recall the two identifications we use.
+
+First, the $j$-th dual Tate vector gives a character of the multiplicative formal group of the deformation. These characters have differentials forming a basis of invariant differentials of $J$ on the special fiber. Write $v_j$ for the dual basis of $\Lie J=H^1(D,\OO_D)$. For the Jacobian of a lifted curve, the defining pairing for the parameters gives
+\begin{equation}\label{fo:rows}
+                         \ell_{\td}(N_i)=\sum_j M_{ij} v_j .
+\end{equation}
+Indeed, in the Serre--Tate pairing one lifts the point of order $2^n$ of the Tate vector, multiplies by $2^n$ and applies the formal character. Here $n=1$ suffices since the formal kernel is killed by two. Using line bundles for points of the lifted Jacobian gives \eqref{fo:ell}.
+
+Second, the vectors $v_j$ are fixed by Frobenius on $H^1(D,\OO_D)$. One way to see this is to pull the invariant differentials back by an Abel map. They are fixed by Cartier since on the completed group they are logarithmic differentials of formal characters. Indeed one may check at the completion at a point of the curve translated to the origin, where the Cartier operator has its power series formula. Serre duality pairs Frobenius with Cartier, so the dual basis is fixed. By the Artin--Schreier sequence these vectors come from $H^1_{\et}(D,\ff)$.
+
+\subsection{Variation of the matrix}
+
+The lifts of $D$ form a torsor under $H^1(D,T_D)$. The differential of the map to principally polarized Jacobians is dual to
+\begin{equation}\label{fo:mult}
+                 \Sym^2 H^0(D,\Omega^1_D)\longrightarrow
+                                      H^0(D,(\Omega^1_D)^{\otimes2})
+\end{equation}
+given by multiplication. This description holds also at two, with symmetric bilinear forms as the tangent space dual to the symmetric square. For recall, the tangent map to the deformations of the underlying abelian variety is cup product and contraction with one-forms. Indeed lift an Abel map by choosing a lifting of its basepoint. Naturality of the Kodaira--Spencer class gives the equality after pullback, and the Abel map induces isomorphisms on invariant one-forms and on $H^1(\OO)$. Pair with a second one-form by Serre duality. This gives multiplication and proves the assertion. The basis of Serre--Tate cotangent vectors corresponds to the products of the invariant forms above by \cite[Theorem 3.7.1]{Ka}.
+
+For $D$ nonhyperelliptic of genus four the kernel of \eqref{fo:mult} is the line of the canonical quadric. In fact the canonical curve is a complete intersection of a quadric and a cubic in $\bbP^3$. Thus the matrices for all lifts form an affine hyperplane in the ten-dimensional space of symmetric matrices. Here one uses functoriality of the torsors of lifts under a square-zero extension, so differences are measured by the tangent map just described. This statement uses ordinary tangent spaces to the two deformation functors.
+
+Suppose $D$ has no lift with canonical polarized Jacobian. The hyperplane misses zero. Some vector in the elementary basis of symmetric matrices is then transverse to its direction. A scalar multiple of that basis vector belongs to the hyperplane. Each row has at most one nonzero entry, so \eqref{fo:rows} proves Proposition~\ref{fo:prep} for this $D$.
+\section{The canonical quadric at two}\label{fo:quadric}
+
+\begin{lemma}\label{fo:failure}
+Some ordinary nonhyperelliptic curve of genus four over $k$ has no lift to $W$ whose marked polarized Jacobian is the canonical lift.
+\end{lemma}
+\begin{proof}
+Suppose every such curve has a lift of this kind. Work étale locally on the smooth moduli of such curves over $W$. Write $T$ for a smooth chart carrying the universal curve and use the Frobenius twist of the chart for the target. The map $j$ to the moduli of principally polarized abelian varieties is unramified here by \eqref{fo:mult}. One can work throughout with markings at the points considered, or impose a prime-to-two full level to use schemes.
+
+On the ordinary abelian moduli in mixed characteristic modulo four there is the quotient map $\Phi$ by the canonical multiplicative part of the two-torsion. The subgroup exists in families since the étale quotient of the ordinary two-torsion lifts uniquely over the nilpotent ideal. The multiplicative kernel is maximal isotropic, so the quotient has the induced principal polarization, with pullback twice the original one. Equivalently this can be checked on the completed ordinary deformation spaces. The quotient reduces to relative Frobenius on moduli. On completed spaces, using corresponding bases of the two étale Tate modules at $J$ and $J^{(2)}$,
+\begin{equation}\label{fo:phi}
+                           \Phi^*q'_{ij}=q_{ij}^2
+\end{equation}
+by \cite[Lemma 4.1.2]{Ka}. If levels are used, transport them along the isogeny with the corresponding change of pairing. In particular the image of every $W$-point is the canonical lift of its image modulo two.
+
+We claim that locally $\Phi j$ factors through the Jacobian map of the target chart over $W$, lifting the Frobenius factorization modulo two. Indeed first lift the relative Frobenius of the chart locally to a map $F$ using smoothness. Compare $\Phi j$ with $j'F$ through their canonical identification modulo two. The difference is a section of the pullback of the tangent bundle of the abelian moduli on the special fiber. At every closed point this section is in the image of $dj'$ by the hypothesis and \eqref{fo:phi}. To see this, lift the point to $W$ by smoothness. The canonical target lift is a marked Jacobian by assumption, hence differs from the chosen target Jacobian by an element of the image of the curve tangent space. Since $dj'$ is a subbundle inclusion and the special fiber is reduced, the difference is in that subbundle. Changing $F$ by its preimage gives the claimed equality over $W$.
+
+The differentials of $\Phi$ and $F$ vanish modulo two. Divide their differentials by two and reduce, which is well defined on the locally free cotangent bundles. By the factorization, the divided pullback for $\Phi$ must take the conormal line of the target Jacobian map into the source conormal line. By \eqref{fo:phi} it takes $d\log q'_{ij}$ to $d\log q_{ij}$. The invariant differential frames at $J^{(2)}$ are the Frobenius transports of the source frames. Thus if $(a_{ij})_{i\le j}$ are the coefficients of the canonical quadric in the frame at a curve, $(a_{ij}^2)$ is proportional to $(a_{ij})$. This says that the projective point of the quadric is defined over $\ff$ in this frame.
+
+This is impossible in a connected ordinary family passing from a singular canonical quadric to a smooth one. Indeed the frames modulo two exist étale locally in families. They are obtained from the bases of the étale quotient of the two-torsion by duality with the multiplicative subgroup, hence vary algebraically after finite étale base change. On a connected chart the quadric point would be constant, as the set of $\ff$-points is finite.
+
+For existence of the family one can use the degeneration in \cite[proof of Theorem 3.3]{DO}. Here are the details at two. Intersect two planes with three other planes in general position in $\bbP^3$, taking the first union as quadric and the second as cubic. The six lines form a nodal curve of arithmetic genus four with rational components. Frobenius on $H^1(\OO)$ is bijective by the normalization sequence and the incidence graph. In the family of complete intersections this remains true on an open neighborhood by cohomology and base change. Deform the two planes to a quadric cone, for instance $x_0 x_1+t x_2^2=0$, and take a general cubic avoiding its vertex. Smoothness follows by Bertini on the smooth locus, and the ordinary open meets this locus. Finally deform this cone to a smooth quadric keeping the intersection smooth and ordinary. The quadrics of these canonical embeddings have different singularity types. This proves the contradiction.
+\end{proof}
+
+Together with \S\ref{fo:curve} this proves Proposition~\ref{fo:prep}.
+\section{Order two in a family of elliptic curves}\label{fo:order}
+
+Let $E/k$ be an ordinary elliptic curve with a chosen basis of its Lie algebra. Write $\widetilde E/W$ for the canonical lift, so
+\[
+                       \widetilde E[2]\simeq\mu_2\oplus\ZZ/2 .
+\]
+Let $\chi$ be an étale double cover of $D$, possibly split. Twist $E$ over $D$ by inversion along $\chi$, writing $E_\chi$ for the resulting elliptic scheme. For every $\td$ we have the corresponding lift $\widetilde E_\chi$ using the unique lift of the cover. Inversion acts trivially on the two-torsion, even upstairs. The Lie algebra of $E_\chi$ is the trivial line.
+
+Let $N\in\Pic(D)[2]$ and choose a trivialization of its square. Its torsor of compatible frames is a $\mu_2$-torsor for the flat topology. Extend the structure group along $\mu_2\to E_\chi$ to obtain an $E_\chi$-torsor $P$ with a specified trivialization of $2P$. Here addition denotes contracted sum. Since $E_\chi$ is smooth, the resulting torsor is étale locally trivial.
+
+\begin{lemma}\label{fo:orderlift}
+The torsor $P$ admits a lift $\widetilde P$ under $\widetilde E_\chi$. The class of $2\widetilde P$, with the specified trivialization on the special fiber, in $H^1(D,\Lie E_\chi)$ is a fixed nonzero scalar times $\ell_{\td}(N)$. The scalar is independent of $\chi$, $\td$ and $N$.
+\end{lemma}
+\begin{proof}
+The first assertion follows from the exact sequence of étale sheaves on the common site of the lift and the special fiber
+\[
+                 0\to\Lie E_\chi\longrightarrow\widetilde E_\chi
+                                         \longrightarrow E_\chi\to0
+\]
+and the dimension of $D$. Changing the lift with its marking adds a class in $H^1(D,\Lie E_\chi)$, which is killed by two, so the second class is well defined.
+
+We give the comparison of the two classes, keeping the trivializations. For a smooth commutative group $U$ on the lift, consider the complex $[U\xrightarrow{2}U]$ in degrees zero and one on the étale site. For $U=\Gm$ or $\widetilde E_\chi$ it is the derived direct image from the flat site of the kernel $U[2]$, by the flat Kummer sequence and smooth comparison of flat and étale cohomology. Thus the map from the complex for $\Gm$ to the one for $\widetilde E_\chi$ induced by the inclusion of $\mu_2$ has complementary summand the constant sheaf $\ZZ/2$. This description is compatible with reduction.
+
+The fiber of reduction of each complex to the corresponding one on $D$ is represented by
+\[
+                   [\Lie U_k\xrightarrow{0}\Lie U_k]
+\]
+by smoothness. This statement may be checked termwise on the étale site, using the ordinary pullback of torsors for the reduction map. The induced map on the fibers is an equivalence since the complementary summand is unchanged. In degree two of hypercohomology the fiber identifies with $H^1(D,\Lie U_k)$, since $H^2$ of a vector bundle on $D$ vanishes. The map on the degree-one cohomology sheaves of the fibers is multiplication by a nonzero scalar. To see this first untwist. The construction is natural on all smooth $W$-schemes and gives an isomorphism of two copies of the additive sheaf on their reductions. It is given by a polynomial, by applying the map to the coordinate on $\bbA^1_W$ and locally lifting functions. The inverse is also polynomial. Thus it is a scalar. The same computation descends along the double cover since inversion is trivial on the reduced Lie algebra.
+
+A degree-one class of the two-term complex is a torsor with a trivialization of its double. Its boundary into degree two of the fiber is computed by first lifting the torsor and then measuring its double relative to this trivialization. This follows directly by lifting a torsor cocycle and a cochain trivializing twice that cocycle. For $\Gm$ it gives \eqref{fo:ell}, since scalar units lift. Functoriality of the boundary now proves the assertion.
+\end{proof}
+\section{The two classes on the base}\label{fo:group}
+
+Let $L$ have integral basis $a,b,u,v$ and take the commuting involutions
+\[
+  \begin{array}{c|rrrr}
+      & a & b & u & v \\ \hline
+    g & a & -b &-u-a & v\\
+    h &-a &-b & u+a+b & v+a .
+  \end{array}
+\]
+Put $H=\langle g,h\rangle\simeq(\ZZ/2)^2$, $z=-1$ on $L$ and $G=H\times\langle z\rangle$. Write $V=L^\vee\otimes k$, $\widehat e=u^*$, and $e$ for its image in $V$. The integral line generated by $\widehat e$ has sign $-1$ under $g$ and $+1$ under $h$. In particular the cocycle
+\[
+                        b_s=(s\widehat e-\widehat e)/2\bmod 2,
+                                  \qquad s\in H ,
+\]
+has values $b_g=e$, $b_h=0$. Define
+\[
+             c=a^*\otimes u^*+b^*\otimes v^*,\qquad
+             \pi=a^*\wedge u^*+b^*\wedge v^*
+\]
+over $\ff$, and also use these tensors over $k$.
+
+\begin{lemma}\label{fo:groupcoh}
+The form $\pi$ is $G$-invariant. For $s\in H$ the diagonal $d_s$ of the symmetric tensor $s c-c$ represents the same class as $b_s$ in $H^1(H,V)$, and this class is nonzero.
+\end{lemma}
+\begin{proof}
+Invariance follows by checking $g,h$ on the four basis vectors. The diagonal, as a function on $L/2L$, is $\lambda\mapsto c(s^{-1}\lambda,s^{-1}\lambda)-c(\lambda,\lambda)$. It gives $d_g=d_h=e$. Hence $d-b$ is the coboundary of $b^*$. If $d_s=(s-1)w$, evaluation for $g$ at $u$ gives $w(a)=1$, while evaluation for $h$ at $v$ gives $w(a)=0$.
+\end{proof}
+
+Choose a smooth projective connected curve $C$ of genus at least two with a connected étale $H$-torsor $\tc$. For instance take the product of two étale double covers of elliptic curves and restrict to a smooth sufficiently ample curve downstairs. Its inverse image is smooth and connected by ampleness. Denote by $\V$ the descent of $V$ to $C$. The class of the lemma gives a class
+\[
+                              0\ne\beta\in H^1(C,\V)
+\]
+by the initial injection in descent, using $H^0(\tc,\OO)=k$.
+
+Use Proposition~\ref{fo:prep} to fix $D$, the $N_i$, and a lift $\td_0$. Write
+\[
+              \ell_{\td_0}(N_i)=t_i\eta_i,\qquad
+                   t_i\in k,\qquad \eta_i\in H^1_{\et}(D,\ff)
+\]
+where we also denote the image of $\eta_i$ in $H^1(D,\OO_D)$ by $\eta_i$. Let $\chi_i$ be the corresponding double cover. Set $S=C\times D$.
+\section{A torsor under an abelian scheme}\label{fo:torsor}
+
+Let $A_i/S$ be obtained from $\Hom(L,E_{\chi_i})$ by twisting along $\tc\to C$ through the action of $H$ by inverse precomposition on $L$. Set $A=\prod_S A_i$, so
+\[
+                  \Lie A_i=\pr_C^*\V .
+\]
+The copy of $\mu_2$ given by $\widehat e$ is invariant pointwise, since sign acts trivially on $\mu_2$. Induce the torsor of compatible frames of $N_i$ by this inclusion. Denote the resulting $A_i$-torsor by $X_i$ and put
+\[
+                     X=\prod_S X_i,\qquad f\colon X\to S .
+\]
+This is smooth and proper with geometrically connected fibers. The abelian scheme is projective by descent of an ample bundle after taking the tensor product of its translates on the finite étale cover. Since $2X$ is trivialized, there is a finite map from $X$ to $A$ which locally is multiplication by two followed by translation. Thus $X$ is projective and connected. Its dimension is $2+4\cdot4=18$.
+
+For every lift $\widetilde S$ obtained by lifting the two curves, use the lift $\widetilde A$ given by the same integral actions on copies of $\widetilde E$ and the unique lifts of the covers. The sequence of sheaves for reduction gives an obstruction
+\[
+             w(\widetilde S)=\de[X]\in H^2(S,\Lie A).
+\]
+
+\begin{proposition}\label{fo:w}
+For a fixed scalar $r\in k^\times$ the component of this class at $i$ is
+\begin{equation}\label{fo:wform}
+                    w_i(\widetilde S)=r\,\beta\boxtimes\ell_{\td}(N_i).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Over the $H$-cover, $X_i$ is obtained by applying $\widehat e$ to the torsor $P$ of \S\ref{fo:order} on $D$ with $\chi=\chi_i$. Use the lift $\widehat e\,\widetilde P$ there. Comparing with its transform by $s\in H$ gives the difference
+\[
+                 (s\widehat e-\widehat e)\widetilde P
+                         =\frac{s\widehat e-\widehat e}{2}(2\widetilde P).
+\]
+On the special fiber the comparison uses the specified trivialization of $2P$. Indeed it is exactly the comparison induced by the equality of the two maps out of $\mu_2$. The class of the difference relative to this identification is $b_s$ times $r\ell_{\td}(N_i)$ by Lemma~\ref{fo:order}.
+
+For precision, project $S$ to $C$. The Leray edge identifies
+\[
+               H^2(S,\pr_C^*\V)
+                       =H^1(C,\V\otimes_k H^1(D,\OO_D)).
+\]
+Under this identification the obstruction is the class of differences of the local lifts on the overlaps of an étale cover of $C$. Indeed one may take torsor cocycles on a further cover in the $D$ direction. Their boundaries there vanish since the lifts are torsors, and the part in bidegree $(1,1)$ is the difference just computed. Any remaining bidegree $(2,0)$ ambiguity vanishes on the curve $C$. This gives \eqref{fo:wform}.
+\end{proof}
+\section{Lifting the total space}\label{fo:ob}
+
+We compare this obstruction with the obstruction for the underlying variety. Put $F=\Lie A$.
+
+\begin{lemma}\label{fo:inj}
+The following pullbacks are respectively injective and bijective:
+\[
+ H^2(S,F)\longrightarrow H^2(X,f^*F),\qquad
+ H^1(S,T_S)\longrightarrow H^1(X,f^*T_S).
+\]
+\end{lemma}
+\begin{proof}
+For the first assertion it suffices by Leray to lift all sections of $F\otimes R^1 f_*\OO_X$ to $H^1(X,f^*F)$.
+
+Choose an extension $0\to\Ga\to U\to E\to0$ with class a basis of $H^1(E,\OO_E)$. For existence, take a torsor of that class with a point over zero. Its pullback along addition and the sum of the two pullbacks to $E^2$ have the same class by Künneth and restriction to the axes. The unique isomorphism respecting the chosen points gives addition on the torsor. Uniqueness follows since global functions on products are constant. It also proves the group axioms, with existence of inverses by the torsor property.
+
+The restriction of this extension to $\mu_2\subset E$ splits uniquely. Indeed a section of the underlying torsor exists by affineness, and the defect of the group law is an additive group cohomology cocycle. Higher cohomology of a diagonalizable group on a representation vanishes, since invariants are the degree-zero summand of a grading. This gives a splitting, unique since there is no nonzero homomorphism $\mu_2\to\Ga$.
+
+Taking copies of $U$ with the integral actions above and descending gives an extension of $A$ by the vector group of $F$. The copies of $\mu_2$ used to define $X$ lift to it compatibly with descent by uniqueness of the splittings. Hence $X$ itself is the pushout of a torsor under this vector extension. The latter defines a class in $H^1(X,f^*F)$. Its value on the fibers gives an isomorphism $F^\vee\simeq R^1f_*\OO_X$ since it is given there by copies of the chosen basis class. By applying all endomorphisms of $F$ this proves the required surjectivity.
+
+For the second assertion it is enough that $H^0(S,T_S\otimes R^1 f_*\OO_X)=0$. After a finite étale cover the second factor is trivial. The tangent bundle of the product of the two curves has no sections even after this cover, since both curves have genus at least two and the cover can be taken to be a product.
+\end{proof}
+
+\begin{proposition}\label{fo:nonlift}
+The variety $X$ has no lift to $W$.
+\end{proposition}
+\begin{proof}
+Fix $\widetilde S$ as above. In the tangent sequence
+\begin{equation}\label{fo:tangent}
+                  0\longrightarrow f^*F\longrightarrow T_X
+                            \longrightarrow f^*T_S\longrightarrow0
+\end{equation}
+the image of $f^* w(\widetilde S)$ in $H^2(X,T_X)$ is the obstruction to lifting $X$. Indeed, trivialize the torsor étale locally and lift the comparisons as translations on the lifted abelian schemes. Their defect on triples is the translation by the infinitesimal point defining $w$. This is the obstruction cocycle of the smooth lifts, now viewed as vector fields on $X$.
+
+We recall also how the relative obstruction changes with $\widetilde S$. If one changes the lift by $v\in H^1(S,T_S)$, the obstruction in $H^2(X,f^*F)$ changes by the connecting homomorphism of \eqref{fo:tangent} applied to $f^*v$. To check this, identify the two lifts of the base locally. On overlaps these identifications differ by the vector fields representing $v$. Lift the pulled-back fields locally to vector fields on $X$, possible by \eqref{fo:tangent}, and change the comparisons of the local lifts by these infinitesimal automorphisms. The change of defect is the coboundary of the lifted fields. The relative obstruction is independent of the local smooth lifts used, since any two are locally isomorphic compatibly with their special fibers. This argument works after affine étale refinements, which compute cohomology of the displayed vector bundles.
+
+If $X$ lifted, exactness and the second assertion of Lemma~\ref{fo:inj} would allow a change of base lift making the relative obstruction zero. Every class in $H^1(S,T_S)$ is obtained by varying the two curves separately, by Künneth and the absence of vector fields. Thus we could still use the product construction and Proposition~\ref{fo:w}. The first assertion of Lemma~\ref{fo:inj} would force $w=0$, contrary to Proposition~\ref{fo:prep}(i) and $\beta\ne0$.
+\end{proof}
+\section{A differential on the dual}\label{fo:leray}
+
+Let $q\colon Y=A^\vee\to S$. Then $R^1q_*\OO_Y=F$ canonically. We compute the differential of Leray
+\[
+           d_2^{0,2}\colon H^0(S,R^2q_*\OO_Y)\longrightarrow H^2(S,F).
+\]
+The description in terms of quadratic functions below is closely related to Petrov--Skorobogatov \cite[Theorem 1.6]{PS}. Their formula concerns étale cohomology with $2$ invertible. We give the calculation here for the structure sheaf in characteristic two.
+
+\begin{lemma}\label{fo:d2}
+For each $i$ the class $\beta\boxtimes\eta_i$ in the $i$-th summand of $H^2(S,F)$ belongs to the image of $d_2^{0,2}$.
+\end{lemma}
+\begin{proof}
+Work on the single dual factor $Y_i=A_i^\vee$, then pull back along the projection. On the trivializing cover this factor is the constant abelian variety $J'=L\otimes E^\vee$ with its $G$-action on $L$. The structure sheaf complex on the base is obtained from the $G$-complex $R\Gamma(J',\OO)$ by the exact operation of forming the associated sheaf with respect to the $G$-torsor $\tc\times\chi_i$ over $S$. Here we write $\chi_i$ also for its total space. Exactness and the construction follow by étale trivialization and flat base change.
+
+We spell out a convenient description of this $G$-complex. Choose a basis of the étale Tate module of $E^\vee$. Then with $\Lambda=L\otimes\ZZ_2$ there is a natural $G$-equivariant equivalence
+\begin{equation}\label{fo:chains}
+           C^*_{\mathrm{cont}}(\Lambda,\ff)\otimes_{\ff}k
+                         \simeq R\Gamma(J',\OO_{J'}).
+\end{equation}
+Indeed use the compatible étale torsors over $J'$ given by the iterates of Verschiebung from the Frobenius twists of $J'$. Their groups are $\Lambda/2^n$, and their classifying maps give the map from the continuous cochains, followed by extension of constant functions to the structure sheaf. In degree one the four coordinate double covers give a basis. Each is nonzero by the Artin--Schreier sequence and connectedness of the corresponding elliptic cover, and different factors give independent classes. The cohomology on both sides is exterior on these four classes. On the left use the Koszul resolution over the completed group algebra of $\ZZ_2^4$, and on the right use Künneth for elliptic curves. This proves \eqref{fo:chains}. Under these identifications $H^1(J',\OO)=V$ up to a common nonzero scalar, immaterial for the image of the differential.
+
+View $c$ of \S\ref{fo:group} as a continuous bilinear two-cocycle on $\Lambda$ by reduction modulo two. Its class is the invariant $\pi$. For $s\in H$ choose a continuous quadratic function $q_s$ with polar form $s c-c$ and take $q_1=0$. Use the same function for $s z$ as for $s$. Such functions are obtained using $x_j x_l$ for symmetric off-diagonal pairs and $\binom{x_j}{2}$ for diagonal entries, reducing modulo two. In particular
+\[
+                         q_s(-x)-q_s(x)=d_s(x)
+\]
+since $\binom{-x}{2}-\binom{x}{2}=x$ on $\ZZ_2$. With the cochain differential of $\Lambda$, the coboundary of $q_s$ equals $s c-c$.
+
+The next boundary is therefore the linear function
+\begin{align*}
+           q_s+s z^a q_t-q_{st}
+              &=(q_s+s q_t-q_{st})+a\,s d_t ,
+                  &&(s,z^a),(t,z^b)\in G .
+\end{align*}
+This is the two-step boundary giving $d_2^{0,2}$ after descent. Indeed lift the invariant class locally by $c$, its differences on overlaps by the $q_s$, and take their coboundary on triples. The first parenthesis descends from $H^2(C,\V)=0$. The other term gives $\eta_i\smile\beta$ by Lemma~\ref{fo:groupcoh}. This proves the assertion.
+\end{proof}
+
+For the rest of the proof choose the base lift with the factor $\td_0$ of Proposition~\ref{fo:prep}(ii). Take $\widetilde Y=\widetilde A^\vee$. By Lemma~\ref{fo:d2} and Proposition~\ref{fo:w},
+\begin{equation}\label{fo:zero}
+                        w(\widetilde S)\in\operatorname{im} d_2^{0,2}.
+\end{equation}
+\section{The Poincaré bundle and the ambient scheme}\label{fo:twist}
+
+The normalized Poincaré bundle gives a morphism on the étale site of $S$
+\[
+                     A\longrightarrow R q_*\Gm[1].
+\]
+Here $A$ denotes the sheaf of sections. Explicitly, a point of $A$ gives a line bundle on $Y$ rigidified along zero, with the coherent tensor identifications for addition. This is a morphism of commutative Picard stacks to the stack of line bundles, followed by the inclusion of its two-term complex into $R q_*\Gm[1]$. Equivalently one can use the complex of relative units with the constant units split off by the zero section. In this summand the first cohomology sheaf is the relative Picard sheaf, whose identity component is $A$. Thus the morphism can be constructed by truncation and the inclusion of that component. Put
+\[
+       \alpha=\mathrm{image}([X])\in H^2(Y,\Gm),\qquad
+                         [X]\in H^1(S,A).
+\]
+It is killed by two since $[X]$ is. It is the class represented by the Poincaré line bundles of the translations comparing local trivializations of $X$.
+
+\begin{lemma}\label{fo:liftclass}
+The class $\alpha$ lifts to $H^2(\widetilde Y,\Gm)$.
+\end{lemma}
+\begin{proof}
+Use the Poincaré bundle upstairs and reduce. The fibers of the vertical reduction maps give a commutative diagram
+\[
+\begin{array}{ccccc}
+ F &\longrightarrow&\widetilde A&\longrightarrow&A\\
+ \big\downarrow&&\big\downarrow&&\big\downarrow\\
+ R q_*\OO_Y[1]&\longrightarrow&R\widetilde q_*\Gm[1]&
+                 \longrightarrow&R q_*\Gm[1] .
+\end{array}
+\]
+The lower row is the triangle for $1+2\OO_{\widetilde Y}$. Reduction of the normalized Poincaré bundle supplies the compatibility on the right, and on the zeroth cohomology of the left arrow the map is the canonical identification $F=R^1q_*\OO_Y$, the tangent map for the relative Picard scheme. These statements can also be checked by writing a first-order rigidified line bundle with transition functions $1+2a_{ij}$.
+
+The boundary of $\alpha$ in $H^3(Y,\OO_Y)$ is therefore the image of $w(\widetilde S)$ along the left arrow in degree two. This factors through $H^3(S,\tau_{\le1}R q_*\OO_Y)$, which is $H^2(S,R^1 q_*\OO_Y)$ since $\dim S=2$. In this identification the map from $H^2(S,F)$ is the identity. The kernel of the further map to $H^3(Y,\OO_Y)$ is the image of $d_2^{0,2}$, by the truncation triangle or Leray. Now apply \eqref{fo:zero}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fo:main}]
+Proposition~\ref{fo:nonlift} gives (i). The abelian scheme $\widetilde Y$ is projective over $W$ by the finite étale construction and projectivity of the lifted curves. Choose a lift $\widetilde\alpha$ by Lemma~\ref{fo:liftclass}. Its double comes from $H^2(Y,\OO_Y)$ and hence its fourth multiple vanishes. Gabber's theorem \cite[Theorem 1.1]{dJ} realizes it by an Azumaya algebra. This proves (ii).
+
+To see (iii), choose étale local sections of $X$ over $S$. They identify $X$ locally with $A$. The normalized Poincaré kernels on $X\times_S Y$ then differ by pullbacks from $Y$ of the line bundles of the transition translations. Their tensor identifications are those defining $\alpha$, so they form a kernel twisted by $\alpha$ on the second factor, with either sign convention since $2\alpha=0$. It gives an equivalence by étale descent. Indeed after the trivializing cover and splitting the abelian scheme it gives the ordinary Fourier--Mukai equivalence for a constant product of elliptic curves \cite{Mu}, extended over the base. Perfect complexes and their twisted forms satisfy étale descent, and the integral transform commutes with this flat base change. This proves (iii).
+
+The twisted category on $\widetilde Y$ is smooth proper over $W$ by the Azumaya description, as can be checked on the diagonal étale locally for smoothness and by perfect pushforward for properness. Its special fiber is the category of (iii). Finally take $Z$ to be the Brauer--Severi scheme of a representative of $\widetilde\alpha$ of degree at least two. It is smooth projective over $W$. The twisted projective bundle decomposition \cite[Theorem 5.1]{Be} contains the required component on its special fiber. Equivalently tensor the pullback with the oppositely twisted relative line bundle of degree one. Full faithfulness follows from pushforward of the structure sheaf, and both adjoints exist by proper smooth duality.
+\end{proof}
+\begin{thebibliography}{DO}
+\bibitem[Be]{Be} M. Bernardara, \bibpaper{math/0511497}{A semiorthogonal decomposition for Brauer--Severi schemes}
+\bibitem[dJ]{dJ} A. J. de Jong, \href{https://www.math.columbia.edu/~dejong/papers/2-gabber.pdf}{\emph{A result of Gabber}}.
+\bibitem[DO]{DO} B. Dwork and A. Ogus, \href{https://www.numdam.org/item/CM_1986__58_1_111_0/}{\emph{Canonical liftings of Jacobians}}, Compositio Math. \textbf{58} (1986), 111--131.
+\bibitem[Ka]{Ka} N. M. Katz, \href{https://web.math.princeton.edu/~nmk/old/serretatelocmod.pdf}{\emph{Serre--Tate local moduli}}, Lecture Notes in Math. \textbf{868} (1981), 138--202.
+\bibitem[Ku]{Ku} R. Kurama, \bibpaper{2611.40478}{Derived deformation theory of gerbes and twisted derived categories}
+\bibitem[Mo]{Mo} S. A. Moore, \bibpaper{2512.24347}{The period map from commutative to noncommutative deformations}
+\bibitem[Mu]{Mu} S. Mukai, \emph{Duality between $D(X)$ and $D(\widehat X)$ with its application to Picard sheaves}, Nagoya Math. J. \textbf{81} (1981), 153--175.
+\bibitem[PS]{PS} A. Petrov and A. Skorobogatov, \bibpaper{2411.15353}{On spectral sequences for semiabelian varieties over non-closed fields}
+\end{thebibliography}
+\end{document}

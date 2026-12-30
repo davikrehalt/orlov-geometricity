@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Specialization at height one}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\lk}{L_{K(1)}}
+\newcommand{\bk}{\overline{k}}
+\newcommand{\bR}{\overline{R}}
+\newcommand{\bF}{\overline{F}}
+\newcommand{\Kl}{\mathsf K_\ell}
+\newcommand{\Ku}{\mathrm{KU}^{\wedge}_\ell}
+\newcommand{\ml}{\mathcal M}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\un}{\mathbf1}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Del}{\Delta}
+\newcommand{\ett}{\text{\'et}}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\GF}{G_F}
+\title{Specialization at height one}
+\hypersetup{pdftitle={Specialization at height one}}
+\date{}
+\thanks{Preliminary manuscript. The ramification argument uses the purity theorem of \cite{Pu}, which uses \cite{PI}.}
+\begin{document}
+\begin{abstract}
+For a smooth proper linear category over an equicharacteristic discrete valuation ring the height-one K\"unneth property specializes from the geometric generic fiber to the geometric closed fiber. Under this property the two $K(1)$-local algebraic $K$-theory spectra are equivalent, equivariantly for the decomposition group. In particular this holds when the geometric generic fiber is admissible in perfect complexes on a smooth projective scheme, with no condition on the reduction of that scheme. The specialization map is defined before chromatic localization on profinitely completed algebraic $K$-theory. Ramification kills the supported term with finite coefficients. Over a smooth integral base we deduce a smooth base change theorem for the height-one realization under the same generic hypothesis.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Fix a prime $\ell$. Write $\Kl=\lk K$ for algebraic $K$-theory localized at first Morava $K$-theory at $\ell$. We use small idempotent-complete linear stable $\infty$-categories and exact functors. For a field $L$ set $U_L=\Kl(L)$. Use the ordinary tensor product of $U_L$-modules. The formal argument also applies if all tensor products of these modules are taken in $K(1)$-local spectra.
+
+Say a smooth proper category $\C/L$ has the \emph{K\"unneth property} at $\ell$ if for every $L$-linear category $\T$ the product
+\begin{equation}\label{rh:kun}
+             \Kl(\C)\otimes_{U_L}\Kl(\T)
+                     \longrightarrow\Kl(\C\otimes_L\T)
+\end{equation}
+is an equivalence. It is enough to lift the diagonal class for $\T=\C^\op$, as recalled below. In particular it would suffice to test \eqref{rh:kun} only on smooth proper categories. Compare \cite[Conjecture 1.9]{Ma}.
+
+Let $R$ be a henselian equicharacteristic discrete valuation ring, $F$ its fraction field and $k$ its residue field. Choose an algebraic closure $\bF$ and let $\bR$ be the integral closure of $R$ in $\bF$, with residue field $\bk$. This is an algebraic closure of $k$. Let $\A$ be smooth proper over $R$. Write
+\[
+                       X=\A_{\bF},\qquad Y=\A_{\bk}.
+\]
+The absolute Galois group $\GF$ acts on this diagram and acts through the residue field on the closed side.
+
+\begin{mainthm}\label{rh:main}
+Suppose $\ell\ne\operatorname{char} k$. If $X$ has the K\"unneth property at $\ell$, then so does $Y$. The canonical specialization
+\[
+                        \spc_{\A}\colon\Kl(X)\longrightarrow\Kl(Y)
+\]
+is a $\GF$-equivariant equivalence. In particular inertia acts trivially on every $\pi_i\Kl(X)$.
+\end{mainthm}
+
+\begin{corollary}\label{rh:geom}
+The conclusions hold if $X$ is geometric, that is, admissible in $\Perf(V)$ for $V$ smooth projective over $\bF$. They also hold for a retraction in $K_0$-motives through such schemes with coefficients in $\ZZ_{(\ell)}$.
+\end{corollary}
+
+The ambient $V$ need not have good reduction even after a finite extension. No claim of geometricity of $Y$ is made. The K\"unneth question and that of lifting the integral diagonal to smooth projective schemes are different here.
+
+\begin{mainthm}\label{rh:finite}
+For every $m\ge 2$, including powers of the residue characteristic, the restriction
+\[
+             K(\A_{\bR})/m\xrightarrow{\ \sim\ } K(X)/m
+\]
+is an equivalence. In consequence there is a natural, multiplicative specialization on profinitely completed $K$-theory from $X$ to $Y$, with its Galois action.
+\end{mainthm}
+
+Here $K/m$ denotes the cofiber of multiplication by $m$ on nonconnective $K$-theory. The map in Theorem~\ref{rh:finite} comes from restriction on integral spectra. We use the lax symmetric monoidal functors obtained by completion or localization, avoiding the choice of a product on a Moore spectrum.
+ 
+\begin{mainthm}\label{rh:relative}
+Let $S$ be smooth integral of finite type over an algebraically closed field $k$ of characteristic different from $\ell$, and $\B$ smooth proper over $S$. Suppose $\B_{\bar\eta}$ has the K\"unneth property at the geometric generic point. Then every geometric fiber has the property. For every geometric point $\bar x$ the maps
+\[
+ \Kl(\B_{\bar x})\longleftarrow
+    \Kl(\B_{\OO_{S,\bar x}^{\mathrm{sh}}})
+                   \longrightarrow\Kl(\B_{\bar\eta})
+\]
+are equivalences, for any compatible choice of geometric generization. For every $r\ge1$ the \'etale hypersheaf
+\[
+                       T\longmapsto\Kl(\B_T)/\ell^r
+\]
+has finite locally constant homotopy sheaves, with stalks computed by the geometric fibers.
+\end{mainthm}
+
+For this theorem we use the ordinary tensor product in \eqref{rh:kun}. The hypothesis implies perfectness over the coefficient ring at the geometric generic point. The proof in dimension one combines the norm of a uniformizer with \'etale descent. In higher dimension we use the two columns of descent on a punctured strict local scheme. A closed curve supplies enough classes in the kernel of restriction to the generic point to force degeneration.
+\section{The ramification argument}
+
+\begin{proof}[Proof of Theorem~\ref{rh:finite}]
+For a finite subextension $F'/F$ of $\bF$ let $R'$ denote its valuation ring, $k'$ the residue field and $s'$ the closed point. The valuation extends uniquely and its value group remains discrete, so $R'$ is a discrete valuation ring. The rings $R'$ have union $\bR$. We have localization sequences
+\[
+ K(\A_{R'}\otimes_{R'}\Perf_{s'}(R'))
+             \longrightarrow K(\A_{R'})
+             \longrightarrow K(\A_{F'}).
+\]
+By \cite[Theorem A]{Pu} closed pushforward identifies the first term with $K(\A_{k'})$.
+
+For $F'\subset F''$ the transition on the first terms, in these identifications, is
+\begin{equation}\label{rh:ram}
+              e(F''/F')\cdot \big(K(\A_{k'})\longrightarrow K(\A_{k''})\big)
+\end{equation}
+up to homotopy. Indeed the extension $R'\to R''$ is flat. Base change of closed pushforward uses $R''/\m'R''$ as a bimodule. Its filtration by powers of $\m''$ has $e(F''/F')$ successive quotients isomorphic to $k''$ with its prescribed $k'$-action. Tensor with the coefficient category and apply additivity. The calculation concerns maps of spectra, so it continues to hold after forming cofibers of $m$.
+
+On homotopy groups modulo $m$ multiplication by $m^2$ is zero by the cofiber exact sequence. From any $F'$ one can adjoin an $m^2$-th root of a uniformizer. The resulting extension has ramification index $m^2$, including when inseparability occurs. Thus the filtered colimit of the first terms modulo $m$ is zero. Since scalar extension and algebraic $K$-theory commute with filtered colimits, the asserted equivalence follows.
+
+For each prime take the completion of the diagram
+\begin{equation}\label{rh:span}
+                      K(X)\longleftarrow K(\A_{\bR})
+                              \longrightarrow K(Y).
+\end{equation}
+The left arrow is now an equivalence. Both arrows are maps of lax symmetric monoidal functors on smooth proper $R$-linear categories for the completed tensor product, by functoriality of exterior products. An objectwise equivalence of such functors is invertible. The same holds with the Galois action since both arrows are equivariant. Taking the product over primes gives the last assertion.
+\end{proof}
+
+\begin{lemma}\label{rh:unit}
+For $\ell\ne\operatorname{char} k$, applying $\lk$ to \eqref{rh:span} defines a lax symmetric monoidal natural transformation $\spc$. On the unit it gives an equivalence $U_{\bF}\simeq U_{\bk}$.
+\end{lemma}
+\begin{proof}
+An equivalence modulo $\ell$ is a $K(1)$-equivalence. The left arrow is covered by Theorem~\ref{rh:finite}. For the unit the right arrow is a $K(1)$-equivalence by Gabber rigidity for the henselian valuation ring $\bR$ with $\ell$ invertible \cite{CMM}. Here the connective assertion suffices. Both rings are filtered colimits of regular rings of dimension at most one, so the unit spectra are connective even before localization.
+\end{proof}
+
+Thus we can and will use one coefficient ring $U$ in comparing the two realizations. No uniformizer is part of $\spc$. The choices made to calculate the first term of the localization sequence are used solely to prove that the left arrow becomes invertible.
+\section{The diagonal test}
+
+We give the formal argument with $E$ a lax symmetric monoidal functor to a symmetric monoidal stable category, taking the unit to the unit by its structure map. Denote the exterior products by $\mu$. For example, for $\Kl$ take values in $U_L$-modules. If $C$ has dual $C^\vee$ let $d_C\colon\un\to C\otimes C^\vee$ be coevaluation and $e_C\colon C^\vee\otimes C\to\un$ evaluation.
+
+\begin{lemma}\label{rh:formal}
+Suppose the class of $E(d_C)$ lifts along
+\[
+          \mu\colon E(C)\otimes E(C^\vee)\longrightarrow E(C\otimes C^\vee)
+\]
+to a map $\delta\colon\un\to E(C)\otimes E(C^\vee)$ up to homotopy. Then $E(C)$ has dual $E(C^\vee)$ with coevaluation $\delta$ and evaluation $E(e_C)\mu$. For every $T$ the product $\mu_{C,T}$ is an equivalence.
+\end{lemma}
+\begin{proof}
+For an inverse use
+\[
+ \begin{aligned}
+ E(C\otimes T)&\xrightarrow{\delta\otimes1}
+       E(C)\otimes E(C^\vee)\otimes E(C\otimes T)\\
+    &\xrightarrow{1\otimes\mu}
+       E(C)\otimes E(C^\vee\otimes C\otimes T)
+       \xrightarrow{1\otimes E(e_C\otimes1)} E(C)\otimes E(T).
+ \end{aligned}
+\]
+Following this by $\mu_{C,T}$ combines the first two factors of $\delta$ inside $E$ and gives the image of the triangle identity on $C$ tensored with $T$. For the opposite composite, associativity first contracts the $E(C^\vee)$ and $E(C)$ factors by $E(e_C)\mu$, leaving $E(T)$ unchanged. The resulting map on $E(C)$ is the identity by the first calculation at $T=\un$. The same calculation after symmetry using $C^\vee$ gives the other triangle identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rh:main}]
+For smooth proper categories the dual is the opposite and coevaluation is given by the identity kernel. The generic K\"unneth property lifts this kernel. Apply $\spc_\A\otimes\spc_{\A^\op}$ to a lift. Its image under the product is the special identity kernel, by naturality for the relative coevaluation functor and compatibility with exterior products. Lemma~\ref{rh:formal} proves \eqref{rh:kun} for $Y$ with arbitrary test category over $\bk$.
+
+The two maps $\spc_\A,\spc_{\A^\op}$ now respect both duality pairings. For evaluation use the relative evaluation functor, and for coevaluation use the lift just chosen. Hence $\spc_\A$ is invertible, with inverse the dual of $\spc_{\A^\op}$ under these pairings. Equivariance follows from \eqref{rh:span}. This argument needs the K\"unneth assumption only for the given generic pair.
+\end{proof}
+\section{The geometric case}
+
+\begin{lemma}\label{rh:var}
+Let $L$ be algebraically closed with $\ell$ invertible in $L$. Smooth projective $L$-schemes have the K\"unneth property at $\ell$.
+\end{lemma}
+\begin{proof}
+We include the argument in arbitrary characteristic. By \cite[Theorem 3.9]{BCM} the \'etale sheaf computing $\Kl$ on finite type $L$-schemes is, after a choice of roots of unity, the $\ell$-completion of the hypercomplete constant sheaf with value $U=U_L\simeq\Ku$. Indeed the cyclotomic torsor is trivialized over $L$, and the requisite uniform bounds on cohomological dimension hold on each scheme of finite type. Write $\mathscr U$ for this sheaf and $M_V$ for its sections on $V$.
+
+For $V$ smooth projective the homotopy groups in each parity of $M_V/\ell$ are finite, by the descent spectral sequence, finite cohomological dimension and finiteness for finite \'etale coefficients \cite{Et}. The same holds modulo $\ell^r$ for each $r$. Thus $\pi_i M_V$ is profinite by completeness and vanishing of the derived limit. Its quotient by $\ell$ is finite, so it is finitely generated over $\ZZ_\ell$ by the compact form of Nakayama's lemma. Indeed choose lifts of generators and take the quotient by their closed span. A nonzero profinite pro-$\ell$ quotient would have a quotient of order $\ell$. Since $\pi_*U=\ZZ_\ell[\beta^{\pm1}]$ with $|\beta|=2$, a finite free graded presentation with free relations can be realized by a map between finite sums of suspensions of $U$ with cofiber $M_V$. In particular $M_V$ is perfect.
+
+For the projection $f\colon V\times_L W\to W$ with $W$ smooth projective the base change map
+\[
+                    M_V\otimes_U\mathscr U_W
+                                  \longrightarrow f_*\mathscr U_{V\times W}
+\]
+is an equivalence modulo $\ell$. Indeed this is proper base change for the constant sheaf with value $U/\ell$. For bounded Postnikov intervals it follows by induction from ordinary proper base change. For the unbounded spectrum one can compute any given homotopy sheaf using a finite interval, by a uniform bound on the cohomological dimensions of the geometric fibers and of the finite type \'etale charts and their inverse images. We take hypercomplete sheaves throughout. On global sections a perfect $U$-module can be taken outside sections, by finite constructions starting with $U$. Hence the external product
+\[
+                        M_V\otimes_U M_W\longrightarrow M_{V\times W}
+\]
+is an equivalence modulo $\ell$. Both sides are complete by perfectness and completeness of $U$, so it is an equivalence. Take $W=V$ and use perfect duality on $V$ and Lemma~\ref{rh:formal}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{rh:geom}]
+The comparison with each fixed $\T$ respects retractions in $K_0$-motives. Indeed a kernel class induces a map by exterior product and evaluation. The products commute with this operation and additivity makes the map depend only on the class. Integers prime to $\ell$ act invertibly. Apply Lemma~\ref{rh:var} and Theorem~\ref{rh:main}.
+\end{proof}
+\section{Strictly henselian traits}
+
+Fix $r\ge1$. For the coefficient family under consideration write
+\[
+                    E(T)=\Kl(\A_T)/\ell^r,\qquad E_i(T)=\pi_iE(T).
+\]
+Use the same convention for $\B$. Here and below $\ell$ is invertible. We record the inputs on descent.
+\begin{enumerate}
+\item The functor $E$ commutes with filtered unions of affine bases. Indeed after reduction modulo $\ell^r$ one can replace $\lk$ by the smashing finite localization at heights zero and one. This follows from the telescope theorem at height one and rational acyclicity of the reduction \cite[Lemma 2.6 and \S4]{LMMT}. More explicitly, the finite localization of the reduction is local for $K(0)\oplus K(1)$ and killed by a power of $\ell$, so is $K(1)$-local. To test locality, the finite localization of a $K(1)$-acyclic source is rational and has zero maps into the reduction.
+\item On finite dimensional schemes with a uniform bound on the virtual mod-$\ell$ cohomological dimensions of residue fields this functor satisfies \'etale hyperdescent \cite[Theorem 7.14]{CM}. Indeed tensoring with the coefficient category followed by localized $K$-theory gives the required localizing invariant. On the strict local schemes below and their punctured spectra the cohomological dimension for $\ell$-primary torsion is finite. One can use the finite dimensional bounds for finite type schemes over the ground field and passage to limits of \'etale neighborhoods for the schemes of Theorem~\ref{rh:relative}. Thus the descent spectral sequences used below have boundedly many columns.
+\item On an extension of separably closed fields base change is an equivalence for $E$ by \cite[Theorem 1.3(ii)]{Ta}. This permits the replacement of separable closures by algebraic closures and also changes of algebraically closed overfield. In particular the K\"unneth property over an algebraically closed field is preserved and detected by such extensions. Apply rigidity to the category, its opposite, their product and the unit, and use Lemma~\ref{rh:formal}.
+\end{enumerate}
+
+\begin{lemma}\label{rh:norm}
+Let $R$ be strictly henselian as well as equicharacteristic. For $a\in E_i(F)$ and a uniformizer $t$ we have
+\[
+       \spc_\A(a|_{\bF})=
+                 \partial\big([-t]a\big)|_{\bk}\in E_i(\bk),
+\]
+where $\partial$ uses purity and the boundary taking the parameter to $1$.
+\end{lemma}
+\begin{proof}
+Let $e=\ell^{2r}$ and $R'=R[u]/(u^e-t)$, a discrete valuation ring with fraction field $F'$. The class $a|_{F'}$ lifts to $b\in E_i(R')$, since its boundary is $e$ times the original one by \eqref{rh:ram}. The specialization on the left is $b|_{\bk}$ by construction. On the other hand $N_{F'/F}(-u)=-t$. Transfer and the projection formula give
+\[
+             \partial([-t]a)
+              =\partial\operatorname{Tr}_{F'/F}([-u]a|_{F'})
+              =\partial'([-u]a|_{F'})=b|_{k}.
+\]
+In the second equality transfer on supports is the identity under purity, since the two residue fields agree and pushforwards compose. The last equality uses the module structure on the localization sequence. All operations are actions of integral classes on the spectra with coefficients.
+\end{proof}
+
+\begin{proposition}\label{rh:trait}
+If $R$ is strictly henselian and $X$ satisfies the hypothesis of Theorem~\ref{rh:main}, the two restrictions
+\[
+                     E_i(\bk)\longleftarrow E_i(R)
+                                      \longrightarrow E_i(\bF)
+\]
+are isomorphisms. The boundary $E_i(F)\to E_{i-1}(k)$ is surjective on the kernel of restriction to $\bF$.
+\end{proposition}
+\begin{proof}
+Put $N_i=E_i(\bF)$. By Lemma~\ref{rh:formal} the generic realization is dualizable as an ordinary module over $\Ku$, hence perfect. The $N_i$ are finite $\ell$-groups and $N_i\simeq N_{i+2}$ by Bott periodicity. Theorem~\ref{rh:main} identifies them with $E_i(\bk)$, with trivial Galois action since the residue field is separably closed.
+
+The absolute Galois group of $F$ has $\ell$-cohomological dimension one. After removing the wild inertia and the factors of tame inertia away from $\ell$, one obtains $\ZZ_\ell(1)$ \cite[Tag 0BUA]{St}. Thus descent gives
+\[
+         0\longrightarrow H^1(F,N_{i+1})\longrightarrow E_i(F)
+                             \longrightarrow N_i\longrightarrow0,
+                      \qquad |H^1(F,N_{i+1})|=|N_{i+1}|.
+\]
+The stalk is as stated by continuity and rigidity. The map to $N_i$ is restriction.
+
+For any $a\in E_{i-1}(F)$ the product $[-t]a$ restricts to zero on $\bF$ because $-t$ has an $\ell^{2r}$-th root there. By Lemma~\ref{rh:norm} and the surjection to $N_{i-1}$, the boundaries of these products exhaust $E_{i-1}(k)$. The kernel of restriction has exactly this order by periodicity. Hence the boundary identifies that kernel with $E_{i-1}(k)$. Localization, with surjectivity also in the next degree, shows that $E_i(R)$ maps isomorphically onto $N_i$. Its restriction to $E_i(\bk)$ is then an isomorphism by \eqref{rh:span} and Theorem~\ref{rh:main}.
+\end{proof}
+\section{The punctured local scheme}
+
+\begin{proof}[Proof of Theorem~\ref{rh:relative}]
+First, the K\"unneth property holds at every geometric point. In the regular local ring at the underlying point take the flag given by initial segments of a regular sequence of parameters. Apply Theorem~\ref{rh:main} at each step after henselizing the corresponding discrete valuation ring. Changes of algebraically closed fields do not affect the conclusion by rigidity. The same argument shows that for each $i$ the order of the finite group $E_i$ is the same at all geometric points.
+
+We prove by induction on codimension that the maps in the theorem are isomorphisms on $E_i$ for every $i$. The cases zero and one follow from rigidity and Proposition~\ref{rh:trait}. Suppose the codimension is $d\ge2$. Put
+\[
+             T=\Spec\OO_{S,\bar x}^{\mathrm{sh}},\quad
+             s=\text{closed point of }T,\quad U=T\setminus\{s\}.
+\]
+Write $\bar\xi$ for a geometric generic point of $T$, and $N_i=E_i(\bar\xi)$. The descent input of the previous section applies. All residue fields of $T$ are algebraic over residue fields of $S$.
+
+The homotopy sheaves of $E$ on $U$ are finite locally constant. Here is the argument, which needs no constructibility assumption. At any geometric point of $U$ the stalk is $E_i$ on the corresponding strict local ring by continuity. These strict local rings are strict local rings of $S$ at points of smaller codimension, since strict localization is obtained by pointed \'etale neighborhoods. By induction the map to the geometric generic stalk is an isomorphism for any choice of generization. To check local constancy at a point, extend generators of its finite stalk and their finitely many relations to a connected \'etale neighborhood. This gives a map from the corresponding constant sheaf. It is an isomorphism at the generic point by the generization assertion, hence at every point of the neighborhood by that same assertion. The neighborhoods here can be taken integral by regularity.
+
+By purity of the branch locus \cite[Tag 0BMB]{St}, $U$ has no nontrivial connected finite \'etale covers. Thus all these sheaves are constant. Absolute cohomological purity \cite[Expos\'e XVI, Th\'eor\`eme 3.1.1]{ILO} and strict henselianity give
+\[
+ H^a_{\ett}(U,N_i)=
+  \begin{cases}
+    N_i & a=0,\\
+    N_i(-d)& a=2d-1,\\
+    0&\text{otherwise}.
+  \end{cases}
+\]
+For the edge map $\rho_i\colon E_i(U)\to N_i$ of descent the only possible positive-filtration term is a subquotient of $N_{i+2d-1}(-d)$. In particular
+\begin{equation}\label{rh:size}
+                    |\ker\rho_i|\le |N_{i+2d-1}|=|E_{i-1}(s)|.
+\end{equation}
+We have used Bott periodicity, the comparison of orders, and rigidity at $s$. The edge map is restriction to $\bar\xi$.
+
+Choose a strictly henselian regular local curve $C\subset T$ cut out by the first $d-1$ parameters and let $c=C\setminus\{s\}$. The map $c\to U$ is a closed immersion. Pushforward on the curve and the purity theorem \cite[Theorem A]{Pu} give a commutative diagram
+\[
+\begin{array}{ccc}
+             E_i(c)&\xrightarrow{\partial_C}& E_{i-1}(s)\\
+             \big\downarrow\vcenter{\rlap{\(\scriptstyle\,*\)}}&&\big\Vert\\
+             E_i(U)&\xrightarrow{\partial_T}& E_{i-1}(s).
+\end{array}
+\]
+Indeed the pushforwards from $s$ compose. The coefficient category on $C$ is pulled back from $T$, so tensoring with it preserves this diagram. By Proposition~\ref{rh:trait} the top arrow is onto. The image of the left arrow is killed by $\rho_i$, since it has proper closed support in $U$. By \eqref{rh:size} it follows that
+\[
+                    \partial_T\colon\ker\rho_i
+                                        \xrightarrow{\sim}E_{i-1}(s).
+\]
+Equality of orders in every degree implies survival of the entire last column of the descent spectral sequence. Every possible differential out of the first column lands in that column and must vanish. Hence $\rho_i$ is onto. Localization and surjectivity of $\partial_T$ in all degrees now identify $E_i(T)$ with $N_i$.
+
+To compare with the closed fiber, take the discrete valuation ring at the generic point of the exceptional divisor of the blowup of $T$ at $s$ and strictly henselize it. Call the resulting ring $D$. Its geometric generic point lies over that of $T$, while its closed point factors through $s$. The restriction $E_i(T)\to E_i(D)$ is an isomorphism by the generic comparison just proved and Proposition~\ref{rh:trait}, using rigidity for extensions of geometric fields. The same proposition identifies $E_i(D)$ with the group on its closed fiber. Since extension from a geometric point at $s$ to this geometric residue field is an isomorphism, $E_i(T)\to E_i(\bar x)$ is an isomorphism as well. This completes the induction.
+
+The argument with generators and relations now gives local constancy on all of $S$. Finally the two maps on $K(1)$-local spectra are equivalences since their reductions modulo $\ell$ are equivalences.
+\end{proof}
+\section{The total category}
+
+\begin{theorem}\label{rh:total}
+Under the hypotheses of Theorem~\ref{rh:relative}, if $S$ is proper then the total category $\B$ over $k$ has the K\"unneth property.
+\end{theorem}
+\begin{proof}
+Write $U=U_k$ and $M=\Kl(\B)$ over $k$. The total category is smooth proper. By Theorem~\ref{rh:relative}, descent and \'etale finiteness, $M/\ell^r$ has finite homotopy groups in each degree. As in Lemma~\ref{rh:var}, $M$ is perfect over $U$.
+
+Let $\D=\B\boxtimes\B^\op$ on $S\times_k S$ and let $f$ be the second projection. This family also satisfies the hypotheses of Theorem~\ref{rh:relative}. Indeed both projections carry the generic point to the generic point, the K\"unneth property persists under algebraically closed field extension and opposition, and it is closed under tensor products by two applications of \eqref{rh:kun}. For opposition one can interchange the two factors of the diagonal test. Denote the sheaf in Theorem~\ref{rh:relative} by $\mathscr E$ with coefficient category in a subscript. External product gives
+\[
+                   M\otimes_U\mathscr E_{\B^\op}
+                               \longrightarrow f_*\mathscr E_\D .
+\]
+This map is an equivalence. To verify it at a geometric point $\bar y$ use proper base change. It applies to the right side using finite Postnikov intervals as in Lemma~\ref{rh:var}. On $S_{k(\bar y)}$ the pullback of $\mathscr E_\D$ agrees with the sheaf for the restricted family. Indeed the natural comparison is an equivalence on stalks by Theorem~\ref{rh:relative} for both bases and rigidity. The restricted family satisfies the generic hypothesis since its second factor is now a fixed geometric fiber and its first is pulled back along a dominant projection.
+
+Consequently the map on stalks is the reduction modulo $\ell^r$ of
+\[
+       M\otimes_U\Kl((\B_{\bar y})^\op)
+                  \longrightarrow
+       \Kl\big(\B\otimes_k(\B_{\bar y})^\op\big).
+\]
+It is invertible by rigidity for the total category upon extending the algebraically closed field, and the K\"unneth property for $(\B_{\bar y})^\op$. Taking sections and using perfectness of $M$ proves that \eqref{rh:kun} for the total category and its opposite is an equivalence modulo $\ell^r$. Here the total category of the exterior product is the tensor product over $k$, by the tensor product formula for perfect complexes. The map before reduction is therefore invertible by completeness. Apply Lemma~\ref{rh:formal}.
+\end{proof}
+
+\begin{remark}
+The conclusions for the geometric fibers and the total category over an algebraically closed field use only the generic diagonal after height-one localization. Under geometricity of that fiber, neither an extension of an embedding over the whole base nor control of the negative algebraic $K$-groups of the other fibers is required.
+\end{remark}
+\begin{thebibliography}{LMMT}
+\bibitem[BCM]{BCM} B. Bhatt, D. Clausen and A. Mathew, \bibpaper{2001.11622}{Remarks on $K(1)$-local $K$-theory}
+\bibitem[CM]{CM} D. Clausen and A. Mathew, \bibpaper{1905.06611}{Hyperdescent and \'etale $K$-theory}
+\bibitem[CMM]{CMM} D. Clausen, A. Mathew and M. Morrow, \bibpaper{1803.10897}{$K$-theory and topological cyclic homology of henselian pairs}
+\bibitem[Et]{Et} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/03N1}{\emph{The Stacks Project}, \'Etale cohomology}, especially
+\href{https://stacks.math.columbia.edu/tag/0F0Y}{finite cohomological dimension} and \href{https://stacks.math.columbia.edu/tag/0F13}{K\"unneth in \'etale cohomology}.
+\bibitem[ILO]{ILO} J. Riou, Classes de Chern, morphismes de Gysin, puret\'e absolue, in L. Illusie, Y. Laszlo and F. Orgogozo (eds.), \emph{Travaux de Gabber}, Expos\'e XVI, \arxiv{1207.3648}.
+\bibitem[LMMT]{LMMT} M. Land, A. Mathew, L. Meier and G. Tamme, \bibpaper{2001.10425}{Purity in chromatically localized algebraic $K$-theory}
+\bibitem[Ma]{Ma} K. Matsumoto, \bibpaper{2305.00292}{Towards the $p$-adic Hodge theory for non-commutative algebraic varieties}
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, companion manuscript, preliminary version.
+\bibitem[Pu]{Pu} \emph{Purity for smooth proper coefficients}, companion manuscript, preliminary version.
+\bibitem[St]{St} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/0BUA}{Tag 0BUA} and \href{https://stacks.math.columbia.edu/tag/0BMB}{Tag 0BMB}.
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1703.10599}{Noncommutative rigidity}
+\end{thebibliography}
+\end{document}

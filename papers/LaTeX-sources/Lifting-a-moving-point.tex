@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Lifting a moving point}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\bbG}{\mathbb G}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\ex}{\mathrm{ex}}
+\newcommand{\cl}{\mathrm{cl}}
+\title{Lifting a moving point}
+\hypersetup{pdftitle={Lifting a moving point}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $P$ be a functor from a smooth proper linear category to perfect complexes on the punctured line. After adjoining exceptional objects, each order of a determinant on $K_1$ occurs as the exponent in a pair of maps acting by $1$ and $t^n$ between free modules of rank one, with equivalent cofibers before applying the functor. Equivalently, the skyscraper sheaf at $t^n$ on a nodal rational curve lifts as a family. The construction preserves the original functor and its category as an admissible subcategory.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{The normal form}
+
+Let $k$ be a field, $R=k[t,t^{-1}]$ and $U=\Spec R$. Categories are small idempotent-complete $k$-linear stable $\infty$-categories and functors are exact and $k$-linear. Put $\C_T=\C\otimes_k\Perf(T)$ for a scheme $T$. Fix a smooth proper $\C$ and a functor $P\colon\C\to\Perf(U)$. Define
+\[
+           I(P)=\im\big(K_1(\C)\xrightarrow{P_*}K_1(R)
+                          \xrightarrow{\ord_t\det}\ZZ\big).
+\]
+An enlargement consists of a smooth proper $\D$ with a semiorthogonal decomposition
+\[
+              \D=\la\C,e_1,\ldots,e_m\ra
+\]
+where the $e_i$ are exceptional, and a functor $Q\colon\D\to\Perf(U)$ extending $P$. Here morphisms from later to earlier terms vanish. We also allow the exceptional terms on the other side when stated explicitly.
+
+Let $E$ be the rational curve with one split node, obtained by identifying $[0:1]$ and $[1:0]$ on $\bbP^1$. Use $X/Y$ on its smooth open. For $n\in\ZZ$ let $\Gamma_n\subset E\times U$ be the graph of $t\mapsto[t^n:1]$.
+
+\begin{mainthm}\label{ml:main}
+For each $n\in\ZZ$ the following are equivalent.
+\begin{enumerate}
+\item $n\in I(P)$.
+\item In an enlargement there is a family $Z\in\D_E$ with
+\[
+                          Q_E(Z)\simeq\OO_{\Gamma_n}.
+\]
+\item In an enlargement there are arrows $f,g\colon a\to b$ with equivalent cofibers and identifications $Q(a)\simeq R\simeq Q(b)$ under which
+\[
+                             Q(f)=1,\qquad Q(g)=t^n .
+\]
+\end{enumerate}
+\end{mainthm}
+For any $P$, smoothness and properness identify $P$ with $Y\in(\C^\op)_U$ by evaluation. Let $\beta\in K_{-1}(\C^\op)$ be the boundary of $[Y]$ at zero, with the support forgotten to $k$. Then
+\begin{equation}\label{ml:pair}
+             I(P)=\la K_1(\C),\beta\ra\ \subset K_0(k)=\ZZ .
+\end{equation}
+Indeed localization is compatible with products and evaluation, and on $K_1(R)$ the boundary is the order of the determinant up to sign. Every $\beta$ occurs by taking $[Y]=\beta\boxtimes[t]$ \cite[\S4]{Pa}. We use nonconnective algebraic $K$-theory.
+
+In particular, to prove vanishing of the pairing for \emph{all} smooth proper categories it suffices to exclude (iii) for $n>0$. No condition on the ranks at the other objects is necessary. A single such example would disprove geometricity, since the negative groups of an admissible subcategory of $\Perf(X)$ for $X$ smooth projective vanish. Section~\ref{ml:example} exhibits (iii) in a proper category without smoothness.
+
+\section{A calculation on a nodal curve}\label{ml:calculation}
+
+For a perfect complex $W$ on $E\times U$ write $\nu(W)$ for the exponent of $t$ in the gluing scalar of its determinant. On the normalization this line has the form $\OO(d)$, by the projective bundle formula for $\Pic$ and $\Pic(U)=0$. We take the scalar from $[0:1]$ to $[1:0]$ in the frames $Y^d,X^d$. Changing the identification on the normalization multiplies both frames by the same unit.
+
+\begin{lemma}\label{ml:K}
+Pullback from $E$ and $\nu$ give a split exact sequence
+\[
+  0\longrightarrow K_0(E)\longrightarrow K_0(E\times U)
+                  \xrightarrow{\ \nu\ }\ZZ\longrightarrow0 .
+\]
+Moreover $\nu(\OO_{\Gamma_n})=-n$.
+\end{lemma}
+\begin{proof}
+Vector bundles on $E\times U$ are bundles on $\bbP^1_U$ with an isomorphism of the two marked restrictions. Locally one takes pairs of sections with matching restrictions. This gives a bundle since bases can be matched on the two branches, as is seen after completion. Exactness of sequences of such bundles can be checked on fibers.
+
+Write $V_d(A)$ for the descent of $\OO(d)^r$ by $A\in\mathrm{GL}_r(R)$ and set $c(A)=[V_0(A)]-[\OO^r]$. In the group modulo classes from $E$, every $[V_d(A)]$ equals $c(A)$. Indeed multiplication by $X+Y$ gives a map from $V_d(A)$ to $V_{d+1}(A)$ with cokernel free of rank $r$ on the constant smooth point $[-1:1]$.
+
+Use the exact sequence on the normalization
+\[
+ \OO(d-1)^r\xrightarrow{\binom{Y}{X}}\OO(d)^{2r}
+                         \xrightarrow{(-X,\ Y)}\OO(d+1)^r .
+\]
+Gluing the middle term by $\left(\begin{smallmatrix}0&-B\\A&0\end{smallmatrix}\right)$ induces $A$ on the left and $B$ on the right. Conjugating the middle matrix by $\operatorname{diag}(I,A^{-1})$ replaces $(A,B)$ by $(I,BA)$. Hence
+\[
+    [V_{d-1}(A)]-[V_{d-1}(I)]
+                     =[V_{d+1}(BA)]-[V_{d+1}(B)] .
+\]
+Taking $d=1$ and first $B=I$ identifies differences two steps apart. The general $B$ then gives $c(BA)=c(A)+c(B)$.
+
+The function $c$ is additive under direct sums. It vanishes on elementary matrices by a triangular filtration. Since $R$ is Euclidean, reduction gives $c(A)=c(\det A)$. Modulo classes from $E$ this equals $\ord_t(\det A)c(t)$.
+
+It remains to see that these calculations suffice. Every perfect class is a difference of vector bundle classes, since the scheme is quasi-projective. For a bundle $V$ twist by a sufficiently high power of a degree-one line from $E$. On the normalization the resulting bundle $V'$ has the resolution
+\[
+      0\longrightarrow A\otimes_R\OO(-1)\longrightarrow
+            B\otimes_R\OO\longrightarrow V'\longrightarrow0
+\]
+from the diagonal of the projective line. Here $A=H^0(V'(-1))$, $B=H^0(V')$ are finite free over $R$ and both higher cohomologies vanish. At the marked points these are split exact sequences of free modules. Choose an isomorphism of the kernels and extend it and the specified gluing of $V'$ to an isomorphism of the sequences. Descend and undo the twist. This expresses $[V]$ in terms of $[V_d(A)]$ as required.
+
+Finally $\nu$ is additive, kills the classes from $E$ and takes $c(t)$ to $1$. Pullback from $E$ is split by evaluation at $1$. The graph is a Cartier divisor, whose line on the normalization has section $X-t^nY$. Its values at the marked points are $-t^n$ and $1$, giving scalar $-t^{-n}$. This line is the determinant of $\OO_{\Gamma_n}$.
+\end{proof}
+\section{Lifting a prescribed complex}\label{ml:glue}
+
+We use a gluing argument in the spirit of \cite[\S2]{Int}. Placing the proper curve on the correct side of the gluing is useful since $U$ is affine.
+
+\begin{lemma}\label{ml:cone}
+Let $\C_i$ be smooth proper, $Z_i\in(\C_i)_E$ and $P_i\colon\C_i\to\Perf(U)$ for $i=1,2$. Put $W_i=(P_i)_E(Z_i)$. Given any $\alpha\colon W_1\to W_2$, there are
+\[
+      \D=\la\C_2,\C_1\ra,\qquad Q\colon\D\to\Perf(U),\qquad
+                      Z\in\D_E
+\]
+with $\D$ smooth proper and $Q_E(Z)\simeq\cofib(\alpha)$. For the inclusion $j\colon\C_2\to\D$ we have $Qj\simeq P_2$ and $(j^R)_E Z\simeq Z_2$.
+\end{lemma}
+\begin{proof}
+Set $\B_i=\C_i^\op$. By duality $Z_i$ gives a functor $G_i\colon\B_i\to\Perf(E)$ by taking maps into $Z_i$, and $P_i$ gives $Y_i\in(\B_i)_U$. Then $(G_i)_U(Y_i)=W_i$. Use the bimodule
+\[
+                    M(b_1,b_2)=\Map_E(G_1b_1,G_2b_2).
+\]
+It has perfect values because $E$ is proper. Glue $\B_1,\B_2$ to form the category $\LL$ of triples $(b_1,b_2,u)$ with $u\colon G_1b_1\to G_2b_2$. Its maps are the fibers of
+\[
+ \Map(b_1,b'_1)\oplus\Map(b_2,b'_2)
+       \xrightarrow{(p,q)\mapsto u'G_1p-(G_2q)u} M(b_1,b'_2).
+\]
+The two terms of $\la\B_1,\B_2\ra$ are given by placing zero in the other entry. This gluing is smooth proper. Indeed $M$ is perfect by smoothness of the two factors. The diagonal is a fiber as in the displayed formula, with all three bimodules perfect by the adjoints of the projections and smoothness of the factors.
+
+Extension to $U$ gives the same construction with the extended categories and functors. The relative maps on $E\times U$ agree with scalar extension on constant objects by base change, hence on all objects by finite operations and retracts. This verifies full faithfulness using the fiber formula. The two terms still generate the category of triples since there is a triangle from the second entry into each triple with cofiber the first entry.
+
+Take $Y=(Y_1,Y_2,\alpha)\in\LL_U$ and the functor
+\[
+                 G\colon\LL\to\Perf(E),\qquad
+                 (b_1,b_2,u)\longmapsto\cofib(u).
+\]
+On putting $\D=\LL^\op$, $Y$ corresponds to $Q$ and $G$ to $Z$. Their contraction is $G_U(Y)$. Maps in $\LL_U$ from $(0,b_2,0)$ to $Y$ are maps to $Y_2$ in the second term. Also $G(0,b_2,0)=G_2b_2$. These give the two assertions on restriction.
+\end{proof}
+
+\begin{proposition}\label{ml:lift}
+Suppose $Z_0\in\C_E$ and $W\in\Perf(E\times U)$ satisfy
+\[
+                           \nu(W)=\nu(P_E(Z_0)).
+\]
+There is an enlargement $(\D,Q)$ and $Z\in\D_E$ with $Q_E(Z)\simeq W$ and $(j^R)_E Z\simeq Z_0$ for $j\colon\C\to\D$.
+\end{proposition}
+\begin{proof}
+Consider the full subcategory of $\Perf(E\times U)$ of complexes $(P_1)_E(Z_1)$ obtainable using a category $\C_1$ with a full exceptional collection. It is stable by Lemma~\ref{ml:cone} and closed under equivalence. It contains all exterior products, by using $\Perf(k)$, so is dense. Here $\Perf(E)\otimes\Perf(U)=\Perf(E\times U)$, also seen by pulling a compact generator up the affine projection to $E$ and computing its endomorphisms. By Thomason's theorem \cite[Theorem 2.1]{Th}, membership follows whenever the class belongs to the subgroup generated by these objects.
+
+Put $W_2=P_E(Z_0)$. By Lemma~\ref{ml:K} the class of
+$W_1=W_2\oplus W[-1]$ comes from $E$. Thus $W_1$ belongs to the subcategory just considered. Apply Lemma~\ref{ml:cone} to the projection $W_1\to W_2$ with second term $(\C,P,Z_0)$. Its cofiber is $W$.
+\end{proof}
+\section{Proof of the normal form}
+
+For the normalization $\pi\colon\bbP^1\to E$, a family in $\C_E$ is specified by its pullback and an equivalence of the fibers at $[0:1]$ and $[1:0]$. For scalar coefficients this follows from descent for the normalization square. At the node one can glue bounded free complexes on the completed branches after removing contractible summands, since the equivalence of the reduced minimal complexes is a graded isomorphism. The inverse construction takes the fiber of the difference of the restrictions from the finite pushforward. Tensoring the pullback of categories with $\C$ preserves it by dualizability \cite[Lemma 4.1]{Pa}.
+
+\begin{lemma}\label{ml:pencil}
+The set of $\nu(P_E(Z_0))$ for $Z_0\in\C_E$ is $I(P)$.
+\end{lemma}
+\begin{proof}
+This is the determinant calculation of \cite[Theorem B]{Pa}. Recall that the resolution of the diagonal of $\bbP^1$ gives
+\begin{equation}\label{ml:kr}
+         a\boxtimes\OO(-1)\xrightarrow{Xf+Yg}b\boxtimes\OO
+                                      \longrightarrow\pi^*Z_0 .
+\end{equation}
+The gluing identifies the cofibers of $f,g$. Conversely every such pair gives a family. In the endpoint frames the two trivializations of the determinant are the additivity isomorphisms for the two triangles after $P$. Their ratio is the determinant of the comparison loop up to inversion. Every class in $K_1$ is represented by such a loop modulo split $K_1$ \cite[Lemma 2.1]{Pa}. The determinant of an automorphism after $P$ is constant since the automorphism satisfies a polynomial over $k$ by properness. Thus split $K_1$ contributes zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ml:main}]
+Given (i), choose $Z_0$ realizing $-n$ by Lemma~\ref{ml:pencil}. Apply Proposition~\ref{ml:lift} to $\OO_{\Gamma_n}$.
+
+For (ii) apply \eqref{ml:kr} in $\D$. The construction is functorial, with entries obtained by applying $R\Gamma$ to the twists by $-1$ and $0$. After $Q$ it gives the resolution
+\[
+           \OO(-1)\xrightarrow{X-t^nY}\OO
+                                    \longrightarrow\OO_{\Gamma_n}
+\]
+on the normalization. Indeed $\OO_{\Gamma_n}(-1)$ has frame given by the inverse of $Y$ along the graph, and the resolution is the restriction of the equation of the diagonal to its moving point. Replace the second coefficient by its negative, which preserves its cofiber. This yields (iii).
+
+Given (iii), the comparison loop of the two cofibers has determinant $t^{\pm n}$ under $Q$, since both cofibers there are zero. Thus $n\in I(Q)$. Additivity for the semiorthogonal decomposition gives $I(Q)=I(P)$, since every exceptional term contributes only constant determinants.
+\end{proof}
+
+\begin{corollary}\label{ml:all}
+A perfect complex $W$ on $E\times U$ lifts as in (ii) precisely when $\nu(W)\in I(P)$. This includes the degree-zero line with gluing scalar $t^n$ for each $n\in I(P)$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{ml:pencil} and Proposition~\ref{ml:lift} for sufficiency, and Lemma~\ref{ml:pencil} for the enlargement and $I(Q)=I(P)$ for necessity.
+\end{proof}
+\section{Restriction from a singular curve}\label{ml:example}
+
+There is a direct interpretation without reference to the pencil. Let $\Coh^b(E)$ denote the stable category of bounded coherent complexes, and $r$ restriction to the smooth open. Write $[n]^*$ for pullback under $t\mapsto t^n$ on $U$.
+
+\begin{proposition}\label{ml:fact}
+The conditions of Theorem~\ref{ml:main} are equivalent to a factorization, in an enlargement,
+\[
+              \Coh^b(E)\xrightarrow{F}\D\xrightarrow{Q}\Perf(U),
+                          \qquad QF\simeq [n]^*r .
+\]
+\end{proposition}
+\begin{proof}
+Given $Z$ as in (ii), integrate the tensor product of $Z$ with a coherent complex over $E$. Explicitly, an exterior product $d\boxtimes V$ gives the functor
+\[
+             H\longmapsto d\otimes R\Gamma(E,V\otimes H).
+\]
+Properness gives perfect scalar coefficients. Extending by the tensor product defines $F$, and applying $Q$ amounts to the same construction with the graph kernel. The result is $[n]^*r$ since the graph lies over the smooth open.
+
+Conversely take the pushforwards along $\pi$ of $\OO(-1)$ and $\OO$ and the two coordinate maps between them. Their cofibers are both the skyscraper at the node. On restriction in the $Y$ frame the two maps are $1$ and $X/Y$. Applying $F$ gives (iii).
+\end{proof}
+
+\begin{example}\label{ml:bad}
+A proper category already admits the displayed factorization for $n=1$ if smoothness is dropped. Embed $E$ as a nodal cubic in $\bbP^2$ and use
+\[
+                    \B=\Perf_{E}(\bbP^2)
+\]
+with set-theoretic support. For instance the equation $y^2z+xyz=x^3$ works in every characteristic, with two distinct tangent lines at the origin. Projection from the node identifies the smooth open with the complement of the two tangent directions in $\bbP^1$, with coordinate chosen accordingly.
+
+Pushforward from $E$ to the plane lands in $\B$ by regularity. Restrict to the inverse image of $U$ for the projection away from the node and push forward to $U$. This defines a functor on $\B$ because each coherent cohomology sheaf there is supported on a finite thickening of the section, finite over $U$. Its composite with pushforward from $E$ is restriction. All mapping complexes of $\B$ are perfect over $k$ by properness of the plane.
+
+For completeness, $\B$ is not smooth. Smoothness and properness would give a strong generator by writing the diagonal as a summand of a finite construction from exterior products. A fixed generator has cohomology annihilated by some power of the ideal of $E$. In a fixed number of extensions the exponent remains bounded, by the long exact sequences. The sheaves $\OO_{mE}$ contradict such a bound.
+\end{example}
+\begin{thebibliography}{Int}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[Pa]{Pa} \emph{The pairing in degrees one and minus one}, preliminary manuscript 45.
+\bibitem[Th]{Th} R. W. Thomason, \href{https://doi.org/10.1023/A:1017932514274}{\emph{The classification of triangulated subcategories}}, Compositio Math. \textbf{105} (1997), 1--27.
+\end{thebibliography}
+\end{document}

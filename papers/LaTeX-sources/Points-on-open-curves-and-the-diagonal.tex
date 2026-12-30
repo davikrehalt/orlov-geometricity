@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Points on open curves and the diagonal}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\triv}{\mathbf{1}}
+\newcommand{\mc}{\operatorname{map}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tc}{\operatorname{tc}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\evd}{\delta}
+\title{Points on open curves and the diagonal}
+\hypersetup{pdftitle={Points on open curves and the diagonal}}
+\date{}
+\thanks{Preliminary manuscript. The proofs for motives and homotopy $K$-theory use published inputs. The applications to integral geometricity use manuscripts 02 and 24.}
+\begin{document}
+\begin{abstract}
+Over an algebraically closed field the difference of two evaluations on a smooth open curve is integrally tensor nilpotent in $\bbA^1$-localizing motives. For a curve of genus $g$ with $s>0$ punctures the exponent $2g+s$ suffices. The subgroup of differences is divisible. This gives a criterion for geometricity by deformation of the diagonal, without properness of the parameter curves, and rigidity of the motive of an algebraically closed extension with arbitrary finite coefficients.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be algebraically closed, of any characteristic. We use small idempotent-complete $k$-linear stable $\infty$-categories. Write $U=U_k$ for the finitary $\bbA^1$-localizing motive, $U(V)=U(\Perf(V))$ and $\triv=U(k)$. Brackets $[M,N]$ denote degree-zero maps of motives. For a $k$-point $p$ of $V$ denote pullback by $\ev_p:U(V)\to\triv$.
+
+\begin{mainthm}\label{cp:main}
+Let $V=X\setminus D$ for a smooth connected projective curve $X$ of genus $g$ and a nonempty set $D$ of $s$ points. Let $u:\triv\to U(V)$ be pullback from the field. The group
+\[
+         B(V)=\ker\big([U(V),\triv]\xrightarrow{u^*}\ZZ\big)
+\]
+is divisible. Every $\theta\in B(V)$ satisfies
+\[
+                            \theta^{\otimes(2g+s)}=0 .
+\]
+In particular this holds for $\theta=\ev_p-\ev_q$ at any two points of $V$. For two points of $X$ the exponent $2g+1$ suffices.
+\end{mainthm}
+
+The rational vanishing is a form of the oddness of the reduced motive of an affine curve. The integral step uses divisibility \emph{before} taking a tensor power. The proof uses the Poincar\'e bundle on the Jacobian, the Gysin triangle of Tabuada and Van den Bergh \cite{TV}, and corepresentability \cite{Ta}. It is related to Voevodsky's nilpotence theorem for cycles algebraically equivalent to zero \cite{Vo} and the noncommutative formulation of tensor nilpotence in \cite{BMT}. Here the parameter may be affine, and the assertion about maps out of its motive precedes the choice of coefficients.
+
+For a category $\A$ put $\A_V=\A\otimes_k\Perf(V)$. Two objects of $\A$ are \emph{deformation equivalent} if they can be joined by a finite chain of families of objects in $\A$ over smooth connected affine curves. This means that each step consists of two fibers of a single object of $\A_V$. Write $\pi_0^{\alg}(\A)$ for the set of classes. A class of functors from a smooth proper source is treated in the same way by using their kernels.
+
+\begin{mainthm}\label{cp:geometric}
+Let $\C$ be smooth proper. Fix $d\ge0$. The integral diagonal of $\C$ factors in $K_0$ through smooth projective schemes of dimension at most $d$ if and only if the identity functor is deformation equivalent to a composite
+\[
+                   \C\longrightarrow\Perf(Y)\longrightarrow\C
+\]
+for such a scheme $Y$. In particular, allowing any $d$ gives a criterion for geometricity.
+\end{mainthm}
+
+Here geometric means occurring as an admissible subcategory of perfect complexes on a smooth projective scheme. In the theorem the functors at intermediate parameters may be arbitrary. Even the parameter curves need no prescribed completions of their families.
+
+\begin{mainthm}\label{cp:rigid}
+For every extension $L/k$ of algebraically closed fields and every integer $m>1$,
+\[
+                        U_k(k)/m\xrightarrow{\sim}U_k(L)/m .
+\]
+Consequently every category $\A$ satisfies
+\[
+                        \KH(\A)/m\xrightarrow{\sim}\KH(\A_L)/m .
+\]
+For smooth proper $\A$ the same holds for algebraic $K$-theory, using \cite{PI}.
+\end{mainthm}
+
+We write $M/m$ for the cofiber of multiplication by $m$. In comparison, Tabuada's rigidity theorem \cite[Theorem 1.3(ii)]{Ri} applies to ordinary $K$-theory with coefficients prime to the characteristic for arbitrary categories and extensions of separably closed fields. Our assertion concerns the $\bbA^1$-localizing motive and includes $m$ divisible by the characteristic over algebraically closed fields.
+\section{The middle summand of a projective curve}
+
+We use the mapping formula for $A$ smooth proper and $B$ arbitrary
+\begin{equation}\label{cp:mot}
+               \mc(U(A),U(B))=\KH(A^\op\otimes_k B)
+\end{equation}
+from \cite[Theorem 2.4]{Ta}. On smooth projective schemes degree-zero maps are integral $K_0$-kernels with composition by convolution. Indeed these schemes and their products are regular. The unit is compact by \eqref{cp:mot} and filtered continuity. Motives of smooth projective schemes are compact by duality.
+
+Fix $p\in X(k)$. The two maps $u,v:\triv\to U(X)$ represented by $\OO_X,\OO_p$ have dual coordinates
+\[
+           a=\ev_p,\qquad b=R\Gamma-(1-g)\ev_p .
+\]
+In this notation $R\Gamma$ means the induced map on motives. We have $au=bv=1$ and $av=bu=0$ by Euler characteristics, including the derived self-intersection of $p$. Put
+\[
+            e=1-ua-vb,\qquad H=\im(e),\qquad
+                         U(X)=\triv\oplus H\oplus\triv .
+\]
+We use $\im$ for the summand of a split idempotent. An integral kernel of $e$ is
+\[
+ [\OO_\Delta]-[\OO_{p\times X}]-[\OO_{X\times p}]
+                                          +(1-g)[\OO_{p\times p}].
+\]
+Here the first factor is the source. For an object $M$ write $N_l(M)$ for the sum of the permutations on $M^{\otimes l}$. We use rational coefficients only in the following calculation and its passage to the open curve.
+
+\begin{lemma}\label{cp:odd}
+For $l>2g$ one has $N_l(H)=0$ rationally.
+\end{lemma}
+\begin{proof}
+Here is a computation in $K_0$ of the usual oddness assertion. Put $J=\Pic^0(X)$, let $\widehat J$ be its dual, and let $\cP$ be the normalized Poincar\'e bundle on $\widehat J\times J$. There are maps $b_X:X\to\widehat J$, $a_X:X\to J$ with
+\[
+ (b_X,a_X)^*\cP=\cL:=\OO_{X\times X}(\Delta-p\times X-X\times p),
+\]
+where the maps use the respective coordinates. Indeed $a_X(y)=\OO(y-p)$ and $b_X$ classifies the restrictions to $J$ of the normalized universal bundle on $X\times J$. Its pullback along $1\times a_X$ is the displayed normalized line bundle. We use biadditivity of the Poincar\'e bundle \cite[Parts I--II]{Mi}.
+
+For a line bundle $L$ on a smooth projective $d$-fold the class $[L]-1$ has $(d+1)$st power zero. Multiplying a coherent class by $[L]-1$ lowers its support filtration by one, by trivialization at each generic point and localization. Thus $\log[L]$ is a finite rational polynomial and is additive under tensor product. Put $w=\log[\cL]$. On $X^l\times X^l$ use $w_{ij}$ for its pullback to the pair $(x_i,y_j)$. For all subsets $I,J'$ of $\{1,\ldots,l\}$,
+\[
+              \left(\sum_{i\in I,\ j\in J'} w_{ij}\right)^l=0 .
+\]
+Indeed the sum is pulled back from $\log[\cP]$ by
+$(\sum_{i\in I}b_X(x_i),\sum_{j\in J'}a_X(y_j))$ and $\dim(\widehat J\times J)=2g$. Inclusion-exclusion over both subsets gives
+\[
+                    l!\sum_{\sigma\in\mathfrak S_l}\prod_i w_{i,\sigma(i)}=0 .
+\]
+The surviving monomials use each row and column once. This is the symmetrization of the exterior power of the kernel $w$.
+
+It remains to check that $ewe$ acts invertibly on $H$, where juxtaposition here denotes convolution. In $K_0(X\times X)_\QQ$, $w-e$ is a sum of point classes. Indeed modulo such classes $\log[\OO(D')]$ for each of the three smooth divisors above equals $[\OO_{D'}]$, by the divisor sequence and trivialization on a dense open of the divisor. A point kernel is a product of evaluation at one point with the class of a point at the output. For all points $x,y$, $\ev_x\,e\,[\OO_y]=0$, since the derived restriction of any point class has rank zero and $au=1$, $\ev_x v=0$. Hence $(e(w-e)e)^2=0$. This gives invertibility. Project the symmetrized identity to $H$ in all factors and cancel the tensor power of $ewe$.
+\end{proof}
+\section{Punctures and divisibility}
+
+By the Gysin theorem \cite[Theorems 1.8 and 6.3]{TV} there is a cofiber sequence
+\begin{equation}\label{cp:gysin}
+                   \triv^{\oplus s}\xrightarrow{i_*}U(X)
+                                         \longrightarrow U(V).
+\end{equation}
+The first map has columns $[\OO_x]$ for $x\in D$. In particular $U(V)$ is compact. Take $p\in V(k)$ for the decomposition of Section 2. The $a$-coordinate of each column is zero and the $b$-coordinate is one. Use one column to split off the last copy of the unit and subtract it from the others. We obtain
+\begin{equation}\label{cp:reduced}
+ U(V)\simeq\triv\oplus M,\qquad
+      H\longrightarrow M\longrightarrow\Sigma\triv^{\oplus(s-1)} .
+\end{equation}
+The first summand is $u$, and the second formula is an exact triangle with last arrow to $\Sigma H$ understood. In particular, the triangle need not split.
+
+\begin{lemma}\label{cp:norm}
+For $l=2g+s$ there exists an integer $c>0$ with $cN_l(M)=0$.
+\end{lemma}
+\begin{proof}
+Rationally, filter $M^{\otimes l}$ by the number of factors in the quotient of \eqref{cp:reduced}, using the tensor product of the two-step filtrations. This filtration is equivariant for permutations. At step $j$ the graded term is the sum over $j$-element subsets of tensors of $l-j$ copies of $H$ and $j$ copies of $\Sigma\triv^{\oplus(s-1)}$. Rational symmetrization is an exact summand, by averaging. Its value on this term is the tensor product
+\[
+             \Sym^{l-j} H\ \otimes\
+                     \Sigma^j\bigwedge^j(\triv^{\oplus(s-1)}).
+\]
+Indeed one takes invariants under the stabilizer of one subset, with the sign from permuting suspensions. One has $l-j>2g$ or $j>s-1$. Every term therefore vanishes by Lemma~\ref{cp:odd} or the exterior power bound. This gives the rational vanishing. The object $M^{\otimes l}$ is compact, being constructed by finite operations from smooth projective motives. Rationalizing its endomorphism group thus computes the endomorphisms after rationalization. Clearing the denominator gives $c$.
+\end{proof}
+
+\begin{lemma}\label{cp:div}
+The group $B(V)$ is an extension of $\Pic^0(X)(k)$ by a quotient of $(k^\times)^s$.
+\end{lemma}
+\begin{proof}
+Apply maps into $\triv$ to \eqref{cp:gysin}. The relevant exact segment is
+\[
+      K_1(X)\longrightarrow (k^\times)^s
+          \longrightarrow [U(V),\triv]\longrightarrow K_0(X)
+                                \longrightarrow\ZZ^s .
+\]
+Under the duality by the pairing $R\Gamma(X,-\otimes-)$, the last map is restriction at the punctures. Hence its kernel is the rank-zero part $\Pic(X)$ of $K_0(X)$. Evaluation on the class of $\OO_X$ takes Euler characteristic, which on this kernel is degree. This proves the assertion. Both $k^\times$ and the points of an abelian variety over an algebraically closed field are divisible, also by the characteristic. The same holds for quotients and extensions of divisible groups.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cp:main}]
+Since $u$ is the first summand in \eqref{cp:reduced}, we have $B(V)=[M,\triv]$. Choose $\psi$ in this group with $\theta=c\,l!\,\psi$ by Lemma~\ref{cp:div}. Symmetry of the target gives
+\[
+                    c\,l!\,\psi^{\otimes l}
+                             =\psi^{\otimes l}\, cN_l(M)=0.
+\]
+Consequently $\theta^{\otimes l}=0$ integrally. For two points of a projective curve remove a third point and precompose with restriction to the complement.
+\end{proof}
+
+For example $V=\GG_m$ has $B(V)=k^\times$ and the tensor square of every element is zero. For $\bbP^1$ with $s$ punctures the common exponent is $s$. The statement concerns a power of one map. It does not assert that arbitrary products of $s$ different units of the field vanish.
+\section{Deformation of correspondences}
+
+For $i\in\ZZ$ define $A_i(\A)\subset\KH_i(\A)$ to be the subgroup generated by differences of the two fibers of a class of $\KH_i(\A_V)$, for $V$ a smooth connected affine curve. These groups form an ideal for exterior products and are carried to one another by exact functors.
+
+\begin{proposition}\label{cp:nil}
+Every element of $A_i(\A)$ is tensor nilpotent. For each finite set of such differences, possibly for different categories and degrees, all sufficiently long exterior products from this set vanish. If the exponents from Theorem~\ref{cp:main} are $l_1,\ldots,l_b$, length $1+\sum_j(l_j-1)$ suffices. The groups $A_i(\A)$ are divisible.
+\end{proposition}
+\begin{proof}
+By \eqref{cp:mot} a difference is the composite
+\[
+       \Sigma^i\triv\longrightarrow U(\A)\otimes U(V)
+              \xrightarrow{1\otimes(\ev_p-\ev_q)}U(\A).
+\]
+For products, permute the factors so as to bring repetitions of a given difference together. The bound follows from Theorem~\ref{cp:main} and the pigeonhole principle. This also applies to sums by distributivity.
+
+For divisibility of the subgroup itself, we check that $B(V)$ is generated by point differences. In the proof of Lemma~\ref{cp:div}, divisor classes of degree zero supported in $V$ generate $\Pic^0(X)(k)$ by moving away from the finite set $D$. To see the contribution of $(k^\times)^s$, prescribe units at $D$ and take a rational function $f$ on $X$ regular with the prescribed values there, using the semilocal ring. Its divisor is supported in $V$. Under the connecting map the tuple maps, up to an overall sign, to
+\[
+                              \sum_{x\in V}\operatorname{ord}_x(f)\,\ev_x.
+\]
+Here are details of the boundary calculation. Under duality on $X$ the mapping spectrum from $U(V)$ to $\triv$ is the fiber of $K(X)\to K(D)$. A perfect complex supported away from $D$ determines its relative class with the canonical zero restriction. For $\OO_x$ this class is evaluation at $x$, since evaluation extends via $R\Gamma(-\otimes\OO_x)$ with zero composite on complexes supported on $D$. Write $\operatorname{div}(f)=D_+-D_-$. The inclusions $\OO(-D_\pm)\to\OO$ are isomorphisms on $D$. Identifying their sources by multiplication by $f$ gives two trivializations on $D$ differing by the given tuple or its inverse. The difference of their relative cofiber classes is the boundary of that tuple, by additivity, and the cofibers have the displayed point filtrations. Thus all of $B(V)$ is generated by differences. Dividing the evaluation difference in this group preserves the subgroup $A_i(\A)$ upon composition.
+\end{proof}
+
+For the use of divisibility in Theorems~\ref{cp:main} and \ref{cp:rigid} only Lemma~\ref{cp:div} is needed.
+
+\begin{lemma}\label{cp:group}
+Direct sum makes $\pi_0^{\alg}(\A)$ an abelian group. It is the quotient of $K_0(\A)$ by the subgroup generated by differences of fibers of $K_0(\A_V)$.
+\end{lemma}
+\begin{proof}
+For an arrow $f:x\to y$, the cofiber of $tf$ on the affine line joins $\cofib(f)$ to $y\oplus x[1]$. In particular $x\oplus x[1]$ is joined to zero. Direct sum respects families. Thus suspension is inverse and the relations of $K_0$ hold on deformation classes. Conversely all the differences in question vanish on deformation classes, since $K_0$ is generated by objects. This proves both directions.
+\end{proof}
+
+When $\A$ is smooth proper, this group equals $\KH_0(\A)/A_0(\A)$ by \cite[Theorem A]{PI}, applied also over the regular parameter curves. In particular composition descends to $\pi_0^{\alg}\Fun(\B,\C)$ for smooth proper categories. It also descends directly by composition of families.
+
+\begin{proof}[Proof of Theorem~\ref{cp:geometric}]
+Every $K_0$-class of functors has an object representative, by direct sum and suspension. A finite sum of products can use the disjoint union of the intervening schemes. Thus an integral factorization gives a deformation equivalence by Lemma~\ref{cp:group}.
+
+Conversely suppose $F:\C\to\Perf(Y)$, $G:\Perf(Y)\to\C$ have $GF$ deformation equivalent to the identity. Then
+\[
+            \epsilon=1-[GF]\ \in K_0\Fun(\C,\C)=\KH_0\Fun(\C,\C)
+\]
+is tensor nilpotent by Proposition~\ref{cp:nil}. In particular $\epsilon^N=0$ under composition for some $N$, by applying iterated composition to an exterior power. Therefore
+\[
+                      1=(1+\epsilon+\cdots+\epsilon^{N-1})[G][F].
+\]
+This is an integral factorization through the same scheme. The geometricity assertion follows from \cite[Theorem 2.1]{Int}.
+\end{proof}
+
+More generally, if an endomorphism ring is computed on a finite collection of smooth proper categories, the kernel of passing to deformation classes is locally nilpotent. Even after inserting arbitrary composable degree-zero correspondences among a fixed finite set of differences, the bound of Proposition~\ref{cp:nil} still applies. Indeed form the exterior product first and then compose.
+\section{Rigidity of the motive with finite coefficients}
+
+\begin{lemma}\label{cp:point}
+Let $L/k$ be an extension of algebraically closed fields and $V$ a smooth connected affine curve over $k$. All $L$-points of $V$ give the same map
+\[
+                            U_k(V)/m\longrightarrow U_k(L)/m .
+\]
+\end{lemma}
+\begin{proof}
+First work over $L$ with the curve $V_L$. By Lemma~\ref{cp:div} the difference of the two evaluations is divisible by $m^2$. For any object $M$, $m^2$ kills the identity of $M/m$. Indeed multiplication by $m$ on the cofiber factors through the boundary to $\Sigma M$, and its composite with that boundary is zero. Thus the evaluations agree after taking cofibers of $m$.
+
+The forgetful functor on linear categories gives a colimit-preserving functor on the indicated motives by universality. Indeed forgetting scalars preserves exact sequences and filtered colimits, and adjoining a polynomial variable over $L$ is the same operation on the underlying $k$-linear category. Forget scalars and precompose with extension from $V$ to $V_L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cp:rigid}]
+First let $\trd_k L=1$. Write $L$ as the filtered union of its smooth finitely generated $k$-subalgebras of dimension one. One may take a smooth affine open in the normalization of each finitely generated subalgebra of dimension one, since $k$ is perfect. This also shows filteredness by first combining any two such subalgebras. Thus $U_k(L)/m$ is a filtered colimit of the compact $U_k(V)/m$ for the corresponding affine curves $V$.
+
+For every compact test object $P$, maps $P\to U_k(L)/m$ factor through a stage. The structural map from that stage is induced by the specified $L$-point. By Lemma~\ref{cp:point} we can replace this point by a $k$-point followed by scalar extension. This proves surjectivity from $[P,\triv/m]$. If a class there dies over $L$, it dies at some stage and hence over $k$ by evaluation at a $k$-point. The same applies to every shift of $P$. The cofiber belongs to the localizing subcategory generated by the compact objects just used and is right orthogonal to them, so vanishes.
+
+For general $L$, well-order a transcendence basis and take successively the relative algebraic closures in $L$ of the fields generated by the initial segments. Successor extensions have transcendence degree one. At a limit ordinal the fields form a union, since any algebraic equation uses only finitely many basis elements. Apply the first case over each intermediate field and forget to $k$ as in Lemma~\ref{cp:point}. Passage to the filtered colimit gives the first assertion. Tensor with $U_k(\A)$ and apply maps from the unit for the second.
+\end{proof}
+
+\begin{corollary}
+For any finitary $\bbA^1$-localizing invariant with values in spectra the cofiber of extension of scalars from $k$ to $L$ is rational.
+\end{corollary}
+\begin{proof}
+Tensor the motivic equivalence with $U_k(\A)$ and apply the invariant, for each $m>1$. Multiplication by every positive integer is an equivalence on the cofiber.
+\end{proof}
+
+The finite coefficient result distinguishes algebraically closed extensions from general function fields. For instance, in $U_k(k(t))/m$ the unit $[t]$ has residue $1$ modulo $m$ in homotopy $K$-theory. It cannot come from the constants. In an algebraic closure this particular unit becomes an $m$th power.
+\begin{thebibliography}{BMT}
+\bibitem[BMT]{BMT} M. Bernardara, M. Marcolli and G. Tabuada, \bibpaper{1403.0876}{Some remarks concerning Voevodsky's nilpotence conjecture}
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, preliminary manuscript 02.
+\bibitem[Mi]{Mi} J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/AV.pdf}{\emph{Abelian varieties}}, course notes.
+\bibitem[PI]{PI} \emph{The reduced affine line and integral polynomial invariance in arbitrary characteristic}, preliminary manuscript 24.
+\bibitem[Ri]{Ri} G. Tabuada, \bibpaper{1703.10599}{Noncommutative rigidity}
+\bibitem[Ta]{Ta} G. Tabuada, \bibpaper{1402.4432}{$\bbA^1$-homotopy theory of noncommutative motives}
+\bibitem[TV]{TV} G. Tabuada and M. Van den Bergh, \bibpaper{1510.04677}{The Gysin triangle via localization and $\bbA^1$-homotopy invariance}
+\bibitem[Vo]{Vo} V. Voevodsky, \emph{A nilpotence theorem for cycles algebraically equivalent to zero}, Int.\ Math.\ Res.\ Not.\ 1995, no.~4, 187--198.
+\end{thebibliography}
+\end{document}

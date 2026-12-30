@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=429pt,textheight=660pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{1B3954}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=27pt,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fun}{\operatorname{Fun}^{\mathrm{ex}}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\geo}{\mathrm{geom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\muk}{\widetilde H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\bbar}[1]{\overline{[#1]}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\textup{arXiv:}\nolinkurl{#1}}}}
+\newcommand{\bibpaper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}, \arxiv{#1}.}
+\newcommand{\OOo}{\mathfrak o}
+\renewcommand{\baselinestretch}{1.025}
+\widowpenalty=10000
+\clubpenalty=10000
+\interdisplaylinepenalty=5000
+\setlength{\emergencystretch}{10pt}
+\raggedbottom
+\makeatletter
+\def\ps@research{\let\@mkboth\@gobbletwo
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\hbox to 0pt{\phantom{\thepage}\hss}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\llap{\small\thepage}}
+ \def\@evenhead{\rlap{\small\thepage}\hfil
+       {\footnotesize\scshape\paperrunning}\hfil\hbox to 0pt{\hss}}}
+\makeatother
+\ifdefined\NoRunningHeads\pagestyle{empty}\else\pagestyle{research}\fi
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\newcommand{\paperrunning}{Finite determination by the diagonal}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\Tw}{\operatorname{Tw}}
+\newcommand{\bS}{\mathbb S}
+\title{Finite determination by the diagonal}
+\hypersetup{pdftitle={Finite determination by the diagonal}}
+\date{}
+\thanks{Preliminary manuscript.}
+\begin{document}
+\begin{abstract}
+Let $P$ be a finite generating list for a proper linear category over a field. Suppose the $(d+1)$-fold map for simultaneous evaluation vanishes. An assignment on $P$ coherent through arity $2d+2$ is realized on graded maps by an exact functor to any idempotent-complete stable linear target. This gives an explicit bound for finite determination and for testing fully faithful embeddings. The bound is optimal for specified lists over general fields, for every $d\ge1$. The examples are given by two quadratic \'etale algebras in characteristic two.
+\end{abstract}
+\maketitle
+\ifdefined\NoRunningHeads\thispagestyle{empty}\fi
+
+\section{Introduction}
+
+Let $k$ be a field and $\C$ a proper $k$-linear stable $\infty$-category generated up to summands by a finite list $P=(P_i)$. All categories are idempotent-complete. Write $\cP$ for the full linear category on the list, with mapping complexes. Put
+\[
+ \bigoplus_i P_i\otimes\Map(P_i,-)\longrightarrow
+                   \one_\C\xrightarrow{\eta}T .
+\]
+Fix $d\ge0$ and assume that the composite $\one_\C\to T^{d+1}$ vanishes as a natural transformation. By the bar argument recalled below, such a $d$ exists exactly when $\C$ is smooth. Minimizing $d$ over the generating lists gives the diagonal dimension of Elagin and Lunts \cite{EL}.
+
+A graded diagram on $P$ in $\D$ assigns objects $V_i$ and maps
+\[
+          H^*\Map_\C(P_i,P_j)\longrightarrow H^*\Map_\D(V_i,V_j)
+\]
+preserving identities and products. An isomorphism of diagrams is a system of isomorphisms in degree zero intertwining the graded maps. Say the diagram lifts through arity $n$ if it is induced by a strictly unital $A_n$-functor from $\cP$ to the full linear category on the $V_i$. This asks for multilinear maps on strings of at most $n$ arrows satisfying the functor equations in those arities. It can be checked after transfer to cohomology.
+
+\begin{mainthm}\label{fd:main}
+A graded diagram is isomorphic to the restriction of an exact linear functor $\C\to\D$ if and only if it lifts through arity $2d+2$.
+\end{mainthm}
+
+This asserts existence with the prescribed graded maps. The higher components of the given partial lift need not be kept. A morphism version is given in \S\ref{fd:maps}.
+
+\begin{corollary}\label{fd:geom}
+There is a fully faithful exact linear functor $\C\to\D$ if and only if there is a lift through arity $2d+2$ inducing isomorphisms on all graded mapping spaces of $P$. In particular one can test geometricity this way with $\D=\Perf(X)$ for smooth projective $X/k$. If the chosen images generate $\D$ up to summands, the functor is an equivalence.
+\end{corollary}
+\begin{proof}
+Full faithfulness extends from the generators by exactness and passage to summands. For a smooth proper source and smooth proper target the embedding has both adjoints.
+\end{proof}
+
+To\"en \cite{To} proved finite determination of smooth proper algebras and of maps between them, including uniform bounds under boundedness hypotheses. Here the bound for realization depends only on the length of a diagonal resolution. The target need not be smooth or proper.
+
+\begin{mainthm}\label{fd:sharp}
+For every $d\ge1$ there are two smooth proper categories over $\mathbb F_2$ with specified generating lists of evaluation exponent $d+1$. Their lists are isomorphic through arity $2d+1$. There is no fully faithful functor from the first category to the second.
+\end{mainthm}
+
+Both examples have geometric realizations. The exponent refers to the displayed lists. In fact their categories have diagonal dimension at most one. The freedom to change lists is significant, as already seen for diagonal dimension one in \cite{First}.
+\section{Counting the inputs}
+
+We recall the conventions for finite filtered objects. One can use complexes of maps of representable modules with their associative composition. The Yoneda equivalences on mapping complexes respect all coherent operations. We use strictly unital presentations, and the usual transfer and composition rules as in \cite[\S\S3,7]{Ke}. Passing between presentations does not increase the required arity, since the equations for composition through arity $n$ use only the same range. All tensor products of complexes are over $k$.
+
+A filtered object of height $a$ has pieces numbered $0,\ldots,a$. Each piece will be a finite sum of objects tensored with perfect complexes. Present the filtration by a triangular twisting matrix $\delta$ strictly lowering the index. Such a presentation is obtained one piece at a time by taking the cone of the attaching map from a shifted piece. The equation on the matrix says that the twisted differential squares to zero. Morphisms use matrices with this differential at the two ends. We allow arbitrary presentations of the perfect coefficient complexes. One can take the matrices on free modules before splitting summands. The inclusion of the tensor product of the two mapping complexes into maps with these coefficients is an equivalence on each piece and hence on finite filtrations.
+
+\begin{lemma}\label{fd:tw}
+Let $v$ be a partial functor through arity $n$. Applying it to filtered objects and matrices has the following ranges.
+\begin{enumerate}
+\item A filtered object of height $a$ has an image if $a\le n$.
+\item For heights $a,b$, there is an induced map on the complex of matrices if $a+b+1\le n$.
+\item For heights $a,b,c$, the maps on cohomology preserve composition through the middle object if $a+b+c+2\le n$.
+\end{enumerate}
+These rules also apply with a coefficient category having associative composition, leaving that category fixed.
+\end{lemma}
+
+\begin{proof}
+In suspended notation a partial functor consists of components $v_j$ of degree zero. The new twisting matrix is $\sum_{j\ge1}v_j(\delta^{\otimes j})$. Its equation is the sum of the functor equations with $\delta$ inserted in every position, using the equation on $\delta$ in the source. A chain of more than $a$ strictly lowering entries is zero.
+
+For a matrix $f$ sum over insertions of the two twisting matrices on the respective sides of $f$. Schematically, in path order, the entries are
+\[
+      \sum_{r,s\ge0} v_{r+1+s}
+          (\delta_X^{\otimes r},f,\delta_Y^{\otimes s}).
+\]
+This is a chain map by the same equations with one marked entry. Two marked entries give the homotopy for composition. The maximum possible number of twisting entries on each segment is the height of the object on that segment. This gives the bounds including the marked entries. With coefficients, compose the coefficient maps in their given order and use the tensor sign. Associativity of the coefficient multiplication makes the same verification apply.
+\end{proof}
+
+In particular a matrix whose entries act by the identity on the varying factor and only change coefficients is carried to the same matrix on the new factors. This follows from strict unitality. We will also use this with coefficients the representable functors $\Map(P_j,-)$. On exterior products the mapping complexes are tensor products by Yoneda. Evaluation at an object then just evaluates the coefficient maps and commutes with the formulas above.
+\section{The projector}
+
+Write $Q=\bigoplus P_i\otimes\Map(P_i,-)$. The successive triangles
+\[
+             Q T^a\longrightarrow T^a\longrightarrow T^{a+1}
+\]
+give $F=\fib(\one_\C\to T^{d+1})$ a filtration of height $d$ by sums of $P_i\otimes\Map(P_j,-)$ with perfect coefficients. Indeed evaluation of these triangles on a generator in the source of $\Map(P_i,-)$ splits off its identity summand at every step. Equivalently use the first $d+1$ lengths of the normalized bar \cite[\S2]{Bar}. The assumption gives
+\begin{equation}\label{fd:retract}
+                     \one_\C\xrightarrow{s}F\xrightarrow{e}\one_\C,
+                              \qquad es=\id .
+\end{equation}
+This proves smoothness, and conversely a compact diagonal is a summand of a finite such interval, since the colimit of the $T^a$ is zero. For the assertion about diagonal dimension, a resolution by $d+1$ layers of exterior products is killed by the same composite on choosing the list to include all output objects. Indeed evaluation kills each piece in one step and lengths add across triangles by naturality. The output objects generate by evaluating the resolution.
+
+\begin{lemma}\label{fd:nil}
+The ideal of degree-zero natural transformations vanishing on the list $P$ has $(d+1)$-st power zero among functors out of $\C$.
+\end{lemma}
+\begin{proof}
+Each transformation vanishes on precomposition with every piece of $F$. A composite of $d+1$ such transformations vanishes on precomposition with $F$, by induction on its filtration, factoring across the successive triangles. Use \eqref{fd:retract}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fd:main}]
+Necessity follows by restriction. Let $v$ be the given lift. Apply it to the output factors of $F$ to obtain an exact functor $L\colon\C\to\D$. By Lemma~\ref{fd:tw}(ii) the endomorphism $se$ of $F$ gives a natural endomorphism $E$ of $L$, using at most $2d+1$ inputs.
+
+At a vertex $P_i$, apply the same formulas to $s_i,e_i$ to obtain
+\[
+                    V_i\xrightarrow{a_i} L(P_i)
+                            \xrightarrow{r_i}V_i .
+\]
+These are maps of graded diagrams. Indeed naturality of $s,e$ on a homogeneous arrow is a square whose other sides are the arrow itself and its map on $F$. The latter acts on the coefficients. Passing to the new square uses compositions with heights at most $0,d,d$ in some order. Thus the squares commute on cohomology by Lemma~\ref{fd:tw}(iii). On the list we have
+\[
+                          r_i a_i=1,\qquad E_i=a_i r_i .
+\]
+The two products go through heights $0,d,0$ and $d,0,d$. This is the reason $2d+2$ inputs suffice.
+
+By Lemma~\ref{fd:nil}, $E$ is idempotent modulo a nilpotent ideal. Lift it to an idempotent with the same restriction and split it in the functor category. Its image realizes the given diagram.
+\end{proof}
+
+The proof makes no comparison of compositions through three arbitrary objects of height $d$. It uses the factorization of the projector through the original vertices.
+\section{Natural transformations}\label{fd:maps}
+
+For exact functors $B,B'\colon\C\to\D$ write $C_{\le m}(B,B')$ for the complex of natural transformations on the list with components on strings of at most $m$ arrows. We use the normalized differential, keeping its outputs in this range. In particular $C_{\le0}$ is the product of the vertex mapping complexes.
+
+\begin{proposition}\label{fd:morph}
+Restriction on cohomology of natural transformations is injective at length $d$. At every length $m\ge0$, the image from actual natural transformations equals the image from $C_{\le m+d+1}$. In particular an equivalence of the restrictions specified coherently through length $d+1$ gives an equivalence of functors.
+\end{proposition}
+\begin{proof}
+Put $F_{m+1}=\fib(\one_\C\to T^{m+1})$. By the normalized bar description,
+\[
+ C_{\le m}(B,B')=\Nat(B F_{m+1},B').
+\]
+Indeed the length-$j$ terms give precisely the components on $j$ arrows by Yoneda, and the faces give the differential. The first claim follows from the section for $m=d$. The fiber of restriction from $\Nat(B,B')$ to this complex is $\Nat(BT^{m+1},B')$. Its transition from $m+d+1$ to $m$ vanishes since it is induced by the $(d+1)$-fold composite. The cohomology sequence gives the image assertion. For the last claim take $m=0$. An actual transformation whose values on the generators are equivalences is an equivalence.
+\end{proof}
+\section{Sharpness over a field}
+
+\begin{proof}[Proof of Theorem~\ref{fd:sharp}]
+Let $E$ be quadratic \'etale over $k=\mathbb F_2$. Glue $\Perf(E)$ to the line $1\to\cdots\to d$ by the functor $y\mapsto E\otimes_k y_1$, using triples $(x,y,x\to E\otimes_k y_1)$ as in \cite[\S11]{Int}. Write $D_j$ for the simple at $j$, $U_j$ for the projective on $[j,d]$. Use the list
+\[
+       P_0=(E,U_1,\id),\qquad
+       P_j=(0,D_j,0)[j]\quad(1\le j\le d).
+\]
+The generators are exceptional. In addition to identities the graded maps consist of a single arrow on every edge of the cycle, the last arrow in degree $d$ and the others in degree zero. Products of two consecutive arrows vanish. Indeed the unshifted first edge is $\fib(k\to E)$, the interior edges are $k[-1]$ and the last is $k$. For $d=1$ the products vanish by degree.
+
+For $d\ge2$ the exponent is $d+1$ by \cite[Theorem A]{Cy}. The same calculation for $d=1$ is given in \cite[\S7]{First}. It works over $k$ for either \'etale algebra. Explicitly if $x^2=x+b$ in $E$, the boundary corresponding to $dx$ acts on the first syzygy by $(dx)x-x(dx)=dx$ in characteristic two. This is the identity by separability and kills the twofold map. The first map is nonzero by the one-circuit calculation, or since the graded diagonal of the radical-square-zero cycle is not projective.
+
+Compare $E=k\times k$ with $E'= \mathbb F_4$. Identify the one-dimensional first edge by the trace $E/k\to k$, and similarly for $E'$. The other identifications are fixed by the line. After extending the field to $\mathbb F_4$ the two lists are equivalent by an isomorphism of the two \'etale algebras, inducing exactly these identifications on graded maps.
+
+We descend only the equations through arity $2d+1$. On the graded mapping spaces the possible operations through this range are $m_2,m_{d+2}$, by degrees. The possible functor components are $v_1,v_{d+1},v_{2d+1}$. With $v_1$ the specified identification the only further equation in this range is
+\[
+               \partial_{\rm Hoch} v_{d+1}
+                          =m_{d+2}-m'_{d+2}
+\]
+up to sign. The last component can be set to zero. This is a linear system over $k$ which has a solution over $\mathbb F_4$, so has a solution over $k$. A partial functor with invertible first component is invertible to the same order by successively inverting its triangular composition equations.
+
+Finally the ranks of $K_0$ are $d+2$ and $d+1$, respectively, by the two semiorthogonal decompositions. Full faithfulness from the first to the second would give a split injection.
+
+To see the assertion about diagonal dimension, use instead the first component $E[-1]$ and the line projectives in the second component. Their graded maps are concentrated in degree zero. The endomorphism algebra is the tensor algebra over the separable vertex algebra $E\times k^d$ on the arrows of the projective line quiver together with the map from the new vertex to $U_1$. Indeed there are no further paths out of $U_1$, and the new arrow space is $E$. The two-term tensor-algebra resolution of the diagonal gives diagonal dimension at most one.
+\end{proof}
+
+The distinction of lists also matters for algebraically closed ground fields if arbitrary targets are allowed. Take an algebraically closed $k$ of characteristic two and $K=k(t)$. Start with the split example over $k$ and use the example for $K[x]/(x^2+x+t)$ over $K$ as a $k$-linear target. This quadratic algebra is a field, by the odd pole order of $t$. The same linear descent produces a partial functor through arity $2d+1$ after extension to $K$, which can be restricted along the original list. If this graded diagram were realized, scalar extension of the functor to a $K$-linear functor from the split category over $K$ to the target would be fully faithful on the generators. The same rank contradiction applies.
+\begin{thebibliography}{First}
+\bibitem[Bar]{Bar} \emph{Nilpotence and the sparse diagonal}, companion manuscript, preliminary version.
+\bibitem[Cy]{Cy} \emph{Evaluation on an exceptional cycle}, companion manuscript, preliminary version.
+\bibitem[EL]{EL} A. Elagin and V. A. Lunts, \bibpaper{1901.09461}{Three notions of dimension for triangulated categories}
+\bibitem[Fi]{First} \emph{The first obstruction in diagonal dimension one}, companion manuscript, preliminary version.
+\bibitem[Int]{Int} \emph{An integral criterion for geometricity of smooth proper categories}, companion manuscript, preliminary version.
+\bibitem[Ke]{Ke} B. Keller, \bibpaper{math/9910179}{Introduction to $A_\infty$ algebras and modules}
+\bibitem[To]{To} B. To\"en, \href{https://arxiv.org/abs/math/0609762}{\emph{Homotopical finiteness}}, \arxiv{math/0609762}.
+\end{thebibliography}
+\end{document}
