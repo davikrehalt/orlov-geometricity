@@ -1,0 +1,14 @@
+# Local builds
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.pyc
+__pycache__/
+.DS_Store
+/search/search
+/search/replay.txt
+/search/regenerated.txt
